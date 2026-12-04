@@ -1,0 +1,16 @@
+{flash}Hun sagde *hey *hey *hey *hey, / turen starter *her
+{stop}Jeg sagde *vent *vent *vent, / jeg kan ik' klare det *mer'
+{gold}For hun vil ha' smagen af *champagne, / to billetter til *Rio
+{gold}Vågne op i *Chicago / til pandekager med *sirup
+{smoke}Os to og mine *lagner, / duften af en *cubaner
+{gold}Flyvende som *tukaner, / ja meget mere end du *aner
+{flash}For *blitzen fra hendes kamera / *blænder mig
+{gold}Hun tager min *hånd / og siger: *denne *vej
+{gold}Yeah, pige hør' hvad jeg *siger
+{stop}Når jeg siger du ikk' skal gå / *nogen *steder, for
+{gold}Pige hør hvad jeg *siger
+{hang}Når jeg siger du skal / *blive *her, for
+{crown}Du kan få *halvdelen / af mit *kongerige
+{split}Du kan få *alting / eller *ingenting
+{crown}Du kan få *halvdelen / af mit *kongerige
+{split}Du kan få *alting / eller *ingenting

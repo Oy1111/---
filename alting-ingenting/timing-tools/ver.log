@@ -1,0 +1,38 @@
+ 43.30 hey            -> Say hey, hey
+ 43.55 hey            -> Hey, hey, hey
+ 43.80 hey            -> Hej, hej
+ 44.00 hey,           -> Hej, hej, hej
+ 44.85 her            -> Hun start af her
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (18 tokens for 0.73 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+ 45.90 vent           -> Hvis du sagde, hæ, det er ikke det, men det er ikke
+ 46.20 vent           -> HIT LIT
+ 46.50 vent,          -> Ven, ven
+ 47.75 mer'           -> Kladen mere
+ 49.00 champagne,     -> Det smæner som
+ 50.75 Rio            -> Der er tilgjø
+ 51.95 Chicago        -> Ogbi, Chicago
+ 53.30 sirup          -> Kj.a.m.s
+ 54.70 lagner,        -> Gamin i lær
+ 55.65 cubaner        -> Gås mig
+ 57.45 tukaner,       -> Som tilkene
+ 58.50 aner           -> Må med dig
+ 60.20 blitzen        -> Det er så meget.
+ 61.55 blænder        -> Jeg har lagt det
+ 62.95 hånd           -> Sammen
+ 63.75 denne          -> Sige et en en
+ 64.05 vej            -> Denne vibe
+ 67.15 siger          -> Men sige
+ 69.35 nogen          -> Skik gør noe
+ 69.65 steder,        -> Norsk er det ikke.
+ 77.95 siger          -> Fasig
+ 79.90 blive          -> Jeg tror jeg ikke er det, du skal ikke
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (18 tokens for 0.73 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+ 80.20 her,           -> Hvis du har været på en måde, så har du været på en
+ 86.95 halvdelen      -> Og forhæld dig
+ 87.95 kongerige      -> En mig køp
+ 89.70 alting         -> Forælt
+ 90.75 ingenting      -> Jeg la en
+ 92.40 halvdelen      -> Jeg forhælder
+ 93.40 kongerige      -> Am I kødder?
+ 95.10 alting         -> For elden
+ 96.20 ingenting      -> Hela givet

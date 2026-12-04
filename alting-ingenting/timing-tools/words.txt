@@ -1,0 +1,16 @@
+{flash}Hun 42.60 | sagde 42.75 | *hey 43.30 | *hey 43.55 | *hey 43.80 | *hey, 44.00 | / | turen 44.15 | starter 44.50 | *her 45.05
+{stop}Jeg 45.60 | sagde 45.75 | *vent 46.25 | *vent 46.45 | *vent, 46.60 | / | jeg 46.85 | kan 47.05 | ik' 47.20 | klare 47.40 | det 47.65 | *mer' 47.95
+{gold}For 48.15 | hun 48.25 | vil 48.35 | ha' 48.45 | smagen 48.70 | af 48.95 | *champagne, 49.25 | / | to 49.85 | billetter 50.10 | til 50.60 | *Rio 50.95
+{gold}Vågne 51.45 | op 51.70 | i 51.85 | *Chicago 52.15 | / | til 52.50 | pandekager 52.65 | med 53.10 | *sirup 53.45
+{smoke}Os 54.15 | to 54.30 | og 54.40 | mine 54.50 | *lagner, 54.95 | / | duften 55.30 | af 55.55 | en 55.65 | *cubaner 55.85
+{gold}Flyvende 56.95 | som 57.40 | *tukaner, 57.60 | / | ja 57.80 | meget 57.95 | mere 58.20 | end 58.40 | du 58.50 | *aner 58.65
+{flash}For 60.20 | *blitzen 60.30 | fra 60.55 | hendes 60.70 | kamera 61.05 | / | *blænder 61.65 | mig 61.95
+{gold}Hun 62.45 | tager 62.60 | min 62.85 | *hånd 63.05 | / | og 63.25 | siger: 63.55 | *denne 63.90 | *vej 64.20
+{gold}Yeah, 64.65 | pige 66.10 | hør' 66.35 | hvad 66.70 | jeg 66.95 | *siger 67.25
+{stop}Når 68.20 | jeg 68.40 | siger 68.55 | du 68.80 | ikk' 68.90 | skal 69.00 | gå 69.15 | / | *nogen 69.50 | *steder, 69.80 | for 70.10
+{gold}Pige 76.85 | hør 77.15 | hvad 77.40 | jeg 77.60 | *siger 78.05
+{hang}Når 79.00 | jeg 79.15 | siger 79.25 | du 79.55 | skal 79.75 | / | *blive 80.00 | *her, 80.30 | for 80.70
+{crown}Du 86.45 | kan 86.65 | få 86.85 | *halvdelen 87.15 | / | af 87.55 | mit 87.70 | *kongerige 88.10
+{split}Du 89.20 | kan 89.35 | få 89.50 | *alting 89.85 | / | eller 90.20 | *ingenting 90.90
+{crown}Du 91.95 | kan 92.10 | få 92.25 | *halvdelen 92.60 | / | af 93.00 | mit 93.20 | *kongerige 93.55
+{split}Du 94.55 | kan 94.70 | få 94.85 | *alting 95.25 | / | eller 95.60 | *ingenting 96.35
