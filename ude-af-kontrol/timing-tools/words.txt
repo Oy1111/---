@@ -1,0 +1,26 @@
+{up}Du 43.65 | ska' 43.8 | bar' 43.95 | *op 44.4 | / | dine 44.65 | *ben 45.0
+{up}Du 45.45 | trapper 45.75 | *op 46.2 | / | hvis 46.3 | de 46.45 | har 46.55 | et 46.9 | *problem 47.05
+{bass}For 47.25 | når 47.4 | *bassen 47.55 | den 47.75 | *pumper 47.9 | / | så 48.2 | ved 48.35 | du 48.5 | det 48.6 | godt 48.75
+{neon}At 49.3 | *Munken 49.6 | og 49.85 | *Balken 49.95 | / | de 50.3 | kan 50.4 | ikke 50.55 | *stop' 50.7
+{gold}Med 51.15 | at 51.3 | lave 51.4 | *musik 51.6 | / | som 51.9 | der 52.0 | lyder 52.4 | så 52.55 | *godt 52.68
+{bass}Og 52.85 | beatet 53.0 | det 53.2 | *banker 53.4 | / | vi 53.95 | kan 54.1 | ikk' 54.25 | få 54.35 | *nok 54.55
+{stomp}Tag 54.8 | dine 55.0 | *sko 55.4 | på 55.55 | / | du 55.85 | ska' 56.05 | *trampe 56.35
+{gold}Ligemeget 56.6 | om 57.0 | du 57.1 | er 57.25 | på 57.35 | / | *coke 57.5 | eller 57.85 | *svampe 58.25
+{gold}Vi 58.75 | ska' 58.85 | bar' 58.95 | feste 59.05 | på 59.4 | / | *første 59.6 | *klasse 60.0
+{gold}Om 60.6 | du 60.8 | har 60.9 | *penge 61.05 | / | eller 61.6 | vil 61.85 | *nasse 62.05
+{gold}Fuck 62.55 | én 62.7 | *bajer 62.8 | / | vi 63.35 | drikker 63.5 | en 63.75 | *kasse 63.9
+{gold}Nyder 64.4 | vores 64.6 | liv 64.75 | / | så 65.0 | hvorfor 65.3 | *stresse 65.6
+{neon}Gi' 66.2 | mig 66.3 | den 66.4 | *følelse 66.55 | / | der 66.85 | gi'r 66.95 | *energi 67.25
+{heart}Kan 68.0 | ikke 68.1 | forklar' 68.3 | / | hva' 68.75 | der 68.85 | sker 69.0 | *indeni 69.2
+{gold}Tro 70.15 | mig 70.3 | det' 70.4 | sandt 70.55 | / | når 70.75 | jeg 70.85 | si'r 70.95 | at 71.05 | vi 71.15 | *vandt 71.35
+{gold}At 71.75 | leve 71.9 | et 72.1 | liv 72.3 | / | ud 72.6 | over 72.75 | en 72.95 | *kant 73.35
+{up}Op 77.8 | med 77.95 | dit 78.05 | *hoved 78.15 | / | du 78.35 | ska' 78.45 | ta' 78.55 | dig 78.65 | *sammen 78.8
+{up}Op 79.4 | på 79.5 | dine 79.6 | *ben 79.75 | / | og 80.0 | kom 80.2 | ud 80.4 | i 80.5 | *varmen 80.65
+{sun}For 80.85 | *solen 81.0 | den 81.25 | *skinner 81.4 | / | det 81.75 | dårlige 81.9 | *forsvinder 82.45
+{gold}Skaber 82.8 | nogle 83.1 | *minder 83.4 | / | i 83.7 | det 83.8 | lykke 83.9 | som 84.15 | du 84.25 | finder 84.4
+{gold}Og 84.75 | lev 84.85 | hver 85.0 | *dag 85.2 | / | som 85.4 | om 85.6 | det 85.7 | var 85.8 | den 86.0 | *sidste 86.35
+{gold}Og 86.6 | spred 86.75 | noget 87.0 | *glæde 87.5 | / | til 87.75 | de 87.85 | lukker 87.95 | din 88.15 | *kiste 88.35
+{gold}Jeg 88.7 | ved 88.8 | jo 88.9 | godt 89.0 | det 89.1 | hele 89.25 | / | ikke 89.5 | er 89.65 | så 89.75 | *nemt 90.25
+{gold}Men 90.55 | ska' 90.65 | nok 90.75 | sørge 90.9 | for 91.1 | / | at 91.2 | du 91.3 | aldrig 91.45 | bliver 91.6 | *kendt 92.0
+{flame}Min 92.45 | *flamme 92.55 | den 92.75 | er 92.85 | *tændt 92.95 | / | du 93.15 | ka' 93.25 | se 93.35 | mig 93.45 | vente 93.55 | *spændt 93.8
+{fade}Fuck 94.35 | det 94.5 | at 94.6 | vær' 94.65 | *kendt 94.75 | / | så 95.0 | vil 95.1 | jeg 95.2 | heller' 95.4 | vær' 95.55 | *glemt 95.75

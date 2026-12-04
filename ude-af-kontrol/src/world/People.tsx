@@ -1,0 +1,482 @@
+import React from "react";
+
+/**
+ * To originale, semi-realistiske figurer set forfra (fødder i (0,0), højde ~1000 world units).
+ * HAM: mørk jakke, åben hvid skjorte, guldkæde, kort fade + skæg.
+ * HENDE: lang krøllet hårpragt, creoler, rød satinkjole, glossy læber, vintage-kamera.
+ */
+
+type P = [number, number];
+const hexMix = (hex: string, k: number) => {
+  const n = parseInt(hex.slice(1), 16);
+  const f = (v: number) => Math.max(0, Math.min(255, Math.round(k >= 0 ? v + (255 - v) * k : v * (1 + k))));
+  return `rgb(${f((n >> 16) & 255)},${f((n >> 8) & 255)},${f(n & 255)})`;
+};
+
+/** kapsel mellem to punkter (lem) */
+export const capsule = (a: P, b: P, r1: number, r2: number) => {
+  const dx = b[0] - a[0], dy = b[1] - a[1];
+  const L = Math.hypot(dx, dy) || 1;
+  const nx = -dy / L, ny = dx / L;
+  return `M${a[0] + nx * r1},${a[1] + ny * r1} L${b[0] + nx * r2},${b[1] + ny * r2} A${r2},${r2} 0 0 1 ${b[0] - nx * r2},${b[1] - ny * r2} L${a[0] - nx * r1},${a[1] - ny * r1} A${r1},${r1} 0 0 1 ${a[0] + nx * r1},${a[1] + ny * r1}Z`;
+};
+
+/** to-leds arm fra skulder til hånd med albue bøjet til siden (bend = ±1) */
+const elbowOf = (s: P, h: P, len: number, bend: number): P => {
+  const mx = (s[0] + h[0]) / 2, my = (s[1] + h[1]) / 2;
+  const d = Math.hypot(h[0] - s[0], h[1] - s[1]);
+  const off = Math.sqrt(Math.max(0, len * len - (d / 2) * (d / 2)));
+  const nx = -(h[1] - s[1]) / (d || 1), ny = (h[0] - s[0]) / (d || 1);
+  return [mx + nx * off * bend, my + ny * off * bend];
+};
+
+const Limb: React.FC<{ a: P; b: P; c: P; r: [number, number, number]; fill: string; shade: string; light: string }> = ({ a, b, c, r, fill, shade, light }) => (
+  <g>
+    <path d={`M${a[0]},${a[1]} L${b[0]},${b[1]}`} stroke={fill} strokeWidth={(r[0] + r[1])} strokeLinecap="round" />
+    <path d={`M${b[0]},${b[1]} L${c[0]},${c[1]}`} stroke={fill} strokeWidth={(r[1] + r[2])} strokeLinecap="round" />
+    <path d={`M${a[0]},${a[1]} L${b[0]},${b[1]} L${c[0]},${c[1]}`} stroke={light} strokeWidth={r[1] * 0.6} strokeLinecap="round" strokeLinejoin="round" fill="none" opacity={0.16} transform={`translate(${-r[1] * 0.4},0)`} />
+    <path d={`M${a[0]},${a[1]} L${b[0]},${b[1]} L${c[0]},${c[1]}`} stroke={shade} strokeWidth={r[1] * 0.7} strokeLinecap="round" strokeLinejoin="round" fill="none" opacity={0.3} transform={`translate(${r[1] * 0.45},0)`} />
+  </g>
+);
+
+const Hand: React.FC<{ p: P; skin: string; r?: number; open?: boolean; rot?: number }> = ({ p, skin, r = 20, open = false, rot = 0 }) => {
+  const d = hexMix(skin, -0.3), l = hexMix(skin, 0.2);
+  return (
+    <g transform={`translate(${p[0]},${p[1]}) rotate(${rot})`}>
+      {open ? (
+        <g>
+          <ellipse cx={0} cy={0} rx={r * 0.95} ry={r * 1.1} fill={skin} />
+          {[-0.6, -0.2, 0.2, 0.6].map((k, i) => (
+            <path key={i} d={capsule([k * r, -r * 0.6], [k * r * 1.25, -r * (1.75 - Math.abs(k) * 0.4)], r * 0.2, r * 0.17)} fill={skin} />
+          ))}
+          <path d={capsule([-r * 0.8, r * 0.1], [-r * 1.45, -r * 0.55], r * 0.24, r * 0.18)} fill={skin} />
+          <ellipse cx={-r * 0.2} cy={-r * 0.1} rx={r * 0.5} ry={r * 0.6} fill={l} opacity={0.3} />
+          <path d={`M${-r * 0.5},${r * 0.3} Q0,${r * 0.55} ${r * 0.5},${r * 0.2}`} stroke={d} strokeWidth={r * 0.08} fill="none" opacity={0.6} />
+        </g>
+      ) : (
+        <g>
+          <ellipse cx={0} cy={0} rx={r} ry={r * 1.15} fill={skin} />
+          <path d={`M${-r * 0.8},${r * 0.2} Q0,${r * 0.6} ${r * 0.8},${r * 0.2}`} stroke={d} strokeWidth={r * 0.1} fill="none" />
+          <path d={`M${-r * 0.4},${-r * 0.2} L${-r * 0.4},${r * 0.45} M0,${-r * 0.25} L0,${r * 0.5} M${r * 0.4},${-r * 0.2} L${r * 0.4},${r * 0.45}`} stroke={d} strokeWidth={r * 0.07} opacity={0.5} />
+          <ellipse cx={-r * 0.3} cy={-r * 0.35} rx={r * 0.45} ry={r * 0.35} fill={l} opacity={0.35} />
+        </g>
+      )}
+    </g>
+  );
+};
+
+/** Ansigtstræk (fælles). cx = vandret forskydning af trækkene (drejning). */
+const Eyes: React.FC<{ y: number; dx: number; sp: number; w: number; iris: string; lash: boolean; squint: number; look: number; blink: number }> = ({ y, dx, sp, w, iris, lash, squint, look, blink }) => {
+  const open = Math.max(0.08, (1 - squint * 0.8) * (1 - blink));
+  return (
+    <g>
+      {[-1, 1].map((s) => {
+        const ex = dx + s * sp;
+        const h = w * 0.42 * open;
+        return (
+          <g key={s}>
+            <path d={`M${ex - w},${y} Q${ex},${y - h * 1.6} ${ex + w},${y} Q${ex},${y + h * 1.1} ${ex - w},${y}Z`} fill="#f3ece4" />
+            <clipPath id={`eye${s}${Math.round(ex)}${Math.round(y)}`}>
+              <path d={`M${ex - w},${y} Q${ex},${y - h * 1.6} ${ex + w},${y} Q${ex},${y + h * 1.1} ${ex - w},${y}Z`} />
+            </clipPath>
+            <g clipPath={`url(#eye${s}${Math.round(ex)}${Math.round(y)})`}>
+              <circle cx={ex + look * w * 0.35} cy={y - h * 0.1} r={w * 0.52} fill={iris} />
+              <circle cx={ex + look * w * 0.35} cy={y - h * 0.1} r={w * 0.26} fill="#0a0604" />
+              <circle cx={ex + look * w * 0.35 - w * 0.18} cy={y - h * 0.35} r={w * 0.13} fill="#fff" />
+              <path d={`M${ex - w},${y - h * 1.6} L${ex + w},${y - h * 1.6} L${ex + w},${y - h * 0.4} Q${ex},${y - h * 1.2} ${ex - w},${y - h * 0.4}Z`} fill="#000" opacity={0.25} />
+            </g>
+            {/* øvre øjenlåg-linje */}
+            <path d={`M${ex - w * 1.05},${y + 1} Q${ex},${y - h * 1.7} ${ex + w * 1.08},${y - 1}`} stroke="#120806" strokeWidth={lash ? w * 0.22 : w * 0.13} fill="none" strokeLinecap="round" />
+            {lash && (
+              <path d={`M${ex + s * w * 0.95},${y - h * 0.3} l${s * w * 0.45},${-w * 0.35} M${ex + s * w * 0.6},${y - h * 0.9} l${s * w * 0.3},${-w * 0.45}`} stroke="#120806" strokeWidth={w * 0.1} strokeLinecap="round" />
+            )}
+            {/* lille fold under øjet */}
+            <path d={`M${ex - w * 0.7},${y + h * 0.9 + w * 0.15} Q${ex},${y + h * 1.2 + w * 0.2} ${ex + w * 0.7},${y + h * 0.9 + w * 0.15}`} stroke="#000" strokeWidth={w * 0.06} fill="none" opacity={0.25} />
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+// ---------------------------------------------------------------- HAM
+export type ManPose = "stand" | "sit" | "stop" | "fall" | "reach" | "talk" | "dance" | "offer" | "hype" | "jump" | "dj" | "down" | "toast";
+export type ManStyle = { skin: string; top: string; topKind: "suit" | "hoodie" | "tee"; hat: "none" | "cap" | "beanie"; hatC?: string; pants?: string; beard?: boolean; print?: string };
+export const SUIT: ManStyle = { skin: "#82543a", top: "#1b1d26", topKind: "suit", hat: "none", beard: true };
+export const Man: React.FC<{
+  id: string;
+  x: number;
+  y: number;
+  s?: number;
+  pose?: ManPose;
+  t?: number;
+  k?: number; // pose-fremdrift 0..1
+  turn?: number; // -1..1 hoveddrejning
+  squint?: number;
+  smile?: number;
+  look?: number;
+  reachTo?: P; // lokal koordinat hvor højre hånd skal være
+  rim?: string;
+  flip?: boolean;
+  st?: ManStyle;
+  glow?: number; // hjerte der gløder gennem tøjet
+  holdL?: React.ReactNode; // ting i venstre hånd (lokale koord. omkring hånden)
+  holdR?: React.ReactNode;
+}> = ({ id, x, y, s = 1, pose = "stand", t = 0, k = 1, turn = 0, squint = 0, smile = 0.3, look = 0, reachTo, rim = "#ffcf8a", flip = false, st = SUIT, glow = 0, holdL, holdR }) => {
+  const skin = st.skin, dSkin = hexMix(skin, -0.35), lSkin = hexMix(skin, 0.22);
+  const jacket = st.top, dJ = hexMix(st.top, -0.5), lJ = hexMix(st.top, 0.22);
+  const pantsC = st.pants ?? "#15161d";
+  const sit = pose === "sit" || pose === "stop" || pose === "fall" || pose === "down";
+  const fallK = pose === "fall" ? k : 0;
+  const sway = pose === "dance" ? Math.sin(t * 3.1) * 10 : 0;
+  const breath = Math.sin(t * 1.9) * 2.5;
+  // kropsakse
+  const hipY = sit ? -270 : -500;
+  const shY = (sit ? -580 : -810) + breath + fallK * 60;
+  const lean = fallK * -30 + sway * 0.5;
+  const downK = pose === "down" ? k : 0;
+  const headC: P = [lean * 1.6 + turn * 6, shY - 120 + downK * 46];
+  const shL: P = [-98 + lean, shY + 10], shR: P = [98 + lean, shY + 10];
+  // hænder
+  let hL: P = [-118, hipY + 10], hR: P = [118, hipY + 10];
+  if (sit) {
+    hL = [-70, hipY - 20];
+    hR = [70, hipY - 20];
+  }
+  if (pose === "stop") hR = [70, shY + 60 - k * 50];
+  if (pose === "fall") { hL = [-190, shY + 80]; hR = [190, shY + 80]; }
+  if (pose === "talk") hR = [150 + Math.sin(t * 4) * 12, hipY - 30 + Math.cos(t * 3) * 10];
+  if (pose === "dance") { hL = [-60, shY + 170]; hR = [150, shY + 120]; }
+  if (pose === "offer") hR = [130 + k * 70, shY + 190 - k * 40];
+  if (pose === "hype") hR = [130 + Math.sin(t * 8) * 10, shY - 250 + Math.abs(Math.sin(t * 8)) * 30];
+  if (pose === "jump") { hL = [-170, shY - 220]; hR = [170, shY - 220]; }
+  if (pose === "dj") { hL = [-100 + Math.sin(t * 6) * 8, hipY - 90]; hR = [110, hipY - 100 + Math.sin(t * 8.6) * 14]; }
+  if (pose === "down") { hL = [-40, shY + 120]; hR = [40, shY + 120]; }
+  if (pose === "toast") hR = [140, shY - 120];
+  if (reachTo) hR = reachTo;
+  const elL = elbowOf(shL, hL, 165, 1);
+  const elR = elbowOf(shR, hR, 165, pose === "stop" ? 1 : -1);
+  const suit = st.topKind === "suit";
+  const torso = `M${shL[0] + 6},${shY - 6} C${-40 + lean},${shY - 22} ${40 + lean},${shY - 22} ${shR[0] - 6},${shY - 6} C${shR[0] + 16},${shY + 30} ${shR[0] + 6},${shY + 140} ${78},${hipY + 10} L${-78},${hipY + 10} C${shL[0] - 6},${shY + 140} ${shL[0] - 16},${shY + 30} ${shL[0] + 6},${shY - 6}Z`;
+  const hx = headC[0], hy = headC[1];
+  const face = `M${hx - 54},${hy - 12} C${hx - 56},${hy - 70} ${hx - 30},${hy - 86} ${hx},${hy - 86} C${hx + 30},${hy - 86} ${hx + 56},${hy - 70} ${hx + 54},${hy - 12} C${hx + 52},${hy + 30} ${hx + 36},${hy + 66} ${hx},${hy + 74} C${hx - 36},${hy + 66} ${hx - 52},${hy + 30} ${hx - 54},${hy - 12}Z`;
+  const fx = hx + turn * 16; // ansigtstræk forskydes ved drejning
+  const cid = `man-${id}`;
+  return (
+    <g transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`}>
+      <defs>
+        <clipPath id={`${cid}-face`}><path d={face} /></clipPath>
+        <clipPath id={`${cid}-torso`}><path d={torso} /></clipPath>
+        <linearGradient id={`${cid}-skin`} x1="0" y1="0" x2="1" y2="0.2">
+          <stop offset="0" stopColor={lSkin} />
+          <stop offset="0.45" stopColor={skin} />
+          <stop offset="1" stopColor={dSkin} />
+        </linearGradient>
+      </defs>
+      {/* slagskygge */}
+      <ellipse cx={0} cy={4} rx={sit ? 190 : 130} ry={22} fill="#000" opacity={0.45} filter="url(#fBlur6)" />
+      {/* ben */}
+      {sit ? (
+        <g>
+          {/* lår mod kameraet (forkortet) + skinneben */}
+          {[-1, 1].map((sd) => (
+            <g key={sd}>
+              <path d={`M${sd * 52},${hipY + 30} L${sd * 62},-40`} stroke={pantsC} strokeWidth={72} strokeLinecap="round" />
+              <path d={capsule([sd * 52, hipY + 30], [sd * 62, -40], 14, 12)} fill="#2e3242" opacity={0.6} transform={`translate(${-sd * 10},0)`} />
+              <ellipse cx={sd * 54} cy={hipY + 26} rx={58} ry={46} fill="#1a1c25" />
+              <ellipse cx={sd * 46} cy={hipY + 10} rx={34} ry={18} fill="#3a3f55" opacity={0.5} />
+              {/* sko */}
+              <path d={`M${sd * 62 - 44},-6 C${sd * 62 - 44},-40 ${sd * 62 + 44},-40 ${sd * 62 + 44},-6 L${sd * 62 + 44},6 L${sd * 62 - 44},6Z`} fill="#0b0b0d" />
+              <path d={`M${sd * 62 - 30},-26 Q${sd * 62},-36 ${sd * 62 + 30},-26`} stroke="#5a5a66" strokeWidth={4} fill="none" opacity={0.6} />
+            </g>
+          ))}
+        </g>
+      ) : (
+        <g>
+          {[-1, 1].map((sd) => {
+            const sw = pose === "dance" ? Math.sin(t * 3.1 + sd) * 8 : 0;
+            return (
+              <g key={sd}>
+                <path d={`M${sd * 44},${hipY} L${sd * 46 + sw},-250 L${sd * 48},-30`} stroke={pantsC} strokeWidth={74} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                <path d={capsule([sd * 40, hipY], [sd * 44, -40], 10, 8)} fill="#323646" opacity={0.6} transform={`translate(${-sd * 12},0)`} />
+                <path d={`M${sd * 48 - 40},-4 C${sd * 48 - 40},-44 ${sd * 48 + 46},-40 ${sd * 48 + 52},-8 L${sd * 48 + 52},6 L${sd * 48 - 40},6Z`} fill="#0b0b0d" />
+                <path d={`M${sd * 48 - 26},-28 Q${sd * 48 + 4},-38 ${sd * 48 + 34},-24`} stroke="#5a5a66" strokeWidth={4} fill="none" opacity={0.6} />
+              </g>
+            );
+          })}
+        </g>
+      )}
+      {/* venstre arm bag (ærme) */}
+      <Limb a={shL} b={elL} c={hL} r={[34, 29, 24]} fill={jacket} shade={dJ} light={lJ} />
+      <Hand p={hL} skin={skin} r={21} />
+      {holdL && <g transform={`translate(${hL[0]},${hL[1]})`}>{holdL}</g>}
+      {/* hals */}
+      <path d={`M${hx - 24},${hy + 40} L${hx - 26},${shY + 6} L${hx + 26},${shY + 6} L${hx + 24},${hy + 40}Z`} fill={dSkin} />
+      {/* torso */}
+      <path d={torso} fill={jacket} />
+      <g clipPath={`url(#${cid}-torso)`}>
+        {suit && <g>
+        {/* åben skjorte (V) + bryst */}
+        <path d={`M${-46 + lean},${shY - 14} L${lean},${shY + 150} L${46 + lean},${shY - 14}Z`} fill="#efe9de" />
+        <path d={`M${-26 + lean},${shY - 10} L${lean},${shY + 110} L${26 + lean},${shY - 10}Z`} fill={skin} />
+        <path d={`M${-22 + lean},${shY - 6} L${lean},${shY + 90} L${22 + lean},${shY - 6}Z`} fill={dSkin} opacity={0.4} />
+        {/* guldkæde */}
+        <path d={`M${-30 + lean},${shY - 8} Q${lean},${shY + 70} ${30 + lean},${shY - 8}`} stroke="url(#gGold)" strokeWidth={7} fill="none" strokeDasharray="7 3" />
+        <circle cx={lean} cy={shY + 46} r={4} fill="#fff6d8" opacity={0.9} />
+        {/* revers */}
+        <path d={`M${-50 + lean},${shY - 16} L${-6 + lean},${shY + 170} L${-30 + lean},${shY + 150} L${-70 + lean},${shY + 30}Z`} fill={lJ} opacity={0.55} />
+        <path d={`M${50 + lean},${shY - 16} L${6 + lean},${shY + 170} L${30 + lean},${shY + 150} L${70 + lean},${shY + 30}Z`} fill={dJ} opacity={0.7} />
+        {/* knap + lommer */}
+        <circle cx={lean + 4} cy={shY + 200} r={6} fill="#2b2d38" />
+        <rect x={-92} y={hipY - 60} width={56} height={6} fill={dJ} />
+        <rect x={36} y={hipY - 60} width={56} height={6} fill={dJ} />
+        <rect x={40} y={shY + 70} width={40} height={5} fill={dJ} />
+        <path d={`M${lean - 6},${shY + 6} L${lean - 6},${hipY + 10}`} stroke={dJ} strokeWidth={3} />
+        </g>}
+        {st.topKind === "hoodie" && <g>
+          <path d={`M${-70 + lean},${hipY - 120} L${70 + lean},${hipY - 120} L${84 + lean},${hipY - 20} L${-84 + lean},${hipY - 20}Z`} fill={dJ} opacity={0.45} />
+          <path d={`M${-70 + lean},${hipY - 120} L${70 + lean},${hipY - 120}`} stroke={lJ} strokeWidth={3} opacity={0.6} />
+          <path d={`M${-16 + lean},${shY + 2} L${-20 + lean},${shY + 130} M${16 + lean},${shY + 2} L${20 + lean},${shY + 126}`} stroke="#eee6d8" strokeWidth={5} strokeLinecap="round" />
+          <rect x={-120} y={hipY - 10} width={240} height={30} fill={dJ} opacity={0.6} />
+          <path d={`M${-50 + lean},${shY + 2} Q${lean},${shY + 40} ${50 + lean},${shY + 2}`} stroke={dJ} strokeWidth={10} fill="none" />
+        </g>}
+        {st.topKind === "tee" && <g>
+          <path d={`M${-34 + lean},${shY - 10} Q${lean},${shY + 24} ${34 + lean},${shY - 10}`} stroke={dJ} strokeWidth={8} fill="none" />
+          {st.print && <text x={lean} y={shY + 140} textAnchor="middle" fontFamily="Anton" fontSize={44} fill="#f4f1ea" opacity={0.9}>{st.print}</text>}
+          <path d={`M${-30 + lean},${shY - 8} Q${lean},${shY + 70} ${30 + lean},${shY - 8}`} stroke="url(#gGold)" strokeWidth={7} fill="none" strokeDasharray="7 3" />
+        </g>}
+        {glow > 0 && <g>
+          <circle cx={lean - 26} cy={shY + 110} r={160} fill="url(#rRed)" opacity={glow} />
+          <path transform={`translate(${lean - 26},${shY + 104}) scale(${1 + Math.sin(t * 9) * 0.08})`} d="M0,26 C-40,-6 -40,-40 -18,-40 C-6,-40 0,-30 0,-24 C0,-30 6,-40 18,-40 C40,-40 40,-6 0,26Z" fill="#ffd0d4" opacity={glow} />
+        </g>}
+        {/* lys fra venstre / mørk højre side */}
+        <rect x={-140} y={shY - 40} width={280} height={hipY - shY + 80} fill="url(#gShadeR)" />
+      </g>
+      <path d={torso} fill="none" stroke={rim} strokeWidth={4} opacity={0.35} transform="translate(-3,0)" />
+      {/* hoved */}
+      <ellipse cx={hx - 55} cy={hy - 4} rx={11} ry={20} fill={dSkin} />
+      <ellipse cx={hx + 55} cy={hy - 4} rx={11} ry={20} fill={dSkin} />
+      <path d={face} fill={`url(#${cid}-skin)`} />
+      <g clipPath={`url(#${cid}-face)`}>
+        {/* kæbe-skygge og kindben */}
+        <ellipse cx={hx + 40} cy={hy + 10} rx={30} ry={70} fill="#000" opacity={0.18} filter="url(#fBlur6)" />
+        <ellipse cx={fx - 26} cy={hy + 8} rx={16} ry={10} fill={lSkin} opacity={0.35} filter="url(#fBlur2)" />
+        {/* skæg */}
+        {st.beard !== false && <path d={`M${hx - 56},${hy + 2} C${hx - 50},${hy + 50} ${hx - 26},${hy + 80} ${hx},${hy + 82} C${hx + 26},${hy + 80} ${hx + 50},${hy + 50} ${hx + 56},${hy + 2} C${hx + 46},${hy + 30} ${hx + 30},${hy + 36} ${fx + 18},${hy + 34} C${fx + 8},${hy + 26} ${fx - 8},${hy + 26} ${fx - 18},${hy + 34} C${hx - 30},${hy + 36} ${hx - 46},${hy + 30} ${hx - 56},${hy + 2}Z`} fill="#140d09" opacity={0.88} />}
+        <path d={`M${fx - 22},${hy + 24} Q${fx},${hy + 18} ${fx + 22},${hy + 24}`} stroke="#140d09" strokeWidth={8} fill="none" strokeLinecap="round" />
+      </g>
+      {/* hår: kort fade */}
+      <path d={`M${hx - 56},${hy - 24} C${hx - 60},${hy - 86} ${hx - 26},${hy - 98} ${hx + 4},${hy - 98} C${hx + 36},${hy - 98} ${hx + 60},${hy - 82} ${hx + 56},${hy - 24} C${hx + 50},${hy - 50} ${hx + 40},${hy - 64} ${hx + 6},${hy - 68} C${hx - 30},${hy - 66} ${hx - 48},${hy - 50} ${hx - 56},${hy - 24}Z`} fill="#0f0a07" />
+      <path d={`M${hx - 30},${hy - 88} Q${hx},${hy - 96} ${hx + 32},${hy - 86}`} stroke="#3a2a20" strokeWidth={3} fill="none" opacity={0.6} />
+      {st.hat === "cap" && <g>
+        <path d={`M${hx - 60},${hy - 30} C${hx - 62},${hy - 100} ${hx + 58},${hy - 104} ${hx + 60},${hy - 30} L${hx + 60},${hy - 24} L${hx - 60},${hy - 24}Z`} fill={st.hatC ?? "#14161e"} />
+        <path d={`M${hx - 66},${hy - 30} Q${fx},${hy - 44} ${hx + 66},${hy - 30} L${hx + 70},${hy - 18} Q${fx},${hy - 30} ${hx - 70},${hy - 18}Z`} fill={hexMix(st.hatC ?? "#14161e", -0.4)} />
+        <circle cx={hx} cy={hy - 96} r={6} fill={hexMix(st.hatC ?? "#14161e", 0.3)} />
+        <path d={`M${hx - 40},${hy - 80} Q${hx},${hy - 98} ${hx + 40},${hy - 80}`} stroke="#fff" strokeWidth={3} fill="none" opacity={0.25} />
+      </g>}
+      {st.hat === "beanie" && <g>
+        <path d={`M${hx - 60},${hy - 26} C${hx - 64},${hy - 120} ${hx + 64},${hy - 120} ${hx + 60},${hy - 26}Z`} fill={st.hatC ?? "#6a1a1a"} />
+        <rect x={hx - 62} y={hy - 46} width={124} height={26} rx={8} fill={hexMix(st.hatC ?? "#6a1a1a", -0.3)} />
+        {Array.from({ length: 9 }).map((_, i) => <path key={i} d={`M${hx - 52 + i * 13},${hy - 46} L${hx - 52 + i * 13},${hy - 20}`} stroke={hexMix(st.hatC ?? "#6a1a1a", -0.5)} strokeWidth={3} />)}
+      </g>}
+      {/* bryn */}
+      <path d={`M${fx - 40},${hy - 34 + squint * 4} Q${fx - 24},${hy - 42} ${fx - 8},${hy - 34 + squint * 6}`} stroke="#0f0a07" strokeWidth={7} fill="none" strokeLinecap="round" />
+      <path d={`M${fx + 8},${hy - 34 + squint * 6} Q${fx + 24},${hy - 42} ${fx + 40},${hy - 34 + squint * 4}`} stroke="#0f0a07" strokeWidth={7} fill="none" strokeLinecap="round" />
+      <Eyes y={hy - 14} dx={fx} sp={23} w={13} iris="#3a2212" lash={false} squint={squint} look={look} blink={(t * 0.37) % 1 < 0.025 ? 1 : 0} />
+      {/* næse */}
+      <path d={`M${fx + 4},${hy - 10} C${fx + 8},${hy + 6} ${fx + 14},${hy + 12} ${fx + 10},${hy + 16}`} stroke={dSkin} strokeWidth={3.5} fill="none" />
+      <ellipse cx={fx} cy={hy + 16} rx={14} ry={7} fill={dSkin} opacity={0.55} />
+      <ellipse cx={fx - 3} cy={hy + 10} rx={6} ry={5} fill={lSkin} opacity={0.5} />
+      {/* mund */}
+      <path d={`M${fx - 18},${hy + 38 - smile * 4} Q${fx},${hy + 40 + smile * 8} ${fx + 18},${hy + 38 - smile * 4}`} stroke="#3a1610" strokeWidth={4} fill={smile > 0.5 ? "#f2ede4" : "none"} />
+      <path d={`M${fx - 12},${hy + 44 + smile * 3} Q${fx},${hy + 50 + smile * 4} ${fx + 12},${hy + 44 + smile * 3}`} stroke="#6a3426" strokeWidth={4} fill="none" opacity={0.7} />
+      {/* højre arm foran */}
+      <Limb a={shR} b={elR} c={hR} r={[34, 29, 24]} fill={jacket} shade={dJ} light={lJ} />
+      <path d={capsule(elR, hR, 6, 5)} fill={lJ} opacity={0.25} transform="translate(-10,0)" />
+      <Hand p={hR} skin={skin} r={pose === "stop" ? 30 : 21} open={pose === "stop" || pose === "offer"} rot={pose === "stop" ? -8 : 0} />
+      {holdR && <g transform={`translate(${hR[0]},${hR[1]})`}>{holdR}</g>}
+      {/* ur på håndled */}
+      <rect x={hL[0] - 14} y={hL[1] - 34} width={28} height={10} rx={3} fill="url(#gGold)" />
+    </g>
+  );
+};
+
+// ---------------------------------------------------------------- HENDE
+export type WomanPose = "stand" | "camera" | "wave" | "lead" | "hold" | "dance" | "look" | "jump" | "up";
+export const Woman: React.FC<{
+  id: string;
+  x: number;
+  y: number;
+  s?: number;
+  pose?: WomanPose;
+  t?: number;
+  k?: number;
+  turn?: number;
+  smile?: number;
+  look?: number;
+  handTo?: P; // lokal position for venstre hånd (fx i hans hånd)
+  flash?: number; // blitz på kameraet
+  hairWind?: number;
+  rim?: string;
+  flip?: boolean;
+  dressC?: string;
+  skinC?: string;
+  hold?: React.ReactNode;
+}> = ({ id, x, y, s = 1, pose = "stand", t = 0, k = 1, turn = 0, smile = 0.6, look = 0, handTo, flash = 0, hairWind = 0, rim = "#ffd29a", flip = false, dressC = "#a3182c", skinC = "#c48d66", hold }) => {
+  const skin = skinC, dSkin = hexMix(skin, -0.3), lSkin = hexMix(skin, 0.25);
+  const dress = dressC, dD = hexMix(dressC, -0.55), lD = hexMix(dressC, 0.4);
+  const sway = pose === "dance" ? Math.sin(t * 3.1 + 1) * 12 : Math.sin(t * 1.3) * 3;
+  const breath = Math.sin(t * 1.9) * 2;
+  const shY = -760 + breath;
+  const hipY = -520;
+  const lean = sway * 0.6;
+  const hx = lean * 1.4 + turn * 4, hy = shY - 108;
+  const shL: P = [-68 + lean, shY + 8], shR: P = [68 + lean, shY + 8];
+  let hL: P = [-86, hipY + 40], hR: P = [86, hipY + 40];
+  const camAt: P = [lean + 10, shY + 120];
+  if (pose === "camera") { hL = [camAt[0] - 52, camAt[1] + 18]; hR = [camAt[0] + 58, camAt[1] + 14]; }
+  if (pose === "wave") { hR = [150 + Math.sin(t * 14) * 26, shY - 150]; hL = [camAt[0] - 52, camAt[1] + 18]; }
+  if (pose === "lead") hL = [-200 - k * 40, shY + 90];
+  if (pose === "hold") hL = [-150, hipY + 10];
+  if (pose === "jump") { hL = [-150, shY - 200]; hR = [150, shY - 200]; }
+  if (pose === "up") hR = [110, shY - 230];
+  if (pose === "dance") { hR = [120 + Math.sin(t * 3.1) * 15, shY + 150]; hL = [-120, shY + 150 + Math.cos(t * 3.1) * 15]; }
+  if (handTo) hL = handTo;
+  const elL = elbowOf(shL, hL, 150, 1);
+  const elR = elbowOf(shR, hR, 150, -1);
+  const face = `M${hx - 46},${hy - 10} C${hx - 48},${hy - 64} ${hx - 26},${hy - 80} ${hx},${hy - 80} C${hx + 26},${hy - 80} ${hx + 48},${hy - 64} ${hx + 46},${hy - 10} C${hx + 44},${hy + 26} ${hx + 26},${hy + 58} ${hx},${hy + 64} C${hx - 26},${hy + 58} ${hx - 44},${hy + 26} ${hx - 46},${hy - 10}Z`;
+  const fx = hx + turn * 14;
+  const cid = `wom-${id}`;
+  const wind = hairWind + Math.sin(t * 2.2) * 0.15;
+  // hår: krøller som lag af cirkler
+  const curls: [number, number, number][] = [];
+  for (let i = 0; i < 34; i++) {
+    const a = (i / 34) * Math.PI * 2;
+    const rr = 92 + ((i * 37) % 11) * 2;
+    const cy = hy - 6 + Math.sin(a) * rr * 1.05 + (Math.sin(a) > 0.2 ? Math.sin(a) * 120 : 0);
+    curls.push([hx + Math.cos(a) * rr * 1.08 + wind * 30 * Math.max(0, Math.sin(a)), cy, 34 + ((i * 13) % 7) * 2]);
+  }
+  const skirt = `M${-56 + lean},${hipY - 30} C${-70 + lean},${hipY + 60} ${-100},${hipY + 160} ${-108 + sway},${-300} Q${sway * 0.5},${-282} ${108 + sway},${-300} C${100},${hipY + 160} ${70 + lean},${hipY + 60} ${56 + lean},${hipY - 30}Z`;
+  const bodice = `M${-62 + lean},${shY + 40} C${-40 + lean},${shY + 26} ${40 + lean},${shY + 26} ${62 + lean},${shY + 40} C${60 + lean},${shY + 120} ${48 + lean},${hipY - 60} ${56 + lean},${hipY - 20} L${-56 + lean},${hipY - 20} C${-48 + lean},${hipY - 60} ${-60 + lean},${shY + 120} ${-62 + lean},${shY + 40}Z`;
+  return (
+    <g transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`}>
+      <defs>
+        <clipPath id={`${cid}-face`}><path d={face} /></clipPath>
+        <clipPath id={`${cid}-dress`}><path d={bodice + skirt} /></clipPath>
+        <linearGradient id={`${cid}-skin`} x1="0" y1="0" x2="1" y2="0.2">
+          <stop offset="0" stopColor={lSkin} />
+          <stop offset="0.5" stopColor={skin} />
+          <stop offset="1" stopColor={dSkin} />
+        </linearGradient>
+        <linearGradient id={`${cid}-satin`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor={lD} />
+          <stop offset="0.18" stopColor={dress} />
+          <stop offset="0.42" stopColor={dD} />
+          <stop offset="0.6" stopColor={dress} />
+          <stop offset="0.72" stopColor="#d8354a" />
+          <stop offset="1" stopColor={dD} />
+        </linearGradient>
+      </defs>
+      <ellipse cx={0} cy={4} rx={120} ry={20} fill="#000" opacity={0.45} filter="url(#fBlur6)" />
+      {/* hår bagved */}
+      <g>
+        {curls.map(([cx, cy, r], i) => (
+          <circle key={i} cx={cx} cy={cy} r={r} fill={i % 3 ? "#1a0f0a" : "#2a1810"} />
+        ))}
+        <path d={`M${hx - 110},${hy} C${hx - 130},${hy + 120} ${hx - 120 + wind * 20},${hy + 230} ${hx - 80 + wind * 30},${hy + 250} L${hx + 80 + wind * 40},${hy + 250} C${hx + 130 + wind * 30},${hy + 220} ${hx + 130},${hy + 110} ${hx + 110},${hy}Z`} fill="#1a0f0a" />
+        {curls.filter((_, i) => i % 4 === 0).map(([cx, cy, r], i) => (
+          <path key={i} d={`M${cx - r * 0.5},${cy - r * 0.2} Q${cx},${cy - r * 0.8} ${cx + r * 0.5},${cy - r * 0.2}`} stroke="#6a4028" strokeWidth={4} fill="none" opacity={0.5} />
+        ))}
+      </g>
+      {/* ben */}
+      {[-1, 1].map((sd) => (
+        <g key={sd}>
+          <path d={`M${sd * 30 + sway * 0.6},-330 L${sd * 27},-190 L${sd * 26},-40`} stroke={skin} strokeWidth={40} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          <path d={capsule([sd * 30 + sway * 0.6, -330], [sd * 26, -40], 8, 5)} fill={lSkin} opacity={0.35} transform="translate(-8,0)" />
+          {/* hæle */}
+          <path d={`M${sd * 26 - 20},-46 L${sd * 26 + 22},-46 L${sd * 26 + 30},-4 L${sd * 26 + 2},-4 L${sd * 26 - 4},-24 L${sd * 26 - 18},-4 L${sd * 26 - 22},-4Z`} fill="#0d0a0b" />
+          <path d={`M${sd * 26 - 16},-40 L${sd * 26 + 16},-40`} stroke="#c9a25a" strokeWidth={3} />
+        </g>
+      ))}
+      {/* venstre arm (bag) */}
+      <Limb a={shL} b={elL} c={hL} r={[19, 16, 12]} fill={skin} shade={dSkin} light={lSkin} />
+      <Hand p={hL} skin={skin} r={15} />
+      {/* armbånd */}
+      <ellipse cx={hL[0]} cy={hL[1] - 22} rx={14} ry={5} fill="none" stroke="url(#gGold)" strokeWidth={4} />
+      {/* hals + skuldre + bryst (hud) */}
+      <path d={`M${hx - 18},${hy + 48} L${hx - 20},${shY} L${hx + 20},${shY} L${hx + 18},${hy + 48}Z`} fill={dSkin} />
+      <path d={`M${shL[0] - 4},${shY + 14} C${shL[0] + 10},${shY - 8} ${-20 + lean},${shY - 4} ${lean},${shY - 4} C${20 + lean},${shY - 4} ${shR[0] - 10},${shY - 8} ${shR[0] + 4},${shY + 14} L${shR[0] - 4},${shY + 60} L${shL[0] + 4},${shY + 60}Z`} fill={`url(#${cid}-skin)`} />
+      <path d={`M${-26 + lean},${shY + 8} Q${lean},${shY + 24} ${26 + lean},${shY + 8}`} stroke={dSkin} strokeWidth={3} fill="none" opacity={0.6} />
+      {/* halskæde */}
+      <path d={`M${-24 + lean},${shY - 2} Q${lean},${shY + 30} ${24 + lean},${shY - 2}`} stroke="url(#gGold)" strokeWidth={3} fill="none" />
+      <circle cx={lean} cy={shY + 22} r={5} fill="#fff6e0" />
+      {/* kjole */}
+      <path d={skirt} fill={`url(#${cid}-satin)`} />
+      <path d={bodice} fill={`url(#${cid}-satin)`} />
+      <g clipPath={`url(#${cid}-dress)`}>
+        <path d={`M${-30 + lean},${hipY} Q${-50 + sway},${-420} ${-60 + sway},${-300}`} stroke={lD} strokeWidth={10} fill="none" opacity={0.35} />
+        <path d={`M${20 + lean},${hipY} Q${30 + sway},${-420} ${40 + sway},${-300}`} stroke={dD} strokeWidth={14} fill="none" opacity={0.5} />
+        <path d={`M${-56 + lean},${hipY - 22} Q${lean},${hipY - 8} ${56 + lean},${hipY - 22}`} stroke={dD} strokeWidth={6} fill="none" opacity={0.7} />
+      </g>
+      {/* stropper */}
+      <path d={`M${-44 + lean},${shY + 40} L${-50 + lean},${shY + 4} M${44 + lean},${shY + 40} L${50 + lean},${shY + 4}`} stroke={dress} strokeWidth={5} />
+      <path d={bodice} fill="none" stroke={rim} strokeWidth={3} opacity={0.3} transform="translate(-2,0)" />
+      {/* ansigt */}
+      <path d={face} fill={`url(#${cid}-skin)`} />
+      <g clipPath={`url(#${cid}-face)`}>
+        <ellipse cx={hx + 36} cy={hy + 10} rx={24} ry={60} fill="#000" opacity={0.14} filter="url(#fBlur6)" />
+        <ellipse cx={fx - 24} cy={hy + 14} rx={14} ry={9} fill="#e0707a" opacity={0.28} filter="url(#fBlur2)" />
+        <ellipse cx={fx + 24} cy={hy + 14} rx={14} ry={9} fill="#e0707a" opacity={0.22} filter="url(#fBlur2)" />
+        <ellipse cx={fx - 22} cy={hy + 4} rx={10} ry={6} fill="#fff" opacity={0.18} filter="url(#fBlur2)" />
+      </g>
+      {/* forreste hår (pandehår/lokker der rammer ansigtet) */}
+      <path d={`M${hx - 50},${hy + 30} C${hx - 58},${hy - 40} ${hx - 40},${hy - 92} ${hx + 6},${hy - 90} C${hx + 50},${hy - 90} ${hx + 60},${hy - 40} ${hx + 50},${hy + 30} C${hx + 44},${hy - 20} ${hx + 30},${hy - 56} ${hx + 4},${hy - 62} C${hx - 24},${hy - 58} ${hx - 42},${hy - 24} ${hx - 50},${hy + 30}Z`} fill="#1c100b" />
+      <path d={`M${hx - 24},${hy - 78} Q${hx + 10},${hy - 90} ${hx + 36},${hy - 70}`} stroke="#7a4a2a" strokeWidth={4} fill="none" opacity={0.6} />
+      {/* bryn */}
+      <path d={`M${fx - 36},${hy - 28} Q${fx - 22},${hy - 38} ${fx - 8},${hy - 30}`} stroke="#1a0f0a" strokeWidth={4.5} fill="none" strokeLinecap="round" />
+      <path d={`M${fx + 8},${hy - 30} Q${fx + 22},${hy - 38} ${fx + 36},${hy - 28}`} stroke="#1a0f0a" strokeWidth={4.5} fill="none" strokeLinecap="round" />
+      <Eyes y={hy - 10} dx={fx} sp={21} w={12} iris="#5a3418" lash={true} squint={0} look={look} blink={(t * 0.31 + 0.5) % 1 < 0.025 ? 1 : 0} />
+      {/* næse */}
+      <path d={`M${fx + 3},${hy - 4} C${fx + 6},${hy + 8} ${fx + 9},${hy + 12} ${fx + 6},${hy + 15}`} stroke={dSkin} strokeWidth={2.5} fill="none" />
+      <ellipse cx={fx} cy={hy + 15} rx={10} ry={5} fill={dSkin} opacity={0.45} />
+      {/* læber (glossy) – glans på underlæben, inden for læben */}
+      {(() => {
+        const my = hy + 33, w = 17 + smile * 3, up = smile * 5;
+        return (
+          <g>
+            <path d={`M${fx - w},${my - up} C${fx - 8},${my - 10} ${fx - 3},${my - 7} ${fx},${my - 5} C${fx + 3},${my - 7} ${fx + 8},${my - 10} ${fx + w},${my - up} C${fx + 8},${my - 1} ${fx - 8},${my - 1} ${fx - w},${my - up}Z`} fill="#a8263a" />
+            {smile > 0.45 && <path d={`M${fx - w + 4},${my - up + 1} C${fx - 6},${my + 1} ${fx + 6},${my + 1} ${fx + w - 4},${my - up + 1} C${fx + 6},${my + 6} ${fx - 6},${my + 6} ${fx - w + 4},${my - up + 1}Z`} fill="#f5efe6" />}
+            <path d={`M${fx - w},${my - up} C${fx - 8},${my + 14} ${fx + 8},${my + 14} ${fx + w},${my - up} C${fx + 8},${my + 4} ${fx - 8},${my + 4} ${fx - w},${my - up}Z`} fill="#c2304a" />
+            <ellipse cx={fx - 2} cy={my + 6} rx={6} ry={2.2} fill="#fff" opacity={0.7} />
+          </g>
+        );
+      })()}
+      {/* creoler */}
+      <circle cx={hx - 47} cy={hy + 26} r={15} fill="none" stroke="url(#gGold)" strokeWidth={4} />
+      <circle cx={hx + 47} cy={hy + 26} r={15} fill="none" stroke="url(#gGold)" strokeWidth={4} />
+      <circle cx={hx - 54} cy={hy + 18} r={2.5} fill="#fff" />
+      {/* kamera foran brystet */}
+      {(pose === "camera" || pose === "wave") && (
+        <g transform={`translate(${camAt[0]},${camAt[1]})`}>
+          <rect x={-70} y={-34} width={140} height={78} rx={10} fill="#121214" />
+          <rect x={-70} y={-34} width={140} height={22} rx={8} fill="url(#gChrome)" />
+          <rect x={-58} y={-58} width={44} height={26} rx={4} fill="#1d1d22" />
+          <rect x={-54} y={-55} width={36} height={18} rx={3} fill={flash > 0.05 ? "#fffef8" : "#cfd6e6"} />
+          {flash > 0.02 && <circle cx={-36} cy={-46} r={160 * flash} fill="url(#rHot)" opacity={flash} />}
+          <circle cx={10} cy={8} r={30} fill="#0a0a0c" stroke="url(#gChrome)" strokeWidth={5} />
+          <circle cx={10} cy={8} r={18} fill="#1a2440" />
+          <circle cx={3} cy={1} r={6} fill="#bcd0ff" opacity={0.7} />
+          <rect x={44} y={-28} width={16} height={8} rx={3} fill="#c8202e" />
+          <path d={`M-70,-4 L-70,34`} stroke="#000" strokeWidth={3} />
+        </g>
+      )}
+      {/* højre arm (foran) */}
+      <Limb a={shR} b={elR} c={hR} r={[19, 16, 12]} fill={skin} shade={dSkin} light={lSkin} />
+      <Hand p={hR} skin={skin} r={15} open={pose === "wave"} />
+      {hold && <g transform={`translate(${hR[0]},${hR[1]})`}>{hold}</g>}
+      {(pose === "camera" || pose === "wave") && <Hand p={hL} skin={skin} r={15} />}
+      {/* ringe/neglelak-glimt */}
+      <circle cx={hR[0] - 4} cy={hR[1] - 6} r={3} fill="#ffe7a8" />
+    </g>
+  );
+};

@@ -169,3 +169,11 @@ Energi-fordeling alene giver fejl på 0,5–1,9 s. Brug i stedet denne kæde:
 - **Hænder:** en hånd ved skulderhøjde tæt på kroppen ender ved ansigtet. Læg danse-/snakke-hænder under brysthøjde, og læg et dørskilt/objekt aldrig bag en figur (flyt figuren til siden i det skud).
 - Ord-sync: korte vinduer [x, x+0,8] gav også her ord, der var 0,1–0,25 s for tidligt i raps. Verifikationen [t−0,03, t+0,7] afslørede det ("Kladen mere" = for tidligt), og resten blev skubbet +0,1 s.
 - Er sangen kun 55 s med omkvæd til allersidst, så lad outroen komme i omkvædets "ingenting"-mørke (sidste ~1 s) frem for at forlænge videoen.
+
+### Læring: Ude Af Kontrol (party-track, 4 etager + tag)
+- Dukkehus-snit (kælderklub → køkken → stue → loft → tag) giver én tagning med ren lodret kamerakørsel; hver etage = ét afsnit af sangen.
+- Fin-scan lå 0,5–1 s senere end første gæt: lås klippets offset FØRST efter fin-scan, så sidste nøgleord (her "glemt") når med før outroen.
+- Skilte/store rekvisitter i baggrunden: placér dem mellem hovedhøjde og tekstbåndet (scale ~0,6), ellers dækker de enten tekst eller ansigter.
+- Rekvisitter på gulvet (ølkasser, batteri) skal skaleres ned (~0,55–0,6) og ud til siden; de stjal fokus fra personerne i fuld størrelse.
+- Flash på et "sol"-ord: styrke ≤0,35 – solopgangen i scenen lyser allerede op, ellers bliver billedet udvasket.
+- Stof-ord (coke/svampe) løst med dobbeltbetydning: colaflaske + køkkensvamp som objekter, ordet kun som tekst.
