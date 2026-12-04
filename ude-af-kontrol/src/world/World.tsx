@@ -16,8 +16,10 @@ const track = (t: number, keys: [number, number][]) => {
 };
 const decay = (t: number, at: number, d = 0.4) => (t >= at && t < at + d ? 1 - (t - at) / d : 0);
 
-export const MUNKEN: ManStyle = { skin: "#d8a07a", top: "#2a4a3a", topKind: "hoodie", hat: "cap", hatC: "#111318", pants: "#1a1c24", beard: false };
-export const BALKEN: ManStyle = { skin: "#8a5a40", top: "#121216", topKind: "tee", hat: "beanie", hatC: "#a3182c", pants: "#2a3a5a", beard: true, print: "BALKEN" };
+// Portrætfigurer efter pressefoto: Munken (højre), Balken (midten), Englando (venstre)
+export const MUNKEN: ManStyle = { skin: "#c8926a", top: "#d4cec4", topKind: "longsleeve", hat: "none", pants: "#22242c", hair: "short", hairC: "#131012", beardKind: "goatee", browC: "#151112", browW: 6.5, iris: "#2a1a10", faceW: 1.04, build: 1.1, neckTat: true, chain: "tag", lids: 0.32, nose: 1.2, lipC: "#a8705a" };
+export const BALKEN: ManStyle = { skin: "#e8b9a0", top: "#141416", topKind: "tee", hat: "none", pants: "#1c1d22", hair: "bald", beardKind: "full", beardC: "#7a4e2e", browC: "#6a4428", browW: 8, iris: "#5a7a8a", faceW: 1.14, build: 1.18, neckTat: true, armTat: true, lids: 0.38, nose: 1.15, lipC: "#c08070" };
+export const ENGLANDO: ManStyle = { skin: "#f2d2bc", top: "#ece6d8", topKind: "varsity", hat: "none", pants: "#16171c", hair: "fringe", hairC: "#d6ae68", beardKind: "none", browC: "#a8844e", browW: 5, iris: "#6a92b8", faceW: 0.95, build: 0.98, chain: "coin", lids: 0.22, nose: 0.9, lipC: "#d08c84" };
 
 export const World: React.FC<{ t: number }> = ({ t }) => {
   const bp = beatPulse(t);
@@ -52,7 +54,7 @@ export const World: React.FC<{ t: number }> = ({ t }) => {
 
   // ---------- MUNKEN ----------
   // kælder (DJ) -> køkken -> stue -> løber op ad trapperne -> taget
-  const mX = track(t, [[0, 1020], [L1(5), 1020], [L0(6) - 0.2, 900], [L0(12) - 0.2, 900], [L0(12), 780], [L1(15) + 0.4, 780], [L1(15) + 1.2, 260], [L0(16) - 1.8, 260], [L0(16) - 0.9, 560]]);
+  const mX = track(t, [[0, 1020], [L1(5), 1020], [L0(6) - 0.2, 750], [L0(12) - 0.2, 750], [L0(12), 730], [L1(15) + 0.4, 730], [L1(15) + 1.2, 260], [L0(16) - 1.8, 260], [L0(16) - 0.9, 480]]);
   const mY = track(t, [[0, FB], [L1(5), FB], [L0(6) - 0.2, F1], [L0(12) - 0.2, F1], [L0(12), F2], [L1(15) + 0.4, F2], [L1(15) + 1.2, F2], [L0(16) - 1.8, F3 - 200], [L0(16) - 1.5, F3], [L0(16) - 0.9, ROOF]]);
   let mPose: ManPose = "dj";
   let mK = 1;
@@ -66,7 +68,7 @@ export const World: React.FC<{ t: number }> = ({ t }) => {
   const mJumpY = t > tBen - 0.1 && t < tBen + 0.8 ? -Math.sin(clamp((t - tBen + 0.1) / 0.9) * Math.PI) * 60 : 0;
 
   // ---------- BALKEN ----------
-  const bX = track(t, [[0, 1290], [L1(5), 1290], [L0(6) - 0.2, 1180], [L0(12) - 0.2, 1180], [L0(12), 1250], [L0(15) - 0.3, 1250], [L0(15), 1450], [tKant + 0.9, 1050], [L1(15) + 1.2, 1050], [L0(16) + 0.5, 1050]]);
+  const bX = track(t, [[0, 1290], [L1(5), 1290], [L0(6) - 0.2, 1270], [L0(12) - 0.2, 1270], [L0(12), 1270], [L0(15) - 0.3, 1270], [L0(15), 1450], [tKant + 0.9, 1270], [L1(15) + 1.2, 1270], [L0(16) + 0.5, 1120]]);
   const bY = track(t, [[0, FB], [L1(5), FB], [L0(6) - 0.2, F1], [L0(12) - 0.2, F1], [L0(12), F2], [L0(15) - 0.3, F2], [L0(15), F2 - 250], [tKant - 0.1, F2 - 260], [tKant + 0.9, F2], [L1(15) + 1.2, F2], [L0(16) + 0.5, ROOF]]);
   let bPose: ManPose = "dj";
   if (t > L1(5)) bPose = "dance";
@@ -76,8 +78,19 @@ export const World: React.FC<{ t: number }> = ({ t }) => {
   if (t > L0(16) + 0.5) bPose = t > tVarm ? "dance" : "stand";
   if (t > L0(24) - 0.2) bPose = "hype";
 
+  // ---------- ENGLANDO (hype-mand) ----------
+  const eX = track(t, [[0, 780], [L1(5), 780], [L0(6) - 0.2, 1010], [L0(12) - 0.2, 1010], [L0(12), 1000], [L1(15) + 1.2, 1000], [L0(16) + 0.8, 800]]);
+  const eY = track(t, [[0, FB], [L1(5), FB], [L0(6) - 0.2, F1], [L0(12) - 0.2, F1], [L0(12), F2], [L1(15) + 1.2, F2], [L0(16) + 0.8, ROOF]]);
+  let ePose: ManPose = "hype";
+  if (t > L1(5)) ePose = "dance";
+  if (t > tVandt - 0.3 && t < L0(15)) ePose = "jump";
+  if (t > L1(15) && t < tVarm) ePose = "stand";
+  if (t >= tVarm) ePose = "dance";
+  if (t > L0(24) - 0.2) ePose = "jump";
+  const eJumpY = (t > tBen - 0.1 && t < tBen + 0.8 ? -Math.sin(clamp((t - tBen + 0.1) / 0.9) * Math.PI) * 70 : 0) + (ePose === "jump" ? -Math.abs(Math.sin(t * Math.PI * 2.15)) * 40 : 0);
+
   // ---------- HENDE (gul kjole) ----------
-  const wX = track(t, [[0, 820], [L0(1) - 0.3, 820], [L0(1), 120], [L1(1) + 0.1, 380], [L1(1) + 0.4, 600], [L0(12) - 0.2, 600], [L0(12), 470], [L0(16) + 0.5, 470], [L0(16) + 1, 900]]);
+  const wX = track(t, [[0, 560], [L0(1) - 0.3, 560], [L0(1), 120], [L1(1) + 0.1, 380], [L1(1) + 0.4, 560], [L0(12) - 0.2, 560], [L0(12), 470], [L0(16) + 0.5, 470], [L0(16) + 1, 900]]);
   const wY = track(t, [[0, FB], [L0(1) - 0.3, FB], [L0(1), FB - 80], [L1(1) + 0.1, F1 + 60], [L1(1) + 0.4, F1], [L0(12) - 0.2, F1], [L0(12), F2], [L0(16) + 0.5, F2], [L0(16) + 1, ROOF]]);
   let wPose: WomanPose = t > tBen - 0.3 && t < L0(1) ? "jump" : "dance";
   if (t > L0(1) - 0.3 && t < L1(1) + 0.4) wPose = "stand";
@@ -130,6 +143,7 @@ export const World: React.FC<{ t: number }> = ({ t }) => {
       {/* ---------- STUE ---------- */}
       {showLiving && <g transform={`translate(1380,${F3 + 300}) scale(0.6) translate(-1380,${-(F3 + 300)})`}><Battery x={1380} y={F3 + 300} t={t} at={tEnergi} /></g>}
 
+      <Man id="eng" st={ENGLANDO} x={eX} y={eY + eJumpY} s={0.72} pose={ePose} t={t + 0.7} smile={0.7} turn={0.05} />
       {/* figurer der følger med op */}
       {t > L1(5) && (
         <Man id="munk" st={MUNKEN} x={mX} y={mY + mJumpY} s={0.72} pose={mPose} k={mK} t={t} smile={t > tHoved ? 0.8 : 0.2} turn={0.15} glow={mHeart} look={mPose === "down" ? 0 : 0} squint={mPose === "down" ? 0.8 * mK : 0}

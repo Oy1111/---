@@ -177,3 +177,7 @@ Energi-fordeling alene giver fejl på 0,5–1,9 s. Brug i stedet denne kæde:
 - Rekvisitter på gulvet (ølkasser, batteri) skal skaleres ned (~0,55–0,6) og ud til siden; de stjal fokus fra personerne i fuld størrelse.
 - Flash på et "sol"-ord: styrke ≤0,35 – solopgangen i scenen lyser allerede op, ellers bliver billedet udvasket.
 - Stof-ord (coke/svampe) løst med dobbeltbetydning: colaflaske + køkkensvamp som objekter, ordet kun som tekst.
+- Figurer efter pressefoto: brug `ManStyle`-portrætfelter (hair short/fringe/bald, beardKind full/goatee, neckTat, armTat, chain tag/coin, topKind varsity/longsleeve/tee, build, faceW, iris, lids, nose) → `DetailHead`. Lav altid en `Cast`-testkomposition med figurerne tæt på og tjek den, før videoen renderes.
+- Hår-/skægstrå skal klippes til hår-/skægformen (clipPath), ellers stikker de ud. Skæg starter ved kindbenet, ikke ved øjnene.
+- Lyse ærmer på lys trøje: giv armen en mørk kontur, ellers flyder den ind i kroppen.
+- "dance"-pose med pumpende knytnæver foran brystet – armene må ikke række ind i nabofiguren. Hold ≥250 world units mellem figurer i s 0.72.

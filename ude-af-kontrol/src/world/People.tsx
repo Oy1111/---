@@ -99,9 +99,197 @@ const Eyes: React.FC<{ y: number; dx: number; sp: number; w: number; iris: strin
   );
 };
 
+
+/** ærme/arm efter tøjtype: t-shirt = bare underarme (evt. tatoveret), varsity = mørk manchet */
+const Arm: React.FC<{ st: ManStyle; a: P; b: P; c: P }> = ({ st, a, b, c }) => {
+  const top = st.top, dJ = hexMix(top, -0.5), lJ = hexMix(top, 0.22);
+  const skin = st.skin, dS = hexMix(skin, -0.35), lS = hexMix(skin, 0.22);
+  const bw = st.build ?? 1;
+  const r: [number, number, number] = [34 * bw, 29 * bw, 24 * bw];
+  if (st.topKind === "tee") {
+    const m: P = [a[0] + (b[0] - a[0]) * 0.62, a[1] + (b[1] - a[1]) * 0.62];
+    return (
+      <g>
+        <Limb a={a} b={b} c={c} r={[r[0] * 0.9, r[1] * 0.92, r[2] * 0.85]} fill={skin} shade={dS} light={lS} />
+        {st.armTat && <g opacity={0.55}>
+          <path d={`M${m[0]},${m[1]} L${b[0]},${b[1]} L${c[0]},${c[1]}`} stroke="#22303e" strokeWidth={r[1] * 0.75} strokeDasharray="18 5 6 9 12 4 3 7" fill="none" strokeLinejoin="round" opacity={0.7} />
+          <path d={`M${b[0]},${b[1]} L${c[0]},${c[1]}`} stroke="#22303e" strokeWidth={3} strokeDasharray="22 10" fill="none" transform="translate(-12,0)" />
+          <circle cx={(b[0] + c[0]) / 2} cy={(b[1] + c[1]) / 2} r={11} fill="none" stroke="#22303e" strokeWidth={4} />
+        </g>}
+        <path d={`M${a[0]},${a[1]} L${m[0]},${m[1]}`} stroke={top} strokeWidth={r[0] * 1.95} strokeLinecap="round" />
+        <path d={`M${a[0]},${a[1]} L${m[0]},${m[1]}`} stroke={lJ} strokeWidth={r[0] * 0.6} strokeLinecap="round" opacity={0.18} transform={`translate(${-r[0] * 0.5},0)`} />
+      </g>
+    );
+  }
+  const k: P = [b[0] + (c[0] - b[0]) * 0.8, b[1] + (c[1] - b[1]) * 0.8];
+  return (
+    <g>
+      <path d={`M${a[0]},${a[1]} L${b[0]},${b[1]} L${c[0]},${c[1]}`} stroke={hexMix(top, -0.45)} strokeWidth={r[1] * 2 + 7} strokeLinecap="round" strokeLinejoin="round" fill="none" opacity={0.85} />
+      <Limb a={a} b={b} c={c} r={r} fill={top} shade={dJ} light={lJ} />
+      {st.topKind === "varsity" && <path d={`M${k[0]},${k[1]} L${c[0] + (k[0] - c[0]) * 0.3},${c[1] + (k[1] - c[1]) * 0.3}`} stroke="#18181c" strokeWidth={r[2] * 2.1} strokeLinecap="butt" />}
+      {st.topKind === "varsity" && <path d={`M${k[0]},${k[1]} L${c[0] + (k[0] - c[0]) * 0.3},${c[1] + (k[1] - c[1]) * 0.3}`} stroke="#e8e2d4" strokeWidth={r[2] * 2.1} strokeDasharray="3 9" strokeLinecap="butt" opacity={0.5} />}
+    </g>
+  );
+};
+
+/** halstatovering (ornamentik) */
+const NeckTat: React.FC<{ x: number; y0: number; y1: number; w: number }> = ({ x, y0, y1, w }) => {
+  const my = (y0 + y1) / 2;
+  return (
+    <g stroke="#1e2a38" fill="none" opacity={0.62}>
+      <circle cx={x} cy={my} r={12} strokeWidth={3.5} />
+      {Array.from({ length: 8 }).map((_, i) => {
+        const a = (i / 8) * Math.PI * 2;
+        return <path key={i} d={`M${x + Math.cos(a) * 12},${my + Math.sin(a) * 12} Q${x + Math.cos(a + 0.4) * 24},${my + Math.sin(a + 0.4) * 22} ${x + Math.cos(a) * 26},${my + Math.sin(a) * 24}`} strokeWidth={2.5} />;
+      })}
+      {[-1, 1].map((sd) => <g key={sd}>
+        <path d={`M${x + sd * 20},${y0} C${x + sd * (w + 6)},${my - 10} ${x + sd * 14},${my + 6} ${x + sd * (w + 4)},${y1}`} strokeWidth={4} />
+        <path d={`M${x + sd * (w - 4)},${y0 + 4} q${sd * 10},12 0,22 q${-sd * 10},10 0,22`} strokeWidth={3} />
+        <circle cx={x + sd * (w - 6)} cy={my + 8} r={5} fill="#1e2a38" />
+      </g>)}
+      <path d={`M${x - 14},${y1 - 6} Q${x},${y1 - 18} ${x + 14},${y1 - 6}`} strokeWidth={3} />
+    </g>
+  );
+};
+
+// ---------------------------------------------------------------- DETALJE-HOVED (portrætfigurer)
+const DetailHead: React.FC<{ st: ManStyle; cid: string; smile: number; squint: number; look: number; blink: number; turn: number }> = ({ st, cid, smile, squint, look, blink, turn }) => {
+  const skin = st.skin, d = hexMix(skin, -0.3), dd = hexMix(skin, -0.52), l = hexMix(skin, 0.3);
+  const W = 54 * (st.faceW ?? 1);
+  const f = turn * 16;
+  const hairC = st.hairC ?? "#141110", hD = hexMix(hairC, -0.45), hL = hexMix(hairC, 0.4);
+  const brow = st.browC ?? hairC;
+  const bald = st.hair === "bald";
+  const top = bald ? -106 : -92;
+  const face = `M${-W},-14 C${-W - 2},${top + 22} ${-W * 0.6},${top} 0,${top} C${W * 0.6},${top} ${W + 2},${top + 22} ${W},-14 C${W - 1},30 ${W * 0.7},66 0,76 C${-W * 0.7},66 ${-W + 1},30 ${-W},-14Z`;
+  const jaw = `M${-W},-2 C${-W + 2},34 ${-W * 0.7},66 0,76 C${W * 0.7},66 ${W - 2},34 ${W},-2 C${W * 0.6},26 ${W * 0.3},22 0,24 C${-W * 0.3},22 ${-W * 0.6},26 ${-W},-2Z`;
+  const sq = Math.min(0.9, squint + (st.lids ?? 0));
+  const nw = st.nose ?? 1;
+  const lip = st.lipC ?? hexMix(skin, -0.25);
+  const bw = st.browW ?? 7;
+  const sm = smile;
+  const hairShort = `M${-W - 1},-38 C${-W - 4},${top - 8} ${-W * 0.5},${top - 20} 0,${top - 20} C${W * 0.5},${top - 20} ${W + 4},${top - 8} ${W + 1},-38 C${W - 4},-56 ${W * 0.55},-62 14,-66 L0,-58 L-14,-66 C${-W * 0.55},-62 ${-W + 4},-56 ${-W - 1},-38Z`;
+  const hairFringe = `M${-W - 2},-36 C${-W - 6},${top - 12} ${-W * 0.5},${top - 26} 0,${top - 26} C${W * 0.5},${top - 26} ${W + 6},${top - 12} ${W + 2},-36 L${W - 6},-48 ${Array.from({ length: 11 }).map((_, i) => `L${W - 10 - i * ((2 * W - 20) / 10)},${-50 - (i % 2) * 4 + Math.sin(i * 1.7) * 2}`).join(" ")} L${-W + 6},-48Z`;
+  const beardFull = `M${-W - 2},-12 C${-W + 2},44 ${-W * 0.8},104 0,118 C${W * 0.8},104 ${W - 2},44 ${W + 2},-12 C${W - 6},6 ${W * 0.7},14 ${W * 0.5},14 C${W * 0.3},16 ${f + 26},22 ${f + 26},24 C${f + 14},20 ${f - 14},20 ${f - 26},24 C${-W * 0.3},16 ${-W * 0.5},14 ${-W * 0.5},14 C${-W * 0.7},14 ${-W + 6},6 ${-W - 2},-12Z`;
+  const age = st.beardKind === "full" ? 0.45 : 0.18;
+  const strands = (n: number, x0: number, x1: number, y0: number, y1: number, len: number, col: string, op: number, wdt = 2.5) =>
+    Array.from({ length: n }).map((_, i) => {
+      const x = x0 + ((i * 37) % n) / n * (x1 - x0);
+      const y = y0 + ((i * 53) % n) / n * (y1 - y0);
+      const a = Math.sin(i * 2.3) * 0.35;
+      return <path key={i} d={`M${x},${y} q${a * len},${len * 0.5} ${a * len * 0.6},${len}`} stroke={col} strokeWidth={wdt} opacity={op} fill="none" strokeLinecap="round" />;
+    });
+  return (
+    <g>
+      <defs>
+        <clipPath id={`${cid}-dface`}><path d={face} /></clipPath>
+        <clipPath id={`${cid}-hair`}><path d={st.hair === "fringe" ? hairFringe : hairShort} /></clipPath>
+        <clipPath id={`${cid}-beard`}><path d={beardFull} /></clipPath>
+        <radialGradient id={`${cid}-dskin`} cx="0.36" cy="0.34" r="0.78">
+          <stop offset="0" stopColor={l} />
+          <stop offset="0.5" stopColor={skin} />
+          <stop offset="1" stopColor={d} />
+        </radialGradient>
+      </defs>
+      {/* ører */}
+      {[-1, 1].map((sd) => (
+        <g key={sd}>
+          <ellipse cx={sd * (W + 3)} cy={-6} rx={12} ry={23} fill={sd < 0 ? skin : d} />
+          <path d={`M${sd * (W + 5)},-22 Q${sd * (W + 12)},-6 ${sd * (W + 4)},10`} stroke={dd} strokeWidth={3} fill="none" opacity={0.55} />
+          <ellipse cx={sd * (W + 2)} cy={-4} rx={4} ry={9} fill={dd} opacity={0.4} />
+        </g>
+      ))}
+      <path d={face} fill={`url(#${cid}-dskin)`} />
+      <g clipPath={`url(#${cid}-dface)`}>
+        <ellipse cx={W * 0.85} cy={0} rx={W * 0.42} ry={100} fill={dd} opacity={0.3} filter="url(#fBlur6)" />
+        <ellipse cx={f - 4} cy={top + 36} rx={W * 0.55} ry={18} fill={l} opacity={0.35} filter="url(#fBlur6)" />
+        <ellipse cx={-W * 0.45 + f} cy={10} rx={17} ry={11} fill={l} opacity={0.35} filter="url(#fBlur2)" />
+        <ellipse cx={W * 0.45 + f} cy={12} rx={15} ry={10} fill={hexMix(skin, -0.1)} opacity={0.35} filter="url(#fBlur2)" />
+        {/* øjenhuler */}
+        {[-1, 1].map((sd) => <ellipse key={sd} cx={f + sd * 24} cy={-18} rx={20} ry={11} fill={dd} opacity={0.22} filter="url(#fBlur2)" />)}
+        {/* næse-mund-linjer */}
+        <path d={`M${f - 18},14 Q${f - 30},30 ${f - 26},46 M${f + 18},14 Q${f + 30},30 ${f + 26},46`} stroke={d} strokeWidth={2.5} fill="none" opacity={age} />
+        {/* skaldet isse: skygge + glans */}
+        {bald && <g>
+          <path d={`M${-W - 4},-46 C${-W},${top - 14} ${W},${top - 14} ${W + 4},-46 C${W * 0.7},-70 ${-W * 0.7},-70 ${-W - 4},-46Z`} fill="#4a3a36" opacity={0.13} />
+          <ellipse cx={-16} cy={top + 20} rx={22} ry={11} fill="#fff" opacity={0.4} filter="url(#fBlur2)" />
+          <path d={`M${-24},${top + 46} Q0,${top + 40} 22,${top + 46}`} stroke={d} strokeWidth={2} fill="none" opacity={0.35} />
+        </g>}
+        {/* stubbe */}
+        {st.beardKind === "goatee" && <path d={jaw} fill={hairC} opacity={0.2} />}
+      </g>
+      {/* ---- hår ---- */}
+      {st.hair === "short" && <g>
+        {/* fade i siderne */}
+        {[-1, 1].map((sd) => <path key={sd} d={`M${sd * (W + 1)},-14 L${sd * (W + 2)},-56 L${sd * (W - 16)},-62 L${sd * (W - 6)},-20Z`} fill={hairC} opacity={0.42} />)}
+        <path d={hairShort} fill={hairC} />
+        <g clipPath={`url(#${cid}-hair)`}>{strands(40, -W + 6, W - 6, top - 22, -64, 12, hL, 0.3, 2)}</g>
+        <path d={`M${-W * 0.5},${top - 12} Q0,${top - 22} ${W * 0.55},${top - 10}`} stroke={hL} strokeWidth={4} fill="none" opacity={0.35} />
+      </g>}
+      {st.hair === "fringe" && <g>
+        {[-1, 1].map((sd) => <path key={sd} d={`M${sd * (W + 1)},-14 L${sd * (W + 3)},-60 L${sd * (W - 14)},-60 L${sd * (W - 4)},-20Z`} fill={hD} opacity={0.4} />)}
+        <path d={hairFringe} fill={hairC} />
+        <g clipPath={`url(#${cid}-hair)`}>
+          {strands(44, -W + 4, W - 4, top - 30, -56, 18, hD, 0.4, 2.5)}
+          {strands(30, -W + 10, W - 10, top - 26, -60, 16, hL, 0.45, 2)}
+        </g>
+        <path d={`M${-W * 0.6},${top - 14} Q0,${top - 28} ${W * 0.5},${top - 16}`} stroke="#fff4d0" strokeWidth={5} fill="none" opacity={0.3} />
+        <path d={`M${-W + 8},-49 L${W - 8},-49`} stroke={hD} strokeWidth={3} opacity={0.45} />
+      </g>}
+      {/* ---- skæg ---- */}
+      {st.beardKind === "full" && (() => {
+        const bc = st.beardC ?? "#6a4428", bD = hexMix(bc, -0.45), bL = hexMix(bc, 0.35);
+        return <g>
+          <path d={beardFull} fill={bc} />
+          <g clipPath={`url(#${cid}-beard)`}>
+          <path d={`M${W * 0.2},20 C${W * 0.7},20 ${W},10 ${W + 2},-16 C${W - 2},44 ${W * 0.78},100 0,116 C${W * 0.4},96 ${W * 0.4},50 ${W * 0.2},20Z`} fill={bD} opacity={0.45} />
+          {strands(60, -W + 4, W - 4, 0, 96, 18, bD, 0.55, 2.5)}
+          {strands(36, -W + 8, W * 0.3, 4, 90, 16, bL, 0.4, 2)}
+          </g>
+          {/* mundhul i skægget */}
+          <path d={`M${f - 22},40 Q${f},${50 + sm * 6} ${f + 22},40 Q${f},${60} ${f - 22},40Z`} fill={hexMix(skin, -0.35)} opacity={0.6} />
+        </g>;
+      })()}
+      {/* ---- mund ---- */}
+      <path d={`M${f - 20},${38 - sm * 3} Q${f - 8},33 ${f},35 Q${f + 8},33 ${f + 20},${38 - sm * 3} Q${f},${40} ${f - 20},${38 - sm * 3}Z`} fill={lip} />
+      <path d={`M${f - 18},${39 - sm * 3} Q${f},${50 + sm * 4} ${f + 18},${39 - sm * 3} Q${f},${42 + sm * 3} ${f - 18},${39 - sm * 3}Z`} fill={hexMix(lip, 0.15)} />
+      {sm > 0.6 && <path d={`M${f - 14},${39} Q${f},${44 + sm * 2} ${f + 14},${39}`} stroke="#f4efe6" strokeWidth={4} fill="none" />}
+      <path d={`M${f - 21},${38 - sm * 3} Q${f},${40 + sm * 4} ${f + 21},${38 - sm * 3}`} stroke="#3a1810" strokeWidth={2.5} fill="none" />
+      <ellipse cx={f - 4} cy={45 + sm * 2} rx={6} ry={2.5} fill="#fff" opacity={0.25} />
+      {/* overskæg + fipskæg */}
+      {st.beardKind === "full" && <path d={`M${f - 34},40 Q${f - 18},20 ${f},28 Q${f + 18},20 ${f + 34},40 Q${f + 16},32 ${f},34 Q${f - 16},32 ${f - 34},40Z`} fill={hexMix(st.beardC ?? "#6a4428", -0.15)} />}
+      {st.beardKind === "goatee" && <g fill={hairC}>
+        <path d={`M${f - 24},34 Q${f - 12},24 ${f},28 Q${f + 12},24 ${f + 24},34 Q${f + 12},30 ${f},31 Q${f - 12},30 ${f - 24},34Z`} />
+        <path d={`M${f - 4},50 L${f + 4},50 L${f + 3},58 L${f - 3},58Z`} />
+        <path d={`M${f - 15},62 Q${f},58 ${f + 15},62 Q${f + 11},72 ${f},74 Q${f - 11},72 ${f - 15},62Z`} opacity={0.85} />
+      </g>}
+      {/* ---- næse ---- */}
+      <path d={`M${f + 5},-14 C${f + 9},2 ${f + 15 * nw},10 ${f + 12 * nw},18`} stroke={d} strokeWidth={3.5} fill="none" />
+      <path d={`M${f - 4},-12 L${f - 5},6`} stroke={l} strokeWidth={4} opacity={0.4} strokeLinecap="round" />
+      <ellipse cx={f} cy={14} rx={12 * nw} ry={8} fill={d} opacity={0.4} />
+      <ellipse cx={f - 3} cy={9} rx={5} ry={4} fill={l} opacity={0.6} />
+      {[-1, 1].map((sd) => <ellipse key={sd} cx={f + sd * 9 * nw} cy={19} rx={5 * nw} ry={3} fill={dd} opacity={0.75} />)}
+      {/* ---- øjne + bryn ---- */}
+      {[-1, 1].map((sd) => <path key={sd} d={`M${f + sd * 12},-27 Q${f + sd * 24},${-33 + sq * 4} ${f + sd * 37},-25`} stroke={dd} strokeWidth={2} fill="none" opacity={0.55} />)}
+      <Eyes y={-14} dx={f} sp={23} w={13} iris={st.iris ?? "#3a2212"} lash={false} squint={sq} look={look} blink={blink} />
+      {[-1, 1].map((sd) => (
+        <path key={sd} d={`M${f + sd * 7},${-33 + sq * 6} Q${f + sd * 22},${-44 + sq * 4} ${f + sd * 42},${-36 + sq * 2}`} stroke={brow} strokeWidth={bw} fill="none" strokeLinecap="round" />
+      ))}
+      {[-1, 1].map((sd) => (
+        <path key={sd} d={`M${f + sd * 10},${-34 + sq * 6} l${sd * 8},-4 m${sd * 6},-2 l${sd * 8},-1 m${sd * 6},0 l${sd * 8},2`} stroke={hexMix(brow, -0.3)} strokeWidth={1.5} fill="none" opacity={0.6} />
+      ))}
+    </g>
+  );
+};
+
 // ---------------------------------------------------------------- HAM
 export type ManPose = "stand" | "sit" | "stop" | "fall" | "reach" | "talk" | "dance" | "offer" | "hype" | "jump" | "dj" | "down" | "toast";
-export type ManStyle = { skin: string; top: string; topKind: "suit" | "hoodie" | "tee"; hat: "none" | "cap" | "beanie"; hatC?: string; pants?: string; beard?: boolean; print?: string };
+export type ManStyle = {
+  skin: string; top: string; topKind: "suit" | "hoodie" | "tee" | "varsity" | "longsleeve"; hat: "none" | "cap" | "beanie"; hatC?: string; pants?: string; beard?: boolean; print?: string;
+  // portræt-detaljer (giver DetailHead)
+  hair?: "short" | "fringe" | "bald"; hairC?: string; beardKind?: "full" | "goatee" | "none"; beardC?: string; browC?: string; browW?: number;
+  iris?: string; faceW?: number; build?: number; neckTat?: boolean; armTat?: boolean; chain?: "tag" | "coin"; lids?: number; nose?: number; lipC?: string;
+};
 export const SUIT: ManStyle = { skin: "#82543a", top: "#1b1d26", topKind: "suit", hat: "none", beard: true };
 export const Man: React.FC<{
   id: string;
@@ -136,7 +324,8 @@ export const Man: React.FC<{
   const lean = fallK * -30 + sway * 0.5;
   const downK = pose === "down" ? k : 0;
   const headC: P = [lean * 1.6 + turn * 6, shY - 120 + downK * 46];
-  const shL: P = [-98 + lean, shY + 10], shR: P = [98 + lean, shY + 10];
+  const bw = st.build ?? 1;
+  const shL: P = [-98 * bw + lean, shY + 10], shR: P = [98 * bw + lean, shY + 10];
   // hænder
   let hL: P = [-118, hipY + 10], hR: P = [118, hipY + 10];
   if (sit) {
@@ -146,7 +335,7 @@ export const Man: React.FC<{
   if (pose === "stop") hR = [70, shY + 60 - k * 50];
   if (pose === "fall") { hL = [-190, shY + 80]; hR = [190, shY + 80]; }
   if (pose === "talk") hR = [150 + Math.sin(t * 4) * 12, hipY - 30 + Math.cos(t * 3) * 10];
-  if (pose === "dance") { hL = [-60, shY + 170]; hR = [150, shY + 120]; }
+  if (pose === "dance") { const pm = Math.sin(t * 6.75); hL = [-62, shY + 50 + pm * 45]; hR = [70, shY + 50 - pm * 45]; }
   if (pose === "offer") hR = [130 + k * 70, shY + 190 - k * 40];
   if (pose === "hype") hR = [130 + Math.sin(t * 8) * 10, shY - 250 + Math.abs(Math.sin(t * 8)) * 30];
   if (pose === "jump") { hL = [-170, shY - 220]; hR = [170, shY - 220]; }
@@ -157,7 +346,7 @@ export const Man: React.FC<{
   const elL = elbowOf(shL, hL, 165, 1);
   const elR = elbowOf(shR, hR, 165, pose === "stop" ? 1 : -1);
   const suit = st.topKind === "suit";
-  const torso = `M${shL[0] + 6},${shY - 6} C${-40 + lean},${shY - 22} ${40 + lean},${shY - 22} ${shR[0] - 6},${shY - 6} C${shR[0] + 16},${shY + 30} ${shR[0] + 6},${shY + 140} ${78},${hipY + 10} L${-78},${hipY + 10} C${shL[0] - 6},${shY + 140} ${shL[0] - 16},${shY + 30} ${shL[0] + 6},${shY - 6}Z`;
+  const torso = `M${shL[0] + 6},${shY - 6} C${-40 + lean},${shY - 22} ${40 + lean},${shY - 22} ${shR[0] - 6},${shY - 6} C${shR[0] + 16},${shY + 30} ${shR[0] + 6},${shY + 140} ${78 * bw},${hipY + 10} L${-78 * bw},${hipY + 10} C${shL[0] - 6},${shY + 140} ${shL[0] - 16},${shY + 30} ${shL[0] + 6},${shY - 6}Z`;
   const hx = headC[0], hy = headC[1];
   const face = `M${hx - 54},${hy - 12} C${hx - 56},${hy - 70} ${hx - 30},${hy - 86} ${hx},${hy - 86} C${hx + 30},${hy - 86} ${hx + 56},${hy - 70} ${hx + 54},${hy - 12} C${hx + 52},${hy + 30} ${hx + 36},${hy + 66} ${hx},${hy + 74} C${hx - 36},${hy + 66} ${hx - 52},${hy + 30} ${hx - 54},${hy - 12}Z`;
   const fx = hx + turn * 16; // ansigtstræk forskydes ved drejning
@@ -207,11 +396,13 @@ export const Man: React.FC<{
         </g>
       )}
       {/* venstre arm bag (ærme) */}
-      <Limb a={shL} b={elL} c={hL} r={[34, 29, 24]} fill={jacket} shade={dJ} light={lJ} />
+      <Arm st={st} a={shL} b={elL} c={hL} />
       <Hand p={hL} skin={skin} r={21} />
       {holdL && <g transform={`translate(${hL[0]},${hL[1]})`}>{holdL}</g>}
       {/* hals */}
-      <path d={`M${hx - 24},${hy + 40} L${hx - 26},${shY + 6} L${hx + 26},${shY + 6} L${hx + 24},${hy + 40}Z`} fill={dSkin} />
+      <path d={`M${hx - 24 * bw},${hy + 40} L${hx - 28 * bw},${shY + 6} L${hx + 28 * bw},${shY + 6} L${hx + 24 * bw},${hy + 40}Z`} fill={st.hair ? skin : dSkin} />
+      {st.hair && <path d={`M${hx - 24 * bw},${hy + 40} L${hx + 24 * bw},${hy + 40} L${hx + 26 * bw},${hy + 74} Q${hx},${hy + 92} ${hx - 26 * bw},${hy + 74}Z`} fill={dSkin} opacity={0.55} />}
+      {st.neckTat && <NeckTat x={hx} y0={hy + (st.beardKind === "full" ? 100 : 80)} y1={shY + 6} w={24 * bw} />}
       {/* torso */}
       <path d={torso} fill={jacket} />
       <g clipPath={`url(#${cid}-torso)`}>
@@ -240,10 +431,49 @@ export const Man: React.FC<{
           <rect x={-120} y={hipY - 10} width={240} height={30} fill={dJ} opacity={0.6} />
           <path d={`M${-50 + lean},${shY + 2} Q${lean},${shY + 40} ${50 + lean},${shY + 2}`} stroke={dJ} strokeWidth={10} fill="none" />
         </g>}
+        {st.topKind === "varsity" && <g>
+          <path d={`M${-42 + lean},${shY - 14} L${-36 + lean},${hipY + 10} L${36 + lean},${hipY + 10} L${42 + lean},${shY - 14}Z`} fill="#121216" />
+          <path d={`M${-30 + lean},${shY - 10} Q${lean},${shY + 22} ${30 + lean},${shY - 10}`} stroke="#2c2c32" strokeWidth={7} fill="none" />
+          {[-1, 1].map((sd) => <path key={sd} d={`M${sd * 42 + lean},${shY - 14} L${sd * 36 + lean},${hipY + 10}`} stroke={dJ} strokeWidth={5} opacity={0.6} />)}
+          {[0, 1, 2, 3].map((i) => <g key={i}><circle cx={-48 + lean} cy={shY + 50 + i * 66} r={7} fill="#d8d2c4" stroke="#8a8478" strokeWidth={2} /><circle cx={-49 + lean} cy={shY + 48 + i * 66} r={2.5} fill="#fff" /></g>)}
+          {[-1, 1].map((sd) => <g key={sd}>
+            <path d={`M${sd * 92 + lean},${shY - 4} Q${sd * 52 + lean},${shY - 30} ${sd * 44 + lean},${shY + 40}`} stroke="#18181c" strokeWidth={18} fill="none" />
+            <path d={`M${sd * 90 + lean},${shY + 4} Q${sd * 58 + lean},${shY - 18} ${sd * 52 + lean},${shY + 40}`} stroke="#e8e2d4" strokeWidth={3} fill="none" opacity={0.8} />
+          </g>)}
+          <text x={-128 + lean} y={hipY - 60} fontFamily="Playfair" fontStyle="italic" fontWeight="bold" fontSize={50} fill="#18181c" transform={`rotate(-14 ${-128 + lean} ${hipY - 60})`}>club</text>
+          <text x={46 + lean} y={hipY - 74} fontFamily="Playfair" fontStyle="italic" fontWeight="bold" fontSize={48} fill="#18181c" transform={`rotate(-12 ${46 + lean} ${hipY - 74})`}>Ltd</text>
+          <ellipse cx={74 + lean} cy={shY + 74} rx={30} ry={17} fill="#18181c" stroke="#d8d0c0" strokeWidth={2.5} />
+          <text x={74 + lean} y={shY + 80} textAnchor="middle" fontFamily="Anton" fontSize={15} fill="#f4efe4">CLUB</text>
+          <rect x={-150} y={hipY - 18} width={300} height={28} fill="#18181c" />
+          {[0, 1].map((i) => <rect key={i} x={-150} y={hipY - 12 + i * 10} width={300} height={3} fill="#e8e2d4" opacity={0.7} />)}
+          {/* stoffolder */}
+          <path d={`M${-90 + lean},${shY + 120} q30,40 10,90 M${92 + lean},${shY + 140} q-24,30 -6,80`} stroke={dJ} strokeWidth={4} fill="none" opacity={0.25} />
+        </g>}
+        {st.topKind === "longsleeve" && <g>
+          <path d={`M${-36 + lean},${shY - 12} Q${lean},${shY + 26} ${36 + lean},${shY - 12}`} stroke={hexMix(st.top, -0.2)} strokeWidth={9} fill="none" />
+          <path d={`M${-34 + lean},${shY - 14} Q${lean},${shY + 18} ${34 + lean},${shY - 14} Q${lean},${shY + 8} ${-34 + lean},${shY - 14}Z`} fill={skin} />
+          {[-1, 1].map((sd) => <path key={sd} d={`M${sd * 84 + lean},${shY + 130} Q${sd * 40 + lean},${shY + 150} ${sd * 6 + lean},${shY + 112}`} stroke={dJ} strokeWidth={4} fill="none" opacity={0.12} />)}
+          <path d={`M${lean},${shY + 150} L${lean},${hipY - 30} M${-40 + lean},${shY + 230} q40,10 80,0 M${-36 + lean},${shY + 280} q36,8 72,0`} stroke={dJ} strokeWidth={3} fill="none" opacity={0.07} />
+          <circle cx={62 + lean} cy={shY + 66} r={10} fill="none" stroke={dJ} strokeWidth={2.5} opacity={0.5} />
+          <path d={`M${56 + lean},${shY + 66} l6,-6 l6,6 l-6,6Z`} fill={dJ} opacity={0.45} />
+          <rect x={-150} y={hipY - 12} width={300} height={22} fill={dJ} opacity={0.2} />
+        </g>}
+        {st.chain === "tag" && <g>
+          <path d={`M${-34 + lean},${shY - 8} Q${lean},${shY + 120} ${34 + lean},${shY - 8}`} stroke="url(#gGold)" strokeWidth={5} fill="none" strokeDasharray="5 2" />
+          <rect x={lean - 9} y={shY + 56} width={18} height={34} rx={3} fill="url(#gGold)" stroke="#8a6a20" strokeWidth={1.5} />
+          <rect x={lean - 4} y={shY + 62} width={4} height={20} fill="#fff6d8" opacity={0.7} />
+        </g>}
+        {st.chain === "coin" && <g>
+          <path d={`M${-30 + lean},${shY - 10} Q${lean},${shY + 160} ${30 + lean},${shY - 10}`} stroke="url(#gGold)" strokeWidth={4} fill="none" strokeDasharray="4 2" />
+          <circle cx={lean} cy={shY + 92} r={15} fill="url(#gGold)" stroke="#8a6a20" strokeWidth={2} />
+          <circle cx={lean} cy={shY + 92} r={9} fill="none" stroke="#8a6a20" strokeWidth={1.5} />
+          <circle cx={lean - 5} cy={shY + 87} r={3} fill="#fff6d8" opacity={0.8} />
+        </g>}
         {st.topKind === "tee" && <g>
           <path d={`M${-34 + lean},${shY - 10} Q${lean},${shY + 24} ${34 + lean},${shY - 10}`} stroke={dJ} strokeWidth={8} fill="none" />
           {st.print && <text x={lean} y={shY + 140} textAnchor="middle" fontFamily="Anton" fontSize={44} fill="#f4f1ea" opacity={0.9}>{st.print}</text>}
-          <path d={`M${-30 + lean},${shY - 8} Q${lean},${shY + 70} ${30 + lean},${shY - 8}`} stroke="url(#gGold)" strokeWidth={7} fill="none" strokeDasharray="7 3" />
+          {!st.hair && <path d={`M${-30 + lean},${shY - 8} Q${lean},${shY + 70} ${30 + lean},${shY - 8}`} stroke="url(#gGold)" strokeWidth={7} fill="none" strokeDasharray="7 3" />}
+          {st.hair && <path d={`M${-80 + lean},${shY + 60} q20,60 0,140 M${82 + lean},${shY + 70} q-18,50 0,120`} stroke={dJ} strokeWidth={4} fill="none" opacity={0.5} />}
         </g>}
         {glow > 0 && <g>
           <circle cx={lean - 26} cy={shY + 110} r={160} fill="url(#rRed)" opacity={glow} />
@@ -253,6 +483,11 @@ export const Man: React.FC<{
         <rect x={-140} y={shY - 40} width={280} height={hipY - shY + 80} fill="url(#gShadeR)" />
       </g>
       <path d={torso} fill="none" stroke={rim} strokeWidth={4} opacity={0.35} transform="translate(-3,0)" />
+      {st.hair ? (
+        <g transform={`translate(${hx},${hy})`}>
+          <DetailHead st={st} cid={cid} smile={smile} squint={squint} look={look} blink={(t * 0.37) % 1 < 0.025 ? 1 : 0} turn={turn} />
+        </g>
+      ) : (<g>
       {/* hoved */}
       <ellipse cx={hx - 55} cy={hy - 4} rx={11} ry={20} fill={dSkin} />
       <ellipse cx={hx + 55} cy={hy - 4} rx={11} ry={20} fill={dSkin} />
@@ -290,13 +525,14 @@ export const Man: React.FC<{
       {/* mund */}
       <path d={`M${fx - 18},${hy + 38 - smile * 4} Q${fx},${hy + 40 + smile * 8} ${fx + 18},${hy + 38 - smile * 4}`} stroke="#3a1610" strokeWidth={4} fill={smile > 0.5 ? "#f2ede4" : "none"} />
       <path d={`M${fx - 12},${hy + 44 + smile * 3} Q${fx},${hy + 50 + smile * 4} ${fx + 12},${hy + 44 + smile * 3}`} stroke="#6a3426" strokeWidth={4} fill="none" opacity={0.7} />
+      </g>)}
       {/* højre arm foran */}
-      <Limb a={shR} b={elR} c={hR} r={[34, 29, 24]} fill={jacket} shade={dJ} light={lJ} />
-      <path d={capsule(elR, hR, 6, 5)} fill={lJ} opacity={0.25} transform="translate(-10,0)" />
+      <Arm st={st} a={shR} b={elR} c={hR} />
+      {st.topKind !== "tee" && <path d={capsule(elR, hR, 6, 5)} fill={lJ} opacity={0.25} transform="translate(-10,0)" />}
       <Hand p={hR} skin={skin} r={pose === "stop" ? 30 : 21} open={pose === "stop" || pose === "offer"} rot={pose === "stop" ? -8 : 0} />
       {holdR && <g transform={`translate(${hR[0]},${hR[1]})`}>{holdR}</g>}
       {/* ur på håndled */}
-      <rect x={hL[0] - 14} y={hL[1] - 34} width={28} height={10} rx={3} fill="url(#gGold)" />
+      {!st.hair && <rect x={hL[0] - 14} y={hL[1] - 34} width={28} height={10} rx={3} fill="url(#gGold)" />}
     </g>
   );
 };
