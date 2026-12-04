@@ -1,0 +1,28 @@
+# ord tid (sangtid). * = nøgleord, {stil} i starten, / = ny bid
+{temp}21 16.0|år, 16.3|*drengesind 16.5
+{burn}Brænder 17.45|*benzin 18.1|af 18.45|/|på 18.58|*H.C. 18.7|*Andersens 19.15|*Boulevard 20.15
+{default}En 20.88|pige 20.95|spørger 21.1|om 21.45|et 21.6|*lift, 21.8|/|hey, 21.97|det 22.07|er 22.22|*cool 22.62|med 22.8|mig 22.95
+{default}Vi 23.1|har 23.2|*sædet 23.35|*tilbage 23.6
+{window}*Vinduet 24.15|*ned 24.65
+{volume}*Volumen 25.05|*op 25.62
+{breeze}Sommerluften 25.9|ind 26.9
+{heart}Mig 27.15|og 27.35|*hende 27.5
+{default}Vi 28.0|har 28.15|det 28.3|*godt 28.55
+{glitter}Huden 29.0|*glinser 29.45
+{heat}Damn, 29.85|det 30.1|er 30.25|*hot 30.55
+{default}Vi 30.85|kører 31.0|ud 31.3|mod 31.45|*Bellevue 31.85
+{sun}Og 32.45|*solnedgangen, 32.7|/|sikke 33.55|et 33.85|*syn 34.0
+{echo}Og 34.3|jeg 34.4|har 34.5|følt 34.7|det 34.9|før, 35.05|*deja-vu 35.5
+{default}Da 36.0|hun 36.1|*smiler 36.25|og 36.5|spørger, 36.65|/|om 36.95|vi 37.05|ikke 37.15|skal 37.25|tage 37.35|*tilbage 37.55|til 37.9|*byen 38.05
+{fog}Og 38.45|ruderne 38.6|*dugger 39.05
+{default}På 39.6|grund 39.75|af 39.9|de 40.0|*ting, 40.2|/|hun 40.6|gør 40.75|ved 41.0|mig, 41.2|/|når 42.0|vi 42.15|*cruiser 42.3
+{neon}Alting 42.45|er 42.75|*smukt 42.9|nu, 43.15|ik' 43.45|også? 43.65
+{shout}Jeg 44.3|må 44.4|*skrige 44.55|nu, 44.85|/|natten 44.95|er 45.2|*vores 45.35
+{zoom}Lad 45.75|mig 45.85|se 45.95|dig 46.05|gå 46.2|*frem 46.5|og 46.68|*tilbage 46.75
+{sway}Fra 47.75|*side 47.97|til 48.34|*side 48.63
+{bounce}Lad 49.44|mig 49.55|se 49.65|dig 49.82|gå 49.92|*op 50.16|og 50.31|*ned 50.54
+{default}Kom 51.52|nu, 51.82|bliv 52.28|*ved 52.54
+{drip}Lad 53.12|mig 53.25|se 53.4|lidt 53.67|*sved 53.94|/|på 54.39|din 54.7|*krop 55.04
+{stop}Baby, 55.4|lad 56.05|være 56.32|at 56.89|*stop 57.12
+{thermo}*Temperaturen 57.6|*stiger 58.5
+{hot}For 59.0|vi' 59.22|*hot, 59.44|*hot, 59.68|*hot, 60.16|*hot, 60.66|*hot 61.1
