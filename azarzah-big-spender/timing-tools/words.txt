@@ -1,0 +1,44 @@
+~Azarzooo#azar 12.70
+Big#bigA 13.40|*spender#spA 13.70
+Money 14.45|i 14.60|en 14.66|*blender#blA 14.95
+De 15.20|prøver 15.32|*defend#defA 15.62|ham 15.92
+~pretender 16.02|*surrender#surA 16.40
+~Ah 16.85
+Money#monA 17.15|on 17.42|the 17.60|*sender#sendA 17.95
+Call#callA 18.35|me 18.43|big 18.51|*spender#sp2A 18.72
+Prøver 18.95|læs 19.18|min 19.28|*agenda#agA 19.55
+rotere#rotA 19.92|som 20.00|en 20.08|*blender#bl2A 20.35
+Jeg 20.62|lagde 20.82|*standard#stdA 21.22
+og 21.45|ting 21.52|tog 21.66|*fart#fartA 21.80
+Stil 22.25|er 22.45|*normal#normA 22.70
+ik 22.92|noget 23.12|*standard#std2A 23.60
+Grind#grindA 23.86|er 24.00|*brutal#brutA 24.25
+og 24.72|vi 24.84|holder 25.02|det 25.18|*lokalt#lokA 25.45
+Plan 25.78|er 25.98|*genial#genA 26.30
+execution#exeA 26.65|*optimal#optA 26.98
+Big#bigB 27.30|*spender#spB 27.55
+Money 28.15|i 28.30|en 28.36|*blender#blB 28.65
+De 28.90|prøver 29.02|*defend#defB 29.32|ham 29.62
+~pretender 29.72|*surrender#surB 30.10
+~Ah 30.55
+Money#monB 30.85|on 31.12|the 31.30|*sender#sendB 31.65
+Call#callB 32.05|me 32.13|big 32.21|*spender#sp2B 32.42
+Prøver 32.65|læs 32.88|min 32.98|*agenda#agB 33.25
+rotere#rotB 33.62|som 33.70|en 33.78|*blender#bl2B 34.05
+Jeg 34.32|lagde 34.52|*standard#stdB 34.92
+og 35.15|ting 35.22|tog 35.36|*fart#fartB 35.50
+Stil 35.95|er 36.15|*normal#normB 36.40
+ik 36.62|noget 36.82|*standard#std2B 37.30
+Grind#grindB 37.56|er 37.70|*brutal#brutB 37.95
+og 38.42|vi 38.54|holder 38.72|det 38.88|*lokalt#lokB 39.15
+Plan 39.48|er 39.68|*genial#genB 40.00
+execution#exeB 40.35|*optimal#optB 40.75
+Snakker#snak1 41.35|til 41.45|mig 41.55|som 41.75|de 41.85|*kend'mig#kend 42.35
+Snakker#snak2 42.85|til 43.15|mig 43.25|~ja 43.50|bar' 43.70|*vend#vend 44.05|dig 44.15
+*Monumentalt#mon1 44.50
+rammer 45.25|*globalt#glob1 45.55
+Se 46.05|mig 46.15|stack#stack 46.45|para 46.70|op 47.00|*horisontalt#hor 47.30
+*Monumentalt#mon2 48.00
+rammer 48.70|*globalt#glob2 49.05
+Se 49.55|mig 49.70|*destroy#destroy 50.05|dem 50.25|i 50.45|*Rom#rom 50.75
+*kolossalt#kolo 51.00
