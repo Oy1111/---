@@ -3,12 +3,12 @@
 <style>html,body{margin:0;background:#111}canvas{display:block;width:auto;height:100vh;margin:0 auto}</style></head>
 <body><canvas id="c"></canvas>
 <script src="engine.js"></script>
+<script src="kit-papercut.js"></script>
 <script>
-/* Branco – Mellem Finga Muzik Cypher #3.5 (lyric-advanced-video, retro graphic-novel)
-   Koncept: "DØRENE" – hele historien er en række døre. Den forkerte dør (2.TV) står åben,
-   og videoen slutter på samme dør, som den starter med (TikTok-loop).                    */
+/* Branco – Mellem Finga Muzik Cypher #3.5 · v2 (papirklip + stop-motion, scene for scene som referencen)
+   "Han var 10, da han gik ind ad den forkerte dør."                                                   */
 TOTAL = 48.2;
-TXT.y = 230;
+TXT.y = 175;
 
 CHUNKS = [
  { w: [['YEAH', .6], ["LA'", .8], ['MIG', .9], ['LIGE', 1.0], ['SNAKKE', 1.1], ['~fra', 1.3], '/', ['*HJERTET', 1.4]] },
@@ -21,7 +21,7 @@ CHUNKS = [
  { w: [['~så', 8.2], ['MIN', 8.3], ['FÆTTER', 8.5], '/', ["^HAK'", 8.8], ['^EN', 9.0], ['*PLADE', 9.1]] },
  { w: [['~på', 9.4], '/', ['^KØKKENBORDET', 9.5]] },
  { w: [['HAN', 10.2], ['SAGDE', 10.5], '/', ["^HVA'", 10.7], ['^LAVER', 10.8], ['^DU?', 10.9]], end: 11.22 },
- { w: [['LÆR', 11.3], ['~at', 11.6], ["BANK'", 11.8], ['~på', 12.0], '/', ['^MIN', 12.2], ['*DØR', 12.3]], end: 12.7 },
+ { w: [['LÆR', 11.3], ['~at', 11.6], ["BANK'", 11.8], ['~på', 12.0], '/', ['!MIN', 12.2], ['!*DØR', 12.3]], end: 12.7 },
  { w: [['~men', 12.8], ['~den', 13.1], ['VAR', 13.2], '/', ['*ÅBEN', 13.3], '/', ['FÆTTER', 13.6]] },
  { w: [["HVA'", 14.1], ["SKU'", 14.2], ['JEG', 14.35], '/', ['^GØRE?', 14.45]] },
  { w: [['HAN', 14.8], ['SAGDE', 15.0], '/', ['*F*CK', 15.3], ['^DET', 15.5]] },
@@ -35,7 +35,7 @@ CHUNKS = [
  { w: [['HVORDAN', 22.9], ['MAN', 23.0], '/', ["IKK'", 23.2], ['BEHØVES', 23.4], ['~et', 23.7], '/', ["*ARBEJD'", 23.8]], end: 24.2 },
  { w: [['~for', 24.2], ['~at', 24.4], ['FÅ', 24.55], ['FAT', 24.65], ['~i', 24.75], ['~en', 24.85], '/', ['*MERCEDES', 24.9]], end: 25.28 },
  { w: [['~så', 25.3], ['JEG', 25.6], ['LOD', 25.7], '/', ['^SKOLETASKEN', 25.8], ['^STÅ', 26.3]], end: 26.72 },
- { w: [['GIK', 26.8], ['~i', 27.0], '/', ['^SVING', 27.1]] },
+ { w: [['GIK', 26.8], ['~i', 27.0], '/', ['!SVING', 27.1]] },
  { w: [['~og', 27.3], ["JAGTED'", 27.5], '/', ['*DRØMME', 27.6]], end: 27.98 },
  { w: [['!*14', 28.0], '/', ['^ÅR', 28.6], ['^GAMMEL', 28.9]] },
  { w: [['~med', 29.4], '/', ['!42', 29.5], '/', ['*LAPPER', 29.9]] },
@@ -53,567 +53,435 @@ CHUNKS = [
  { w: [['~det', 42.5], '/', ['^FORSTOD', 42.6], '/', ['DE', 43.0], ['NU', 43.1]] },
  { w: [['!F*CK!', 43.5]], end: 44.72 }
 ];
+const KICKS = [1.4, 2.5, 3.5, 5.9, 6.9, 9.1, 12.3, 13.3, 15.3, 17.0, 18.95, 22.2, 23.8, 24.9, 27.6, 28.0, 29.5, 30.55, 31.8, 32.9, 34.3, 35.7, 37.4, 43.5];
+FLASH = [[2.5, '#ff5a4a', .2, .25], [6.9, '#ffffff', .25, .25], [17.3, '#ffffff', .2, .2], [24.9, '#fff2d0', .3, .3], [37.4, '#ff3b2b', .25, .3], [43.5, '#ffffff', .4, .3]];
+const bgc = (g, c) => { g.fillStyle = c; g.fillRect(-60, -60, W + 120, H + 120); };
+const darkStripes = (g, a = '#1f1d1c', b = '#151413', sw = 46) => { bgc(g, a); g.fillStyle = b; for (let x = 0; x < W; x += sw * 2) g.fillRect(x, -60, sw * .55, H + 120); };
+const greyWall = (g, c = '#8f8b85') => { bgc(g, c); g.fillStyle = 'rgba(0,0,0,.05)'; for (let i = 0; i < 400; i++) g.fillRect(hash(i) * W, hash(i + 1) * H, 2 + hash(i + 2) * 40, 2); };
+// genvej: et udklip ved (x,y) skaleret s, roteret r, evt. spejlet (fx:-1)
+const piece = (g, id, x, y, s, fn, o = {}) => cut(g, id, g2 => { g2.translate(x, y); if (o.r) g2.rotate(o.r); g2.scale(s * (o.fx || 1), s); fn(g2); }, o);
 
-/* beats (hørt i lyden ~ 0,6 s/takt-slag i verset) – bruges til zoom-pulser */
-const KICKS = [1.4, 2.5, 3.5, 5.7, 6.9, 9.1, 12.3, 13.3, 15.3, 17.0, 18.95, 22.2, 23.8, 24.9, 27.6, 28.0, 29.5, 30.55, 31.8, 32.9, 34.3, 35.7, 37.4, 43.5];
-FLASH = [[2.5, '#ff5a4a', .25, .25], [6.9, '#ff3b2b', .35, .35], [17.0, '#ffffff', .25, .2], [24.9, '#fff2d0', .35, .3], [28.0, '#ff4a3a', .2, .3], [37.4, '#ff3b2b', .3, .3], [43.5, '#ffffff', .45, .3]];
-const kick = t => pulses(t, KICKS, .3);
-const bgc = (g, c) => { g.fillStyle = c; g.fillRect(-50, -50, W + 100, H + 100); };
-
-/* ---------- ekstra figurer til denne video ---------- */
-function runner(g, x, y, s, ph, o = {}) { // løbende dreng fra siden, (x,y) = fødder
-  g.save(); g.translate(x, y); g.scale(s, s);
-  castShadow(g, 0, 0, 120, 16, .4);
-  const a = Math.sin(ph * 6.283), b = Math.cos(ph * 6.283);
-  const leg = (k, sw) => { g.save(); g.translate(0, -300); g.rotate(sw * .7); g.fillStyle = o.pants || P.g2; rr(g, -24, 0, 48, 160, 20); g.fill(); g.translate(0, 150); g.rotate(Math.max(0, -sw) * 1.2 + .1); rr(g, -22, 0, 44, 150, 18); g.fill(); g.fillStyle = P.paper; rr(g, -26, 136, 80, 30, 12); g.fill(); g.restore(); };
-  leg(0, -a);
-  const arm = (sw) => { g.save(); g.translate(0, -520); g.rotate(sw * .9); g.fillStyle = o.hoodie || P.red; rr(g, -22, 0, 44, 130, 20); g.fill(); g.translate(0, 120); g.rotate(-1.2); rr(g, -20, 0, 40, 110, 18); g.fill(); g.fillStyle = P.skin; g.beginPath(); g.arc(0, 120, 22, 0, 7); g.fill(); g.restore(); };
-  arm(a);
-  g.fillStyle = o.hoodie || P.red; g.save(); g.translate(0, -300); g.rotate(.18); rr(g, -70, -260, 140, 270, 40); g.fill(); g.fillStyle = 'rgba(0,0,0,.15)'; g.fillRect(-70, -20, 140, 24); g.restore();
-  leg(1, a); arm(-a);
-  profile(g, 40, -640 + Math.abs(b) * -10, .45, 1, { beanie: !o.cap, cap: o.cap, capCol: P.cream, body: 'transparent' });
-  g.restore();
+/* ================= SCENER ================= */
+/* 1 · Hjerte-døren med øjet i nøglehullet */
+function heartDoor(g, cx, cy, r, t, id = 10) {
+  cut(g, id, g2 => {
+    heartPath(g2, cx, cy, r); g2.fillStyle = C2.red; g2.fill();
+    g2.lineWidth = r * .012; g2.strokeStyle = 'rgba(0,0,0,.25)'; heartPath(g2, cx, cy + r * .02, r * .93); g2.stroke();
+    g2.fillStyle = '#b52427'; rr(g2, cx - r * .5, cy - r * .55, r, r * 1.05, r * .2); g2.fill(); g2.strokeStyle = 'rgba(0,0,0,.22)'; g2.lineWidth = r * .02; g2.stroke();
+    g2.fillStyle = 'rgba(255,255,255,.08)'; rr(g2, cx - r * .46, cy - r * .52, r * .92, r * .08, r * .04); g2.fill();
+    [[-.38, -.42], [.38, -.42], [-.38, .38], [.38, .38]].forEach(([a, b]) => { g2.fillStyle = '#8e1c1d'; g2.beginPath(); g2.arc(cx + a * r, cy + b * r, r * .03, 0, 7); g2.fill(); g2.strokeStyle = '#5a1213'; g2.lineWidth = r * .008; g2.beginPath(); g2.moveTo(cx + a * r - r * .02, cy + b * r); g2.lineTo(cx + a * r + r * .02, cy + b * r); g2.stroke(); });
+    const kr = r * .2; g2.save(); g2.beginPath(); g2.arc(cx, cy - r * .12, kr, 0, 7); g2.moveTo(cx - kr * .6, cy - r * .05); g2.lineTo(cx + kr * .6, cy - r * .05); g2.lineTo(cx + kr * .95, cy + r * .42); g2.lineTo(cx - kr * .95, cy + r * .42); g2.closePath(); g2.clip();
+    g2.fillStyle = C2.skin; g2.fillRect(cx - r, cy - r, 2 * r, 2 * r); g2.fillStyle = C2.skinS; g2.fillRect(cx, cy - r, r, 2 * r);
+    const bl = (t > .35 && t < .5) ? 1 : 0;
+    if (bl) { g2.strokeStyle = C2.skinD; g2.lineWidth = r * .012; g2.beginPath(); g2.arc(cx, cy - r * .16, kr * .7, .3, 2.84); g2.stroke(); }
+    else { const lx = Math.sin(t * 3) * kr * .1; g2.fillStyle = '#f7f3ea'; g2.beginPath(); g2.ellipse(cx, cy - r * .12, kr * .78, kr * .5, 0, 0, 7); g2.fill(); g2.fillStyle = '#6a4430'; g2.beginPath(); g2.arc(cx + lx, cy - r * .12, kr * .36, 0, 7); g2.fill(); g2.fillStyle = '#1a1210'; g2.beginPath(); g2.arc(cx + lx, cy - r * .12, kr * .17, 0, 7); g2.fill(); g2.fillStyle = '#fff'; g2.beginPath(); g2.arc(cx - kr * .12, cy - r * .16, kr * .08, 0, 7); g2.fill(); g2.strokeStyle = '#2a1a14'; g2.lineWidth = r * .01; g2.beginPath(); g2.ellipse(cx, cy - r * .12, kr * .78, kr * .5, 0, 3.4, 6.0); g2.stroke(); }
+    g2.restore();
+  }, { ew: 3 });
 }
-function carFront(g, x, y, s, on = 1, sweep = -1) { // generisk sedan forfra, ingen logo
-  g.save(); g.translate(x, y); g.scale(s, s);
-  castShadow(g, 0, 10, 520, 40, .6);
-  g.fillStyle = '#121111'; g.beginPath(); g.moveTo(-480, 0); g.lineTo(-470, -180); g.quadraticCurveTo(-440, -250, -330, -270); g.lineTo(-250, -420); g.quadraticCurveTo(0, -460, 250, -420); g.lineTo(330, -270); g.quadraticCurveTo(440, -250, 470, -180); g.lineTo(480, 0); g.closePath(); g.fill();
-  g.fillStyle = P.g2; g.beginPath(); g.moveTo(-230, -400); g.quadraticCurveTo(0, -432, 230, -400); g.lineTo(300, -280); g.lineTo(-300, -280); g.closePath(); g.fill();
-  g.fillStyle = 'rgba(255,255,255,.12)'; g.beginPath(); g.moveTo(-200, -396); g.lineTo(-120, -404); g.lineTo(-220, -284); g.lineTo(-290, -284); g.fill();
-  // kofanger/grill
-  g.fillStyle = P.ink; rr(g, -170, -200, 340, 120, 20); g.fill(); g.strokeStyle = P.g3; g.lineWidth = 6; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(-160, -180 + i * 28); g.lineTo(160, -180 + i * 28); g.stroke(); }
-  g.fillStyle = P.g4; g.beginPath(); g.arc(0, -140, 24, 0, 7); g.fill(); g.fillStyle = P.ink; g.beginPath(); g.arc(0, -140, 16, 0, 7); g.fill();
-  rr(g, -90, -60, 180, 36, 6); g.fillStyle = P.paper; g.fill(); g.fillStyle = P.ink; g.font = '28px Osw'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('B · MFM 35', 0, -41);
-  // forlygter
-  [-1, 1].forEach(k => { g.fillStyle = on > 0 ? `rgba(255,246,222,${.3 + .7 * on})` : P.g2; g.beginPath(); g.moveTo(k * 200, -230); g.lineTo(k * 420, -250); g.lineTo(k * 440, -190); g.lineTo(k * 210, -180); g.closePath(); g.fill();
-    if (on > 0) { g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = rg(g, k * 320, -215, 0, 380, [[0, `rgba(255,244,214,${.85 * on})`], [1, 'rgba(255,244,214,0)']]); g.fillRect(k * 320 - 400, -620, 800, 800); g.restore(); } });
-  [-1, 1].forEach(k => { g.fillStyle = P.ink; rr(g, k * 380 - 50, -20, 100, 70, 14); g.fill(); });
-  if (sweep >= 0 && sweep <= 1) { g.save(); g.beginPath(); g.moveTo(-480, 0); g.lineTo(-470, -180); g.quadraticCurveTo(-440, -250, -330, -270); g.lineTo(-250, -420); g.quadraticCurveTo(0, -460, 250, -420); g.lineTo(330, -270); g.quadraticCurveTo(440, -250, 470, -180); g.lineTo(480, 0); g.clip(); g.globalCompositeOperation = 'screen'; const sx = lerp(-700, 700, sweep); g.fillStyle = lg(g, sx - 120, 0, sx + 120, 0, [[0, 'rgba(255,255,255,0)'], [.5, 'rgba(255,255,255,.55)'], [1, 'rgba(255,255,255,0)']]); g.fillRect(-700, -500, 1400, 600); g.restore(); }
-  g.restore();
+const S_heart = { t: 0, tc: 'light', draw(g, t) {
+  bgc(g, '#2a2827'); g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 6; for (let i = 0; i < 7; i++) { g.beginPath(); g.moveTo(-100, 300 + i * 260); g.lineTo(1200, 200 + i * 300); g.stroke(); }
+  [[30, 330], [30, 1150]].forEach(([x, y], i) => cut(g, 20 + i, g2 => { g2.fillStyle = '#0e0d0d'; g2.beginPath(); g2.ellipse(x, y, 90, 34, 0, 0, 7); g2.fill(); g2.fillStyle = '#d8d2c4'; g2.beginPath(); g2.arc(x - 20, y, 10, 0, 7); g2.fill(); }, { ew: 0 }));
+  const z = 1 + t * .05; g.translate(540, 960); g.scale(z, z); g.translate(-540, -960);
+  heartDoor(g, 540, 900, 620, t);
+} };
+/* 2 · Kunstneren foran den hvide flise-bue */
+const PIN = [731, 1355];
+function artistStage(g, t, heartK) {
+  bgc(g, '#222020');
+  cut(g, 30, g2 => { g2.beginPath(); g2.moveTo(120, 2000); g2.lineTo(120, 520); g2.arc(540, 520, 420, Math.PI, 0); g2.lineTo(960, 2000); g2.closePath(); g2.fillStyle = '#dcd8cf'; g2.fill(); g2.save(); g2.clip(); g2.strokeStyle = 'rgba(0,0,0,.1)'; g2.lineWidth = 4; for (let r = 0; r < 40; r++) { const y = 140 + r * 52; g2.beginPath(); g2.moveTo(100, y); g2.lineTo(1000, y); g2.stroke(); for (let x = 120 + (r % 2) * 70; x < 1000; x += 140) { g2.beginPath(); g2.moveTo(x, y); g2.lineTo(x, y + 52); g2.stroke(); } } g2.fillStyle = 'rgba(0,0,0,.18)'; g2.fillRect(860, 0, 120, 2000); g2.restore(); }, { ew: 0, sh: [30, 0, 0, .6] });
+  cut(g, 31, g2 => { g2.strokeStyle = '#efeae0'; g2.lineWidth = 6; g2.strokeRect(160, 980, 90, 90); g2.fillStyle = '#efeae0'; g2.font = '70px Osw'; g2.fillText('P', 182, 1052); }, { ew: 0, sh: false });
+  cut(g, 33, g2 => { g2.fillStyle = '#121111'; g2.beginPath(); g2.ellipse(700, 820, 130, 160, 0, 0, 7); g2.fill(); g2.beginPath(); g2.moveTo(440, 2000); g2.lineTo(470, 1000); g2.quadraticCurveTo(700, 900, 930, 1000); g2.lineTo(960, 2000); g2.fill(); }, { ew: 0, sh: false });
+  piece(g, 34, 540, 1180, .95, g2 => artist2(g2, { heart: heartK, mouth: (t > .6 && t < 3.3) ? Math.abs(Math.sin(t * 19)) : 0 }), { ew: 3 });
 }
-function train(g, x, p) { // rødt nærtog fra siden (forgrunds-wipe)
-  g.save(); const y0 = 260, h = 1500, L = W * 1.4;
-  g.fillStyle = P.red; rr(g, x, y0, L, h, 60); g.fill();
-  g.fillStyle = P.redD; g.fillRect(x, y0 + h * .78, L, 40); g.fillStyle = P.paper; g.fillRect(x, y0 + h * .72, L, 26);
-  for (let i = 0; i < 4; i++) { g.fillStyle = P.ink; rr(g, x + 120 + i * 360, y0 + 200, 260, 560, 30); g.fill(); g.fillStyle = 'rgba(255,255,255,.08)'; g.fillRect(x + 140 + i * 360, y0 + 220, 50, 500); }
-  g.fillStyle = P.paper; g.font = '120px Anton'; g.textAlign = 'left'; g.fillText('NÆRTOG', x + 130, y0 + 1000);
-  g.fillStyle = P.ink; g.fillRect(x, y0 + h, L, 30);
-  g.restore();
-}
-function rider(g, x, y, s, ph, o = {}) { // dreng på cykel fra siden
-  g.save(); g.translate(x, y); g.scale(s, s);
-  bike(g, 0, 0, 1, ph * 6.283, o.bike || P.red);
-  const a = ph * 6.283; const px = Math.cos(a) * 34, py = Math.sin(a) * 34;
-  g.fillStyle = P.g2; g.lineCap = 'round'; g.strokeStyle = P.g2; g.lineWidth = 38;
-  g.beginPath(); g.moveTo(-40, -200); g.lineTo(-10 + px * .5, -130 + py * .3); g.lineTo(-20 + px, -70 + py); g.stroke();
-  g.fillStyle = o.hoodie || P.ink; g.save(); g.translate(-40, -200); g.rotate(.35); rr(g, -50, -230, 100, 240, 40); g.fill(); g.restore();
-  g.strokeStyle = o.hoodie || P.ink; g.lineWidth = 32; g.beginPath(); g.moveTo(10, -390); g.lineTo(60, -280); g.lineTo(60, -214); g.stroke();
-  g.fillStyle = P.skin; g.beginPath(); g.arc(62, -214, 18, 0, 7); g.fill();
-  profile(g, 40, -470, .42, 1, { cap: true, capCol: P.cream, body: 'transparent' });
-  g.restore();
-}
-function sil(g, x, y, s, kind = 0) { // silhuet-figur (crew), (x,y) = fødder
-  g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = P.ink;
-  if (kind === 1) { // siddende
-    rr(g, -60, -360, 120, 220, 40); g.fill(); rr(g, -60, -170, 170, 50, 24); g.fill(); rr(g, 70, -170, 46, 170, 20); g.fill(); g.beginPath(); g.arc(0, -420, 62, 0, 7); g.fill(); g.beginPath(); g.ellipse(0, -460, 70, 40, 0, 3.14, 6.28); g.fill();
-  } else {
-    rr(g, -70, -560, 140, 290, 46); g.fill(); rr(g, -60, -300, 54, 300, 22); g.fill(); rr(g, 6, -300, 54, 300, 22); g.fill(); rr(g, -96, -540, 40, 240, 20); g.fill(); rr(g, 56, -540, 40, 240, 20); g.fill(); g.beginPath(); g.arc(0, -620, 60, 0, 7); g.fill(); if (kind === 2) { g.beginPath(); g.ellipse(0, -650, 70, 36, 0, 3.14, 6.28); g.fill(); g.fillRect(0, -660, 100, 16); } if (kind === 3) { g.beginPath(); g.moveTo(-80, -600); g.quadraticCurveTo(0, -730, 80, -600); g.lineTo(80, -520); g.lineTo(-80, -520); g.fill(); }
+const S_artist = { t: .95, tc: 'dark', draw(g, t, lt) {
+  const z = 1 + seg(t, .95, 2.95) * .06 + pulse(t, 2.5, .3) * .04; const [sx, sy] = shake(t, pulse(t, 2.5, .3) * 10);
+  g.translate(540 + sx, 1100 + sy); g.scale(z, z); g.translate(-540, -1100);
+  artistStage(g, t, clamp(pulse(t, 1.4, .9) + seg(t, 2.6, 2.95)));
+  const p = seg(t, .95, 1.3); if (p < 1) { const e = eio(p), r = lerp(620, 66, e), x = lerp(540, 720, e), y = lerp(900, 1341, e); heartDoor(g, x, y, r, t, 11); }
+} };
+/* 3 · Koncentriske hjerter (zoom ind i badget) */
+const S_hearts = { t: 2.95, tc: 'light', tr: TR.zoom(.3, PIN[0], PIN[1], { k: 10 }), draw(g, t, lt) {
+  bgc(g, '#141313');
+  const off = (lt * 1.6) % 1;
+  for (let i = 7; i >= 0; i--) { const s = Math.pow(1.55, i + off) * 90; const col = [C2.red, '#8a8680', '#d9d3c6'][(i + 30 - Math.floor(lt * 1.6)) % 3];
+    g.lineWidth = 14; g.strokeStyle = col; heartPath(g, 560, 1050, s); g.stroke(); }
+  cut(g, 40, g2 => { heartPath(g2, 560, 1050, 120 + pulse(t, 3.0, .3) * 30); g2.fillStyle = C2.red; g2.fill(); }, { ew: 3 });
+} };
+/* 4 · ERGH – korridor af døre (Droste) */
+const S_corr = { t: 3.45, tc: 'light', tr: TR.door(.28, C2.red), draw(g, t, lt) {
+  bgc(g, '#111010');
+  const vx = 600, vy = 1060, sp = lt * 1.3 + ei(seg(lt, .9, 1.2)) * 1.2, off = sp % 1;
+  const cols = ['#efeae0', C2.red, '#3a3836', C2.red];
+  for (let i = -1; i <= 10; i++) {
+    const n = i - off, s = Math.pow(.68, n); if (s > 8) continue;
+    const w = 900 * s, h = 1600 * s, x = vx - w / 2, y = vy - h * .55, fw = Math.max(2, 60 * s);
+    const col = cols[((i + Math.floor(sp)) % 4 + 4) % 4];
+    g.fillStyle = '#1a1918'; g.fillRect(x, y, w, h);
+    g.fillStyle = 'rgba(255,255,255,.04)'; g.fillRect(x, y + h * .82, w, h * .18);
+    g.fillStyle = '#2c2a28'; g.beginPath(); g.moveTo(x, y + h * .02); g.lineTo(x - w * .28, y - h * .05); g.lineTo(x - w * .28, y + h * 1.05); g.lineTo(x, y + h); g.closePath(); g.fill();
+    g.fillStyle = '#e8e3d8'; g.beginPath(); g.arc(x - w * .2, y + h * .55, Math.max(2, 34 * s), 0, 7); g.fill();
+    g.fillStyle = col; g.fillRect(x - fw, y - fw, w + fw * 2, fw); g.fillRect(x - fw, y - fw, fw, h + fw); g.fillRect(x + w, y - fw, fw, h + fw);
+    g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(x + w, y - fw, fw * .3, h + fw);
   }
-  g.restore();
-}
-function eyeBig(g, x, y, r, blink = 0, look = 0) { // øje i dørspionen
-  g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.clip();
-  g.fillStyle = P.skinD; g.fillRect(x - r, y - r, 2 * r, 2 * r);
-  g.fillStyle = '#f7f3ea'; g.beginPath(); g.ellipse(x, y, r * .82, r * .5 * (1 - blink) + 1, 0, 0, 7); g.fill();
-  if (blink < .8) { g.save(); g.beginPath(); g.ellipse(x, y, r * .82, r * .5 * (1 - blink), 0, 0, 7); g.clip(); g.fillStyle = '#5a3b26'; g.beginPath(); g.arc(x + look * r * .15, y, r * .34, 0, 7); g.fill(); g.fillStyle = '#2b1b12'; g.beginPath(); g.arc(x + look * r * .15, y, r * .17, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x + look * r * .15 - r * .1, y - r * .1, r * .07, 0, 7); g.fill(); g.restore(); }
-  g.strokeStyle = P.ink; g.lineWidth = r * .05; g.beginPath(); g.ellipse(x, y, r * .82, r * .5 * (1 - blink) + 1, 0, 3.3, 6.12); g.stroke();
-  // linse-genskin
-  g.fillStyle = rg(g, x, y, r * .5, r, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,.6)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r);
-  g.fillStyle = 'rgba(255,255,255,.25)'; g.beginPath(); g.ellipse(x - r * .35, y - r * .4, r * .25, r * .12, -.6, 0, 7); g.fill();
-  g.restore();
-}
-
-/* ---------- SCENER ---------- */
-/* 1: Opgangen på 2. sal – start helt inde i dørspionen, træk ud til kunstneren */
-const PEEP = [826, 905];
-function stairWorld(g, t, heartK) {
-  bgc(g, '#c9c2b2');
-  g.save(); g.beginPath(); g.rect(-200, 1180, 1500, 900); g.fillStyle = '#b3ab99'; g.fill(); g.restore();
-  tiles(g, -200, 1180, 1500, 900, 120, 60, 'rgba(0,0,0,.09)');
-  g.fillStyle = P.redD; g.fillRect(-200, 1170, 1500, 14);
-  g.save(); g.beginPath(); g.rect(-200, -200, 1500, 1370); g.clip(); texture(g, .08); g.restore();
-  g.fillStyle = 'rgba(201,40,43,.85)'; g.font = '520px Anton'; g.textAlign = 'left'; g.fillText('2', 40, 1100);
-  g.fillStyle = P.ink; g.font = '60px Osw'; g.fillText('SAL', 60, 1170);
-  // vægrør
-  g.fillStyle = P.g5; g.fillRect(560, -200, 26, 1400); g.fillStyle = 'rgba(0,0,0,.15)'; g.fillRect(578, -200, 8, 1400);
-  door(g, 680, 640, 290, 860, { col: P.red, plate: '2.TV', slot: true, frame: P.cream });
-  // stor dørspion (messing + linse)
-  g.fillStyle = '#b8913e'; g.beginPath(); g.arc(PEEP[0], PEEP[1], 17, 0, 7); g.fill(); g.fillStyle = '#e0c06a'; g.beginPath(); g.arc(PEEP[0] - 3, PEEP[1] - 3, 13, 0, 7); g.fill();
-  eyeBig(g, PEEP[0], PEEP[1], 10.5, pulse(t, .35, .25) * 1.0 > .5 ? 1 : pulse(t, .35, .25) * 2, Math.sin(t * 2) * .5);
-  // kunstner
-  manFront(g, 400, 1330, .92, { cap: true, capCol: P.cream, chain: true, mic: true, jacket: P.char, heart: heartK, mouth: (Math.sin(t * 22) * .5 + .5) * (t > .6 && t < 3.3 ? .7 : 0) });
-  lamp(g, 540, 120, 1.1, 1100, 1.2, .55);
-}
-const S_stair = { t: 0, tc: 'dark', draw(g, t, lt) {
-  const z = Math.exp(lerp(Math.log(26), Math.log(1.02), eio(seg(t, .45, 1.15))));
-  const fx = lerp(PEEP[0], 540, eio(seg(t, .45, 1.15))), fy = lerp(PEEP[1], 1000, eio(seg(t, .45, 1.15)));
-  const push = 1 + seg(t, 1.2, 3.3) * .08 + kick(t) * .02;
-  const [sx, sy] = shake(t, pulse(t, 2.5, .3) * 14);
-  cam(g, fx, fy, z * push, 540 + sx, 960 + sy);
-  stairWorld(g, t, clamp(pulse(t, 1.4, .9) * 1.2 + seg(t, 2.6, 3.3)));
+  const fr = eo(seg(lt, .85, 1.15));
+  if (fr > 0) { cut(g, 41, g2 => { g2.fillStyle = '#efeae0'; g2.fillRect(vx - 130 * fr, vy - 210 * fr, 260 * fr, 380 * fr); g2.fillStyle = '#111'; g2.fillRect(vx - 112 * fr, vy - 192 * fr, 224 * fr, 344 * fr); g2.fillStyle = '#e8e2d2'; g2.beginPath(); g2.moveTo(vx - 20 * fr, vy - 192 * fr); g2.lineTo(vx + 20 * fr, vy - 192 * fr); g2.lineTo(vx + 80 * fr, vy + 120 * fr); g2.lineTo(vx - 80 * fr, vy + 120 * fr); g2.fill(); }, { ew: 2 }); }
 } };
-const HEART_SCREEN = () => { const z = 1.08; return [540 + (400 + 150 * .92 - 540) * z, 960 + (1330 + 120 * .92 - 1000) * z]; };
-
-/* 2: ERGH – uendelig vindeltrappe set ovenfra (Droste-tunnel) */
-const S_spiral = { t: 3.3, tc: 'light', tr: TR.zoom(.35, ...HEART_SCREEN(), { k: 14, clip: (g, p) => heartPath(g, W / 2, H / 2, lerp(80, 1600, eio(p))) }), draw(g, t, lt) {
-  bgc(g, P.ink);
-  const sp = lt * 1.4 + (lt > 1.2 ? ei(seg(lt, 1.2, 1.4)) * 1.5 : 0);
-  const k = .74, off = sp % 1, rot = lt * .35;
-  g.translate(540, 1060);
-  for (let i = -2; i < 16; i++) {
-    const n = i - off, s = 1400 * Math.pow(k, n); if (s < 6 || s > 9000) continue;
-    g.save(); g.rotate(rot + n * .22);
-    const idx = ((i + Math.floor(sp)) % 3 + 3) % 3;
-    g.fillStyle = idx === 0 ? P.red : idx === 1 ? P.char : P.cream;
-    g.fillRect(-s / 2, -s * .75, s, s * 1.5);
-    // trappetrin (radielle streger)
-    g.strokeStyle = idx === 2 ? 'rgba(0,0,0,.25)' : 'rgba(0,0,0,.35)'; g.lineWidth = Math.max(1, s * .008);
-    for (let j = 0; j < 14; j++) { const a = j / 14 * 6.283; g.beginPath(); g.moveTo(Math.cos(a) * s * .36, Math.sin(a) * s * .52); g.lineTo(Math.cos(a) * s * .5, Math.sin(a) * s * .74); g.stroke(); }
-    // gelænder
-    g.strokeStyle = idx === 2 ? P.ink : P.cream; g.lineWidth = Math.max(1, s * .012); g.strokeRect(-s * .36, -s * .54, s * .72, s * 1.08);
-    g.restore();
+/* 5 · Spotlyset: hånden, knytnæven, pistolen */
+const S_spot = { t: 4.65, tc: 'light', tr: TR.zoom(.3, 600, 1040, { k: 6, s0: .2 }), draw(g, t, lt) {
+  bgc(g, '#121111');
+  const [sx, sy] = shake(t, pulse(t, 6.9, .35) * 12 + pulse(t, 5.9, .25) * 8); g.translate(sx, sy);
+  cut(g, 50, g2 => { g2.fillStyle = '#e6dfcd'; g2.beginPath(); g2.moveTo(440, -40); g2.lineTo(640, -40); g2.lineTo(1010, 1460); g2.lineTo(70, 1460); g2.closePath(); g2.fill(); g2.beginPath(); g2.ellipse(540, 1460, 470, 110, 0, 0, 7); g2.fill(); g2.fillStyle = 'rgba(255,255,255,.35)'; g2.beginPath(); g2.moveTo(500, -40); g2.lineTo(580, -40); g2.lineTo(700, 1460); g2.lineTo(380, 1460); g2.fill(); }, { ew: 0, sh: false });
+  const rise = eo(seg(t, 4.95, 5.6)), fist = t > 5.88;
+  const hx = lerp(380, 430, rise) - (t > 6.85 ? eo(seg(t, 6.85, 7.0)) * 80 : 0), hy = lerp(2300, 1500, rise);
+  piece(g, 51, hx, hy, .95, g2 => hand2(g2, fist ? 'fist' : 'open', { sleeve: 'stripe', armW: 170 }), { r: fist ? .1 : .18, ew: 3 });
+  ticks(g, hx + 10, hy - 110, 150, pulse(t, 5.9, .4), C2.red, 8, 3, 40, 6);
+  const gp = eo(seg(t, 6.82, 7.0));
+  if (gp > 0) {
+    cut(g, 52, g2 => { g2.fillStyle = 'rgba(0,0,0,.85)'; g2.beginPath(); g2.ellipse(680, 1640, 280, 40, -.15, 0, 7); g2.fill(); }, { ew: 0, sh: false });
+    piece(g, 53, lerp(1300, 700, gp), 1450, .62, pistol, { r: -.32, ew: 3, sh: [10, 6, 14, .6] });
+    ticks(g, 700, 1440, 270, pulse(t, 6.9, .5), '#141212', 9, 6, 40, 7); ticks(g, 700, 1440, 290, pulse(t, 7.2, .4), '#141212', 7, 9, 34, 6);
   }
-  // lys i bunden
-  const L = ei(seg(lt, 1.0, 1.4));
-  g.fillStyle = rg(g, 0, 0, 0, 120 + L * 1600, [[0, `rgba(245,238,220,${.4 + L * .6})`], [1, 'rgba(245,238,220,0)']]); g.fillRect(-1200, -1600, 2400, 3200);
 } };
-
-/* 3: Hånden i spotlyset */
-const S_hand = { t: 4.7, tc: 'light', tr: TR.zoomOut(.25, 540, 1000, 3), draw(g, t, lt) {
-  bgc(g, P.ink);
-  const red = pulse(t, 6.9, .6), fl = (t > 6.9 && t < 7.4) ? (Math.sin(t * 90) > .2 ? 1 : .4) : 1;
-  const [sx, sy] = shake(t, pulse(t, 6.9, .4) * 18 + pulse(t, 5.9, .25) * 8);
-  g.translate(sx, sy);
-  spot(g, 540, -40, 1560, 110, 430, fl);
-  if (red > 0) { g.save(); g.globalCompositeOperation = 'multiply'; g.globalAlpha = red; g.fillStyle = P.red; g.fillRect(0, 0, W, H); g.restore(); }
-  // vægrevne på GJORD'
-  cracks(g, 540, 1500, eo(seg(t, 7.2, 7.4)) * .7, P.ink, 5, 7);
-  const rise = eo(seg(t, 4.9, 5.7)), fist = t > 5.9;
-  const hx = 560, hy = lerp(2300, 1380, rise) + Math.sin(t * 3) * 6;
-  // skygge af hånden på gulvet (vokser på GØBBEN)
-  castShadow(g, hx + 40, 1560, 220 + red * 260, 40 + red * 30, .5);
-  hand(g, hx, hy, 1.15, -.05, fist ? 'fist' : 'open', { sleeve: P.red, cuffCol: P.ink });
-  impact(g, hx, hy - 20, 170, pulse(t, 5.9, .35), P.red, 9, 2);
-  impact(g, hx, hy - 20, 200, pulse(t, 6.9, .5), P.red, 12, 5);
+/* 6 · Ti år gammel – drengen kigger frem bag karmen */
+const S_peek = { t: 7.55, tc: 'light', tr: TR.slide(.25, 1), draw(g, t, lt) {
+  darkStripes(g);
+  const z = 1 + lt * .04; g.translate(540, 1100); g.scale(z, z); g.translate(-540, -1100);
+  cut(g, 60, g2 => { g2.save(); g2.beginPath(); g2.moveTo(120, 2000); g2.quadraticCurveTo(140, 1560, 560, 1540); g2.quadraticCurveTo(900, 1560, 920, 2000); g2.closePath(); g2.clip(); g2.fillStyle = C2.white; g2.fillRect(0, 1500, W, 500); hstripes(g2, 0, 1560, W, 500, 40); g2.fillStyle = C2.red; g2.fillRect(260, 1540, 60, 400); g2.restore(); }, { ew: 3 });
+  const bl = (t < 7.72) ? 1 : 0;
+  piece(g, 61, 560, 1200, 2.65, g2 => { g2.fillStyle = C2.skinS; g2.fillRect(-40, 90, 80, 120); kidFace(g2, { blink: bl, look: t > 8.0 ? [.7, 0] : [0, 0] }); }, { ew: 3 });
+  cut(g, 62, g2 => { g2.fillStyle = '#ece7dc'; g2.fillRect(850, -100, 200, 2200); g2.fillStyle = 'rgba(0,0,0,.18)'; g2.fillRect(850, -100, 16, 2200); g2.fillStyle = '#d6d0c3'; g2.fillRect(1000, -100, 50, 2200);
+    g2.font = '46px Hand'; g2.fillStyle = '#2a2827'; g2.strokeStyle = '#2a2827'; g2.lineWidth = 4;
+    [[1400, '6 år'], [1270, '7 år'], [1140, '8 år'], [1010, '9 år']].forEach(([y, s]) => { g2.beginPath(); g2.moveTo(880, y); g2.lineTo(1000, y); g2.stroke(); g2.fillText(s, 900, y - 14); });
+    const d = eo(seg(t, 7.8, 8.0)); g2.strokeStyle = C2.red; g2.lineWidth = 7; g2.beginPath(); g2.moveTo(770, 880); g2.lineTo(770 + 260 * d, 870); g2.stroke(); g2.fillStyle = `rgba(201,40,43,${d})`; g2.font = '60px Hand'; g2.fillText('10 år', 860, 850); }, { ew: 0 });
+  cut(g, 63, g2 => { for (let i = 0; i < 4; i++) { g2.fillStyle = C2.skin; rr(g2, 830, 1500 + i * 44, 70, 40, 18); g2.fill(); g2.fillStyle = C2.skinL; rr(g2, 878, 1506 + i * 44, 18, 28, 8); g2.fill(); } }, { ew: 2 });
 } };
-
-/* 4: Drengen kigger frem bag dørkarmen – 10 år */
-function kidPeek(g, t) {
-  bgc(g, P.g1); stripes(g, 0, 0, W, H, 40, 'rgba(255,255,255,.035)');
-  g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, 1700, W, 220);
-  const bl = pulse(t, 7.72, .2) > .4 ? 1 : 0;
-  kidHead(g, 520, 1240, 2.3, { blink: bl, look: t > 8.0 ? [1, 0] : [0, 0], mouth: 'flat', hatCol: P.ink });
-  g.fillStyle = P.red; g.beginPath(); g.moveTo(240, 1520); g.quadraticCurveTo(520, 1440, 800, 1520); g.lineTo(860, 1960); g.lineTo(180, 1960); g.fill();
-  // dørkarm med højde-mærker
-  g.fillStyle = P.cream; g.fillRect(760, -100, 170, 2100); g.save(); g.beginPath(); g.rect(760, -100, 170, 2100); g.clip(); texture(g, .1); g.restore(); g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(760, -100, 14, 2100);
-  g.font = '40px Hand'; g.textAlign = 'left';
-  [[1500, '6 år'], [1330, '8 år']].forEach(([yy, s]) => { g.strokeStyle = P.ink; g.lineWidth = 4; g.beginPath(); g.moveTo(790, yy); g.lineTo(880, yy); g.stroke(); g.fillStyle = P.ink; g.fillText(s, 800, yy - 12); });
-  const d = eo(seg(t, 7.85, 8.05)); g.strokeStyle = P.red; g.lineWidth = 6; g.beginPath(); g.moveTo(780, 960); g.lineTo(780 + 110 * d, 960); g.stroke(); g.fillStyle = `rgba(201,40,43,${d})`; g.font = '52px Hand'; g.fillText('10 år', 790, 940);
-}
-const S_kid = { t: 7.55, tc: 'light', tr: TR.slide(.3, 1), draw(g, t) { const z = 1 + seg(t, 7.55, 8.3) * .05; cam(g, 540, 1100, z, 540, 1100); kidPeek(g, t); } };
-
-/* 5: Køkkenet set fra gangen */
-function kitchen(g, t, o = {}) {
-  bgc(g, P.ink);
-  // køkkenrum bag døråbning
-  g.save(); g.beginPath(); g.rect(170, 620, 800, 1300); g.clip();
-  g.fillStyle = '#d8d0bd'; g.fillRect(170, 620, 800, 1300); tiles(g, 170, 900, 800, 400, 70, 70, 'rgba(0,0,0,.1)', false);
-  g.fillStyle = P.g2; g.fillRect(170, 620, 800, 200); g.fillStyle = P.g3; for (let i = 0; i < 3; i++) g.fillRect(200 + i * 260, 640, 240, 160);
-  // fætter bag disken
-  const look = o.look || 0;
-  manFront(g, 560, 1080, .62, { tank: true, jacket: P.ink, cap: true, capCol: P.ink, chain: true, glasses: false, mouth: o.mouth || 0 });
-  // disk
-  g.fillStyle = P.cream; g.fillRect(170, 1300, 800, 40); g.fillStyle = '#c3bba7'; g.fillRect(170, 1340, 800, 600); g.fillStyle = 'rgba(0,0,0,.12)'; for (let i = 0; i < 4; i++) g.fillRect(200 + i * 200, 1380, 4, 500);
-  // skærebræt + plade + kniv
-  g.fillStyle = P.brownL; rr(g, 380, 1268, 380, 40, 8); g.fill();
-  const chop = Math.abs(Math.sin(t * 9)) * 30;
-  g.fillStyle = P.brown; rr(g, 470, 1240, 200, 30, 6); g.fill();
-  if (o.flash) { g.strokeStyle = `rgba(224,74,59,${o.flash})`; g.lineWidth = 8; rr(g, 462, 1232, 216, 46, 10); g.stroke(); }
-  hand(g, 420, 1240, .32, 1.3, 'fist', { sleeve: P.skin, cuff: false });
-  g.save(); g.translate(690, 1200 - chop); g.rotate(-.25); g.fillStyle = P.g5; g.beginPath(); g.moveTo(-10, 0); g.lineTo(120, 30); g.lineTo(-10, 40); g.fill(); g.fillStyle = P.ink; rr(g, -70, 6, 70, 26, 8); g.fill(); g.restore();
-  hand(g, 690, 1230 - chop, .32, -1.3, 'fist', { sleeve: P.skin, cuff: false });
-  lamp(g, 560, 700, 1.1, 650, .8, 1);
+/* 7 · Køkkenet gennem døråbningen */
+function kitchenWorld(g, t, o = {}) {
+  darkStripes(g);
+  cut(g, 70, g2 => {
+    g2.fillStyle = '#ece7dc'; g2.fillRect(30, 430, 870, 1600);
+    g2.save(); g2.beginPath(); g2.rect(70, 470, 790, 1600); g2.clip();
+    g2.fillStyle = '#2e2c2a'; g2.fillRect(70, 470, 790, 1600);
+    g2.fillStyle = '#ddd7ca'; g2.fillRect(70, 700, 420, 660); g2.strokeStyle = 'rgba(0,0,0,.12)'; g2.lineWidth = 3; for (let x = 70; x < 490; x += 60) { g2.beginPath(); g2.moveTo(x, 700); g2.lineTo(x, 1360); g2.stroke(); } for (let y = 700; y < 1360; y += 60) { g2.beginPath(); g2.moveTo(70, y); g2.lineTo(490, y); g2.stroke(); }
+    g2.fillStyle = '#242221'; g2.fillRect(700, 600, 160, 260); g2.fillStyle = '#555'; g2.fillRect(762, 700, 8, 60); g2.fillRect(784, 700, 8, 60);
+    g2.restore();
+  }, { ew: 0, sh: [30, 0, 0, .6] });
+  g.save(); g.beginPath(); g.rect(70, 470, 790, 1600); g.clip();
+  g.save(); g.translate(400, 520); g.scale(.9, .9); lamp2(g, 820, 330, 1); g.restore();
+  piece(g, 71, 520, 1120, .6, g2 => cousin2(g2, { look: o.look || 0, mouth: o.mouth || 0 }), { ew: 2.5 });
+  cut(g, 72, g2 => { g2.fillStyle = '#e4dccb'; g2.fillRect(60, 1330, 820, 40); g2.fillStyle = '#cfc6b2'; g2.fillRect(60, 1370, 820, 700); g2.fillStyle = 'rgba(0,0,0,.12)'; g2.fillRect(60, 1370, 820, 24); g2.fillStyle = '#5a5653'; g2.fillRect(780, 1370, 40, 700); }, { ew: 0 });
+  cut(g, 73, g2 => { g2.fillStyle = '#d9d3c6'; rr(g2, 690, 1290, 150, 52, 8); g2.fill(); g2.fillStyle = '#2a2827'; g2.fillRect(706, 1300, 76, 30); g2.fillStyle = '#e6e0d2'; g2.font = '22px Osw'; g2.fillText(o.scale || '0,0', 716, 1324); }, { ew: 2 });
+  cut(g, 74, g2 => { g2.fillStyle = '#b8a07a'; g2.fillRect(250, 1300, 380, 44); g2.fillStyle = '#9c8662'; g2.fillRect(250, 1336, 380, 10); g2.save(); g2.translate(300, 1262); g2.scale(.55, .3); slab(g2, 520, 150, o.cuts || 0, 40); g2.restore(); }, { ew: 2 });
+  piece(g, 75, 470, 1300, .3, g2 => hand2(g2, 'flat', { sleeve: 'skin', arm: 500 }), { r: 2.6, ew: 2 });
+  const ch = Math.abs(Math.sin(t * 8)) * 16;
+  piece(g, 76, 330, 1270 - ch, .3, g2 => { g2.save(); g2.translate(0, -200); g2.rotate(1.2); knife(g2); g2.restore(); hand2(g2, 'fist', { sleeve: 'skin', arm: 500 }); }, { r: 3.6, ew: 2 });
   g.restore();
-  // døråbning-karm
-  g.fillStyle = P.g2; g.fillRect(0, 0, 170, H); g.fillRect(970, 0, 110, H); g.fillRect(0, 0, W, 620);
-  g.strokeStyle = P.cream; g.lineWidth = 26; g.strokeRect(157, 607, 826, 1400);
-  // drengen bagfra i forgrunden
-  kidBack(g, 330, 1640, .95, { bag: true, hatCol: P.ink });
+  cut(g, 77, g2 => { g2.fillStyle = '#3a3836'; g2.beginPath(); g2.moveTo(880, 440); g2.lineTo(1060, 330); g2.lineTo(1060, 2000); g2.lineTo(880, 2000); g2.closePath(); g2.fill(); g2.fillStyle = 'rgba(255,255,255,.08)'; g2.fillRect(880, 440, 10, 1600); }, { ew: 2 });
+  g.fillStyle = C2.red; g.font = '40px Hand'; g.fillText('10 år', 40, 1300); g.fillRect(36, 1310, 60, 5); g.fillStyle = '#2a2827'; g.fillText('8 år', 40, 1560);
+  piece(g, 78, 260, 1640, .78, g2 => kidBack2(g2, { bag: true }), { ew: 3 });
 }
-const S_kitchen = { t: 8.25, tc: 'light', tr: TR.slide(.3, 1), draw(g, t, lt) { const z = 1 + seg(t, 8.25, 9.45) * .06; cam(g, 560, 1100, z, 540, 1110); kitchen(g, t, { flash: pulse(t, 9.1, .45) }); } };
-
-/* 6: Skærebrættet tæt på */
-const S_board = { t: 9.45, tc: 'light', tr: TR.zoom(.22, 570, 1260, { k: 3, s0: .4 }), draw(g, t, lt) {
-  bgc(g, '#c3bba7'); g.fillStyle = 'rgba(0,0,0,.06)'; for (let i = 0; i < 8; i++) g.fillRect(i * 150, 0, 4, H);
-  const z = 1 + lt * .04; cam(g, 540, 1300, z, 540, 1300);
-  g.fillStyle = P.skin; g.beginPath(); g.moveTo(-60, 1220); g.lineTo(0, 420); g.quadraticCurveTo(540, 330, 1080, 420); g.lineTo(1140, 1220); g.fill(); g.fillStyle = P.ink; g.beginPath(); g.moveTo(160, 1220); g.lineTo(230, 400); g.quadraticCurveTo(540, 600, 850, 400); g.lineTo(920, 1220); g.fill(); g.strokeStyle = '#d9cfb4'; g.lineWidth = 9; g.setLineDash([14, 8]); g.beginPath(); g.moveTo(330, 420); g.quadraticCurveTo(540, 700, 750, 420); g.stroke(); g.setLineDash([]);
-  shadow(g, 30, 0, 20, 'rgba(0,0,0,.35)'); g.fillStyle = P.brownL; rr(g, 120, 1200, 840, 300, 20); g.fill(); noShadow(g);
-  g.strokeStyle = 'rgba(0,0,0,.12)'; g.lineWidth = 3; for (let i = 0; i < 8; i++) { g.beginPath(); g.moveTo(130, 1220 + i * 34); g.bezierCurveTo(400, 1210 + i * 34, 700, 1240 + i * 34, 950, 1220 + i * 34); g.stroke(); }
-  const cuts = [9.5, 9.7, 9.9, 10.1].filter(c => t >= c).length;
-  for (let i = 0; i < 5; i++) { const sep = i < cuts ? 22 * (i + 1) : 0; g.fillStyle = i % 2 ? '#3f2c20' : P.brown; rr(g, 280 + i * 90 + (i < cuts ? -sep * .3 : 0), 1300, 84, 110, 6); g.fill(); g.fillStyle = 'rgba(255,255,255,.08)'; g.fillRect(284 + i * 90, 1304, 76, 12); }
-  const ch = pulses(t, [9.5, 9.7, 9.9, 10.1], .2);
-  hand(g, 260, 1360, .7, 1.4, 'open', { sleeve: P.skin, cuff: false });
-  const kx = 300 + cuts * 90 + 84;
-  g.save(); g.translate(kx, 1280 - ch * 160); g.rotate(-1.45); g.fillStyle = '#d7d2c8'; g.beginPath(); g.moveTo(0, -12); g.lineTo(230, 0); g.lineTo(0, 36); g.closePath(); g.fill(); g.fillStyle = P.ink; rr(g, -150, -10, 150, 44, 12); g.fill(); g.restore();
-  hand(g, kx - 40, 1170 - ch * 160, .62, 2.75, 'fist', { sleeve: P.skin, cuff: false });
-  impact(g, kx, 1350, 60, ch, P.red, 6, 3);
+const S_kitchen = { t: 8.25, tc: 'light', tr: TR.slide(.25, 1), draw(g, t, lt) { const z = 1 + lt * .05; g.translate(470, 1200); g.scale(z, z); g.translate(-470, -1200); kitchenWorld(g, t, { cuts: t > 9.1 ? 2 : 0 }); ticks(g, 450, 1280, 90, pulse(t, 9.1, .4), C2.red, 7, 2, 30, 6); } };
+/* 8 · Skærebrættet tæt på */
+const S_board = { t: 9.45, tc: 'light', tr: TR.zoom(.2, 440, 1290, { k: 3, s0: .4 }), draw(g, t, lt) {
+  bgc(g, '#ddd7ca'); g.strokeStyle = 'rgba(0,0,0,.1)'; g.lineWidth = 3; for (let x = 0; x < W; x += 110) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1300); g.stroke(); } for (let y = 0; y < 1300; y += 110) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  piece(g, 80, 560, 520, 1.45, g2 => cousin2(g2, {}), { ew: 3 });
+  cut(g, 81, g2 => { g2.fillStyle = '#e4dccb'; g2.fillRect(-50, 1300, 1200, 70); g2.fillStyle = '#cfc6b2'; g2.fillRect(-50, 1370, 1200, 700); }, { ew: 0 });
+  const cuts = [9.5, 9.65, 9.8, 9.95, 10.1].filter(c => t >= c).length;
+  cut(g, 82, g2 => { g2.fillStyle = '#b8a07a'; g2.fillRect(140, 1240, 760, 110); g2.fillStyle = '#9c8662'; g2.fillRect(140, 1330, 760, 22); g2.save(); g2.translate(220, 1140); g2.scale(1.15, .75); slab(g2, 520, 150, cuts, 40); g2.restore(); }, { ew: 2.5 });
+  piece(g, 83, 840, 1210, .72, g2 => hand2(g2, 'flat', { sleeve: 'skin' }), { r: -1.2, ew: 2.5 });
+  const ch = pulses(t, [9.5, 9.65, 9.8, 9.95, 10.1], .15), kx = 220 + 1.15 * 74 * Math.min(cuts + 1, 6);
+  piece(g, 84, kx - 40, 1090 - ch * 90, .7, g2 => { g2.save(); g2.translate(60, -40); g2.rotate(1.9); knife(g2); g2.restore(); hand2(g2, 'fist', { sleeve: 'skin' }); }, { r: 2.9, ew: 2.5 });
 } };
-
-/* 7: Fætteren ser op – HVA' LAVER DU? */
-const S_cousin = { t: 10.2, tc: 'light', tr: TR.dip(.2), draw(g, t, lt) {
-  bgc(g, '#d8d0bd'); tiles(g, 0, 900, W, 600, 90, 90, 'rgba(0,0,0,.09)', false); g.fillStyle = P.g2; g.fillRect(0, 0, W, 520);
-  const z = 1 + eo(seg(t, 10.6, 10.9)) * .12; cam(g, 540, 1200, z, 540, 1200);
-  const talk = (t > 10.2 && t < 11.1) ? Math.abs(Math.sin(t * 20)) : 0;
-  manFront(g, 540, 1300, 1.05, { tank: true, jacket: P.ink, cap: true, capCol: P.ink, chain: true, glasses: false, mouth: talk });
-  // øjne (ingen briller)
-  [-40, 40].forEach(k => { g.fillStyle = P.ink; g.beginPath(); g.ellipse(540 + k * 1.05, 1300 - 285 * 1.05, 9, 7, 0, 0, 7); g.fill(); });
-  const pt = eo(seg(t, 10.65, 10.85));
-  hand(g, lerp(820, 700, pt), lerp(2100, 1560, pt), 1.0, -.25, 'point', { sleeve: P.skin, cuff: false });
-  lamp(g, 540, 640, 1.3, 900, 1.1, 1);
-  g.fillStyle = P.cream; g.fillRect(-100, 1640, 1300, 40); g.fillStyle = '#c3bba7'; g.fillRect(-100, 1680, 1300, 400);
+/* 9 · Fætteren ser op */
+const S_kitchen2 = { t: 10.25, tc: 'light', tr: TR.zoomOut(.25, 440, 1290, 3), draw(g, t, lt) { const z = 1.05 + eo(seg(t, 10.6, 10.9)) * .08; g.translate(500, 1000); g.scale(z, z); g.translate(-500, -1000); kitchenWorld(g, t, { look: eo(seg(t, 10.5, 10.75)), mouth: (t > 10.6 && t < 11.1) ? Math.abs(Math.sin(t * 22)) : 0, cuts: 6, scale: '100,0' }); } };
+/* 10 · Lær at bank' på min dør */
+const S_knock = { t: 11.25, tc: 'dark', tr: TR.door(.3, '#ece7dc'), draw(g, t, lt) {
+  greyWall(g, '#a8a39b');
+  cut(g, 100, g2 => { g2.fillStyle = '#121111'; g2.fillRect(920, 0, 60, H); g2.fillStyle = '#ece7dc'; g2.beginPath(); g2.moveTo(-40, 120); g2.lineTo(920, 0); g2.lineTo(920, 2000); g2.lineTo(-40, 2000); g2.closePath(); g2.fill(); g2.strokeStyle = 'rgba(0,0,0,.12)'; g2.lineWidth = 6; g2.strokeRect(80, 300, 740, 560); g2.strokeRect(80, 960, 740, 900);
+    g2.fillStyle = '#e4ded1'; rr(g2, 330, 640, 220, 70, 6); g2.fill(); g2.strokeStyle = '#8f8a83'; g2.lineWidth = 4; g2.stroke(); g2.fillStyle = '#1a1918'; g2.font = '50px Osw'; g2.textAlign = 'center'; g2.fillText('2. TV', 440, 694);
+    g2.fillStyle = '#8f8a83'; rr(g2, 280, 1010, 370, 50, 8); g2.fill(); g2.fillStyle = '#2a2827'; g2.fillRect(296, 1022, 338, 22);
+    g2.fillStyle = '#9a958d'; g2.fillRect(850, 1000, 60, 20); g2.fillRect(870, 960, 20, 110); }, { ew: 0 });
+  const kn = [11.8, 12.0, 12.3];
+  kn.forEach(k => { const p = seg(t, k, k + .45); if (p > 0 && p < 1) { g.strokeStyle = `rgba(201,40,43,${1 - p})`; g.lineWidth = 10; for (let r = 0; r < 3; r++) { g.beginPath(); g.arc(460, 1035, 50 + p * 160 + r * 45, 0, 7); g.stroke(); } } });
+  ticks(g, 460, 1035, 230, Math.max(pulse(t, 11.8, .4), pulse(t, 12.3, .5)), C2.red, 12, 4, 60, 7);
+  const inn = eo(seg(t, 11.4, 11.7)), k = pulses(t, kn, .2);
+  piece(g, 101, lerp(1500, 700, inn) - k * 60, 1050, .95, g2 => hand2(g2, 'fist', { sleeve: 'stripe', armW: 170 }), { r: -1.6, ew: 3 });
 } };
-
-/* 8: Bank på – 2.TV */
-const S_knock = { t: 11.25, tc: 'dark', tr: TR.slide(.28, -1), draw(g, t, lt) {
-  bgc(g, '#b3ab99'); g.save(); g.beginPath(); g.rect(0, 0, W, H); g.clip(); texture(g, .1); g.restore();
-  cam(g, 540, 1100, 1 + lt * .03, 540, 1100);
-  door(g, 160, 520, 760, 1700, { col: P.paper, frame: P.cream, plate: '2.TV', slot: true });
-  const kn = [11.8, 12.0, 12.3]; const k = pulses(t, kn, .22);
-  const inn = eo(seg(t, 11.5, 11.75));
-  hand(g, lerp(1400, 760, inn) + k * 50, 1180, 1.0, -1.45, 'fist', { sleeve: P.red, cuffCol: P.ink });
-  kn.forEach((kt, i) => { const p = seg(t, kt, kt + .45); if (p > 0 && p < 1) { g.strokeStyle = `rgba(201,40,43,${1 - p})`; g.lineWidth = 10; for (let r = 0; r < 3; r++) { g.beginPath(); g.arc(600, 1180, 40 + (p * 200) + r * 50, 0, 7); g.stroke(); } } });
-  impact(g, 600, 1180, 70, pulse(t, 12.3, .4), P.red, 10, 4);
+/* 11 · Gangen: døren står åben, drengen i døråbningen */
+function hallWorld(g, t) {
+  greyWall(g, '#8c8882');
+  g.fillStyle = '#b5b0a7'; g.fillRect(0, 1560, W, 400);
+  cut(g, 110, g2 => {
+    g2.fillStyle = '#efeae0'; g2.fillRect(300, 600, 480, 980);
+    g2.save(); g2.beginPath(); g2.rect(330, 630, 420, 950); g2.clip();
+    g2.fillStyle = '#f1ece2'; g2.fillRect(330, 630, 420, 950); g2.fillStyle = '#dcd6ca'; g2.fillRect(330, 1340, 420, 240);
+    g2.strokeStyle = '#d0cabd'; g2.lineWidth = 12; g2.beginPath(); g2.moveTo(330, 1180); g2.lineTo(760, 1080); g2.stroke(); for (let i = 0; i < 7; i++) { g2.lineWidth = 6; g2.beginPath(); g2.moveTo(350 + i * 64, 1176 - i * 15); g2.lineTo(350 + i * 64, 1330); g2.stroke(); }
+    g2.restore(); }, { ew: 0, sh: [20, 0, 0, .5] });
+  cut(g, 111, g2 => { g2.fillStyle = '#3a3836'; g2.beginPath(); g2.moveTo(780, 600); g2.lineTo(960, 520); g2.lineTo(960, 1680); g2.lineTo(780, 1580); g2.closePath(); g2.fill(); g2.fillStyle = 'rgba(255,255,255,.06)'; g2.fillRect(790, 700, 150, 300); g2.fillStyle = '#efeae0'; g2.beginPath(); g2.arc(880, 760, 9, 0, 7); g2.fill(); g2.fillStyle = '#6d6964'; g2.fillRect(810, 1080, 120, 22); g2.fillRect(800, 1150, 20, 60); }, { ew: 2 });
+  cut(g, 112, g2 => { g2.fillStyle = '#2a2827'; rr(g2, 980, 640, 120, 380, 20); g2.fill(); rr(g2, 1000, 700, 90, 420, 20); g2.fill(); }, { ew: 2 });
+}
+const S_hall = { t: 12.7, tc: 'dark', tr: TR.slide(.25, 1), draw(g, t, lt) {
+  const z = 1 + lt * .02; g.translate(540, 1100); g.scale(z, z); g.translate(-540, -1100);
+  hallWorld(g, t);
+  const walk = eio(seg(t, 16.1, 16.75));
+  const kx = lerp(545, 700, walk), ky = lerp(1520, 2350, walk), ks = lerp(.74, 1.7, walk);
+  cut(g, 113, g2 => { g2.fillStyle = 'rgba(40,38,36,.55)'; g2.beginPath(); g2.moveTo(kx - 60, ky); g2.lineTo(kx + 60, ky); g2.lineTo(kx + 20, ky + 600); g2.lineTo(kx - 140, ky + 600); g2.closePath(); g2.fill(); }, { ew: 0, sh: false });
+  piece(g, 114, kx, ky, ks, g2 => kid2(g2, { arms: (t > 14.45 && t < 15.2) ? 'shrug' : 'down', mouth: (t > 13.2 && t < 13.7) || (t > 14.1 && t < 14.6) ? 'o' : 'closed', walk: walk > 0 && walk < 1 ? t * 1.6 : null, look: t > 15.6 ? [-.5, .2] : [0, 0] }), { ew: 3 });
+  const out = eio(seg(t, 16.1, 16.6));
+  piece(g, 115, lerp(150, -300, out), 1480, 1.0, cousinBack2, { ew: 3 });
+  const hi = eo(seg(t, 15.25, 15.5)) * (1 - eio(seg(t, 16.3, 16.6)));
+  if (hi > 0) { const wv = t > 15.8 && t < 16.2 ? Math.sin((t - 15.8) * 30) * .12 : 0; piece(g, 116, lerp(1300, 760, hi), 1660, .95, g2 => hand2(g2, 'give', { sleeve: '#1b1a19', skin: '#4a3a30', skinS: '#33271f', skinD: '#221913', nail: '#6a5444', armW: 160, cuff: false }), { r: -2.5 + wv, ew: 3 }); }
 } };
-
-/* 9: Døren går op – drengen i døråbningen, "kom ind så", døren lukkes */
-const S_door = { t: 12.7, tc: 'dark', tr: TR.door(.3, P.paper), draw(g, t, lt) {
-  bgc(g, '#bdb6a6'); stripes(g, 0, 0, W, H, 60, 'rgba(0,0,0,.035)'); g.fillStyle = '#9d9687'; g.fillRect(0, 1640, W, 400); tiles(g, 0, 1640, W, 400, 160, 80, 'rgba(0,0,0,.08)');
-  const open = eo(seg(t, 12.85, 13.25)) * .82 * (1 - eio(seg(t, 16.75, 17.0)));
-  const walkIn = eio(seg(t, 15.95, 16.7));
-  const z = 1 + seg(t, 12.7, 16.7) * .05; const [sx, sy] = shake(t, pulse(t, 17.0, .2) * 20); cam(g, 540, 1100, z, 540 + sx, 1100 + sy);
-  door(g, 290, 640, 500, 1040, { col: P.char, frame: P.cream, open, dark: P.paper, inside: g2 => {
-    g2.fillStyle = '#e6dfcc'; g2.fillRect(290, 640, 500, 1040); g2.fillStyle = '#cfc7b3'; g2.fillRect(290, 1450, 500, 230);
-    g2.strokeStyle = P.g4; g2.lineWidth = 10; g2.beginPath(); g2.moveTo(290, 1150); g2.lineTo(790, 1350); g2.stroke();
-    if (walkIn < .55) kidFront(g2, 540, 1640, .78, { arms: t > 14.45 && t < 15.3 ? 'shrug' : 'down', mouth: t > 14.4 && t < 14.9 ? 'o' : 'flat', blink: pulse(t, 13.9, .15) > .3 ? 1 : 0, look: t > 15.8 ? [-.6, 0] : [0, 0] });
-  } });
-  // drengen går ind (foran døren)
-  if (walkIn >= .55) kidFront(g, lerp(540, 760, walkIn), lerp(1640, 2150, walkIn), lerp(.78, 1.35, walkIn), { walk: t * 1.8, arms: t > 16.6 ? 'reach' : 'down', look: [.8, 0] });
-  // fætterens skulder/arm i forgrunden
-  const fin = eo(seg(t, 14.75, 15.1));
-  if (fin > 0) { g.save(); g.translate(lerp(-400, 0, fin), 0); g.fillStyle = P.ink; g.beginPath(); g.ellipse(120, 1900, 330, 420, 0, 0, 7); g.fill(); g.beginPath(); g.arc(90, 1480, 140, 0, 7); g.fill(); g.beginPath(); g.ellipse(70, 1400, 175, 60, -.1, 3.1, 6.3); g.fill(); g.fillRect(70, 1380, 230, 30); g.restore();
-    const wv = t > 15.7 && t < 16.5 ? Math.sin((t - 15.7) * 18) * .35 : 0; hand(g, lerp(-200, 330, fin), 1560, .75, .9 + wv, t > 15.7 ? 'wave' : 'open', { sleeve: P.ink, cuff: false }); }
+/* 12 · men luk døren – døren lukker */
+const S_close = { t: 16.75, tc: 'light', tr: TR.cut(), draw(g, t, lt) {
+  greyWall(g, '#5f5b56'); g.fillStyle = '#4a4743'; g.fillRect(0, 1650, W, 400);
+  const [sx, sy] = shake(t, pulse(t, 17.3, .25) * 18); g.translate(sx, sy);
+  const op = 1 - eio(seg(t, 16.8, 17.28));
+  cut(g, 120, g2 => { g2.fillStyle = '#e9e4d9'; g2.fillRect(220, 380, 640, 1300); g2.fillStyle = '#f2ede4'; g2.fillRect(260, 420, 560, 1260); }, { ew: 0 });
+  cut(g, 121, g2 => { const pw = 560 * Math.cos(op * 1.35); g2.fillStyle = '#2c2a28'; g2.beginPath(); g2.moveTo(260, 420); g2.lineTo(260 + pw, 420 - op * 80); g2.lineTo(260 + pw, 1680 + op * 80); g2.lineTo(260, 1680); g2.closePath(); g2.fill(); g2.fillStyle = 'rgba(255,255,255,.05)'; g2.fillRect(300, 500, pw * .8, 500); g2.fillRect(300, 1080, pw * .8, 500); g2.fillStyle = '#9a958d'; g2.fillRect(260 + pw * .86, 1040, Math.max(4, 50 * Math.cos(op)), 16); g2.fillStyle = '#6d6964'; g2.fillRect(260 + pw * .3, 1180, pw * .4, 20); }, { ew: 2 });
 } };
-
-/* 10: BANG – døren smækker, sort med burst */
-const S_slam = { t: 17.0, tc: 'light', draw(g, t, lt) {
-  bgc(g, '#141212');
-  const p = eo(seg(lt, 0, .35)); burst(g, 540, 1050, 300 + p * 300, 520 + p * 500, 28, P.red, 14, .1, 1); burst(g, 540, 1050, 340 + p * 320, 480 + p * 520, 22, P.cream, 6, .3, 1);
-  g.globalAlpha = 1 - seg(lt, .3, .66); door(g, 340, 760, 400, 860, { col: '#1d1b1a', frame: '#2b2827' }); g.globalAlpha = 1;
+/* 13 · BAG DIG – smæk */
+const S_slam = { t: 17.45, tc: 'light', draw(g, t, lt) {
+  bgc(g, '#121111');
+  const p = eo(seg(lt, 0, .25));
+  cut(g, 130, g2 => { for (let i = 0; i < 24; i++) { const a = i / 24 * 6.283 + hash(i) * .2, r0 = 560 + hash(i + 3) * 100, r1 = r0 + 220 * p; g2.strokeStyle = i % 3 ? '#e8e2d4' : C2.red; g2.lineWidth = 18; g2.lineCap = 'round'; g2.beginPath(); g2.moveTo(540 + Math.cos(a) * r0, 1000 + Math.sin(a) * r0 * 1.2); g2.lineTo(540 + Math.cos(a) * r1, 1000 + Math.sin(a) * r1 * 1.2); g2.stroke(); } }, { ew: 0, sh: [6, 3, 5, .5] });
+  g.strokeStyle = 'rgba(200,195,185,.25)'; g.lineWidth = 6; g.strokeRect(300, 500, 480, 1100);
+  g.fillStyle = 'rgba(235,229,213,.5)'; for (let i = 0; i < 60; i++) g.fillRect(hash(i * 3 + CUT_F) * W, hash(i * 5 + CUT_F) * H, 3, 3);
 } };
-
-/* 11: Planerne på bordet (ovenfra) */
-const S_plans = { t: 17.66, tc: 'light', tr: TR.dip(.25), draw(g, t, lt) {
+/* 14 · Planer på bordet (ovenfra) */
+const S_table = { t: 17.75, tc: 'light', tr: TR.dip(.2), draw(g, t, lt) {
   bgc(g, '#1b1918');
-  cam(g, 540, 1150, 1.0 + lt * .025, 540, 1150);
-  shadow(g, 50, 0, 20, 'rgba(0,0,0,.6)'); g.fillStyle = '#d7cfba'; g.beginPath(); g.arc(540, 1150, 620, 0, 7); g.fill(); noShadow(g);
-  g.save(); g.beginPath(); g.arc(540, 1150, 620, 0, 7); g.clip(); texture(g, .1); g.strokeStyle = 'rgba(0,0,0,.08)'; g.lineWidth = 3; for (let i = 0; i < 30; i++) { g.beginPath(); g.moveTo(-100, 500 + i * 50); g.lineTo(1200, 520 + i * 50); g.stroke(); } g.restore();
-  // kort
-  g.save(); g.translate(540, 1150); g.rotate(-.05); g.fillStyle = P.paper; g.fillRect(-380, -330, 760, 620); g.strokeStyle = 'rgba(0,0,0,.12)'; g.lineWidth = 2; for (let i = -380; i <= 380; i += 95) { g.beginPath(); g.moveTo(i, -330); g.lineTo(i, 290); g.stroke(); } for (let j = -330; j <= 290; j += 78) { g.beginPath(); g.moveTo(-380, j); g.lineTo(380, j); g.stroke(); }
-  g.strokeStyle = P.g3; g.lineWidth = 6; g.beginPath(); g.moveTo(-380, -170); g.lineTo(380, -200); g.stroke(); g.lineWidth = 3; for (let i = -370; i < 380; i += 22) { g.beginPath(); g.moveTo(i, -184 - i * .04 - 12); g.lineTo(i, -184 - i * .04 + 12); g.stroke(); }
-  g.fillStyle = P.ink; g.font = '38px Hand'; g.textAlign = 'center'; g.fillText('STATIONEN', 180, -230); g.fillText('BLOKKEN', -230, 40); g.fillText('CENTRET', 220, 150); g.fillText('SKOLEN', -200, 250);
-  [[-230, -10], [180, -180], [220, 100], [-200, 200]].forEach(([x, y]) => { g.fillStyle = P.g4; g.fillRect(x - 50, y - 30, 100, 50); });
-  // rute på LÆGGER PLANER
-  const r = seg(t, 19.95, 20.3); if (r > 0) { g.strokeStyle = P.red; g.lineWidth = 10; g.setLineDash([26, 14]); g.beginPath(); const pts = [[-230, -10], [-20, -120], [180, -180], [220, 100]]; const L = Math.floor(r * 3); g.moveTo(...pts[0]); for (let i = 1; i <= L; i++) g.lineTo(...pts[i]); if (L < 3) { const f = r * 3 - L, a = pts[L], b = pts[L + 1]; g.lineTo(lerp(a[0], b[0], f), lerp(a[1], b[1], f)); } g.stroke(); g.setLineDash([]); if (r > .95) { g.lineWidth = 12; g.beginPath(); g.moveTo(190, 80); g.lineTo(250, 130); g.moveTo(250, 80); g.lineTo(190, 130); g.stroke(); } }
-  // brikker
-  const mv = eio(seg(t, 18.6, 19.2));
-  [[-120, 60], [-60, 90], [0, 60]].forEach(([x, y], i) => { const xx = lerp(x, x + 150 + i * 30, mv), yy = lerp(y, y - 140, mv); g.fillStyle = '#3a2a20'; rr(g, xx - 30, yy - 18, 60, 36, 6); g.fill(); g.fillStyle = 'rgba(255,255,255,.1)'; g.fillRect(xx - 26, yy - 16, 52, 8); });
-  g.restore();
-  // fætterens hænder ovenfra
-  const hx = lerp(-60, 120, mv); hand(g, 420 + hx, 1220 - mv * 140, .9, 3.0, 'open', { sleeve: P.ink, cuff: false });
-  hand(g, 900, 820 + Math.sin(t * 3) * 10, .85, 2.4, t > 19.9 ? 'fist' : 'open', { sleeve: P.ink, cuff: false });
-  // drengens hue nederst
-  g.fillStyle = P.ink; g.beginPath(); g.arc(540, 1960, 200, 0, 7); g.fill(); g.strokeStyle = 'rgba(255,255,255,.07)'; g.lineWidth = 10; for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; g.beginPath(); g.moveTo(540, 1960); g.lineTo(540 + Math.cos(a) * 200, 1960 + Math.sin(a) * 200); g.stroke(); }
-  g.fillStyle = P.red; g.beginPath(); g.ellipse(540, 2150, 360, 140, 0, 0, 7); g.fill();
+  g.translate(540, 1100); g.scale(1 + lt * .02, 1 + lt * .02); g.translate(-540, -1100);
+  cut(g, 140, g2 => { g2.save(); g2.beginPath(); g2.arc(540, 1080, 600, 0, 7); g2.clip(); g2.fillStyle = '#cfc2a6'; g2.fillRect(-100, 400, 1300, 1400); g2.strokeStyle = 'rgba(0,0,0,.12)'; g2.lineWidth = 4; for (let y = 480; y < 1700; y += 90) { g2.beginPath(); g2.moveTo(-100, y); g2.lineTo(1200, y); g2.stroke(); } g2.restore(); }, { ew: 0, sh: [40, 0, 20, .6] });
+  cut(g, 141, g2 => { g2.save(); g2.translate(560, 1060); g2.rotate(-.03); g2.fillStyle = '#f1ede4'; g2.fillRect(-400, -330, 800, 640);
+    g2.strokeStyle = 'rgba(0,0,0,.1)'; g2.lineWidth = 3; [-200, 0, 200].forEach(x => { g2.beginPath(); g2.moveTo(x, -330); g2.lineTo(x, 310); g2.stroke(); }); [-110, 100].forEach(y => { g2.beginPath(); g2.moveTo(-400, y); g2.lineTo(400, y); g2.stroke(); });
+    g2.strokeStyle = '#3a3836'; g2.lineWidth = 5; g2.beginPath(); g2.moveTo(-400, -170); g2.lineTo(400, -190); g2.stroke(); g2.lineWidth = 3; for (let x = -390; x < 400; x += 18) { g2.beginPath(); g2.moveTo(x, -184 - x * .025); g2.lineTo(x, -164 - x * .025); g2.stroke(); }
+    g2.strokeStyle = '#b9b4aa'; g2.lineWidth = 34; g2.beginPath(); g2.moveTo(30, -330); g2.bezierCurveTo(-20, -100, 80, 50, 20, 310); g2.stroke();
+    g2.fillStyle = '#2a2827'; g2.font = '40px Hand'; g2.fillText('S-banen', -380, -210); g2.fillText('Albertslund', 120, -240); g2.fillText('Blokland', -330, 260); g2.fillText('Syd', 280, 250); g2.save(); g2.translate(36, 260); g2.rotate(-1.4); g2.font = '30px Hand'; g2.fillText('Kanalen', 0, 0); g2.restore();
+    const r = seg(t, 19.95, 20.3); if (r > 0) { g2.strokeStyle = C2.red; g2.lineWidth = 9; g2.lineCap = 'round'; g2.beginPath(); const pts = [[-260, 180], [-120, 40], [60, -40], [200, -200]]; g2.moveTo(...pts[0]); const L = Math.min(3, Math.floor(r * 3)); for (let i = 1; i <= L; i++) g2.lineTo(...pts[i]); if (L < 3) { const f = r * 3 - L; g2.lineTo(lerp(pts[L][0], pts[L + 1][0], f), lerp(pts[L][1], pts[L + 1][1], f)); } g2.stroke(); if (r >= 1) { g2.beginPath(); g2.arc(200, -200, 26, 0, 7); g2.stroke(); } }
+    g2.restore(); }, { ew: 2 });
+  const mv = eio(seg(t, 18.6, 19.15));
+  for (let i = 0; i < 3; i++) { const bx = i === 2 ? lerp(300, 560, mv) : 300 + i * 20, by = 1130 + i * 54 - (i === 2 ? mv * 120 : 0); piece(g, 142 + i, bx, by, 1, g2 => { g2.fillStyle = '#5d4636'; g2.fillRect(0, 0, 230, 18); g2.fillStyle = '#3e2f24'; g2.fillRect(0, 18, 230, 30); }, { ew: 2, sh: [8, 3, 6, .5] }); }
+  const ax = lerp(900, 760, mv), ay = lerp(1000, 1020, mv);
+  piece(g, 146, ax, ay, .78, g2 => hand2(g2, 'flat', { sleeve: 'skin', arm: 1400, armW: 130 }), { r: -2.35, ew: 3 });
+  piece(g, 147, 90, 700, .7, g2 => hand2(g2, t > 19.9 ? 'fist' : 'flat', { sleeve: 'skin', arm: 900, armW: 130 }), { r: 2.5, ew: 3 });
+  if (t > 19.9) piece(g, 148, 300, 1300, .5, g2 => { g2.fillStyle = C2.red; rr(g2, -20, -260, 40, 260, 10); g2.fill(); g2.fillStyle = '#ece7dc'; g2.fillRect(-20, -200, 40, 30); }, { r: .6, ew: 2 });
+  piece(g, 149, 540, 1840, 1.2, g2 => { g2.save(); g2.beginPath(); g2.ellipse(0, 120, 330, 160, 0, 0, 7); g2.clip(); g2.fillStyle = C2.white; g2.fillRect(-340, -40, 680, 340); hstripes(g2, -340, 0, 680, 340, 28); g2.fillStyle = C2.red; g2.fillRect(-200, -40, 46, 340); g2.fillRect(154, -40, 46, 340); g2.restore(); g2.fillStyle = C2.hair; g2.beginPath(); g2.arc(0, -20, 140, 0, 7); g2.fill(); g2.strokeStyle = 'rgba(255,255,255,.12)'; g2.lineWidth = 5; for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283; g2.beginPath(); g2.moveTo(0, -20); g2.quadraticCurveTo(Math.cos(a + .4) * 70, -20 + Math.sin(a + .4) * 70, Math.cos(a) * 138, -20 + Math.sin(a) * 138); g2.stroke(); } }, { ew: 3 });
 } };
-
-/* 12: Han fortalte mig – to profiler under lampen */
-const S_talk = { t: 20.3, tc: 'light', tr: TR.wipeObj(.42, train), draw(g, t, lt) {
-  bgc(g, '#221f1e'); stripes(g, 0, 0, W, H, 50, 'rgba(255,255,255,.025)');
-  lamp(g, 540, 560, 1.2, 1300, 1.25, 1);
-  cam(g, 540, 1250, 1 + lt * .03, 540, 1250);
+/* 15 · Han fortalte mig – profiler + tandhjul */
+const S_talk = { t: 20.3, tc: 'light', tr: TR.wipeObj(.38, (g, x) => cut(g, 150, g2 => strain(g2, x, 150, 1700, W * 1.4), { ew: 3 }), W * 1.4), draw(g, t, lt) {
+  bgc(g, '#2b2928');
+  g.save(); g.translate(560, 440); lamp2(g, 1500, 600, 1); g.restore();
   const talk = (t > 20.6 && t < 22.5) ? Math.abs(Math.sin(t * 18)) : 0;
-  profile(g, 250, 1330, 1.25, 1, { cap: true, capCol: P.ink, glasses: true, body: P.ink, mouth: talk });
-  profile(g, 840, 1380, 1.05, -1, { beanie: true, body: P.red, blink: pulse(t, 21.6, .15) > .3 });
-  // ord der flyver fra mund til øre: bil, seddel, nøgle
-  [[21.1, 'car'], [21.4, 'note'], [21.7, 'key'], [22.0, 'note']].forEach(([st, k], i) => { const p = seg(t, st, st + .7); if (p <= 0 || p >= 1) return; const x = lerp(470, 760, p), y = 1330 - Math.sin(p * 3.14) * 220 - 40; g.save(); g.globalAlpha = Math.sin(p * 3.14) * 1.5; g.translate(x, y); g.scale(.5, .5);
-    if (k === 'car') { g.strokeStyle = P.red; g.lineWidth = 10; g.beginPath(); g.moveTo(-90, 20); g.lineTo(-80, -10); g.lineTo(-40, -20); g.lineTo(-10, -50); g.lineTo(50, -50); g.lineTo(80, -20); g.lineTo(100, 0); g.lineTo(100, 20); g.closePath(); g.stroke(); g.beginPath(); g.arc(-50, 24, 16, 0, 7); g.arc(60, 24, 16, 0, 7); g.stroke(); }
-    else if (k === 'note') { note(g, 0, 0, .45, -.2); } else { g.strokeStyle = P.cream; g.lineWidth = 10; g.beginPath(); g.arc(-40, 0, 26, 0, 7); g.moveTo(-14, 0); g.lineTo(80, 0); g.lineTo(80, 24); g.moveTo(56, 0); g.lineTo(56, 20); g.stroke(); }
-    g.restore(); });
-  // prikker-linje
-  g.fillStyle = 'rgba(235,229,213,.5)'; for (let i = 0; i < 9; i++) { const p = (i / 9 + t * .8) % 1; if (t > 21.0 && t < 22.5) { g.beginPath(); g.arc(lerp(470, 760, p), 1330 - Math.sin(p * 3.14) * 220 - 40, 6, 0, 7); g.fill(); } }
-  // lille dør i drengens tinding åbner på HVORLEDES
-  const op = eo(seg(t, 22.2, 22.45));
-  if (t > 22.1) { g.save(); g.translate(800, 1250); g.scale(.28, .28); door(g, -120, -200, 240, 400, { col: P.red, frame: P.cream, open: op * .85, dark: P.cream, flat: true }); if (op > 0) { g.globalCompositeOperation = 'screen'; g.fillStyle = rg(g, 0, 0, 0, 500, [[0, `rgba(255,240,210,${op * .8})`], [1, 'rgba(255,240,210,0)']]); g.fillRect(-500, -500, 1000, 1000); } g.restore(); }
+  piece(g, 151, 230, 1330, 1.25, g2 => cousinProfile2(g2, { mouth: talk }), { ew: 3 });
+  piece(g, 152, 850, 1360, 1.35, g2 => kidProfile2(g2, { blink: (t > 21.55 && t < 21.65) }), { ew: 3, fx: -1 });
+  const gp = seg(t, 21.05, 21.9);
+  if (gp > 0 && gp < 1) piece(g, 153, lerp(450, 640, eio(gp)), 1430 - Math.sin(gp * 3.14) * 120, .8, g2 => gear(g2, 60, 10, C2.red, t * 4), { ew: 2 });
+  const w = eo(seg(t, 21.8, 22.05)), op = eo(seg(t, 22.2, 22.4));
+  if (w > 0) cut(g, 154, g2 => { g2.translate(860, 1190); g2.scale(w, w); g2.fillStyle = '#efeae0'; g2.fillRect(-90, -80, 180, 160); g2.fillStyle = '#141313'; g2.fillRect(-78, -68, 156, 136);
+    g2.save(); g2.translate(-30, -10); gear(g2, 26, 9, '#d9d3c6', -t * 3); g2.restore(); g2.save(); g2.translate(28, 20); gear(g2, 34, 10, C2.red, t * 3); g2.restore();
+    // lille rød dør der svinger op mod højre
+    const pw = 156 * Math.cos(op * 1.4); g2.fillStyle = C2.red; g2.beginPath(); g2.moveTo(78, -68); g2.lineTo(78 - pw, -68 - op * 18); g2.lineTo(78 - pw, 68 + op * 18); g2.lineTo(78, 68); g2.closePath(); g2.fill(); g2.fillStyle = '#efeae0'; g2.beginPath(); g2.arc(78 - pw * .85, 0, 6, 0, 7); g2.fill(); }, { ew: 2 });
 } };
-
-/* 13: Opslagstavlen – "ikk' behøves et arbejd'" */
-const S_job = { t: 22.62, tc: 'light', tr: TR.slide(.3, 1, true), draw(g, t, lt) {
-  bgc(g, P.g1); tiles(g, 0, 0, W, H, 180, 90, 'rgba(0,0,0,.18)');
-  cam(g, 540, 1150, 1 + lt * .04, 540, 1150);
-  shadow(g, 40, 0, 20, 'rgba(0,0,0,.6)'); g.fillStyle = '#8a6a48'; g.fillRect(110, 720, 860, 860); noShadow(g); g.save(); g.beginPath(); g.rect(110, 720, 860, 860); g.clip(); texture(g, .25); g.restore(); g.strokeStyle = P.ink; g.lineWidth = 22; g.strokeRect(110, 720, 860, 860);
-  const pin = (x, y, c = P.red) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, 12, 0, 7); g.fill(); };
-  const small = (x, y, w, h, r, tx) => { g.save(); g.translate(x, y); g.rotate(r); shadow(g, 10, 3, 6, 'rgba(0,0,0,.35)'); g.fillStyle = P.paper; g.fillRect(-w / 2, -h / 2, w, h); noShadow(g); g.fillStyle = P.ink; g.font = '34px Hand'; g.textAlign = 'center'; tx.split('|').forEach((l, i) => g.fillText(l, 0, -h / 2 + 50 + i * 38)); pin(0, -h / 2 + 16); g.restore(); };
-  small(260, 880, 220, 200, -.08, 'KØB/SALG|cykel 300,-'); small(820, 900, 220, 180, .06, 'VÆRELSE|udlejes'); small(270, 1380, 230, 230, .05, 'MISTET|kat ·|ring!'); small(820, 1400, 220, 200, -.05, 'FODBOLD|tirsdage');
-  // jobsedlen – rives af på ARBEJD'
-  const rip = seg(t, 23.8, 24.3), fly = ei(rip);
-  g.save(); g.translate(540 + fly * 500, 1130 + fly * 700); g.rotate(fly * 2.2 + .02); shadow(g, 18, 4, 10, 'rgba(0,0,0,.4)'); g.fillStyle = P.cream; g.fillRect(-190, -230, 380, 460); noShadow(g);
-  g.fillStyle = P.red; g.fillRect(-190, -230, 380, 90); g.fillStyle = P.paper; g.font = '64px Anton'; g.textAlign = 'center'; g.fillText('SØGES', 0, -160);
-  g.fillStyle = P.ink; g.font = '40px Osw'; g.fillText('MEDARBEJDER', 0, -80); g.font = '32px Hand'; g.fillText('fuldtid · 37 t/uge', 0, -30); g.fillText('mødetid kl. 07.00', 0, 10);
-  for (let i = 0; i < 7; i++) { g.strokeStyle = 'rgba(0,0,0,.3)'; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(-190 + i * 54, 120); g.lineTo(-190 + i * 54, 230); g.stroke(); g.setLineDash([]); if (!(i === 2 || i === 5)) { g.save(); g.translate(-163 + i * 54, 175); g.rotate(-1.57); g.font = '20px Osw'; g.fillText('tlf.', 0, 0); g.restore(); } }
-  if (!rip) pin(0, -210);
-  g.restore();
-  if (rip > 0) { g.fillStyle = 'rgba(243,238,226,.8)'; g.beginPath(); g.moveTo(520, 900); g.lineTo(560, 900); g.lineTo(548, 930); g.lineTo(530, 918); g.fill(); pin(540, 920); }
-  // hånden griber sedlen
-  const hi = eo(seg(t, 23.35, 23.75));
-  hand(g, lerp(1300, 760, hi) + fly * 500, lerp(1500, 1200, hi) + fly * 700, .9, -1.1 + fly, t > 23.75 ? 'fist' : 'open', { sleeve: P.ink, cuff: false });
-  // drengen bagfra
-  kidBack(g, 380, 1900, .8, { hatCol: P.ink });
+/* 16 · Jobcenter – ÅBENT/LUKKET */
+const S_job = { t: 22.65, tc: 'light', tr: TR.slide(.25, 1, true), draw(g, t, lt) {
+  bgc(g, '#2d2b29'); g.fillStyle = 'rgba(0,0,0,.2)'; for (let i = 0; i < 30; i++) g.fillRect(0, i * 70, W, 3);
+  cut(g, 160, g2 => { g2.fillStyle = '#efeae0'; g2.fillRect(60, 560, 960, 120); g2.fillStyle = C2.red; g2.fillRect(60, 560, 24, 120); g2.fillStyle = '#141313'; g2.font = '700 84px Osw'; g2.fillText('JOBCENTER', 110, 650); g2.font = '52px Osw'; g2.fillText('Albertslund', 650, 650); }, { ew: 2 });
+  cut(g, 161, g2 => { g2.fillStyle = '#8f8a83'; g2.fillRect(100, 740, 880, 1300); g2.fillStyle = '#1f2a33'; g2.fillRect(130, 770, 400, 1260); g2.fillRect(550, 770, 400, 1260); g2.fillStyle = 'rgba(255,255,255,.06)'; g2.beginPath(); g2.moveTo(130, 900); g2.lineTo(330, 770); g2.lineTo(430, 770); g2.lineTo(130, 1100); g2.fill(); g2.fillStyle = '#b9b4aa'; g2.fillRect(500, 1400, 14, 260); g2.fillRect(586, 1400, 14, 260); }, { ew: 0 });
+  cut(g, 162, g2 => { g2.fillStyle = '#f2eee4'; g2.fillRect(640, 820, 270, 210); g2.fillStyle = '#141313'; g2.font = '700 34px Osw'; g2.fillText('Åbningstider', 656, 862); g2.font = '30px Osw'; g2.fillText('Man-tors   10-14', 656, 906); g2.fillText('Fredag      10-12', 656, 946); g2.fillStyle = '#6d6964'; g2.fillRect(656, 966, 240, 2); g2.font = '24px Osw'; g2.fillText('Træk et nummer', 656, 998); }, { ew: 2 });
+  const fl = seg(t, 23.75, 23.95), sxv = Math.abs(Math.cos(fl * Math.PI)), lukket = fl > .5;
+  g.strokeStyle = '#d9d3c6'; g.lineWidth = 3; g.beginPath(); g.moveTo(330, 1060); g.lineTo(200, 1150); g.moveTo(330, 1060); g.lineTo(460, 1150); g.stroke();
+  cut(g, 163, g2 => { g2.translate(330, 1240); g2.scale(Math.max(.04, sxv), 1); g2.rotate(lukket ? -.06 : 0); g2.fillStyle = lukket ? C2.red : '#f2eee4'; g2.fillRect(-230, -95, 460, 190); g2.strokeStyle = lukket ? '#f2eee4' : '#141313'; g2.lineWidth = 6; g2.strokeRect(-212, -78, 424, 156); g2.fillStyle = lukket ? '#f2eee4' : '#141313'; g2.font = '110px Anton'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText(lukket ? 'LUKKET' : 'ÅBENT', 0, 6); }, { ew: 2 });
+  piece(g, 164, 760, 1960, .9, g2 => kidBack2(g2, { bag: true }), { ew: 3 });
 } };
-
-/* 14: Bilen i garagen */
-const S_car = { t: 24.2, tc: 'light', tr: TR.dip(.18), draw(g, t, lt) {
-  bgc(g, '#121111'); g.fillStyle = '#1d1b1a'; g.fillRect(0, 1450, W, 500); g.strokeStyle = 'rgba(235,229,213,.08)'; g.lineWidth = 6; for (let i = 0; i < 8; i++) { g.beginPath(); g.moveTo(540, 1450); g.lineTo(-800 + i * 380, 1960); g.stroke(); }
-  const on = t >= 24.4 ? (t < 24.55 ? (Math.sin(t * 80) > 0 ? 1 : .2) : 1) : 0;
-  if (on) { g.save(); g.globalCompositeOperation = 'screen'; [-1, 1].forEach(k => { g.fillStyle = lg(g, 0, 1400, 0, 1960, [[0, `rgba(255,244,214,${.35 * on})`], [1, 'rgba(255,244,214,0)']]); g.beginPath(); g.moveTo(540 + k * 180, 1420); g.lineTo(540 + k * 700, 1960); g.lineTo(540 + k * 100, 1960); g.closePath(); g.fill(); }); g.restore(); }
-  const z = 1 + eo(seg(t, 24.85, 25.1)) * .1 + lt * .02; const [sx, sy] = shake(t, pulse(t, 24.9, .3) * 10);
-  cam(g, 540, 1300, z, 540 + sx, 1300 + sy);
-  carFront(g, 540, 1500, 1.0, on, seg(t, 24.9, 25.25));
-  // skilt over bilen
-  g.fillStyle = P.g2; g.fillRect(160, 760, 760, 90); g.fillStyle = P.cream; g.font = '60px Osw'; g.textAlign = 'center'; g.fillText('P · GARAGE B', 540, 828);
+/* 17 · Mercedes */
+const S_benz = { t: 24.25, tc: 'light', tr: TR.dip(.16), draw(g, t, lt) {
+  bgc(g, '#141313');
+  piece(g, 170, 430, 1080, 1.15, g2 => benzStar(g2, 300), { ew: 2 });
+  const cin = eo(seg(t, 24.3, 24.6));
+  piece(g, 171, lerp(1500, 640, cin), 1700, .78, g2 => sedan34(g2, { on: t > 24.85 }), { ew: 3 });
+  if (t > 24.9) { const p = seg(t, 24.9, 25.2); g.save(); g.globalCompositeOperation = 'screen'; const sx = lerp(100, 1100, p); g.fillStyle = lg(g, sx - 120, 0, sx + 120, 0, [[0, 'rgba(255,255,255,0)'], [.5, 'rgba(255,255,255,.35)'], [1, 'rgba(255,255,255,0)']]); g.fillRect(0, 1300, W, 500); g.restore(); }
 } };
-
-/* 15: Skoletasken bliver stående */
-const S_bag = { t: 25.28, tc: 'light', tr: TR.slide(.25, 1), draw(g, t, lt) {
-  bgc(g, '#2a2726'); g.fillStyle = '#3a3634'; g.fillRect(0, 700, W, 900); tiles(g, 0, 700, W, 900, 140, 70, 'rgba(0,0,0,.25)');
-  g.fillStyle = P.cream; g.fillRect(320, 760, 440, 110); g.fillStyle = P.ink; g.font = '84px Anton'; g.textAlign = 'center'; g.fillText('SKOLE', 540, 850);
-  g.fillStyle = P.g4; g.fillRect(300, 900, 480, 700); g.fillStyle = 'rgba(240,233,215,.85)'; g.fillRect(320, 920, 210, 680); g.fillRect(550, 920, 210, 680); g.fillStyle = P.g3; g.fillRect(530, 920, 20, 680); g.fillRect(470, 1250, 14, 120); g.fillRect(596, 1250, 14, 120);
-  g.fillStyle = '#4c4744'; g.fillRect(0, 1600, W, 400); g.fillStyle = 'rgba(255,255,255,.05)'; for (let i = 0; i < 6; i++) g.fillRect(0, 1620 + i * 60, W, 4);
-  // tasken falder ned og bliver stående
-  const f = seg(t, 25.5, 25.75), bounce = pulse(t, 25.75, .3);
-  const by = lerp(200, 1640, ei(f)) - bounce * 60;
-  castShadow(g, 380, 1660, 200 * Math.max(.3, f), 24, .5);
-  g.save(); g.translate(380, by); g.rotate((1 - f) * .5); g.fillStyle = P.redD; rr(g, -170, -330, 340, 340, 40); g.fill(); g.fillStyle = P.red; rr(g, -160, -340, 320, 330, 36); g.fill(); g.fillStyle = 'rgba(0,0,0,.22)'; rr(g, -120, -200, 240, 150, 20); g.fill(); g.fillStyle = P.paper; g.fillRect(-140, -300, 280, 16); g.strokeStyle = P.ink; g.lineWidth = 14; g.beginPath(); g.arc(0, -340, 60, 3.14, 6.28); g.stroke(); g.restore();
-  // drengen løber ud til højre på STÅ
-  const run = seg(t, 26.2, 26.7);
-  if (t > 25.9) runner(g, lerp(620, 1300, ei(run)), 1700, .62, t * 2.2, {});
-  for (let i = 0; i < 4; i++) if (run > 0) { g.strokeStyle = 'rgba(235,229,213,.4)'; g.lineWidth = 6; g.beginPath(); g.moveTo(lerp(620, 1300, ei(run)) - 160 - i * 40, 1400 + i * 50); g.lineTo(lerp(620, 1300, ei(run)) - 300 - i * 40, 1400 + i * 50); g.stroke(); }
+/* 18 · Skolen – tasken bliver stående */
+const S_school = { t: 25.25, tc: 'light', tr: TR.slide(.25, 1), draw(g, t, lt) {
+  bgc(g, '#1d1b1a');
+  cut(g, 180, g2 => { g2.fillStyle = '#3b3835'; g2.fillRect(-50, 560, 1200, 900); g2.fillStyle = '#2a2826'; for (let i = 0; i < 6; i++) g2.fillRect(-50, 620 + i * 140, 1200, 50); g2.fillStyle = '#5c5853'; g2.fillRect(20, 700, 120, 160); g2.fillRect(920, 700, 120, 160); }, { ew: 0 });
+  cut(g, 181, g2 => { g2.fillStyle = '#efeae0'; g2.fillRect(300, 600, 470, 110); g2.fillStyle = '#141313'; g2.font = '700 84px Osw'; g2.textAlign = 'center'; g2.fillText('SKOLE', 535, 688); g2.fillStyle = '#c9c4ba'; g2.fillRect(300, 730, 470, 760); g2.fillStyle = '#e8e3d8'; g2.fillRect(320, 750, 205, 740); g2.fillRect(545, 750, 205, 740); g2.fillStyle = '#9a958d'; g2.fillRect(340, 770, 165, 330); g2.fillRect(565, 770, 165, 330); g2.fillStyle = 'rgba(255,255,255,.4)'; g2.fillRect(350, 780, 30, 300); g2.fillRect(575, 780, 30, 300); g2.fillStyle = '#6d6964'; g2.fillRect(500, 1150, 14, 120); g2.fillRect(556, 1150, 14, 120); }, { ew: 2 });
+  g.fillStyle = '#c9c4ba'; g.beginPath(); g.moveTo(300, 1490); g.lineTo(770, 1490); g.lineTo(1100, 1960); g.lineTo(-40, 1960); g.closePath(); g.fill(); g.strokeStyle = 'rgba(0,0,0,.12)'; g.lineWidth = 3; for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(300 - i * 60, 1490 + i * 80); g.lineTo(770 + i * 60, 1490 + i * 80); g.stroke(); }
+  const run = seg(t, 25.95, 26.6);
+  if (t > 25.75) piece(g, 182, lerp(560, 1350, ei(run)), 1520, .5, g2 => runner2(g2, t * 2.2), { ew: 3 });
+  const f = seg(t, 25.55, 25.75), b = pulse(t, 25.75, .3);
+  piece(g, 183, 330, lerp(-300, 1880, ei(f)) - b * 50, 1.0, g2 => { g2.fillStyle = C2.redD; rr(g2, -250, -560, 500, 560, 60); g2.fill(); g2.fillStyle = C2.red; rr(g2, -240, -580, 480, 560, 56); g2.fill(); g2.fillStyle = 'rgba(0,0,0,.18)'; rr(g2, -200, -300, 400, 240, 30); g2.fill(); g2.fillStyle = '#efeae0'; g2.fillRect(-200, -400, 400, 36); g2.fillStyle = C2.red; for (let i = 0; i < 18; i++) g2.fillRect(-196 + i * 22, -394, 10, 24); [-1, 1].forEach(k => { g2.fillStyle = '#b9b4aa'; g2.fillRect(k * 120 - 30, -270, 60, 70); g2.fillStyle = '#6d6964'; g2.fillRect(k * 120 - 20, -260, 40, 50); }); g2.strokeStyle = '#141313'; g2.lineWidth = 18; g2.beginPath(); g2.moveTo(-70, -580); g2.lineTo(-70, -650); g2.lineTo(70, -650); g2.lineTo(70, -580); g2.stroke(); }, { r: (1 - f) * .4, ew: 3 });
+  ticks(g, 330, 1600, 280, b, '#141313', 8, 4, 40, 7);
 } };
-
-/* 16: Gik i sving og jagtede drømme – han vokser mens han løber */
-const S_run = { t: 26.72, tc: 'light', tr: TR.slide(.25, 1), draw(g, t, lt) {
-  bgc(g, '#171515');
-  const scroll = lt * 900;
-  // fjerne blokke
-  g.save(); g.translate(-(scroll * .25) % 600, 0); for (let i = -1; i < 4; i++) block(g, i * 600 + 20, 760, 520, 820, 6, 5, (a, b) => hash(a * 7 + b * 3 + i) > .7 ? .6 : 0, { col: '#262322' }); g.restore();
-  g.fillStyle = '#2b2827'; g.fillRect(0, 1580, W, 400); g.fillStyle = 'rgba(255,255,255,.06)'; g.save(); g.translate(-(scroll % 200), 0); for (let i = 0; i < 8; i++) g.fillRect(i * 200, 1700, 120, 10); g.restore();
-  // lygtepæle med alder
-  const ages = ['11 år', '12 år', '13 år'];
-  for (let i = 0; i < 3; i++) { const x = 700 + i * 520 - scroll; if (x < -200 || x > 1300) continue; lamp(g, x + 60, 640, .8, 960, .8, 1); g.fillStyle = P.cream; g.fillRect(x, 640, 26, 980); g.fillStyle = P.red; g.font = '64px Hand'; g.textAlign = 'left'; g.save(); g.translate(x + 40, 1080); g.rotate(-.1); g.fillText(ages[i], 0, 0); g.restore(); g.strokeStyle = P.red; g.lineWidth = 6; g.beginPath(); g.moveTo(x + 30, 1100); g.lineTo(x + 170, 1090); g.stroke(); }
-  // han vokser: 11 → 13 år
-  const grow = lerp(.48, .72, seg(lt, 0, 1.0));
-  runner(g, 400, 1700, grow, t * 2.4, { cap: t > 27.3 });
-  // drømmen: rød bil-kontur der svæver foran ham
-  const d = eo(seg(t, 27.55, 27.8));
-  if (d > 0) { g.save(); g.globalAlpha = d; g.translate(830, 1120 - Math.sin(t * 4) * 14); g.scale(.6, .6); g.strokeStyle = P.red; g.lineWidth = 14; g.shadowColor = 'rgba(224,74,59,.9)'; g.shadowBlur = 40; g.beginPath(); g.moveTo(-300, 60); g.lineTo(-290, -20); g.lineTo(-150, -50); g.lineTo(-60, -140); g.lineTo(120, -140); g.lineTo(230, -50); g.lineTo(310, -20); g.lineTo(320, 60); g.closePath(); g.stroke(); g.beginPath(); g.arc(-170, 64, 50, 0, 7); g.stroke(); g.beginPath(); g.arc(190, 64, 50, 0, 7); g.stroke(); g.restore(); }
+/* 19 · Gik i sving og jagtede drømme – han vokser forbi søjlerne */
+const S_run = { t: 26.75, tc: 'light', tr: TR.slide(.22, 1), draw(g, t, lt) {
+  bgc(g, '#171615');
+  const sc = lt * 700;
+  g.save(); g.translate(-((sc * .3) % 360), 0); g.fillStyle = '#242221'; g.fillRect(-100, 1100, 1900, 420); for (let i = 0; i < 6; i++) { g.fillStyle = '#141313'; g.fillRect(i * 360, 1180, 260, 100); g.fillStyle = 'rgba(231,224,205,.7)'; for (let k = 0; k < 3; k++) g.fillRect(i * 360 + 20 + k * 80, 1196, 50, 70); } g.restore();
+  g.fillStyle = '#2a2826'; g.fillRect(0, 1520, W, 500); g.fillStyle = '#d9d3c6'; g.fillRect(0, 1520, W, 30);
+  piece(g, 190, 860, 800 + Math.sin(t * 3) * 14, .62, g2 => { benzStar(g2, 240); g2.strokeStyle = '#d9d3c6'; g2.lineWidth = 4; g2.beginPath(); g2.moveTo(0, 260); g2.quadraticCurveTo(-40, 500, 10, 900); g2.stroke(); }, { ew: 2 });
+  const grow = lerp(.6, .82, seg(lt, 0, 1.2));
+  piece(g, 191, 470, 1530, grow, g2 => runner2(g2, t * 2.4, { cap: t > 27.3, capCol: '#cfc9bd', top: t > 27.5 ? '#2a2826' : undefined }), { ew: 3 });
+  ['11 år', '12 år', '13 år', '14 år'].forEach((a, i) => { const x = 900 + i * 480 - sc; if (x < -200 || x > 1200) return; cut(g, 192 + i, g2 => { g2.fillStyle = '#ece7dc'; g2.fillRect(x, -100, 110, 2200); g2.fillStyle = 'rgba(0,0,0,.15)'; g2.fillRect(x + 80, -100, 30, 2200); g2.fillStyle = C2.red; g2.font = '58px Hand'; g2.save(); g2.translate(x - 20, 860); g2.rotate(-.12); g2.fillText(a, 0, 0); g2.restore(); g2.fillRect(x - 10, 874, 120, 6); }, { ew: 2 }); });
 } };
-
-/* 17: 14 år gammel med 42 lapper – sedler regner, tæller */
+/* 20 · 14 år gammel med 42 lapper */
 const S_money = { t: 27.98, tc: 'light', tr: TR.cut(), draw(g, t, lt) {
-  bgc(g, '#191716');
-  const n = t < 28.3 ? 0 : Math.min(42, 1 + Math.floor(Math.pow(seg(t, 28.3, 29.9), .8) * 41));
-  // bunke
-  for (let i = 0; i < n; i++) { const fall = seg(t, 28.3 + i * .038, 28.3 + i * .038 + .25); if (fall <= 0) continue; const x = 100 + hash(i) * 880, y = 1880 - Math.pow(i, .85) * 13 - hash(i + 4) * 120; note(g, x, lerp(-200, y, ei(fall)), .95, (hash(i + 2) - .5) * 1.4 + (1 - fall) * 2); }
-  // tæller-skilt
-  if (n > 0) { const k = pulse(t, 28.3 + (n - 1) * .038, .1); g.save(); g.translate(540, 1560); g.scale(1 + k * .08, 1 + k * .08); g.rotate(-.03); shadow(g, 20, 0, 10, 'rgba(0,0,0,.5)'); g.fillStyle = P.paper; g.fillRect(-330, -70, 660, 140); noShadow(g); g.fillStyle = P.red; g.font = '110px Anton'; g.textAlign = 'right'; g.fillText(String(n), -130, 52); g.fillStyle = P.ink; g.font = '54px Anton'; g.textAlign = 'left'; g.fillText(n === 1 ? 'LAP' : 'LAPPER', -110, 30); g.fillStyle = P.g3; g.fillRect(90, -50, 4, 100); g.fillStyle = P.ink; g.font = '50px Osw'; g.fillText(`${n}.000 kr.`, 110, 28); g.restore(); }
-  // dreng (14) i midten bag tallet
-  if (t < 29.3) { g.globalAlpha = 1 - seg(t, 29.1, 29.3); profile(g, 540, 1180, .55, 1, { cap: true, capCol: P.cream, body: P.red }); g.globalAlpha = 1; }
+  bgc(g, '#191716'); g.fillStyle = '#141312'; g.beginPath(); g.ellipse(540, 1300, 620, 420, 0, 0, 7); g.fill();
+  piece(g, 200, 560, 1180, .55, g2 => kidProfile2(g2, { cap: true, capCol: '#cfc9bd', top: '#2a2826', strap: false }), { ew: 3 });
+  const n = t < 28.3 ? 0 : Math.min(42, 1 + Math.floor(Math.pow(seg(t, 28.3, 29.9), .85) * 41));
+  for (let i = 0; i < Math.min(n, 18); i++) { const f = seg(t, 28.3 + i * .09, 28.55 + i * .09); if (f <= 0) continue; const ang = (hash(i) - .5) * 1.4; piece(g, 201 + i, lerp(i % 2 ? -400 : 1500, 160 + hash(i + 3) * 760, eo(f)), 1560 + hash(i + 5) * 320 - i * 8, .9, note1000, { r: ang + (1 - f) * 2, ew: 2, sh: [10, 3, 8, .5] }); }
+  if (n > 0) { const k = pulse(t, 28.3 + (n - 1) * .038, .1); cut(g, 230, g2 => { g2.translate(560, 1440); g2.rotate(-.03); g2.scale(1 + k * .06, 1 + k * .06); g2.fillStyle = '#f2eee4'; g2.fillRect(-360, -70, 720, 140); g2.fillStyle = C2.red; g2.font = '120px Anton'; g2.textAlign = 'right'; g2.fillText(String(n), -170, 52); g2.fillStyle = '#141313'; g2.font = '62px Anton'; g2.textAlign = 'left'; g2.fillText(n === 1 ? 'LAP' : 'LAPPER', -150, 34); g2.fillRect(80, -50, 4, 100); g2.font = '700 52px Osw'; g2.fillText(`${n}.000 kr.`, 104, 30); }, { ew: 3 }); }
 } };
-
-/* 18: På lommen */
-const S_pocket = { t: 30.42, tc: 'light', tr: TR.slide(.2, 1, true), draw(g, t, lt) {
-  bgc(g, P.char); g.fillStyle = 'rgba(255,255,255,.05)'; for (let i = 0; i < 9; i++) g.fillRect(0, 200 + i * 200, W, 10);
-  const [sx, sy] = shake(t, pulse(t, 30.55, .25) * 10); g.translate(sx, sy);
-  // lomme
-  g.fillStyle = '#151313'; rr(g, 180, 1020, 720, 760, 80); g.fill(); g.fillStyle = P.redD; g.beginPath(); g.ellipse(540, 1030, 360, 70, 0, 0, 7); g.fill();
-  const inn = eo(seg(t, 30.45, 30.62));
-  g.save(); g.beginPath(); g.rect(0, 0, W, 1030); g.ellipse(540, 1030, 360, 70, 0, 0, 3.14); g.clip(); for (let i = 0; i < 6; i++) note(g, 470 + i * 26, lerp(500, 980, inn) - i * 18, 1.05, -1.4 + i * .1); g.restore();
-  g.fillStyle = '#1c1a19'; g.beginPath(); g.moveTo(180, 1040); g.quadraticCurveTo(540, 1180, 900, 1040); g.lineTo(900, 1780); g.lineTo(180, 1780); g.closePath(); g.fill();
-  g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 4; g.setLineDash([14, 10]); g.beginPath(); g.moveTo(200, 1070); g.quadraticCurveTo(540, 1200, 880, 1070); g.stroke(); g.setLineDash([]);
-  g.fillStyle = P.g4; rr(g, 520, 1130, 40, 90, 8); g.fill();
+/* 21 · På lommen */
+const S_pocket = { t: 30.4, tc: 'light', tr: TR.slide(.2, 1, true), draw(g, t, lt) {
+  bgc(g, '#1c1a19');
+  cut(g, 210, g2 => { g2.fillStyle = C2.red; g2.beginPath(); g2.moveTo(-50, 520); g2.quadraticCurveTo(200, 380, 300, 560); g2.lineTo(300, 2000); g2.lineTo(-50, 2000); g2.fill(); g2.beginPath(); g2.moveTo(1130, 520); g2.quadraticCurveTo(880, 380, 780, 560); g2.lineTo(780, 2000); g2.lineTo(1130, 2000); g2.fill(); }, { ew: 2 });
+  cut(g, 211, g2 => { g2.fillStyle = '#2e2c2a'; g2.beginPath(); g2.moveTo(120, 2000); g2.lineTo(150, 700); g2.quadraticCurveTo(540, 600, 930, 700); g2.lineTo(960, 2000); g2.fill(); }, { ew: 2 });
+  const inn = eo(seg(t, 30.42, 30.62));
+  g.save(); g.beginPath(); g.rect(0, 0, W, 1190); g.clip(); for (let i = 0; i < 4; i++) piece(g, 212 + i, 440 + i * 60, lerp(500, 1000, inn) - i * 30, .9, note1000, { r: -1.57 + (i - 1.5) * .12, ew: 2 }); g.restore();
+  cut(g, 216, g2 => { g2.fillStyle = '#262422'; g2.beginPath(); g2.moveTo(260, 1150); g2.quadraticCurveTo(540, 1220, 820, 1150); g2.lineTo(800, 1700); g2.quadraticCurveTo(540, 1800, 280, 1700); g2.closePath(); g2.fill(); g2.strokeStyle = '#d9d3c6'; g2.lineWidth = 5; g2.setLineDash([18, 12]); g2.beginPath(); g2.moveTo(290, 1180); g2.lineTo(310, 1680); g2.quadraticCurveTo(540, 1770, 770, 1680); g2.lineTo(790, 1180); g2.stroke(); g2.setLineDash([]); g2.fillStyle = '#b9a27e'; g2.beginPath(); g2.arc(300, 1170, 12, 0, 7); g2.arc(780, 1170, 12, 0, 7); g2.fill(); }, { ew: 2 });
 } };
-
-/* 19: Lidt her og lidt der – cykel langs stueetagen */
-const S_deliver = { t: 30.88, tc: 'light', tr: TR.dip(.2), draw(g, t, lt) {
-  bgc(g, '#161414');
-  const camX = lerp(0, 1100, eio(seg(t, 31.0, 31.75)) * .5 + eio(seg(t, 32.2, 32.85)) * .5);
-  g.translate(-camX, 0);
-  block(g, -200, 300, 2600, 1300, 4, 13, (a, b) => (b === 4 && a === 3) || (b === 10 && a === 3) ? 1 : hash(a * 5 + b) > .6 ? .5 : 0, { col: '#2a2725' });
-  g.fillStyle = '#242120'; g.fillRect(-200, 1600, 2600, 400);
-  // vinduer der åbner med hånd (HER / DER)
-  [[31.8, 760], [32.9, 1860]].forEach(([wt, wx]) => { const o = eo(seg(t, wt - .2, wt)); g.save(); g.translate(wx, 1300); g.fillStyle = 'rgba(0,0,0,.5)'; sil(g, 0, 300, .55, 2); g.restore(); if (o > 0) { const hx = wx + 60; hand(g, hx, 1430 + (1 - o) * 80, .45, -1.57, 'open', { sleeve: P.ink, cuff: false }); } });
-  // cykel
-  const bx = lerp(300, 760 - 60, eio(seg(t, 30.9, 31.7))) + lerp(0, 1100, eio(seg(t, 32.2, 32.85)));
-  const pedal = (t - 30.9) * 1.6;
-  rider(g, bx, 1760, .9, pedal, { hoodie: P.ink, bike: P.red });
-  // hånd-til-hånd
-  [[31.8], [32.9]].forEach(([wt], i) => { const k = pulse(t, wt, .5); if (k > 0) { const hx = (i ? 1860 : 760) + 60; note(g, hx - 10, 1500, .35, .3); impact(g, hx - 20, 1500, 60, k, P.red, 8, i + 1); } });
+/* 22 · Lidt her og lidt der – på cykel ved vinduerne */
+function rider2(g, ph) {
+  bike2(g, ph * 6.283);
+  const a = ph * 6.283, px = Math.cos(a) * 50, py = Math.sin(a) * 50;
+  g.strokeStyle = '#3a3836'; g.lineWidth = 56; g.lineCap = 'round'; g.beginPath(); g.moveTo(-70, -330); g.lineTo(10 + px * .5, -220 + py * .3); g.lineTo(-20 + px, -110 + py); g.stroke();
+  g.fillStyle = '#efeae0'; rr(g, -50 + px, -120 + py, 90, 34, 14); g.fill();
+  g.save(); g.translate(-70, -330); g.rotate(.3); g.fillStyle = '#2a2826'; rr(g, -70, -330, 140, 350, 50); g.fill(); g.restore();
+  g.strokeStyle = '#2a2826'; g.lineWidth = 46; g.beginPath(); g.moveTo(10, -600); g.lineTo(80, -440); g.lineTo(90, -350); g.stroke(); g.fillStyle = C2.skin; g.beginPath(); g.arc(92, -340, 26, 0, 7); g.fill();
+  g.save(); g.translate(30, -740); g.scale(.82, .82); kidProfile2(g, { body: false, cap: true, capCol: '#cfc9bd' }); g.restore();
+}
+const S_bike = { t: 30.9, tc: 'light', tr: TR.dip(.18), draw(g, t, lt) {
+  const camX = eio(seg(t, 32.1, 32.75)) * 920;
+  bgc(g, '#1b1a19'); g.translate(-camX, 0);
+  cut(g, 220, g2 => { g2.fillStyle = '#2d2b29'; g2.fillRect(-100, 520, 2400, 1100); g2.fillStyle = '#242221'; g2.fillRect(-100, 520, 2400, 60); g2.fillRect(-100, 1500, 2400, 40); }, { ew: 0 });
+  [[31.65, 640], [32.75, 1560]].forEach(([wt, wx], i) => { const op = eo(seg(t, wt - .15, wt + .05));
+    cut(g, 221 + i * 3, g2 => { g2.fillStyle = '#e8e2d2'; g2.fillRect(wx - 230, 780, 460, 360); g2.fillStyle = '#d0c9b8'; g2.fillRect(wx - 230, 780, 460, 40); g2.fillStyle = '#141313'; g2.beginPath(); g2.arc(wx + 60, 960, 70, 0, 7); g2.fill(); g2.fillRect(wx - 30, 1010, 190, 140); g2.fillStyle = '#5c5853'; g2.fillRect(wx - 40, 820, 60, 20); }, { ew: 0 });
+    cut(g, 222 + i * 3, g2 => { g2.fillStyle = '#3d4a55'; const pw = 230 * Math.cos(op * 1.2); g2.beginPath(); g2.moveTo(wx + 230, 780); g2.lineTo(wx + 230 - pw, 780 + op * 20); g2.lineTo(wx + 230 - pw, 1140 - op * 20); g2.lineTo(wx + 230, 1140); g2.closePath(); g2.fill(); g2.strokeStyle = '#d9d3c6'; g2.lineWidth = 10; g2.stroke(); g2.strokeRect(wx - 236, 774, 472, 372); }, { ew: 2 });
+    const hk = pulse(t, wt + .1, .6); if (op > .5) piece(g, 223 + i * 3, wx - 100, 1060, .42, g2 => hand2(g2, 'give', { sleeve: '#141313', skin: '#4a3a30', skinS: '#33271f', cuff: false }), { r: 3.14 + .3, ew: 2 });
+    if (hk > 0) piece(g, 228 + i, wx - 200, 1130, .22, note1000, { r: .4, ew: 2 }); });
+  const bx = lerp(-200, 420, eo(seg(t, 30.9, 31.6))) + lerp(0, 920, eio(seg(t, 32.1, 32.75)));
+  piece(g, 230, bx, 1640, .78, g2 => rider2(g2, (t - 30.9) * 1.4), { ew: 3 });
+  cut(g, 231, g2 => { g2.fillStyle = '#d9d3c6'; g2.fillRect(1150, -100, 70, 2200); }, { ew: 2 });
 } };
-
-/* 20: Hurtige penge – seddelstakken vokser op ad blokken, cykel → knallert → bil */
-const S_tower = { t: 33.25, tc: 'light', tr: TR.slide(.25, 1), draw(g, t, lt) {
-  bgc(g, '#141212');
-  const steps = [33.3, 33.6, 34.0, 34.3, 34.6, 34.9, 35.3, 35.7];
-  const lv = steps.filter(s => t >= s).length; const grow = lv * 9 + eo(seg(t, 35.7, 35.95)) * 40;
-  const n = Math.round(grow);
-  const top = 1760 - n * 16;
-  const camY = Math.min(0, top - 900) * eio(seg(t, 35.2, 35.9)) * .6;
-  g.translate(0, -camY);
-  block(g, 60, 420, 700, 1340, 7, 5, (a, b) => hash(a * 3 + b * 7) > .45 ? .8 : 0, { col: '#2b2826' });
-  g.fillStyle = '#1e1c1b'; g.fillRect(40, 400, 740, 30);
-  g.fillStyle = '#222'; g.fillRect(-100, 1760, 1300, 600);
-  // stak
-  stack(g, 900, 1760, 240, n, { label: true });
-  if (pulse(t, steps[lv - 1] || 0, .2) > 0) impact(g, 900, top, 140, pulse(t, steps[lv - 1], .25), P.red, 8, lv);
-  // sedler flyver ud over taget på MER'
-  if (t > 35.7) for (let i = 0; i < 14; i++) { const p = seg(t, 35.7 + i * .02, 36.1); note(g, 900 + (hash(i) - .5) * 900 * p, top - 100 - p * (300 + hash(i + 1) * 500) + p * p * 300, .45, p * 6 * (hash(i + 3) - .5)); }
-  // køretøj
+/* 23 · Hurtige penge – blokken, stakke, cykel → knallert → bil */
+const S_block = { t: 33.25, tc: 'light', tr: TR.wipeObj(.3, (g, x) => cut(g, 240, g2 => { g2.fillStyle = '#d9d3c6'; g2.fillRect(x + 280, -100, 140, 2200); }, { ew: 2 }), 700), draw(g, t, lt) {
+  bgc(g, '#161514');
+  cut(g, 241, g2 => block2(g2, -40, 420, 1160, 1260, 5, 7, (r, c) => hash(r * 7 + c * 3) > .55 ? 1 : 0), { ew: 0, sh: false });
+  g.fillStyle = '#1e1c1b'; g.fillRect(0, 1680, W, 300);
+  const steps = [33.6, 34.0, 34.3, 34.6, 34.9, 35.3, 35.7];
+  const lv = steps.filter(s => t >= s).length;
+  const stacks = [[640, lv > 0 ? 4 + Math.min(lv, 3) * 4 : 0], [800, Math.max(0, lv - 2) * 6], [960, Math.max(0, lv - 4) * 10 + (t > 35.7 ? 14 : 0)]];
+  stacks.forEach(([x, n], i) => { if (n > 0) piece(g, 242 + i, x, 1700, 1, g2 => bundle(g2, 220, n), { ew: 2 }); });
+  if (lv > 0) { const si = Math.min(2, Math.floor((lv - 1) / 2.4)); ticks(g, stacks[si][0], 1700 - 22 * stacks[si][1], 130, pulse(t, steps[lv - 1], .3), C2.red, 8, lv, 40, 6); }
   const v = t < 34.3 ? 0 : t < 35.7 ? 1 : 2, pop = pulse(t, v === 1 ? 34.3 : 35.7, .3);
-  g.save(); g.translate(330, 1760); g.scale(1 + pop * .1, 1 - pop * .05);
-  if (v === 0) bike(g, 0, 0, .9, t * 4); else if (v === 1) scooter(g, 0, 0, 1.05); else car(g, 0, 0, .85);
-  g.restore();
+  piece(g, 246 + v, 250, 1720, (v === 2 ? .62 : .72) * (1 + pop * .08), g2 => { if (v === 0) bike2(g2, t * 3); else if (v === 1) moped(g2); else sedan34(g2, {}); }, { ew: 3 });
 } };
-
-/* 21: Notesbogen – mit blæk føles li'som blod */
-const NB = ['Ti år gammel, så min fætter', "hak' en plade på køkkenbordet.", "Han sagde: Hva' laver du?", "Lær at bank' på min dør.", ''];
+/* 24 · Notesbogen – mit blæk føles li'som blod */
+const NB = ['Ti år gammel, så min fætter', "hak' en plade på køkkenbordet.", "Han sagde: Hva' laver du?", "Lær at bank' på min dør."];
 const NB_LAST = "Mit blæk føles li'som";
-let PEN = [600, 1500];
 const S_book = { t: 36.08, tc: 'dark', tr: TR.cut(), draw(g, t, lt) {
-  bgc(g, P.paper); g.save(); g.beginPath(); g.rect(0, 0, W, H); g.clip(); texture(g, .12); g.restore();
-  const z = 1 + lt * .03; cam(g, 540, 1100, z, 540, 1100);
-  g.strokeStyle = 'rgba(80,90,110,.25)'; g.lineWidth = 3; for (let y = 840; y < 2000; y += 74) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
-  g.strokeStyle = 'rgba(201,40,43,.6)'; g.beginPath(); g.moveTo(120, 0); g.lineTo(120, H); g.stroke();
-  g.fillStyle = P.ink; [500, 1100, 1700].forEach(y => { g.beginPath(); g.arc(56, y, 22, 0, 7); g.fill(); });
-  g.fillStyle = '#2b2a33'; g.font = '62px Hand'; g.textAlign = 'left';
-  NB.forEach((l, i) => g.fillText(l, 150, 1130 + i * 74));
-  const ch = Math.floor(NB_LAST.length * seg(t, 36.1, 37.3));
-  const s = NB_LAST.slice(0, ch); const red = seg(t, 37.4, 37.6);
-  g.fillStyle = red > 0 ? P.red : '#2b2a33'; g.fillText(s, 150, 1130 + 4 * 74);
-  const ex = 150 + g.measureText(s).width; PEN = [ex, 1130 + 4 * 74];
-  // blækklat der vokser på BLOD
-  if (t > 37.4) { const r = eo(seg(t, 37.4, 37.7)) * 140; g.fillStyle = P.red; blob(g, ex + 20, PEN[1] + 10, r, 9, 4); g.fill(); for (let i = 0; i < 5; i++) { const p = seg(t, 37.42 + i * .03, 37.7); g.beginPath(); g.arc(ex + 20 + Math.cos(i * 1.3) * (r + 50 * p), PEN[1] + 10 + Math.sin(i * 1.3) * (r + 50 * p), 12 * (1 - p * .4), 0, 7); g.fill(); } }
-  // pen + hånd
-  const wob = Math.sin(t * 30) * 6;
-  g.save(); g.translate(ex + 10, PEN[1] - 6 + wob); g.rotate(.6); g.fillStyle = P.ink; rr(g, -10, -330, 20, 330, 8); g.fill(); g.fillStyle = P.g4; g.beginPath(); g.moveTo(-8, 0); g.lineTo(8, 0); g.lineTo(0, 22); g.fill(); g.restore();
-  hand(g, ex + 120, PEN[1] - 80 + wob, .7, -2.4, 'fist', { sleeve: P.char, cuffCol: P.ink });
+  bgc(g, '#f1ede4');
+  g.strokeStyle = 'rgba(90,100,120,.25)'; g.lineWidth = 3; for (let y = 200; y < 2000; y += 82) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  g.strokeStyle = 'rgba(201,40,43,.7)'; g.beginPath(); g.moveTo(110, 0); g.lineTo(110, H); g.stroke();
+  [560, 1100, 1640].forEach((y, i) => cut(g, 250 + i, g2 => { g2.fillStyle = '#141313'; g2.beginPath(); g2.arc(48, y, 22, 0, 7); g2.fill(); }, { ew: 0, sh: false }));
+  g.fillStyle = '#2a2a33'; g.font = '62px Hand'; g.textAlign = 'left';
+  NB.forEach((l, i) => g.fillText(l, 150, 1004 + i * 82));
+  const ch = Math.floor(NB_LAST.length * seg(t, 36.1, 37.3)), s = NB_LAST.slice(0, ch);
+  const ey = 1004 + 4 * 82; g.fillStyle = '#2a2a33'; g.fillText(s, 150, ey); const ex = 150 + g.measureText(s).width;
+  if (t > 37.4) cut(g, 255, g2 => { const r = eo(seg(t, 37.4, 37.7)) * 200; g2.fillStyle = C2.red; blob(g2, ex + 120, ey + 10, r, 9, 4); g2.fill(); for (let i = 0; i < 7; i++) { const p = seg(t, 37.42 + i * .03, 37.7); g2.beginPath(); g2.arc(ex + 120 + Math.cos(i * 1.2) * (r + 60 * p), ey + 10 + Math.sin(i * 1.2) * (r + 60 * p), 16, 0, 7); g2.fill(); } g2.fillStyle = '#f1ede4'; g2.font = '80px Hand'; g2.textAlign = 'center'; if (r > 120) g2.fillText('blod', ex + 120, ey + 34); }, { ew: 0, sh: [6, 2, 4, .3] });
+  const wob = Math.sin(t * 28) * 8, px = t > 37.4 ? ex + 230 : ex + 20;
+  piece(g, 256, px, ey + 6 + wob, 1, g2 => { g2.save(); g2.rotate(.55); g2.fillStyle = '#141313'; rr(g2, -12, -420, 24, 420, 10); g2.fill(); g2.fillStyle = '#6d6964'; g2.beginPath(); g2.moveTo(-10, 0); g2.lineTo(10, 0); g2.lineTo(0, 28); g2.fill(); g2.restore(); g2.translate(150, -190); g2.rotate(-2.4); g2.scale(.75, .75); hand2(g2, 'fist', { sleeve: 'skin', arm: 700, armW: 160 }); }, { ew: 3 });
 } };
-
-/* 22: Dårlige minder kører rundt i hovedet */
-const S_mind = { t: 37.72, tc: 'dark', tr: TR.flood(.4, 620, 1450, P.red), draw(g, t, lt) {
-  bgc(g, P.red); g.fillStyle = P.redL; g.beginPath(); g.arc(560, 1250, 620 + Math.sin(t * 2) * 10, 0, 7); g.fill(); g.save(); g.beginPath(); g.rect(0, 0, W, H); g.clip(); texture(g, .1); g.restore();
-  const z = 1 + lt * .03; cam(g, 560, 1300, z, 560, 1300);
-  const spin = (t - 38.4) * (t > 39.05 ? 2.8 : 1.0) + (t > 39.05 ? (t - 39.05) * 1.6 : 0);
-  const cards = ['lamp', 'door', 'bag', 'note', 'car'];
-  const orbit = (front) => cards.forEach((k, i) => {
-    const app = eo(seg(t, 38.4 + i * .08, 38.6 + i * .08)); if (app <= 0) return;
-    const a = spin + i / cards.length * 6.283; const fz = Math.sin(a); if ((fz > 0) !== front) return;
-    const x = 600 + Math.cos(a) * 420, y = 900 + fz * 90, s = (.72 + fz * .18) * app;
-    g.save(); g.translate(x, y); g.scale(s, s); shadow(g, 16, 0, 10, 'rgba(0,0,0,.35)'); g.fillStyle = P.paper; g.fillRect(-120, -150, 240, 300); noShadow(g); g.fillStyle = P.ink; g.fillRect(-100, -130, 200, 220);
-    g.save(); g.beginPath(); g.rect(-100, -130, 200, 220); g.clip();
-    if (k === 'lamp') { lamp(g, 0, -100, .6, 300, .5, 1); } else if (k === 'door') { door(g, -50, -100, 100, 200, { col: P.red, frame: P.cream, plate: '2.TV' }); } else if (k === 'bag') { g.fillStyle = P.red; rr(g, -60, -40, 120, 120, 20); g.fill(); } else if (k === 'note') { note(g, 0, 0, .45, -.3); } else { car(g, 0, 50, .25); }
-    g.restore(); g.fillStyle = P.ink; g.font = '30px Hand'; g.textAlign = 'center'; g.fillText(['køkkenet', '2.TV', 'skolen', '42 lapper', 'drømmen'][i], 0, 132); g.restore(); });
-  orbit(false);
-  profile(g, 650, 1480, 1.75, -1, { cap: true, capCol: P.cream, glasses: true, body: P.char });
-  orbit(true);
-  // fartstriber om kredsløbet
-  if (t > 39.05) { g.strokeStyle = 'rgba(235,229,213,.5)'; g.lineWidth = 5; for (let i = 0; i < 3; i++) { g.beginPath(); g.ellipse(600, 900, 440 + i * 20, 100 + i * 8, 0, spin + i, spin + i + 1.2); g.stroke(); } }
+/* 25 · Dårlige minder kører rundt i hovedet */
+const S_mind = { t: 37.72, tc: 'dark', tr: TR.flood(.4, 640, 1500, C2.red), draw(g, t, lt) {
+  bgc(g, C2.red);
+  cut(g, 260, g2 => { g2.fillStyle = '#d8443a'; g2.beginPath(); g2.arc(600, 1250, 620, 0, 7); g2.fill(); }, { ew: 0, sh: [40, 0, 0, .3] });
+  const op = eo(seg(t, 38.95, 39.2));
+  piece(g, 261, 620, 1380, 1.55, g2 => artistProfile2(g2, { capOpen: op }), { ew: 3 });
+  if (op > 0) {
+    const spin = (t - 38.95) * 2.4, items = ['bag', 'fist', 'knife', 'gun', 'door'];
+    items.map((k, i) => { const a = spin + i / items.length * 6.283; return [Math.sin(a), Math.cos(a), k, i]; }).sort((a, b) => a[1] - b[1]).forEach(([sn, cs, k, i]) => {
+      const x = 620 + sn * 260, y = 900 - cs * 30, w = 150 * Math.max(.15, Math.abs(cs * .6 + .4)), h = 230;
+      cut(g, 262 + i, g2 => { g2.save(); g2.translate(x, y); g2.scale(op, op); g2.fillStyle = i % 2 ? '#efeae0' : C2.redD; g2.fillRect(-w / 2, -h, w, h); g2.strokeStyle = 'rgba(0,0,0,.2)'; g2.lineWidth = 4; g2.strokeRect(-w / 2 + 10, -h + 10, w - 20, h - 20);
+        g2.save(); g2.translate(0, -h / 2); g2.scale(w / 150, 1);
+        if (k === 'bag') { g2.fillStyle = i % 2 ? C2.red : '#efeae0'; rr(g2, -40, -30, 80, 70, 10); g2.fill(); }
+        else if (k === 'fist') { g2.scale(.25, .25); hand2(g2, 'fist', { sleeve: 'stripe' }); }
+        else if (k === 'knife') { g2.rotate(-1.57); g2.scale(.3, .3); knife(g2); }
+        else if (k === 'gun') { g2.scale(.16, .16); pistol(g2); }
+        else { g2.fillStyle = '#3a3836'; g2.fillRect(-36, -70, 72, 140); g2.fillStyle = '#efeae0'; g2.beginPath(); g2.arc(24, 0, 6, 0, 7); g2.fill(); }
+        g2.restore(); g2.restore(); }, { ew: 2 }); });
+  }
 } };
-
-/* 23: Alle de nætter jeg var ude – mor i vinduet */
-const S_nights = { t: 40.65, tc: 'light', tr: TR.iris(.35, 600, 900), draw(g, t, lt) {
-  bgc(g, '#131111');
-  const up = eio(seg(t, 42.4, 43.2));
-  cam(g, lerp(540, 420, up), lerp(1150, 900, up), lerp(1, 1.5, up), 540, 1150);
-  block(g, -200, 160, 1500, 1500, 6, 7, (a, b) => (a === 1 && b === 2) ? 0 : hash(a * 9 + b * 4) > .72 ? .35 : 0, { col: '#252221' });
-  // mors vindue
-  const wx = -200 + 2 * (1500 / 7) + (1500 / 7) * .18, wy = 160 + 1 * 250 + 250 * .2, ww = (1500 / 7) * .64, wh = 250 * .52;
-  const off = seg(t, 43.05, 43.2);
-  g.fillStyle = `rgba(240,226,190,${1 - off * .85})`; g.fillRect(wx, wy, ww, wh);
-  if (off < 1) { g.save(); g.beginPath(); g.rect(wx, wy, ww, wh); g.clip(); const turn = eo(seg(t, 42.6, 42.9)); g.fillStyle = P.ink; g.beginPath(); g.ellipse(wx + ww * .5, wy + wh * .42, 24, 30, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(wx + ww * .5, wy + wh * 1.05, 58 - turn * 18, 60, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(wx + ww * .5 - 4, wy + wh * .3, 30, 18, 0, 0, 7); g.fill(); g.restore(); }
-  g.fillStyle = 'rgba(240,226,190,.5)'; g.fillRect(wx + ww * .48, wy, 4, wh);
-  g.fillStyle = '#1d1b1a'; g.fillRect(-300, 1660, 1700, 400);
-  // gadelygte med crew
-  lamp(g, 580, 900, 1.0, 900, 1.3, 1);
-  g.fillStyle = P.g3; g.fillRect(572, 900, 16, 1000);
-  g.fillStyle = P.g2; g.fillRect(300, 1640, 520, 30); g.fillRect(320, 1670, 20, 120); g.fillRect(780, 1670, 20, 120);
-  sil(g, 380, 1800, .55, 1); sil(g, 520, 1800, .55, 1); sil(g, 230, 1820, .62, 2); sil(g, 820, 1820, .62, 3);
-  // en enkelt rød glød (lighter) på JEG VAR UDE
-  const gl = seg(t, 41.8, 41.95) * (1 - seg(t, 42.4, 42.6)); if (gl > 0) { g.fillStyle = rg(g, 560, 1520, 0, 50, [[0, `rgba(224,74,59,${gl})`], [1, 'rgba(224,74,59,0)']]); g.fillRect(500, 1460, 120, 120); }
-  // ur i hjørnet: nætterne går
-  const hrs = (t - 40.65) * 2.2; g.save(); g.translate(880, 330); g.fillStyle = P.paper; g.beginPath(); g.arc(0, 0, 80, 0, 7); g.fill(); g.strokeStyle = P.ink; g.lineWidth = 8; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.sin(hrs * .52) * 40, -Math.cos(hrs * .52) * 40); g.moveTo(0, 0); g.lineTo(Math.sin(hrs * 6.28) * 64, -Math.cos(hrs * 6.28) * 64); g.stroke(); g.restore();
+/* 26 · Alle de nætter – gadelygten og crewet */
+function crewSil(g, kind) { g.fillStyle = '#141212';
+  if (kind === 'sit') { rr(g, -80, -520, 160, 300, 60); g.fill(); rr(g, -80, -260, 230, 80, 36); g.fill(); rr(g, 100, -250, 70, 250, 30); g.fill(); g.beginPath(); g.arc(0, -590, 80, 0, 7); g.fill(); g.beginPath(); g.moveTo(-90, -580); g.quadraticCurveTo(0, -720, 90, -580); g.lineTo(96, -520); g.lineTo(-96, -520); g.fill(); }
+  else { rr(g, -95, -840, 190, 430, 66); g.fill(); rr(g, -82, -440, 74, 440, 30); g.fill(); rr(g, 8, -440, 74, 440, 30); g.fill(); rr(g, -130, -800, 56, 360, 26); g.fill(); rr(g, 74, -800, 56, 360, 26); g.fill(); g.beginPath(); g.arc(0, -920, 80, 0, 7); g.fill(); if (kind === 'cap') { g.fillStyle = '#d9d3c6'; g.beginPath(); g.ellipse(0, -960, 90, 50, 0, 3.14, 6.28); g.fill(); g.fillRect(-10, -970, 150, 18); } if (kind === 'hood') { g.beginPath(); g.moveTo(-100, -900); g.quadraticCurveTo(0, -1060, 100, -900); g.lineTo(110, -800); g.lineTo(-110, -800); g.fill(); } } }
+const S_nights = { t: 40.65, tc: 'light', tr: TR.iris(.3, 600, 900), draw(g, t, lt) {
+  bgc(g, '#151413');
+  cut(g, 270, g2 => block2(g2, -40, 470, 1160, 900, 4, 8, (r, c) => hash(r * 5 + c * 7) > .6 ? 1 : 0), { ew: 0, sh: false });
+  g.fillStyle = '#1f1d1c'; g.fillRect(0, 1700, W, 300);
+  cut(g, 271, g2 => { g2.fillStyle = '#e6dfcd'; g2.beginPath(); g2.moveTo(470, 580); g2.lineTo(650, 580); g2.lineTo(1080, 1720); g2.lineTo(40, 1720); g2.closePath(); g2.fill(); }, { ew: 0, sh: false });
+  cut(g, 272, g2 => { g2.strokeStyle = '#141313'; g2.lineWidth = 20; g2.beginPath(); g2.moveTo(700, 1800); g2.lineTo(700, 620); g2.quadraticCurveTo(700, 560, 640, 560); g2.lineTo(480, 560); g2.stroke(); g2.fillStyle = '#141313'; rr(g2, 460, 545, 200, 40, 14); g2.fill(); }, { ew: 2 });
+  piece(g, 273, 200, 1720, .78, g2 => crewSil(g2, 'cap'), { ew: 2 }); piece(g, 274, 430, 1720, .78, g2 => crewSil(g2, 'sit'), { ew: 2 }); piece(g, 275, 650, 1720, .78, g2 => crewSil(g2, 'sit'), { ew: 2 }); piece(g, 276, 900, 1740, .82, g2 => crewSil(g2, 'hood'), { ew: 2 });
+  const gl = .7 + Math.sin(t * 9) * .3; g.fillStyle = rg(g, 560, 1300, 0, 40, [[0, `rgba(230,60,45,${gl})`], [1, 'rgba(230,60,45,0)']]); g.fillRect(500, 1240, 120, 120); g.fillStyle = C2.red; g.beginPath(); g.arc(560, 1300, 10, 0, 7); g.fill();
+  g.strokeStyle = 'rgba(220,214,200,.5)'; g.lineWidth = 4; g.beginPath(); g.moveTo(560, 1290); g.bezierCurveTo(540, 1200, 600, 1150, 570, 1060 - Math.sin(t * 2) * 20); g.stroke();
 } };
-
-/* 24: F*CK! – kunstneren råber, glasset knuses */
-const S_fuck = { t: 43.45, tc: 'light', tr: TR.shatter(.4, 540, 1100), draw(g, t, lt) {
-  bgc(g, P.red); g.fillStyle = P.redL; g.beginPath(); g.arc(540, 1300, 640, 0, 7); g.fill(); g.save(); g.beginPath(); g.rect(0, 0, W, H); g.clip(); texture(g, .1); g.restore();
-  const [sx, sy] = shake(t, pulse(t, 43.5, .5) * 22 + 3); g.translate(sx, sy);
-  burst(g, 540, 1300, 680, 900, 24, P.redD, 12, t * .2, 1);
-  const z = 1 + eo(seg(lt, 0, .3)) * .06 + lt * .02; cam(g, 540, 1400, z, 540, 1400);
-  manFront(g, 540, 1500, 1.0, { cap: true, capCol: P.cream, chain: true, mic: true, jacket: P.char, heart: 1, mouth: .9 + Math.sin(t * 30) * .1 });
-  cracks(g, 880, 700, .8, P.ink, 9, 7);
+/* 26b · det forstod de nu – kunstneren og vennen træder frem */
+function friend2(g) {
+  g.save(); g.beginPath(); g.moveTo(-300, 1100); g.lineTo(-290, 40); g.quadraticCurveTo(-260, -70, -140, -90); g.lineTo(140, -90); g.quadraticCurveTo(260, -70, 290, 40); g.lineTo(300, 1100); g.closePath(); g.clip();
+  g.fillStyle = '#5c5a52'; g.fillRect(-320, -100, 640, 1220); for (let i = 0; i < 70; i++) { g.fillStyle = ['#3d3b36', '#8a867a', '#2a2926'][i % 3]; g.beginPath(); g.ellipse(-300 + hash(i) * 600, -80 + hash(i + 7) * 1180, 40 + hash(i + 2) * 50, 20 + hash(i + 3) * 30, hash(i + 4) * 3, 0, 7); g.fill(); } g.restore();
+  g.fillStyle = '#3a3836'; g.fillRect(-60, -190, 120, 120);
+  g.fillStyle = '#4a4743'; g.beginPath(); g.ellipse(0, -270, 112, 140, 0, 0, 7); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.07)'; for (let i = 0; i < 9; i++) g.fillRect(-100 + i * 24, -400, 6, 260);
+  g.fillStyle = C2.skin; rr(g, -76, -300, 152, 50, 20); g.fill(); [-34, 34].forEach(k => { g.fillStyle = '#141313'; g.beginPath(); g.ellipse(k, -276, 13, 10, 0, 0, 7); g.fill(); });
+}
+const S_crew = { t: 42.55, tc: 'light', tr: TR.slide(.22, 1), draw(g, t, lt) {
+  bgc(g, '#151413');
+  cut(g, 280, g2 => block2(g2, -40, 470, 1160, 900, 4, 8, (r, c) => hash(r * 5 + c * 7) > .6 ? 1 : 0), { ew: 0, sh: false });
+  cut(g, 281, g2 => { g2.fillStyle = '#e6dfcd'; g2.beginPath(); g2.moveTo(420, 560); g2.lineTo(660, 560); g2.lineTo(1100, 1800); g2.lineTo(-20, 1800); g2.closePath(); g2.fill(); }, { ew: 0, sh: false });
+  piece(g, 282, 130, 1600, .6, g2 => crewSil(g2, 'cap'), { ew: 2 }); piece(g, 283, 960, 1620, .62, g2 => crewSil(g2, 'hood'), { ew: 2 });
+  piece(g, 284, 740, 1420, .75, friend2, { ew: 3 });
+  piece(g, 285, 380, 1400, .72, g2 => artist2(g2, { mouth: Math.abs(Math.sin(t * 20)) * .7 }), { ew: 3 });
 } };
-
-/* 25: Titelkort */
+/* 27 · F*CK! – papiret flænses */
+const S_fuck = { t: 43.45, tc: 'light', tr: TR.shatter(.38, 540, 1000), draw(g, t, lt) {
+  bgc(g, '#9d1f21');
+  const [sx, sy] = shake(t, pulse(t, 43.5, .5) * 18 + 2); g.translate(sx, sy);
+  cut(g, 290, g2 => { g2.fillStyle = '#d8443a'; g2.beginPath(); g2.arc(560, 1250, 600, 0, 7); g2.fill(); }, { ew: 0, sh: [40, 0, 0, .35] });
+  for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283 + .3, R = 900 + hash(i) * 120; cut(g, 291 + i, g2 => { g2.fillStyle = '#1c1a19'; g2.beginPath(); const x = 540 + Math.cos(a) * R, y = 1000 + Math.sin(a) * R * 1.2; g2.moveTo(x, y); g2.lineTo(x + Math.cos(a + 1.4) * 260, y + Math.sin(a + 1.4) * 260); g2.lineTo(x + Math.cos(a) * 500, y + Math.sin(a) * 500); g2.lineTo(x + Math.cos(a - 1.4) * 240, y + Math.sin(a - 1.4) * 240); g2.closePath(); g2.fill(); }, { ew: 3 }); }
+  piece(g, 300, 540, 1460, .92, g2 => artist2(g2, { mouth: .9 + Math.sin(t * 30) * .1, heart: .3 }), { ew: 3 });
+  g.strokeStyle = '#141313'; g.lineWidth = 8; for (let i = 0; i < 6; i++) { const a = i * 1.05 + .4; g.beginPath(); g.moveTo(540 + Math.cos(a) * 520, 900 + Math.sin(a) * 600); g.lineTo(540 + Math.cos(a) * 640, 900 + Math.sin(a) * 720); g.stroke(); }
+} };
+/* 28 · Titel */
 const S_title = { t: 44.75, tc: 'light', tr: TR.dip(.15), draw(g, t, lt) {
   bgc(g, '#151313');
-  const rot = lt * .3; burst(g, 540, 940, 430, 520, 30, P.cream, 6, rot, eo(seg(lt, 0, .3)));
-  if (t > 45.4) burst(g, 540, 940, 470, 560, 18, P.red, 8, -rot, pulse(t, 45.4, .6));
-  const stamp = (txt, st, y, font, col, size) => { const p = seg(t, st, st + .14); if (p <= 0) return; const s = lerp(2.2, 1, back(p, 1.2)); g.save(); g.translate(540, y); g.scale(s, s); g.globalAlpha = clamp(p * 2); g.font = `${size}px ${font}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = P.ink; g.fillText(txt, 6, 8); g.fillStyle = col; g.fillText(txt, 0, 0); g.restore(); };
-  stamp('MELLEM', 44.9, 720, 'Slab', P.cream, 130); stamp('FINGA', 45.1, 860, 'Slab', P.cream, 130); stamp('MUZIK', 45.4, 1000, 'Slab', P.cream, 130);
-  const b = seg(t, 45.65, 45.8); if (b > 0) { g.save(); g.translate(540, 1180); g.scale(lerp(1.6, 1, eo(b)), lerp(1.6, 1, eo(b))); g.rotate(-.03); shadow(g, 0, 8, 10, P.ink); g.fillStyle = P.red; g.fillRect(-260, -80, 520, 160); noShadow(g); g.fillStyle = P.paper; g.font = '130px Anton'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('BRANCO', 0, 6); g.restore(); }
-  const c = seg(t, 45.95, 46.1); if (c > 0) { g.globalAlpha = c; g.fillStyle = P.cream; g.font = '56px Osw'; g.textAlign = 'center'; g.fillText('Cypher #3.5', 540, 1340); g.globalAlpha = 1; }
+  for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283 + lt * .15, r0 = 560, p = eo(seg(lt, 0, .4)); g.strokeStyle = '#e8e2d4'; g.lineWidth = 6; g.beginPath(); g.moveTo(540 + Math.cos(a) * r0, 980 + Math.sin(a) * r0 * 1.05); g.lineTo(540 + Math.cos(a) * (r0 + 70 * p), 980 + Math.sin(a) * (r0 + 70 * p) * 1.05); g.stroke(); }
+  const stamp = (txt, st, y, id) => { const p = seg(t, st, st + .14); if (p <= 0) return; const s = lerp(2.0, 1, back(p, 1.2)); cut(g, id, g2 => { g2.translate(540, y); g2.scale(s, s); g2.font = '150px Slab'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillStyle = '#ece6d8'; g2.fillText(txt, 0, 0); }, { ew: 3, sh: [6, 4, 6, .6] }); };
+  stamp('MELLEM', 44.9, 700, 310); stamp('FINGA', 45.1, 850, 311); stamp('MUZIK', 45.4, 1000, 312);
+  const b = seg(t, 45.65, 45.8); if (b > 0) cut(g, 313, g2 => { g2.translate(540, 1210); const s = lerp(1.6, 1, eo(b)); g2.scale(s, s); g2.fillStyle = C2.red; g2.fillRect(-300, -100, 600, 200); g2.strokeStyle = '#ece6d8'; g2.lineWidth = 6; g2.strokeRect(-282, -82, 564, 164); g2.fillStyle = '#ece6d8'; g2.font = '160px Anton'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText('BRANCO', 0, 8); }, { ew: 3 });
+  const c = seg(t, 45.95, 46.1); if (c > 0) { g.globalAlpha = c; g.fillStyle = '#d9d3c6'; g.font = '700 64px Osw'; g.textAlign = 'center'; g.fillText('Cypher #3.5', 540, 1400); g.globalAlpha = 1; }
 } };
-
-/* 26: Outro – LIKE / FØLG / ØNSK NÆSTE SANG som tre døre */
-const S_outro = { t: 46.75, tc: 'light', tr: TR.door(.3, P.red), draw(g, t, lt) {
-  bgc(g, '#1d1b1a'); stripes(g, 0, 0, W, H, 40, 'rgba(255,255,255,.03)'); g.fillStyle = '#151313'; g.fillRect(0, 1560, W, 400);
-  const D = [[46.9, P.red, 'LIKE', 'heart'], [47.15, P.cream, 'FØLG', 'plus'], [47.4, P.red, 'ØNSK|NÆSTE|SANG', 'chat']];
-  D.forEach(([ot, col, label, icon], i) => {
-    const x = 90 + i * 310, y = 640, w = 280, h = 920;
-    const op = eo(seg(t, ot, ot + .25));
-    door(g, x, y, w, h, { col: P.char, frame: P.g3, open: op * .9, frameW: 14, inside: g2 => {
-      g2.fillStyle = col; g2.fillRect(x, y, w, h); const ink = col === P.cream ? P.ink : P.paper;
-      g2.save(); g2.translate(x + w / 2, y + 300);
-      if (icon === 'heart') { heartPath(g2, 0, 0, 80); g2.fillStyle = P.paper; g2.fill(); }
-      else if (icon === 'plus') { g2.fillStyle = P.ink; g2.beginPath(); g2.arc(0, 0, 80, 0, 7); g2.fill(); g2.fillStyle = P.paper; g2.fillRect(-46, -10, 92, 20); g2.fillRect(-10, -46, 20, 92); }
-      else { g2.fillStyle = P.paper; rr(g2, -90, -70, 180, 120, 16); g2.fill(); g2.beginPath(); g2.moveTo(-40, 50); g2.lineTo(-60, 100); g2.lineTo(0, 50); g2.fill(); g2.fillStyle = P.red; [-40, 0, 40].forEach(k => { g2.beginPath(); g2.arc(k, -10, 12, 0, 7); g2.fill(); }); }
-      g2.restore();
-      const ls = label.split('|'); g2.fillStyle = ink; g2.font = `${ls.length > 1 ? 92 : 120}px Anton`; g2.textAlign = 'center'; ls.forEach((l, k) => g2.fillText(l, x + w / 2, y + 560 + k * 100 - (ls.length > 1 ? 40 : 0)));
-    } });
+/* 29 · Outro: LIKE / FØLG / ØNSK NÆSTE SANG */
+const S_outro = { t: 46.75, tc: 'light', tr: TR.door(.3, '#2c2a28'), draw(g, t, lt) {
+  bgc(g, '#1c1a19'); g.fillStyle = '#141312'; g.fillRect(0, 1500, W, 500);
+  cut(g, 320, g2 => { g2.fillStyle = '#9a958d'; g2.fillRect(60, 560, 960, 980); g2.fillStyle = '#2a2826'; g2.fillRect(84, 584, 912, 932); }, { ew: 2 });
+  [[46.9, C2.red, 'LIKE', 'heart'], [47.1, '#ece6d8', 'FØLG', 'plus'], [47.35, C2.red, 'ØNSK|NÆSTE|SANG', 'chat']].forEach(([ot, col, label, ic], i) => {
+    const x = 100 + i * 300, w = 280, op = eo(seg(t, ot, ot + .22));
+    cut(g, 321 + i, g2 => { g2.fillStyle = col; g2.fillRect(x, 600, w, 900); const ink = col === C2.red ? '#ece6d8' : '#141313';
+      g2.save(); g2.translate(x + w / 2, 820);
+      if (ic === 'heart') { heartPath(g2, 0, 0, 90); g2.fillStyle = '#ece6d8'; g2.fill(); } else if (ic === 'plus') { g2.fillStyle = '#141313'; g2.beginPath(); g2.arc(0, 0, 86, 0, 7); g2.fill(); g2.fillStyle = '#ece6d8'; g2.fillRect(-50, -11, 100, 22); g2.fillRect(-11, -50, 22, 100); } else { g2.fillStyle = '#ece6d8'; g2.fillRect(-100, -70, 200, 130); g2.beginPath(); g2.moveTo(-50, 60); g2.lineTo(-70, 110); g2.lineTo(0, 60); g2.fill(); g2.fillStyle = C2.red; [-45, 0, 45].forEach(k => { g2.beginPath(); g2.arc(k, -6, 13, 0, 7); g2.fill(); }); }
+      g2.restore(); const ls = label.split('|'); g2.fillStyle = ink; g2.font = `${ls.length > 1 ? 96 : 120}px Anton`; g2.textAlign = 'center'; ls.forEach((l, k) => g2.fillText(l, x + w / 2, 1160 + k * 104 - (ls.length > 1 ? 50 : 0))); }, { ew: 2, sh: false });
+    const dw = w * (1 - op); if (dw > 2) cut(g, 330 + i, g2 => { g2.fillStyle = '#3a3836'; g2.fillRect(x + w - dw, 600, dw, 900); g2.fillStyle = 'rgba(255,255,255,.06)'; g2.fillRect(x + w - dw + 10, 620, Math.max(0, dw - 20), 300); g2.fillStyle = '#9a958d'; g2.fillRect(x + w - dw + 16, 1040, 12, 70); }, { ew: 2 });
   });
 } };
-/* 27: loop – den røde dør vender tilbage = videoens første billede */
-const S_loop = { t: 47.85, tc: 'dark', tr: TR.door(.35, P.red), draw(g, t, lt) { S_stair.draw(g, 0, 0); } };
+/* 30 · Loop: hjerte-døren med øjet igen */
+const S_loop = { t: 47.95, tc: 'light', tr: TR.zoomOut(.25, 540, 900, 4), draw(g, t, lt) { S_heart.draw(g, 0, 0); } };
 
-SCENES = [S_stair, S_spiral, S_hand, S_kid, S_kitchen, S_board, S_cousin, S_knock, S_door, S_slam, S_plans, S_talk, S_job, S_car, S_bag, S_run, S_money, S_pocket, S_deliver, S_tower, S_book, S_mind, S_nights, S_fuck, S_title, S_outro, S_loop];
+/* undertekst-boks i starten (som referencen) */
+window.OVER = (g, t) => { if (t > 2.95) return; const a = 1 - seg(t, 2.8, 2.95); g.globalAlpha = a; g.fillStyle = 'rgba(28,26,25,.82)'; rr(g, 160, 1090, 760, 150, 26); g.fill(); g.fillStyle = '#f5f1e8'; g.font = '700 50px Osw'; g.textAlign = 'center'; g.fillText('Han var 10, da han gik', 540, 1150); g.fillText('ind ad den forkerte dør', 540, 1212); g.globalAlpha = 1; };
+
+SCENES = [S_heart, S_artist, S_hearts, S_corr, S_spot, S_peek, S_kitchen, S_board, S_kitchen2, S_knock, S_hall, S_close, S_slam, S_table, S_talk, S_job, S_benz, S_school, S_run, S_money, S_pocket, S_bike, S_block, S_book, S_mind, S_nights, S_crew, S_fuck, S_title, S_outro, S_loop];
 E.start();
 </script></body></html>

@@ -51,6 +51,46 @@ function camKF(KF, t) {
 /* rystelse */
 function shake(t, amt, seed = 1) { return [Math.sin(t * 71 + seed) * amt + Math.sin(t * 37 + seed * 3) * amt * .5, Math.cos(t * 63 + seed) * amt + Math.sin(t * 29 + seed) * amt * .5]; }
 
+/* ---------- stop-motion + papirklip ---------- */
+const STOP = { fps: 15, boil: 1.5, edge: '#f0eadb', on: true };   // animation "på toere" + udklip der koger
+let CUT_F = 0;                                                     // aktuelt stop-motion-billede (heltal)
+const CL = {};
+function cutLayers(c) { const k = c.width + 'x' + c.height; if (!CL[k]) CL[k] = [mk(c.width, c.height), mk(c.width, c.height)]; return CL[k]; }
+/* cut(g, id, draw, o): tegn ét papir-udklip. draw(g) tegner formen i nuværende koordinater.
+   o.box = [x,y,w,h] i lokale koordinater (gør det hurtigt), o.ew = papirkant (px), o.edge = kantfarve,
+   o.sh = [blur, ox, oy, alpha] eller false, o.boil = rystelse (px), o.tex = fiber-styrke, o.alpha    */
+function cut(g, id, draw, o = {}) {
+  const [L, S] = cutLayers(g.canvas), lg = L.getContext('2d'), sg = S.getContext('2d');
+  const m = g.getTransform(); const dev = g.canvas.width / W;
+  let bx = 0, by = 0, bw = L.width, bh = L.height;
+  if (o.box) { const [x, y, w, h] = o.box; const pts = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([px, py]) => [m.a * px + m.c * py + m.e, m.b * px + m.d * py + m.f]); const pad = 40 * dev;
+    const x0 = Math.max(0, Math.floor(Math.min(...pts.map(p => p[0])) - pad)), y0 = Math.max(0, Math.floor(Math.min(...pts.map(p => p[1])) - pad));
+    const x1 = Math.min(L.width, Math.ceil(Math.max(...pts.map(p => p[0])) + pad)), y1 = Math.min(L.height, Math.ceil(Math.max(...pts.map(p => p[1])) + pad));
+    bx = x0; by = y0; bw = x1 - x0; bh = y1 - y0; if (bw <= 0 || bh <= 0) return; }
+  lg.setTransform(1, 0, 0, 1, 0, 0); lg.globalAlpha = 1; lg.globalCompositeOperation = 'source-over'; lg.clearRect(bx, by, bw, bh);
+  const b = (o.boil ?? STOP.boil) * dev * (STOP.on ? 1 : 0), f = CUT_F;
+  const jx = (hash(f * 13.1 + id * 7.7) - .5) * 2 * b, jy = (hash(f * 5.3 + id * 3.1) - .5) * 2 * b, jr = (hash(f * 2.7 + id * 11.3) - .5) * b * .0016 / dev;
+  const cx = bx + bw / 2, cy = by + bh / 2;
+  lg.translate(cx + jx, cy + jy); lg.rotate(jr); lg.translate(-cx, -cy); lg.transform(m.a, m.b, m.c, m.d, m.e, m.f);
+  lg.save(); draw(lg); lg.restore();
+  lg.setTransform(1, 0, 0, 1, 0, 0);
+  if ((o.tex ?? 1) > 0) { lg.globalCompositeOperation = 'source-atop'; lg.globalAlpha = o.tex ?? 1; lg.fillStyle = lg.createPattern(TEX.fiber, 'repeat'); lg.fillRect(bx, by, bw, bh); lg.globalCompositeOperation = 'source-over'; lg.globalAlpha = 1; }
+  sg.setTransform(1, 0, 0, 1, 0, 0); sg.globalCompositeOperation = 'source-over'; sg.clearRect(bx, by, bw, bh); sg.drawImage(L, bx, by, bw, bh, bx, by, bw, bh);
+  sg.globalCompositeOperation = 'source-in'; sg.fillStyle = o.edge || STOP.edge; sg.fillRect(bx, by, bw, bh); sg.globalCompositeOperation = 'source-over';
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = o.alpha ?? 1;
+  const ew = (o.ew ?? 2.4) * dev;
+  if (o.sh !== false) { const [sb, sox, soy, sa] = o.sh || [16, 5, 9, .5]; g.shadowColor = `rgba(0,0,0,${sa})`; g.shadowBlur = sb * dev; g.shadowOffsetX = sox * dev; g.shadowOffsetY = soy * dev; g.drawImage(S, bx, by, bw, bh, bx, by, bw, bh); noShadow(g); }
+  if (ew > 0) for (let k = 0; k < 8; k++) { const a = k / 8 * 6.283; g.drawImage(S, bx, by, bw, bh, bx + Math.cos(a) * ew, by + Math.sin(a) * ew, bw, bh); }
+  g.drawImage(L, bx, by, bw, bh, bx, by, bw, bh);
+  g.restore();
+}
+/* papirfibre: lyse fibre + mørke prikker på gennemsigtig baggrund (lægges oven på udklip) */
+function makeFiber() { const c = mk(512, 512), g = c.getContext('2d');
+  for (let i = 0; i < 9000; i++) { const v = Math.random() < .5; g.fillStyle = v ? `rgba(255,255,255,${Math.random() * .07})` : `rgba(0,0,0,${Math.random() * .08})`; g.fillRect(Math.random() * 512, Math.random() * 512, 1 + Math.random() * 2, 1 + Math.random() * 2); }
+  for (let i = 0; i < 700; i++) { g.strokeStyle = Math.random() < .6 ? `rgba(255,255,255,${.03 + Math.random() * .07})` : `rgba(0,0,0,${.03 + Math.random() * .06})`; g.lineWidth = .6 + Math.random(); g.beginPath(); const x = Math.random() * 512, y = Math.random() * 512, a = Math.random() * 6.283, l = 6 + Math.random() * 22; g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a + .5) * l * .5, y + Math.sin(a + .5) * l * .5, x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+  for (let i = 0; i < 60; i++) { g.fillStyle = `rgba(0,0,0,${Math.random() * .035})`; g.beginPath(); g.ellipse(Math.random() * 512, Math.random() * 512, 20 + Math.random() * 60, 10 + Math.random() * 40, Math.random() * 3, 0, 7); g.fill(); }
+  return c; }
+
 /* ---------- forberedte teksturer ---------- */
 const TEX = {};
 function prepTextures() {
@@ -60,6 +100,7 @@ function prepTextures() {
   { const c = mk(600, 600), g = c.getContext('2d'); for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(0,0,0,${.25 + Math.random() * .6})`; const r = Math.random() < .9 ? Math.random() * 1.6 + .4 : Math.random() * 4 + 1.5; g.beginPath(); g.arc(Math.random() * 600, Math.random() * 600, r, 0, 7); g.fill(); } for (let i = 0; i < 40; i++) { g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = Math.random() * 1.5 + .5; g.beginPath(); const x = Math.random() * 600, y = Math.random() * 600; g.moveTo(x, y); g.lineTo(x + (Math.random() - .5) * 60, y + (Math.random() - .5) * 8); g.stroke(); } TEX.wear = c; }
   // papir/puds-tekstur (lys støj til flader)
   { const c = mk(512, 512), g = c.getContext('2d'), id = g.createImageData(512, 512); for (let i = 0; i < id.data.length; i += 4) { const v = Math.random() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } g.putImageData(id, 0, 0); g.globalCompositeOperation = 'source-over'; g.filter = 'blur(1.2px)'; g.drawImage(c, 0, 0); g.filter = 'none'; TEX.paper = c; }
+  TEX.fiber = makeFiber();
   TEX.vig = mk(); { const g = TEX.vig.getContext('2d'); g.fillStyle = rg(g, W / 2, H * .48, H * .28, H * .78, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,.55)']]); g.fillRect(0, 0, W, H); }
 }
 /* læg tekstur på en allerede tegnet flade (kald efter fill, med samme path som clip) */
@@ -108,9 +149,9 @@ function layoutChunks() {
   });
   CHUNKS.forEach((ch, i) => { if (ch.end == null) ch.end = i < CHUNKS.length - 1 ? CHUNKS[i + 1].t0 - .02 : ch.t0 + 2; });
 }
-const tl = mk(); const tg = tl.getContext('2d');
+const tl = mk(W * SCALE, H * SCALE); const tg = tl.getContext('2d');
 function drawText(t, tcAt) {
-  tg.setTransform(1, 0, 0, 1, 0, 0); tg.clearRect(0, 0, W, H);
+  tg.setTransform(1, 0, 0, 1, 0, 0); tg.clearRect(0, 0, tl.width, tl.height); tg.setTransform(SCALE, 0, 0, SCALE, 0, 0);
   for (const ch of CHUNKS) {
     if (t < ch.t0 - TXT.lead - .01 || t > ch.end) continue;
     const out = seg(t, ch.end - .14, ch.end);           // udgang: grå + falmer + klemmes
@@ -131,21 +172,25 @@ function drawText(t, tcAt) {
         tg.globalAlpha = a; tg.font = w.font; tg.textAlign = 'center'; tg.textBaseline = 'alphabetic';
         if (blur > .5) tg.filter = `blur(${blur.toFixed(1)}px)`;
         const red = w.st === 'k' || w.st === 'hk';
-        const fill = red ? P.red : dark ? P.ink : P.cream;
-        const ext = dark && !red ? 'rgba(0,0,0,.18)' : P.ink;
-        // ekstruderet skygge (retro-tryk)
-        const d = Math.max(4, w.sz * .045);
-        if (!dark || red) { tg.fillStyle = ext; for (let k = d; k > 0; k -= 2) tg.fillText(w.txt, k * .7, k); if (red || w.sz > 120) { tg.lineWidth = w.sz * .05; tg.strokeStyle = P.ink; tg.lineJoin = 'round'; tg.strokeText(w.txt, 0, 0); } }
-        else { tg.fillStyle = ext; tg.fillText(w.txt, 3, 4); }
-        tg.fillStyle = out > 0 ? (dark ? `rgba(26,24,23,${1 - out * .5})` : `rgb(${lerp(235, 120, out)},${lerp(229, 116, out)},${lerp(213, 110, out)})`) : fill;
-        if (red) { tg.fillStyle = lg(tg, 0, -w.sz * .7, 0, 0, [[0, P.redL], [.55, P.red], [1, '#a81f22']]); }
+        // papirbogstaver: let rystelse pr. ord (stop-motion), lys papirkant, kastet skygge, mørk kontur
+        const wi = (w.t * 100) | 0, bf = Math.floor(t * STOP.fps);
+        if (STOP.on) { tg.rotate((hash(bf * 3.1 + wi) - .5) * .018); tg.translate((hash(bf * 1.7 + wi * 2) - .5) * 2.2, (hash(bf * 2.3 + wi * 5) - .5) * 2.2); }
+        const k = w.sz / 150;
+        let fill = red ? lg(tg, 0, -w.sz * .7, 0, 0, [[0, P.redL], [.55, P.red], [1, '#a81f22']]) : dark ? P.ink : P.cream;
+        if (out > 0 && !red) fill = dark ? `rgba(26,24,23,${1 - out * .5})` : `rgb(${lerp(235, 120, out)},${lerp(229, 116, out)},${lerp(213, 110, out)})`;
+        tg.lineJoin = 'round'; tg.miterLimit = 2;
+        tg.shadowColor = dark && !red ? 'rgba(0,0,0,.35)' : 'rgba(0,0,0,.7)'; tg.shadowBlur = 10 * k + 4; tg.shadowOffsetX = 5 * k + 1; tg.shadowOffsetY = 9 * k + 2;
+        tg.strokeStyle = STOP.edge; tg.lineWidth = Math.max(5, w.sz * .085); tg.strokeText(w.txt, 0, 0);
+        tg.shadowColor = 'transparent'; tg.shadowBlur = 0; tg.shadowOffsetX = 0; tg.shadowOffsetY = 0;
+        if (!dark || red) { tg.strokeStyle = red ? '#3a0d0d' : P.ink; tg.lineWidth = Math.max(2.5, w.sz * .03); tg.strokeText(w.txt, 0, 0); }
+        tg.fillStyle = fill;
         tg.fillText(w.txt, 0, 0);
         tg.restore(); tg.filter = 'none';
       }
     }
   }
   // slid/grunge: skær pletter ud af teksten
-  tg.save(); tg.globalCompositeOperation = 'destination-out'; tg.globalAlpha = .55; tg.fillStyle = tg.createPattern(TEX.wear, 'repeat'); tg.fillRect(0, 0, W, H); tg.restore();
+  tg.save(); tg.globalCompositeOperation = 'destination-out'; tg.globalAlpha = .3; tg.fillStyle = tg.createPattern(TEX.wear, 'repeat'); tg.fillRect(0, 0, W, H); tg.restore();
   return tl;
 }
 
@@ -156,38 +201,38 @@ function drawText(t, tcAt) {
    kører i [t, t+tr.d] hvor begge scener tegnes (forrige får fortsat sin tid).
    ===================================================================== */
 let SCENES = [];
-const bufA = mk(), bufB = mk(), ga = bufA.getContext('2d'), gb = bufB.getContext('2d');
+const bufA = mk(W * SCALE, H * SCALE), bufB = mk(W * SCALE, H * SCALE), ga = bufA.getContext('2d'), gb = bufB.getContext('2d');
 function sceneIdx(t) { let i = 0; while (i < SCENES.length - 1 && t >= SCENES[i + 1].t) i++; return i; }
 function tcAt(t) { const s = SCENES[sceneIdx(t)]; return s.tcf ? s.tcf(t) : s.tc; }
 function drawScene(g, i, t) { const s = SCENES[i]; g.save(); s.draw(g, t, t - s.t); g.restore(); }
-function into(buf, gx, i, t) { gx.setTransform(1, 0, 0, 1, 0, 0); gx.clearRect(0, 0, W, H); drawScene(gx, i, t); return buf; }
+function into(buf, gx, i, t) { gx.setTransform(1, 0, 0, 1, 0, 0); gx.clearRect(0, 0, buf.width, buf.height); gx.setTransform(SCALE, 0, 0, SCALE, 0, 0); drawScene(gx, i, t); return buf; }
 const TR = {
   /* zoom gennem et punkt: gammel scene zoomes ind mod (x,y) til den fylder, ny scene vokser ud af punktet.
      clip(g) (valgfri) = formen der "bliver" til den nye scene (fx et nøglehul, en dør, et hjerte) */
   zoom: (d, x, y, o = {}) => ({ d, f(g, p, A, B, t) {
     const e = eio(p), zA = Math.pow(o.k || 9, e);
-    g.save(); g.translate(x, y); g.scale(zA, zA); g.translate(-x, -y); g.drawImage(A(), 0, 0); g.restore();
+    g.save(); g.translate(x, y); g.scale(zA, zA); g.translate(-x, -y); g.drawImage(A(), 0, 0, W, H); g.restore();
     const s = lerp(o.s0 || .12, 1, e), a = clamp(p * 3);
     g.save(); g.globalAlpha = a; g.translate(lerp(x, W / 2, e), lerp(y, H / 2, e)); g.scale(s, s); g.translate(-W / 2, -H / 2);
-    if (o.clip && p < .98) { g.save(); o.clip(g, p); g.clip(); g.drawImage(B(), 0, 0); g.restore(); } else g.drawImage(B(), 0, 0);
+    if (o.clip && p < .98) { g.save(); o.clip(g, p); g.clip(); g.drawImage(B(), 0, 0, W, H); g.restore(); } else g.drawImage(B(), 0, 0, W, H);
     g.restore();
   } }),
   /* zoom UD: ny scene starter forstørret på (x,y) og trækker sig tilbage (fx fra en detalje til total) */
-  zoomOut: (d, x, y, k = 6) => ({ d, f(g, p, A, B) { const e = eio(p), z = Math.pow(k, 1 - e); g.drawImage(A(), 0, 0); g.save(); g.globalAlpha = clamp(p * 4); g.translate(x, y); g.scale(z, z); g.translate(-x, -y); g.drawImage(B(), 0, 0); g.restore(); } }),
+  zoomOut: (d, x, y, k = 6) => ({ d, f(g, p, A, B) { const e = eio(p), z = Math.pow(k, 1 - e); g.drawImage(A(), 0, 0, W, H); g.save(); g.globalAlpha = clamp(p * 4); g.translate(x, y); g.scale(z, z); g.translate(-x, -y); g.drawImage(B(), 0, 0, W, H); g.restore(); } }),
   /* sideløbende panorering: begge scener ligger side om side, kameraet glider */
-  slide: (d, dir = 1, vertical = false) => ({ d, f(g, p, A, B) { const e = eio(p), o = (vertical ? H : W) * e * dir; if (vertical) { g.drawImage(A(), 0, -o); g.drawImage(B(), 0, (vertical ? H : W) * dir - o); } else { g.drawImage(A(), -o, 0); g.drawImage(B(), W * dir - o, 0); } } }),
+  slide: (d, dir = 1, vertical = false) => ({ d, f(g, p, A, B) { const e = eio(p), o = (vertical ? H : W) * e * dir; if (vertical) { g.drawImage(A(), 0, -o, W, H); g.drawImage(B(), 0, (vertical ? H : W) * dir - o, W, H); } else { g.drawImage(A(), -o, 0, W, H); g.drawImage(B(), W * dir - o, 0, W, H); } } }),
   /* dør-wipe: en dør (farve col) svinger ind foran og åbner til ny scene */
-  door: (d, col = P.red) => ({ d, f(g, p, A, B) { const close = seg(p, 0, .45), open = seg(p, .55, 1); g.drawImage(p < .5 ? A() : B(), 0, 0); const wd = p < .5 ? W * eo(close) : W * (1 - eio(open)); g.save(); shadow(g, 60, -20, 0, 'rgba(0,0,0,.6)'); g.fillStyle = col; g.fillRect(0, 0, wd, H); noShadow(g); g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(wd * .08, H * .06, wd * .84, H * .4); g.fillRect(wd * .08, H * .52, wd * .84, H * .42); g.fillStyle = P.bone; g.beginPath(); g.arc(wd * .88, H * .5, Math.max(1, wd * .03), 0, 7); g.fill(); g.restore(); } }),
+  door: (d, col = P.red) => ({ d, f(g, p, A, B) { const close = seg(p, 0, .45), open = seg(p, .55, 1); g.drawImage(p < .5 ? A() : B(), 0, 0, W, H); const wd = p < .5 ? W * eo(close) : W * (1 - eio(open)); g.save(); shadow(g, 60, -20, 0, 'rgba(0,0,0,.6)'); g.fillStyle = col; g.fillRect(0, 0, wd, H); noShadow(g); g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(wd * .08, H * .06, wd * .84, H * .4); g.fillRect(wd * .08, H * .52, wd * .84, H * .42); g.fillStyle = P.bone; g.beginPath(); g.arc(wd * .88, H * .5, Math.max(1, wd * .03), 0, 7); g.fill(); g.restore(); } }),
   /* forgrunds-objekt fejer forbi (tog, søjle, bus): drawObj(g, x) tegner objektet med venstre kant x; skift sker bag det */
-  wipeObj: (d, drawObj, objW = W * 1.4) => ({ d, f(g, p, A, B) { const x = lerp(W, -objW, p); const cut = x + objW / 2; g.drawImage(B(), 0, 0); g.save(); g.beginPath(); g.rect(cut, 0, W, H); g.clip(); g.drawImage(A(), 0, 0); g.restore(); drawObj(g, x, p); } }),
+  wipeObj: (d, drawObj, objW = W * 1.4) => ({ d, f(g, p, A, B) { const x = lerp(W, -objW, p); const cut = x + objW / 2; g.drawImage(B(), 0, 0, W, H); g.save(); g.beginPath(); g.rect(cut, 0, W, H); g.clip(); g.drawImage(A(), 0, 0, W, H); g.restore(); drawObj(g, x, p); } }),
   /* iris: cirkel lukker (til sort) og åbner (ny scene) omkring (x,y) */
-  iris: (d, x = W / 2, y = H / 2) => ({ d, f(g, p, A, B) { const big = Math.hypot(W, H); g.fillStyle = P.ink; g.fillRect(0, 0, W, H); const r = p < .5 ? big * (1 - eio(p * 2)) : big * eio((p - .5) * 2); g.save(); g.beginPath(); g.arc(x, y, Math.max(.1, r), 0, 7); g.clip(); g.drawImage(p < .5 ? A() : B(), 0, 0); g.restore(); } }),
+  iris: (d, x = W / 2, y = H / 2) => ({ d, f(g, p, A, B) { const big = Math.hypot(W, H); g.fillStyle = P.ink; g.fillRect(0, 0, W, H); const r = p < .5 ? big * (1 - eio(p * 2)) : big * eio((p - .5) * 2); g.save(); g.beginPath(); g.arc(x, y, Math.max(.1, r), 0, 7); g.clip(); g.drawImage(p < .5 ? A() : B(), 0, 0, W, H); g.restore(); } }),
   /* blæk/blod-oversvømmelse fra et punkt */
-  flood: (d, x, y, col = P.red) => ({ d, f(g, p, A, B) { const big = Math.hypot(W, H) * 1.1, r1 = big * ei(clamp(p * 1.4)), r2 = big * eio(seg(p, .45, 1)); g.drawImage(A(), 0, 0); g.save(); blob(g, x, y, r1, 11, 7); g.fillStyle = col; g.fill(); g.restore(); if (r2 > 0) { g.save(); blob(g, x, y, r2, 9, 3); g.clip(); g.drawImage(B(), 0, 0); g.restore(); } } }),
+  flood: (d, x, y, col = P.red) => ({ d, f(g, p, A, B) { const big = Math.hypot(W, H) * 1.1, r1 = big * ei(clamp(p * 1.4)), r2 = big * eio(seg(p, .45, 1)); g.drawImage(A(), 0, 0, W, H); g.save(); blob(g, x, y, r1, 11, 7); g.fillStyle = col; g.fill(); g.restore(); if (r2 > 0) { g.save(); blob(g, x, y, r2, 9, 3); g.clip(); g.drawImage(B(), 0, 0, W, H); g.restore(); } } }),
   /* kort sort dip */
-  dip: (d) => ({ d, f(g, p, A, B) { g.drawImage(p < .5 ? A() : B(), 0, 0); g.fillStyle = `rgba(20,18,17,${1 - Math.abs(p - .5) * 2})`; g.fillRect(0, 0, W, H); } }),
+  dip: (d) => ({ d, f(g, p, A, B) { g.drawImage(p < .5 ? A() : B(), 0, 0, W, H); g.fillStyle = `rgba(20,18,17,${1 - Math.abs(p - .5) * 2})`; g.fillRect(0, 0, W, H); } }),
   /* knus: ny scene bag splinter der falder */
-  shatter: (d, x = W / 2, y = H / 2) => ({ d, f(g, p, A, B) { g.drawImage(B(), 0, 0); const n = 14; for (let i = 0; i < n; i++) { const a0 = i / n * 6.283, a1 = (i + 1) / n * 6.283, R = 2400; const fall = ei(clamp(p * 1.3 - hash(i) * .3)); g.save(); g.translate((hash(i + 3) - .5) * 300 * fall, 2200 * fall); g.translate(x, y); g.rotate((hash(i + 7) - .5) * fall * 1.2); g.translate(-x, -y); g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a0) * R, y + Math.sin(a0) * R); g.lineTo(x + Math.cos(a1) * R, y + Math.sin(a1) * R); g.closePath(); g.clip(); g.drawImage(A(), 0, 0); g.strokeStyle = P.paper; g.lineWidth = 4; g.stroke(); g.restore(); } } }),
+  shatter: (d, x = W / 2, y = H / 2) => ({ d, f(g, p, A, B) { g.drawImage(B(), 0, 0, W, H); const n = 14; for (let i = 0; i < n; i++) { const a0 = i / n * 6.283, a1 = (i + 1) / n * 6.283, R = 2400; const fall = ei(clamp(p * 1.3 - hash(i) * .3)); g.save(); g.translate((hash(i + 3) - .5) * 300 * fall, 2200 * fall); g.translate(x, y); g.rotate((hash(i + 7) - .5) * fall * 1.2); g.translate(-x, -y); g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a0) * R, y + Math.sin(a0) * R); g.lineTo(x + Math.cos(a1) * R, y + Math.sin(a1) * R); g.closePath(); g.clip(); g.drawImage(A(), 0, 0, W, H); g.strokeStyle = P.paper; g.lineWidth = 4; g.stroke(); g.restore(); } } }),
   cut: () => ({ d: 0 })
 };
 function blob(g, x, y, r, n = 9, seed = 1) { g.beginPath(); for (let i = 0; i <= n * 4; i++) { const a = i / (n * 4) * 6.283, k = 1 + .12 * Math.sin(a * 3 + seed) + .08 * Math.sin(a * 7 + seed * 2) + .05 * Math.sin(a * 13 + seed); const px = x + Math.cos(a) * r * k, py = y + Math.sin(a) * r * k; i ? g.lineTo(px, py) : g.moveTo(px, py); } g.closePath(); }
@@ -197,12 +242,15 @@ let FLASH = [];   // [t, farve, styrke, henfald]
 function post(g, t) {
   for (const [ft, col, s, dec] of FLASH) { const k = pulse(t, ft, dec) * s; if (k > 0) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = k; g.fillStyle = col; g.fillRect(0, 0, W, H); g.restore(); } }
   g.save(); g.globalCompositeOperation = 'multiply'; g.globalAlpha = .55; g.drawImage(TEX.vig, 0, 0); g.restore();
-  g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = .16; g.drawImage(TEX.grain[Math.floor(t * 24) % 4], 0, 0, W, H); g.restore();
+  g.save(); g.fillStyle = g.createPattern(TEX.fiber, 'repeat'); g.globalAlpha = .8; g.fillRect(0, 0, W, H); g.restore();
+  g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = .12; g.drawImage(TEX.grain[Math.floor(t * 24) % 4], 0, 0, W, H); g.restore();
 }
 
 /* ---------- hovedløkke ---------- */
 let TOTAL = 10;
 function renderAt(t) {
+  const t0 = t; CUT_F = Math.floor(t * STOP.fps + 1e-6);
+  if (STOP.on) t = CUT_F / STOP.fps;                     // scenerne animeres på toere (stop-motion)
   X.setTransform(SCALE, 0, 0, SCALE, 0, 0);
   const i = sceneIdx(t), s = SCENES[i];
   const tr = s.tr, inTr = tr && tr.d && i > 0 && t < s.t + tr.d;
@@ -213,8 +261,8 @@ function renderAt(t) {
     X.save(); tr.f(X, p, A, B, t); X.restore();
   } else { X.save(); drawScene(X, i, t); X.restore(); }
   if (window.OVER) { X.save(); OVER(X, t); X.restore(); }
-  X.drawImage(drawText(t, tcAt), 0, 0);
-  post(X, t);
+  X.drawImage(drawText(t0, tcAt), 0, 0, W, H);
+  post(X, t0);
 }
 const E = {
   async start() {

@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><canvas id="c"></canvas>
+<script src="engine.js"></script><script src="kit-papercut.js"></script><script>
+TOTAL=1; CHUNKS=[{w:[['~så',.0],['MIN',.0],['FÆTTER',.0],'/',['^HAK\'',.0],['*PLADE',.0]]}];
+SCENES=[{t:0,tc:'light',draw(g,t){
+ g.fillStyle='#2a2726'; g.fillRect(0,0,W,H);
+ g.fillStyle='#bdb6a6'; g.fillRect(0,1100,W,820);
+ cut(g,1,g2=>{g2.translate(200,1050);g2.scale(.6,.6);kid2(g2,{arms:'down'});},{box:[100,400,220,700]});
+ cut(g,2,g2=>{g2.translate(560,900);g2.scale(.55,.55);artist2(g2,{heart:.6,mouth:.5});},{box:[340,620,440,900]});
+ cut(g,3,g2=>{g2.translate(900,800);g2.scale(.45,.45);cousin2(g2,{});},{box:[760,580,300,500]});
+ cut(g,4,g2=>{g2.translate(250,1500);g2.scale(.5,.5);pistol(g2);},{box:[40,1400,420,220]});
+ cut(g,5,g2=>{g2.translate(650,1700);g2.scale(.7,.7);g2.rotate(-.1);hand2(g2,'open',{sleeve:'stripe'});},{box:[520,1450,260,460]});
+ cut(g,6,g2=>{g2.translate(900,1700);g2.scale(.7,.7);hand2(g2,'fist',{sleeve:'stripe'});},{box:[780,1500,260,420]});
+ cut(g,7,g2=>{g2.translate(250,1850);g2.scale(.35,.35);note1000(g2);},{box:[130,1790,240,120]});
+ cut(g,8,g2=>{g2.translate(800,1300);g2.scale(.4,.4);kidBack2(g2,{bag:true});},{box:[680,1220,220,300]});
+}}];
+E.start();
+</script></body></html>
