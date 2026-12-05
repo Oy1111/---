@@ -1,0 +1,19 @@
+{dream}Den 10.9|her 11.2|går 11.45|ud 11.65|til 11.75|/|dem, 12.35|der 12.55|*drømmer 12.7
+{off}Ogs' 13.1|dem, 13.35|der 13.5|*ikk' 13.72|*gør 13.85
+{clock}Til 14.2|dem 14.25|der 14.4|ventede 14.55|/|alt 15.25|for 15.6|*længe 15.85
+{normal}Måske, 16.1|fordi 16.25|de 16.5|ikk' 16.65|*tør 17
+{gold}Den 17.3|her 17.45|går 17.6|ud 17.8|til 17.9|/|ham 18.2|på 18.6|*gaden 18.8
+{mono}Men 18.9|ogs' 19.05|ham, 19.3|der 19.45|har 19.6|/|*ni 19.95|*til 20.2|*fem 20.35
+{normal}De 20.65|gør 20.65|det 20.8|helt 21.15|på 21.45|hver 21.6|deres 21.8|måde 22.3|/|og 22.5|finder 22.6|*ro 22.8|i 22.92|det 23.02
+{gold}Den 23.3|her 23.3|går 23.5|ud 23.7|til 23.82|alle 24|min' 24.5|*brødre, 24.95|/|som 25.15|der 25.28|sidder 25.42|*fængslet 25.85
+{phone}Vi 26.8|taler 27|gennem 27.3|*røret; 27.9|/|der' 28.1|så 28.3|meget, 28.45|jeg 28.7|ska' 28.9|*fortælle 29.25
+{tear}For 29.45|vi 29.45|har 29.55|set 29.85|en 30|mama 30.2|*græde 30.75|/|og 31.1|set 31.15|en 31.35|bror 31.6|*forsvinde 32.2
+{glitch}Så 32.7|aldrig 32.9|vær 33.15|i 33.3|*tvivl 33.55|/|om 33.75|den 33.9|her 34.05|ogs' 34.3|går 34.6|ud 34.75|til 34.9|*dem 35.25
+{normal}For 35.4|jeg 35.45|har 35.6|set 35.75|en 35.9|*youngin' 36.35|på 36.55|den 36.85|*blok; 37.2|/|manglede 37.55|*alt, 38.05|fik 38.1|aldrig 38.3|*nok 38.75
+{route}Tog 39|*forkerte 39.25|*valg, 39.95|/|men 40.15|ærligt, 40.2|brormand, 40.5|jeg 40.85|*forstår 41.25|det 41.5|godt 41.75
+{heart}Den 42.2|her 42.35|går 42.6|ud 42.72|til 42.85|hver 43|en 43.3|kvinde, 43.45|der' 43.85|*gravid 44.2
+{normal}Ved, 44.65|der' 44.7|mange 44.95|*bekymringer 45.5|/|om 46.1|barnet, 46.1|hun 46.6|ska' 46.75|til 46.9|at 47|*føde 47.3
+{police}For 47.5|hun 47.6|har 47.75|set 47.9|det 48.1|ende 48.5|*galt; 48.95|/|gaden 49.4|ka' 49.75|være 49.95|*brutal 50.45
+{gold}Bare 51|du 51.3|gør 51.45|dit 51.6|*bedste, 52|/|har 52.35|du 52.35|gjort 52.5|alt, 52.85|hva' 53.1|du 53.35|*ka' 53.75
+{sun}Selvom 54.05|alt 54.3|det 54.5|føles 54.75|*gråt, 55.25|/|så 55.5|ka' 55.62|*solen 55.85|*skinne 56.15
+{gold}Den 56.6|her 56.7|går 56.9|ud 57.1|til 57.35|alle 57.6|min' 57.8|brødre; 58|/|vil 58.35|kun 58.5|se 58.85|dem 59.05|*vinde 59.4
