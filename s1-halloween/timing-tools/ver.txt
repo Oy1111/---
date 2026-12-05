@@ -1,0 +1,208 @@
+  8.75 Yo           -> Ja.
+ 10.00 come         -> Come on.
+ 10.20 on           -> Hvad med det?
+ 10.55 ayy          -> Hæ
+ 11.65 Din          -> Tindær
+ 11.85 dame         -> Den der en brug
+ 12.05 brækker      -> Den sejenbrekker
+ 12.35 nakken       -> Der enbregge nage
+ 12.80 når          -> Nagen os
+ 12.90 hun          -> Agnes, som
+ 13.00 ser          -> Nån se må
+ 13.15 mig          -> Nå må se mokal
+ 13.35 kom          -> Sæm og kom
+ 13.60 gående       -> Må kum gory
+ 14.50 Hun          -> - Og tjum vød
+ 14.65 ved          -> Um veddø
+ 14.80 det          -> Hvad der med?
+ 14.95 hun          -> Hvad er den på?
+ 15.15 peger        -> Døg pil.
+ 15.50 på           -> Firepong
+ 15.70 hun          -> Hva er på omgå?
+ 15.80 ka'          -> Hjælpån, kaff...
+ 15.90 få           -> på min kaffe
+ 16.00 det          -> Hormiga for
+ 16.75 Hendes       -> Hvor er en sånne
+ 17.05 ansigt       -> og sens
+ 17.60 i            -> Den sigt dieser
+ 17.80 sig          -> Rik, 10 a 7
+ 18.00 selv         -> Disselen
+ 18.12 er           -> Så selvsæl en i
+ 18.20 en           -> Selanis
+ 18.30 historie     -> Selan historie
+ 19.10 En           -> Jeg er en plej
+ 19.25 player,      -> Jeg er en plejøp
+ 19.65 playing      -> De er plændig
+ 19.90 the          -> Play in the game
+ 20.00 game,        -> Playen de gaming
+ 20.30 i            -> De gamme, gamme
+ 20.40 spillet      -> Gave me gamers
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (18 tokens for 0.73 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+ 20.65 siden        -> Gamer, gamer, gamer, gamer, gamer, gamer,
+ 20.85 fj-          -> I møsundt jo
+ 21.55 Al'          -> Mald dj.
+ 21.70 de           -> og hald i hia bæn
+ 21.80 her          -> Halt i hia bitch
+ 21.95 bitches      -> D-a bætjes pæt
+ 22.15 fucker       -> Hjør bætjør fokker
+ 22.40 med          -> Hvad med det?
+ 22.50 mig,         -> She's fuck'n med mig
+ 22.80 de           -> kan med om at tisse
+ 22.92 siger        -> med o matisier
+ 23.05 at           -> Nå matis i adier
+ 23.15 jeg          -> Hvad fjerde jeg der
+ 23.35 rapper       -> Hjære den rødbød
+ 23.75 godt         -> Jeg er abogad.
+ 24.25 Jack         -> Jeg har jacked dem
+ 24.40 D            -> Jack, deman
+ 24.50 med          -> Jeggde må han
+ 24.65 Honing,      -> Det er my honey.
+ 24.95 Cola         -> 100 koles
+ 25.20 som          -> Nyn kolæsser mig
+ 25.35 mixer        -> Koleser mixer
+ 25.60 i            -> Som big sammen
+ 25.68 min          -> Som begsæt min da
+ 25.78 dobbel       -> Miksamin double
+ 26.15 kop          -> Men double card
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (18 tokens for 0.73 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+ 26.60 Flere        -> Kort, flere, flere, flere, flere, flere,
+ 27.00 flasker      -> Vler af lager
+ 27.35 for          -> Der er flasker for dig
+ 27.50 de           -> Vlaska for dig
+ 27.60 her          -> Lasker for diabet
+ 27.80 bitches      -> For dier bitches
+ 28.20 får          -> A b*tch is fine
+ 28.45 aldrig       -> og svolg i nogen
+ 28.75 nok          -> Altid nokia
+ 28.90 Jeg          -> De nage i en gang
+ 29.00 er           -> Nog i en gangen
+ 29.10 engang'      -> Nog yngre sig
+ 29.40 stiv         -> Jeg har stiget.
+ 29.60 endnu        -> Stil og nummer
+ 29.80 men          -> Stille nu med no med
+ 29.95 jeg          -> Du er nu med.
+ 30.05 sys'         -> Nu mæs det så på
+ 30.25 allerede     -> Mæsseler.
+ 30.85 hun          -> Hra una flere
+ 30.95 er           -> Drog una flor
+ 31.10 flot         -> Hver en flotte
+ 31.75 The          -> The one in
+ 31.90 One          -> The one and only
+ 32.05 N            -> The one and only
+ 32.15 Only,        -> One and only
+ 32.45 din          -> No let din hold
+ 32.75 hoe,         -> Let din hold
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (18 tokens for 0.73 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+ 33.00 she          -> Håll, hæll, hæll, hæll, hæ
+ 33.20 know         -> She know
+ 33.35 me           -> She know me
+ 33.60 The          -> He know me the
+ 33.75 best         -> Hold me the best
+ 33.95 one?         -> I the best one
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (18 tokens for 0.73 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+ 34.50 Det          -> 1, 2, 3, 4, 5, 6, 7, 8, 9,
+ 34.85 S1,          -> Det vil ikke være med.
+ 35.30 bitch        -> Bæske to
+ 35.55 get          -> B*tch get to know
+ 35.70 to           -> Skit no
+ 35.80 know         -> Get to know
+ 35.95 me           -> to know me.
+ 36.15 Hold         -> Nåh mi hold
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (18 tokens for 0.73 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+ 36.40 me,          -> Hold me hold me Hold me hold me Hold me hold me Hold me hold me Hold me
+ 36.65 slowly,      -> Hold mis
+ 37.05 jeg          -> Vi slolly
+ 37.30 ku'          -> Snål i akkuper
+ 37.45 aldrig       -> Hul i akual
+ 37.85 være         -> Kualt i van
+ 38.10 lonely       -> Halt i ballon
+ 38.55 Jeg          -> Låg en dag jeg kan lade mig.
+ 38.75 kender       -> Unlæg a kenal
+ 39.00 dig          -> Jeg kan notere på det.
+ 39.20 personlig    -> Kænarabæsø
+ 39.65 ik'          -> Fas du nu liges
+ 39.80 spil         -> Som lige eksperter
+ 40.10 hellig       -> Lige eksperer, lige kjær.
+ 40.45 på           -> Men det lige på så
+ 40.60 SoMe         -> L-i på sol
+ 41.40 B-Big        -> B-B-B-B-B-
+ 41.85 bags,        -> Big bags
+ 42.20 big          -> Bags, big star
+ 42.40 stacks,      -> Big stacks
+ 42.70 snakker      -> Stacks, næn gaf
+ 43.10 big          -> N'angga B-Grad
+ 43.40 racks        -> Big Rags
+ 43.95 Big          -> Big
+ 44.15 bags,        -> Big bag
+ 44.60 big          -> Bags, big, big
+ 44.80 stacks,      -> Big stack
+ 45.10 snakker      -> Næk stags næk galt
+ 45.50 big          -> Snæt got big græn
+ 45.75 racks        -> Got big racks
+ 46.25 Hende        -> Hvad er det?
+ 46.40 her          -> Hina på
+ 46.55 på           -> Hina på min kjær
+ 46.75 min          -> Hina på mig til.
+ 46.95 telefon      -> Nå på min celle
+ 47.45 vil          -> Telefon, vi ser mere
+ 47.60 se           -> Der for misstemis
+ 47.75 min          -> For wisdom is now
+ 47.95 Snapchat     -> Hvis dem i snap
+ 48.45 Jeg          -> Naf chade sig
+ 48.55 sagde        -> Hjep chadehsay
+ 48.75 jeg          -> Det sæt jeg bare
+ 48.85 var          -> Det sæt jeg, at bæt
+ 49.05 træt,        -> og det er jeg bad tre
+ 49.45 jeg          -> 3, 4
+ 49.60 sendte       -> Kajer fæm
+ 49.85 bar'         -> Det er simpæ
+ 50.00 en           -> Simpans
+ 50.20 snap         -> Pans næ
+ 50.45 back         -> Norsk navn
+ 50.70 This         -> Snab back to s**t
+ 50.90 shit         -> I'm back this year
+ 51.20 is           -> - Det sygderes -
+ 51.45 too          -> Sjeres to i
+ 51.75 easy         -> Det er også enkelt.
+ 52.30 jeg          -> Easy as searching
+ 52.45 sagde        -> Det er sættingen
+ 52.60 til          -> Efeitinhas
+ 52.70 hende        -> Sejtinha sol
+ 52.85 jeg          -> Tid næs så
+ 52.95 sov          -> Jeg er så med
+ 53.15 Men          -> Så min jeg løs
+ 53.35 jeg          -> Så min jeg løp
+ 53.55 løj          -> Men i leute
+ 53.95 til          -> Noj ikke den bilde
+ 54.05 den          -> Hæjt til dem bitch
+ 54.20 bitch,       -> Den bet, joh
+ 54.40 jeg          -> En pætse og
+ 54.50 var          -> Bætse jeg hun
+ 54.65 ude          -> Hvis jeg hod med til at være med,
+ 54.75 med          -> Ja vølme, co
+ 54.95 to           -> Rul med 2
+ 55.45 Bad          -> Så bad b-
+ 55.60 B's          -> Bad B-s
+ 56.30 I'on         -> A un kilo
+ 56.45 Kiss         -> I don't kiss'em
+ 56.60 N            -> Aunque sæn tak,
+ 56.70 Tell         -> Hone kisem tød
+ 57.00 jeg          -> Simt til at chanel
+ 57.10 tænder       -> Tøm til at chen og fælge
+ 57.35 bar'         -> Læt cæn opæng
+ 57.50 en           -> Jeg nå pangke
+ 57.65 Caliweed     -> Nabanke
+ 58.35 Med          -> Vi om et dem
+ 58.45 demoner      -> Vi er med dem om
+ 58.90 siden        -> Den mun af slush
+ 59.25 start        -> Sustan du.
+ 59.45 oktober      -> Du størst og så børn
+ 59.75 den          -> 2 1 8
+ 60.00 rigtige      -> Så, hvad 3 dj.
+ 60.40 Halloween    -> Hæløen
+ 60.95 Hallo,       -> Ninde helv
+ 61.60 Halloween,   -> Hello, helloween
+ 62.00 fineshyt     -> Jeg er en fæt
+ 62.40 du           -> Fy sh*t du
+ 62.60 så           -> I sier du så
+ 62.90 fin          -> Jeg to så fino
