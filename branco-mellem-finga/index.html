@@ -4,8 +4,10 @@
 <body><canvas id="c"></canvas>
 <script src="engine.js"></script>
 <script src="kit-papercut.js"></script>
+<script src="kit-3d.js"></script>
+<script src="scenes3d.js"></script>
 <script>
-/* Branco – Mellem Finga Muzik Cypher #3.5 · v2 (papirklip + stop-motion, scene for scene som referencen)
+/* Branco – Mellem Finga Muzik Cypher #3.5 · v3 (papirklip + stop-motion + 2.5D/3D, scene for scene som referencen)
    "Han var 10, da han gik ind ad den forkerte dør."                                                   */
 TOTAL = 48.2;
 TXT.y = 175;
@@ -61,288 +63,330 @@ const greyWall = (g, c = '#8f8b85') => { bgc(g, c); g.fillStyle = 'rgba(0,0,0,.0
 // genvej: et udklip ved (x,y) skaleret s, roteret r, evt. spejlet (fx:-1)
 const piece = (g, id, x, y, s, fn, o = {}) => cut(g, id, g2 => { g2.translate(x, y); if (o.r) g2.rotate(o.r); g2.scale(s * (o.fx || 1), s); fn(g2); }, o);
 
-/* ================= SCENER ================= */
-/* 1 · Hjerte-døren med øjet i nøglehullet */
-function heartDoor(g, cx, cy, r, t, id = 10) {
+/* ================= SCENER (v3: 2.5D/3D) =================
+   Standardkamera: z=0-planet = skærmen 1:1. Gulv i y=1700. layer(g, z, fn) placerer et papirlag i dybden.   */
+const FLOOR = 1700;
+// figur/udklip i dybden z med fødder/ankerpunkt i (x,y) og skala s
+// billboard: ankerpunktet (x,y,z) projiceres, figuren skaleres med perspektivet (virker også når kameraet hælder/drejer)
+const fig = (g, id, z, x, y, s, fn, o = {}) => { const [sx, sy, k] = P3(x, y, z); cut(g, id, g2 => { g2.translate(sx, sy); if (o.r) g2.rotate(o.r); g2.scale(s * k * (o.fx || 1), s * k); fn(g2); }, { ew: 3, sh: [16, 5, 9, .5], ...o, vol: o.vol ?? .35, blur: o.blur ?? dofAt(z) }); };
+// tegn en 2D-tegning på et gulv-/bordplan: c00 = fjerneste venstre hjørne
+const onFloor = (g, img, cx, y, cz, w, d, a = 0, n = 6) => { const ca = Math.cos(a), sa = Math.sin(a), P = (u, v) => [cx + u * ca - v * sa, y, cz + u * sa + v * ca]; plane3(g, img, P(-w / 2, d / 2), P(w / 2, d / 2), P(w / 2, -d / 2), P(-w / 2, -d / 2), n); };
+// lys-pøl på gulvet (projiceret ellipse)
+const pool3 = (g, cx, y, cz, rx, rz, col) => { const pts = []; for (let i = 0; i < 40; i++) { const a = i / 40 * 6.283; pts.push([cx + Math.cos(a) * rx, y, cz + Math.sin(a) * rz]); } face3(g, pts, col); return pts; };
+const DYN = {}; const dyn = (k, w, h) => { if (!DYN[k]) DYN[k] = mk(w, h); const c = DYN[k], x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, w, h); return [c, x]; };
+
+/* 1 · Hjerte-døren (tyk, ekstruderet) med øjet i nøglehullet */
+function heartDoor(g, cx, cy, r, t, id = 10, thick = 26) {
   cut(g, id, g2 => {
+    for (let i = thick; i > 0; i -= 2) { heartPath(g2, cx + i * .7, cy + i * .45, r); g2.fillStyle = i > thick - 3 ? '#4a0d0e' : '#7a1517'; g2.fill(); }
     heartPath(g2, cx, cy, r); g2.fillStyle = C2.red; g2.fill();
+    g2.save(); heartPath(g2, cx, cy, r); g2.clip(); g2.fillStyle = lg(g2, cx - r, cy - r, cx + r, cy + r, [[0, 'rgba(255,255,255,.14)'], [.5, 'rgba(255,255,255,0)'], [1, 'rgba(0,0,0,.28)']]); g2.fillRect(cx - r * 1.3, cy - r * 1.3, r * 2.6, r * 2.6); g2.restore();
     g2.lineWidth = r * .012; g2.strokeStyle = 'rgba(0,0,0,.25)'; heartPath(g2, cx, cy + r * .02, r * .93); g2.stroke();
-    g2.fillStyle = '#b52427'; rr(g2, cx - r * .5, cy - r * .55, r, r * 1.05, r * .2); g2.fill(); g2.strokeStyle = 'rgba(0,0,0,.22)'; g2.lineWidth = r * .02; g2.stroke();
-    g2.fillStyle = 'rgba(255,255,255,.08)'; rr(g2, cx - r * .46, cy - r * .52, r * .92, r * .08, r * .04); g2.fill();
-    [[-.38, -.42], [.38, -.42], [-.38, .38], [.38, .38]].forEach(([a, b]) => { g2.fillStyle = '#8e1c1d'; g2.beginPath(); g2.arc(cx + a * r, cy + b * r, r * .03, 0, 7); g2.fill(); g2.strokeStyle = '#5a1213'; g2.lineWidth = r * .008; g2.beginPath(); g2.moveTo(cx + a * r - r * .02, cy + b * r); g2.lineTo(cx + a * r + r * .02, cy + b * r); g2.stroke(); });
+    g2.fillStyle = '#b52427'; rr(g2, cx - r * .5, cy - r * .55, r, r * 1.05, r * .2); g2.fill(); g2.strokeStyle = 'rgba(0,0,0,.25)'; g2.lineWidth = r * .02; g2.stroke(); g2.strokeStyle = 'rgba(255,255,255,.12)'; g2.lineWidth = r * .01; rr(g2, cx - r * .48, cy - r * .53, r * .96, r * 1.01, r * .19); g2.stroke();
+    [[-.38, -.42], [.38, -.42], [-.38, .38], [.38, .38]].forEach(([a, b]) => { g2.fillStyle = '#5a1213'; g2.beginPath(); g2.arc(cx + a * r + r * .006, cy + b * r + r * .006, r * .032, 0, 7); g2.fill(); g2.fillStyle = '#a32224'; g2.beginPath(); g2.arc(cx + a * r, cy + b * r, r * .03, 0, 7); g2.fill(); g2.strokeStyle = '#5a1213'; g2.lineWidth = r * .008; g2.beginPath(); g2.moveTo(cx + a * r - r * .02, cy + b * r); g2.lineTo(cx + a * r + r * .02, cy + b * r); g2.stroke(); });
     const kr = r * .2; g2.save(); g2.beginPath(); g2.arc(cx, cy - r * .12, kr, 0, 7); g2.moveTo(cx - kr * .6, cy - r * .05); g2.lineTo(cx + kr * .6, cy - r * .05); g2.lineTo(cx + kr * .95, cy + r * .42); g2.lineTo(cx - kr * .95, cy + r * .42); g2.closePath(); g2.clip();
-    g2.fillStyle = C2.skin; g2.fillRect(cx - r, cy - r, 2 * r, 2 * r); g2.fillStyle = C2.skinS; g2.fillRect(cx, cy - r, r, 2 * r);
-    const bl = (t > .35 && t < .5) ? 1 : 0;
+    g2.fillStyle = C2.skin; g2.fillRect(cx - r, cy - r, 2 * r, 2 * r); g2.fillStyle = rg(g2, cx, cy - r * .12, 0, kr * 2.2, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(60,30,20,.45)']]); g2.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+    const bl = (t > .35 && t < .5) || (t > 47.9 && t < 48.0);
     if (bl) { g2.strokeStyle = C2.skinD; g2.lineWidth = r * .012; g2.beginPath(); g2.arc(cx, cy - r * .16, kr * .7, .3, 2.84); g2.stroke(); }
-    else { const lx = Math.sin(t * 3) * kr * .1; g2.fillStyle = '#f7f3ea'; g2.beginPath(); g2.ellipse(cx, cy - r * .12, kr * .78, kr * .5, 0, 0, 7); g2.fill(); g2.fillStyle = '#6a4430'; g2.beginPath(); g2.arc(cx + lx, cy - r * .12, kr * .36, 0, 7); g2.fill(); g2.fillStyle = '#1a1210'; g2.beginPath(); g2.arc(cx + lx, cy - r * .12, kr * .17, 0, 7); g2.fill(); g2.fillStyle = '#fff'; g2.beginPath(); g2.arc(cx - kr * .12, cy - r * .16, kr * .08, 0, 7); g2.fill(); g2.strokeStyle = '#2a1a14'; g2.lineWidth = r * .01; g2.beginPath(); g2.ellipse(cx, cy - r * .12, kr * .78, kr * .5, 0, 3.4, 6.0); g2.stroke(); }
+    else { const lx = Math.sin(t * 3) * kr * .1; g2.fillStyle = '#f7f3ea'; g2.beginPath(); g2.ellipse(cx, cy - r * .12, kr * .78, kr * .5, 0, 0, 7); g2.fill(); g2.fillStyle = '#6a4430'; g2.beginPath(); g2.arc(cx + lx, cy - r * .12, kr * .36, 0, 7); g2.fill(); g2.strokeStyle = 'rgba(40,20,10,.5)'; g2.lineWidth = r * .004; for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; g2.beginPath(); g2.moveTo(cx + lx + Math.cos(a) * kr * .18, cy - r * .12 + Math.sin(a) * kr * .18); g2.lineTo(cx + lx + Math.cos(a) * kr * .34, cy - r * .12 + Math.sin(a) * kr * .34); g2.stroke(); } g2.fillStyle = '#1a1210'; g2.beginPath(); g2.arc(cx + lx, cy - r * .12, kr * .17, 0, 7); g2.fill(); g2.fillStyle = '#fff'; g2.beginPath(); g2.arc(cx - kr * .12, cy - r * .16, kr * .08, 0, 7); g2.fill(); g2.strokeStyle = '#2a1a14'; g2.lineWidth = r * .012; g2.beginPath(); g2.ellipse(cx, cy - r * .12, kr * .78, kr * .5, 0, 3.4, 6.0); g2.stroke(); }
     g2.restore();
-  }, { ew: 3 });
+  }, { ew: 3, vol: .3, sh: [30, 10, 18, .6] });
 }
-const S_heart = { t: 0, tc: 'light', draw(g, t) {
-  bgc(g, '#2a2827'); g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 6; for (let i = 0; i < 7; i++) { g.beginPath(); g.moveTo(-100, 300 + i * 260); g.lineTo(1200, 200 + i * 300); g.stroke(); }
-  [[30, 330], [30, 1150]].forEach(([x, y], i) => cut(g, 20 + i, g2 => { g2.fillStyle = '#0e0d0d'; g2.beginPath(); g2.ellipse(x, y, 90, 34, 0, 0, 7); g2.fill(); g2.fillStyle = '#d8d2c4'; g2.beginPath(); g2.arc(x - 20, y, 10, 0, 7); g2.fill(); }, { ew: 0 }));
-  const z = 1 + t * .05; g.translate(540, 960); g.scale(z, z); g.translate(-540, -960);
-  heartDoor(g, 540, 900, 620, t);
-} };
-/* 2 · Kunstneren foran den hvide flise-bue */
+function heartWorld(g, t, push = 0) {
+  cam3({ x: 540 + Math.sin(t * .7) * 30, y: 960, z: -1400 + push });
+  bgc(g, '#1c1b1a');
+  layer(g, 500, g2 => { g2.drawImage(TX.concrete('#2d2b29'), -600, -900, 2400, 3600); g2.strokeStyle = 'rgba(0,0,0,.35)'; g2.lineWidth = 6; for (let i = 0; i < 12; i++) { g2.beginPath(); g2.moveTo(-600, -200 + i * 260); g2.lineTo(1800, -300 + i * 300); g2.stroke(); } }, { id: 9 });
+  [[60, 330], [60, 1150]].forEach(([x, y], i) => cut(g, 20 + i, g2 => box3(g2, x - 110, y - 30, -40, 160, 60, 40, { col: '#141313', edge: 'rgba(255,255,255,.12)' }), { ew: 0, vol: .2 }));
+  layer(g, 0, g2 => heartDoor(g2, 540, 900, 620, t), { flat: true });
+}
+const S_heart = { t: 0, tc: 'light', draw(g, t) { heartWorld(g, t, t * 120); } };
+
+/* 2 · Kunstneren foran den hvide flise-bue (parallakse: væg langt bag, mørke former foran) */
 const PIN = [731, 1355];
 function artistStage(g, t, heartK) {
-  bgc(g, '#222020');
-  cut(g, 30, g2 => { g2.beginPath(); g2.moveTo(120, 2000); g2.lineTo(120, 520); g2.arc(540, 520, 420, Math.PI, 0); g2.lineTo(960, 2000); g2.closePath(); g2.fillStyle = '#dcd8cf'; g2.fill(); g2.save(); g2.clip(); g2.strokeStyle = 'rgba(0,0,0,.1)'; g2.lineWidth = 4; for (let r = 0; r < 40; r++) { const y = 140 + r * 52; g2.beginPath(); g2.moveTo(100, y); g2.lineTo(1000, y); g2.stroke(); for (let x = 120 + (r % 2) * 70; x < 1000; x += 140) { g2.beginPath(); g2.moveTo(x, y); g2.lineTo(x, y + 52); g2.stroke(); } } g2.fillStyle = 'rgba(0,0,0,.18)'; g2.fillRect(860, 0, 120, 2000); g2.restore(); }, { ew: 0, sh: [30, 0, 0, .6] });
-  cut(g, 31, g2 => { g2.strokeStyle = '#efeae0'; g2.lineWidth = 6; g2.strokeRect(160, 980, 90, 90); g2.fillStyle = '#efeae0'; g2.font = '70px Osw'; g2.fillText('P', 182, 1052); }, { ew: 0, sh: false });
-  cut(g, 33, g2 => { g2.fillStyle = '#121111'; g2.beginPath(); g2.ellipse(700, 820, 130, 160, 0, 0, 7); g2.fill(); g2.beginPath(); g2.moveTo(440, 2000); g2.lineTo(470, 1000); g2.quadraticCurveTo(700, 900, 930, 1000); g2.lineTo(960, 2000); g2.fill(); }, { ew: 0, sh: false });
-  piece(g, 34, 540, 1180, .95, g2 => artist2(g2, { heart: heartK, mouth: (t > .6 && t < 3.3) ? Math.abs(Math.sin(t * 19)) : 0 }), { ew: 3 });
+  cam3({ x: 540 + Math.sin(t * .9) * 40, y: 1000, z: -1400 + seg(t, .95, 2.95) * 120 }); DOF.focus = 0;
+  bgc(g, '#1a1918');
+  layer(g, 700, g2 => { g2.save(); g2.beginPath(); g2.moveTo(-60, 2400); g2.lineTo(-60, 420); g2.arc(540, 420, 600, Math.PI, 0); g2.lineTo(1140, 2400); g2.closePath(); g2.clip(); g2.drawImage(TX.brick(), -100, -300, 1300, 2800); g2.fillStyle = lg(g2, 0, 0, 1080, 0, [[0, 'rgba(0,0,0,.25)'], [.5, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,.4)']]); g2.fillRect(-100, -300, 1300, 2800); g2.restore();
+    g2.strokeStyle = '#efeae0'; g2.lineWidth = 7; g2.strokeRect(90, 1000, 110, 110); g2.fillStyle = '#efeae0'; g2.font = '86px Osw'; g2.fillText('P', 118, 1088); g2.fillStyle = '#5b5855'; g2.fillRect(960, 900, 60, 16); }, { id: 30, ew: 0 });
+  layer(g, 300, g2 => { g2.fillStyle = '#0f0e0e'; g2.beginPath(); g2.ellipse(720, 760, 150, 180, 0, 0, 7); g2.fill(); g2.beginPath(); g2.moveTo(430, 2400); g2.lineTo(470, 960); g2.quadraticCurveTo(720, 850, 980, 960); g2.lineTo(1020, 2400); g2.fill(); }, { id: 33, sh: false });
+  fig(g, 34, 0, 540, 1180, .95, g2 => artist2(g2, { heart: heartK, mouth: (t > .6 && t < 3.3) ? Math.abs(Math.sin(t * 19)) : 0 }));
+  layer(g, -500, g2 => { g2.fillStyle = '#121111'; g2.beginPath(); g2.ellipse(-80, 2050, 260, 380, .2, 0, 7); g2.fill(); g2.beginPath(); g2.ellipse(1180, 2100, 240, 400, -.2, 0, 7); g2.fill(); }, { id: 35, sh: false });
 }
 const S_artist = { t: .95, tc: 'dark', draw(g, t, lt) {
-  const z = 1 + seg(t, .95, 2.95) * .06 + pulse(t, 2.5, .3) * .04; const [sx, sy] = shake(t, pulse(t, 2.5, .3) * 10);
-  g.translate(540 + sx, 1100 + sy); g.scale(z, z); g.translate(-540, -1100);
+  const [sx, sy] = shake(t, pulse(t, 2.5, .3) * 10); g.translate(sx, sy);
   artistStage(g, t, clamp(pulse(t, 1.4, .9) + seg(t, 2.6, 2.95)));
-  const p = seg(t, .95, 1.3); if (p < 1) { const e = eio(p), r = lerp(620, 66, e), x = lerp(540, 720, e), y = lerp(900, 1341, e); heartDoor(g, x, y, r, t, 11); }
+  const p = seg(t, .95, 1.3); if (p < 1) { const e = eio(p), r = lerp(620, 66, e), x = lerp(540, 720, e), y = lerp(900, 1341, e); heartDoor(g, x, y, r, t, 11, lerp(26, 6, e)); }
 } };
-/* 3 · Koncentriske hjerter (zoom ind i badget) */
+/* 3 · Tunnel af hjerter i 3D (kameraet flyver ind i badget) */
 const S_hearts = { t: 2.95, tc: 'light', tr: TR.zoom(.3, PIN[0], PIN[1], { k: 10 }), draw(g, t, lt) {
-  bgc(g, '#141313');
-  const off = (lt * 1.6) % 1;
-  for (let i = 7; i >= 0; i--) { const s = Math.pow(1.55, i + off) * 90; const col = [C2.red, '#8a8680', '#d9d3c6'][(i + 30 - Math.floor(lt * 1.6)) % 3];
-    g.lineWidth = 14; g.strokeStyle = col; heartPath(g, 560, 1050, s); g.stroke(); }
-  cut(g, 40, g2 => { heartPath(g2, 560, 1050, 120 + pulse(t, 3.0, .3) * 30); g2.fillStyle = C2.red; g2.fill(); }, { ew: 3 });
+  bgc(g, '#100f0f'); cam3({ x: 540 + Math.sin(lt * 4) * 30, y: 1050, z: -1400 + lt * 1600 });
+  const step = 420, base = Math.floor((V3.z + 1400) / step) * step;
+  for (let k = 9; k >= 0; k--) { const z = base + k * step, [sx, sy, s] = P3(560, 1050, z); if (z - V3.z < 60) continue;
+    const col = [C2.red, '#8a8680', '#e0dace'][((z / step) % 3 + 3) % 3];
+    g.save(); g.translate(sx, sy); g.scale(s, s); g.lineWidth = 34; g.strokeStyle = 'rgba(0,0,0,.45)'; heartPath(g, 8, 12, 520); g.stroke(); g.strokeStyle = col; heartPath(g, 0, 0, 520); g.stroke(); g.restore(); }
+  cut(g, 40, g2 => { const [sx, sy, s] = P3(560, 1050, base + step * 10); heartPath(g2, sx, sy, 520 * s + pulse(t, 3.0, .3) * 30); g2.fillStyle = C2.red; g2.fill(); }, { ew: 3 });
 } };
-/* 4 · ERGH – korridor af døre (Droste) */
+/* 4 · ERGH – rigtig 3D-korridor af dørkarme; kameraet flyver frem */
 const S_corr = { t: 3.45, tc: 'light', tr: TR.door(.28, C2.red), draw(g, t, lt) {
-  bgc(g, '#111010');
-  const vx = 600, vy = 1060, sp = lt * 1.3 + ei(seg(lt, .9, 1.2)) * 1.2, off = sp % 1;
-  const cols = ['#efeae0', C2.red, '#3a3836', C2.red];
-  for (let i = -1; i <= 10; i++) {
-    const n = i - off, s = Math.pow(.68, n); if (s > 8) continue;
-    const w = 900 * s, h = 1600 * s, x = vx - w / 2, y = vy - h * .55, fw = Math.max(2, 60 * s);
-    const col = cols[((i + Math.floor(sp)) % 4 + 4) % 4];
-    g.fillStyle = '#1a1918'; g.fillRect(x, y, w, h);
-    g.fillStyle = 'rgba(255,255,255,.04)'; g.fillRect(x, y + h * .82, w, h * .18);
-    g.fillStyle = '#2c2a28'; g.beginPath(); g.moveTo(x, y + h * .02); g.lineTo(x - w * .28, y - h * .05); g.lineTo(x - w * .28, y + h * 1.05); g.lineTo(x, y + h); g.closePath(); g.fill();
-    g.fillStyle = '#e8e3d8'; g.beginPath(); g.arc(x - w * .2, y + h * .55, Math.max(2, 34 * s), 0, 7); g.fill();
-    g.fillStyle = col; g.fillRect(x - fw, y - fw, w + fw * 2, fw); g.fillRect(x - fw, y - fw, fw, h + fw); g.fillRect(x + w, y - fw, fw, h + fw);
-    g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(x + w, y - fw, fw * .3, h + fw);
-  }
-  const fr = eo(seg(lt, .85, 1.15));
-  if (fr > 0) { cut(g, 41, g2 => { g2.fillStyle = '#efeae0'; g2.fillRect(vx - 130 * fr, vy - 210 * fr, 260 * fr, 380 * fr); g2.fillStyle = '#111'; g2.fillRect(vx - 112 * fr, vy - 192 * fr, 224 * fr, 344 * fr); g2.fillStyle = '#e8e2d2'; g2.beginPath(); g2.moveTo(vx - 20 * fr, vy - 192 * fr); g2.lineTo(vx + 20 * fr, vy - 192 * fr); g2.lineTo(vx + 80 * fr, vy + 120 * fr); g2.lineTo(vx - 80 * fr, vy + 120 * fr); g2.fill(); }, { ew: 2 }); }
+  bgc(g, '#0d0c0c');
+  const fly = lt * 1200 + ei(seg(lt, .85, 1.2)) * 1400;
+  cam3({ x: 600, y: 1080, z: -1400 + fly, yaw: Math.sin(lt * 2) * .04 });
+  const step = 700, cols = ['#efeae0', C2.red, '#3a3836', C2.red];
+  room3(g, 100, 200, -1400, 900, 1500, 12000, { floor: TX.floorLino('#2a2826'), ceil: '#141313', left: '#1d1c1b', right: '#232120' });
+  const first = Math.floor((V3.z + 300) / step);
+  for (let k = first + 10; k >= first; k--) { const z = k * step; if (z - V3.z < 80) continue; const col = cols[((k % 4) + 4) % 4], d = 80;
+    door3(g, 160, 330, z + 40, 300, 1370, 1.2, { hinge: 'L', col: '#2c2a28', edgeCol: '#4a4744' });
+    const [kx, ky, ks] = P3(240, 1050, z + 300); g.fillStyle = '#e8e3d8'; g.beginPath(); g.arc(kx, ky, Math.max(1.5, 26 * ks), 0, 7); g.fill();
+    box3(g, 100, 200, z, 900, 130, d, { col }); box3(g, 100, 330, z, 70, 1370, d, { col }); box3(g, 930, 330, z, 70, 1370, d, { col }); }
+  const fr = eo(seg(lt, .8, 1.15));
+  if (fr > 0) { const z = V3.z + lerp(4000, 700, fr); cut(g, 41, g2 => { box3(g2, 460, 800, z, 280, 400, 30, { col: '#efeae0' }); face3(g2, [[480, 820, z - 1], [720, 820, z - 1], [720, 1180, z - 1], [480, 1180, z - 1]], '#111'); face3(g2, [[590, 820, z - 2], [610, 820, z - 2], [680, 1140, z - 2], [520, 1140, z - 2]], '#e8e2d2'); }, { ew: 2 }); }
 } };
-/* 5 · Spotlyset: hånden, knytnæven, pistolen */
+/* 5 · Spotlyset i 3D: gulv, lys-pøl, hånd, pistolen der ligger på gulvet i perspektiv */
 const S_spot = { t: 4.65, tc: 'light', tr: TR.zoom(.3, 600, 1040, { k: 6, s0: .2 }), draw(g, t, lt) {
-  bgc(g, '#121111');
+  bgc(g, '#0f0e0e');
   const [sx, sy] = shake(t, pulse(t, 6.9, .35) * 12 + pulse(t, 5.9, .25) * 8); g.translate(sx, sy);
-  cut(g, 50, g2 => { g2.fillStyle = '#e6dfcd'; g2.beginPath(); g2.moveTo(440, -40); g2.lineTo(640, -40); g2.lineTo(1010, 1460); g2.lineTo(70, 1460); g2.closePath(); g2.fill(); g2.beginPath(); g2.ellipse(540, 1460, 470, 110, 0, 0, 7); g2.fill(); g2.fillStyle = 'rgba(255,255,255,.35)'; g2.beginPath(); g2.moveTo(500, -40); g2.lineTo(580, -40); g2.lineTo(700, 1460); g2.lineTo(380, 1460); g2.fill(); }, { ew: 0, sh: false });
+  cam3({ x: 540, y: 700, z: -1300 + lt * 60, pitch: .22 });
+  face3(g, [[-2000, FLOOR, 6000], [3000, FLOOR, 6000], [3000, FLOOR, -1200], [-2000, FLOOR, -1200]], '#151413');
+  const pts = pool3(g, 560, FLOOR, 450, 520, 400, '#e8e1cf');
+  // lyskeglen: fra lampen til pølens yderkant
+  const top = P3(560, -600, 450), L = pts.map(p => P3(...p)); let mnx = 1e9, mxx = -1e9, yl = 0, yr = 0; L.forEach(p => { if (p[0] < mnx) { mnx = p[0]; yl = p[1]; } if (p[0] > mxx) { mxx = p[0]; yr = p[1]; } });
+  cut(g, 50, g2 => { g2.fillStyle = 'rgba(236,229,210,.85)'; g2.beginPath(); g2.moveTo(top[0] - 60, top[1]); g2.lineTo(top[0] + 60, top[1]); g2.lineTo(mxx, yr); g2.lineTo(mnx, yl); g2.closePath(); g2.fill(); g2.fillStyle = 'rgba(255,255,255,.3)'; g2.beginPath(); g2.moveTo(top[0] - 20, top[1]); g2.lineTo(top[0] + 20, top[1]); g2.lineTo(top[0] + (mxx - top[0]) * .3, yr); g2.lineTo(top[0] + (mnx - top[0]) * .3, yl); g2.fill(); }, { ew: 0, sh: false });
+  for (let i = 0; i < 30; i++) { const p = P3(540 + (hash(i) - .5) * 700, -200 + ((hash(i + 1) * 1900 + t * 60 * (.5 + hash(i + 2))) % 1900), 900 + (hash(i + 3) - .5) * 600); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(p[0], p[1], 2.5 * p[2], 2.5 * p[2]); }
+  const gp = eo(seg(t, 6.82, 7.05));
+  if (gp > 0) { const gx = lerp(1600, 600, gp), spin = (1 - gp) * 2.5 - .35;
+    floorShadow(g, gx - 380, 300, 760, 360, FLOOR, .6, 14);
+    const pimg = art('pistolImg', 760, 420, (c) => { c.translate(380, 230); c.scale(.62, .62); pistol(c); });
+    cut(g, 53, g2 => { for (let k = 6; k >= 0; k--) { const yy = FLOOR - 4 - k * 3; g2.save(); if (k) g2.filter = 'brightness(.35)'; onFloor(g2, pimg, gx, yy, 470, 1000, 552, spin, 6); g2.restore(); } }, { ew: 3, vol: .25, sh: [10, 4, 10, .6] });
+    ticks(g, ...P3(gx, FLOOR - 40, 470).slice(0, 2), 330, pulse(t, 6.9, .5), '#141212', 9, 6, 44, 7); ticks(g, ...P3(gx, FLOOR - 40, 470).slice(0, 2), 350, pulse(t, 7.2, .4), '#141212', 7, 9, 36, 6); }
   const rise = eo(seg(t, 4.95, 5.6)), fist = t > 5.88;
-  const hx = lerp(380, 430, rise) - (t > 6.85 ? eo(seg(t, 6.85, 7.0)) * 80 : 0), hy = lerp(2300, 1500, rise);
-  piece(g, 51, hx, hy, .95, g2 => hand2(g2, fist ? 'fist' : 'open', { sleeve: 'stripe', armW: 170 }), { r: fist ? .1 : .18, ew: 3 });
-  ticks(g, hx + 10, hy - 110, 150, pulse(t, 5.9, .4), C2.red, 8, 3, 40, 6);
-  const gp = eo(seg(t, 6.82, 7.0));
-  if (gp > 0) {
-    cut(g, 52, g2 => { g2.fillStyle = 'rgba(0,0,0,.85)'; g2.beginPath(); g2.ellipse(680, 1640, 280, 40, -.15, 0, 7); g2.fill(); }, { ew: 0, sh: false });
-    piece(g, 53, lerp(1300, 700, gp), 1450, .62, pistol, { r: -.32, ew: 3, sh: [10, 6, 14, .6] });
-    ticks(g, 700, 1440, 270, pulse(t, 6.9, .5), '#141212', 9, 6, 40, 7); ticks(g, 700, 1440, 290, pulse(t, 7.2, .4), '#141212', 7, 9, 34, 6);
-  }
+  const hx = lerp(300, 360, rise) - (t > 6.85 ? eo(seg(t, 6.85, 7.0)) * 90 : 0), hy = lerp(2400, 1380, rise);
+  fig(g, 51, -350, hx, hy, 1.0, g2 => hand2(g2, fist ? 'fist' : 'open', { sleeve: 'stripe', armW: 170 }), { r: fist ? .1 : .18, vol: .45 });
+  ticks(g, hx + 10, hy - 120, 170, pulse(t, 5.9, .4), C2.red, 8, 3, 44, 7);
 } };
-/* 6 · Ti år gammel – drengen kigger frem bag karmen */
+/* 6 · Ti år gammel – drengen bag en dørkarm med dybde */
 const S_peek = { t: 7.55, tc: 'light', tr: TR.slide(.25, 1), draw(g, t, lt) {
-  darkStripes(g);
-  const z = 1 + lt * .04; g.translate(540, 1100); g.scale(z, z); g.translate(-540, -1100);
-  cut(g, 60, g2 => { g2.save(); g2.beginPath(); g2.moveTo(120, 2000); g2.quadraticCurveTo(140, 1560, 560, 1540); g2.quadraticCurveTo(900, 1560, 920, 2000); g2.closePath(); g2.clip(); g2.fillStyle = C2.white; g2.fillRect(0, 1500, W, 500); hstripes(g2, 0, 1560, W, 500, 40); g2.fillStyle = C2.red; g2.fillRect(260, 1540, 60, 400); g2.restore(); }, { ew: 3 });
+  cam3({ x: 520 - lt * 40, y: 1050, z: -1400 + lt * 90 }); DOF.focus = 0;
+  bgc(g, '#191817');
+  layer(g, 900, g2 => { g2.fillStyle = '#1f1d1c'; g2.fillRect(-800, -800, 2700, 3600); g2.fillStyle = '#141312'; for (let x = -800; x < 1900; x += 92) g2.fillRect(x, -800, 50, 3600); }, { id: 59 });
+  fig(g, 60, 60, 0, 0, 1, g2 => { g2.save(); g2.beginPath(); g2.moveTo(120, 2100); g2.quadraticCurveTo(140, 1560, 560, 1540); g2.quadraticCurveTo(900, 1560, 920, 2100); g2.closePath(); g2.clip(); g2.fillStyle = C2.white; g2.fillRect(0, 1500, W, 600); hstripes(g2, 0, 1560, W, 600, 40); g2.fillStyle = C2.red; g2.fillRect(260, 1540, 64, 600); g2.fillRect(780, 1540, 64, 600); g2.restore(); }, { vol: .4 });
   const bl = (t < 7.72) ? 1 : 0;
-  piece(g, 61, 560, 1200, 2.65, g2 => { g2.fillStyle = C2.skinS; g2.fillRect(-40, 90, 80, 120); kidFace(g2, { blink: bl, look: t > 8.0 ? [.7, 0] : [0, 0] }); }, { ew: 3 });
-  cut(g, 62, g2 => { g2.fillStyle = '#ece7dc'; g2.fillRect(850, -100, 200, 2200); g2.fillStyle = 'rgba(0,0,0,.18)'; g2.fillRect(850, -100, 16, 2200); g2.fillStyle = '#d6d0c3'; g2.fillRect(1000, -100, 50, 2200);
-    g2.font = '46px Hand'; g2.fillStyle = '#2a2827'; g2.strokeStyle = '#2a2827'; g2.lineWidth = 4;
-    [[1400, '6 år'], [1270, '7 år'], [1140, '8 år'], [1010, '9 år']].forEach(([y, s]) => { g2.beginPath(); g2.moveTo(880, y); g2.lineTo(1000, y); g2.stroke(); g2.fillText(s, 900, y - 14); });
-    const d = eo(seg(t, 7.8, 8.0)); g2.strokeStyle = C2.red; g2.lineWidth = 7; g2.beginPath(); g2.moveTo(770, 880); g2.lineTo(770 + 260 * d, 870); g2.stroke(); g2.fillStyle = `rgba(201,40,43,${d})`; g2.font = '60px Hand'; g2.fillText('10 år', 860, 850); }, { ew: 0 });
-  cut(g, 63, g2 => { for (let i = 0; i < 4; i++) { g2.fillStyle = C2.skin; rr(g2, 830, 1500 + i * 44, 70, 40, 18); g2.fill(); g2.fillStyle = C2.skinL; rr(g2, 878, 1506 + i * 44, 18, 28, 8); g2.fill(); } }, { ew: 2 });
+  fig(g, 61, 0, 560, 1200, 2.65, g2 => { g2.fillStyle = C2.skinS; g2.fillRect(-40, 90, 80, 120); kidFace(g2, { blink: bl, look: t > 8.0 ? [.7, 0] : [0, 0] }); }, { vol: .4 });
+  // dørkarm som 3D-kasse med højdemærker på forsiden
+  const frameArt = art('frameMarks', 200, 2400, (c) => { c.fillStyle = '#ece7dc'; c.fillRect(0, 0, 200, 2400); c.font = '46px Hand'; c.fillStyle = '#2a2827'; c.strokeStyle = '#2a2827'; c.lineWidth = 4; [[1600, '6 år'], [1470, '7 år'], [1340, '8 år'], [1210, '9 år']].forEach(([y, s]) => { c.beginPath(); c.moveTo(20, y); c.lineTo(150, y); c.stroke(); c.fillText(s, 40, y - 14); }); });
+  cut(g, 62, g2 => { box3(g2, 840, -300, -220, 200, 2600, 180, { col: '#e4dfd3', tex: { front: frameArt }, side: '#b9b3a7' });
+    const d = eo(seg(t, 7.8, 8.0)), a = P3(760, 1060, -220), b = P3(760 + 300 * d, 1050, -220); g2.strokeStyle = C2.red; g2.lineWidth = 8; g2.beginPath(); g2.moveTo(a[0], a[1]); g2.lineTo(b[0], b[1]); g2.stroke(); g2.fillStyle = `rgba(201,40,43,${d})`; g2.font = '64px Hand'; const q = P3(870, 1030, -220); g2.fillText('10 år', q[0], q[1]); }, { ew: 2, vol: .3 });
+  fig(g, 63, -260, 0, 0, 1, g2 => { for (let i = 0; i < 4; i++) { g2.fillStyle = C2.skin; rr(g2, 800, 1480 + i * 50, 84, 46, 20); g2.fill(); g2.fillStyle = C2.skinL; rr(g2, 860, 1488 + i * 50, 20, 30, 8); g2.fill(); } });
 } };
-/* 7 · Køkkenet gennem døråbningen */
+/* 7 · Køkkenet i 3D gennem døråbningen */
 function kitchenWorld(g, t, o = {}) {
-  darkStripes(g);
-  cut(g, 70, g2 => {
-    g2.fillStyle = '#ece7dc'; g2.fillRect(30, 430, 870, 1600);
-    g2.save(); g2.beginPath(); g2.rect(70, 470, 790, 1600); g2.clip();
-    g2.fillStyle = '#2e2c2a'; g2.fillRect(70, 470, 790, 1600);
-    g2.fillStyle = '#ddd7ca'; g2.fillRect(70, 700, 420, 660); g2.strokeStyle = 'rgba(0,0,0,.12)'; g2.lineWidth = 3; for (let x = 70; x < 490; x += 60) { g2.beginPath(); g2.moveTo(x, 700); g2.lineTo(x, 1360); g2.stroke(); } for (let y = 700; y < 1360; y += 60) { g2.beginPath(); g2.moveTo(70, y); g2.lineTo(490, y); g2.stroke(); }
-    g2.fillStyle = '#242221'; g2.fillRect(700, 600, 160, 260); g2.fillStyle = '#555'; g2.fillRect(762, 700, 8, 60); g2.fillRect(784, 700, 8, 60);
-    g2.restore();
-  }, { ew: 0, sh: [30, 0, 0, .6] });
-  g.save(); g.beginPath(); g.rect(70, 470, 790, 1600); g.clip();
-  g.save(); g.translate(400, 520); g.scale(.9, .9); lamp2(g, 820, 330, 1); g.restore();
-  piece(g, 71, 520, 1120, .6, g2 => cousin2(g2, { look: o.look || 0, mouth: o.mouth || 0 }), { ew: 2.5 });
-  cut(g, 72, g2 => { g2.fillStyle = '#e4dccb'; g2.fillRect(60, 1330, 820, 40); g2.fillStyle = '#cfc6b2'; g2.fillRect(60, 1370, 820, 700); g2.fillStyle = 'rgba(0,0,0,.12)'; g2.fillRect(60, 1370, 820, 24); g2.fillStyle = '#5a5653'; g2.fillRect(780, 1370, 40, 700); }, { ew: 0 });
-  cut(g, 73, g2 => { g2.fillStyle = '#d9d3c6'; rr(g2, 690, 1290, 150, 52, 8); g2.fill(); g2.fillStyle = '#2a2827'; g2.fillRect(706, 1300, 76, 30); g2.fillStyle = '#e6e0d2'; g2.font = '22px Osw'; g2.fillText(o.scale || '0,0', 716, 1324); }, { ew: 2 });
-  cut(g, 74, g2 => { g2.fillStyle = '#b8a07a'; g2.fillRect(250, 1300, 380, 44); g2.fillStyle = '#9c8662'; g2.fillRect(250, 1336, 380, 10); g2.save(); g2.translate(300, 1262); g2.scale(.55, .3); slab(g2, 520, 150, o.cuts || 0, 40); g2.restore(); }, { ew: 2 });
-  piece(g, 75, 470, 1300, .3, g2 => hand2(g2, 'flat', { sleeve: 'skin', arm: 500 }), { r: 2.6, ew: 2 });
+  bgc(g, '#171615');
+  // køkkenrummet bag døråbningen
+  room3(g, 60, 360, 300, 840, 1340, 1500, { back: TX.tiles('#ddd7ca', 70), left: TX.tiles('#d2ccbf', 70), right: '#2a2826', floor: TX.floorLino('#9a948a'), ceil: '#c9c3b6' });
+  cut(g, 69, g2 => { box3(g2, 640, 560, 900, 260, 380, 300, { col: '#262423' }); box3(g2, 640, 1150, 700, 260, 550, 500, { col: '#2c2a28' }); [[700, 700, 900], [770, 700, 900]].forEach(([x, y, z]) => box3(g2, x, y, z - 6, 10, 70, 6, { col: '#6d6964' })); }, { ew: 0, vol: .2 });
+  layer(g, 1200, g2 => { g2.translate(520, 330); g2.scale(.95, .95); lamp2(g2, 980, 420, 1); }, { id: 79, flat: true });
+  fig(g, 71, 1250, 500, 1020, .9, g2 => cousin2(g2, { look: o.look || 0, mouth: o.mouth || 0 }), { vol: .3 });
+  // køkkenbordet (3D) med skærebræt, plade, vægt, kniv
+  cut(g, 72, g2 => { box3(g2, 60, 1260, 800, 840, 440, 360, { col: '#cfc6b2', top: '#e7e0d0' }); box3(g2, 250, 1236, 880, 400, 24, 200, { col: '#9c8662', tex: { top: TX.wood() } }); slab3(g2, 300, 1200, 920, 300, 36, 120, o.cuts || 0, 6, 10);
+    box3(g2, 690, 1236, 900, 160, 24, 160, { col: '#d9d3c6' }); }, { ew: 2, vol: .25 });
+  const sc = P3(735, 1240, 900); g.fillStyle = '#2a2827'; g.fillRect(sc[0], sc[1] - 2, 70 * sc[2], 14 * sc[2]); g.fillStyle = '#d9e0d0'; g.font = `${Math.round(14 * sc[2])}px Osw`; g.fillText(o.scale || '0,0', sc[0] + 6 * sc[2], sc[1] + 10 * sc[2]);
   const ch = Math.abs(Math.sin(t * 8)) * 16;
-  piece(g, 76, 330, 1270 - ch, .3, g2 => { g2.save(); g2.translate(0, -200); g2.rotate(1.2); knife(g2); g2.restore(); hand2(g2, 'fist', { sleeve: 'skin', arm: 500 }); }, { r: 3.6, ew: 2 });
-  g.restore();
-  cut(g, 77, g2 => { g2.fillStyle = '#3a3836'; g2.beginPath(); g2.moveTo(880, 440); g2.lineTo(1060, 330); g2.lineTo(1060, 2000); g2.lineTo(880, 2000); g2.closePath(); g2.fill(); g2.fillStyle = 'rgba(255,255,255,.08)'; g2.fillRect(880, 440, 10, 1600); }, { ew: 2 });
-  g.fillStyle = C2.red; g.font = '40px Hand'; g.fillText('10 år', 40, 1300); g.fillRect(36, 1310, 60, 5); g.fillStyle = '#2a2827'; g.fillText('8 år', 40, 1560);
-  piece(g, 78, 260, 1640, .78, g2 => kidBack2(g2, { bag: true }), { ew: 3 });
+  fig(g, 75, 880, 560, 1210, .32, g2 => hand2(g2, 'flat', { sleeve: 'skin', arm: 500 }), { r: 2.6 });
+  fig(g, 76, 880, 330, 1180 - ch, .32, g2 => { g2.save(); g2.translate(0, -200); g2.rotate(1.2); knife(g2); g2.restore(); hand2(g2, 'fist', { sleeve: 'skin', arm: 500 }); }, { r: 3.6 });
+  // væggen med døråbningen (forrest) + åben dør
+  cut(g, 70, g2 => { g2.fillStyle = '#1d1c1b'; const wl = [[-900, -900, 300], [2000, -900, 300], [2000, 2600, 300], [-900, 2600, 300]]; path3(g2, wl); const hole = [[60, 360, 300], [60, 1700, 300], [900, 1700, 300], [900, 360, 300]]; hole.forEach((p, i) => { const q = P3(...p); i ? g2.lineTo(q[0], q[1]) : g2.moveTo(q[0], q[1]); }); g2.closePath(); g2.fill('evenodd');
+    g2.save(); path3(g2, wl); g2.clip(); g2.fillStyle = '#141312'; for (let x = -900; x < 2000; x += 92) { const a = P3(x, -900, 300), b = P3(x + 50, 2600, 300); if (x + 50 < 60 || x > 900) g2.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]); } g2.restore();
+    box3(g2, 20, 320, 260, 880, 40, 60, { col: '#ece7dc' }); box3(g2, 20, 360, 260, 40, 1340, 60, { col: '#ece7dc' }); box3(g2, 900, 360, 260, 40, 1340, 60, { col: '#ece7dc' }); }, { ew: 0, vol: .25 });
+  cut(g, 77, g2 => door3(g2, 940, 360, 300, 840, 1340, -1.15, { hinge: 'L', col: '#3a3836' }), { ew: 2 });
+  const m = P3(40, 1300, 258); g.fillStyle = C2.red; g.font = `${Math.round(40 * m[2])}px Hand`; g.fillText('10 år', m[0] - 50, m[1]); g.fillRect(m[0] - 54, m[1] + 8, 66 * m[2], 5);
+  fig(g, 78, -250, 300, 2050, .95, g2 => kidBack2(g2, { bag: true }), { vol: .4 });
 }
-const S_kitchen = { t: 8.25, tc: 'light', tr: TR.slide(.25, 1), draw(g, t, lt) { const z = 1 + lt * .05; g.translate(470, 1200); g.scale(z, z); g.translate(-470, -1200); kitchenWorld(g, t, { cuts: t > 9.1 ? 2 : 0 }); ticks(g, 450, 1280, 90, pulse(t, 9.1, .4), C2.red, 7, 2, 30, 6); } };
-/* 8 · Skærebrættet tæt på */
+const S_kitchen = { t: 8.25, tc: 'light', tr: TR.slide(.25, 1), draw(g, t, lt) { cam3({ x: 480 + lt * 30, y: 1050, z: -1400 + lt * 180 }); DOF.focus = 1100; kitchenWorld(g, t, { cuts: t > 9.1 ? 1 : 0 }); ticks(g, ...P3(450, 1200, 920).slice(0, 2), 90, pulse(t, 9.1, .4), C2.red, 7, 2, 30, 6); } };
+/* 8 · Skærebrættet tæt på i 3D – stængerne skæres og glider fra hinanden */
 const S_board = { t: 9.45, tc: 'light', tr: TR.zoom(.2, 440, 1290, { k: 3, s0: .4 }), draw(g, t, lt) {
-  bgc(g, '#ddd7ca'); g.strokeStyle = 'rgba(0,0,0,.1)'; g.lineWidth = 3; for (let x = 0; x < W; x += 110) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1300); g.stroke(); } for (let y = 0; y < 1300; y += 110) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
-  piece(g, 80, 560, 520, 1.45, g2 => cousin2(g2, {}), { ew: 3 });
-  cut(g, 81, g2 => { g2.fillStyle = '#e4dccb'; g2.fillRect(-50, 1300, 1200, 70); g2.fillStyle = '#cfc6b2'; g2.fillRect(-50, 1370, 1200, 700); }, { ew: 0 });
+  bgc(g, '#d8d2c5');
+  cam3({ x: 540 + lt * 50, y: 520, z: -700 + lt * 40, pitch: .58, f: 1300 }); DOF.focus = 700;
+  room3(g, -600, -1200, -300, 2280, 2500, 1500, { back: TX.tiles('#ddd7ca', 110) });
+  fig(g, 80, 1100, 560, 700, 1.9, g2 => cousin2(g2, {}), { vol: .3 });
+  cut(g, 81, g2 => box3(g2, -500, 1300, -100, 2080, 900, 1000, { col: '#cfc6b2', top: '#e9e2d3' }), { ew: 0, vol: 0 });
   const cuts = [9.5, 9.65, 9.8, 9.95, 10.1].filter(c => t >= c).length;
-  cut(g, 82, g2 => { g2.fillStyle = '#b8a07a'; g2.fillRect(140, 1240, 760, 110); g2.fillStyle = '#9c8662'; g2.fillRect(140, 1330, 760, 22); g2.save(); g2.translate(220, 1140); g2.scale(1.15, .75); slab(g2, 520, 150, cuts, 40); g2.restore(); }, { ew: 2.5 });
-  piece(g, 83, 840, 1210, .72, g2 => hand2(g2, 'flat', { sleeve: 'skin' }), { r: -1.2, ew: 2.5 });
-  const ch = pulses(t, [9.5, 9.65, 9.8, 9.95, 10.1], .15), kx = 220 + 1.15 * 74 * Math.min(cuts + 1, 6);
-  piece(g, 84, kx - 40, 1090 - ch * 90, .7, g2 => { g2.save(); g2.translate(60, -40); g2.rotate(1.9); knife(g2); g2.restore(); hand2(g2, 'fist', { sleeve: 'skin' }); }, { r: 2.9, ew: 2.5 });
+  floorShadow(g, 140, 150, 820, 460, 1300, .35, 20);
+  cut(g, 82, g2 => { box3(g2, 140, 1250, 150, 820, 50, 440, { col: '#9c8662', tex: { top: TX.wood() } }); slab3(g2, 230, 1150, 250, 620, 100, 200, cuts, 6, 16); }, { ew: 2, vol: .25 });
+  const ch = pulses(t, [9.5, 9.65, 9.8, 9.95, 10.1], .15), bw = 620 / 6, kx = 230 + Math.min(cuts + 1, 6) * (bw + 16) - 8;
+  fig(g, 84, 230, kx, 1130 - ch * 60, .62, g2 => { g2.save(); g2.rotate(-.12); g2.translate(-30, -10); knife(g2); g2.restore(); g2.rotate(2.75); hand2(g2, 'grab', { sleeve: 'skin', arm: 700 }); }, { vol: .4, flat: false });
+  fig(g, 83, 270, 870, 1130, .62, g2 => { g2.rotate(-2.6); hand2(g2, 'flat', { sleeve: 'skin', arm: 700 }); }, { vol: .4 });
 } };
 /* 9 · Fætteren ser op */
-const S_kitchen2 = { t: 10.25, tc: 'light', tr: TR.zoomOut(.25, 440, 1290, 3), draw(g, t, lt) { const z = 1.05 + eo(seg(t, 10.6, 10.9)) * .08; g.translate(500, 1000); g.scale(z, z); g.translate(-500, -1000); kitchenWorld(g, t, { look: eo(seg(t, 10.5, 10.75)), mouth: (t > 10.6 && t < 11.1) ? Math.abs(Math.sin(t * 22)) : 0, cuts: 6, scale: '100,0' }); } };
-/* 10 · Lær at bank' på min dør */
+const S_kitchen2 = { t: 10.25, tc: 'light', tr: TR.zoomOut(.25, 440, 1290, 3), draw(g, t, lt) { cam3({ x: 520, y: 1050, z: -1150 + eo(seg(t, 10.6, 10.9)) * 160 }); DOF.focus = 1250; kitchenWorld(g, t, { look: eo(seg(t, 10.5, 10.75)), mouth: (t > 10.6 && t < 11.1) ? Math.abs(Math.sin(t * 22)) : 0, cuts: 6, scale: '100,0' }); } };
+/* 10 · Lær at bank' på min dør – døren i perspektiv */
 const S_knock = { t: 11.25, tc: 'dark', tr: TR.door(.3, '#ece7dc'), draw(g, t, lt) {
-  greyWall(g, '#a8a39b');
-  cut(g, 100, g2 => { g2.fillStyle = '#121111'; g2.fillRect(920, 0, 60, H); g2.fillStyle = '#ece7dc'; g2.beginPath(); g2.moveTo(-40, 120); g2.lineTo(920, 0); g2.lineTo(920, 2000); g2.lineTo(-40, 2000); g2.closePath(); g2.fill(); g2.strokeStyle = 'rgba(0,0,0,.12)'; g2.lineWidth = 6; g2.strokeRect(80, 300, 740, 560); g2.strokeRect(80, 960, 740, 900);
-    g2.fillStyle = '#e4ded1'; rr(g2, 330, 640, 220, 70, 6); g2.fill(); g2.strokeStyle = '#8f8a83'; g2.lineWidth = 4; g2.stroke(); g2.fillStyle = '#1a1918'; g2.font = '50px Osw'; g2.textAlign = 'center'; g2.fillText('2. TV', 440, 694);
-    g2.fillStyle = '#8f8a83'; rr(g2, 280, 1010, 370, 50, 8); g2.fill(); g2.fillStyle = '#2a2827'; g2.fillRect(296, 1022, 338, 22);
-    g2.fillStyle = '#9a958d'; g2.fillRect(850, 1000, 60, 20); g2.fillRect(870, 960, 20, 110); }, { ew: 0 });
-  const kn = [11.8, 12.0, 12.3];
-  kn.forEach(k => { const p = seg(t, k, k + .45); if (p > 0 && p < 1) { g.strokeStyle = `rgba(201,40,43,${1 - p})`; g.lineWidth = 10; for (let r = 0; r < 3; r++) { g.beginPath(); g.arc(460, 1035, 50 + p * 160 + r * 45, 0, 7); g.stroke(); } } });
-  ticks(g, 460, 1035, 230, Math.max(pulse(t, 11.8, .4), pulse(t, 12.3, .5)), C2.red, 12, 4, 60, 7);
-  const inn = eo(seg(t, 11.4, 11.7)), k = pulses(t, kn, .2);
-  piece(g, 101, lerp(1500, 700, inn) - k * 60, 1050, .95, g2 => hand2(g2, 'fist', { sleeve: 'stripe', armW: 170 }), { r: -1.6, ew: 3 });
+  bgc(g, '#a29d95'); cam3({ x: 600, y: 960, z: -1400 + lt * 80, yaw: -.32 + lt * .03 });
+  room3(g, -1400, -900, -800, 3600, 2600, 2000, { back: TX.wallpaper('#a8a39b') });
+  const kn = [11.8, 12.0, 12.3], k = pulses(t, kn, .2), Z = 200;
+  cut(g, 99, g2 => { box3(g2, -30, -50, Z - 60, 70, 2000, 120, { col: '#ece7dc' }); box3(g2, 960, -50, Z - 60, 70, 2000, 120, { col: '#ece7dc' }); }, { ew: 0, vol: .2 });
+  cut(g, 100, g2 => { const c = [[40, -40, Z + k * 6], [960, -40, Z + k * 6], [960, 2000, Z + k * 6], [40, 2000, Z + k * 6]]; plane3(g2, TX.door2tv(), c[0], c[1], c[2], c[3], 6);
+    box3(g2, 840, 1000, Z - 40, 80, 24, 40, { col: '#9a958d' }); box3(g2, 870, 960, Z - 20, 20, 120, 20, { col: '#8a857d' }); }, { ew: 0, vol: .2 });
+  const cx = 500, cy = 1050;
+  kn.forEach(kk => { const p = seg(t, kk, kk + .45); if (p > 0 && p < 1) { g.strokeStyle = `rgba(201,40,43,${1 - p})`; g.lineWidth = 9; for (let r = 0; r < 3; r++) { const R = 50 + p * 170 + r * 46, pts = []; for (let i = 0; i < 36; i++) { const a = i / 36 * 6.283; pts.push([cx + Math.cos(a) * R, cy + Math.sin(a) * R, Z - 2]); } path3(g, pts); g.stroke(); } } });
+  const tc = P3(cx, cy, Z); ticks(g, tc[0], tc[1], 220 * tc[2], Math.max(pulse(t, 11.8, .4), pulse(t, 12.3, .5)), C2.red, 12, 4, 60, 7);
+  const inn = eo(seg(t, 11.4, 11.7));
+  fig(g, 101, -200, lerp(1700, 860, inn) - k * 80, 1060, 1.05, g2 => hand2(g2, 'fist', { sleeve: 'stripe', armW: 170 }), { r: -1.6, vol: .45 });
 } };
-/* 11 · Gangen: døren står åben, drengen i døråbningen */
-function hallWorld(g, t) {
-  greyWall(g, '#8c8882');
-  g.fillStyle = '#b5b0a7'; g.fillRect(0, 1560, W, 400);
-  cut(g, 110, g2 => {
-    g2.fillStyle = '#efeae0'; g2.fillRect(300, 600, 480, 980);
-    g2.save(); g2.beginPath(); g2.rect(330, 630, 420, 950); g2.clip();
-    g2.fillStyle = '#f1ece2'; g2.fillRect(330, 630, 420, 950); g2.fillStyle = '#dcd6ca'; g2.fillRect(330, 1340, 420, 240);
-    g2.strokeStyle = '#d0cabd'; g2.lineWidth = 12; g2.beginPath(); g2.moveTo(330, 1180); g2.lineTo(760, 1080); g2.stroke(); for (let i = 0; i < 7; i++) { g2.lineWidth = 6; g2.beginPath(); g2.moveTo(350 + i * 64, 1176 - i * 15); g2.lineTo(350 + i * 64, 1330); g2.stroke(); }
-    g2.restore(); }, { ew: 0, sh: [20, 0, 0, .5] });
-  cut(g, 111, g2 => { g2.fillStyle = '#3a3836'; g2.beginPath(); g2.moveTo(780, 600); g2.lineTo(960, 520); g2.lineTo(960, 1680); g2.lineTo(780, 1580); g2.closePath(); g2.fill(); g2.fillStyle = 'rgba(255,255,255,.06)'; g2.fillRect(790, 700, 150, 300); g2.fillStyle = '#efeae0'; g2.beginPath(); g2.arc(880, 760, 9, 0, 7); g2.fill(); g2.fillStyle = '#6d6964'; g2.fillRect(810, 1080, 120, 22); g2.fillRect(800, 1150, 20, 60); }, { ew: 2 });
-  cut(g, 112, g2 => { g2.fillStyle = '#2a2827'; rr(g2, 980, 640, 120, 380, 20); g2.fill(); rr(g2, 1000, 700, 90, 420, 20); g2.fill(); }, { ew: 2 });
-}
+/* 11 · Gangen i 3D: døren står åben, drengen går mod kameraet */
 const S_hall = { t: 12.7, tc: 'dark', tr: TR.slide(.25, 1), draw(g, t, lt) {
-  const z = 1 + lt * .02; g.translate(540, 1100); g.scale(z, z); g.translate(-540, -1100);
-  hallWorld(g, t);
   const walk = eio(seg(t, 16.1, 16.75));
-  const kx = lerp(545, 700, walk), ky = lerp(1520, 2350, walk), ks = lerp(.74, 1.7, walk);
-  cut(g, 113, g2 => { g2.fillStyle = 'rgba(40,38,36,.55)'; g2.beginPath(); g2.moveTo(kx - 60, ky); g2.lineTo(kx + 60, ky); g2.lineTo(kx + 20, ky + 600); g2.lineTo(kx - 140, ky + 600); g2.closePath(); g2.fill(); }, { ew: 0, sh: false });
-  piece(g, 114, kx, ky, ks, g2 => kid2(g2, { arms: (t > 14.45 && t < 15.2) ? 'shrug' : 'down', mouth: (t > 13.2 && t < 13.7) || (t > 14.1 && t < 14.6) ? 'o' : 'closed', walk: walk > 0 && walk < 1 ? t * 1.6 : null, look: t > 15.6 ? [-.5, .2] : [0, 0] }), { ew: 3 });
+  cam3({ x: 520 + Math.sin(lt * .5) * 20, y: 1050, z: -1300 + lt * 40 - walk * 100 }); DOF.focus = lerp(1500, 200, walk); DOF.k = 7;
+  bgc(g, '#7d7973');
+  room3(g, -100, 0, -1500, 1280, FLOOR, 3100, { back: TX.wallpaper('#8e8a84'), left: TX.wallpaper('#7f7b75'), right: TX.wallpaper('#76726c'), floor: TX.floorLino('#b0aba2'), ceil: '#9c978f' });
+  // opgangen bag døren (lyst), gelænder
+  cut(g, 110, g2 => { const Z = 1600; face3(g2, [[330, 520, Z + 2], [770, 520, Z + 2], [770, FLOOR, Z + 2], [330, FLOOR, Z + 2]], '#f3eee5'); face3(g2, [[330, 1380, Z + 2], [770, 1380, Z + 2], [770, FLOOR, Z + 2], [330, FLOOR, Z + 2]], '#ddd7cb');
+    g2.strokeStyle = '#cfc9bc'; g2.lineWidth = 10; path3(g2, [[330, 1150, Z + 1], [770, 1020, Z + 1]]); g2.stroke(); for (let i = 0; i < 7; i++) { path3(g2, [[350 + i * 64, 1145 - i * 19, Z + 1], [350 + i * 64, 1360, Z + 1]]); g2.lineWidth = 5; g2.stroke(); }
+    box3(g2, 290, 480, Z - 30, 520, 40, 60, { col: '#efeae0' }); box3(g2, 290, 520, Z - 30, 40, FLOOR - 520, 60, { col: '#efeae0' }); box3(g2, 770, 520, Z - 30, 40, FLOOR - 520, 60, { col: '#efeae0' }); }, { ew: 0, vol: .15 });
+  // lysfeltet der falder ind på gulvet
+  g.save(); g.globalCompositeOperation = 'screen'; g.filter = 'blur(12px)'; face3(g, [[330, FLOOR - 1, 1600], [770, FLOOR - 1, 1600], [900, FLOOR - 1, 600], [200, FLOOR - 1, 600]], 'rgba(255,248,230,.22)'); g.restore();
+  cut(g, 111, g2 => door3(g2, 770, 520, 1600, 440, FLOOR - 520, -1.25, { hinge: 'R', col: '#3a3836' }), { ew: 2, vol: .2 });
+  cut(g, 112, g2 => { box3(g2, 1080, 600, 900, 70, 900, 260, { col: '#2a2827' }); box3(g2, 1060, 1500, 700, 90, 200, 300, { col: '#3a3836' }); }, { ew: 0, vol: .15 });
+  // drengen: går fra døråbningen mod kameraet (rigtig perspektiv-skalering)
+  const kz = lerp(1480, -350, walk), kx = lerp(550, 640, walk);
+  g.save(); g.filter = 'blur(6px)'; face3(g, [[kx - 60, FLOOR - 1, kz], [kx + 60, FLOOR - 1, kz], [kx + 10, FLOOR - 1, kz - 900], [kx - 160, FLOOR - 1, kz - 900]], 'rgba(30,28,26,.45)'); g.restore();
+  fig(g, 114, kz, kx, FLOOR, .95, g2 => kid2(g2, { arms: (t > 14.45 && t < 15.2) ? 'shrug' : 'down', mouth: (t > 13.2 && t < 13.7) || (t > 14.1 && t < 14.6) ? 'o' : 'closed', walk: walk > 0 && walk < 1 ? t * 1.6 : null, look: t > 15.6 ? [-.5, .2] : [0, 0] }), { vol: .35 });
   const out = eio(seg(t, 16.1, 16.6));
-  piece(g, 115, lerp(150, -300, out), 1480, 1.0, cousinBack2, { ew: 3 });
+  fig(g, 115, -500, lerp(260, -400, out), 1480, 1.0, cousinBack2, { vol: .3 });
   const hi = eo(seg(t, 15.25, 15.5)) * (1 - eio(seg(t, 16.3, 16.6)));
-  if (hi > 0) { const wv = t > 15.8 && t < 16.2 ? Math.sin((t - 15.8) * 30) * .12 : 0; piece(g, 116, lerp(1300, 760, hi), 1660, .95, g2 => hand2(g2, 'give', { sleeve: '#1b1a19', skin: '#4a3a30', skinS: '#33271f', skinD: '#221913', nail: '#6a5444', armW: 160, cuff: false }), { r: -2.5 + wv, ew: 3 }); }
+  if (hi > 0) { const wv = t > 15.8 && t < 16.2 ? Math.sin((t - 15.8) * 30) * .12 : 0; fig(g, 116, -420, lerp(1500, 820, hi), 1420, 1.0, g2 => hand2(g2, 'give', { sleeve: '#1b1a19', skin: '#4a3a30', skinS: '#33271f', skinD: '#221913', nail: '#6a5444', armW: 160, cuff: false }), { r: -2.5 + wv }); }
 } };
-/* 12 · men luk døren – døren lukker */
+/* 12 · men luk døren – døren lukker i 3D */
 const S_close = { t: 16.75, tc: 'light', tr: TR.cut(), draw(g, t, lt) {
-  greyWall(g, '#5f5b56'); g.fillStyle = '#4a4743'; g.fillRect(0, 1650, W, 400);
-  const [sx, sy] = shake(t, pulse(t, 17.3, .25) * 18); g.translate(sx, sy);
+  bgc(g, '#5f5b56'); const [sx, sy] = shake(t, pulse(t, 17.3, .25) * 18); g.translate(sx, sy);
+  cam3({ x: 600, y: 1050, z: -1400 + lt * 70, yaw: .12 });
+  room3(g, -800, -600, -1400, 2700, 2300, 1800, { back: TX.wallpaper('#5f5b56'), floor: TX.floorLino('#4a4743') });
   const op = 1 - eio(seg(t, 16.8, 17.28));
-  cut(g, 120, g2 => { g2.fillStyle = '#e9e4d9'; g2.fillRect(220, 380, 640, 1300); g2.fillStyle = '#f2ede4'; g2.fillRect(260, 420, 560, 1260); }, { ew: 0 });
-  cut(g, 121, g2 => { const pw = 560 * Math.cos(op * 1.35); g2.fillStyle = '#2c2a28'; g2.beginPath(); g2.moveTo(260, 420); g2.lineTo(260 + pw, 420 - op * 80); g2.lineTo(260 + pw, 1680 + op * 80); g2.lineTo(260, 1680); g2.closePath(); g2.fill(); g2.fillStyle = 'rgba(255,255,255,.05)'; g2.fillRect(300, 500, pw * .8, 500); g2.fillRect(300, 1080, pw * .8, 500); g2.fillStyle = '#9a958d'; g2.fillRect(260 + pw * .86, 1040, Math.max(4, 50 * Math.cos(op)), 16); g2.fillStyle = '#6d6964'; g2.fillRect(260 + pw * .3, 1180, pw * .4, 20); }, { ew: 2 });
+  cut(g, 120, g2 => { face3(g2, [[260, 420, 401], [820, 420, 401], [820, FLOOR, 401], [260, FLOOR, 401]], '#f2ede4'); box3(g2, 220, 380, 380, 640, 40, 60, { col: '#e9e4d9' }); box3(g2, 220, 420, 380, 40, FLOOR - 420, 60, { col: '#e9e4d9' }); box3(g2, 820, 420, 380, 40, FLOOR - 420, 60, { col: '#e9e4d9' }); }, { ew: 0, vol: .2 });
+  cut(g, 121, g2 => { const fr = door3(g2, 260, 420, 400, 560, FLOOR - 420, -op * 1.35, { hinge: 'L', col: '#2c2a28' }); const hd = lerp3(lerp3(fr[0], fr[1], .86), lerp3(fr[3], fr[2], .86), .5); box3(g2, hd[0] - 30, hd[1] - 8, hd[2] - 30, 60, 16, 30, { col: '#9a958d' }); }, { ew: 2, vol: .25 });
 } };
 /* 13 · BAG DIG – smæk */
 const S_slam = { t: 17.45, tc: 'light', draw(g, t, lt) {
-  bgc(g, '#121111');
+  bgc(g, '#121111'); cam3({ z: -1400 + lt * 400 });
   const p = eo(seg(lt, 0, .25));
-  cut(g, 130, g2 => { for (let i = 0; i < 24; i++) { const a = i / 24 * 6.283 + hash(i) * .2, r0 = 560 + hash(i + 3) * 100, r1 = r0 + 220 * p; g2.strokeStyle = i % 3 ? '#e8e2d4' : C2.red; g2.lineWidth = 18; g2.lineCap = 'round'; g2.beginPath(); g2.moveTo(540 + Math.cos(a) * r0, 1000 + Math.sin(a) * r0 * 1.2); g2.lineTo(540 + Math.cos(a) * r1, 1000 + Math.sin(a) * r1 * 1.2); g2.stroke(); } }, { ew: 0, sh: [6, 3, 5, .5] });
-  g.strokeStyle = 'rgba(200,195,185,.25)'; g.lineWidth = 6; g.strokeRect(300, 500, 480, 1100);
-  g.fillStyle = 'rgba(235,229,213,.5)'; for (let i = 0; i < 60; i++) g.fillRect(hash(i * 3 + CUT_F) * W, hash(i * 5 + CUT_F) * H, 3, 3);
+  cut(g, 130, g2 => { for (let i = 0; i < 24; i++) { const a = i / 24 * 6.283 + hash(i) * .2, z = (hash(i + 9) - .5) * 900, r0 = 560 + hash(i + 3) * 100, r1 = r0 + 260 * p, A = P3(540 + Math.cos(a) * r0, 1000 + Math.sin(a) * r0 * 1.2, z), B = P3(540 + Math.cos(a) * r1, 1000 + Math.sin(a) * r1 * 1.2, z); g2.strokeStyle = i % 3 ? '#e8e2d4' : C2.red; g2.lineWidth = 18 * A[2]; g2.lineCap = 'round'; g2.beginPath(); g2.moveTo(A[0], A[1]); g2.lineTo(B[0], B[1]); g2.stroke(); } }, { ew: 0, sh: [6, 3, 5, .5] });
+  for (let i = 0; i < 80; i++) { const q = P3(hash(i * 3) * 1600 - 260, hash(i * 5) * 2400 - 200, (hash(i * 7) - .3) * 1400); g.fillStyle = 'rgba(235,229,213,.55)'; g.fillRect(q[0], q[1], 3 * q[2], 3 * q[2]); }
 } };
-/* 14 · Planer på bordet (ovenfra) */
+/* 14 · Planer på bordet – ovenfra i perspektiv */
 const S_table = { t: 17.75, tc: 'light', tr: TR.dip(.2), draw(g, t, lt) {
-  bgc(g, '#1b1918');
-  g.translate(540, 1100); g.scale(1 + lt * .02, 1 + lt * .02); g.translate(-540, -1100);
-  cut(g, 140, g2 => { g2.save(); g2.beginPath(); g2.arc(540, 1080, 600, 0, 7); g2.clip(); g2.fillStyle = '#cfc2a6'; g2.fillRect(-100, 400, 1300, 1400); g2.strokeStyle = 'rgba(0,0,0,.12)'; g2.lineWidth = 4; for (let y = 480; y < 1700; y += 90) { g2.beginPath(); g2.moveTo(-100, y); g2.lineTo(1200, y); g2.stroke(); } g2.restore(); }, { ew: 0, sh: [40, 0, 20, .6] });
-  cut(g, 141, g2 => { g2.save(); g2.translate(560, 1060); g2.rotate(-.03); g2.fillStyle = '#f1ede4'; g2.fillRect(-400, -330, 800, 640);
-    g2.strokeStyle = 'rgba(0,0,0,.1)'; g2.lineWidth = 3; [-200, 0, 200].forEach(x => { g2.beginPath(); g2.moveTo(x, -330); g2.lineTo(x, 310); g2.stroke(); }); [-110, 100].forEach(y => { g2.beginPath(); g2.moveTo(-400, y); g2.lineTo(400, y); g2.stroke(); });
-    g2.strokeStyle = '#3a3836'; g2.lineWidth = 5; g2.beginPath(); g2.moveTo(-400, -170); g2.lineTo(400, -190); g2.stroke(); g2.lineWidth = 3; for (let x = -390; x < 400; x += 18) { g2.beginPath(); g2.moveTo(x, -184 - x * .025); g2.lineTo(x, -164 - x * .025); g2.stroke(); }
-    g2.strokeStyle = '#b9b4aa'; g2.lineWidth = 34; g2.beginPath(); g2.moveTo(30, -330); g2.bezierCurveTo(-20, -100, 80, 50, 20, 310); g2.stroke();
-    g2.fillStyle = '#2a2827'; g2.font = '40px Hand'; g2.fillText('S-banen', -380, -210); g2.fillText('Albertslund', 120, -240); g2.fillText('Blokland', -330, 260); g2.fillText('Syd', 280, 250); g2.save(); g2.translate(36, 260); g2.rotate(-1.4); g2.font = '30px Hand'; g2.fillText('Kanalen', 0, 0); g2.restore();
-    const r = seg(t, 19.95, 20.3); if (r > 0) { g2.strokeStyle = C2.red; g2.lineWidth = 9; g2.lineCap = 'round'; g2.beginPath(); const pts = [[-260, 180], [-120, 40], [60, -40], [200, -200]]; g2.moveTo(...pts[0]); const L = Math.min(3, Math.floor(r * 3)); for (let i = 1; i <= L; i++) g2.lineTo(...pts[i]); if (L < 3) { const f = r * 3 - L; g2.lineTo(lerp(pts[L][0], pts[L + 1][0], f), lerp(pts[L][1], pts[L + 1][1], f)); } g2.stroke(); if (r >= 1) { g2.beginPath(); g2.arc(200, -200, 26, 0, 7); g2.stroke(); } }
-    g2.restore(); }, { ew: 2 });
-  const mv = eio(seg(t, 18.6, 19.15));
-  for (let i = 0; i < 3; i++) { const bx = i === 2 ? lerp(300, 560, mv) : 300 + i * 20, by = 1130 + i * 54 - (i === 2 ? mv * 120 : 0); piece(g, 142 + i, bx, by, 1, g2 => { g2.fillStyle = '#5d4636'; g2.fillRect(0, 0, 230, 18); g2.fillStyle = '#3e2f24'; g2.fillRect(0, 18, 230, 30); }, { ew: 2, sh: [8, 3, 6, .5] }); }
-  const ax = lerp(900, 760, mv), ay = lerp(1000, 1020, mv);
-  piece(g, 146, ax, ay, .78, g2 => hand2(g2, 'flat', { sleeve: 'skin', arm: 1400, armW: 130 }), { r: -2.35, ew: 3 });
-  piece(g, 147, 90, 700, .7, g2 => hand2(g2, t > 19.9 ? 'fist' : 'flat', { sleeve: 'skin', arm: 900, armW: 130 }), { r: 2.5, ew: 3 });
-  if (t > 19.9) piece(g, 148, 300, 1300, .5, g2 => { g2.fillStyle = C2.red; rr(g2, -20, -260, 40, 260, 10); g2.fill(); g2.fillStyle = '#ece7dc'; g2.fillRect(-20, -200, 40, 30); }, { r: .6, ew: 2 });
-  piece(g, 149, 540, 1840, 1.2, g2 => { g2.save(); g2.beginPath(); g2.ellipse(0, 120, 330, 160, 0, 0, 7); g2.clip(); g2.fillStyle = C2.white; g2.fillRect(-340, -40, 680, 340); hstripes(g2, -340, 0, 680, 340, 28); g2.fillStyle = C2.red; g2.fillRect(-200, -40, 46, 340); g2.fillRect(154, -40, 46, 340); g2.restore(); g2.fillStyle = C2.hair; g2.beginPath(); g2.arc(0, -20, 140, 0, 7); g2.fill(); g2.strokeStyle = 'rgba(255,255,255,.12)'; g2.lineWidth = 5; for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283; g2.beginPath(); g2.moveTo(0, -20); g2.quadraticCurveTo(Math.cos(a + .4) * 70, -20 + Math.sin(a + .4) * 70, Math.cos(a) * 138, -20 + Math.sin(a) * 138); g2.stroke(); } }, { ew: 3 });
-} };
-/* 15 · Han fortalte mig – profiler + tandhjul */
-const S_talk = { t: 20.3, tc: 'light', tr: TR.wipeObj(.38, (g, x) => cut(g, 150, g2 => strain(g2, x, 150, 1700, W * 1.4), { ew: 3 }), W * 1.4), draw(g, t, lt) {
-  bgc(g, '#2b2928');
-  g.save(); g.translate(560, 440); lamp2(g, 1500, 600, 1); g.restore();
-  const talk = (t > 20.6 && t < 22.5) ? Math.abs(Math.sin(t * 18)) : 0;
-  piece(g, 151, 230, 1330, 1.25, g2 => cousinProfile2(g2, { mouth: talk }), { ew: 3 });
-  piece(g, 152, 850, 1360, 1.35, g2 => kidProfile2(g2, { blink: (t > 21.55 && t < 21.65) }), { ew: 3, fx: -1 });
-  const gp = seg(t, 21.05, 21.9);
-  if (gp > 0 && gp < 1) piece(g, 153, lerp(450, 640, eio(gp)), 1430 - Math.sin(gp * 3.14) * 120, .8, g2 => gear(g2, 60, 10, C2.red, t * 4), { ew: 2 });
-  const w = eo(seg(t, 21.8, 22.05)), op = eo(seg(t, 22.2, 22.4));
-  if (w > 0) cut(g, 154, g2 => { g2.translate(860, 1190); g2.scale(w, w); g2.fillStyle = '#efeae0'; g2.fillRect(-90, -80, 180, 160); g2.fillStyle = '#141313'; g2.fillRect(-78, -68, 156, 136);
-    g2.save(); g2.translate(-30, -10); gear(g2, 26, 9, '#d9d3c6', -t * 3); g2.restore(); g2.save(); g2.translate(28, 20); gear(g2, 34, 10, C2.red, t * 3); g2.restore();
-    // lille rød dør der svinger op mod højre
-    const pw = 156 * Math.cos(op * 1.4); g2.fillStyle = C2.red; g2.beginPath(); g2.moveTo(78, -68); g2.lineTo(78 - pw, -68 - op * 18); g2.lineTo(78 - pw, 68 + op * 18); g2.lineTo(78, 68); g2.closePath(); g2.fill(); g2.fillStyle = '#efeae0'; g2.beginPath(); g2.arc(78 - pw * .85, 0, 6, 0, 7); g2.fill(); }, { ew: 2 });
-} };
-/* 16 · Jobcenter – ÅBENT/LUKKET */
-const S_job = { t: 22.65, tc: 'light', tr: TR.slide(.25, 1, true), draw(g, t, lt) {
-  bgc(g, '#2d2b29'); g.fillStyle = 'rgba(0,0,0,.2)'; for (let i = 0; i < 30; i++) g.fillRect(0, i * 70, W, 3);
-  cut(g, 160, g2 => { g2.fillStyle = '#efeae0'; g2.fillRect(60, 560, 960, 120); g2.fillStyle = C2.red; g2.fillRect(60, 560, 24, 120); g2.fillStyle = '#141313'; g2.font = '700 84px Osw'; g2.fillText('JOBCENTER', 110, 650); g2.font = '52px Osw'; g2.fillText('Albertslund', 650, 650); }, { ew: 2 });
-  cut(g, 161, g2 => { g2.fillStyle = '#8f8a83'; g2.fillRect(100, 740, 880, 1300); g2.fillStyle = '#1f2a33'; g2.fillRect(130, 770, 400, 1260); g2.fillRect(550, 770, 400, 1260); g2.fillStyle = 'rgba(255,255,255,.06)'; g2.beginPath(); g2.moveTo(130, 900); g2.lineTo(330, 770); g2.lineTo(430, 770); g2.lineTo(130, 1100); g2.fill(); g2.fillStyle = '#b9b4aa'; g2.fillRect(500, 1400, 14, 260); g2.fillRect(586, 1400, 14, 260); }, { ew: 0 });
-  cut(g, 162, g2 => { g2.fillStyle = '#f2eee4'; g2.fillRect(640, 820, 270, 210); g2.fillStyle = '#141313'; g2.font = '700 34px Osw'; g2.fillText('Åbningstider', 656, 862); g2.font = '30px Osw'; g2.fillText('Man-tors   10-14', 656, 906); g2.fillText('Fredag      10-12', 656, 946); g2.fillStyle = '#6d6964'; g2.fillRect(656, 966, 240, 2); g2.font = '24px Osw'; g2.fillText('Træk et nummer', 656, 998); }, { ew: 2 });
-  const fl = seg(t, 23.75, 23.95), sxv = Math.abs(Math.cos(fl * Math.PI)), lukket = fl > .5;
-  g.strokeStyle = '#d9d3c6'; g.lineWidth = 3; g.beginPath(); g.moveTo(330, 1060); g.lineTo(200, 1150); g.moveTo(330, 1060); g.lineTo(460, 1150); g.stroke();
-  cut(g, 163, g2 => { g2.translate(330, 1240); g2.scale(Math.max(.04, sxv), 1); g2.rotate(lukket ? -.06 : 0); g2.fillStyle = lukket ? C2.red : '#f2eee4'; g2.fillRect(-230, -95, 460, 190); g2.strokeStyle = lukket ? '#f2eee4' : '#141313'; g2.lineWidth = 6; g2.strokeRect(-212, -78, 424, 156); g2.fillStyle = lukket ? '#f2eee4' : '#141313'; g2.font = '110px Anton'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText(lukket ? 'LUKKET' : 'ÅBENT', 0, 6); }, { ew: 2 });
-  piece(g, 164, 760, 1960, .9, g2 => kidBack2(g2, { bag: true }), { ew: 3 });
-} };
-/* 17 · Mercedes */
-const S_benz = { t: 24.25, tc: 'light', tr: TR.dip(.16), draw(g, t, lt) {
-  bgc(g, '#141313');
-  piece(g, 170, 430, 1080, 1.15, g2 => benzStar(g2, 300), { ew: 2 });
-  const cin = eo(seg(t, 24.3, 24.6));
-  piece(g, 171, lerp(1500, 640, cin), 1700, .78, g2 => sedan34(g2, { on: t > 24.85 }), { ew: 3 });
-  if (t > 24.9) { const p = seg(t, 24.9, 25.2); g.save(); g.globalCompositeOperation = 'screen'; const sx = lerp(100, 1100, p); g.fillStyle = lg(g, sx - 120, 0, sx + 120, 0, [[0, 'rgba(255,255,255,0)'], [.5, 'rgba(255,255,255,.35)'], [1, 'rgba(255,255,255,0)']]); g.fillRect(0, 1300, W, 500); g.restore(); }
-} };
-/* 18 · Skolen – tasken bliver stående */
-const S_school = { t: 25.25, tc: 'light', tr: TR.slide(.25, 1), draw(g, t, lt) {
-  bgc(g, '#1d1b1a');
-  cut(g, 180, g2 => { g2.fillStyle = '#3b3835'; g2.fillRect(-50, 560, 1200, 900); g2.fillStyle = '#2a2826'; for (let i = 0; i < 6; i++) g2.fillRect(-50, 620 + i * 140, 1200, 50); g2.fillStyle = '#5c5853'; g2.fillRect(20, 700, 120, 160); g2.fillRect(920, 700, 120, 160); }, { ew: 0 });
-  cut(g, 181, g2 => { g2.fillStyle = '#efeae0'; g2.fillRect(300, 600, 470, 110); g2.fillStyle = '#141313'; g2.font = '700 84px Osw'; g2.textAlign = 'center'; g2.fillText('SKOLE', 535, 688); g2.fillStyle = '#c9c4ba'; g2.fillRect(300, 730, 470, 760); g2.fillStyle = '#e8e3d8'; g2.fillRect(320, 750, 205, 740); g2.fillRect(545, 750, 205, 740); g2.fillStyle = '#9a958d'; g2.fillRect(340, 770, 165, 330); g2.fillRect(565, 770, 165, 330); g2.fillStyle = 'rgba(255,255,255,.4)'; g2.fillRect(350, 780, 30, 300); g2.fillRect(575, 780, 30, 300); g2.fillStyle = '#6d6964'; g2.fillRect(500, 1150, 14, 120); g2.fillRect(556, 1150, 14, 120); }, { ew: 2 });
-  g.fillStyle = '#c9c4ba'; g.beginPath(); g.moveTo(300, 1490); g.lineTo(770, 1490); g.lineTo(1100, 1960); g.lineTo(-40, 1960); g.closePath(); g.fill(); g.strokeStyle = 'rgba(0,0,0,.12)'; g.lineWidth = 3; for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(300 - i * 60, 1490 + i * 80); g.lineTo(770 + i * 60, 1490 + i * 80); g.stroke(); }
-  const run = seg(t, 25.95, 26.6);
-  if (t > 25.75) piece(g, 182, lerp(560, 1350, ei(run)), 1520, .5, g2 => runner2(g2, t * 2.2), { ew: 3 });
-  const f = seg(t, 25.55, 25.75), b = pulse(t, 25.75, .3);
-  piece(g, 183, 330, lerp(-300, 1880, ei(f)) - b * 50, 1.0, g2 => { g2.fillStyle = C2.redD; rr(g2, -250, -560, 500, 560, 60); g2.fill(); g2.fillStyle = C2.red; rr(g2, -240, -580, 480, 560, 56); g2.fill(); g2.fillStyle = 'rgba(0,0,0,.18)'; rr(g2, -200, -300, 400, 240, 30); g2.fill(); g2.fillStyle = '#efeae0'; g2.fillRect(-200, -400, 400, 36); g2.fillStyle = C2.red; for (let i = 0; i < 18; i++) g2.fillRect(-196 + i * 22, -394, 10, 24); [-1, 1].forEach(k => { g2.fillStyle = '#b9b4aa'; g2.fillRect(k * 120 - 30, -270, 60, 70); g2.fillStyle = '#6d6964'; g2.fillRect(k * 120 - 20, -260, 40, 50); }); g2.strokeStyle = '#141313'; g2.lineWidth = 18; g2.beginPath(); g2.moveTo(-70, -580); g2.lineTo(-70, -650); g2.lineTo(70, -650); g2.lineTo(70, -580); g2.stroke(); }, { r: (1 - f) * .4, ew: 3 });
-  ticks(g, 330, 1600, 280, b, '#141313', 8, 4, 40, 7);
-} };
-/* 19 · Gik i sving og jagtede drømme – han vokser forbi søjlerne */
-const S_run = { t: 26.75, tc: 'light', tr: TR.slide(.22, 1), draw(g, t, lt) {
   bgc(g, '#171615');
-  const sc = lt * 700;
-  g.save(); g.translate(-((sc * .3) % 360), 0); g.fillStyle = '#242221'; g.fillRect(-100, 1100, 1900, 420); for (let i = 0; i < 6; i++) { g.fillStyle = '#141313'; g.fillRect(i * 360, 1180, 260, 100); g.fillStyle = 'rgba(231,224,205,.7)'; for (let k = 0; k < 3; k++) g.fillRect(i * 360 + 20 + k * 80, 1196, 50, 70); } g.restore();
-  g.fillStyle = '#2a2826'; g.fillRect(0, 1520, W, 500); g.fillStyle = '#d9d3c6'; g.fillRect(0, 1520, W, 30);
-  piece(g, 190, 860, 800 + Math.sin(t * 3) * 14, .62, g2 => { benzStar(g2, 240); g2.strokeStyle = '#d9d3c6'; g2.lineWidth = 4; g2.beginPath(); g2.moveTo(0, 260); g2.quadraticCurveTo(-40, 500, 10, 900); g2.stroke(); }, { ew: 2 });
-  const grow = lerp(.6, .82, seg(lt, 0, 1.2));
-  piece(g, 191, 470, 1530, grow, g2 => runner2(g2, t * 2.4, { cap: t > 27.3, capCol: '#cfc9bd', top: t > 27.5 ? '#2a2826' : undefined }), { ew: 3 });
-  ['11 år', '12 år', '13 år', '14 år'].forEach((a, i) => { const x = 900 + i * 480 - sc; if (x < -200 || x > 1200) return; cut(g, 192 + i, g2 => { g2.fillStyle = '#ece7dc'; g2.fillRect(x, -100, 110, 2200); g2.fillStyle = 'rgba(0,0,0,.15)'; g2.fillRect(x + 80, -100, 30, 2200); g2.fillStyle = C2.red; g2.font = '58px Hand'; g2.save(); g2.translate(x - 20, 860); g2.rotate(-.12); g2.fillText(a, 0, 0); g2.restore(); g2.fillRect(x - 10, 874, 120, 6); }, { ew: 2 }); });
+  cam3({ x: 540, y: -400 + lt * 60, z: 200 - lt * 40, pitch: 1.25 + lt * .01, f: 1400 }); DOF.focus = 1000;
+  // bordpladen (rund, træ) + kortet med den røde rute (dynamisk tekstur)
+  cut(g, 140, g2 => { const pts = []; for (let i = 0; i < 48; i++) { const a = i / 48 * 6.283; pts.push([540 + Math.cos(a) * 760, 1000, 900 + Math.sin(a) * 760]); } g2.save(); path3(g2, pts); g2.clip(); onFloor(g2, TX.woodDark(), 540, 1000, 900, 1600, 1600, 0, 6); g2.restore(); }, { ew: 0, sh: [40, 0, 20, .7], vol: .3 });
+  const [mc, mx] = dyn('map', 800, 640); mx.drawImage(TX.map(), 0, 0);
+  const r = seg(t, 19.95, 20.3); if (r > 0) { mx.strokeStyle = C2.red; mx.lineWidth = 9; mx.lineCap = 'round'; mx.beginPath(); const pts = [[140, 500], [280, 360], [460, 280], [600, 120]]; mx.moveTo(...pts[0]); const L = Math.min(3, Math.floor(r * 3)); for (let i = 1; i <= L; i++) mx.lineTo(...pts[i]); if (L < 3) { const f = r * 3 - L; mx.lineTo(lerp(pts[L][0], pts[L + 1][0], f), lerp(pts[L][1], pts[L + 1][1], f)); } mx.stroke(); if (r >= 1) { mx.beginPath(); mx.arc(600, 120, 28, 0, 7); mx.stroke(); } }
+  cut(g, 141, g2 => onFloor(g2, mc, 560, 999, 900, 900, 720, -.05, 8), { ew: 2, vol: .15 });
+  const mv = eio(seg(t, 18.6, 19.15));
+  const bars = [[330, 960, 0], [350, 1030, 0], [lerp(370, 640, mv), lerp(1100, 860, mv), 1]];
+  cut(g, 142, g2 => bars.forEach(([x, z]) => box3(g2, x, 970, z, 240, 28, 56, { col: '#4e3a2c', top: '#6a5240' })), { ew: 2, vol: .2, sh: [10, 4, 8, .55] });
+  // fætterens lange arm (oppefra) og drengens hånd + rød tusch
+  fig(g, 146, lerp(1250, 960, mv), lerp(900, 720, mv), 960, .8, g2 => hand2(g2, 'flat', { sleeve: 'skin', arm: 1400, armW: 130 }), { r: -2.3, flat: false, blur: 0 });
+  fig(g, 147, 700, 260, 960, .7, g2 => hand2(g2, t > 19.9 ? 'fist' : 'flat', { sleeve: 'stripe', arm: 900, armW: 130 }), { r: 2.5, blur: 0 });
+  if (t > 19.9) { fig(g, 148, 650, 300, 960, .5, g2 => { g2.fillStyle = C2.red; rr(g2, -20, -260, 40, 260, 10); g2.fill(); g2.fillStyle = '#ece7dc'; g2.fillRect(-20, -200, 40, 30); }, { r: .6, blur: 0 }); }
+  // drengens hoved (tæt på kameraet, uskarpt)
+  fig(g, 149, 0, 540, 1700, 1.35, g2 => { g2.save(); g2.beginPath(); g2.ellipse(0, 120, 330, 160, 0, 0, 7); g2.clip(); g2.fillStyle = C2.white; g2.fillRect(-340, -40, 680, 340); hstripes(g2, -340, 0, 680, 340, 28); g2.fillStyle = C2.red; g2.fillRect(-200, -40, 46, 340); g2.fillRect(154, -40, 46, 340); g2.restore(); g2.fillStyle = C2.hair; g2.beginPath(); g2.arc(0, -20, 140, 0, 7); g2.fill(); g2.strokeStyle = 'rgba(255,255,255,.12)'; g2.lineWidth = 5; for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283; g2.beginPath(); g2.moveTo(0, -20); g2.quadraticCurveTo(Math.cos(a + .4) * 70, -20 + Math.sin(a + .4) * 70, Math.cos(a) * 138, -20 + Math.sin(a) * 138); g2.stroke(); } }, { blur: 5 });
 } };
-/* 20 · 14 år gammel med 42 lapper */
+/* 15 · Han fortalte mig – profiler under lampen (parallakse) */
+const S_talk = { t: 20.3, tc: 'light', tr: TR.wipeObj(.38, (g, x) => cut(g, 150, g2 => strain(g2, x, 150, 1700, W * 1.4), { ew: 3, vol: .3 }), W * 1.4), draw(g, t, lt) {
+  bgc(g, '#252322'); cam3({ x: 540 + lt * 40, y: 1000, z: -1400 + lt * 60 }); DOF.focus = 0;
+  layer(g, 900, g2 => { g2.drawImage(TX.concrete('#2b2928'), -900, -900, 2900, 3800); }, { id: 149 });
+  layer(g, 300, g2 => { g2.translate(560, 300); lamp2(g2, 1700, 700, 1); }, { id: 155, sh: false });
+  const talk = (t > 20.6 && t < 22.5) ? Math.abs(Math.sin(t * 18)) : 0;
+  fig(g, 151, 0, 230, 1330, 1.25, g2 => cousinProfile2(g2, { mouth: talk }), { vol: .4 });
+  fig(g, 152, -120, 860, 1380, 1.35, g2 => kidProfile2(g2, { blink: (t > 21.55 && t < 21.65) }), { fx: -1, vol: .4 });
+  const gp = seg(t, 21.05, 21.9);
+  if (gp > 0 && gp < 1) for (let k = 0; k < 3; k++) { const q = clamp(gp * 1.3 - k * .15); if (q <= 0 || q >= 1) continue; fig(g, 153 + k * 10, -60, lerp(450, 650, eio(q)), 1400 - Math.sin(q * 3.14) * 140 + k * 30, .55 + k * .15, g2 => gear(g2, 60, 10, k === 1 ? '#d9d3c6' : C2.red, t * 4 * (k % 2 ? -1 : 1)), { vol: .3 }); }
+  const w = eo(seg(t, 21.8, 22.05)), op = eo(seg(t, 22.2, 22.4));
+  if (w > 0) { cam3({ x: V3.x, y: V3.y, z: V3.z }); const hc = [880, 1200, -120]; cut(g, 154, g2 => { const [hx, hy, hs] = P3(...hc); g2.translate(hx, hy); g2.scale(w * hs, w * hs);
+    g2.fillStyle = '#efeae0'; g2.fillRect(-90, -80, 180, 160); g2.fillStyle = '#141313'; g2.fillRect(-78, -68, 156, 136);
+    g2.save(); g2.translate(-30, -10); gear(g2, 26, 9, '#d9d3c6', -t * 3); g2.restore(); g2.save(); g2.translate(28, 20); gear(g2, 34, 10, C2.red, t * 3); g2.restore();
+    // lille rød dør i 3D (hængslet i højre side)
+    const pw = 156 * Math.cos(op * 1.4), sk = Math.sin(op * 1.4) * 22; g2.fillStyle = '#7a1517'; g2.beginPath(); g2.moveTo(78 - pw, -68 - sk); g2.lineTo(78 - pw - 10 * Math.sin(op), -68 - sk); g2.lineTo(78 - pw - 10 * Math.sin(op), 68 + sk); g2.lineTo(78 - pw, 68 + sk); g2.fill();
+    g2.fillStyle = C2.red; g2.beginPath(); g2.moveTo(78, -68); g2.lineTo(78 - pw, -68 - sk); g2.lineTo(78 - pw, 68 + sk); g2.lineTo(78, 68); g2.closePath(); g2.fill(); g2.fillStyle = '#efeae0'; g2.beginPath(); g2.arc(78 - pw * .85, 0, 6, 0, 7); g2.fill(); }, { ew: 2, vol: .3 }); }
+} };
+/* 16 · Jobcenter – facade med dybde, skiltet vender i 3D */
+const S_job = { t: 22.65, tc: 'light', tr: TR.slide(.25, 1, true), draw(g, t, lt) {
+  bgc(g, '#1f1d1c'); cam3({ x: 520 + lt * 60, y: 1050, z: -1400 + lt * 120, yaw: .08 - lt * .04 }); DOF.focus = 0;
+  room3(g, -900, -1000, 0, 2900, FLOOR + 1000, 1, {});
+  cut(g, 158, g2 => { face3(g2, [[-900, -1000, 300], [2000, -1000, 300], [2000, FLOOR, 300], [-900, FLOOR, 300]], '#2d2b29'); plane3(g2, TX.concrete('#2d2b29'), [-900, -1000, 300], [2000, -1000, 300], [2000, FLOOR, 300], [-900, FLOOR, 300], 4); face3(g2, [[-900, FLOOR, 300], [2000, FLOOR, 300], [2000, FLOOR, -1400], [-900, FLOOR, -1400]], '#3a3734'); }, { ew: 0 });
+  // indgangsparti: glasdøre trukket ind i facaden
+  cut(g, 161, g2 => { room3(g2, 100, 740, 300, 880, FLOOR - 740, 260, { back: '#1b252d', left: '#24211f', right: '#2a2725', ceil: '#191817', floor: '#33302d' }); face3(g2, [[130, 770, 559], [530, 770, 559], [530, FLOOR, 559], [130, FLOOR, 559]], '#22303a'); face3(g2, [[550, 770, 559], [950, 770, 559], [950, FLOOR, 559], [550, FLOOR, 559]], '#22303a'); face3(g2, [[150, 1000, 558], [300, 800, 558], [380, 800, 558], [150, 1150, 558]], 'rgba(255,255,255,.07)'); box3(g2, 500, 1300, 540, 14, 260, 14, { col: '#b9b4aa' }); box3(g2, 566, 1300, 540, 14, 260, 14, { col: '#b9b4aa' }); }, { ew: 0, vol: .15 });
+  const signArt = art('jobSign', 960, 120, (c) => { c.fillStyle = '#efeae0'; c.fillRect(0, 0, 960, 120); c.fillStyle = C2.red; c.fillRect(0, 0, 24, 120); c.fillStyle = '#141313'; c.font = '700 84px Osw'; c.fillText('JOBCENTER', 50, 92); c.font = '52px Osw'; c.fillText('Albertslund', 590, 92); });
+  cut(g, 160, g2 => box3(g2, 60, 560, 220, 960, 120, 60, { col: '#dcd6ca', tex: { front: signArt } }), { ew: 2, vol: .2 });
+  const hours = art('hours', 270, 210, (c) => { c.fillStyle = '#f2eee4'; c.fillRect(0, 0, 270, 210); c.fillStyle = '#141313'; c.font = '700 34px Osw'; c.fillText('Åbningstider', 16, 42); c.font = '30px Osw'; c.fillText('Man-tors   10-14', 16, 86); c.fillText('Fredag      10-12', 16, 126); c.fillStyle = '#6d6964'; c.fillRect(16, 146, 240, 2); c.font = '24px Osw'; c.fillText('Træk et nummer', 16, 178); });
+  cut(g, 162, g2 => plane3(g2, hours, [640, 820, 556], [910, 820, 556], [910, 1030, 556], [640, 1030, 556], 2), { ew: 2, vol: .2 });
+  // hængende skilt der drejer om sin lodrette akse
+  const fl = seg(t, 23.75, 23.98), ang = fl * Math.PI, lukket = fl > .5, sw = Math.sin(t * 3) * .05;
+  const sa = art('aabent', 460, 190, (c) => { c.fillStyle = '#f2eee4'; c.fillRect(0, 0, 460, 190); c.strokeStyle = '#141313'; c.lineWidth = 6; c.strokeRect(18, 18, 424, 154); c.fillStyle = '#141313'; c.font = '110px Anton'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('ÅBENT', 230, 100); });
+  const sb = art('lukket', 460, 190, (c) => { c.fillStyle = C2.red; c.fillRect(0, 0, 460, 190); c.strokeStyle = '#f2eee4'; c.lineWidth = 6; c.strokeRect(18, 18, 424, 154); c.fillStyle = '#f2eee4'; c.font = '110px Anton'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('LUKKET', 230, 100); });
+  const cx = 330, cz = 470, ca = Math.cos(ang + sw), sn = Math.sin(ang + sw), Pq = (u, y) => [cx + u * ca, y, cz + u * sn];
+  g.strokeStyle = '#d9d3c6'; g.lineWidth = 3; path3(g, [[cx, 1050, cz], Pq(-200, 1145), Pq(200, 1145)]); g.stroke();
+  cut(g, 163, g2 => { if (!lukket) plane3(g2, sa, Pq(-230, 1145), Pq(230, 1145), Pq(230, 1335), Pq(-230, 1335), 4); else plane3(g2, sb, Pq(230, 1145), Pq(-230, 1145), Pq(-230, 1335), Pq(230, 1335), 4); }, { ew: 2, vol: .2 });
+  fig(g, 164, -450, 760, 2350, 1.15, g2 => kidBack2(g2, { bag: true }), { vol: .35 });
+} };
+/* 17 · Mercedes – stjernen i 3D (drejer), bilen kører ind */
+const S_benz = { t: 24.25, tc: 'light', tr: TR.dip(.16), draw(g, t, lt) {
+  bgc(g, '#121111'); cam3({ x: 540, y: 1100, z: -1400 + lt * 150 });
+  face3(g, [[-2000, FLOOR, 4000], [3000, FLOOR, 4000], [3000, FLOOR, -1400], [-2000, FLOOR, -1400]], '#1c1b1a');
+  const star = art('star', 700, 700, (c) => { c.translate(350, 350); benzStar(c, 300); });
+  const a = Math.sin(lt * 2.2) * .5 + (t > 24.9 ? (1 - eo(seg(t, 24.9, 25.2))) * 3.14 : 0), ca = Math.cos(a), sn = Math.sin(a), cx = 540, cy = 1000, cz = 200;
+  const Pq = (u, v, dz) => [cx + u * ca - dz * sn, cy + v, cz + u * sn + dz * ca];
+  cut(g, 170, g2 => { for (let k = 8; k >= 0; k--) { g2.save(); if (k) g2.filter = 'brightness(.45)'; plane3(g2, star, Pq(-450, -450, k * 5), Pq(450, -450, k * 5), Pq(450, 450, k * 5), Pq(-450, 450, k * 5), 6); g2.restore(); } }, { ew: 2, vol: .25 });
+  const cin = eo(seg(t, 24.3, 24.6));
+  fig(g, 171, -150, lerp(1700, 640, cin), 1900, .85, g2 => sedan34(g2, { on: t > 24.85 }), { vol: .35 });
+  if (t > 24.85) { g.save(); g.globalCompositeOperation = 'screen'; g.filter = 'blur(20px)'; pool3(g, lerp(1700, 700, cin) - 300, FLOOR - 1, -500, 520, 360, 'rgba(255,245,215,.35)'); g.restore(); }
+  if (t > 24.9) { const p = seg(t, 24.9, 25.2); g.save(); g.globalCompositeOperation = 'screen'; const sx = lerp(100, 1100, p); g.fillStyle = lg(g, sx - 140, 0, sx + 140, 0, [[0, 'rgba(255,255,255,0)'], [.5, 'rgba(255,255,255,.35)'], [1, 'rgba(255,255,255,0)']]); g.fillRect(0, 600, W, 1000); g.restore(); }
+} };
+/* 18 · Skolen – facade i 3D, tasken falder tæt på kameraet */
+const S_school = { t: 25.25, tc: 'light', tr: TR.slide(.25, 1), draw(g, t, lt) {
+  bgc(g, '#1a1918'); cam3({ x: 560 - lt * 50, y: 1050, z: -1400 + lt * 100 }); DOF.focus = 300;
+  cut(g, 180, g2 => { plane3(g2, TX.brick(), [-900, 300, 700], [2000, 300, 700], [2000, FLOOR, 700], [-900, FLOOR, 700], 6); face3(g2, [[-900, 300, 699], [2000, 300, 699], [2000, FLOOR, 699], [-900, FLOOR, 699]], 'rgba(30,28,26,.72)'); face3(g2, [[-900, FLOOR, 700], [2000, FLOOR, 700], [2000, FLOOR, -1400], [-900, FLOOR, -1400]], '#c3beb3'); for (let i = 0; i < 14; i++) { g2.strokeStyle = 'rgba(0,0,0,.1)'; g2.lineWidth = 3; path3(g2, [[-900, FLOOR, 700 - i * 150], [2000, FLOOR, 700 - i * 150]]); g2.stroke(); } }, { ew: 0 });
+  const signA = art('skole', 470, 110, (c) => { c.fillStyle = '#efeae0'; c.fillRect(0, 0, 470, 110); c.fillStyle = '#141313'; c.font = '700 84px Osw'; c.textAlign = 'center'; c.fillText('SKOLE', 235, 88); });
+  cut(g, 181, g2 => { box3(g2, 300, 580, 640, 470, 110, 40, { col: '#dcd6ca', tex: { front: signA } }); room3(g2, 320, 740, 700, 430, FLOOR - 740, 200, { back: '#9a958d', left: '#77736c', right: '#6f6b65', ceil: '#5d5954', floor: '#b4afa5' }); box3(g2, 330, 760, 860, 200, FLOOR - 760, 20, { col: '#e8e3d8' }); box3(g2, 540, 760, 860, 200, FLOOR - 760, 20, { col: '#e8e3d8' }); face3(g2, [[350, 790, 859], [510, 790, 859], [510, 1120, 859], [350, 1120, 859]], '#8f8a83'); face3(g2, [[560, 790, 859], [720, 790, 859], [720, 1120, 859], [560, 1120, 859]], '#8f8a83'); box3(g2, 260, FLOOR - 40, 560, 550, 40, 140, { col: '#bdb8ad' }); box3(g2, 220, FLOOR - 20, 500, 630, 20, 200, { col: '#c9c4ba' }); }, { ew: 0, vol: .2 });
+  const run = seg(t, 25.95, 26.6);
+  if (t > 25.75) fig(g, 182, 650, lerp(560, 1500, ei(run)), FLOOR, .58, g2 => runner2(g2, t * 2.2), { vol: .35 });
+  const f = seg(t, 25.55, 25.75), b = pulse(t, 25.75, .3);
+  fig(g, 183, -300, 330, lerp(-300, 2000, ei(f)) - b * 50, 1.0, g2 => { g2.fillStyle = C2.redD; rr(g2, -250, -560, 500, 560, 60); g2.fill(); g2.fillStyle = C2.red; rr(g2, -240, -580, 480, 560, 56); g2.fill(); g2.fillStyle = 'rgba(0,0,0,.18)'; rr(g2, -200, -300, 400, 240, 30); g2.fill(); g2.fillStyle = '#efeae0'; g2.fillRect(-200, -400, 400, 36); g2.fillStyle = C2.red; for (let i = 0; i < 18; i++) g2.fillRect(-196 + i * 22, -394, 10, 24); [-1, 1].forEach(k => { g2.fillStyle = '#b9b4aa'; g2.fillRect(k * 120 - 30, -270, 60, 70); g2.fillStyle = '#6d6964'; g2.fillRect(k * 120 - 20, -260, 40, 50); }); g2.strokeStyle = '#141313'; g2.lineWidth = 18; g2.beginPath(); g2.moveTo(-70, -580); g2.lineTo(-70, -650); g2.lineTo(70, -650); g2.lineTo(70, -580); g2.stroke(); }, { r: (1 - f) * .4, vol: .45, blur: 0 });
+  ticks(g, 330, 1700, 280, b, '#141313', 8, 4, 40, 7);
+} };
+/* 19 · Gik i sving – tracking med parallakse (baggrund langsomt, søjler hurtigt og uskarpt) */
+const S_run = { t: 26.75, tc: 'light', tr: TR.slide(.22, 1), draw(g, t, lt) {
+  bgc(g, '#151413'); const camx = 540 + lt * 900; cam3({ x: camx, y: 1050, z: -1400 }); DOF.focus = 0;
+  layer(g, 2200, g2 => { for (let i = -2; i < 12; i++) { g2.fillStyle = '#1e1d1c'; g2.fillRect(i * 700, 0, 600, 1400); for (let r = 0; r < 5; r++) for (let c = 0; c < 4; c++) { g2.fillStyle = hash(i * 20 + r * 4 + c) > .55 ? '#cfc6ad' : '#121111'; g2.fillRect(i * 700 + 40 + c * 140, 120 + r * 240, 100, 140); } } }, { id: 189 });
+  face3(g, [[-3000, FLOOR, 2000], [9000, FLOOR, 2000], [9000, FLOOR, -1400], [-3000, FLOOR, -1400]], '#2a2826'); box3(g, -3000, FLOOR - 30, -100, 12000, 30, 60, { col: '#d9d3c6' });
+  const bz = 1200; fig(g, 190, bz, camx + 500, 700 + Math.sin(t * 3) * 14, .7, g2 => { benzStar(g2, 240); g2.strokeStyle = '#d9d3c6'; g2.lineWidth = 4; g2.beginPath(); g2.moveTo(0, 260); g2.quadraticCurveTo(-40, 600, 10, 1300); g2.stroke(); }, { vol: .25 });
+  const grow = lerp(.62, .86, seg(lt, 0, 1.2));
+  fig(g, 191, 0, camx - 60, FLOOR, grow, g2 => runner2(g2, t * 2.4, { cap: t > 27.3, capCol: '#cfc9bd', top: t > 27.5 ? '#2a2826' : undefined }), { vol: .35 });
+  ['11 år', '12 år', '13 år', '14 år'].forEach((a, i) => { const x = 1000 + i * 600, z = -450; const pa = art('pil' + a, 120, 2400, (c) => { c.fillStyle = '#ece7dc'; c.fillRect(0, 0, 120, 2400); c.fillStyle = C2.red; c.font = '60px Hand'; c.save(); c.translate(-6, 1180); c.rotate(-.12); c.fillText(a, 0, 0); c.restore(); c.fillRect(0, 1196, 120, 6); });
+    cut(g, 192 + i, g2 => box3(g2, x, -400, z, 120, 2400, 120, { col: '#e4dfd3', tex: { front: pa } }), { ew: 2, vol: .3, blur: 3 }); });
+} };
+/* 20 · 14 år med 42 lapper – sedlerne lander i perspektiv */
 const S_money = { t: 27.98, tc: 'light', tr: TR.cut(), draw(g, t, lt) {
-  bgc(g, '#191716'); g.fillStyle = '#141312'; g.beginPath(); g.ellipse(540, 1300, 620, 420, 0, 0, 7); g.fill();
-  piece(g, 200, 560, 1180, .55, g2 => kidProfile2(g2, { cap: true, capCol: '#cfc9bd', top: '#2a2826', strap: false }), { ew: 3 });
+  bgc(g, '#171514'); cam3({ x: 540, y: 300, z: -900 + lt * 60, pitch: .62, f: 1350 }); DOF.focus = 900;
+  face3(g, [[-2000, FLOOR, 4000], [3000, FLOOR, 4000], [3000, FLOOR, -1400], [-2000, FLOOR, -1400]], '#1c1a19');
+  fig(g, 200, 1900, 560, FLOOR, 1.1, g2 => kidProfile2(g2, { cap: true, capCol: '#cfc9bd', top: '#2a2826', strap: false }), { vol: .35 });
   const n = t < 28.3 ? 0 : Math.min(42, 1 + Math.floor(Math.pow(seg(t, 28.3, 29.9), .85) * 41));
-  for (let i = 0; i < Math.min(n, 18); i++) { const f = seg(t, 28.3 + i * .09, 28.55 + i * .09); if (f <= 0) continue; const ang = (hash(i) - .5) * 1.4; piece(g, 201 + i, lerp(i % 2 ? -400 : 1500, 160 + hash(i + 3) * 760, eo(f)), 1560 + hash(i + 5) * 320 - i * 8, .9, note1000, { r: ang + (1 - f) * 2, ew: 2, sh: [10, 3, 8, .5] }); }
-  if (n > 0) { const k = pulse(t, 28.3 + (n - 1) * .038, .1); cut(g, 230, g2 => { g2.translate(560, 1440); g2.rotate(-.03); g2.scale(1 + k * .06, 1 + k * .06); g2.fillStyle = '#f2eee4'; g2.fillRect(-360, -70, 720, 140); g2.fillStyle = C2.red; g2.font = '120px Anton'; g2.textAlign = 'right'; g2.fillText(String(n), -170, 52); g2.fillStyle = '#141313'; g2.font = '62px Anton'; g2.textAlign = 'left'; g2.fillText(n === 1 ? 'LAP' : 'LAPPER', -150, 34); g2.fillRect(80, -50, 4, 100); g2.font = '700 52px Osw'; g2.fillText(`${n}.000 kr.`, 104, 30); }, { ew: 3 }); }
+  for (let i = 0; i < Math.min(n, 22); i++) { const f = seg(t, 28.3 + i * .075, 28.6 + i * .075); if (f <= 0) continue;
+    const cx = 120 + hash(i + 3) * 840, cz = 200 + hash(i + 5) * 900, a = (hash(i) - .5) * 2.4 + (1 - eo(f)) * 2, y = lerp(-400, FLOOR - 2 - i * 2.5, ei(f));
+    const tilt = (1 - eo(f)) * .9, ca = Math.cos(a), sa = Math.sin(a), P = (u, v) => { const yy = y - v * Math.sin(tilt) * .6; return [cx + u * ca - v * sa, yy, cz + u * sa + v * ca]; };
+    cut(g, 201 + i, g2 => plane3(g2, TX.note(), P(-300, 150), P(300, 150), P(300, -150), P(-300, -150), 5), { ew: 2, vol: .2, sh: [10, 3, 8, .5] }); }
+  if (n > 0) { const k = pulse(t, 28.3 + (n - 1) * .038, .1); const lab = dyn('lapper', 760, 150); const [lc, lx] = lab;
+    lx.fillStyle = '#f2eee4'; lx.fillRect(0, 0, 760, 150); lx.fillStyle = C2.red; lx.font = '124px Anton'; lx.textAlign = 'right'; lx.fillText(String(n), 200, 128); lx.fillStyle = '#141313'; lx.font = '64px Anton'; lx.textAlign = 'left'; lx.fillText(n === 1 ? 'LAP' : 'LAPPER', 216, 108); lx.fillRect(452, 22, 4, 106); lx.font = '700 54px Osw'; lx.fillText(`${n}.000 kr.`, 476, 100);
+    cut(g, 230, g2 => box3(g2, 60 - k * 10, FLOOR - 40 - k * 10, 120, 960 + k * 20, 40, 190, { col: '#dcd6ca', tex: { top: lc }, n: 4 }), { ew: 3, vol: .2, sh: [16, 4, 12, .6] }); }
 } };
 /* 21 · På lommen */
 const S_pocket = { t: 30.4, tc: 'light', tr: TR.slide(.2, 1, true), draw(g, t, lt) {
-  bgc(g, '#1c1a19');
-  cut(g, 210, g2 => { g2.fillStyle = C2.red; g2.beginPath(); g2.moveTo(-50, 520); g2.quadraticCurveTo(200, 380, 300, 560); g2.lineTo(300, 2000); g2.lineTo(-50, 2000); g2.fill(); g2.beginPath(); g2.moveTo(1130, 520); g2.quadraticCurveTo(880, 380, 780, 560); g2.lineTo(780, 2000); g2.lineTo(1130, 2000); g2.fill(); }, { ew: 2 });
-  cut(g, 211, g2 => { g2.fillStyle = '#2e2c2a'; g2.beginPath(); g2.moveTo(120, 2000); g2.lineTo(150, 700); g2.quadraticCurveTo(540, 600, 930, 700); g2.lineTo(960, 2000); g2.fill(); }, { ew: 2 });
+  bgc(g, '#1c1a19'); cam3({ x: 540, y: 1000, z: -1400 + lt * 100 }); DOF.focus = 0;
+  layer(g, 400, g2 => { g2.fillStyle = C2.red; g2.beginPath(); g2.moveTo(-300, 400); g2.quadraticCurveTo(150, 280, 300, 520); g2.lineTo(300, 2400); g2.lineTo(-300, 2400); g2.fill(); g2.beginPath(); g2.moveTo(1380, 400); g2.quadraticCurveTo(930, 280, 780, 520); g2.lineTo(780, 2400); g2.lineTo(1380, 2400); g2.fill(); g2.fillStyle = 'rgba(0,0,0,.25)'; g2.fillRect(240, 500, 60, 1900); g2.fillRect(780, 500, 60, 1900); }, { id: 210, ew: 2, vol: .4 });
+  fig(g, 211, 150, 0, 0, 1, g2 => { g2.fillStyle = '#2e2c2a'; g2.beginPath(); g2.moveTo(120, 2200); g2.lineTo(150, 700); g2.quadraticCurveTo(540, 600, 930, 700); g2.lineTo(960, 2200); g2.fill(); g2.strokeStyle = 'rgba(0,0,0,.4)'; g2.lineWidth = 3; for (let i = 0; i < 40; i++) { g2.beginPath(); g2.moveTo(160 + i * 20, 720); g2.lineTo(150 + i * 20, 2200); g2.stroke(); } });
   const inn = eo(seg(t, 30.42, 30.62));
-  g.save(); g.beginPath(); g.rect(0, 0, W, 1190); g.clip(); for (let i = 0; i < 4; i++) piece(g, 212 + i, 440 + i * 60, lerp(500, 1000, inn) - i * 30, .9, note1000, { r: -1.57 + (i - 1.5) * .12, ew: 2 }); g.restore();
-  cut(g, 216, g2 => { g2.fillStyle = '#262422'; g2.beginPath(); g2.moveTo(260, 1150); g2.quadraticCurveTo(540, 1220, 820, 1150); g2.lineTo(800, 1700); g2.quadraticCurveTo(540, 1800, 280, 1700); g2.closePath(); g2.fill(); g2.strokeStyle = '#d9d3c6'; g2.lineWidth = 5; g2.setLineDash([18, 12]); g2.beginPath(); g2.moveTo(290, 1180); g2.lineTo(310, 1680); g2.quadraticCurveTo(540, 1770, 770, 1680); g2.lineTo(790, 1180); g2.stroke(); g2.setLineDash([]); g2.fillStyle = '#b9a27e'; g2.beginPath(); g2.arc(300, 1170, 12, 0, 7); g2.arc(780, 1170, 12, 0, 7); g2.fill(); }, { ew: 2 });
+  g.save(); g.beginPath(); g.rect(0, 0, W, 1190); g.clip(); for (let i = 0; i < 5; i++) { const x = 400 + i * 60, a = -1.57 + (i - 2) * .13, z = 60 - i * 6; const yy = lerp(400, 1000, inn) - i * 30; cut(g, 212 + i, g2 => { const ca = Math.cos(a), sa = Math.sin(a), P = (u, v) => [x + u * ca - v * sa, yy + u * sa + v * ca, z + v * .3]; plane3(g2, TX.note(), P(-300, -150), P(300, -150), P(300, 150), P(-300, 150), 4); }, { ew: 2, vol: .25 }); } g.restore();
+  fig(g, 216, 0, 0, 0, 1, g2 => { g2.fillStyle = '#262422'; g2.beginPath(); g2.moveTo(260, 1150); g2.quadraticCurveTo(540, 1220, 820, 1150); g2.lineTo(800, 1700); g2.quadraticCurveTo(540, 1800, 280, 1700); g2.closePath(); g2.fill(); g2.strokeStyle = '#d9d3c6'; g2.lineWidth = 5; g2.setLineDash([18, 12]); g2.beginPath(); g2.moveTo(290, 1180); g2.lineTo(310, 1680); g2.quadraticCurveTo(540, 1770, 770, 1680); g2.lineTo(790, 1180); g2.stroke(); g2.setLineDash([]); g2.fillStyle = '#b9a27e'; g2.beginPath(); g2.arc(300, 1170, 12, 0, 7); g2.arc(780, 1170, 12, 0, 7); g2.fill(); }, { vol: .45 });
 } };
-/* 22 · Lidt her og lidt der – på cykel ved vinduerne */
+/* 22 · Lidt her og lidt der – cykel forbi vinduer (vinduerne åbner i 3D) */
 function rider2(g, ph) {
   bike2(g, ph * 6.283);
   const a = ph * 6.283, px = Math.cos(a) * 50, py = Math.sin(a) * 50;
@@ -353,82 +397,82 @@ function rider2(g, ph) {
   g.save(); g.translate(30, -740); g.scale(.82, .82); kidProfile2(g, { body: false, cap: true, capCol: '#cfc9bd' }); g.restore();
 }
 const S_bike = { t: 30.9, tc: 'light', tr: TR.dip(.18), draw(g, t, lt) {
-  const camX = eio(seg(t, 32.1, 32.75)) * 920;
-  bgc(g, '#1b1a19'); g.translate(-camX, 0);
-  cut(g, 220, g2 => { g2.fillStyle = '#2d2b29'; g2.fillRect(-100, 520, 2400, 1100); g2.fillStyle = '#242221'; g2.fillRect(-100, 520, 2400, 60); g2.fillRect(-100, 1500, 2400, 40); }, { ew: 0 });
+  const camX = 540 + eio(seg(t, 32.1, 32.75)) * 920; cam3({ x: camX, y: 1050, z: -1400, yaw: -.06 }); DOF.focus = 0;
+  bgc(g, '#1b1a19');
+  cut(g, 220, g2 => { plane3(g2, TX.concrete('#2d2b29'), [-1200, 300, 400], [3200, 300, 400], [3200, FLOOR, 400], [-1200, FLOOR, 400], 6); face3(g2, [[-1200, FLOOR, 400], [3200, FLOOR, 400], [3200, FLOOR, -1400], [-1200, FLOOR, -1400]], '#232120'); }, { ew: 0 });
   [[31.65, 640], [32.75, 1560]].forEach(([wt, wx], i) => { const op = eo(seg(t, wt - .15, wt + .05));
-    cut(g, 221 + i * 3, g2 => { g2.fillStyle = '#e8e2d2'; g2.fillRect(wx - 230, 780, 460, 360); g2.fillStyle = '#d0c9b8'; g2.fillRect(wx - 230, 780, 460, 40); g2.fillStyle = '#141313'; g2.beginPath(); g2.arc(wx + 60, 960, 70, 0, 7); g2.fill(); g2.fillRect(wx - 30, 1010, 190, 140); g2.fillStyle = '#5c5853'; g2.fillRect(wx - 40, 820, 60, 20); }, { ew: 0 });
-    cut(g, 222 + i * 3, g2 => { g2.fillStyle = '#3d4a55'; const pw = 230 * Math.cos(op * 1.2); g2.beginPath(); g2.moveTo(wx + 230, 780); g2.lineTo(wx + 230 - pw, 780 + op * 20); g2.lineTo(wx + 230 - pw, 1140 - op * 20); g2.lineTo(wx + 230, 1140); g2.closePath(); g2.fill(); g2.strokeStyle = '#d9d3c6'; g2.lineWidth = 10; g2.stroke(); g2.strokeRect(wx - 236, 774, 472, 372); }, { ew: 2 });
-    const hk = pulse(t, wt + .1, .6); if (op > .5) piece(g, 223 + i * 3, wx - 100, 1060, .42, g2 => hand2(g2, 'give', { sleeve: '#141313', skin: '#4a3a30', skinS: '#33271f', cuff: false }), { r: 3.14 + .3, ew: 2 });
-    if (hk > 0) piece(g, 228 + i, wx - 200, 1130, .22, note1000, { r: .4, ew: 2 }); });
-  const bx = lerp(-200, 420, eo(seg(t, 30.9, 31.6))) + lerp(0, 920, eio(seg(t, 32.1, 32.75)));
-  piece(g, 230, bx, 1640, .78, g2 => rider2(g2, (t - 30.9) * 1.4), { ew: 3 });
-  cut(g, 231, g2 => { g2.fillStyle = '#d9d3c6'; g2.fillRect(1150, -100, 70, 2200); }, { ew: 2 });
+    cut(g, 221 + i * 3, g2 => { room3(g2, wx - 230, 780, 400, 460, 360, 240, { back: '#e8e2d2', left: '#c9c2b0', right: '#bfb8a6', ceil: '#d0c9b8', floor: '#a9a290' }); const S = P3(wx + 60, 960, 640); g2.fillStyle = '#141313'; g2.beginPath(); g2.arc(S[0], S[1], 70 * S[2], 0, 7); g2.fill(); const S2 = P3(wx - 30, 1010, 640); g2.fillRect(S2[0], S2[1], 190 * S2[2], 140 * S2[2]);
+      box3(g2, wx - 260, 1140, 340, 520, 24, 70, { col: '#d9d3c6' }); }, { ew: 0, vol: .15 });
+    cut(g, 222 + i * 3, g2 => { const fr = door3(g2, wx - 230, 780, 400, 460, 360, -op * 1.25, { hinge: 'R', col: '#3d4a55', thick: 16 }); g2.strokeStyle = '#d9d3c6'; g2.lineWidth = 8; path3(g2, fr); g2.stroke(); }, { ew: 2, vol: .2 });
+    if (op > .5) fig(g, 223 + i * 3, 380, wx - 90, 1060, .42, g2 => hand2(g2, 'give', { sleeve: '#141313', skin: '#4a3a30', skinS: '#33271f', cuff: false }), { r: 3.44 });
+    if (pulse(t, wt + .1, .6) > 0) fig(g, 228 + i, 300, wx - 200, 1130, .22, note1000, { r: .4 }); });
+  const bx = lerp(-300, 420, eo(seg(t, 30.9, 31.6))) + lerp(0, 920, eio(seg(t, 32.1, 32.75)));
+  fig(g, 230, 0, bx, FLOOR - 20, .8, g2 => rider2(g2, (t - 30.9) * 1.4), { vol: .35 });
+  cut(g, 231, g2 => box3(g2, 1250, -400, -500, 90, 2400, 90, { col: '#d9d3c6' }), { ew: 2, blur: 4, vol: .2 });
 } };
-/* 23 · Hurtige penge – blokken, stakke, cykel → knallert → bil */
+/* 23 · Hurtige penge – blok i dybden, seddelstakke vokser som 3D-kasser */
 const S_block = { t: 33.25, tc: 'light', tr: TR.wipeObj(.3, (g, x) => cut(g, 240, g2 => { g2.fillStyle = '#d9d3c6'; g2.fillRect(x + 280, -100, 140, 2200); }, { ew: 2 }), 700), draw(g, t, lt) {
-  bgc(g, '#161514');
-  cut(g, 241, g2 => block2(g2, -40, 420, 1160, 1260, 5, 7, (r, c) => hash(r * 7 + c * 3) > .55 ? 1 : 0), { ew: 0, sh: false });
-  g.fillStyle = '#1e1c1b'; g.fillRect(0, 1680, W, 300);
-  const steps = [33.6, 34.0, 34.3, 34.6, 34.9, 35.3, 35.7];
-  const lv = steps.filter(s => t >= s).length;
-  const stacks = [[640, lv > 0 ? 4 + Math.min(lv, 3) * 4 : 0], [800, Math.max(0, lv - 2) * 6], [960, Math.max(0, lv - 4) * 10 + (t > 35.7 ? 14 : 0)]];
-  stacks.forEach(([x, n], i) => { if (n > 0) piece(g, 242 + i, x, 1700, 1, g2 => bundle(g2, 220, n), { ew: 2 }); });
-  if (lv > 0) { const si = Math.min(2, Math.floor((lv - 1) / 2.4)); ticks(g, stacks[si][0], 1700 - 22 * stacks[si][1], 130, pulse(t, steps[lv - 1], .3), C2.red, 8, lv, 40, 6); }
+  bgc(g, '#131212'); cam3({ x: 600 + lt * 40, y: 1150, z: -1400 + lt * 110, yaw: -.1 }); DOF.focus = 0;
+  cut(g, 241, g2 => { plane3(g2, TX.facadeBlock(.45), [-700, -400, 1200], [2100, -400, 1200], [2100, FLOOR, 1200], [-700, FLOOR, 1200], 6); for (let r = 0; r < 5; r++) box3(g2, -700, -220 + r * 380, 1080, 2800, 30, 120, { col: '#242221' }); face3(g2, [[-1500, FLOOR, 1200], [3000, FLOOR, 1200], [3000, FLOOR, -1400], [-1500, FLOOR, -1400]], '#1e1c1b'); }, { ew: 0 });
+  const steps = [33.6, 34.0, 34.3, 34.6, 34.9, 35.3, 35.7], lv = steps.filter(s => t >= s).length;
+  const grow = k => lv > 0 ? Math.min(1, seg(t, steps[lv - 1], steps[lv - 1] + .12)) : 0;
+  const hts = [lv > 0 ? 3 + Math.min(lv, 3) * 3 : 0, Math.max(0, lv - 2) * 5, Math.max(0, lv - 4) * 8 + (t > 35.7 ? 12 : 0)];
+  [[1000, 300], [760, 150], [560, 0]].forEach(([x, z], i) => { const n = hts[i]; if (n <= 0) return; floorShadow(g, x - 20, z - 10, 300, 170, FLOOR, .5, 14); cut(g, 242 + i, g2 => stack3(g2, x, FLOOR, z, 240, 120, n, 24), { ew: 2, vol: .25 }); });
+  if (lv > 0) { const p = P3(800, FLOOR - 24 * hts[1] - 80, 150); ticks(g, p[0], p[1], 150, pulse(t, steps[lv - 1], .3), C2.red, 9, lv, 44, 7); }
   const v = t < 34.3 ? 0 : t < 35.7 ? 1 : 2, pop = pulse(t, v === 1 ? 34.3 : 35.7, .3);
-  piece(g, 246 + v, 250, 1720, (v === 2 ? .62 : .72) * (1 + pop * .08), g2 => { if (v === 0) bike2(g2, t * 3); else if (v === 1) moped(g2); else sedan34(g2, {}); }, { ew: 3 });
+  fig(g, 246 + v, -150, 280, FLOOR + 40, (v === 2 ? .7 : .8) * (1 + pop * .08), g2 => { if (v === 0) bike2(g2, t * 3); else if (v === 1) moped(g2); else sedan34(g2, {}); }, { vol: .35 });
 } };
-/* 24 · Notesbogen – mit blæk føles li'som blod */
+/* 24 · Notesbogen i perspektiv – blækket bliver til blod */
 const NB = ['Ti år gammel, så min fætter', "hak' en plade på køkkenbordet.", "Han sagde: Hva' laver du?", "Lær at bank' på min dør."];
 const NB_LAST = "Mit blæk føles li'som";
 const S_book = { t: 36.08, tc: 'dark', tr: TR.cut(), draw(g, t, lt) {
-  bgc(g, '#f1ede4');
-  g.strokeStyle = 'rgba(90,100,120,.25)'; g.lineWidth = 3; for (let y = 200; y < 2000; y += 82) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
-  g.strokeStyle = 'rgba(201,40,43,.7)'; g.beginPath(); g.moveTo(110, 0); g.lineTo(110, H); g.stroke();
-  [560, 1100, 1640].forEach((y, i) => cut(g, 250 + i, g2 => { g2.fillStyle = '#141313'; g2.beginPath(); g2.arc(48, y, 22, 0, 7); g2.fill(); }, { ew: 0, sh: false }));
-  g.fillStyle = '#2a2a33'; g.font = '62px Hand'; g.textAlign = 'left';
-  NB.forEach((l, i) => g.fillText(l, 150, 1004 + i * 82));
-  const ch = Math.floor(NB_LAST.length * seg(t, 36.1, 37.3)), s = NB_LAST.slice(0, ch);
-  const ey = 1004 + 4 * 82; g.fillStyle = '#2a2a33'; g.fillText(s, 150, ey); const ex = 150 + g.measureText(s).width;
-  if (t > 37.4) cut(g, 255, g2 => { const r = eo(seg(t, 37.4, 37.7)) * 200; g2.fillStyle = C2.red; blob(g2, ex + 120, ey + 10, r, 9, 4); g2.fill(); for (let i = 0; i < 7; i++) { const p = seg(t, 37.42 + i * .03, 37.7); g2.beginPath(); g2.arc(ex + 120 + Math.cos(i * 1.2) * (r + 60 * p), ey + 10 + Math.sin(i * 1.2) * (r + 60 * p), 16, 0, 7); g2.fill(); } g2.fillStyle = '#f1ede4'; g2.font = '80px Hand'; g2.textAlign = 'center'; if (r > 120) g2.fillText('blod', ex + 120, ey + 34); }, { ew: 0, sh: [6, 2, 4, .3] });
-  const wob = Math.sin(t * 28) * 8, px = t > 37.4 ? ex + 230 : ex + 20;
-  piece(g, 256, px, ey + 6 + wob, 1, g2 => { g2.save(); g2.rotate(.55); g2.fillStyle = '#141313'; rr(g2, -12, -420, 24, 420, 10); g2.fill(); g2.fillStyle = '#6d6964'; g2.beginPath(); g2.moveTo(-10, 0); g2.lineTo(10, 0); g2.lineTo(0, 28); g2.fill(); g2.restore(); g2.translate(150, -190); g2.rotate(-2.4); g2.scale(.75, .75); hand2(g2, 'fist', { sleeve: 'skin', arm: 700, armW: 160 }); }, { ew: 3 });
+  bgc(g, '#2a2624'); cam3({ x: 560, y: 200, z: -500 + lt * 50, pitch: .78, yaw: .05, f: 1300 }); DOF.focus = 700;
+  const [pc, px] = dyn('page', 1000, 1400);
+  px.fillStyle = '#f1ede4'; px.fillRect(0, 0, 1000, 1400); px.strokeStyle = 'rgba(90,100,120,.28)'; px.lineWidth = 3; for (let y = 120; y < 1400; y += 82) { px.beginPath(); px.moveTo(0, y); px.lineTo(1000, y); px.stroke(); } px.strokeStyle = 'rgba(201,40,43,.7)'; px.beginPath(); px.moveTo(110, 0); px.lineTo(110, 1400); px.stroke();
+  [260, 700, 1140].forEach(y => { px.fillStyle = '#2a2624'; px.beginPath(); px.arc(48, y, 22, 0, 7); px.fill(); });
+  px.fillStyle = '#2a2a33'; px.font = '60px Hand'; NB.forEach((l, i) => px.fillText(l, 140, 520 + i * 82));
+  const ch = Math.floor(NB_LAST.length * seg(t, 36.1, 37.3)), s = NB_LAST.slice(0, ch), ey = 520 + 4 * 82; px.fillText(s, 140, ey); const ex = 140 + px.measureText(s).width;
+  if (t > 37.4) { const r = eo(seg(t, 37.4, 37.7)) * 190; px.fillStyle = C2.red; blob(px, ex + 120, ey - 10, r, 9, 4); px.fill(); for (let i = 0; i < 7; i++) { const p = seg(t, 37.42 + i * .03, 37.7); px.beginPath(); px.arc(ex + 120 + Math.cos(i * 1.2) * (r + 60 * p), ey - 10 + Math.sin(i * 1.2) * (r + 60 * p), 16, 0, 7); px.fill(); } if (r > 110) { px.fillStyle = '#f1ede4'; px.font = '80px Hand'; px.textAlign = 'center'; px.fillText('blod', ex + 120, ey + 14); px.textAlign = 'left'; } }
+  floorShadow(g, 40, 160, 1040, 1420, 1700, .6, 30);
+  cut(g, 250, g2 => { box3(g2, 40, 1675, 180, 1000, 25, 1400, { col: '#e4dfd3', top: '#f1ede4' }); plane3(g2, pc, [40, 1674, 1580], [1040, 1674, 1580], [1040, 1674, 180], [40, 1674, 180], 10); }, { ew: 0, vol: .1 });
+  const wpos = [40 + (t > 37.4 ? ex + 260 : ex + 20), 1670, 180 + (1400 - ey) - 10];
+  const wob = Math.sin(t * 28) * 8;
+  fig(g, 256, wpos[2], wpos[0], wpos[1] + wob, 1.0, g2 => { g2.save(); g2.rotate(.55); g2.fillStyle = '#141313'; rr(g2, -12, -420, 24, 420, 10); g2.fill(); g2.fillStyle = '#6d6964'; g2.beginPath(); g2.moveTo(-10, 0); g2.lineTo(10, 0); g2.lineTo(0, 28); g2.fill(); g2.restore(); g2.translate(150, -190); g2.rotate(-2.4); g2.scale(.75, .75); hand2(g2, 'fist', { sleeve: 'skin', arm: 700, armW: 160 }); }, { vol: .4, blur: 0 });
 } };
-/* 25 · Dårlige minder kører rundt i hovedet */
+/* 25 · Dårlige minder kører rundt – en rigtig 3D-karrusel ud af kasketten */
 const S_mind = { t: 37.72, tc: 'dark', tr: TR.flood(.4, 640, 1500, C2.red), draw(g, t, lt) {
-  bgc(g, C2.red);
-  cut(g, 260, g2 => { g2.fillStyle = '#d8443a'; g2.beginPath(); g2.arc(600, 1250, 620, 0, 7); g2.fill(); }, { ew: 0, sh: [40, 0, 0, .3] });
+  bgc(g, C2.red); cam3({ x: 540 + Math.sin(lt * .8) * 30, y: 1000, z: -1400 + lt * 70 }); DOF.focus = 0;
+  layer(g, 600, g2 => { g2.fillStyle = '#d8443a'; g2.beginPath(); g2.arc(600, 1250, 760, 0, 7); g2.fill(); }, { id: 260, sh: [40, 0, 0, .3] });
   const op = eo(seg(t, 38.95, 39.2));
-  piece(g, 261, 620, 1380, 1.55, g2 => artistProfile2(g2, { capOpen: op }), { ew: 3 });
+  fig(g, 261, 0, 620, 1380, 1.55, g2 => artistProfile2(g2, { capOpen: op }), { vol: .4 });
   if (op > 0) {
-    const spin = (t - 38.95) * 2.4, items = ['bag', 'fist', 'knife', 'gun', 'door'];
-    items.map((k, i) => { const a = spin + i / items.length * 6.283; return [Math.sin(a), Math.cos(a), k, i]; }).sort((a, b) => a[1] - b[1]).forEach(([sn, cs, k, i]) => {
-      const x = 620 + sn * 260, y = 900 - cs * 30, w = 150 * Math.max(.15, Math.abs(cs * .6 + .4)), h = 230;
-      cut(g, 262 + i, g2 => { g2.save(); g2.translate(x, y); g2.scale(op, op); g2.fillStyle = i % 2 ? '#efeae0' : C2.redD; g2.fillRect(-w / 2, -h, w, h); g2.strokeStyle = 'rgba(0,0,0,.2)'; g2.lineWidth = 4; g2.strokeRect(-w / 2 + 10, -h + 10, w - 20, h - 20);
-        g2.save(); g2.translate(0, -h / 2); g2.scale(w / 150, 1);
-        if (k === 'bag') { g2.fillStyle = i % 2 ? C2.red : '#efeae0'; rr(g2, -40, -30, 80, 70, 10); g2.fill(); }
-        else if (k === 'fist') { g2.scale(.25, .25); hand2(g2, 'fist', { sleeve: 'stripe' }); }
-        else if (k === 'knife') { g2.rotate(-1.57); g2.scale(.3, .3); knife(g2); }
-        else if (k === 'gun') { g2.scale(.16, .16); pistol(g2); }
-        else { g2.fillStyle = '#3a3836'; g2.fillRect(-36, -70, 72, 140); g2.fillStyle = '#efeae0'; g2.beginPath(); g2.arc(24, 0, 6, 0, 7); g2.fill(); }
-        g2.restore(); g2.restore(); }, { ew: 2 }); });
+    const spin = (t - 38.95) * 2.2, items = ['bag', 'fist', 'knife', 'gun', 'door', 'note'];
+    const L = items.map((k, i) => { const a = spin + i / items.length * 6.283; return { k, i, x: 640 + Math.sin(a) * 300, z: -40 + Math.cos(a) * 300, a }; }).sort((p, q) => q.z - p.z);
+    for (const it of L) { const y0 = 900 - op * 40; const ic = art('mem' + it.k, 160, 240, (c) => { c.fillStyle = it.i % 2 ? '#efeae0' : '#8e1c1d'; c.fillRect(0, 0, 160, 240); c.strokeStyle = 'rgba(0,0,0,.25)'; c.lineWidth = 6; c.strokeRect(10, 10, 140, 220); c.translate(80, 120);
+        if (it.k === 'bag') { c.fillStyle = C2.red; rr(c, -45, -40, 90, 90, 12); c.fill(); c.fillStyle = '#efeae0'; c.fillRect(-35, -10, 70, 8); } else if (it.k === 'fist') { c.scale(.28, .28); c.translate(0, 120); hand2(c, 'fist', { sleeve: 'stripe' }); } else if (it.k === 'knife') { c.rotate(-1.57); c.scale(.32, .32); knife(c); } else if (it.k === 'gun') { c.scale(.17, .17); pistol(c); } else if (it.k === 'note') { c.rotate(-1.2); c.scale(.22, .22); note1000(c); } else { c.fillStyle = '#3a3836'; c.fillRect(-40, -80, 80, 160); c.fillStyle = '#efeae0'; c.beginPath(); c.arc(26, 0, 7, 0, 7); c.fill(); } });
+      const ca = Math.cos(it.a + 1.57), sa = Math.sin(it.a + 1.57), w = 80 * op, h = 240 * op, P = (u, v) => [it.x + u * ca, y0 - v, it.z + u * sa];
+      cut(g, 262 + it.i, g2 => plane3(g2, ic, P(-w, h), P(w, h), P(w, 0), P(-w, 0), 3), { ew: 2, vol: .2, sh: [10, 3, 6, .4] }); }
   }
 } };
-/* 26 · Alle de nætter – gadelygten og crewet */
+/* 26 · Alle de nætter – gadelygten, crewet, blokken i dybden */
 function crewSil(g, kind) { g.fillStyle = '#141212';
   if (kind === 'sit') { rr(g, -80, -520, 160, 300, 60); g.fill(); rr(g, -80, -260, 230, 80, 36); g.fill(); rr(g, 100, -250, 70, 250, 30); g.fill(); g.beginPath(); g.arc(0, -590, 80, 0, 7); g.fill(); g.beginPath(); g.moveTo(-90, -580); g.quadraticCurveTo(0, -720, 90, -580); g.lineTo(96, -520); g.lineTo(-96, -520); g.fill(); }
   else { rr(g, -95, -840, 190, 430, 66); g.fill(); rr(g, -82, -440, 74, 440, 30); g.fill(); rr(g, 8, -440, 74, 440, 30); g.fill(); rr(g, -130, -800, 56, 360, 26); g.fill(); rr(g, 74, -800, 56, 360, 26); g.fill(); g.beginPath(); g.arc(0, -920, 80, 0, 7); g.fill(); if (kind === 'cap') { g.fillStyle = '#d9d3c6'; g.beginPath(); g.ellipse(0, -960, 90, 50, 0, 3.14, 6.28); g.fill(); g.fillRect(-10, -970, 150, 18); } if (kind === 'hood') { g.beginPath(); g.moveTo(-100, -900); g.quadraticCurveTo(0, -1060, 100, -900); g.lineTo(110, -800); g.lineTo(-110, -800); g.fill(); } } }
-const S_nights = { t: 40.65, tc: 'light', tr: TR.iris(.3, 600, 900), draw(g, t, lt) {
-  bgc(g, '#151413');
-  cut(g, 270, g2 => block2(g2, -40, 470, 1160, 900, 4, 8, (r, c) => hash(r * 5 + c * 7) > .6 ? 1 : 0), { ew: 0, sh: false });
-  g.fillStyle = '#1f1d1c'; g.fillRect(0, 1700, W, 300);
-  cut(g, 271, g2 => { g2.fillStyle = '#e6dfcd'; g2.beginPath(); g2.moveTo(470, 580); g2.lineTo(650, 580); g2.lineTo(1080, 1720); g2.lineTo(40, 1720); g2.closePath(); g2.fill(); }, { ew: 0, sh: false });
-  cut(g, 272, g2 => { g2.strokeStyle = '#141313'; g2.lineWidth = 20; g2.beginPath(); g2.moveTo(700, 1800); g2.lineTo(700, 620); g2.quadraticCurveTo(700, 560, 640, 560); g2.lineTo(480, 560); g2.stroke(); g2.fillStyle = '#141313'; rr(g2, 460, 545, 200, 40, 14); g2.fill(); }, { ew: 2 });
-  piece(g, 273, 200, 1720, .78, g2 => crewSil(g2, 'cap'), { ew: 2 }); piece(g, 274, 430, 1720, .78, g2 => crewSil(g2, 'sit'), { ew: 2 }); piece(g, 275, 650, 1720, .78, g2 => crewSil(g2, 'sit'), { ew: 2 }); piece(g, 276, 900, 1740, .82, g2 => crewSil(g2, 'hood'), { ew: 2 });
-  const gl = .7 + Math.sin(t * 9) * .3; g.fillStyle = rg(g, 560, 1300, 0, 40, [[0, `rgba(230,60,45,${gl})`], [1, 'rgba(230,60,45,0)']]); g.fillRect(500, 1240, 120, 120); g.fillStyle = C2.red; g.beginPath(); g.arc(560, 1300, 10, 0, 7); g.fill();
-  g.strokeStyle = 'rgba(220,214,200,.5)'; g.lineWidth = 4; g.beginPath(); g.moveTo(560, 1290); g.bezierCurveTo(540, 1200, 600, 1150, 570, 1060 - Math.sin(t * 2) * 20); g.stroke();
-} };
-/* 26b · det forstod de nu – kunstneren og vennen træder frem */
+function nightWorld(g, t, lt, reveal = 0) {
+  bgc(g, '#121111'); cam3({ x: 540 + lt * 50, y: 1100, z: -1400 + lt * 90 }); DOF.focus = 0;
+  cut(g, 270, g2 => { plane3(g2, TX.facadeBlock(.38, 'nb'), [-1100, -300, 1800], [2200, -300, 1800], [2200, FLOOR, 1800], [-1100, FLOOR, 1800], 6); face3(g2, [[-2000, FLOOR, 1800], [3000, FLOOR, 1800], [3000, FLOOR, -1400], [-2000, FLOOR, -1400]], '#1c1a19'); }, { ew: 0 });
+  const pts = pool3(g, 560, FLOOR - 1, 350, 640, 420, 'rgba(230,222,200,.0)');
+  const top = P3(560, 520, 350), L = pts.map(p => P3(...p)); let mnx = 1e9, mxx = -1e9, yl = 0, yr = 0; L.forEach(p => { if (p[0] < mnx) { mnx = p[0]; yl = p[1]; } if (p[0] > mxx) { mxx = p[0]; yr = p[1]; } });
+  cut(g, 271, g2 => { g2.fillStyle = '#e6dfcd'; g2.beginPath(); g2.moveTo(top[0] - 70, top[1]); g2.lineTo(top[0] + 70, top[1]); g2.lineTo(mxx, yr); g2.lineTo(mnx, yl); g2.closePath(); g2.fill(); pool3(g2, 560, FLOOR - 1, 350, 640, 420, '#e6dfcd'); }, { ew: 0, sh: false });
+  cut(g, 272, g2 => { box3(g2, 760, 460, 340, 22, FLOOR - 460, 22, { col: '#141313' }); box3(g2, 470, 440, 330, 300, 22, 40, { col: '#141313' }); box3(g2, 470, 462, 330, 200, 30, 40, { col: '#1a1918' }); }, { ew: 2, vol: .2 });
+  if (!reveal) {
+    fig(g, 273, 500, 180, FLOOR, .74, g2 => crewSil(g2, 'cap'), { vol: .25 }); fig(g, 274, 300, 420, FLOOR, .72, g2 => crewSil(g2, 'sit'), { vol: .25 }); fig(g, 275, 250, 660, FLOOR, .72, g2 => crewSil(g2, 'sit'), { vol: .25 }); fig(g, 276, 450, 920, FLOOR, .78, g2 => crewSil(g2, 'hood'), { vol: .25 });
+    const e = P3(560, 1330, 300), gl = .7 + Math.sin(t * 9) * .3; g.fillStyle = rg(g, e[0], e[1], 0, 40, [[0, `rgba(230,60,45,${gl})`], [1, 'rgba(230,60,45,0)']]); g.fillRect(e[0] - 60, e[1] - 60, 120, 120); g.fillStyle = C2.red; g.beginPath(); g.arc(e[0], e[1], 9, 0, 7); g.fill();
+    g.strokeStyle = 'rgba(220,214,200,.5)'; g.lineWidth = 4; g.beginPath(); g.moveTo(e[0], e[1] - 10); g.bezierCurveTo(e[0] - 20, e[1] - 100, e[0] + 40, e[1] - 150, e[0] + 10, e[1] - 240 - Math.sin(t * 2) * 20); g.stroke();
+  }
+  layer(g, -500, g2 => { g2.fillStyle = '#0c0b0b'; g2.beginPath(); g2.ellipse(-120, 2150, 300, 520, .15, 0, 7); g2.fill(); g2.beginPath(); g2.ellipse(1220, 2200, 280, 520, -.1, 0, 7); g2.fill(); }, { id: 279, sh: false });
+}
+const S_nights = { t: 40.65, tc: 'light', tr: TR.iris(.3, 600, 900), draw(g, t, lt) { nightWorld(g, t, lt); } };
 function friend2(g) {
   g.save(); g.beginPath(); g.moveTo(-300, 1100); g.lineTo(-290, 40); g.quadraticCurveTo(-260, -70, -140, -90); g.lineTo(140, -90); g.quadraticCurveTo(260, -70, 290, 40); g.lineTo(300, 1100); g.closePath(); g.clip();
   g.fillStyle = '#5c5a52'; g.fillRect(-320, -100, 640, 1220); for (let i = 0; i < 70; i++) { g.fillStyle = ['#3d3b36', '#8a867a', '#2a2926'][i % 3]; g.beginPath(); g.ellipse(-300 + hash(i) * 600, -80 + hash(i + 7) * 1180, 40 + hash(i + 2) * 50, 20 + hash(i + 3) * 30, hash(i + 4) * 3, 0, 7); g.fill(); } g.restore();
@@ -438,48 +482,49 @@ function friend2(g) {
   g.fillStyle = C2.skin; rr(g, -76, -300, 152, 50, 20); g.fill(); [-34, 34].forEach(k => { g.fillStyle = '#141313'; g.beginPath(); g.ellipse(k, -276, 13, 10, 0, 0, 7); g.fill(); });
 }
 const S_crew = { t: 42.55, tc: 'light', tr: TR.slide(.22, 1), draw(g, t, lt) {
-  bgc(g, '#151413');
-  cut(g, 280, g2 => block2(g2, -40, 470, 1160, 900, 4, 8, (r, c) => hash(r * 5 + c * 7) > .6 ? 1 : 0), { ew: 0, sh: false });
-  cut(g, 281, g2 => { g2.fillStyle = '#e6dfcd'; g2.beginPath(); g2.moveTo(420, 560); g2.lineTo(660, 560); g2.lineTo(1100, 1800); g2.lineTo(-20, 1800); g2.closePath(); g2.fill(); }, { ew: 0, sh: false });
-  piece(g, 282, 130, 1600, .6, g2 => crewSil(g2, 'cap'), { ew: 2 }); piece(g, 283, 960, 1620, .62, g2 => crewSil(g2, 'hood'), { ew: 2 });
-  piece(g, 284, 740, 1420, .75, friend2, { ew: 3 });
-  piece(g, 285, 380, 1400, .72, g2 => artist2(g2, { mouth: Math.abs(Math.sin(t * 20)) * .7 }), { ew: 3 });
+  nightWorld(g, t, lt + 1.9, 1);
+  fig(g, 282, 700, 100, FLOOR, .72, g2 => crewSil(g2, 'cap'), { vol: .25 }); fig(g, 283, 700, 1000, FLOOR, .74, g2 => crewSil(g2, 'hood'), { vol: .25 });
+  const step = eo(seg(t, 42.55, 42.9));
+  fig(g, 284, lerp(500, 120, step), 760, 1460, .78, friend2, { vol: .4 });
+  fig(g, 285, lerp(400, 0, step), 370, 1420, .78, g2 => artist2(g2, { mouth: Math.abs(Math.sin(t * 20)) * .7 }), { vol: .4 });
 } };
-/* 27 · F*CK! – papiret flænses */
+/* 27 · F*CK! – papiret flænses, skår flyver mod kameraet */
 const S_fuck = { t: 43.45, tc: 'light', tr: TR.shatter(.38, 540, 1000), draw(g, t, lt) {
-  bgc(g, '#9d1f21');
-  const [sx, sy] = shake(t, pulse(t, 43.5, .5) * 18 + 2); g.translate(sx, sy);
-  cut(g, 290, g2 => { g2.fillStyle = '#d8443a'; g2.beginPath(); g2.arc(560, 1250, 600, 0, 7); g2.fill(); }, { ew: 0, sh: [40, 0, 0, .35] });
-  for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283 + .3, R = 900 + hash(i) * 120; cut(g, 291 + i, g2 => { g2.fillStyle = '#1c1a19'; g2.beginPath(); const x = 540 + Math.cos(a) * R, y = 1000 + Math.sin(a) * R * 1.2; g2.moveTo(x, y); g2.lineTo(x + Math.cos(a + 1.4) * 260, y + Math.sin(a + 1.4) * 260); g2.lineTo(x + Math.cos(a) * 500, y + Math.sin(a) * 500); g2.lineTo(x + Math.cos(a - 1.4) * 240, y + Math.sin(a - 1.4) * 240); g2.closePath(); g2.fill(); }, { ew: 3 }); }
-  piece(g, 300, 540, 1460, .92, g2 => artist2(g2, { mouth: .9 + Math.sin(t * 30) * .1, heart: .3 }), { ew: 3 });
-  g.strokeStyle = '#141313'; g.lineWidth = 8; for (let i = 0; i < 6; i++) { const a = i * 1.05 + .4; g.beginPath(); g.moveTo(540 + Math.cos(a) * 520, 900 + Math.sin(a) * 600); g.lineTo(540 + Math.cos(a) * 640, 900 + Math.sin(a) * 720); g.stroke(); }
+  bgc(g, '#9d1f21'); const [sx, sy] = shake(t, pulse(t, 43.5, .5) * 18 + 2); g.translate(sx, sy);
+  cam3({ z: -1400 + lt * 80 }); DOF.focus = 0;
+  layer(g, 500, g2 => { g2.fillStyle = '#d8443a'; g2.beginPath(); g2.arc(560, 1250, 700, 0, 7); g2.fill(); }, { id: 290, sh: [40, 0, 0, .35] });
+  fig(g, 300, 0, 540, 1460, .92, g2 => artist2(g2, { mouth: .9 + Math.sin(t * 30) * .1, heart: .3 }), { vol: .4 });
+  for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283 + .3, z = 300 - eo(seg(lt, 0, 1.2)) * (600 + hash(i) * 900), R = 820 + hash(i) * 160; const x = 540 + Math.cos(a) * R, y = 1000 + Math.sin(a) * R * 1.2;
+    cut(g, 291 + i, g2 => face3(g2, [[x, y, z], [x + Math.cos(a + 1.4) * 260, y + Math.sin(a + 1.4) * 260, z + 40], [x + Math.cos(a) * 520, y + Math.sin(a) * 520, z - 60], [x + Math.cos(a - 1.4) * 240, y + Math.sin(a - 1.4) * 240, z]], i % 3 ? '#1c1a19' : '#efeae0'), { ew: 3, vol: .25, blur: dofAt(z) }); }
 } };
-/* 28 · Titel */
+/* 28 · Titel – 3D-ekstruderede bogstaver, kameraet svinger */
 const S_title = { t: 44.75, tc: 'light', tr: TR.dip(.15), draw(g, t, lt) {
-  bgc(g, '#151313');
-  for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283 + lt * .15, r0 = 560, p = eo(seg(lt, 0, .4)); g.strokeStyle = '#e8e2d4'; g.lineWidth = 6; g.beginPath(); g.moveTo(540 + Math.cos(a) * r0, 980 + Math.sin(a) * r0 * 1.05); g.lineTo(540 + Math.cos(a) * (r0 + 70 * p), 980 + Math.sin(a) * (r0 + 70 * p) * 1.05); g.stroke(); }
-  const stamp = (txt, st, y, id) => { const p = seg(t, st, st + .14); if (p <= 0) return; const s = lerp(2.0, 1, back(p, 1.2)); cut(g, id, g2 => { g2.translate(540, y); g2.scale(s, s); g2.font = '150px Slab'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillStyle = '#ece6d8'; g2.fillText(txt, 0, 0); }, { ew: 3, sh: [6, 4, 6, .6] }); };
-  stamp('MELLEM', 44.9, 700, 310); stamp('FINGA', 45.1, 850, 311); stamp('MUZIK', 45.4, 1000, 312);
-  const b = seg(t, 45.65, 45.8); if (b > 0) cut(g, 313, g2 => { g2.translate(540, 1210); const s = lerp(1.6, 1, eo(b)); g2.scale(s, s); g2.fillStyle = C2.red; g2.fillRect(-300, -100, 600, 200); g2.strokeStyle = '#ece6d8'; g2.lineWidth = 6; g2.strokeRect(-282, -82, 564, 164); g2.fillStyle = '#ece6d8'; g2.font = '160px Anton'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText('BRANCO', 0, 8); }, { ew: 3 });
-  const c = seg(t, 45.95, 46.1); if (c > 0) { g.globalAlpha = c; g.fillStyle = '#d9d3c6'; g.font = '700 64px Osw'; g.textAlign = 'center'; g.fillText('Cypher #3.5', 540, 1400); g.globalAlpha = 1; }
+  bgc(g, '#131212'); cam3({ x: 540 + Math.sin(lt * 1.2) * 160, y: 1000 - lt * 40, z: -1400 + lt * 60, yaw: Math.sin(lt * 1.2) * -.12 });
+  for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283 + lt * .15, p = eo(seg(lt, 0, .4)), A = P3(540 + Math.cos(a) * 560, 980 + Math.sin(a) * 590, 200), B = P3(540 + Math.cos(a) * (560 + 70 * p), 980 + Math.sin(a) * (590 + 74 * p), 200); g.strokeStyle = '#e8e2d4'; g.lineWidth = 6; g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.stroke(); }
+  const word = (txt, st, y, id, font, col, side) => { const p = seg(t, st, st + .14); if (p <= 0) return; const s = lerp(2.0, 1, back(p, 1.2)); const c = P3(540, y, 0), c2 = P3(540, y, 60), dx = (c2[0] - c[0]), dy = (c2[1] - c[1]);
+    cut(g, id, g2 => { g2.translate(c[0], c[1]); g2.scale(s * c[2], s * c[2]); g2.font = font; g2.textAlign = 'center'; g2.textBaseline = 'middle'; extrude(g2, 14, dx * 1.6 / c[2], dy * 1.6 / c[2] + 10, (gg, isSide, k) => { gg.fillStyle = isSide ? side : col; gg.fillText(txt, 0, 0); }); }, { ew: 3, vol: .2, sh: [12, 6, 12, .6] }); };
+  word('MELLEM', 44.9, 700, 310, '150px Slab', '#ece6d8', '#6e6a63'); word('FINGA', 45.1, 850, 311, '150px Slab', '#ece6d8', '#6e6a63'); word('MUZIK', 45.4, 1000, 312, '150px Slab', '#ece6d8', '#6e6a63');
+  const b = seg(t, 45.65, 45.8); if (b > 0) { const s = lerp(1.6, 1, eo(b)); const ba = art('brancoBan', 600, 200, (c) => { c.fillStyle = C2.red; c.fillRect(0, 0, 600, 200); c.strokeStyle = '#ece6d8'; c.lineWidth = 6; c.strokeRect(18, 18, 564, 164); c.fillStyle = '#ece6d8'; c.font = '160px Anton'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('BRANCO', 300, 108); });
+    cut(g, 313, g2 => box3(g2, 540 - 300 * s, 1210 - 100 * s, -20, 600 * s, 200 * s, 50, { col: '#8e1c1d', tex: { front: ba } }), { ew: 3, vol: .2 }); }
+  const c = seg(t, 45.95, 46.1); if (c > 0) { const q = P3(540, 1400, 0); g.globalAlpha = c; g.fillStyle = '#d9d3c6'; g.font = `700 ${Math.round(64 * q[2])}px Osw`; g.textAlign = 'center'; g.fillText('Cypher #3.5', q[0], q[1]); g.globalAlpha = 1; }
 } };
-/* 29 · Outro: LIKE / FØLG / ØNSK NÆSTE SANG */
+/* 29 · Outro: skab med tre skydedøre (3D) */
 const S_outro = { t: 46.75, tc: 'light', tr: TR.door(.3, '#2c2a28'), draw(g, t, lt) {
-  bgc(g, '#1c1a19'); g.fillStyle = '#141312'; g.fillRect(0, 1500, W, 500);
-  cut(g, 320, g2 => { g2.fillStyle = '#9a958d'; g2.fillRect(60, 560, 960, 980); g2.fillStyle = '#2a2826'; g2.fillRect(84, 584, 912, 932); }, { ew: 2 });
+  bgc(g, '#1c1a19'); cam3({ x: 540, y: 1000, z: -1400 + lt * 80, yaw: Math.sin(lt) * .05 });
+  face3(g, [[-2000, 1540, 2000], [3000, 1540, 2000], [3000, 1540, -1400], [-2000, 1540, -1400]], '#141312');
+  cut(g, 320, g2 => { box3(g2, 60, 560, 0, 960, 980, 300, { col: '#9a958d' }); room3(g2, 84, 584, 0, 912, 932, 280, { back: '#2a2826', left: '#22201f', right: '#1d1c1b', ceil: '#191817', floor: '#33302d' }); }, { ew: 2, vol: .2 });
   [[46.9, C2.red, 'LIKE', 'heart'], [47.1, '#ece6d8', 'FØLG', 'plus'], [47.35, C2.red, 'ØNSK|NÆSTE|SANG', 'chat']].forEach(([ot, col, label, ic], i) => {
     const x = 100 + i * 300, w = 280, op = eo(seg(t, ot, ot + .22));
-    cut(g, 321 + i, g2 => { g2.fillStyle = col; g2.fillRect(x, 600, w, 900); const ink = col === C2.red ? '#ece6d8' : '#141313';
-      g2.save(); g2.translate(x + w / 2, 820);
-      if (ic === 'heart') { heartPath(g2, 0, 0, 90); g2.fillStyle = '#ece6d8'; g2.fill(); } else if (ic === 'plus') { g2.fillStyle = '#141313'; g2.beginPath(); g2.arc(0, 0, 86, 0, 7); g2.fill(); g2.fillStyle = '#ece6d8'; g2.fillRect(-50, -11, 100, 22); g2.fillRect(-11, -50, 22, 100); } else { g2.fillStyle = '#ece6d8'; g2.fillRect(-100, -70, 200, 130); g2.beginPath(); g2.moveTo(-50, 60); g2.lineTo(-70, 110); g2.lineTo(0, 60); g2.fill(); g2.fillStyle = C2.red; [-45, 0, 45].forEach(k => { g2.beginPath(); g2.arc(k, -6, 13, 0, 7); g2.fill(); }); }
-      g2.restore(); const ls = label.split('|'); g2.fillStyle = ink; g2.font = `${ls.length > 1 ? 96 : 120}px Anton`; g2.textAlign = 'center'; ls.forEach((l, k) => g2.fillText(l, x + w / 2, 1160 + k * 104 - (ls.length > 1 ? 50 : 0))); }, { ew: 2, sh: false });
-    const dw = w * (1 - op); if (dw > 2) cut(g, 330 + i, g2 => { g2.fillStyle = '#3a3836'; g2.fillRect(x + w - dw, 600, dw, 900); g2.fillStyle = 'rgba(255,255,255,.06)'; g2.fillRect(x + w - dw + 10, 620, Math.max(0, dw - 20), 300); g2.fillStyle = '#9a958d'; g2.fillRect(x + w - dw + 16, 1040, 12, 70); }, { ew: 2 });
+    const pa = art('panel' + i, 280, 900, (c) => { c.fillStyle = col; c.fillRect(0, 0, 280, 900); const ink = col === C2.red ? '#ece6d8' : '#141313'; c.save(); c.translate(140, 220);
+      if (ic === 'heart') { heartPath(c, 0, 0, 90); c.fillStyle = '#ece6d8'; c.fill(); } else if (ic === 'plus') { c.fillStyle = '#141313'; c.beginPath(); c.arc(0, 0, 86, 0, 7); c.fill(); c.fillStyle = '#ece6d8'; c.fillRect(-50, -11, 100, 22); c.fillRect(-11, -50, 22, 100); } else { c.fillStyle = '#ece6d8'; c.fillRect(-100, -70, 200, 130); c.beginPath(); c.moveTo(-50, 60); c.lineTo(-70, 110); c.lineTo(0, 60); c.fill(); c.fillStyle = C2.red; [-45, 0, 45].forEach(k => { c.beginPath(); c.arc(k, -6, 13, 0, 7); c.fill(); }); }
+      c.restore(); const ls = label.split('|'); c.fillStyle = ink; c.font = `${ls.length > 1 ? 96 : 120}px Anton`; c.textAlign = 'center'; ls.forEach((l, k) => c.fillText(l, 140, 560 + k * 104 - (ls.length > 1 ? 50 : 0))); });
+    cut(g, 321 + i, g2 => box3(g2, x, 600, 220, w, 900, 20, { col, tex: { front: pa } }), { ew: 2, vol: .2 });
+    const dw = w * (1 - op); if (dw > 2) cut(g, 330 + i, g2 => { box3(g2, x + w - dw, 600, 150, dw, 900, 30, { col: '#3a3836' }); box3(g2, x + w - dw + 16, 1040, 140, 12, 70, 10, { col: '#9a958d' }); }, { ew: 2, vol: .2 });
   });
 } };
-/* 30 · Loop: hjerte-døren med øjet igen */
-const S_loop = { t: 47.95, tc: 'light', tr: TR.zoomOut(.25, 540, 900, 4), draw(g, t, lt) { S_heart.draw(g, 0, 0); } };
+/* 30 · Loop: hjerte-døren igen */
+const S_loop = { t: 47.95, tc: 'light', tr: TR.zoomOut(.25, 540, 900, 4), draw(g, t, lt) { heartWorld(g, 0, 0); } };
 
-/* undertekst-boks i starten (som referencen) */
 window.OVER = (g, t) => { if (t > 2.95) return; const a = 1 - seg(t, 2.8, 2.95); g.globalAlpha = a; g.fillStyle = 'rgba(28,26,25,.82)'; rr(g, 160, 1090, 760, 150, 26); g.fill(); g.fillStyle = '#f5f1e8'; g.font = '700 50px Osw'; g.textAlign = 'center'; g.fillText('Han var 10, da han gik', 540, 1150); g.fillText('ind ad den forkerte dør', 540, 1212); g.globalAlpha = 1; };
 
 SCENES = [S_heart, S_artist, S_hearts, S_corr, S_spot, S_peek, S_kitchen, S_board, S_kitchen2, S_knock, S_hall, S_close, S_slam, S_table, S_talk, S_job, S_benz, S_school, S_run, S_money, S_pocket, S_bike, S_block, S_book, S_mind, S_nights, S_crew, S_fuck, S_title, S_outro, S_loop];

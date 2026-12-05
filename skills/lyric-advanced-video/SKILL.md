@@ -89,7 +89,7 @@ Næsten ingen rene klip – hvert skift er en *idé*:
 1. **Lyd + tekst → ordtider** (se `lyric-video-cinematic` §8: whisper-turbo fin-scanning + verifikation). Har brugeren en referencevideo med samme lyd og brændt tekst, kan ordtiderne aflæses fra den: træk tekstzonen ud i 10 fps (`fps=10,crop=576:420:0:40,scale=192:140`) som tidsstemplede ark og læs hvornår hvert ord dukker op – præcist til ±0,05 s.
 2. **Koncept + motiv:** find ét gennemgående objekt i teksten (her døre) og lad intro og outro være samme billede (loop).
 3. **Shotliste:** én scene pr. frase (1–3 s), og pr. scene: nøgleord → bogstaveligt billede → ORD → hændelse → overgangstype (vælg fra listen ovenfor, aldrig to ens i træk).
-4. **Byg** `index.html` (kopiér `template/`: engine.js + kit-papercut.js, indlæs begge): `CHUNKS` (tekst), `SCENES` (draw + tr), `FLASH`, `TOTAL`, kald `E.start()`.
+4. **Byg** `index.html` (kopiér `template/`: engine.js + kit-papercut.js + kit-3d.js + scenes3d-textures.js, indlæs i den rækkefølge): `CHUNKS` (tekst), `SCENES` (draw + tr), `FLASH`, `TOTAL`, kald `E.start()`.
 5. **Stills:** `node render.mjs stills index.html st --scale 1 <tider…>` → `python3 sheet.py st sheet.jpg 9` → tjek ark + nærbilleder. (Brug scale 1 til stills; scale 0,5 kan give dobbeltbilleder ved meget høj kamera-zoom.)
 6. **Render:** `node render.mjs video index.html out.mp4 --fps 30 --scale 1 --workers 4 --audio audio.mp3` (≈1450 frames ≈ 5 min på 4 kerner med papirklip).
 
@@ -100,6 +100,18 @@ Brugeren vil have papirklip-fornemmelse og stop-motion, og alt fra referencen vi
 - Genvej i projektet: `piece(g, id, x, y, skala, fn, {r, fx, ew, sh})` = flyt/rotér/skalér + `cut`.
 - **Lag-tankegang:** baggrund (fladt/striber) → store udklip uden kant (væg, lyskegle) → møbler/props med kant → figurer med kant 3 → forgrund (dørkarm, søjle) → tekst. Lyskegler er bare lyse udklip (ikke gradienter).
 - Post: fiber-overlay (0,8) + korn + vignette – ser ud som fotograferet karton.
+
+### 2.5D/3D-laget (v3 – SKAL bruges; `template/kit-3d.js`)
+Referencen er ikke flad: klodser, seddelbundter, skilte og døre har tykkelse og sider, borde/sedler/kort ligger i perspektiv, rummene har gulv, vægge og loft, forgrunden er uskarp (dybdeskarphed), og kameraet kører ind/til siden med parallakse. Brug derfor:
+- **Kamera:** `cam3({x,y,z,yaw,pitch,f})` i starten af hver scene (nulstilles automatisk pr. scene). Standard: z=-1400, f=1400 → planet z=0 = skærmen 1:1, så gamle 2D-koordinater passer. y er NEDAD; `pitch>0` = kig ned (bord/gulv ovenfra), `yaw` = drej. Kør kameraet med `lt` (fx `z: -1400 + lt*120`) – det giver dybde-bevægelse.
+- **`fig(g, id, z, x, y, skala, fn, o)`** (i projektets index.html): papirfigur som billboard i 3D-punktet (x,y,z) – skaleres af perspektivet og sløres automatisk efter afstand til `DOF.focus`. Forgrundsfigurer (z<0) bliver store og uskarpe som i referencen.
+- **`layer(g, z, fn)`**: helt papirplan i dybden z (baggrundsvæg, crew, mørke forgrundsformer) – parallakse + DOF.
+- **`box3(g, x,y,z, w,h,d, {col, top, side, tex:{front,top,…}})`**: kasse med synlige sider (backface via projiceret omløbsretning). Bruges til plade-stænger (`slab3`), seddelstakke (`stack3`), skilte (JOBCENTER, SKOLE, BRANCO), dørkarme, korridorkarme, skabe, tælleren "42 LAPPER".
+- **`plane3(g, billede, c00,c10,c11,c01, n)`**: hvilken som helst 2D-tegning i perspektiv (affine trekanter, n×n). Til gulv/bord: brug `onFloor(...)` – første hjørne er det FJERNESTE venstre, ellers bliver teksten spejlvendt.
+- **`room3(...)`**: gulv/vægge/loft med teksturer (fliser, tapet, linoleum, beton). **`door3(...)`**: dørblad med tykkelse der svinger om hængslet (åbne/lukke i 3D, vinduer der åbnes). **`floorShadow`**, **`pool3`** (lys-pøl på gulvet, lyskegle fra lampen til pølens kanter), **`extrude`** (3D-titelbogstaver), **`art(key,w,h,fn)`** (cache tegninger som teksturer), `dyn()` (tekstur der tegnes om hver frame: kort med rød rute, notesbog-side, tæller).
+- **Volumen på alle udklip:** `cut()` har nu blød indre skygge + lys kant (`o.vol`, standard `STOP.vol=.32`), `o.blur` (DOF) og `o.fog`. Baggrunde med `ew:0` får ingen volumen.
+- Teksturer ligger i `template/scenes3d-textures.js` (`TX.wood/woodDark/tiles/wallpaper/floorLino/concrete/brick/note/bundleSide/map/door2tv/facadeBlock`, `slab3`, `stack3`).
+- Mal-rækkefølge = fjernest først (rum → bagvæg → figurer bagerst → bord → forgrund). Inden for en kasse-række: sortér efter afstand til kameraet.
 
 ### Figur-kit (`template/kit-papercut.js`, kræver engine.js)
 Farver `C2` (skin, skinS, skinD, dark, hair, grey, white, stripe, red, redD …). Hjælpere: `poly`, `capsule`, `shade`, `hstripes`, `plaid`.
@@ -139,3 +151,7 @@ Farver `C2` (skin, skinS, skinD, dark, hair, grey, white, stripe, red, redD …)
 - `cut()`-boks for lille = halve figurer. Udelad `box`.
 - Fiber + korn gør filen stor: komprimér med `-crf 22 -maxrate 6M -bufsize 10M -preset slow` (≈38 MB for 48 s 1080x1920). Fuld render ≈ 5 min på 4 workers.
 - Tjek kontaktark ved scale 1 for hver scene før render; let at overse en tom scene (ERGH var sort i første forsøg).
+- **v3 (2.5D/3D):** Brugeren sagde at v2 stadig var for flad – "de bruger også 2.5D og 3D". Hver scene skal have mindst ét af: kamera der kører i dybden, ting med tykkelse (box3), noget der ligger i perspektiv (plane3/onFloor), et rum med gulv og vægge (room3), eller en uskarp forgrund (fig med z<0).
+- `layer()` alene ignorerer pitch/yaw – placér figurer med billboard-`fig()` (projiceret ankerpunkt), ellers forsvinder de når kameraet hælder.
+- Forgrundsfigurer tæt på kameraet: regn y ud fra projektionen (k = f/(z−kamera.z)) – en figur i z=−500 forstørres ~1,7× omkring billedmidten og ryger let ud af billedet.
+- Render-tid stiger med volumen-skygger og blur (~2–3× v2). Tjek stills for alle scener først.

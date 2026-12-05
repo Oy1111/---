@@ -1,0 +1,34 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#111}canvas{display:block;height:100vh;margin:0 auto}</style></head><body><canvas id="c"></canvas>
+<script src="engine.js"></script><script src="kit-papercut.js"></script><script src="kit-3d.js"></script><script src="scenes3d.js"></script>
+<script>
+TOTAL = 4; CHUNKS = [];
+const A = { t: 0, tc: 'light', draw(g, t) { // skærebræt
+  g.fillStyle = '#ddd7ca'; g.fillRect(0, 0, W, H);
+  cam3({ x: 540, y: 380, z: -700, pitch: .62, f: 1300 }); DOF.focus = 900;
+  room3(g, -400, -800, -200, 1880, 2100, 1300, { back: TX.tiles('#ddd7ca', 90) });
+  layer(g, 950, g2 => { g2.translate(540, 300); g2.scale(1.5, 1.5); cousin2(g2, {}); }, { id: 5, ew: 3 });
+  box3(g, -300, 1300, -100, 1680, 900, 1000, { col: '#cfc6b2', top: '#e6dfcf' });
+  cut(g, 6, g2 => { box3(g2, 120, 1250, 250, 840, 50, 420, { col: '#9c8662', tex: { top: TX.wood() } }); slab3(g2, 220, 1180, 380, 620, 70, 170, Math.floor(t * 2) % 8); }, { ew: 2 });
+} };
+const B = { t: 1, tc: 'light', draw(g, t) { // sedler i 3D
+  g.fillStyle = '#1b1918'; g.fillRect(0, 0, W, H);
+  cam3({ x: 540, y: -200, z: -600, pitch: .9, f: 1300 });
+  for (let i = 0; i < 14; i++) { const cx = 100 + hash(i) * 900, cz = 300 + hash(i + 4) * 1200, a = hash(i + 7) * 3, w = 600, d = 300, ca = Math.cos(a), sa = Math.sin(a), y = 1600 - i * 3;
+    const P = (u, v) => [cx + u * ca - v * sa, y, cz + u * sa + v * ca];
+    cut(g, 10 + i, g2 => plane3(g2, TX.note(), P(-w / 2, -d / 2), P(w / 2, -d / 2), P(w / 2, d / 2), P(-w / 2, d / 2), 6), { ew: 2, sh: [10, 3, 8, .5] }); }
+} };
+const C = { t: 2, tc: 'light', draw(g, t) { // stak + gang
+  g.fillStyle = '#161514'; g.fillRect(0, 0, W, H);
+  cam3({ x: 540, y: 900, z: -1400 + t * 100, yaw: -.15 });
+  plane3(g, TX.facadeBlock(.45), [-200, 200, 900], [1500, 200, 900], [1500, 1700, 900], [-200, 1700, 900], 4);
+  cut(g, 30, g2 => stack3(g2, 600, 1700, 100, 240, 120, 18), { ew: 2 });
+} };
+const D = { t: 3, tc: 'light', draw(g, t) { // gang i 3D
+  cam3({ x: 540, y: 1000, z: -900 + (t - 3) * 200 });
+  room3(g, 0, 0, 0, 1080, 1700, 1600, { back: TX.wallpaper(), left: TX.wallpaper('#86827c'), right: TX.wallpaper('#7d7973'), floor: TX.floorLino(), ceil: '#9c978f' });
+  cut(g, 40, g2 => { face3(g2, [[340, 500, 1600], [740, 500, 1600], [740, 1700, 1600], [340, 1700, 1600]], '#f1ece2'); door3(g2, 740, 500, 1600, 400, 1200, -1.2, { hinge: 'R', col: '#3a3836' }); }, { ew: 2 });
+  layer(g, 1500, g2 => { g2.translate(540, 1700); g2.scale(.6, .6); kid2(g2, {}); }, { id: 41, ew: 3 });
+  DOF.focus = 1500; layer(g, 80, g2 => { g2.translate(160, 1950); g2.scale(1.1, 1.1); cousinBack2(g2); }, { id: 42, ew: 3 });
+} };
+SCENES = [A, B, C, D]; E.start();
+</script></body></html>

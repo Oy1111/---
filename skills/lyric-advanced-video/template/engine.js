@@ -52,15 +52,15 @@ function camKF(KF, t) {
 function shake(t, amt, seed = 1) { return [Math.sin(t * 71 + seed) * amt + Math.sin(t * 37 + seed * 3) * amt * .5, Math.cos(t * 63 + seed) * amt + Math.sin(t * 29 + seed) * amt * .5]; }
 
 /* ---------- stop-motion + papirklip ---------- */
-const STOP = { fps: 15, boil: 1.5, edge: '#f0eadb', on: true };   // animation "på toere" + udklip der koger
+const STOP = { fps: 15, boil: 1.5, edge: '#f0eadb', on: true, vol: .32 };   // animation "på toere" + udklip der koger
 let CUT_F = 0;                                                     // aktuelt stop-motion-billede (heltal)
 const CL = {};
-function cutLayers(c) { const k = c.width + 'x' + c.height; if (!CL[k]) CL[k] = [mk(c.width, c.height), mk(c.width, c.height)]; return CL[k]; }
+function cutLayers(c) { const k = c.width + 'x' + c.height; if (!CL[k]) CL[k] = [mk(c.width, c.height), mk(c.width, c.height), mk(c.width, c.height)]; return CL[k]; }
 /* cut(g, id, draw, o): tegn ét papir-udklip. draw(g) tegner formen i nuværende koordinater.
    o.box = [x,y,w,h] i lokale koordinater (gør det hurtigt), o.ew = papirkant (px), o.edge = kantfarve,
    o.sh = [blur, ox, oy, alpha] eller false, o.boil = rystelse (px), o.tex = fiber-styrke, o.alpha    */
 function cut(g, id, draw, o = {}) {
-  const [L, S] = cutLayers(g.canvas), lg = L.getContext('2d'), sg = S.getContext('2d');
+  const [L, S, V] = cutLayers(g.canvas), lg = L.getContext('2d'), sg = S.getContext('2d'), vg = V.getContext('2d');
   const m = g.getTransform(); const dev = g.canvas.width / W;
   let bx = 0, by = 0, bw = L.width, bh = L.height;
   if (o.box) { const [x, y, w, h] = o.box; const pts = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([px, py]) => [m.a * px + m.c * py + m.e, m.b * px + m.d * py + m.f]); const pad = 40 * dev;
@@ -75,9 +75,17 @@ function cut(g, id, draw, o = {}) {
   lg.save(); draw(lg); lg.restore();
   lg.setTransform(1, 0, 0, 1, 0, 0);
   if ((o.tex ?? 1) > 0) { lg.globalCompositeOperation = 'source-atop'; lg.globalAlpha = o.tex ?? 1; lg.fillStyle = lg.createPattern(TEX.fiber, 'repeat'); lg.fillRect(bx, by, bw, bh); lg.globalCompositeOperation = 'source-over'; lg.globalAlpha = 1; }
+  // 2.5D-volumen: blød indre skygge nederst-højre + lys kant øverst-venstre (papiret buer lidt)
+  const vol = (o.vol ?? STOP.vol) * (o.ew === 0 && o.vol === undefined ? 0 : 1);
+  if (vol > 0) { const vs = (o.vs || 14) * dev;
+    for (const [sx, sy, col, a] of [[-1, -1, '#000', vol], [1, 1, '#fff', vol * .45]]) {
+      vg.setTransform(1, 0, 0, 1, 0, 0); vg.globalCompositeOperation = 'source-over'; vg.clearRect(bx, by, bw, bh); vg.fillStyle = col; vg.fillRect(bx, by, bw, bh);
+      vg.globalCompositeOperation = 'destination-out'; vg.filter = `blur(${vs * .9}px)`; vg.drawImage(L, bx, by, bw, bh, bx + sx * vs, by + sy * vs, bw, bh); vg.filter = 'none';
+      lg.globalCompositeOperation = 'source-atop'; lg.globalAlpha = a; lg.drawImage(V, bx, by, bw, bh, bx, by, bw, bh); lg.globalAlpha = 1; lg.globalCompositeOperation = 'source-over'; } }
+  if (o.fog) { lg.globalCompositeOperation = 'source-atop'; lg.globalAlpha = o.fog[1]; lg.fillStyle = o.fog[0]; lg.fillRect(bx, by, bw, bh); lg.globalAlpha = 1; lg.globalCompositeOperation = 'source-over'; }
   sg.setTransform(1, 0, 0, 1, 0, 0); sg.globalCompositeOperation = 'source-over'; sg.clearRect(bx, by, bw, bh); sg.drawImage(L, bx, by, bw, bh, bx, by, bw, bh);
   sg.globalCompositeOperation = 'source-in'; sg.fillStyle = o.edge || STOP.edge; sg.fillRect(bx, by, bw, bh); sg.globalCompositeOperation = 'source-over';
-  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = o.alpha ?? 1;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = o.alpha ?? 1; if (o.blur > .3) g.filter = `blur(${o.blur * dev}px)`;
   const ew = (o.ew ?? 2.4) * dev;
   if (o.sh !== false) { const [sb, sox, soy, sa] = o.sh || [16, 5, 9, .5]; g.shadowColor = `rgba(0,0,0,${sa})`; g.shadowBlur = sb * dev; g.shadowOffsetX = sox * dev; g.shadowOffsetY = soy * dev; g.drawImage(S, bx, by, bw, bh, bx, by, bw, bh); noShadow(g); }
   if (ew > 0) for (let k = 0; k < 8; k++) { const a = k / 8 * 6.283; g.drawImage(S, bx, by, bw, bh, bx + Math.cos(a) * ew, by + Math.sin(a) * ew, bw, bh); }
@@ -204,7 +212,7 @@ let SCENES = [];
 const bufA = mk(W * SCALE, H * SCALE), bufB = mk(W * SCALE, H * SCALE), ga = bufA.getContext('2d'), gb = bufB.getContext('2d');
 function sceneIdx(t) { let i = 0; while (i < SCENES.length - 1 && t >= SCENES[i + 1].t) i++; return i; }
 function tcAt(t) { const s = SCENES[sceneIdx(t)]; return s.tcf ? s.tcf(t) : s.tc; }
-function drawScene(g, i, t) { const s = SCENES[i]; g.save(); s.draw(g, t, t - s.t); g.restore(); }
+function drawScene(g, i, t) { const s = SCENES[i]; if (window.cam3Reset) cam3Reset(); g.save(); s.draw(g, t, t - s.t); g.restore(); }
 function into(buf, gx, i, t) { gx.setTransform(1, 0, 0, 1, 0, 0); gx.clearRect(0, 0, buf.width, buf.height); gx.setTransform(SCALE, 0, 0, SCALE, 0, 0); drawScene(gx, i, t); return buf; }
 const TR = {
   /* zoom gennem et punkt: gammel scene zoomes ind mod (x,y) til den fylder, ny scene vokser ud af punktet.
