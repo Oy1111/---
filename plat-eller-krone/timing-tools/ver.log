@@ -1,0 +1,49 @@
+ 17.30 plat           -> Du plej
+ 17.90 kron'          -> Læt til at kål
+ 19.70 dig            -> Det tager
+ 20.30 mig            -> Jeg er la mine
+ 21.55 zone           -> Mæsons
+ 21.90 Plata          -> Plata
+ 22.35 Plomo          -> Plata promo
+ 24.85 9'er           -> Jeg vil mig nære børn
+ 25.30 stoler         -> Jeg bare stå med.
+ 26.00 nogen          -> Lære konon
+ 26.35 Plat           -> Nå, plage
+ 26.95 kron'          -> Blas de la cor
+ 28.75 Dig            -> Tak
+ 29.20 mig            -> Tak, det er det med.
+ 30.75 zone           -> Min son
+ 30.95 Plata          -> Som fra
+ 31.50 Plomo          -> Prat omklamod
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (18 tokens for 0.73 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+ 33.85 9'er           -> Hvad er det, men det er det, men det er det, men det er
+ 34.40 stoler         -> Jeg får historie
+ 34.95 nogen          -> Det er rigtig med mig.
+ 36.25 flous          -> Og fliegt
+ 37.00 Escobar        -> Stomes kukker
+ 37.70 Grinder        -> Fålgivå
+ 39.35 væk            -> Jeg ved ikke fremd
+ 39.55 herfra         -> Væk en fra
+ 40.75 stort          -> Hes nækaston
+ 41.35 eksempler      -> Hvad med nex?
+ 42.60 Samme          -> Så
+ 42.85 gade           -> Som gør
+ 44.05 forandret      -> Tynnafag
+ 45.70 ansigt         -> 3.5.
+ 46.30 ændret         -> Den tå
+ 48.80 videre         -> Komt virer
+ 49.85 fast           -> Samtron s'offer
+ 50.60 kælderen       -> Stål vi keller
+ 52.60 stress         -> Som en stren.
+ 54.10 hjælp          -> Tak kreder jeg, mand!
+ 54.35 mig            -> Help ma
+ 57.40 hørt           -> Jeg har ikke det
+ 57.85 set            -> Hører tak sig
+ 58.30 snak           -> St. Big St.
+ 59.50 politi-i-i     -> Pølger det.
+ 62.55 væk            -> Du hold i bæken
+ 63.05 stash          -> Mere stash
+ 64.20 forbi          -> Kå for
+ 67.10 bumser         -> En bom så
+ 68.10 gør            -> Vøl vanvig tog
+ 70.75 børn'ne        -> Du pander

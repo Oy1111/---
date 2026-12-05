@@ -1,0 +1,20 @@
+{coin}Det' 17.0|*plat 17.4|eller 17.65|*kron' 18.05
+{vs}Det' 19.5|*dig 19.85|eller 20.1|*mig 20.45|/|når 20.8|du 20.9|træder 21.05|i 21.25|min 21.45|*zone 21.65
+{plomo}*Plata 21.9|o 22.15|*Plomo 22.45
+{nine}De 24.0|render 24.15|rundt 24.45|med 24.65|*9'er 24.85|/|for 25.05|de 25.15|*stoler 25.3|ikk' 25.6|på 25.8|*nogen 26.1
+{coin}*Plat 26.45|eller 26.75|*kron' 27.1
+{vs}*Dig 28.75|eller 28.95|*mig 29.2|/|når 29.75|du 29.95|træder 30.1|i 30.35|min 30.5|*zone 30.75
+{plomo}*Plata 31.05|o 31.35|*Plomo 31.6
+{nine}Render 33.15|rundt 33.4|med 33.65|*9'er 33.85|/|for 34.05|de 34.15|*stoler 34.4|ikk' 34.65|på 34.8|*nogen 34.95
+{cash}Prøver 35.3|stadig' 35.6|ram' 35.95|*flous 36.35|/|ligesom 36.7|*Escobar 37.15
+{route}*Grinder 37.7|til 38.05|den 38.2|dag 38.4|/|hvor 39.0|jeg' 39.2|*væk 39.45|*herfra 39.7
+{talk}De 40.15|alle 40.3|snakker 40.45|*stort 40.75|/|men 41.0|er 41.15|*eksempler 41.5
+{echo}*Samme 42.6|*gade 43.0|/|men 43.15|tingene 43.4|har 43.85|*forandret 44.2|sig 44.6
+{glitch}Og 44.95|folks 45.35|*ansigt 45.7|er 46.1|*ændret 46.3
+{route}Nogen 47.75|kom 48.35|*videre 48.95|/|mens 49.2|andre 49.4|sad 49.8|*fast 50.0|/|nede 50.15|i 50.5|*kælderen 50.75
+{smoke}Så 52.1|meget 52.3|*stress 52.6|/|det' 53.0|kun 53.1|juu'en 53.4|der 53.7|ka' 53.85|*hjælp 54.25|*mig 54.45
+{smoke}~A-willy-wi-i-i 54.9
+{censor}Jeg 56.95|har 57.1|ikk' 57.25|*hørt 57.55|/|har 57.7|ikk' 57.8|*set 58.0|det 58.12|/|ikk' 58.22|*snak 58.35|hvis 59.15|der' 59.3|*politi-i-i 59.5
+{drain}Så 61.75|det 61.85|hurtig 62.0|hurtig 62.3|*væk 62.65|/|med 62.75|det 62.9|*stash 63.05|/|hvis 63.45|de 63.6|kom 63.8|*forbi 64.35
+{siren}Ingen 66.75|*bumser 67.1|de 67.45|ved 67.6|/|hvor'n 67.8|vi 67.95|*gør 68.1|det 68.3
+{chalk}Og 68.85|det 69.0|vi 69.15|giver 69.3|/|er 69.6|ikk' 69.7|beregnet 69.85|til 70.45|*børn'ne 70.75
