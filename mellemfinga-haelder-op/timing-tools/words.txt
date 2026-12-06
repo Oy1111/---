@@ -1,0 +1,20 @@
+# sang-tid (sek). * = nøgleord, / = ny bid, {stil} = tekststil for linjen
+{gold}Sahbe 16.25|de 16.75|*penge 17.4|/|gør 17.6|en 17.85|*klog 18.3|mand 18.8|*dum 19.3
+{smoke}Vi 19.9|allesammen 20.1|helt 21.0|*blæst 21.45|/|men 21.6|pengene 22.2|er 22.7|*grunden 23.0
+{gold}de 24.05|*kaster 24.35|*sedler 24.7|okeeee 25.0
+{stack}Vi 28.05|*stabler 28.35|sedler 28.6|okeeee 29.0
+{pour}Sahbe 32.4|de 32.85|*hælder 33.2|*op 33.5|/|vi 33.9|*hælder 34.05|*i 34.3
+{gold}*Molotov 34.95|suger 36.1|*Hennessy 36.45
+{rec}Studie 37.2|tid 37.55|som 37.85|vores 38.1|*alibi 38.55
+{gold}*Gadeplan 39.2|til 39.75|vi 40.0|alle 40.3|er 40.55|*rig' 40.7
+{gold}okay 41.4|/|okay 45.0
+{echo}Studie 49.2|tid 49.6|som 49.95|vores 50.15|*ali 50.4|*ali 50.65
+{shatter}*uafhængig 51.3|/|må 52.1|ikke 52.25|ende 52.45|*fattig 52.75
+{glitch}De 53.45|snakker 53.6|men 53.9|/|hvad 54.3|*fuck 54.5|kan 54.75|de? 54.9
+{beast}Ik 55.05|leg 55.25|med 55.7|en 55.95|*wahsh 56.35|mentali 56.55
+{beast}Ik 59.45|få 59.75|dig 59.95|*drabt 60.3
+{hollow}jeg 60.85|ved 61.05|godt 61.2|at 61.35|du 61.5|snakker 61.8|*tomt 62.45
+{gold}lille 62.6|bums 63.1|får 63.45|dig 63.75|*ramt 64.35
+{magic}det 64.75|kun 64.95|*peeeeng' 65.25
+{gold}Jeg 67.1|var 67.25|*sej 67.4|da 67.55|i 67.65|allesammen 67.8|var 68.1|*bumser 68.4
+{gold}*sej 69.1|*sej 69.35|*sej 69.6|/|for 70.15|*dum 70.3|sig 70.45
