@@ -1,0 +1,152 @@
+ 15.20 La'            -> Hvad er det?
+ 15.55 mig            -> L'amå
+ 16.00 være           -> Læmmen
+ 16.20 alen'          -> Vel
+ 16.90 for            -> Læfømme
+ 17.20 mig            -> For Marceline
+ 17.40 selv           -> Selin nu
+ 17.65 lige           -> Lid nu for
+ 17.85 nu             -> Nå fokker
+ 18.00 Fuck           -> Nu fokk fæs
+ 18.25 falske         -> Fak fast men
+ 18.55 mennesker,     -> Men skaffes
+ 19.05 fuck           -> Skal fåt penge
+ 19.35 penge          -> Jeg pengen nu.
+ 19.60 lige           -> Hængde nuj.
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (18 tokens for 0.73 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+ 19.80 nu             -> I nu, I nu, I nu, I nu, I nu, I nu,
+ 20.25 Ingenting,     -> Fy eng.
+ 21.00 at             -> Ting at fortælle
+ 21.25 fortæl'        -> Fortæl i noget
+ 21.55 lige           -> Selin nu
+ 21.75 nu             -> Linnu om dit
+ 21.95 Om             -> Nu om de fælde
+ 22.10 de             -> Om de fels gælst
+ 22.35 falske         -> og de fels gemens
+ 22.75 mennesker,     -> Jeg har ikke
+ 22.95 jeg            -> Hvad er det?
+ 23.10 har            -> Hvad sker jeg hakker med?
+ 23.30 gennemskuet    -> Hakkims
+ 24.10 Vi'            -> Hvad er det?
+ 24.40 alen',         -> Vælger mig
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (18 tokens for 0.73 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+ 24.90 og             -> Læn dig, at du har en lærning, og det er en l
+ 25.05 vi             -> Læg nå vi var
+ 25.25 ved            -> Når vi vører, kød
+ 25.45 det            -> I vil det godt
+ 25.60 godt           -> Dere kår
+ 26.00 Sent           -> Hva, se
+ 26.40 i              -> Sende sig
+ 26.60 seng           -> 100 i 100
+ 26.90 og             -> Hvis en godt
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (18 tokens for 0.73 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+ 27.15 tidligt        -> Hvad er det, der er det, der er det, der er det, der
+ 27.65 op             -> - Det er lige alt.
+ 28.25 Vi'            -> Vi har været med på denne gangen.
+ 28.60 alen',         -> Violiner
+ 29.00 og             -> Hjelina vivand
+ 29.20 vi             -> Jeg vil være vildt.
+ 29.35 ved            -> Når vi vodret kål
+ 29.50 det            -> Vi vil rikår
+ 29.75 godt           -> Løder det godt
+ 30.10 Sent           -> Se
+ 30.45 i              -> 100 de sæt
+ 30.65 seng           -> 100 de 100
+ 30.95 og             -> Dissengate
+ 31.20 tidligt        -> Tænger til
+ 31.75 op             -> Kulia.
+ 32.45 Være           -> Vel
+ 32.70 alen'          -> Vældig
+ 33.30 for            -> for myself
+ 33.45 mig            -> For my cellene
+ 33.60 selv           -> Vassalino
+ 33.85 lige           -> Selin ofan
+ 34.05 nu             -> He no f**k
+ 34.15 Fuck           -> Nu fok frak
+ 34.45 falske         -> Fyreste, du med
+ 34.72 mennesker,     -> Halske mennesker
+ 35.20 fuck           -> Skav kogping
+ 35.48 penge          -> Tak pengene
+ 35.75 lige           -> Pengdene
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (18 tokens for 0.73 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+ 35.95 nu             -> Ninninninninninninninninninninninninninninninninninn
+ 36.45 Ingenting,     -> En
+ 37.20 at             -> Tinger for tinger
+ 37.45 fortæl'        -> Jeg ved at se linde
+ 37.75 lige           -> Selin nu
+ 37.95 nu             -> Lige nu, om de
+ 38.15 Om             -> Nu, om de fælde.
+ 38.30 de             -> Jeg er derfæs
+ 38.55 falske         -> og de falds gemælt
+ 38.95 mennesker,     -> Menneske menneske jeg
+ 39.20 jeg            -> Jeg har ikke
+ 39.35 har            -> Jeg gæm
+ 39.50 gennemskuet    -> Hakems
+ 40.35 Vi'            -> Jeg har på sig.
+ 40.65 alen',         -> Ville løsninger
+ 41.15 og             -> Jeg lige nu videre
+ 41.30 vi             -> Læna videre
+ 41.50 ved            -> N-a vivere
+ 41.70 det            -> Vi dørre kard
+ 41.85 godt           -> Terekaart
+ 42.25 Sent           -> God see
+ 42.65 i              -> Send this
+ 42.85 seng           -> 100 de 100
+ 43.15 og             -> Dysen at
+ 43.40 tidligt        -> Zang og til
+ 43.90 op             -> og søndrijam
+ 44.50 Vi'            -> Vi har været med på en gang.
+ 44.85 alen',         -> Vi er lignende
+ 45.25 og             -> Jeg linde af i vød
+ 45.45 vi             -> Læna vi var
+ 45.60 ved            -> Hj.
+ 45.75 det            -> I verdener det.
+ 46.00 godt           -> Hırcad
+ 46.35 Sent           -> Så
+ 46.70 i              -> Sende
+ 46.90 seng           -> Indisæt
+ 47.20 og             -> Giss en gade
+ 47.45 tidligt        -> 10.5.
+ 48.00 op             -> Du ind i og
+ 48.30 Sent           -> Jeg ser det her.
+ 48.60 i              -> Sin is det
+ 48.75 seng           -> Sim, de sæt
+ 49.00 og             -> Vinde i seng af
+ 49.35 vi             -> Tenger vi to de sæt
+ 49.50 står           -> Hvis du tog til
+ 49.70 tidligt        -> Det er til det.
+ 50.15 op             -> Læon
+ 51.40 Tidligt        -> Så nu er det her.
+ 51.95 op             -> - Det er det her.
+ 52.40 Sent           -> Det er det.
+ 52.70 i              -> Tindes
+ 52.85 seng           -> Tine sang
+ 53.10 og             -> Hinde i sæn a bilsom
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (18 tokens for 0.73 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+ 53.45 vi             -> Hvis du ikke har det, at du ikke har det, at du ikke har det
+ 53.60 står           -> Nabi tog til
+ 53.80 tidligt        -> Tak til lige
+ 54.25 op             -> Lige om
+ 55.45 Tidligt        -> Det er ikke så meget.
+ 56.00 op             -> Zulia
+ 57.00 Min            -> Mivå
+ 57.30 bror,          -> Mim boja
+ 57.65 jeg            -> Hvor yandet.
+ 57.90 ved,           -> Hvad med han?
+ 58.20 når            -> Hvad er der nørk?
+ 58.40 nok            -> Nån doga nære
+ 58.60 er             -> Nog at nå
+ 58.78 nok            -> Når den nager.
+ 59.00 (nok)          -> Nå
+ 61.10 Alt            -> Hvad er det?
+ 61.35 i              -> Held i mig
+ 61.50 verden         -> Alibad
+ 62.40 føles          -> Ven og så
+ 62.70 tomt           -> Bæn og stær
+ 62.98 (tomt)         -> Står
+ 65.15 Ingen          -> Hvad er det?
+ 65.60 herud'         -> Heng og
+ 66.00 fylder         -> Lå du fyrt
+ 66.35 din            -> Fyra dig.
+ 66.50 lom'           -> Vylar i
+ 66.90 (lom')         -> Det er ikke noget.

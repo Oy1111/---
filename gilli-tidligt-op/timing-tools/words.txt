@@ -1,0 +1,23 @@
+{focus}La' 15.20|mig 15.55|være 16.00|*alen' 16.30|/|for 17.00|mig 17.28|selv 17.40|lige 17.65|nu 17.85
+{burn}Fuck 18.05|*falske 18.32|*mennesker, 18.55|/|fuck 19.12|*penge 19.35|lige 19.60|nu 19.80
+{chat}*Ingenting, 20.25|at 21.08|fortæl' 21.25|lige 21.55|nu 21.75
+{shatter}Om 22.00|de 22.10|*falske 22.42|*mennesker, 22.75|/|jeg 22.95|har 23.10|*gennemskuet 23.30
+{echo}Vi' 24.18|*alen', 24.40|og 24.90|vi 25.05|ved 25.25|det 25.45|godt 25.60
+{clock}Sent 26.08|i 26.40|*seng 26.60|/|og 26.90|*tidligt 27.15|*op 27.65
+{echo}Vi' 28.25|*alen', 28.60|og 29.00|vi 29.20|ved 29.35|det 29.50|godt 29.75
+{clock}Sent 30.10|i 30.45|*seng 30.65|/|og 30.95|*tidligt 31.20|*op 31.75
+{focus}Være 32.45|*alen' 32.70|/|for 33.30|mig 33.50|selv 33.60|lige 33.85|nu 34.05
+{burn}Fuck 34.20|*falske 34.52|*mennesker, 34.80|/|fuck 35.20|*penge 35.48|lige 35.75|nu 35.95
+{chat}*Ingenting, 36.45|at 37.20|fortæl' 37.45|lige 37.75|nu 37.95
+{shatter}Om 38.20|de 38.30|*falske 38.62|*mennesker, 38.95|/|jeg 39.20|har 39.35|*gennemskuet 39.50
+{echo}Vi' 40.43|*alen', 40.65|og 41.15|vi 41.30|ved 41.50|det 41.70|godt 41.85
+{clock}Sent 42.33|i 42.65|*seng 42.85|/|og 43.15|*tidligt 43.40|*op 43.90
+{echo}Vi' 44.50|*alen', 44.85|og 45.25|vi 45.45|ved 45.60|det 45.75|godt 46.00
+{clock}Sent 46.35|i 46.70|*seng 46.90|/|og 47.20|*tidligt 47.45|*op 48.00
+{sun}Sent 48.30|i 48.60|seng 48.75|og 49.00|/|vi 49.35|står 49.50|*tidligt 49.70|*op 50.15
+{wow}*Tidligt 51.40|*op 51.95
+{sun}Sent 52.40|i 52.70|seng 52.85|og 53.10|/|vi 53.45|står 53.60|*tidligt 53.80|*op 54.25
+{wow}*Tidligt 55.45|*op 56.00
+{bror}Min 57.00|*bror, 57.30|jeg 57.65|ved, 57.90|/|når 58.20|*nok 58.40|er 58.60|*nok 58.78|(nok) 59.00
+{empty}Alt 61.28|i 61.45|*verden 61.6|/|føles 62.40|*tomt 62.70|(tomt) 62.98
+{sand}Ingen 65.3|herud' 65.60|fylder 66.08|din 66.35|*lom' 66.50|(lom') 66.90
