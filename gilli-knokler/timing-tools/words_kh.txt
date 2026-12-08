@@ -1,0 +1,25 @@
+# tider i klip-tid med start 22,5 s (gen.py omregner til start 25,0 s)
+Sorte 5.85 | *penge 6.1 | / | fuck 6.5 | *SU 6.85
+{smoke}Gjort 7.6 | det 7.8 | *længe 8.05 | / | det' 8.55 | *glemt 8.8 | nu 9.0
+{glitch}Fuck 9.3 | *industrien 9.6 | / | at 10.25 | være 10.4 | *kendt 10.6 | nu 10.85
+Gør 11.15 | det 11.35 | til 11.5 | *gaden 11.75 | / | og 12.25 | *ghetto 12.45
+{route}Stadig 12.9 | *gadeplan 13.35 | / | hvorfor 13.85 | sku' 14.05 | jeg 14.15 | være 14.3 | *andet? 14.5
+{glitch}Og 14.8 | det 14.95 | vil 15.1 | jeg 15.25 | være 15.35 | / | til 15.5 | den 15.6 | dag 15.75 | jeg 15.9 | bli'r 16.0 | *knaldet 16.2
+{echo}De 16.6 | andre 16.7 | de 16.95 | sælger 17.1 | deres 17.3 | *sjæl 17.5 | / | de' 17.8 | *forbandet 17.95
+{magic}Det' 18.45 | derfor 18.55 | jeg 18.8 | kun 18.9 | holder 19.1 | mig 19.35 | / | til 19.5 | min 19.6 | *sandhed 19.8
+{shatter}*Skud 20.2 | *episoder 20.5 | / | skud 21.15 | på 21.45 | din' 21.6 | *ruder 21.8
+Mennesker 22.1 | har 22.3 | *glemt 22.55 | / | at 22.85 | det' 22.95 | *Gud 23.1 | vi 23.5 | betror 23.65
+{candle}Imens 24.0 | I 24.15 | forventer 24.3 | / | at 24.65 | *kugler 24.8 | flår 25.15 | hoveder 25.3
+{reach}Så 25.75 | venter 25.85 | jeg 26.0 | *spændt 26.1 | / | på 26.35 | din' 26.45 | gutter 26.6 | *forstod 26.85 | mig 27.15
+De 27.55 | *ældre 27.7 | fortæller 27.9 | de 28.15 | *yngre 28.35
+Om 28.75 | de 28.95 | ska' 29.05 | *sælg' 29.25 | eller 29.55 | *plyndre 29.85
+Sedler 30.2 | der' 30.45 | *gemt 30.6 | / | i 30.75 | min' 30.85 | *hynder 31.0
+{echo}Tænk 31.4 | dig 31.65 | om 31.8 | / | før 32.05 | du 32.2 | *begynder 32.4
+{echo}(Tænk 32.8 | dig 33.05 | om 33.2 | / | før 33.45 | du 33.6 | *begynder) 33.8
+{stuck}Selvom 34.15 | de 34.45 | vil 34.6 | *stop' 34.8 | mig 35.1 | / | får 35.45 | de 35.6 | *aldrig 35.85 | lov 36.25 | til– 36.55
+{strike}At 37.3 | se 37.65 | mig 37.85 | som 38.05 | *offer 38.5
+{punch}*Knokler 39.05 | / | jeg 39.6 | går 39.8 | *hårdt 40.05 | ind 40.45
+Tænker 41.05 | på 41.35 | min' 41.5 | *sedler 41.75 | / | vil 42.85 | lave 43.25 | *penge 43.55 | på 43.8 | alting 44.05
+Jeg 44.4 | vil 44.75 | kun 45.05 | ha' 45.45 | *brødre 45.85 | / | fuck 46.45 | at 47.05 | ha' 47.15 | en 47.25 | *falsk 47.4 | ven 47.75
+{chat}Og 48.35 | jeg 48.45 | ser 48.6 | de 49.1 | *snakker 49.3 | / | siger 50.4 | mig 50.65 | *ingenting 50.95
+{punch}For 51.6 | vi 51.85 | *knokler 52.0 | hårdt 52.75 | / | trykker 53.35 | *sedler 53.7 | her 54.05 | omkring 54.45
