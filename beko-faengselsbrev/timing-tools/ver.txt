@@ -1,0 +1,52 @@
+ 11.40 *indsat          -> Der om men ens
+ 13.10 *sort            -> Og du så
+ 13.90 *mor             -> Det er små
+ 14.75 *Telefon         -> Du lager dig
+ 15.50 *flytilstand     -> Der fung flit
+ 17.75 *uden            -> Halt og en højt
+ 18.10 *ham             -> Horm
+ 18.75 *bordet          -> The boom
+ 20.45 *øje             -> Emoçom
+ 22.10 *tom'            -> Se det tåg
+ 22.40 *rum             -> Det er charm og gul
+ 25.15 *løgn@shatter    -> Løn
+ 26.00 *hjerter         -> Vos stjer
+ 27.15 *tom@hollow      -> Luchong
+ 28.60 *bror            -> Hvad er det, at du har været for at vide at du har været
+ 29.50 *ude             -> Hvor er og
+ 30.75 *jeg             -> Hvad der?
+ 31.00 *har             -> Hvad, y'all høres, høres, høres,
+ 31.25 *dig             -> Jeg har hørt om
+ 32.70 *solen           -> Med så
+ 35.15 *fire            -> Det vil os
+ 35.40 *somre           -> Jeg har stå
+ 36.80 *søster          -> Ten så
+ 37.75 *ældre@grow      -> D'avvener l'trop
+ 39.75 *Abi@chat        -> Hvad så op?
+ 40.15 *henn'?"@chat    -> Og bien
+ 41.20 *lover           -> Jeg lukker jeg.
+ 42.30 *kæmper          -> Hakem bon
+ 44.75 *ind'            -> Hold the end
+ 46.00 *lille           -> En gig for lidt
+ 46.45 *barn            -> Fjellig det pang
+ 47.35 *voksen          -> Tel'en bakser
+ 47.70 *mand            -> Box'er men
+ 49.00 *stramt@tight    -> Det er stål
+ 49.90 *mil             -> En middag
+ 50.60 *sammen          -> Risk os kals
+ 51.60 *satser          -> Pål mysat
+ 51.90 *alt             -> Mås et så.
+ 53.15 *varmen@warm     -> Men i vang
+ 54.35 *står            -> Jeg står
+ 54.70 *her             -> Jeg står
+ 55.70 *livet           -> Fåk om du dig
+ 56.50 *start@rewind    -> GUSTOZE
+ 56.75 *forfra@rewind   -> Start for
+ 57.60 *kød             -> Og du mig kunne
+ 58.15 *blod            -> Køp
+ 58.90 *knogler         -> Hvad med knå?
+ 60.20 *døden           -> Tredje at du har været med dig
+ 61.05 *døden           -> Hvad med det?
+ 61.60 *skiller@shatter -> Du er den skil og
+ 61.95 *os              -> Skalosa
+ 62.10 *ad              -> Låsang

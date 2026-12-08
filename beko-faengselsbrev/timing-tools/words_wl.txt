@@ -1,0 +1,17 @@
+# ordtider i LYDTID (sek). * = nøgleord, @stil = ordets egen stil, / = ny bid
+{bars}Jaer 10.6 | fættermand 10.85 | er 11.25 | *indsat 11.4
+{dim}Hold 12.5 | dig 12.75 | *sort 13.1 | / | stress 13.4 | *mor 13.9
+{fly}*Telefon 14.75 | *flytilstand 15.5 | / | hårdt 16.95 | *uden 17.75 | *ham 18.1
+{tear}Ved 18.3 | *bordet 18.75 | / | blikket 19.2 | i 19.55 | din' 19.75 | mors 20.2 | *øje 20.45
+{echo}Kan 21.1 | se 21.3 | det' 21.5 | *tom' 22.1 | *rum 22.4 | / | hun 23.6 | føler 23.85 | livet 24.3 | er 24.5 | en 24.6 | *løgn@shatter 25.15
+{heart}Vores 25.7 | *hjerter 26.0 | er 26.35 | blevet 26.6 | *tom@hollow 27.15
+{gold}Min 28.1 | *bror 28.6 | / | når 29.2 | du 29.35 | *ude 29.5 | / | ved 29.9 | du 30.1 | at 30.75 | *jeg 31.0 | *har 31.2 | *dig 31.45
+{sun}Men 32.1 | *solen 32.7 | skinner 33.2 | ikk' 33.6 | / | de 33.9 | næste 34.4 | *fire 35.2 | *somre 35.5
+{gold}Din 36.65 | *søster 36.95 | er 37.3 | blevet 37.45 | *ældre@grow 37.9 | / | spørg 39.3 | mor 39.5 | "Hvor 39.75 | *Abi@chat 40.0 | *henn'?"@chat 40.3
+{fist}Jeg 41.0 | *lover 41.2 | dig 41.5 | / | jeg 41.8 | *kæmper 42.4
+{smoke}Prøver 43.0 | hold' 44.45 | det 44.7 | *ind' 44.95
+{shadow}Han 45.45 | gik 45.65 | fra 46.15 | *lille 46.45 | *barn 46.8 | / | til 47.3 | en 47.45 | *voksen 47.6 | *mand 47.95 | / | ville 48.15 | ikk' 48.35 | ha' 48.55 | det 48.75 | *stramt@tight 49.1
+{gold}En 49.85 | *mil 50.05 | sku' 50.3 | / | skrab' 50.5 | *sammen 50.75 | / | brormand 51.1 | *satser 51.8 | *alt 52.1 | / | for 52.25 | komm' 52.55 | ind 52.95 | i 53.15 | *varmen@warm 53.3
+{glitch}Jeg 54.25 | *står 54.5 | *her 54.85 | / | fuck 55.25 | om 55.5 | *livet 55.75 | / | det 56.1 | ikk' 56.3 | en 56.5 | *start@rewind 56.72 | *forfra@rewind 57.0
+{blood}Du 57.6 | mit 57.9 | *kød 58.08 | og 58.22 | *blod 58.35 | / | min' 58.95 | *knogler 59.15
+{crack}Til 60.1 | *døden 60.35 | / | kun 60.95 | *døden 61.15 | / | den 61.5 | *skiller@shatter 61.75 | *os 62.05 | *ad 62.25
