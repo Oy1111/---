@@ -18,69 +18,83 @@ const c=cv.getContext('2d');
 // punch (zoom per word), echo, stripes, shake, flash, grid (4 images), glint, rgb, spin
 const SH=[
  [0  ,'p_stepz',{t:'sepia',fx:.5,fy:.42,z:1.15,flash:1}],
- [2  ,'d_cash',{t:'gold',punch:1}],
+ [2  ,'y_penge_0',{t:'gold',fx:.35,fy:.45,z:1.05,punch:1,glint:[[.3,.42]]}],
  [5  ,'ktk',{t:'sepia',fx:.45,fy:.42,z:1.25}],
+ [7  ,'y_stak_2',{t:'gold',fx:.55,fy:.5,punch:1}],
  [8  ,'cash_allin',{t:'gold',fx:.55,fy:.55,punch:1,glint:[[.62,.45]]}],
  [11 ,'stepzbranco',{t:'sepia',fx:.5,fy:.32,z:1.25}],
  [13 ,'d_mom',{t:'window',punch:1}],
- [15 ,'d_envelope',{t:'gold',punch:1,flash:1}],
+ [15 ,'y_kuvert_5',{t:'gold',fx:.72,fy:.5,punch:1}],
+ [16 ,'d_envelope',{t:'gold',punch:1,flash:1}],
  [17 ,'p_branco',{t:'sepia',fx:.5,fy:.4,z:1.1}],
+ [18 ,'y_haandtryk_0',{t:'sepia',fx:.45,fy:.5,z:1}],
  [19 ,'amg',{t:'sepia',fx:.48,fy:.42,z:.75}],
  [21 ,'woodstock',{t:'sepia',fx:.6,fy:.45,z:.9}],
  [23 ,'d_dad',{t:'window',punch:2,shake:1}],
- [27 ,'d_phones',{t:'cold',punch:1}],
- [30 ,'benny_blod',{t:'cold',fx:.5,fy:.38,z:1.2}],
+ [25 ,'p_benny',{t:'sepia',fx:.6,fy:.38,z:1.3,eyes:.47,eh:300,punch:2}],
+ [27 ,'y_mund_2',{t:'cold',fx:.5,fy:.5,punch:1}],
+ [28 ,'y_crowd_0',{t:'cold',fx:.5,fy:.5}],
+ [30 ,'y_mund_3',{t:'cold',fx:.5,fy:.5,echo:1}],
  [32 ,'rolig',{t:'cold',fx:.5,fy:.4,z:1.2}],
- [37 ,'d_bubble',{t:'cold',echo:1,punch:2}],
- [40 ,'d_bubble',{t:'red',echo:1,punch:2,rgb:1,v:1}],
- [43 ,'d_crowd',{t:'cold'}],
- [46 ,'d_phones',{t:'blue',v:1}],
+ [36 ,'p_gilli_live',{t:'cold',fx:.47,fy:.3,z:1.7,eyes:.5,eh:300}],
+ [38 ,'d_bubble',{t:'cold',punch:2}],
+ [40 ,'y_mund_7',{t:'red',fx:.5,fy:.5,echo:1,punch:2,rgb:1}],
+ [43 ,'y_crowd_3',{t:'cold',fx:.5,fy:.5}],
+ [46 ,'d_phones',{t:'blue'}],
  [48 ,'gilli_kolde',{t:'cold',fx:.55,fy:.4,z:1.3,stripes:1}],
- [54 ,'d_bubble',{t:'red',punch:2,rgb:1,v:1,echo:1}],
- [57 ,'london',{t:'red',fx:.5,fy:.38,z:1.25,rgb:1}],
- [59 ,'moneymoves',{t:'red',fx:.45,fy:.4,z:1.25,rgb:1,punch:2}],
- [61 ,'p_mfm',{t:'red',fx:.5,fy:.45,rgb:1,punch:2,shake:1}],
- [63 ,'d_board',{t:'green',flash:1}],
- [64 ,'d_board',{t:'green',v:1,z:1.4,punch:1}],
- [65 ,'d_notif',{t:'gold'}],
- [66 ,'d_stack',{t:'gold',punch:1,glint:[[.5,.5]]}],
- [67 ,'d_shadows',{t:'sepia',echo:1}],
+ [52 ,'benny_blod',{t:'cold',fx:.5,fy:.38,z:1.25,mask:.6,mh:500}],
+ [54 ,'y_mund_0',{t:'red',fx:.5,fy:.5,punch:2,rgb:1}],
+ [56 ,'london',{t:'red',fx:.5,fy:.38,z:1.25,rgb:1}],
+ [58 ,'d_bubble',{t:'red',punch:2,rgb:1}],
+ [60 ,'moneymoves',{t:'red',fx:.45,fy:.4,z:1.25,rgb:1,punch:2}],
+ [62 ,'p_mfm',{t:'red',fx:.5,fy:.45,rgb:1,punch:2,shake:1}],
+ [63 ,'y_tavle_0',{t:'green',fx:.5,fy:.5,flash:1}],
+ [64 ,'d_board',{t:'green',z:1.2,punch:1}],
+ [65 ,'y_bank_1',{t:'gold',fx:.33,fy:.5,z:.95}],
+ [66 ,'y_taelle_5',{t:'gold',fx:.68,fy:.5,punch:1,glint:[[.5,.5]]}],
+ [67 ,'y_skygge_1',{t:'sepia',fx:.4,fy:.5,echo:1}],
+ [69 ,'d_shadows',{t:'sepia'}],
  [70 ,'cover',{t:'gold',flash:2,shake:2,rgb:1,fx:.5,fy:.55,z:1.05}],
  [72 ,'p_gilli',{t:'gold',fx:.5,fy:.42,flash:1}],
  [74 ,'p_benny',{t:'gold',fx:.6,fy:.38,flash:1}],
  [75 ,'grid',{t:'gold',flash:1,shake:1}],
- [76 ,'d_bali',{t:'split'}],
- [79 ,'d_panama',{t:'blue',punch:1}],
- [80 ,'gilli_105',{t:'gold',fx:.5,fy:.5,z:.8}],
- [82 ,'d_minibar',{t:'gold',glint:[[.45,.5]]}],
- [83 ,'d_rolex',{t:'gold',glint:[[.4,.4],[.6,.55]],punch:1}],
- [84 ,'d_rolex',{t:'gold',v:1,z:1.5,glint:[[.55,.45]]}],
- [85 ,'d_cash',{t:'gold',punch:2,shake:1}],
- // HOOK
+ [76 ,'y_bali_1',{t:'split',fx:.5,fy:.72,z:1.15}],
+ [79 ,'y_panama_6',{t:'blue',fx:.5,fy:.5,punch:1}],
+ [80 ,'y_suite_5',{t:'gold',fx:.6,fy:.45}],
+ [82 ,'y_minibar_5',{t:'gold',fx:.5,fy:.5,glint:[[.45,.5]]}],
+ [83 ,'y_rolex_4',{t:'gold',fx:.45,fy:.5,z:1.2,glint:[[.45,.45]],punch:1}],
+ [84 ,'y_rolex2_1',{t:'gold',fx:.45,fy:.66,z:1.5,glint:[[.5,.55]],punch:1}],
+ [85 ,'y_penge_2',{t:'gold',fx:.5,fy:.5,z:.62,punch:2,shake:1}],
  [87 ,'op_skyline',{t:'gold',fx:.45,fy:.5,z:1.05,flash:3,shake:2,rgb:1,rays:1}],
- [90 ,'d_tower',{t:'gold',rays:1}],
+ [89 ,'y_skyscraper_4',{t:'gold',fx:.5,fy:.5,rays:1,flash:1}],
+ [90 ,'y_tag_2',{t:'gold',fx:.5,fy:.5}],
  [92 ,'cover',{t:'gold',fx:.5,fy:.55,z:1.35,zout:1,flash:1}],
  [93 ,'tillid',{t:'gold',fx:.5,fy:.45,z:.9}],
  [95 ,'orange',{t:'gold',fx:.5,fy:.5,z:.9,flash:1}],
  [96 ,'p_mfm',{t:'gold',fx:.5,fy:.45}],
- [97 ,'d_chess',{t:'gold',punch:1}],
- [98 ,'d_car',{t:'red'}],
- [101,'napoli',{t:'red',fx:.48,fy:.38,z:1.1}],
- [102,'d_barrier',{t:'red',shake:1,flash:1}],
+ [97 ,'y_skak_0',{t:'gold',fx:.55,fy:.5,punch:1}],
+ [98 ,'y_lambo_1',{t:'red',fx:.5,fy:.5}],
+ [101,'y_bil_2',{t:'red',fx:.5,fy:.5,z:1.1}],
+ [102,'y_graense_5',{t:'red',fx:.5,fy:.5}],
+ [103,'y_graense_4',{t:'red',fx:.35,fy:.5,shake:1,flash:1}],
  [104,'p_gilli_live',{t:'gold',fx:.45,fy:.4,z:1.1,rays:1}],
- [107,'d_case',{t:'gold',glint:[[.5,.4]]}],
- [109,'d_stack',{t:'gold',v:1,punch:2}],
- [113,'d_crowd',{t:'bw',v:1}],
- [116,'gilli_tidligt',{t:'bw',fx:.55,fy:.4,z:1.25,flash:1}],
+ [107,'y_kuffert_2',{t:'gold',fx:.5,fy:.5,glint:[[.5,.4]]}],
+ [109,'y_stak_4',{t:'gold',fx:.5,fy:.5,punch:1}],
+ [111,'y_penge_0',{t:'gold',fx:.35,fy:.45,z:1.05,blend:{img:'p_gilli',mode:'multiply',a:.75,fx:.5,fy:.42,z:.9},punch:2}],
+ [113,'y_crowd_2',{t:'bw',fx:.5,fy:.5}],
+ [116,'gilli_tidligt',{t:'bw',fx:.55,fy:.4,z:1.2,flash:1}],
  [118,'getmoney',{t:'bw',fx:.55,fy:.36,z:1.05,punch:1}],
  [122,'p_benny',{t:'bw',fx:.6,fy:.38,echo:1}],
  [125,'benny_spark',{t:'bw',fx:.5,fy:.45,z:1.1,flash:1}],
  [127,'ferrari',{t:'bw',fx:.42,fy:.45,z:.85,punch:1}],
+ [129,'ibiza',{t:'bw',fx:.55,fy:.45,z:.9,punch:1}],
  [131,'pogba',{t:'gold',fx:.5,fy:.45,z:.9}],
  [134,'gilli_hasta',{t:'gold',fx:.5,fy:.55,z:.85,flash:1}],
  [136,'apmoller',{t:'gold',fx:.5,fy:.4,z:1.1,punch:1}],
+ [138,'y_kaede_7',{t:'gold',fx:.38,fy:.3,z:1.35,glint:[[.4,.4]]}],
  [140,'p_gilli_live',{t:'gold',fx:.45,fy:.4,z:1.25,rays:1,flash:1}],
- [144,'d_chain',{t:'gold',glint:[[.5,.5],[.35,.4]]}],
+ [142,'y_crowd_0',{t:'bw',fx:.5,fy:.5}],
+ [144,'y_tag_6',{t:'gold',fx:.5,fy:.5,rays:1}],
  [146,'grid',{t:'gold',flash:1}],
  [53.75,'outro',{t:'gold'}],
 ];
@@ -95,7 +109,7 @@ async function load(){
   // resolve shot times
   SH.forEach(s=>{ if(Number.isInteger(s[0]) && s[0]<WORDS.length && s[1]!=='outro') s.t0=Math.max(0,WORDS[s[0]][1]-0.05); else s.t0=s[0]; });
   SH[0].t0=0;
-  const names=new Set(); SH.forEach(s=>{ if(s[1]==='grid') GRID.forEach(g=>names.add(g)); else if(s[1]!=='outro' && !s[1].startsWith('d_')) names.add(s[1]); }); names.add('cover');
+  const names=new Set(); SH.forEach(s=>{ if(s[1]==='grid') GRID.forEach(g=>names.add(g)); else if(s[1]!=='outro' && !s[1].startsWith('d_')) names.add(s[1]); }); names.add('cover'); SH.forEach(s=>{ if(s[2].blend) names.add(s[2].blend.img); });
   await Promise.all([...names].map(n=>new Promise(r=>{const i=new Image(); i.onload=()=>{IM[n]=i;r()}; i.onerror=()=>{console.log('missing',n);r()}; i.src='i/'+n+'.jpg';})));
   for(const n in IM) GR[n]=gray(IM[n]);
   await document.fonts.load('200px A'); await document.fonts.load('italic 80px P');
@@ -103,9 +117,14 @@ async function load(){
 }
 // grayscale + contrast curve
 function gray(img){
-  const w=Math.min(img.width,1400), h=Math.round(img.height*w/img.width);
+  // detect black letterbox bars
+  const tc=document.createElement('canvas'); tc.width=img.width; tc.height=img.height; const tx=tc.getContext('2d'); tx.drawImage(img,0,0);
+  const td=tx.getImageData(0,0,img.width,img.height).data; const rowMean=y=>{let s=0;for(let x=0;x<img.width;x+=4){const i=(y*img.width+x)*4;s+=td[i]+td[i+1]+td[i+2];}return s/(img.width/4)/3;};
+  let top=0,bot=img.height-1; while(top<img.height*.3&&rowMean(top)<14)top++; while(bot>img.height*.7&&rowMean(bot)<14)bot--;
+  const sh=bot-top+1;
+  const w=Math.min(img.width,1400), h=Math.round(sh*w/img.width);
   const o=document.createElement('canvas'); o.width=w; o.height=h; const x=o.getContext('2d');
-  x.drawImage(img,0,0,w,h); const d=x.getImageData(0,0,w,h), p=d.data;
+  x.drawImage(img,0,top,img.width,sh,0,0,w,h); const d=x.getImageData(0,0,w,h), p=d.data;
   // auto-levels
   const hist=new Uint32Array(256); for(let i=0;i<p.length;i+=4){const l=(p[i]*.3+p[i+1]*.59+p[i+2]*.11)|0; hist[l]++;}
   let tot=w*h, lo=0, hi=255, acc=0; for(;lo<255;lo++){acc+=hist[lo]; if(acc>tot*.01)break;} acc=0; for(;hi>0;hi--){acc+=hist[hi]; if(acc>tot*.01)break;}
@@ -193,7 +212,12 @@ function renderAt(t){
     if(S[1].startsWith('d_')){ const push=(o.z||1)*(1+0.07*(lt/dur))*pz; c.save(); c.translate(540+ox,1000+oy); c.scale(push,push); c.translate(-540,-1000);
         const n=wi.filter(k=>WORDS[k][1]<=t).length; OBJ[S[1]](c,lt,t,n); c.restore(); }
     else drawImg(S[1],o,t,lt,dur,ex);
+    if(o.blend){ const b=o.blend; c.save(); c.globalCompositeOperation=b.mode||'multiply'; c.globalAlpha=b.a??.85; drawImg(b.img,b,t,lt,dur,{pz:pz*(b.pz||1),ox:-ox*.5,oy:-oy*.5}); c.restore(); }
   }
+  if(o.eyes!=null){ const y=o.eyes*H, h=o.eh||260; c.save(); c.fillStyle='#000';
+    let g=c.createLinearGradient(0,y-h/2-60,0,y-h/2); g.addColorStop(0,'#000'); g.addColorStop(1,'rgba(0,0,0,0)'); c.fillStyle='#000'; c.fillRect(0,0,W,y-h/2-60); c.fillStyle=g; c.fillRect(0,y-h/2-60,W,60);
+    g=c.createLinearGradient(0,y+h/2,0,y+h/2+60); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'#000'); c.fillStyle=g; c.fillRect(0,y+h/2,W,60); c.fillStyle='#000'; c.fillRect(0,y+h/2+60,W,H); c.restore(); }
+  if(o.mask!=null){ const y=o.mask*H; c.save(); c.fillStyle='#050505'; c.shadowColor='#000'; c.shadowBlur=40; c.fillRect(-20,y,W+40,o.mh||420); c.restore(); }
   // tint
   if(o.t==='split'){ c.save(); c.globalCompositeOperation='color'; c.globalAlpha=.75; c.fillStyle='#f2b520'; c.fillRect(0,0,W/2,H); c.fillStyle='#3f7fe0'; c.fillRect(W/2,0,W/2,H); c.restore(); }
   else tint(o.t);
