@@ -1,7 +1,7 @@
 import { staticFile } from "remotion";
 // Gravure-filter: gråtone-illustration -> kobberstik-linjer i én blækfarve.
 // Lyse toner = tynde/ingen linjer, mørke = tykke linjer + krydsskravering.
-export const EngraveDefs: React.FC<{ id: string; ink: string; w?: number; h?: number }> = ({ id, ink, w = 1080, h = 1920 }) => {
+export const EngraveDefs: React.FC<{ id: string; ink: string; w?: number; h?: number; paper?: string }> = ({ id, ink, w = 1080, h = 1920, paper }) => {
   const c = hex(ink);
   return (
     <filter id={id} x={0} y={0} width={w} height={h} filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
@@ -20,7 +20,9 @@ export const EngraveDefs: React.FC<{ id: string; ink: string; w?: number; h?: nu
       </feComponentTransfer>
       <feBlend in="o1" in2="o2" mode="multiply" result="o" />
       <feColorMatrix in="o" type="matrix" values={`0 0 0 0 ${c[0]}  0 0 0 0 ${c[1]}  0 0 0 0 ${c[2]}  -1 0 0 0 1`} result="inked" />
-      <feComposite in="inked" in2="SourceAlpha" operator="in" />
+      {paper ? <feFlood floodColor={paper} result="pp" /> : null}
+      {paper ? <feComposite in="inked" in2="pp" operator="over" result="inked2" /> : null}
+      <feComposite in={paper ? "inked2" : "inked"} in2="SourceAlpha" operator="in" />
     </filter>
   );
 };

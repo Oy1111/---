@@ -5,18 +5,17 @@ import { LarryPhoto } from "./Larry";
 import { MiniNote, Coin, Phone, Hand, Shadow } from "./Props";
 
 export type Ctx = { t: number; lt: number; dur: number; W: (w: string, k?: number) => number; on: (w: string, d?: number, k?: number) => number; talk: number };
-export type SceneOut = { eng: React.ReactNode; over?: React.ReactNode };
+export type SceneOut = { bg?: React.ReactNode; eng: React.ReactNode; over?: React.ReactNode };
 
-const SKY = <rect x={-200} y={-200} width={1480} height={2200} fill="url(#sky)" />;
 const gold = "url(#goldFoil)";
 
 // ---------- VERS ----------
 const s16: (c: Ctx) => SceneOut = ({ t, lt, on, talk }) => {
   const lay = on("læg'", 0.6);
   return {
+    bg: <rect x={-200} y={-200} width={1480} height={2200} fill="#e9e9e9" />,
     eng: (
       <g>
-        {SKY}
         {/* stråleglorie bag portrættet */}
         {Array.from({ length: 36 }, (_, i) => (
           <path key={i} d={`M540 1180 L${540 + Math.cos((i / 36) * 6.283 + lt * 0.1) * 1400} ${1180 + Math.sin((i / 36) * 6.283 + lt * 0.1) * 1400} L${540 + Math.cos(((i + 0.5) / 36) * 6.283 + lt * 0.1) * 1400} ${1180 + Math.sin(((i + 0.5) / 36) * 6.283 + lt * 0.1) * 1400} Z`} fill="#cfcfcf" />
@@ -46,9 +45,9 @@ const sLean: (c: Ctx) => SceneOut = ({ t, lt, on, W }) => {
   const cnt = on("tæller", 0.1);
   const n = Math.floor(clamp((t - W("tæller")) / 1.2) * 16000);
   return {
+    bg: <rect x={-200} y={-200} width={1480} height={2200} fill="#e4e4e4" />,
     eng: (
       <g>
-        <rect x={-200} y={-200} width={1480} height={2200} fill="#e4e4e4" />
         {/* vindue med persienner */}
         <rect x={620} y={780} width={330} height={420} fill="#fff" stroke="#111" strokeWidth={6} />
         {Array.from({ length: 12 }, (_, i) => <rect key={i} x={620} y={790 + i * 34} width={330} height={14} fill="#9a9a9a" />)}
@@ -79,9 +78,9 @@ const sStudio: (c: Ctx) => SceneOut = ({ t, lt, on, W }) => {
   const lamp = on("studiet", 0.15);
   const spark = t - W("gejsten");
   return {
+    bg: <rect x={-200} y={-200} width={1480} height={2200} fill="#5a5a5a" />,
     eng: (
       <g>
-        <rect x={-200} y={-200} width={1480} height={2200} fill="#5a5a5a" />
         {/* akustikpaneler */}
         {Array.from({ length: 6 }, (_, i) => Array.from({ length: 4 }, (_, j) => (
           <path key={i + "_" + j} d={`M${80 + j * 240} ${760 + i * 170} l220 0 l0 150 l-220 0 Z`} fill={(i + j) % 2 ? "#4a4a4a" : "#6a6a6a"} />
@@ -118,9 +117,9 @@ const sBag: (c: Ctx) => SceneOut = ({ t, lt, on, W }) => {
   const stamp = on("ingen", 0.12);
   const fly = ease(on("rejsen", 0.8));
   return {
+    bg: <rect x={-200} y={-200} width={1480} height={2200} fill="#e9e9e9" />,
     eng: (
       <g>
-        {SKY}
         <rect x={0} y={1520} width={1080} height={300} fill="url(#floor)" />
         {/* fly */}
         <g transform={`translate(${lerp(-200, 1300, clamp((lt) / 2.4))} ${860 - lt * 30}) rotate(-8)`}>
@@ -162,9 +161,9 @@ const EUROC = ["#9a9a9a", "#c84040", "#3a6ad0", "#e08a30", "#3a9a5a", "#d8b040",
 const sEuros: (c: Ctx) => SceneOut = ({ t, lt, on, W }) => {
   const sm = on("smarties", 0.3);
   return {
+    bg: <rect x={-200} y={-200} width={1480} height={2200} fill="#e9e9e9" />,
     eng: (
       <g>
-        {SKY}
         {Array.from({ length: 7 }, (_, i) => {
           const a = ease(clamp((lt - i * 0.08) / 0.5));
           return <MiniNote key={i} x={540 + (i - 3) * 60} y={1250 - a * (i - 3) * 0} r={lerp(0, (i - 3) * 14, a)} s={1.25 * (1 - sm * 0.85)} tone={0.35 + i * 0.09} label={["5", "10", "20", "50", "100", "200", "500"][i]} />;
@@ -196,9 +195,9 @@ const sCarties: (c: Ctx) => SceneOut = ({ t, lt, on, W }) => {
   const glint = env(t, W("carties"), 0.05, 0.35) + env(t, W("carties", 1), 0.05, 0.35);
   const rise = easeOut(clamp(lt / 0.8));
   return {
+    bg: <rect x={-200} y={-200} width={1480} height={2200} fill="#cfcfcf" />,
     eng: (
       <g>
-        <rect x={-200} y={-200} width={1480} height={2200} fill="#cfcfcf" />
         {Array.from({ length: 20 }, (_, i) => <circle key={i} cx={540} cy={1200} r={80 + i * 40} fill="none" stroke="#aaa" strokeWidth={8} />)}
         {/* smykkeskrin i fløjl */}
         <path d="M120 1500 L960 1500 L1000 1820 L80 1820 Z" fill="#2a2a2a" stroke="#111" strokeWidth={6} />
@@ -235,9 +234,9 @@ const sCarties: (c: Ctx) => SceneOut = ({ t, lt, on, W }) => {
 const sYaris: (c: Ctx) => SceneOut = ({ t, lt, on, W }) => {
   const tre = W("tre");
   return {
+    bg: <rect x={-200} y={-200} width={1480} height={2200} fill="#e9e9e9" />,
     eng: (
       <g>
-        {SKY}
         {/* gade */}
         <rect x={0} y={1500} width={1080} height={340} fill="url(#floor)" />
         {Array.from({ length: 8 }, (_, i) => <rect key={i} x={((i * 200 - lt * 300) % 1600) - 200} y={1640} width={110} height={14} fill="#fff" />)}
@@ -271,9 +270,9 @@ const sPig: (c: Ctx) => SceneOut = ({ t, lt, on, W }) => {
   const tip = ease(on("tømmer", 0.5));
   const pour = t - W("sparegris");
   return {
+    bg: <rect x={-200} y={-200} width={1480} height={2200} fill="#e9e9e9" />,
     eng: (
       <g>
-        {SKY}
         <rect x={0} y={1560} width={1080} height={280} fill="url(#floor)" />
         <Shadow x={540} y={1600} rx={300} ry={36} />
         {/* mønter i bunke */}
@@ -298,9 +297,9 @@ const sPig: (c: Ctx) => SceneOut = ({ t, lt, on, W }) => {
 };
 
 const sParadise: (c: Ctx) => SceneOut = ({ t, lt }) => ({
-  eng: (
+  bg: <rect x={-200} y={-200} width={1480} height={2200} fill="#e2e2e2" />,
+    eng: (
     <g>
-      <rect x={-200} y={-200} width={1480} height={2200} fill="url(#sky)" />
       {Array.from({ length: 16 }, (_, i) => <circle key={i} cx={540} cy={1360} r={60 + i * 34} fill="none" stroke="#bbb" strokeWidth={10} opacity={0.7} />)}
       <circle cx={540} cy={1360} r={200} fill="#fff" stroke="#999" strokeWidth={4} />
       <rect x={0} y={1360} width={1080} height={480} fill="#8a8a8a" />
@@ -321,9 +320,9 @@ const sParadise: (c: Ctx) => SceneOut = ({ t, lt }) => ({
 const sShort: (c: Ctx) => SceneOut = ({ t, lt, on }) => {
   const run = clamp(lt / 1.6);
   return {
+    bg: <rect x={-200} y={-200} width={1480} height={2200} fill="#cfcfcf" />,
     eng: (
       <g>
-        <rect x={-200} y={-200} width={1480} height={2200} fill="#cfcfcf" />
         <g transform={`translate(540 1250) rotate(${on("short", 0.4) * 180})`}>
           <rect x={-200} y={-380} width={400} height={40} rx={10} fill="#2a2a2a" />
           <rect x={-200} y={340} width={400} height={40} rx={10} fill="#2a2a2a" />
@@ -340,9 +339,9 @@ const sShort: (c: Ctx) => SceneOut = ({ t, lt, on }) => {
 const sEar: (c: Ctx) => SceneOut = ({ t, lt, on }) => {
   const stick = on("stick", 0.1);
   return {
+    bg: <rect x={-200} y={-200} width={1480} height={2200} fill="#e0e0e0" />,
     eng: (
       <g>
-        <rect x={-200} y={-200} width={1480} height={2200} fill="#e0e0e0" />
         {/* stort øre (profil-close-up) */}
         <g transform="translate(330 1250) scale(1.6)">
           <path d="M-160 -300 L120 -300 L120 300 L-160 300 Z" fill="url(#skin)" />
@@ -370,9 +369,9 @@ const sDoor: (c: Ctx) => SceneOut = ({ t, lt, on, W }) => {
   const close = ease(on("lukker", 0.5));
   const her = ease(on("mærker", 0.6));
   return {
+    bg: <rect x={-200} y={-200} width={1480} height={2200} fill="#8a8a8a" />,
     eng: (
       <g>
-        <rect x={-200} y={-200} width={1480} height={2200} fill="#8a8a8a" />
         {/* hvælvingsdør som lukker */}
         <g transform={`translate(540 1250)`}>
           <circle r={440} fill="#3a3a3a" />
@@ -404,9 +403,9 @@ const sMoon: (c: Ctx) => SceneOut = ({ t, lt, on, W }) => {
   const pour = on("potten", 0.3);
   const mw = on("moonwalk", 0.3);
   return {
+    bg: <rect x={-200} y={-200} width={1480} height={2200} fill="#2e2e2e" />,
     eng: (
       <g>
-        <rect x={-200} y={-200} width={1480} height={2200} fill="url(#skyDark)" />
         {Array.from({ length: 40 }, (_, i) => <circle key={i} cx={rnd(i) * 1080} cy={660 + rnd(i + 7) * 700} r={3 + rnd(i + 2) * 4} fill="#fff" />)}
         {/* månen */}
         <g transform={`translate(540 ${lerp(1900, 1400, ease(mw))})`}>
@@ -446,9 +445,9 @@ const sMoon: (c: Ctx) => SceneOut = ({ t, lt, on, W }) => {
 const sBags: (c: Ctx) => SceneOut = ({ t, lt, W }) => {
   const drops = [W("cali"), W("packs"), W("kvali'"), W("bags")];
   return {
+    bg: <rect x={-200} y={-200} width={1480} height={2200} fill="#e9e9e9" />,
     eng: (
       <g>
-        {SKY}
         {Array.from({ length: 14 }, (_, i) => <circle key={"r" + i} cx={540} cy={1250} r={90 + i * 40} fill="none" stroke="#c4c4c4" strokeWidth={14} />)}
         <circle cx={540} cy={1250} r={150} fill="#fff" stroke="#888" strokeWidth={4} />
         <rect x={0} y={1250} width={1080} height={600} fill="#9a9a9a" />
@@ -487,9 +486,9 @@ const sBags: (c: Ctx) => SceneOut = ({ t, lt, W }) => {
 const sHands: (c: Ctx) => SceneOut = ({ t, lt }) => {
   const flip = Math.floor(lt * 7);
   return {
+    bg: <rect x={-200} y={-200} width={1480} height={2200} fill="#d4d4d4" />,
     eng: (
       <g>
-        <rect x={-200} y={-200} width={1480} height={2200} fill="#d4d4d4" />
         <rect x={0} y={1500} width={1080} height={340} fill="#6a6a6a" />
         {/* bunken */}
         {Array.from({ length: 14 }, (_, i) => <MiniNote key={i} x={540} y={1480 - i * 16} s={1.1} tone={0.6 + (i % 2) * 0.12} />)}
@@ -506,9 +505,9 @@ const sHands: (c: Ctx) => SceneOut = ({ t, lt }) => {
 const sProfile: (c: Ctx) => SceneOut = ({ t, lt, on, W, talk }) => {
   const flash = env(t, W("flash"), 0.03, 0.25);
   return {
+    bg: <rect x={-200} y={-200} width={1480} height={2200} fill={flash > 0.3 ? "#fff" : "#1a1a1a"} />,
     eng: (
       <g>
-        <rect x={-200} y={-200} width={1480} height={2200} fill={flash > 0.3 ? "#fff" : "#1a1a1a"} />
         <ellipse cx={700} cy={1100} rx={380} ry={500} fill="url(#glow)" opacity={0.35} />
         <LarryPhoto x={500} y={1080} s={1.15} t={t} />
         {/* kamera med blitz */}
@@ -531,9 +530,9 @@ const sProfile: (c: Ctx) => SceneOut = ({ t, lt, on, W, talk }) => {
 const sS63: (c: Ctx) => SceneOut = ({ t, lt, on, W }) => {
   const arrive = easeOut(clamp((t - W("s63") + 0.3) / 1.0));
   return {
+    bg: <rect x={-200} y={-200} width={1480} height={2200} fill="#e9e9e9" />,
     eng: (
       <g>
-        {SKY}
         {/* rød løber / indgang */}
         <rect x={0} y={1520} width={1080} height={320} fill="url(#floor)" />
         <rect x={720} y={820} width={260} height={700} fill="#5a5a5a" stroke="#111" strokeWidth={5} />
@@ -572,9 +571,9 @@ const sDayNight: (c: Ctx) => SceneOut = ({ t, lt, on, dur }) => {
   const n = ease(on("nat", 0.6));
   const rot = lerp(-35, 180, ease(clamp(lt / (dur * 0.6))));
   return {
+    bg: <rect x={-200} y={-200} width={1480} height={2200} fill={rot > 90 ? "#2e2e2e" : "#e9e9e9"} />,
     eng: (
       <g>
-        <rect x={-200} y={-200} width={1480} height={2200} fill={rot > 90 ? "url(#skyDark)" : "url(#sky)"} />
         <g transform={`translate(540 1900) rotate(${rot})`}>
           <g transform="translate(0 -760)">
             <circle r={110} fill="#fff" stroke="#999" strokeWidth={6} />
@@ -600,9 +599,9 @@ const sDayNight: (c: Ctx) => SceneOut = ({ t, lt, on, dur }) => {
 const sGoods: (c: Ctx) => SceneOut = ({ t, lt, on, W }) => {
   const tally = Math.floor(clamp((t - W("tæller")) / 1.2) * 12);
   return {
+    bg: <rect x={-200} y={-200} width={1480} height={2200} fill="#cfcfcf" />,
     eng: (
       <g>
-        <rect x={-200} y={-200} width={1480} height={2200} fill="#cfcfcf" />
         <rect x={0} y={1560} width={1080} height={280} fill="url(#floor)" />
         {/* kasser */}
         {[[300, 1420, 1], [560, 1460, 0], [800, 1410, 1], [430, 1220, 0], [690, 1240, 1]].map(([x, y, k], i) => {
@@ -631,9 +630,9 @@ const sGoods: (c: Ctx) => SceneOut = ({ t, lt, on, W }) => {
 const sSwitch: (c: Ctx) => SceneOut = ({ t, lt, on, W }) => {
   const sw = on("tænder", 0.08);
   return {
+    bg: <rect x={-200} y={-200} width={1480} height={2200} fill={sw > 0.5 ? "#f4f4f4" : "#2a2a2a"} />,
     eng: (
       <g>
-        <rect x={-200} y={-200} width={1480} height={2200} fill={sw > 0.5 ? "#f4f4f4" : "#2a2a2a"} />
         {sw > 0.5 && <circle cx={540} cy={980} r={420} fill="url(#glow)" />}
         {/* pære */}
         <path d="M540 640 L540 820" stroke="#111" strokeWidth={6} />
@@ -662,9 +661,9 @@ const sSwitch: (c: Ctx) => SceneOut = ({ t, lt, on, W }) => {
 const sPodcast: (c: Ctx) => SceneOut = ({ t, lt, on, talk }) => {
   const chill = ease(on("mertah", 0.6));
   return {
+    bg: <rect x={-200} y={-200} width={1480} height={2200} fill="#bdbdbd" />,
     eng: (
       <g>
-        <rect x={-200} y={-200} width={1480} height={2200} fill="#bdbdbd" />
         {/* to podcast-mikrofoner (snakkerne) */}
         {[-1, 1].map((d) => (
           <g key={d} transform={`translate(${540 + d * 340} 900) rotate(${d * -25 + Math.sin(lt * 9 + d) * (1 - chill) * 6})`} opacity={1 - chill * 0.6}>
@@ -684,9 +683,9 @@ const sTwoFace: (c: Ctx) => SceneOut = ({ t, lt }) => {
   const spin = lt * 3.2;
   const face = Math.cos(spin * Math.PI);
   return {
+    bg: <rect x={-200} y={-200} width={1480} height={2200} fill="#d8d8d8" />,
     eng: (
       <g>
-        <rect x={-200} y={-200} width={1480} height={2200} fill="#d8d8d8" />
         {Array.from({ length: 24 }, (_, i) => <path key={i} d={`M540 1250 L${540 + Math.cos(i * 0.2618) * 900} ${1250 + Math.sin(i * 0.2618) * 900}`} stroke="#bbb" strokeWidth={30} />)}
         <Shadow x={540} y={1700} rx={300 * Math.abs(face) + 80} ry={30} />
         <g transform={`translate(540 1250) scale(${Math.max(0.04, Math.abs(face))} 1)`}>
@@ -707,9 +706,9 @@ const sTwoFace: (c: Ctx) => SceneOut = ({ t, lt }) => {
 const sExpect: (c: Ctx) => SceneOut = ({ t, lt, on, talk }) => {
   const q = ease(on("dig", 0.5));
   return {
+    bg: <rect x={-200} y={-200} width={1480} height={2200} fill="#e9e9e9" />,
     eng: (
       <g>
-        {SKY}
         {Array.from({ length: 36 }, (_, i) => (<path key={i} d={`M540 1100 L${540 + Math.cos((i / 36) * 6.283 - lt * 0.1) * 1400} ${1100 + Math.sin((i / 36) * 6.283 - lt * 0.1) * 1400} L${540 + Math.cos(((i + 0.5) / 36) * 6.283 - lt * 0.1) * 1400} ${1100 + Math.sin(((i + 0.5) / 36) * 6.283 - lt * 0.1) * 1400} Z`} fill="#d6d6d6" />))}
         <clipPath id="ovalEx"><ellipse cx={540} cy={1200} rx={322} ry={392} /></clipPath>
         <g>

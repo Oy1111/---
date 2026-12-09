@@ -13,7 +13,7 @@ Svar på dansk. Motor og regler fra `lyric-video-ultimate` (fuldskærm, ord-sync
 - **FULDSKÆRM:** scenen fylder hele billedet; teksten ligger øverst på et svagt papir-dis. Seddel-detaljer KUN i kanterne: rødt serienummer `LR 0000123` (tæller op for hvert sunget ord), "16" i hjørnet, mikrotekst-linje, guilloche-bånd forneden, tynd holografisk folie-strimmel i højre kant.
 - **PALET:** én blækfarve pr. linje som sedler i forskellige værdier (blå #1d3566, rød #8f1d2c, blå #1c4f9c, orange #a8501a, grøn #20653f, violet #5b2a7c, brun #6b4a1c, grå #2f2f2f) på let tonet papir (#ece6d4 …). Guldfolie (#fff4cf → #e6b85a → #b9822c) til nøgleord og gnister; rødt stempel (#c4202c) til "AFVIST"/overstregning.
 - **TYPOGRAFI:** Cinzel 800 versaler i blæk (hvid kant), Cormorant Garamond 600 italic småord, nøgleord i Cinzel Decorative 900 med guld-gradient + blækkontur + skygge. Usungne ord 16 % alpha.
-- **KAMERA/OVERGANG:** push-in pr. scene, punch på nøgleord, beat-puls; ved linjeskift trækkes den gamle scene op og af som den øverste seddel fra en bunke (med skygge-kant).
+- **KAMERA/OVERGANG:** 3D-lag (papir+guilloche bagest, motiv, guld forrest, sedler/mønter der drejer i forgrunden) og et kamera der drejer; overgange: dyk ind i et objekt (tasken, sprækken, linsen, pæren), seddel-flip, side-curl, tælle-strimler, guld-segl med 16, dolly. Se `lyric-video-ultimate/templates/dybde-3d/`.
 - **WOW:** UV-lys – papiret bliver mørkt violet, fluorescerende fibre lyser, blækket gløder magenta, teksten limegrøn.
 
 ## Ord → hændelse (Larry - 16)

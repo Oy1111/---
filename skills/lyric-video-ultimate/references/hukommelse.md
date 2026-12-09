@@ -7,16 +7,19 @@ Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen 
 - Vil have, at du bare kører hele vejen (storyboard → scener → render → levering) uden at spørge om godkendelse undervejs.
 - Skriver ofte via diktering/hurtigt: "Continental", "Co", "Continue" = **fortsæt**. Afbryder du en lang kommando, så tjek om den stadig kører, før du starter den igen.
 - Vil have, at hukommelsen opdateres og skillet bliver bedre efter HVER video (regel fra 2026-12-09).
+- **2,5D/3D + vilde overgange altid:** dybdelag i 3D-rum, kamera der drejer, forgrunds-ting der roterer i 3D, og mange forskellige overgange – især at dykke IND i et objekt (tasken) til næste scene (rettelse på Larry - 16 v2). Kode: `templates/dybde-3d/`.
 - **FULDSKÆRM altid:** scenen skal fylde hele billedet som i R8 – aldrig en lille boks/ramme/vindue med scenen i (rettelse på Larry - 16).
 - Vil have kunstneren som karakter: søg "<navn> rapper <titel>/<producer>" og brug det rigtige foto (her: Larry fra Viberate, feat. Gilli på "Filur").
 - Vil gerne have brands med (Mercedes, Cartier …): vis tingen bogstaveligt + navnet som tekst; logoer tegnes ikke.
 - Beder om en længde (fx "55 sec"). Kan sangteksten ikke rummes + outro, så sig tydeligt hvorfor videoen bliver længere, og tilbyd en præcis-længde-version.
 
 ## Lavede videoer (kort, detaljer i stil-register.md)
+- 2026-12: Larry - 16 (v2) · Seddel-gravure i 3D-lag med 6 overgangstyper (portal/flip/curl/strips/stamp/dolly). Composition `LarryV2`.
 - 2026-12: Larry - 16 · Seddel-gravure (Remotion, kobberstik-filter, 23 scener, 55 s, fuldskærm). Projekt: `larry-16/`.
 - 2026-12: D1ma - Vågn op · Papirteatret (Remotion, papirklip, 13 scener, 58,6 s). Projekt: `projects/d1ma-vaagn-op/`.
 
 ## Det virker (genbrug)
+- **CSS-3D i Remotion** (perspektiv + preserve-3d + translateZ-lag) giver ægte dybde uden WebGL og renderer hurtigt (~0,5 s/frame). Gravure-filteret virker pr. lag (unikke filter-id'er pr. lag!).
 - **Gravure-filter** (`templates/gravure/Engrave.tsx` + `screens.py`): tegn alt i gråtoner (gradienter = skygger) → SVG-filter laver bølgede kobberstik-linjer + krydsskravering i én blækfarve. Virker også på et udklippet pressefoto (rembg → gråtone + CLAHE → `<image>` i den filtrerede gruppe).
 - **Kunstnerfoto via WebSearch → kunstnerens Viberate-side → `og:image`** (curl af én side) virkede, da octen gav 403 og billedsøgning-scraping blev blokeret.
 - **Vokal-energistrip** når Whisper hallucinerer ("Hvad er det?", "Danske tekster af …") i hurtig rap: spleeter-vokal (sherpa-onnx `OfflineSourceSeparation`, `sherpa-onnx-spleeter-2stems-fp16`) → én tekstlinje pr. sekund med ` .:-=+*#%@` for RMS → pauser ses tydeligt; placér linjerne efter takt (1 linje ≈ 4 beats) + 3,5 s-vinduer (det vindue der STARTER med linjens første ord).
