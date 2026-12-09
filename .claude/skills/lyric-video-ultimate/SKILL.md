@@ -7,6 +7,8 @@ description: "Ultimativ lyric-video (TikTok 9:16, 1080x1920) hvor HVER kørsel o
 
 Svar altid på dansk. Skillet er brugerens "mester-skill" til lyric-videoer. Den har ét løfte: **hver gang den bruges, kommer der en NY stil**, som er lige så gennemarbejdet som referencerne i `references/stil-bibliotek.md`, og aldrig en kopi af en tidligere stil. Motoren (ord-sync, render, outro, film-look) genbruges fra de andre lyric-skills. Det nye her er, at stilen opfindes og bygges med omhu, og at hver scene får lang tid.
 
+**Start ALTID med at læse `references/hukommelse.md`** (brugerens præferencer, hvad der virker, fælder). Slut ALTID med at opdatere den (§8).
+
 Læs disse filer, når de bliver relevante:
 - `references/stil-bibliotek.md`: de 7 referencestile nedbrudt til "stil-DNA" og listen over de gemte stil-skills.
 - `references/stil-generator.md`: de akser, nye stile bygges af, og hvordan man sikrer, at en stil er ny.
@@ -21,6 +23,8 @@ Scripts i `scripts/`:
 - `reference_sheet.sh VIDEO UD`: kontaktark, frames og klip-rytme fra en referencevideo.
 - `render.mjs`: Playwright-render af en canvas-side (`node render.mjs video side.html ud.mp4 --fps 30 --audio klip.wav --workers 4`) eller stills (`node render.mjs stills side.html mappe 1.0 2.5 …`).
 - `sheet.py MAPPE ud.jpg [kolonner]`: stills-ark til kontrol.
+- `scripts/ord/`: præcise ordtider (asr.py, scan.py, align.py, verify.py; se hukommelse.md).
+- `templates/remotion-papir/`: Remotion-startkit (papir-lag, parallax, skygger, captions-markup, papir-wipe, stills.mjs). Genbrug motoren, men opfind altid ny stil ovenpå.
 - Fonte (Anton, Playfair Display italic, Space Mono) ligger i `fonts/`. Flere fonte: `npm pack @fontsource/<navn>` og brug `files/<navn>-latin-*.woff2` (latin dækker æøå).
 
 ## 0. Hvad brugeren vil have (barren)
@@ -92,7 +96,11 @@ MOTIV: <et gennemgående objekt, der ændrer sig hen over videoen>   OUTRO: <tit
 - Outro (sidste 4–6 s): titlen vises først INDE i verdenen (på et skilt, en diskette, en vinylplade, en popup, en plakat), derefter kunstner + titel og rækkerne ♥ LIKE "hvis den ramte" · ✓ FØLG "for mere" · 💬 SKRIV "hvad du synes" + "og ønsk det næste nummer" i stilens typografi. Ingen TikTok-logo eller -watermark.
 - Lever: MP4'en (send den med SendUserFile), stil-DNA-kortet og en kort liste over 3–5 af de bedste ord-hændelser.
 
-## 8. Efter hver video: udvikl skillet (altid, uden at blive bedt om det)
+## 8. Efter hver video: opdatér hukommelsen og gør skillet bedre (OBLIGATORISK, uden at blive bedt om det)
+Videoen er ikke færdig, før alle punkter herunder er gjort, synkroniseret og committet:
+- **Hukommelse:** tilføj/ret i `references/hukommelse.md`: nye præferencer fra brugeren, videoen i "Lavede videoer", hvad der virkede, og nye fælder. Slet det, der ikke længere er sandt.
+- **Forbedr skillet med mindst én konkret ting** pr. video: et genbrugeligt script/komponent i `scripts/` eller `templates/`, en skarpere regel i SKILL.md eller en ny teknik i en reference-fil. Skriv i commit-beskeden, hvad der blev bedre.
+- **Synkronisér alle kopier:** `skills/lyric-video-ultimate/` (repo) → `.claude/skills/lyric-video-ultimate/` og `~/.claude/skills/lyric-video-ultimate/`, og byg `dist/lyric-video-ultimate.zip` igen. Commit og push.
 - Tilføj stilen i `references/stil-register.md` (sang, stilnavn, koncept, medie, palet, nøgleordsbehandling, kamera-grammatik), så den aldrig gentages.
 - Nye tekniske lærdomme (fælder, gode tricks, nye effekter) skrives i den relevante reference-fil.
 - Ny referencevideo fra brugeren → nyt DNA-afsnit i `stil-bibliotek.md` (eller en egen `<navn>-lyric-stil`, hvis den er stor) + en note i `viral-lyric-edit`'s liste over gemte stile, hvis den skill er i brug.
