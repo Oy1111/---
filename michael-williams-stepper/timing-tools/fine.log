@@ -1,0 +1,43 @@
+12.899999999999993
+14.899999999999986
+16.899999999999977
+18.89999999999997
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (20 tokens for 0.80 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+20.899999999999963
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (20 tokens for 0.80 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (20 tokens for 0.80 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+22.899999999999956
+24.89999999999995
+26.89999999999994
+28.899999999999935
+30.899999999999928
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (20 tokens for 0.80 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (20 tokens for 0.80 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (20 tokens for 0.80 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+32.89999999999992
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (20 tokens for 0.80 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (20 tokens for 0.80 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+34.89999999999991
+36.899999999999906
+38.8999999999999
+40.89999999999989
+42.899999999999885
+44.89999999999988
+46.89999999999987
+48.899999999999864
+50.89999999999986
+52.89999999999985
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (20 tokens for 0.80 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+54.89999999999984
+56.899999999999835
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (20 tokens for 0.80 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+58.89999999999983
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (20 tokens for 0.80 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+60.89999999999982
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (20 tokens for 0.80 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+62.899999999999814
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (20 tokens for 0.80 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+64.8999999999998
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (20 tokens for 0.80 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+66.8999999999998
+DONE

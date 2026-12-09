@@ -1,0 +1,8 @@
+{glitch}Er 13.60|du 13.85|*dum 14.05|eller 14.30|hvad 14.55
+{rewind}Bror 14.80|jeg' 14.95|*tilbage 15.05|/|fra 15.35|et 15.55|*set 15.80|*back 16.10
+{snap}Brækker 16.35|hende 16.60|ned 16.75|som 16.90|en 17.05|*KitKat 17.25
+{stomp}Hvem 18.05|ellers 18.20|*stepper 18.45|som 18.85|*os 19.25
+{pulse}*Uh 20.45|*hu 20.60|*uh 20.85|*hu 21.00|*uh 21.20|*hu 21.35
+{echo}Brormand 21.50|jeg 21.80|gider 21.95|ikk' 22.20|*gentage 22.40
+{mono}Der' 23.00|kun 23.15|min 23.30|*guap 23.45|/|på 23.80|*agendaen 23.95
+{stomp}Hvem 24.80|ellers 24.95|*stepper 25.30|som 25.65|*os 26.05

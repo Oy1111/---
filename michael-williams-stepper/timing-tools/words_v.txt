@@ -1,0 +1,16 @@
+{ticket}Har 27.15|ikk' 27.32|tid 27.62|til 27.85|nogen 28.00|*ferie 28.20
+{speed}Bror 28.45|jeg' 28.55|ikk' 28.65|engang 28.80|i 29.15|*topfart 29.35
+{scurry}I 30.75|nogle 30.90|*rotter 31.15|som 31.35|*Jerry 31.45
+{chat}Brormand 31.65|jeg 31.90|*sværger 32.10|det' 32.50|*tomsnak 32.78
+{pulse}*Uh 34.00|*hu 34.15|*uh 34.30|*hu 34.45
+{smoke}Ny 34.95|juu 35.35|*kompakt 35.75
+{normal}Der 36.65|D's 36.85|*som 37.15|*om 37.30|ah 37.55
+{freeze}*Vent 38.92|*lige 39.12
+{focus}Samme 39.40|*vision 39.65|/|som 40.15|jeg 40.25|hele 40.35|*tiden 40.50|har 40.75|haft 40.95
+{frame}Juu'en 41.20|rammer 41.60|som 41.85|*familieportræt 42.05
+{zzz}De 43.00|*sover 43.12|på 43.30|mig 43.40|/|gi' 43.52|dem 43.62|en 43.75|til 43.90|*madras 44.10
+{strike}Ikk' 44.45|spørg 44.60|om 44.85|*vers 45.00|/|det 45.20|har 45.35|ingen 45.60|*interess' 45.85
+{pulse}*Uh 47.20|*hu 47.40|*uh 47.55|*hu 47.75
+{spin}*Willy 48.50|han 48.70|kom 48.85|ind 48.95|i 49.05|*stu' 49.20
+{rec}Står 49.75|med 49.95|en 50.05|juu 50.20|inde 50.45|i 50.60|*booth 50.70
+{stomp}Ikk' 50.85|*TJ 51.30|hele 51.50|tiden 51.65|smider 52.00|mig 52.25|/|*Ud 52.55

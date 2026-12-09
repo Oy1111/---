@@ -1,0 +1,95 @@
+ 27.15 Har            -> Hej.
+ 27.30 ikk'           -> Hype
+ 27.45 tid            -> Hæg to to
+ 27.65 til            -> Hægtid to no fægtid to no fægtid
+ 27.80 nogen          -> Lektivt to n'åfæ
+ 28.05 ferie          -> Du nu fæ
+ 28.30 Bror           -> Fænk pløy
+ 28.45 jeg'           -> Hvad pløyen?
+ 28.60 ikk'           -> Hvor jeg engang
+ 28.75 engang         -> Hvor jeg gange
+ 29.00 i              -> Jeg har en gang i tov
+ 29.25 topfart        -> Gange tougher
+ 30.35 I              -> I mødvangene er en kjærlighed.
+ 30.50 nogle          -> En og
+ 30.75 rotter         -> I no hårdasa
+ 31.05 som            -> Nå gharas imce
+ 31.30 Jerry          -> Arasem Cang
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (18 tokens for 0.73 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+ 31.55 Brormand       -> Jeg er et om jeg er et om jeg er et om jeg er et om jeg er
+ 31.80 jeg            -> Kommer sig
+ 32.00 sværger        -> Hva med så
+ 32.35 det'           -> Det er fra det tomt
+ 32.60 tomsnak        -> Det er som snart
+ 33.90 Uh             -> Hvad er det?
+ 34.05 hu             -> Aha
+ 34.25 uh             -> Håh, håh
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (18 tokens for 0.73 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+ 34.40 hu             -> Håhåhåhåhåhåhåhåhå
+ 34.95 Ny             -> Nøj
+ 35.30 juu            -> Nød buch og
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (18 tokens for 0.73 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+ 35.60 kompakt        -> Jeg har været for at se på at se på at se på at se på at
+ 36.80 Der            -> Bate enige
+ 37.00 D's            -> Tenis
+ 37.20 som            -> Som om
+ 37.35 om             -> Som om
+ 37.60 ah             -> Samama
+ 38.85 Vent           -> Det er ikke så meget.
+ 39.05 lige           -> Ben
+ 39.30 Samme          -> Bende sig
+ 39.55 vision         -> Og næsse vi,
+ 40.05 som            -> Vi skal en som er
+ 40.15 jeg            -> Bist som så med her.
+ 40.25 hele           -> Som i herid
+ 40.40 tiden          -> Så er Ritsen
+ 40.60 har            -> Det er hids nå
+ 40.80 haft           -> Hidt så nå haft
+ 41.15 Juu'en         -> Havt June
+ 41.55 rammer         -> Cun ham as'en
+ 41.80 som            -> Nu ham os en for mig
+ 41.90 familieportræt -> Ramos en familie
+ 43.05 De             -> Hvis du så op på mig
+ 43.15 sover          -> Så stole på mig
+ 43.30 på             -> Så å på mækker
+ 43.40 mig            -> Så jeg på mig ikke med.
+ 43.50 gi'            -> og puma kimi
+ 43.60 dem            -> Pumma kjermin
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (18 tokens for 0.73 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+ 43.70 en             -> Hvor er det, at du har det, at du har det, at du har
+ 43.85 til            -> Kig min samat
+ 44.05 madras         -> Miel til matass
+ 44.45 Ikk'           -> Expo
+ 44.60 spørg          -> X-Bump
+ 44.75 om             -> xpumd dig
+ 44.90 vers           -> Spam dast
+ 45.05 det            -> Bombastere
+ 45.20 har            -> Lvastig
+ 45.60 ingen          -> Det er net så hållet
+ 45.85 interess'      -> Jeg er tilgæs
+ 47.20 Uh             -> og
+ 47.40 hu             -> A hok
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (18 tokens for 0.73 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+ 47.55 uh             -> Håhåhåhåhåhåhåhåhå
+ 47.75 hu             -> Alhør ukej
+ 48.35 Willy          -> Og tål en
+ 48.60 han            -> Ole en kom
+ 48.75 kom            -> Bully and comedy
+ 48.90 ind            -> I am communist
+ 49.00 i              -> Kom med historie
+ 49.20 stu'           -> Haman i stål
+ 49.65 Står           -> Du
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:294 Warning: the decode stopped at the token limit (18 tokens for 0.73 s of audio, max_tokens_per_second=25) rather than at an end-of-text token. The text may be truncated. Set the per-stream option 'max_tokens_per_second' to a larger value to allow more tokens.
+ 49.85 med            -> Stå med i den, som jeg har været med i den, som jeg har
+ 49.95 en             -> Stå med dig i den
+ 50.15 juu            -> Stå med i søvn
+ 50.40 inde           -> Som i junior
+ 50.55 i              -> Men jeg unig på
+ 50.65 booth          -> Juni på 2 år
+ 50.85 Ikk'           -> Jeg vil ikke på nfæg
+ 51.20 TJ             -> på en fæk tider
+ 51.45 hele           -> Vi har været på videoklipen.
+ 51.60 tiden          -> 2 james
+ 51.75 smider         -> Du gæn som sig
+ 51.95 mig            -> Det er ikke smeslø
+ 52.45 Ud             -> Søm mal vø
