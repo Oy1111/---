@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{width:540px;height:960px;display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+import { init, renderAt as R, TOTAL } from "./src/engine/engine.js";
+const q = new URLSearchParams(location.search);
+const scale = +(q.get("scale") || 0.5);
+const c = document.getElementById("c");
+c.width = Math.round(1080 * scale); c.height = Math.round(1920 * scale);
+const ctx = c.getContext("2d");
+await init((p) => "public/" + p);
+window.TOTAL = TOTAL;
+window.renderAt = (t) => { ctx.setTransform(scale, 0, 0, scale, 0, 0); R(ctx, t); };
+window.ready = true;
+</script></body></html>

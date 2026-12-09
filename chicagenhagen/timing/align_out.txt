@@ -1,0 +1,198 @@
+ 28.10  0.62  L0  Tro              | Tjæl mig på matil
+ 28.30  0.26  L0  mig,             | Hvad med til at lade?
+ 28.40  0.29  L0  brormand,        | Hvorfor vi er de løn?
+ 28.70  0.67  L0  de'              | I langt for
+ 28.90  0.75  L0  langt            | Langfari
+ 29.10  0.36  L0  fra              | Nå pare på
+ 29.40  0.36  L1  De               | A repåst.
+ 29.60  0.36  L1  prøver           | I postar et f***
+ 29.90  0.55  L1  stadig           | Rastaj i filmen
+ 30.20  0.15  L1  at               | Vi får må
+ 30.40  0.60  L1  følg'            | Fulgsmå
+ 30.60  0.44  L1  med              | Mås
+ 30.90  0.60  L2  Små              | Svå
+ 31.10  0.30  L2  rappere          | Så røp
+ 32.00  0.42  L2  råber,           | Hvor på kan ka
+ 32.40  0.76  L2  "Gang-gang"      | Kankang men
+ 32.90  0.77  L3  Men              | Men tivag, jo
+ 33.10  0.55  L3  de               | Divaldi til
+ 33.20  0.53  L3  var              | Hvaligt ses
+ 33.30  0.55  L3  aldrig           | Hvaligt syste.
+ 33.60  0.47  L3  til              | Mit system
+ 33.80  0.40  L3  stede            | Du står med
+ 35.40  0.36  L4  De               | T'hela af
+ 35.60  0.57  L4  hælder           | Hela op
+ 36.00  0.67  L4  op,              | Og vi hele
+ 36.20  0.72  L4  vi               | Vi her la i
+ 36.40  0.53  L4  hælder           | Vi her la' i
+ 36.70  0.44  L4  i                | Hvad er det i?
+ 36.90  0.26  L5  Har              | A vang og ma
+ 37.00  0.36  L5  været            | Abonnommet i
+ 37.30  0.53  L5  nummer           | Noma etse
+ 37.60  0.62  L5  ét               | etsin f*ck
+ 37.70  0.49  L5  siden            | etsin sal
+ 38.00  0.40  L5  "C'est           | Jeg synes til at vide
+ 38.20  0.73  L5  la               | Se la vi
+ 38.40  0.51  L5  vie"             | Lave i så
+ 38.80  0.82  L6  Ingen            | En sympatik
+ 39.10  0.86  L6  sympati          | Sympetig for mig
+ 39.60  0.92  L6  for              | For min enige
+ 39.80  0.77  L6  min'             | Min enigvang
+ 40.00  0.42  L6  enemies          | En ik van biep
+ 40.60  0.36  L7  Vi'              | Hvad be Conan
+ 40.70  0.15  L7  ikk'             | Conan
+ 40.90  0.18  L7  varme,           | Conan
+ 41.20  0.42  L7  vi'              | Jeg er ikke en ny idé
+ 41.40  0.30  L7  kogende          | - Det er ikke så meget.
+ 42.20  0.35  L8  Holder           | Halas vønne
+ 42.50  0.67  L8  os               | Dvåne
+ 42.60  0.80  L8  vågne            | Våne
+ 43.80  0.40  L9  Øjn',            | 1 D-Ovne
+ 44.00  0.77  L9  de'              | De obnesse
+ 44.20  0.40  L9  åbne             | Vi øvnesseep mig
+ 44.60  0.59  L10 Set              | Seed, man ting, man
+ 44.80  0.95  L10 mange            | Mange ting, mange ting
+ 45.20  0.84  L10 ting,            | Ting mang ting, wieso?
+ 45.30  0.95  L10 mange            | Mange ting, vieso?
+ 45.60  0.31  L10 ting,            | Vi sordet fra mig
+ 45.80  0.72  L10 vi               | Vi solde det for my
+ 46.00  0.91  L10 så               | Så det får makt i sig
+ 46.10  0.77  L10 det              | Det var magt, de sla...
+ 46.30  0.77  L11 For              | For mig, de slange mig
+ 46.40  0.53  L11 mange,           | De langer mag, de slange mag,
+ 46.60  0.84  L11 de'              | De slange mag snak
+ 46.70  0.80  L11 slanger,         | Lange man snage
+ 47.00  0.56  L11 mange            | Hvad med snak i kåd
+ 47.20  0.47  L11 snakker          | Nage i kone
+ 47.50  0.67  L11 i                | Kone
+ 47.60  0.76  L11 krogene          | Kroner, man er ikke så meget.
+ 48.10  0.51  L12 Man              | Mener det gos, jeg har blivit
+ 48.30  0.53  L12 har              | Men er gått og salang
+ 48.50  0.31  L12 gået             | Gosa lang fag
+ 48.70  0.67  L12 så               | Selang fanto
+ 48.90  0.65  L12 langt,           | Langfantadier
+ 49.10  0.59  L12 vandrede         | Fanto distan
+ 49.50  0.53  L12 distance         | Distarx i mig at
+ 49.80  0.36  L13 Det'             | Takkst i bichak lemme
+ 50.00  0.42  L13 et               | Sige bichak lemme støt
+ 50.10  0.53  L13 mirakel,         | Bihak lamastay
+ 50.40  0.18  L13 at               | Læmme stæt i stå
+ 50.50  0.53  L13 man              | Namaste, jeg står
+ 50.60  0.35  L13 stadig           | Det er jeg stå med.
+ 50.90  0.67  L13 er               | Jeg stå ned
+ 51.00  0.42  L13 stående          | Stoner
+ 51.40  0.89  L14 Og               | Og du bjør så
+ 51.60  0.77  L14 du               | Og du bliver som de f***
+ 51.80  0.40  L14 bli'r            | Og du bliver som de fem
+ 52.00  0.55  L14 som              | Så de fænber, der sæt
+ 52.20  0.73  L14 de               | Så de fem ved at så du
+ 52.30  0.77  L14 fem              | I fem beder som du er galt
+ 52.50  0.63  L14 venner,          | Hvad der som du hænger med dig?
+ 52.80  0.91  L14 som              | Som du hænger mees bes
+ 52.90  0.94  L14 du               | Du hænger mig spes
+ 53.00  0.83  L14 hænger           | Hænger mig spisk så
+ 53.30  0.40  L14 mest             | Bist missoffer de
+ 53.40  0.26  L14 med              | Jeg har smidt selv og jeg bor
+ 53.60  0.53  L15 Sørg             | Så for dig på om så
+ 53.80  0.51  L15 for,             | Får dig på om så du kom
+ 53.90  0.31  L15 det              | Få dig på mig så du kom
+ 54.00  0.51  L15 ikk'             | I kp' ham så du kom
+ 54.10  0.35  L15 bumser,          | Hvis du pømseler du kommer
+ 54.40  0.18  L15 du               | Kom med, f-
+ 54.50  0.83  L15 går              | Gå med, f-
+ 54.70  0.26  L15 med              | Hvad dig ligt
+ 55.00  0.27  L16 Fuck             | Hvad dig lige og as
+ 55.20  0.62  L16 dit              | Dik lige uværskære der kunne lade sig.
+ 55.40  0.51  L16 liv              | Lige uafsgælder kun f***
+ 55.60  0.73  L16 op,              | Og skal der kun få
+ 55.70  0.77  L16 ska'             | Skal da kun fot
+ 55.90  0.46  L16 der              | kun fot i
+ 56.00  0.91  L16 kun              | Kun få til
+ 56.30  0.60  L16 få               | Fakti
+ 56.50  0.53  L16 til              | Fuck the healer
+ 56.80  0.80  L17 Fuck             | Fuck the heel ups, got a
+ 57.00  0.46  L17 det              | Heel ups, got a cool
+ 57.10  0.77  L17 hel'             | Heel ups, got a cool look
+ 57.20  0.73  L17 op,              | Løp skal du kunne ligt
+ 57.40  0.77  L17 ska'             | Skal det kulit
+ 57.50  0.26  L17 der              | God a cool lid tæ
+ 57.60  0.50  L17 kun              | Pul l'été
+ 57.80  0.80  L17 lidt             | Lidt i en lille
+ 58.00  0.31  L17 til              | I vokra at du ikke har det.
+ 58.30  0.35  L18 Ikk'             | I will come af
+ 58.40  0.35  L18 nogen            | Evil come af, fader
+ 58.70  0.83  L18 kommer           | Kommer fjæt, men
+ 58.90  0.55  L18 for              | Fyret, beder fæg
+ 59.00  0.13  L18 at               | Fyde yet better figs
+ 59.20  0.38  L18 hjælp'           | Jeg er bedre fikste der
+ 59.30  0.53  L18 eller            | Better fix det ondre
+ 59.60  0.80  L18 fiks'            | Fiks der andre for det
+ 59.80  0.77  L18 det              | Det er under for det simpel.
+ 60.00  0.40  L19 Hold             | Hone for the sale, I dem
+ 60.10  0.31  L19 dig              | Læfere sælal imod
+ 60.20  0.77  L19 for              | For da stælade imod
+ 60.30  0.40  L19 dig              | Der steder er de Mål.
+ 60.40  0.40  L19 selv,            | Stjæl af Molise
+ 60.50  0.40  L19 hold             | Læs det la de Molise
+ 60.60  0.62  L19 dit              | De mål i siger
+ 60.80  0.89  L19 mål              | Mål i siktet
+ 61.10  0.46  L19 i                | Hvis de sikter
+ 61.30  0.65  L19 sigte            | Sigtig det et sigt
+ 61.90  0.49  L20 Altid            | Hats du har tippet
+ 62.20  0.60  L20 hold             | Halt dine Ipom
+ 62.40  0.31  L20 dit              | Den ælpomå
+ 62.50  0.18  L20 øje              | I promote
+ 62.80  0.77  L20 på               | på møle
+ 63.00  0.53  L20 målet            | Molot, sik
+ 63.60  0.76  L21 Sigter           | Sigtig der højk
+ 63.90  0.80  L21 højt,            | Højt til i
+ 64.20  0.85  L21 teleskopet       | Teleskope
+ 65.20  0.42  L22 Sælger           | Stel jeg rojpå
+ 65.60  0.73  L22 røg              | Røypå, delivå
+ 65.80  0.78  L22 på               | Telefon
+ 66.00  0.86  L22 telefonen        | Telefoner
+ 67.10  0.51  L23 Der              | Det er det her.
+ 67.30  0.31  L23 røg              | Hvad hende om bish?
+ 67.50  0.46  L23 hel'             | Hinde, abbi show
+ 67.70  0.85  L23 ambitionen       | Ambitione
+ 69.10  0.51  L24 Tro              | Promettig lang
+ 69.20  0.43  L24 mig,             | Hvor med de langer?
+ 69.30  0.57  L24 brormand,        | Hvor med de langt vand.
+ 69.60  0.53  L24 de'              | I langfag
+ 69.80  0.75  L24 langt            | Langfari
+ 70.00  0.51  L24 fra              | Fari på
+ 70.30  0.35  L25 De               | og reposter
+ 70.50  0.50  L25 prøver           | I posta, I f-
+ 70.80  0.35  L25 stadig           | Og støtte jeg ful med
+ 71.10  0.31  L25 at               | I full mode
+ 71.30  0.86  L25 følg'            | Fulg med
+ 71.50  0.60  L25 med              | Moe
+ 71.80  0.77  L26 Små              | Smål
+ 72.00  0.22  L26 rappere          | Små råd
+ 72.90  0.33  L26 råber,           | Hvad på tanka?
+ 73.20  1.00  L26 "Gang-gang"      | Gang gang men
+ 73.60  0.73  L27 Men              | med de vare
+ 73.80  0.36  L27 de               | Men tivade
+ 74.00  0.51  L27 var              | I vade til sæt
+ 74.20  0.63  L27 aldrig           | Hvad i til større
+ 74.60  0.43  L27 til              | to stop
+ 74.80  0.40  L27 stede            | Stop
+ 76.40  0.72  L28 De               | De hele alt
+ 76.60  0.55  L28 hælder           | Heller alt wie
+ 76.90  0.67  L28 op,              | Og vi heller
+ 77.10  0.72  L28 vi               | Vi er la i
+ 77.30  0.50  L28 hælder           | Hela E
+ 77.60  0.44  L28 i                | Læg i hva no
+ 77.90  0.51  L29 Har              | Hva nomma er
+ 78.00  0.43  L29 været            | Hvad når man er det?
+ 78.30  0.53  L29 nummer           | Noma etsin
+ 78.60  0.62  L29 ét               | Et sin selv
+ 78.80  0.42  L29 siden            | Sønds det la virke
+ 79.10  0.46  L29 "C'est           | Det er liv, det er liv.
+ 79.30  0.91  L29 la               | La vie næxer
+ 79.40  0.77  L29 vie"             | Vi nej se på
+ 79.70  0.43  L30 Ingen            | Jeg ser petit
+ 80.00  0.67  L30 sympati          | Super tig for mig
+ 80.40  0.92  L30 for              | For min en
+ 80.50  0.56  L30 min'             | For min en
+ 80.70  0.57  L30 enemies          | En eller
