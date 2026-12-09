@@ -160,7 +160,7 @@ export const NySejr: React.FC = () => {
   talk *= 0.75 + 0.25 * Math.sin(t * 23);
   const blinkPh = (t + 0.7) % 3.4;
   const blink = blinkPh < 0.12 ? Math.sin((blinkPh / 0.12) * Math.PI) : 0;
-  const smile = Math.max(0.15, P.win(t, s4 - 0.2, s4 + 1.2) * 0.9, P.win(t, wt(7, "sejr") - 0.2, wt(7, "sejr") + 1) * 0.8, dawn > 0.6 ? (dawn - 0.6) * 2 : 0);
+  const smile = Math.max(0.4, P.win(t, s4 - 0.2, s4 + 1.2) * 0.9, P.win(t, wt(7, "sejr") - 0.2, wt(7, "sejr") + 1) * 0.8, dawn > 0.6 ? (dawn - 0.6) * 2 : 0);
   const look = pw(t, [
     [0, 0],
     [LS(1), 0.6],

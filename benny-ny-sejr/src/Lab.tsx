@@ -13,7 +13,7 @@ export const Lab: React.FC<{ d?: number }> = ({ d = 0 }) => (
       <Sky d={d} t={1} px={0} py={0} />
       <City d={d} t={1} px={0} horizon={1350} swap={0} />
       <g transform="translate(540,1010) scale(1.2)">
-        <Hero s={{ t: 1, talk: 0.4, blink: 0, look: 0, smile: 0.4, dawn: d, breath: 0, tilt: 0 }} rimCold="#7fa8ff" rimWarm="#ffb35a" />
+        <Hero s={{ t: 1, talk: 0.4, blink: 0, look: 0, smile: 0.6, dawn: d, breath: 0, tilt: 0 }} rimCold="#7fa8ff" rimWarm="#ffb35a" />
       </g>
     </svg>
   </AbsoluteFill>
