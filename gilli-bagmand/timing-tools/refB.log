@@ -1,0 +1,25 @@
+L8  4  opera          rough  37.80 ->  37.62  s=0.55 | Prieer samme opbeherde
+L9  0  Ikk'           rough  38.40 ->  38.70  s=0.42 | Ven at du har jeg
+L9  6  hæver,         rough  39.60 ->  39.64  s=0.55 | Du herber jeg må
+L10 0  Det'           rough  40.70 ->  40.58  s=0.57 | Du ser
+L10 1  soleklart,     rough  40.90 ->  40.92  s=0.43 | Du så med kraft
+L11 0  Hælder         rough  42.20 ->  42.06  s=0.50 | Klaher
+L11 5  olietragt,     rough  43.40 ->  43.42  s=0.61 | og det tattig
+L12 0  Skarpskytter', rough  45.30 ->  45.01  s=0.42 | Hvad er det?
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:307 Warning: the decode stopped at the token limit (18 tokens for 0.72 s of audio, max_tokens_per_second=25, max_context_tokens=224) rather than at an end-of-text token. The text may be truncated. Set the per-stream options 'max_tokens_per_second' and/or 'max_context_tokens' to allow more tokens.
+L13 0  Du             rough  47.80 ->  47.96  s=0.80 | Du stod op og løs
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:307 Warning: the decode stopped at the token limit (18 tokens for 0.72 s of audio, max_tokens_per_second=25, max_context_tokens=224) rather than at an end-of-text token. The text may be truncated. Set the per-stream options 'max_tokens_per_second' and/or 'max_context_tokens' to allow more tokens.
+L13 5  blokvold       rough  49.55 ->  49.68  s=0.62 | Block 1
+L14 0  Så             rough  50.20 ->  50.25  s=0.44 | Sorry.
+L14 8  ægte           rough  51.90 ->  51.70  s=0.44 | og takt
+L15 0  Du             rough  52.60 ->  52.78  s=0.67 | Som tater
+L15 5  nægter         rough  54.20 ->  54.21  s=0.38 | Detektar pas
+L16 0  Formand,       rough  54.90 ->  55.17  s=0.67 | Oh man
+L16 1  bagmand,       rough  55.70 ->  55.63  s=0.40 | Hvad med en for mig?
+L17 0  Jeg            rough  56.90 ->  57.11  s=0.92 | Jeg vil separe
+L17 8  sengekant      rough  58.80 ->  58.71  s=0.42 | Det er seng den
+L18 0  Hvis           rough  59.40 ->  59.42  s=0.40 | Sådan jeg ikke om det er så meget.
+L18 10 penge          rough  61.00 ->  61.09  s=0.36 | Læk en hæ
+L19 0  Hvis           rough  61.60 ->  61.39  s=0.67 | Hvad er det?
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:307 Warning: the decode stopped at the token limit (18 tokens for 0.72 s of audio, max_tokens_per_second=25, max_context_tokens=224) rather than at an end-of-text token. The text may be truncated. Set the per-stream options 'max_tokens_per_second' and/or 'max_context_tokens' to allow more tokens.
+L19 11 kan            rough  63.60 ->  63.72  s=0.86 | Kan du få
