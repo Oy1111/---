@@ -1,0 +1,8 @@
+node_modules/
+work/sherpa*
+work/*.mp3
+work/*.wav
+video/public/song.mp3
+video/out/
+*.mp4
+stills/
