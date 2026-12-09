@@ -1,0 +1,52 @@
+ 6  28.60 Yeah         | Gør det.
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:307 Warning: the decode stopped at the token limit (18 tokens for 0.73 s of audio, max_tokens_per_second=25, max_context_tokens=224) rather than at an end-of-text token. The text may be truncated. Set the per-stream options 'max_tokens_per_second' and/or 'max_context_tokens' to allow more tokens.
+ 6  30.60 dybt         | Kik, kik, kik, kik, kik, kik,
+ 7  31.85 Gi'r         | Nå, gæremme
+ 7  32.42 bilnøgl'     | Det min pina.
+ 8  33.65 elsker       | Jeg elsker
+ 8  34.92 trøje        | Jeg er min trøj
+ 9  35.72 mange        | for man men
+ 9  36.00 mennesker,   | - Hvad med minsk?
+ 9  36.85 lave         | - Hvis du har været på, -
+ 9  37.28 decoy        | Hvendt ikke.
+10  37.95 Født         | Kødde.
+10  38.72 sjæl,        | - Det er en sådan.
+10  39.35 stablet      | Nå vi stopp
+11  40.30 Laver        | Lås
+11  40.63 stadig       | Those timing
+11  41.27 penge,       | Men tængere
+11  41.90 føles        | Det er fem skade.
+11  42.12 godt         | Fem skal.
+12  42.46 Folk         | God, hod.
+12  43.19 følg'        | Tak for nu.
+12  44.15 følg'        | Hjel tov
+12  44.38 trop         | Højle tog.
+13  44.74 Stadig       | - Det er ikke så meget.
+13  45.13 koldt        | Staj kolle
+13  45.60 hjerte,      | Kalt der
+13  46.23 tøes         | Det er ikke rigtig.
+13  46.90 nah-nah      | Hvis det er så klar
+14  48.48 forrygende,  | Party for.
+14  49.52 tværs        | Tras over.
+14  49.80 over         | Fransson og fj.
+14  50.60 bagsædet     | Men falsa.
+15  50.95 Bare         | Falser bare
+15  51.29 bilen,       | Så byg vi.
+15  51.85 hæld         | Hjælop
+16  52.90 Touchdown    | I kajt
+16  54.03 City,        | Be whole city.
+16  54.43 helt         | City.
+16  54.70 flyvende     | Fleren
+17  55.35 Folk         | Falker
+17  55.89 sygt,        | kare sygda
+17  56.40 kommer,      | Hvad har vi kommet?
+17  56.91 sygeste      | Måde derech.
+18  58.05 Røgskyer     | Hvad?
+18  58.95 X5'er        | Jeg er nagt
+19  60.62 siger,       | Homser hun hun er
+19  61.10 venter       | Hvad er det, og jeg vil være med.
+19  61.45 meget        | Hvad med dem alle
+19  61.75 længere      | Malinga
+20  62.60 Tænder,      | Tømmer.
+20  63.22 bare         | Tenna pahal
+20  63.95 herfra       | Det er en fra

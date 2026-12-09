@@ -1,0 +1,22 @@
+# linje: ord@sangtid ...
+0: Kører@8.85 tilbage@9.42 ind@9.80 til@10.02 byen@10.30
+1: Hun@11.03 vil@11.23 gern'@11.47 blande@11.77 enzym@12.25
+2: Hun@13.27 fortæller,@13.43 jeg'@13.98 lige@14.14 hendes@14.30 type,@14.60 men–@15.05
+3: Jeg'@15.64 allerede@16.00 på@16.80 skyen@17.09
+4: Røgskyer@17.90 slører@18.44 mit@18.88 syn,@19.20 syn,@19.78 syn,@20.36 syn,@20.94 syn@21.55
+5: Røgskyer@22.58 slører@23.12 mit@23.56 syn,@23.87 syn,@24.45 syn,@25.05 syn,@25.65 syn@26.23
+6: Yeah@28.60 Lad@29.72 mig@30.00 kig'@30.27 dybt@30.75 ind@30.85 i@31.00 din'@31.15 øjn'@31.36
+7: Gi'r@31.85 dig@31.96 min@32.18 bilnøgl'@32.55
+8: Du@32.98 ved,@33.26 jeg@33.44 elsker@33.72 at@33.90 se@34.05 dig@34.25 i@34.50 min@34.75 trøje@35.05
+9: For@35.60 mange@35.82 mennesker,@36.02 lad@36.58 os@36.72 lave@36.85 en@37.05 decoy@37.42
+10: Født@37.95 med@38.20 en@38.35 ren@38.50 sjæl,@38.75 nu'@39.20 vi'@39.38 stablet@39.55
+11: Laver@40.30 stadig@40.63 min'@41.00 penge,@41.42 og@41.62 det@41.80 føles@42.00 godt@42.32
+12: Folk@42.75 ka'@42.95 ikk'@43.12 følg'@43.30 med,@43.50 ka'@43.70 ikk'@43.87 følg'@44.15 trop@44.50
+13: Stadig@44.95 koldt@45.33 hjerte,@45.80 ka'@46.05 ikk'@46.15 tøes@46.30 op,@46.55 nah-nah@46.95
+14: Har@48.45 det@48.75 forrygende,@48.95 tværs@49.52 over@49.80 Fyn@50.15 med@50.38 bagsædet@50.75
+15: Bare@51.10 i@51.22 bilen,@51.32 hæld@51.85 op@52.09 en@52.25 ny@52.41 en@52.62
+16: Touchdown@53.05 KBH@53.44 City,@54.20 helt@54.55 flyvende@54.75
+17: Folk@55.35 har@55.55 det@55.72 sygt,@56.00 når@56.25 vi@56.40 kommer,@56.55 dét'@56.85 det@57.00 sygeste@57.15
+18: Røgskyer@58.20 i@58.60 en@58.75 X5'er@59.00
+19: Hun@60.60 siger,@60.75 hun@60.86 ikk'@61.02 venter@61.15 meget@61.50 længere@61.90
+20: Tænder,@62.60 bare@63.35 let@63.65 herfra@64.05
