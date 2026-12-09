@@ -19,9 +19,9 @@ export type BustProps = {
   id?: string;
 };
 
-const SK = { hi: "#e8b48a", mid: "#c98558", lo: "#8c5232", deep: "#5a3020" };
+const SK = { hi: "#dca27a", mid: "#b77a50", lo: "#7c4a2c", deep: "#4e2a18" };
 const HAIR = { a: "#1b1410", b: "#2c2019", hi: "#5a4535" };
-const JK = { a: "#2f362c", b: "#20251e", c: "#141712", hi: "#56604f" };
+const JK = { a: "#36363d", b: "#25252b", c: "#131316", hi: "#62626e" };
 const GOLD = { a: "#fff1b8", b: "#f2c24f", c: "#b07d1c", d: "#6e4a0c" };
 
 const Watch: React.FC<{ x: number; y: number; s?: number; r?: number; t?: number }> = ({ x, y, s = 1, r = 0, t = 0 }) => (
@@ -75,8 +75,8 @@ export const Defs: React.FC<{ id: string; rimL: string; rimR: string }> = ({ id,
       <stop offset="1" stopColor={JK.c} />
     </linearGradient>
     <linearGradient id={`beard${id}`} x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stopColor="#2a1d15" />
-      <stop offset="1" stopColor="#150e0a" />
+      <stop offset="0" stopColor="#1a1410" />
+      <stop offset="1" stopColor="#070505" />
     </linearGradient>
     <linearGradient id={`rimL${id}`} x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stopColor={rimL} stopOpacity={0.95} />
@@ -112,15 +112,13 @@ export const NodeBust: React.FC<BustProps> = ({ beard = 0, smile = 1, talk = 0, 
   const lx = look * 5;
   // skæg-kontur: følger kæben og forlænges nedad
   const beardPath = `M -97 -6 C -96 40, -86 ${70 + len * 0.35}, -62 ${102 + len * 0.6} C -40 ${128 + len}, 40 ${128 + len}, 62 ${102 + len * 0.6} C 86 ${70 + len * 0.35}, 96 40, 97 -6 L 86 -4 C 82 30, 72 46, 50 52 C 30 58, -30 58, -50 52 C -72 46, -82 30, -86 -4 Z`;
-  const strands = Math.round(20 + bl * 110);
+  const strands = Math.round(60 + bl * 160);
   return (
     <g>
       <Defs id={id} rimL={rimL} rimR={rimR} />
       {/* ---------- KROP ---------- */}
-      {/* hætte bag nakken */}
-      <path d="M -150 150 C -190 90, -150 40, -90 60 L 90 60 C 150 40, 190 90, 150 150 Z" fill={JK.b} stroke={JK.c} strokeWidth={4} />
-      <path d="M -140 120 C -150 90, -120 66, -90 72 M 140 120 C 150 90, 120 66, 90 72" stroke={JK.hi} strokeWidth={5} fill="none" opacity={0.5} strokeLinecap="round" />
-      <path d="M -120 140 C -60 110, 60 110, 120 140" stroke={JK.c} strokeWidth={4} fill="none" opacity={0.8} />
+      {/* pels-krave bag nakken (bag hovedet) */}
+      <path d="M -200 200 C -230 110, -170 30, -95 40 L 95 40 C 170 30, 230 110, 200 200 Z" fill="#6e665c" />
       <path d="M -300 640 C -310 420, -290 280, -220 225 C -170 190, -110 175, -70 160 L 70 160 C 110 175, 170 190, 220 225 C 290 280, 310 420, 300 640 Z" fill={`url(#jk${id})`} />
       {/* skulder-glans og folder */}
       <path d="M -255 290 C -225 235, -170 210, -120 200" stroke={JK.hi} strokeWidth={10} fill="none" opacity={0.55} strokeLinecap="round" filter={`url(#soft2${id})`} />
@@ -137,6 +135,14 @@ export const NodeBust: React.FC<BustProps> = ({ beard = 0, smile = 1, talk = 0, 
         <g key={i}>
           <path d={d} stroke={JK.c} strokeWidth={7} fill="none" strokeLinecap="round" />
           <path d={d} stroke={JK.hi} strokeWidth={2.5} fill="none" strokeLinecap="round" opacity={0.6} transform="translate(0,-6)" />
+        </g>
+      ))}
+      {/* vatterede kamre */}
+      {[330, 400, 470, 540, 610].map((y) => (
+        <g key={y}>
+          <path d={`M -290 ${y} C -200 ${y + 14}, -100 ${y + 14}, -10 ${y}`} stroke={JK.c} strokeWidth={4} fill="none" />
+          <path d={`M 10 ${y} C 100 ${y + 14}, 200 ${y + 14}, 290 ${y}`} stroke={JK.c} strokeWidth={4} fill="none" />
+          <path d={`M -280 ${y - 22} C -200 ${y - 10}, -100 ${y - 10}, -20 ${y - 22}`} stroke={JK.hi} strokeWidth={3} fill="none" opacity={0.35} />
         </g>
       ))}
       {/* ærme-sømme */}
@@ -158,6 +164,18 @@ export const NodeBust: React.FC<BustProps> = ({ beard = 0, smile = 1, talk = 0, 
       <path d="M -105 150 C -80 145, -60 160, -40 190 L 0 290 L -12 300 C -60 250, -100 200, -118 165 Z" fill={JK.a} stroke={JK.c} strokeWidth={3} />
       <path d="M 105 150 C 80 145, 60 160, 40 190 L 0 290 L 12 300 C 60 250, 100 200, 118 165 Z" fill={JK.b} stroke={JK.c} strokeWidth={3} />
       <path d="M -40 190 L 0 290 L 40 190 C 20 175, -20 175, -40 190 Z" fill="#191612" />
+      {/* pels-krave forrest: mange hårtotter */}
+      {Array.from({ length: 280 }).map((_, i) => {
+        const side = i % 2 ? 1 : -1;
+        const u = random(`fu${i}`);
+        const ang = (-0.15 + u * 1.25) * Math.PI;
+        const bx = side * (70 + Math.cos(ang * 0.5) * 120 * (0.7 + random(`fr${i}`) * 0.4));
+        const by = 60 + u * 190;
+        const L = 16 + random(`fl${i}`) * 22;
+        const dx = side * (8 + random(`fd${i}`) * 18);
+        const c = ["#efe6d6", "#d8cfc0", "#b8ad9c", "#8a8072", "#f8f2e6"][i % 5];
+        return <path key={i} d={`M ${bx} ${by} q ${dx * 0.6} ${L * 0.5} ${dx} ${L}`} stroke={c} strokeWidth={5 + random(`fw${i}`) * 4} fill="none" strokeLinecap="round" opacity={0.85} />;
+      })}
       {/* guldkæde */}
       <path d="M -50 150 C -40 220, -15 255, 0 262 C 15 255, 40 220, 50 150" stroke="url(#gGold)" strokeWidth={9} fill="none" />
       <path d="M -50 150 C -40 220, -15 255, 0 262 C 15 255, 40 220, 50 150" stroke={GOLD.d} strokeWidth={9} fill="none" strokeDasharray="3 5" opacity={0.75} />
@@ -204,7 +222,7 @@ export const NodeBust: React.FC<BustProps> = ({ beard = 0, smile = 1, talk = 0, 
         </g>
         {/* skæg */}
         {bl > 0.02 && (
-          <g opacity={Math.min(1, bl * 2.2)}>
+          <g opacity={Math.min(1, 0.4 + bl * 1.5)}>
             <path d={beardPath} fill={`url(#beard${id})`} />
             {Array.from({ length: strands }).map((_, i) => {
               const u = random(`bs${i}`) * 2 - 1;
@@ -212,7 +230,7 @@ export const NodeBust: React.FC<BustProps> = ({ beard = 0, smile = 1, talk = 0, 
               const yb = 40 + (1 - u * u) * (70 + len) * 0.95;
               const y0 = yb - 20 - random(`by${i}`) * 50;
               const curl = (random(`bc${i}`) - 0.5) * 16;
-              return <path key={i} d={`M ${x} ${y0} q ${curl} ${(yb - y0) * 0.5} ${curl * 0.4} ${yb - y0}`} stroke={i % 3 ? "#3a281c" : "#0c0806"} strokeWidth={2} fill="none" opacity={0.85} strokeLinecap="round" />;
+              return <path key={i} d={`M ${x} ${y0} q ${curl} ${(yb - y0) * 0.5} ${curl * 0.4} ${yb - y0}`} stroke={i % 3 ? "#2a2018" : "#000"} strokeWidth={2} fill="none" opacity={0.85} strokeLinecap="round" />;
             })}
           </g>
         )}
@@ -243,7 +261,7 @@ export const NodeBust: React.FC<BustProps> = ({ beard = 0, smile = 1, talk = 0, 
               ))}
               {mo > 0.1 && <ellipse cx={0} cy={lo - 8} rx={w * 0.45} ry={mo * 7} fill="#b04848" opacity={0.8} />}
               <path d={`M ${-w} ${corner} C ${-w * 0.5} ${up - 5}, ${w * 0.5} ${up - 5}, ${w} ${corner}`} stroke="#6a2a20" strokeWidth={4} fill="none" strokeLinecap="round" />
-              <path d={`M ${-w * 0.6} ${lo + 4} C ${-w * 0.2} ${lo + 10}, ${w * 0.2} ${lo + 10}, ${w * 0.6} ${lo + 4}`} stroke="#a0604a" strokeWidth={5} fill="none" strokeLinecap="round" opacity={bl > 0.6 ? 0.4 : 0.9} />
+              <path d={`M ${-w * 0.6} ${lo + 4} C ${-w * 0.2} ${lo + 10}, ${w * 0.2} ${lo + 10}, ${w * 0.6} ${lo + 4}`} stroke="#8a4a3a" strokeWidth={8} fill="none" strokeLinecap="round" opacity={bl > 0.6 ? 0.4 : 0.9} />
               <ellipse cx={0} cy={lo + 9} rx={14} ry={3} fill="#fff" opacity={0.18} />
             </g>
           );
@@ -273,19 +291,29 @@ export const NodeBust: React.FC<BustProps> = ({ beard = 0, smile = 1, talk = 0, 
           </g>
         ))}
         {/* hår: fade i siderne */}
-        <path d="M -100 -30 C -104 -90, -80 -140, -30 -152 L 30 -152 C 80 -140, 104 -90, 100 -30 L 92 -32 C 90 -90, 70 -125, 0 -130 C -70 -125, -90 -90, -92 -32 Z" fill={`url(#fade${id})`} />
-        {/* tyk top */}
-        <path d="M -88 -100 C -96 -150, -60 -192, -10 -196 C 30 -204, 78 -186, 94 -150 C 100 -128, 96 -108, 90 -100 C 70 -128, 40 -136, 10 -134 C -30 -136, -66 -126, -88 -100 Z" fill={`url(#hair${id})`} />
-        {Array.from({ length: 46 }).map((_, i) => {
-          const u = i / 45;
-          const x = -84 + u * 172;
-          const yb = -108 - Math.sin(u * Math.PI) * 30;
-          const h = 30 + random(`h${i}`) * 34;
-          const lean = 10 + random(`hl${i}`) * 18;
-          return <path key={i} d={`M ${x} ${yb} q ${lean * 0.4} ${-h * 0.6} ${lean} ${-h}`} stroke={i % 4 === 0 ? HAIR.hi : HAIR.b} strokeWidth={i % 4 === 0 ? 2.5 : 4} fill="none" strokeLinecap="round" />;
-        })}
-        {/* hår-glans */}
-        <path d="M -40 -170 C -10 -184, 30 -184, 60 -168" stroke="#8a7060" strokeWidth={5} fill="none" opacity={0.5} strokeLinecap="round" filter={`url(#soft2${id})`} />
+        <path d="M -100 -20 C -104 -60, -100 -80, -96 -90 L 96 -90 C 100 -80, 104 -60, 100 -20 L 92 -22 C 90 -60, 88 -75, 84 -86 L -84 -86 C -88 -75, -90 -60, -92 -22 Z" fill={`url(#fade${id})`} />
+        {/* sort kasket (uden logo) */}
+        <path d="M -104 -86 C -112 -160, -70 -212, 0 -216 C 70 -212, 112 -160, 104 -86 C 60 -104, -60 -104, -104 -86 Z" fill="#141416" />
+        {[-60, -20, 20, 60].map((x) => <path key={x} d={`M ${x * 0.2} -214 C ${x * 0.8} -190, ${x * 1.25} -140, ${x * 1.5} -96`} stroke="#2a2a30" strokeWidth={2.5} fill="none" />)}
+        <path d="M -70 -190 C -40 -206, 10 -208, 40 -200" stroke="#4a4a54" strokeWidth={8} fill="none" opacity={0.6} strokeLinecap="round" filter={`url(#soft2${id})`} />
+        <circle cx={0} cy={-214} r={7} fill="#1e1e22" />
+        <path d="M -104 -86 C -60 -104, 60 -104, 104 -86" stroke="#000" strokeWidth={4} fill="none" />
+        {/* skygge (skærm) */}
+        <path d="M -114 -92 C -70 -112, 70 -112, 114 -92 C 104 -56, 56 -34, 0 -32 C -56 -34, -104 -56, -114 -92 Z" fill="#0c0c0e" />
+        <path d="M -100 -70 C -50 -48, 50 -48, 100 -70" stroke="#2a2a30" strokeWidth={3} fill="none" />
+        <path d="M -90 -84 C -40 -98, 40 -98, 90 -84" stroke="#3a3a44" strokeWidth={5} fill="none" opacity={0.6} strokeLinecap="round" />
+        <path d="M -110 -84 C -60 -100, 60 -100, 110 -84" stroke="#3a3a42" strokeWidth={3} fill="none" />
+        <ellipse cx={0} cy={-26} rx={96} ry={16} fill="#000" opacity={0.3} filter={`url(#soft2${id})`} />
+        {/* tynde guldbriller */}
+        {[-1, 1].map((s) => (
+          <g key={s} transform={`translate(${s * 40},-30)`}>
+            <rect x={-30} y={-22} width={60} height={44} rx={12} fill="#fff4d8" opacity={0.12} />
+            <rect x={-30} y={-22} width={60} height={44} rx={12} fill="none" stroke="url(#gGold)" strokeWidth={3.5} />
+            <path d="M -22 -16 L -8 -16 L -22 4 Z" fill="#fff" opacity={0.25} />
+            <line x1={s * 30} y1={-12} x2={s * 62} y2={-4} stroke="url(#gGold)" strokeWidth={3} />
+          </g>
+        ))}
+        <path d="M -10 -40 C -4 -46, 4 -46, 10 -40" stroke="url(#gGold)" strokeWidth={3} fill="none" />
         {/* rim light på hovedet */}
         <path d={FACE} fill={`url(#rimL${id})`} opacity={0.75} />
         <path d={FACE} fill={`url(#rimR${id})`} opacity={0.75} />
@@ -332,9 +360,9 @@ export const NodeRunner: React.FC<RunnerProps> = ({ phase, run = 1, beard = 0.4,
   );
   const arm = (a: number, key: string, front: boolean) => (
     <g key={key} transform={`translate(${front ? 4 : -2},-218) rotate(${a})`}>
-      <path d="M -11 0 C -12 30, -10 50, -9 64 L 9 64 C 10 50, 12 30, 11 0 Z" fill={front ? "#323a2f" : "#22281f"} />
+      <path d="M -11 0 C -12 30, -10 50, -9 64 L 9 64 C 10 50, 12 30, 11 0 Z" fill={front ? "#3a3a42" : "#26262c"} />
       <g transform="translate(0,62) rotate(-25)">
-        <path d="M -9 0 L 9 0 L 8 46 L -8 46 Z" fill={front ? "#323a2f" : "#22281f"} />
+        <path d="M -9 0 L 9 0 L 8 46 L -8 46 Z" fill={front ? "#3a3a42" : "#26262c"} />
         {front && <rect x={-10} y={36} width={20} height={9} rx={2} fill="#f2c24f" stroke="#8a5a10" strokeWidth={1.5} />}
         <circle cx={0} cy={52} r={10} fill="#c98558" />
       </g>
@@ -348,28 +376,32 @@ export const NodeRunner: React.FC<RunnerProps> = ({ phase, run = 1, beard = 0.4,
       {leg(sw * 0.8, Math.max(0, -sw) * 1.2 + 8, "l0")}
       {leg(sw2 * 0.8, Math.max(0, -sw2) * 1.2 + 8, "l1")}
       {/* torso/jakke */}
-      <path d="M -26 -230 C -34 -200, -34 -150, -28 -112 L 30 -112 C 36 -150, 36 -200, 26 -230 C 10 -240, -10 -240, -26 -230 Z" fill="#2b3228" />
+      <path d="M -26 -230 C -34 -200, -34 -150, -28 -112 L 30 -112 C 36 -150, 36 -200, 26 -230 C 10 -240, -10 -240, -26 -230 Z" fill="#2e2e35" />
       <path d="M 6 -228 L 10 -114" stroke="#8a8f88" strokeWidth={3} />
       <path d="M -28 -124 L 30 -124" stroke="#161a14" strokeWidth={6} />
-      <path d="M -18 -232 C -30 -250, -10 -262, 6 -256" fill="#20251e" stroke="#161a14" strokeWidth={2} />
+      {Array.from({ length: 18 }).map((_, i) => (
+        <path key={i} d={`M ${-30 + i * 3.5} ${-236 + Math.sin(i) * 3} l ${-6 + (i % 3) * 4} ${-14 - (i % 4) * 3}`} stroke={["#efe6d6", "#b8ad9c", "#d8cfc0"][i % 3]} strokeWidth={6} strokeLinecap="round" />
+      ))}
       <path d="M -6 -236 C 0 -214, 10 -205, 18 -212" stroke="#f2c24f" strokeWidth={3} fill="none" />
       {/* hoved */}
       <g transform="translate(6,-270)">
-        <path d="M -24 -4 L -20 26 L 12 26 L 14 -4 Z" fill="#a8683e" />
-        <ellipse cx={0} cy={-22} rx={30} ry={34} fill="#c98558" />
+        <path d="M -24 -4 L -20 26 L 12 26 L 14 -4 Z" fill="#9a6440" />
+        <ellipse cx={0} cy={-22} rx={30} ry={34} fill="#b77a50" />
         <ellipse cx={-14} cy={-20} rx={8} ry={11} fill="#b06f45" />
         {/* skæg profil */}
-        <path d={`M -10 -10 C -4 ${8 + beard * 16}, 18 ${10 + beard * 18}, 32 ${-4 + beard * 6} C 30 -8, 26 -10, 22 -6 C 12 -2, 2 -4, -10 -10 Z`} fill="#20150e" opacity={0.4 + beard * 0.6} />
+        <path d={`M -10 -10 C -6 ${14 + beard * 22}, 18 ${18 + beard * 24}, 34 ${-2 + beard * 10} C 30 -8, 26 -10, 22 -6 C 12 -2, 2 -4, -10 -10 Z`} fill="#0c0806" opacity={0.75 + beard * 0.25} />
         <circle cx={14} cy={-28} r={3.5} fill="#1a100a" />
         <path d="M 6 -38 L 22 -40" stroke="#1a100a" strokeWidth={4} strokeLinecap="round" />
         <path d="M 28 -24 L 36 -12 L 28 -10" fill="#b8754a" />
         <path d="M 14 -4 C 20 0, 26 -2, 30 -6" stroke="#fbf7ee" strokeWidth={3} fill="none" />
-        {/* hår */}
-        <path d="M -30 -30 C -34 -60, -6 -72, 18 -64 C 34 -60, 40 -46, 34 -40 C 20 -50, 0 -50, -14 -44 C -20 -36, -26 -30, -30 -30 Z" fill="#1b1410" />
-        {Array.from({ length: 10 }).map((_, i) => (
-          <path key={i} d={`M ${-22 + i * 5} ${-56 - Math.sin((i / 9) * Math.PI) * 6} l 8 -10`} stroke="#3a2a20" strokeWidth={3} strokeLinecap="round" />
-        ))}
-        <path d="M -30 -30 C -32 -10, -28 0, -24 4" stroke="#1b1410" strokeWidth={6} opacity={0.5} />
+        {/* kasket */}
+        <path d="M -32 -34 C -34 -66, -8 -76, 14 -70 C 30 -66, 36 -52, 34 -40 Z" fill="#141416" />
+        <path d="M 22 -42 C 38 -44, 52 -40, 58 -34 C 46 -32, 30 -32, 18 -36 Z" fill="#0c0c0e" />
+        <path d="M -20 -60 C -6 -68, 8 -68, 18 -62" stroke="#3a3a42" strokeWidth={3} fill="none" />
+        <path d="M -30 -34 C -32 -16, -28 -4, -24 0" stroke="#1b1410" strokeWidth={6} opacity={0.5} />
+        {/* briller */}
+        <rect x={10} y={-34} width={18} height={12} rx={4} fill="#fff4d8" fillOpacity={0.15} stroke="#e2b04a" strokeWidth={2.5} />
+        <line x1={10} y1={-30} x2={-12} y2={-28} stroke="#e2b04a" strokeWidth={2} />
       </g>
       {arm(armA[1], "a1", true)}
     </g>

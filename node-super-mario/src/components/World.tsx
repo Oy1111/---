@@ -225,7 +225,7 @@ const Billboard: React.FC<{ t: number; beard: number }> = ({ t, beard }) => {
           <path key={i} d={`M 0 440 L ${Math.cos((i / 16) * Math.PI * 2 + t * 0.2) * 900} ${440 + Math.sin((i / 16) * Math.PI * 2 + t * 0.2) * 900} L ${Math.cos(((i + 0.5) / 16) * Math.PI * 2 + t * 0.2) * 900} ${440 + Math.sin(((i + 0.5) / 16) * Math.PI * 2 + t * 0.2) * 900} Z`} fill="#ffd66b" opacity={0.06 + sup * 0.06} />
         ))}
         <g transform={`translate(0,${BILL.y}) scale(1.0)`}>
-          <NodeBust beard={beard} talk={talk} blink={blinkAt(t)} smile={0.9} look={Math.sin(t * 0.8) * 0.3} id="bill" tilt={Math.sin(t * 1.3) * 2} />
+          <NodeBust beard={beard} talk={talk} blink={blinkAt(t)} smile={0.55} look={Math.sin(t * 0.8) * 0.3} id="bill" tilt={Math.sin(t * 1.3) * 2} />
         </g>
         {/* glas-refleks */}
         <path d="M -350 114 L -150 114 L -350 500 Z" fill="#fff" opacity={0.06} />
@@ -283,7 +283,7 @@ const blinkAt = (t: number) => {
   return p < 0.12 ? Math.sin((p / 0.12) * Math.PI) : 0;
 };
 
-export const beardAt = (t: number) => keys(t, [[0, 0.05], [T.skg1, 0.05], [T.gro1 + 0.5, 0.55], [T.skg2, 0.55], [T.gro2 + 0.5, 1]]);
+export const beardAt = (t: number) => keys(t, [[0, 0.15], [T.skg1, 0.15], [T.gro1 + 0.5, 0.65], [T.skg2, 0.65], [T.gro2 + 0.5, 1]]);
 
 const Arch: React.FC<{ x: number; t: number }> = ({ x, t }) => {
   const txt = "LA VARRIO";
@@ -389,8 +389,8 @@ const Barber: React.FC<{ t: number; beard: number }> = ({ t, beard }) => {
   return (
     <g>
       <rect x={x - 330} y={GROUND - 1150} width={660} height={1150} fill="#2b2340" />
-      <rect x={x - 300} y={GROUND - 660} width={600} height={90} rx={8} fill="#120f22" stroke="#4fd8ff" strokeWidth={4} />
-      <text x={x} y={GROUND - 595} textAnchor="middle" fontFamily="Anton" fontSize={72} fill="#c8f4ff" letterSpacing={12}>BARBER · LA VARRIO</text>
+      <rect x={x - 300} y={GROUND - 830} width={600} height={90} rx={8} fill="#120f22" stroke="#4fd8ff" strokeWidth={4} />
+      <text x={x} y={GROUND - 765} textAnchor="middle" fontFamily="Anton" fontSize={72} fill="#c8f4ff" letterSpacing={12}>BARBER · LA VARRIO</text>
       {/* barber-stang */}
       <g transform={`translate(${x + 300},${GROUND - 420})`}>
         <rect x={-22} y={-160} width={44} height={320} rx={22} fill="#f4f1ea" />
@@ -411,7 +411,7 @@ const Barber: React.FC<{ t: number; beard: number }> = ({ t, beard }) => {
         {/* barberstol + lys i spejlet */}
         {[-150, -50, 50, 150].map((lx) => <circle key={lx} cx={x + lx} cy={MIRROR.y - 170} r={14} fill="#fff6d8" />)}
         <g transform={`translate(${x},${MIRROR.y - 10}) scale(0.62)`}>
-          <NodeBust beard={beard} talk={mouth(t)} blink={blinkAt(t + 1)} smile={1} look={-0.3} id="mir" rimL="#ffd66b" rimR="#ff3d8b" tilt={Math.sin(t * 1.1) * 3} />
+          <NodeBust beard={beard} talk={mouth(t)} blink={blinkAt(t + 1)} smile={0.6} look={-0.3} id="mir" rimL="#ffd66b" rimR="#ff3d8b" tilt={Math.sin(t * 1.1) * 3} />
         </g>
         <path d={`M ${x - 216} ${MIRROR.y - 186} L ${x - 60} ${MIRROR.y - 186} L ${x - 216} ${MIRROR.y + 60} Z`} fill="#fff" opacity={0.1} />
         {/* SUPER i spejlets top */}
@@ -671,7 +671,7 @@ export const World: React.FC = () => {
         {/* lygtepæle */}
         {Array.from({ length: 30 }).map((_, i) => {
           const lx = -600 + i * 560;
-          return vis(lx - 200, lx + 200) ? <Lamp key={i} x={lx} t={t} /> : null;
+          return vis(lx - 200, lx + 200) && Math.abs(lx - MIRROR.x) > 420 ? <Lamp key={i} x={lx} t={t} /> : null;
         })}
         {vis(X.arch - 300, X.arch + 300) && <Arch x={X.arch} t={t} />}
         {vis(X.kiosk1 - 300, X.kiosk1 + 300) && <Kiosk x={X.kiosk1} t={t} t0={T.ure1} label="URE" kind="watch" />}
