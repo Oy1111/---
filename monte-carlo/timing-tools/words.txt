@@ -1,0 +1,23 @@
+# ord tid (sangtid) | '/' = ny tekstbid | * = nøgleord (stort guld) | ~ = kursiv accent   (verificeret med ver.py)
+For 17.95|vi 19.12|*spenderer 19.35|*lapper 19.62|/|~bror 20.0|de 20.15|kender 20.33|godt 20.6|til 20.8|det 20.95
+For 21.45|det' 21.52|fucking 21.62|ligemeget 21.98|/|for 22.35|vi' 22.55|*spændt 22.75|*op 23.05|til 23.2|det 23.35
+~Aji 23.75|~aji 24.0|kom 24.2|og 24.35|hæng 24.55|med 24.7|os 24.85|/|det' 25.0|stadig 25.15|bar' 25.5|*litty 25.85
+Når 26.22|de 26.35|*snakker 26.5|til 26.85|os 26.95|/|så 27.1|kender 27.3|vi 27.6|ikk' 27.7|til 27.95|det 28.05|/|~næ-æh 28.3
+For 29.35|vi' 29.55|*stadig 29.85|bar' 30.1|på 30.3|~(bare 30.52|~på) 30.72
+Fucking 31.2|ligemeget 31.45|om 31.85|/|de 32.05|*hader 32.2|se 32.45|os 32.6|*vågn' 32.85
+For 33.05|det' 33.25|*Monaco 33.5|ved 33.95|/|de 34.05|hader 34.2|se 34.45|os 34.6|*vinde 34.75|~ey 35.1
+*Started' 36.35|det 36.8|hele 36.95|op 37.25|*selv 37.52
+På 38.3|det 38.5|*beat 38.7|/|de 39.05|ved 39.2|vi 39.38|*ruller 39.55|op 39.85|*stilet 40.05|~(yeah) 40.4
+*Bagateller 40.55|snakker 41.15|til 41.4|mig 41.6|/|som 41.75|om 41.9|folk 42.1|de 42.4|ved 42.55
+Kommer 42.95|lig' 43.15|fra 43.3|*bunden 43.5|~brormand 43.85|/|de 44.25|ved 44.35|ikk' 44.5|hva' 44.65|der' 44.8|i 44.95|det 45.05
+Så 45.4|vi 45.5|træder 45.62|ind 45.72|på 45.82|*klubben 45.98|/|fuldt 46.4|klædt 46.68|*Valentino 46.92
+~Eh-eh-eh-ey 48.35
+Stadig 50.0|på 50.4|den 50.5|*blok 50.7|/|for 50.9|de 51.05|ved 51.15|vi 51.35|går 51.55|*all 51.9|*in 52.05
+~Eh-eh-eh-ey 52.45
+Stopper 54.72|ikk' 55.0|før 55.3|vi 55.5|har 55.6|/|fucking 55.85|*overtaget 56.3|det 56.75|~(ha) 57.0
+*YSL 57.7|/|*Salvatore 58.3|*Ferragamo 59.0
+Kommer 60.25|direkte 61.0|fra 61.6|*Milano 61.78
+*Lamborghini 62.65|*Murciélago 63.75
+Spiller 64.85|fin 65.2|drikker 65.55|*vin 66.02|/|i 66.3|*Monte 66.56|*Carlo 66.95
+~Åh-åh 67.85|/|*Monte 68.85|*Carlo 69.5
+~Eh 70.5|*Monte 71.1|*Carlo 71.8
