@@ -173,6 +173,8 @@ export const NySejr: React.FC = () => {
     [LS(17), -0.6],
     [LS(18), 0],
   ]);
+  const capTip = Math.max(P.win(t, LS(1) - 0.35, LE(1), 0.35, 0.4), P.win(t, LS(21) - 0.3, 56, 0.4, 0.1));
+  const wave = Math.max(P.win(t, LS(13), LE(13), 0.35, 0.35), P.win(t, LS(17) + 0.3, LE(18), 0.35, 0.4));
   const heroY = 1000 + Math.sin(t * 1.6) * 3 - bp * 6;
   const rimCold = "#7fa8ff";
   const rimWarm = dawn > 0.4 ? "#ffcf7a" : "#ff8ad0";
@@ -214,7 +216,7 @@ export const NySejr: React.FC = () => {
           <P.ZoneRings t={t} front={false} />
           {/* helten */}
           <g transform={`translate(540,${heroY + camY * 0.9}) scale(1.2)`}>
-            <Hero s={{ t, talk, blink, look, smile, dawn, breath: Math.sin(t * 1.6), tilt: Math.sin(t * 0.9) * 1.2 + bp * 0.6 }} rimCold={rimCold} rimWarm={rimWarm} />
+            <Hero s={{ t, talk, blink, look, smile, dawn, breath: Math.sin(t * 1.6), tilt: Math.sin(t * 0.9) * 1.2 + bp * 0.6, capTip, wave }} rimCold={rimCold} rimWarm={rimWarm} />
           </g>
           <P.ZoneRings t={t} front />
           <P.PriceTag t={t} />
