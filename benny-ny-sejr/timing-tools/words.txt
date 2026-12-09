@@ -1,0 +1,22 @@
+{focus} 36.75 Nemt se jeg' i min 37.75 *zone, / 38.0 meget i min 38.55 *zone
+{magic} 38.85 Meget 39.15 *GMT, / 39.45 kom 39.85 *to-farvet, / 40.5 *stål og 40.85 *ros'farvet
+{smoke} 41.25 Ikk' kom og sig til mig, / 42.2 du' 42.4 *varm, / 42.65 med de 42.95 *to 43.15 *grader
+{glitch} 43.45 Mange folk 43.95 *spiller, / 44.45 at de' 44.7 *hårde, / 44.95 men de' 45.35 *kronraget
+{gold} 45.8 Ny dag er en / 46.6 ny 46.8 *sejr
+{route} 47.0 Nye 47.45 *flyrejser; / 48.05 ny 48.45 *by; / 48.8 har en ny 49.4 *giz, / 49.65 derfor at konen 50.15 *græder
+{spin} 50.4 Men i morgen er en ny 51.3 *dag, / 51.5 så længe at 52.0 *kloden 52.3 *drejer
+{mono} 52.55 Plus i morgen er en 53.45 ny 53.65 *sejr, / 54.3 når vi 54.6 *hovedregner
+{gold} 55.0 Har et par 55.4 *damer, / 55.7 og de spø'r, om de må 56.8 *køre med
+{drunk} 57.1 Den måde hendes 57.75 *baller 58.0 *danser på, / 58.3 den krop får mig et 59.1 *skørt sted
+{glitch} 59.5 Færdig med at 60.3 *dæk' over folk, / 60.75 der får mig 61.42 *kørt 61.6 *ned
+{shatter} 61.85 Fjerner folk fra mig; / 62.85 de bli'r 63.15 *cuttet, / 63.3 har 63.65 *frisør med
+{smoke} 64.05 *Høj på de ting, / 64.95 som du 65.45 *mixer med 65.85 *to 66.0 *smøger
+{focus} 66.2 Jeg' bare på 66.6 min 67.2 *egen 67.4 *ting; / 67.6 ikk' det, du laver
+{ticket} 68.65 *Jakk' 68.9 kost' lidt, / 69.45 brugt lidt på nogen nye 70.45 *trøjer
+{magic} 71.0 Og de siger til mig, at de 71.95 *dryp / 72.2 mig, jeg 72.6 *øsregner
+{chat} 73.3 Sagde til min 73.75 giz: / 74.0 *"Ikk' 74.15 *stress, / 74.6 ligesom du 75.15 plejer"
+{heart} 75.55 Pige bare 76.05 *spis; / 76.4 ikk' tænk over, hva' du 77.5 *vejer
+{mono} 77.9 For hva' jeg siger, er 78.75 *sandhed / 78.95 mere end du 79.7 beger
+{magic} 80.05 Og i morgen er en ny 81.05 *dag / 81.3 og en ny 81.85 *sejr, 82.3 uhh
+{magic} 84.55 Og i morgen er en ny 85.6 *dag / 85.85 og en ny 86.6 *sejr, 87.0 uhh
+{magic} 89.0 Og i morgen er en ny 90.15 *dag / 90.4 og en ny 90.95 *sejr
