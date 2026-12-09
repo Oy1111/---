@@ -1,0 +1,24 @@
+# scene ink start slut | tekst   (*nøgleord ~kursiv ord@sangtid)
+s16 0 24.90 26.95 | Hvorfor ~ta' *16, når@25.95 jeg ka' læg'@26.35 16?@26.55
+sLean 0 27.15 29.10 | Læner mig tilbage@27.85 ~og tæller@28.25 *skejsen@28.6
+sStudio 0 29.25 31.25 | Jeg'@29.25 tilbage ind ~i *studiet,@30.2 finder@30.6 gejsten@30.9
+sBag 0 31.45 33.10 | Tasken,@31.45 ~den er pakket@31.95 der' ingen@32.3 *slanger@32.5 med på rejsen@32.85
+sEuros 1 33.20 35.00 | *Euros@33.25 i farver,@33.8 som Smarties@34.3 (Smarties)@34.75
+sCarties 2 35.05 37.40 | Kokain,@35.05 hvid@35.75 skive på min *Carties@36.55 (Carties)@37.0
+sYaris 3 37.55 39.40 | *Tre@37.55 centraler@37.95 ~i en Yaris@38.6 (Yaris)@39.05
+sPig 4 39.55 41.20 | De der kunder,@39.7 ~bror, de tømmer@40.35 deres *sparegris@40.85
+sParadise 5 41.25 42.65 | Smage@41.3 ~lidt på *paradis@41.75 (Brr)@42.35
+sShort 6 42.70 43.95 | Life@42.8 is too *short@43.45
+sEar 1 44.05 46.00 | Når@44.1 jeg lægger øret@44.6 til dem,@44.9 hører jeg *stick@45.55 talk@45.8
+sDoor 2 46.05 48.10 | Så jeg *lukker@46.5 af,@46.8 ~og mærker@47.2 lidt på hendes krop@47.75
+sMoon 5 48.15 50.60 | Putter@48.2 coke@48.45 ~i potten@48.75 og ser dem *moonwalk@49.75 (Brr)@50.3
+sBags 4 51.15 53.30 | *Cali@51.2 packs,@51.6 kvali'@52.55 bags@52.9
+sHands 4 53.50 55.60 | Mere@53.55 end to@53.8 hænder@54.0 til at tæl'@54.75 de *stacks@55.3
+sProfile 7 55.75 58.20 | Lav@55.8 *profil,@56.0 brormand@56.4 fuck,@56.9 ~at flash@57.45
+sS63 0 58.60 60.60 | *S63@58.9 entréen@59.4 hel'@59.75 frisk@59.95
+sDayNight 6 61.90 64.60 | På@62.2 vagt@62.4 både@62.6 dag@63.0 ~og *nat@63.6
+sGoods 4 68.55 70.30 | *Hælervarer,@68.8 tæller@69.75 bare@70.05
+sSwitch 1 70.45 72.15 | Hun ved@70.75 lige præcis',@71.3 ~hvor hun *tænder@71.75 mig@72.0
+sPodcast 7 72.20 74.90 | De@72.25 ku' lav' en *podcast,@73.25 men jeg'@73.7 helt mertah@74.4
+sTwoFace 5 75.00 76.90 | Folk@75.1 er *two-face,@75.6 har ikk'@76.15 ændret sig@76.55
+sExpect 0 76.95 78.40 | Men@77.0 hva' ku' jeg *forvent'@77.55 ~af dig?@77.85
