@@ -87,4 +87,29 @@ function tex(X,rgb,sp=10,seed=3,clump=1,fib=.5){const s=256,c=mk(s,s),x=c.getCon
   d.data[i*4]=rgb[0]+n;d.data[i*4+1]=rgb[1]+n;d.data[i*4+2]=rgb[2]+n*1.05;d.data[i*4+3]=255}
  x.putImageData(d,0,0);x.lineWidth=.8;for(let i=0;i<60*fib;i++){const X0=r()*s,Y0=r()*s,a=r()*6.28,l=4+r()*14;x.strokeStyle=r()<.5?`rgba(255,255,255,${.08+r()*.12})`:`rgba(0,0,0,${.06+r()*.1})`;x.beginPath();x.moveTo(X0,Y0);x.lineTo(X0+Math.cos(a)*l,Y0+Math.sin(a)*l);x.stroke()}
  return X.createPattern(c,'repeat')}
-return {R,mk,noise,paper,vig,grain,dust,step,bob,cut,rp,halftone,brush,smear,tex}})();
+// ---- GAMMEL FILM (N21/N01): flimmer pr. frame, lodrette ridser der lever 6 frames, sjældne pletter. dark = ridser lyse.
+function film(X,t,w,h,o={}){const k=w/1080,f=Math.round(t*30),r=R(f*613+11);X.save();X.setTransform(1,0,0,1,0,0);
+ const fl=(r()-.5)*2*(o.flicker??.035);if(fl>0){X.globalCompositeOperation='screen';X.fillStyle=`rgba(255,248,235,${fl})`}else X.fillStyle=`rgba(0,0,0,${-fl})`;X.fillRect(0,0,w,h);X.globalCompositeOperation='source-over';
+ for(let s=0;s<2;s++){const b=Math.floor((f+s*3)/6),rb=R(b*977+s*31);if(rb()<(o.scratch??.45)){const x0=rb()*w,len=(.3+rb()*.7)*h,y0=rb()*(h-len),dr=(rb()-.5)*30*k,jx=(r()-.5)*3*k;
+  X.strokeStyle=o.dark?`rgba(235,228,214,${.14+rb()*.18})`:`rgba(40,34,28,${.14+rb()*.18})`;X.lineWidth=(1+rb()*1.5)*k;X.beginPath();X.moveTo(x0+jx,y0);X.bezierCurveTo(x0+jx+dr*.3,y0+len*.3,x0+jx+dr*.7,y0+len*.6,x0+jx+dr,y0+len);X.stroke()}}
+ if(r()<(o.blot??.04)){X.fillStyle=o.dark?'rgba(230,222,205,.2)':'rgba(30,26,22,.2)';const br=(4+r()*14)*k;X.beginPath();X.ellipse(r()*w,r()*h,br,br*(.5+r()*.8),r()*3,0,7);X.fill()}
+ X.restore()}
+// gate weave: filmen ryster en smule i projektoren (bruges i kameraet, på 1'ere)
+function weave(t,amp=1){const r=R(Math.round(t*30)*421+7);return{dx:(r()-.5)*2.4*amp,dy:(r()-.5)*3.4*amp}}
+// ---- MORPH ("transformer"): polygon -> n punkter jævnt efter buelængde, roter B så den passer bedst på A, lerp.
+function resample(pts,n){const m=pts.length,L=[];let tot=0;for(let i=0;i<m;i++){const a=pts[i],b=pts[(i+1)%m],d=Math.hypot(b[0]-a[0],b[1]-a[1]);L.push(d);tot+=d}
+ const out=[];let seg=0,acc=0;for(let k=0;k<n;k++){const tg=k/n*tot;while(seg<m-1&&acc+L[seg]<tg){acc+=L[seg];seg++}const q=L[seg]?(tg-acc)/L[seg]:0,a=pts[seg],b=pts[(seg+1)%m];out.push([a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q])}return out}
+function alignOff(A,B){let best=0,bd=1e18;for(let o=0;o<B.length;o++){let d=0;for(let i=0;i<A.length;i+=3){const b=B[(i+o)%B.length];d+=(A[i][0]-b[0])**2+(A[i][1]-b[1])**2}if(d<bd){bd=d;best=o}}return best}
+const rot=(B,o)=>B.map((_,i)=>B[(i+o)%B.length]);
+function morph(A,B,k){return A.map((p,i)=>[p[0]+(B[i][0]-p[0])*k,p[1]+(B[i][1]-p[1])*k])}
+// ---- RØG: bølgende søjle (polygon, med uret) fra (tx,ty) opad. wid = maks bredde. Fyldes med et animeret stipple-mønster.
+function plume(tx,ty,len,wid,t,sd=1,n=22){const Lf=[],Rt=[];for(let i=0;i<=n;i++){const u=i/n,yy=ty-u*len,xx=tx-len*.08*u+Math.sin(u*5.5+t*2.4+sd)*len*.07*u+Math.sin(u*11-t*3.1+sd)*len*.012*u;
+ const w=wid*(.12+.88*Math.pow(Math.sin(Math.PI*Math.min(1,u*1.05)),.7))*(.55+.45*u);Lf.push([xx-w/2,yy]);Rt.push([xx+w/2,yy])}return Lf.concat(Rt.reverse())}
+// ---- DELT TEKST (N21 "FIK SUS AF SKYGGEN"): maske = hvor baggrunden er mørk. Lys tekst vises kun dér, mørk tekst kun i det lyse.
+let lmC=null;function lumMask(src,lo=88,hi=132,sw=540,sh=960){if(!lmC)lmC=mk(sw,sh);const x=lmC.getContext('2d',{willReadFrequently:true});x.globalCompositeOperation='copy';x.drawImage(src,0,0,sw,sh);
+ const d=x.getImageData(0,0,sw,sh),a=d.data;for(let i=0;i<a.length;i+=4){const l=.3*a[i]+.59*a[i+1]+.11*a[i+2];a[i+3]=l<=lo?255:l>=hi?0:255*(hi-l)/(hi-lo);a[i]=a[i+1]=a[i+2]=0}x.putImageData(d,0,0);return lmC}
+// ---- DROP-SHAKE: når noget lander. ev = [[tid, amplitude px], ...]
+function shake(t,ev){let dx=0,dy=0,ro=0;for(const [te,a] of ev){const d=t-te;if(d>=0&&d<.5){const e=Math.exp(-d*8);dy+=a*e*Math.cos(d*58);dx+=a*.45*e*Math.sin(d*43);ro+=a*.0007*e*Math.sin(d*37)}}return{dx,dy,rot:ro}}
+// ---- BEAT-BOUNCE: squash/stretch der toppes på hvert slag (brug på 2'ere). Returnerer {sx,sy}
+function bounce(t,beat,amt=.03){const p=((t%beat)+beat)%beat,e=Math.exp(-p*9);return{sx:1-amt*.6*e,sy:1+amt*e}}
+return {R,mk,noise,paper,vig,grain,dust,step,bob,cut,rp,halftone,brush,smear,tex,film,weave,resample,alignOff,rot,morph,plume,lumMask,shake,bounce}})();

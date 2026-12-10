@@ -1,0 +1,189 @@
+# Scene-opskrifter (kørende kode i template/)
+
+Alle tider er i sekunder fra scenens start (`lt`), medmindre andet står. `stp(t)` = `FIN.step` (stop-motion på 2'ere, 15 fps). `eo` / `eio` / `backO` = ease-out / ease-in-out / overshoot. Hver scene tegner i sit eget lag (`drawLayer`), så push-overgange kan smøre to scener på én gang.
+
+## A. FIN-biblioteket (template/fin.js)
+
+| Funktion | Hvad | Typiske tal |
+|---|---|---|
+| `paper(w,h,{col,seed,mott,specks})` | fotograferet papir (pletter, fibre, folder) | creme `#efe8da` |
+| `vig(w,h)` | vignet, tegnes med `multiply` | – |
+| `grain(X,t,w,h,a1,a2,SC)` | korn der skifter hver frame | papir `.06/.24`, noir `.085/.3` |
+| `dust(X,t,w,h,dark,amt)` | støv og hår | `.8–1.3` |
+| `film(X,t,w,h,{dark,flicker,scratch,blot})` | gammel film: flimmer pr. frame, 2 lodrette ridser i 6-frame-blokke, sjælden klat | noir `.035/.45/.04`, let `.02/.2/.02` |
+| `weave(t,amp)` | filmgate-vaklen (`dx ±1,2`, `dy ±1,7` pr. frame) | `amp .6–1` |
+| `step(t)` | tid på 2'ere | – |
+| `bob(t,grid,keys)` | kamera-bob på hver ottendedel + punch på nøgleord | – |
+| `shake(t,[[tid,styrke],…])` | drop-shake: dæmpet svingning i 0,5 s (`e=exp(-d*8)`, `cos(d*58)`) | stort objekt 12–15, mellem 6–8, lille 3–4 |
+| `bounce(t,beat,amt)` | squash/stretch på hvert slag → `{sx,sy}` | `.012–.04` |
+| `cut(X,on,SC,{col,b,x,y})` | papirklip-skygge (`shadowBlur` + offset) | – |
+| `rp(X,pts,amp,seed)` | ru papirkant på et polygon (rystende kant pr. seed) | `.5–1.4` |
+| `halftone(X,mean,spread,seed,clump)` | stipple/raster-mønster til skygger, røg og grå figurer | – |
+| `smear(X,src,x,y,w,h,v)` | lodret motion blur til push | – |
+| `resample(P,n)` / `alignOff(A,B)` / `rot(B,o)` / `morph(A,B,k)` | polygon-morph (se B) | `n=160–180` |
+| `plume(tx,ty,len,wid,t,sd,n)` | røgsøjle som polygon med svajende midterlinje | – |
+| `lumMask(canvas)` | luminans-maske til delt tekst (se C) | `lo 88`, `hi 132` |
+
+## B. Morph (transformer-overgange): "det ene bliver til det andet"
+
+```js
+const A=FIN.resample(formA,N), B=FIN.resample(formB,N);      // samme antal punkter, begge med uret
+const off=FIN.alignOff(A,B);                                 // find den rotation, der giver kortest vej
+const S=FIN.morph(A,FIN.rot(B,off),k);                       // k=eio(lin(t,t0,t1))
+// wobble midt i morphet, så det lever:
+const w=Math.sin(Math.PI*k); S.forEach((p,i)=>{p[0]+=Math.sin(i*.37+t*8)*14*w; p[1]+=Math.cos(i*.29+t*7)*10*w});
+```
+
+Opskrifter, der er bygget og testet:
+
+1. **Lyskegle → billygte** (piktogram-noir `sAB`, 3,15–3,85 s).
+   - Keglens 5 hjørner `BP` lerper mod forlygtens kegle `CP`, mens bilen kører ind fra venstre (3,25–4,0 s).
+   - Lyset skæres ud af mørket med `destination-out` (`light(P)`), så papiret under bliver lyset.
+   - Figurerne inde i lyset clippes til keglen.
+2. **Måne → bold.** Månen falder i en parabel (`y=640+804k²`) og krymper. Kameraet tilter ned (push nedad), og bolden lander med 3 hop (150 → 55 → 14 px) og shake 12 → 5 → 2.
+3. **Bold → sort skærm.** Bolden flyver mod kameraet og vokser til r=4200 på 0,6 s. Fyld med INK, så næste scene kommer ud af det sorte.
+4. **Mand → grå → røg → cigar** (piktogram-noir `sDE`).
+   - Silhuetten `CLAW` bliver grå stipple (`smokeFill` med alpha `kc`, 12,35–12,7 s).
+   - Polygonet morpher derefter til `FIN.plume` fra cigarspidsen (12,55–13,45 s), med wobble.
+   - Bagefter stiger `smokeBits` (løse totter) fra cigaren i askebægeret.
+5. **Sol → hjerte** (showcase `s1`, 3,62–4,0 s): `circPts` → `heartPts` (bézier-samplet), mens farven blandes `#f0a040` → rød.
+6. **Hjerte-konturer → dørkarme** (showcase `heartLock`, `morph`-parameteren): 7 koncentriske `heartPts` morpher til `rectPts` (3,55–3,95 s), før kameraet zoomer ind i korridoren.
+7. **Kort folder ud** (piktogram-noir, ved TMAP): `scaleY` via `backO` fra 0, med et mørkt kant-overlay mens det står på højkant. Danmark er tegnet fra lon/lat:
+   `ll=([lo,la])=>[540+(lo-10.35)*.559*240, 1140-(la-56.15)*240]`.
+
+## C. Delt tekst: halvt hvid og halvt sort over en lyskant (N21)
+
+Tegn al tekst TO gange i hver sin offscreen:
+- `TXL` i lys farve (creme);
+- `TXD` i mørk farve (INK).
+
+Lav så en luminans-maske af det færdige billede, FØR teksten kommer på:
+
+```js
+const mask=FIN.lumMask(c);                 // alpha 255 hvor billedet er MØRKT
+TLX.globalCompositeOperation='destination-in';  TLX.drawImage(mask,0,0,W*SC,H*SC);   // lys tekst kun på mørkt
+TDX.globalCompositeOperation='destination-out'; TDX.drawImage(mask,0,0,W*SC,H*SC);   // mørk tekst kun på lyst
+M.drawImage(TXD,0,0); M.drawImage(TXL,0,0);
+```
+
+Fælde: på et travlt mønster (ternet jakke, mursten) bliver ordet hakket i striber. Læg en mørk gradient bag tekstzonen i den scene (showcase `s2`: `rgba(12,12,12,.86)` → 0 over 760 px). Så sker splittet kun ved rigtige lyskanter.
+
+## D. Skygger
+
+- **Cast shadow** (figurer på gulv, `castShadow(draw,fy,sk,sq,a)` i piktogram-noir):
+  1. Tegn figuren i `SHX` med transformen `translate(0,fy); transform(1,0,-sk,-sq,0,0); translate(0,-fy)`. Det vælter den bagud og flader den ud.
+  2. Fyld den med `source-in` og et mørkt stipple-mønster.
+  3. Tegn den blurret med alpha ,8.
+- **Vægskygge** (rapperen på murstensvæggen, `silShadow(draw,dx,dy,col,a)`): samme figur som silhuet (`rapper(t,true)`), forskudt `(130,-24)`, farve `#57544e`, `blur(3px)`.
+- **Papirklip-skygge** på alle udklip: `cut(1,{b,x,y,col})` … `cut(0)`. Slå den fra i silhuet-pas (`NOSH=1`).
+
+## E. Røg med korn
+
+`smokeFill(P,t,a)` fylder polygonet `P` med stipple-mønsteret `HTS`. Mønstret scrolles opad hver frame:
+
+```js
+HTS.setTransform(new DOMMatrix().translate(R(STEP)()*60, -(t*90)%192));
+```
+
+Så "koger" kornet inde i røgen. Kanten er `FIN.rp(…,1.6, 900+STEP%3)`, så den ryster på 2'ere. Skorstensrøg: `smokeCh` (puffs der stiger, vokser og falmer). Aldrig glat grå `fill`: røg skal være kornet.
+
+## F. Hjerte-lås → rapper → hjertet åbner i 3D → døre (V3)
+
+`heartLock(cx,cy,s,{th,open,eyeX,blink,morph})`:
+- **Ekstrudering:** 8 lag hjerter forskudt med `dep=s*.075`, mørkere bagud. 3D-drej: `scale(cos(th),1)` + forskydning `sin(th)*dep*2`.
+- **Front:** radial gradient, glanskant, halftone-skygge, låseplade med 4 skruer. Nøglehullet er en clip-sti, og bag den sidder hud + et øje der kigger rundt (`eyeX`) og blinker (`blink`).
+- **Åbning:** frontpladen er hængslet i venstre kant, `scale(cos(open*1.9),1)` omkring `cx-.5s`. Bagsiden vises mørkerød, når `cos<0`.
+- **Indre:** sort med koncentriske hjerter i `DCOL`-farverne (rød, grå, creme). De morpher til dørkarme (`morph`).
+
+Kamera i `s2`:
+- start helt tæt på hjertet (`Z0=900/HS`, sømløst fra s1's hjerte i 900 px);
+- zoom ud til hele rapperen (1,3–2,3 s);
+- zoom tilbage (2,9–3,4 s);
+- hjertet drejer `th` 0 → ,6 → ,15 og åbner (3,12–3,5 s);
+- zoom ×5 ind i hullet (3,4–4,0 s) → korridoren.
+
+`rapper(t)`: ternet jakke (`PLAID`-mønster), hvid T-shirt med sort meander, mikrofon-kugle med net, knytnæve med fingerled, ansigt med skygge-facet, baglæns kasket, solbriller med glans. Munden åbner på hvert slag. Muren er buet og af mursten.
+
+`s3` korridor:
+- dørkarm `i` ligger i dybden `z=.5+(i-fr)*.9`, med halv-størrelse `(300/z, 560/z)` og tykkelse `46/z`;
+- farverne roterer;
+- dørbladene er hængslet til venstre: frikantens dybde `z-.508*sin(phi)`, x `-254+508*cos(phi)`;
+- lys for enden vokser;
+- hvidt blink de sidste 0,3 s → næste scene.
+
+## G. Diskette → sol → rigtigt København (V5/N07)
+
+`floppy()`: metal-skodde med gradient glider til side (,6–1,2 s), etiket "lyrik dk" på et grønt bånd, skrivebeskyttelse.
+
+Navet (`hub()`):
+- lyser op (1,3–1,7 s);
+- disketten falmer (1,75–2,3 s);
+- navet flytter sig og vokser til en orange sol med stråler og glød (1,95–2,8 s).
+
+Samtidig rejser byen sig nedefra (`city()`, 2,05–2,75 s):
+- CC-foto (`assets/nyhavn2.jpg`) med navy multiply-toning;
+- `ENG` (bølgende tusch-linjer, "gamle noder") lagt på med overlay;
+- en gradient der blender himlen ind i mørket;
+- spejling under fotoet: lodret flip, alpha ,5 og bølgelinjer.
+
+## H. YouTube 2012 (V4)
+
+`s4`:
+- logoet "You" + rød "Tube"-boks;
+- søgefelt, titel, kanal, gul "Abonner" der bliver til "✓ Abonneret" efter klikket;
+- afspiller med kontrol-bar (tid, 360p, rød progress);
+- visninger der tæller op til 5.500.000;
+- like-bar, beskrivelse og kommentarer ("hvem lytter i 2026? :D").
+
+Markøren er en tegnet pil og klikker play efter 0,6 s.
+
+I afspilleren kører en Movie Maker-lyric:
+- himmel-gradient med roterende stråler og en notesblok;
+- Anton-ord med tyk sort kontur og gradient-fyld, der popper ind (1,35 → 1,15 → 1,05 → 1).
+
+Gule pop-up-skilte med sort X-knap popper ind (backO) på slagene, med shake 7. Den mørke note-pille "Kan du huske, da man så lyrics sådan her?" popper ind ved 0,25 s. Siden zoomer langsomt 1 → 1,12.
+
+## I. Projektor med rigtige fotos (N10)
+
+- **Lærredet** er en skæv firkant `SQ`. Billedet mappes affint:
+  `X.transform((p1-p0)/iw, …, p0)`, plus `contrast/saturate/sepia` og et hotspot.
+- **Lysbilleder** skifter på hvert 2. slag: det nye glider ind fra højre på 0,14 s, med hvidt blink og et klik i lyden. Er billedet en seddel (`NOTE`), så "contain" på papir i stedet for "cover".
+- **Lyskeglen** går fra linsen med `screen`-blend, og støvkorn driver op i den.
+- **Rummet:** projektor-kasse, publikums-silhuetter og tusch-linjer i baggrunden.
+
+## J. Brand-produkt (Capri-Sun-posen)
+
+`pouch(cx,cy,s,th,sq,t)`:
+- **Form:** sølvpose med bézier-buede sider, der klemmes ind med `sq`, og krympet top (lodrette riller).
+- **Folie:** metallic gradient, hvor highlight-stopperne flytter sig med `th`, så den ser 3D ud, når den drejer.
+- **Tryk:** orange sol med stråler, "Capri-Sun" i Playfair 700 italic, hvid med navy kontur, et orange "ORANGE"-bånd og appelsinskiver.
+
+Animation:
+- Den falder ind på 0,32 s med squash (,86 → ,93 → 1,04 → 1) og shake 15.
+- Den drejer `th=sin(t*2.4)*.5`.
+- Sugerøret glider ned i (1,45–1,75 s).
+- Den klemmes (2,3–2,9 s), og dråber sprøjter ud.
+- Baggrunden er roterende sunburst.
+
+Samme skabelon kan bruges til andre produkter: dåse (cylinder + ellipse-top), flaske (silhuet + etiket-bånd), sko (sidebillede + logo-swoosh som path) og pakke (kasse + 3D-side).
+
+## K. Danske sedler og bundter (V3)
+
+- `NOTE`: illustreret 1000-kr-seddel tegnet i offscreen, med guilloche-bølger, rammer, "1000", "ET TUSINDE KRONER", rosette og bro-motiv. Den er stiliseret og er ikke en kopi.
+- `note(cx,cy,w,ro,fy)`: seddel der flipper i luften (`scaleY=|cos|`, mørkere bagside).
+- `bundle()`: bundt med hvid "10.000"-banderole. 7 bundter stables med 0,17 s mellemrum, hver med shake 7 og et thud.
+- Til sidst et skilt ("7 LAPPER | 7.000 kr.") med backO.
+
+## L. Outro
+
+Titel i verdenen (piktogram-noir: små gående mænd i lyset; showcase: hjerte-lås der blinker). Derefter:
+- ikonerne ♥ / ⊕ / 💬, tegnet med paths;
+- LIKE "hvis den ramte" · FØLG "for mere" · SKRIV "hvad du synes", med 0,25 s mellemrum;
+- "og ønsk det næste nummer".
+
+## M. Lyd (beat5.py / beat6.py, kun numpy)
+
+- **Byggeklodser:** `kick`, `snare`, `hat`, `bass`/`b808`, `keys`/`pad`, `crackle` (vinyl).
+- **SFX:** `thud` (landing), `slap` (papir), `whoosh`, `sweep` (op/ned), `slide` (metal-skodde), `creak` (dør), `chime`, `pop`, `click`, `whir` (projektor), `squelch` (pose), `flutter` (sedler), `hiss` (røg), `engine`, `flap` (kort).
+
+Læg SFX på præcis samme tider som `SHK`-listen og nøgleordene i HTML'en.

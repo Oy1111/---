@@ -57,7 +57,7 @@ Læs `references/finish-referencekvalitet.md`. Kort fortalt: en canvas-tegning l
 - tekst-slam med grå smear i 3 frames, og gamle linjer der går grå, blurrer og glider op;
 - push-overgange med glat motion blur og overshoot.
 
-Kode: `template/fin.js` (paper, vig, grain, dust, step, bob, cut, rp, halftone, brush, smear, tex). Færdige eksempler:
+Kode: `template/fin.js` (paper, vig, grain, dust, step, bob, cut, rp, halftone, brush, smear, tex + nyt: film, weave, resample/alignOff/rot/morph, plume, lumMask, shake, bounce). Gammel film, morph-overgange, delt sort/hvid tekst, drop-shake, røg med korn og cast shadows er bygget i `template/piktogram-noir.html` (N21) og beskrevet i skill **lyrik-videos-dk** (`references/scene-opskrifter.md`), som også har hjerte→døre, diskette→sol→by, YouTube 2012, projektor, brands og sedler. Færdige eksempler:
 - `template/piktogram-pro.html` (N24/N21 genopbygget med egne motiver, lyd `beat3.py`);
 - `template/stile-pro.html` (mørkt papirklip N27, filt-collage N06, 404-nat N11, grøn ild N08, match-zoom sol→måne, lyd `beat4.py`);
 - `template/stil-kit-2.html` (første batch-2-øvelse, uden finish, til sammenligning).
