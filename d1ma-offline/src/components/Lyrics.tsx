@@ -16,7 +16,10 @@ const WARM = "linear-gradient(180deg,#fff4d6 0%,#ffd28a 45%,#e59a43 75%,#8a4a14 
 const GHOST = "linear-gradient(180deg,#ffffff 0%,#dfe8f3 60%,#a9bbd3 100%)";
 const SHADOW = "0 6px 18px rgba(0,0,0,.85), 0 2px 3px rgba(0,0,0,.9)";
 
+// paddingTop: ringen over Å (og accenter) rager op over linjeboksen og bliver ellers skåret væk af background-clip
 const clip = (bg: string): React.CSSProperties => ({
+  paddingTop: "0.24em",
+  marginTop: "-0.24em",
   backgroundImage: bg,
   WebkitBackgroundClip: "text",
   backgroundClip: "text",
@@ -195,7 +198,7 @@ const KeyRow: React.FC<{ words: Word[]; t: number; style: string; size: number }
     );
   };
   return (
-    <div style={{ position: "relative", margin: "6px 0 34px", whiteSpace: "nowrap" }}>
+    <div style={{ position: "relative", margin: `${/å/i.test(words.map((w) => w.w).join("")) ? Math.round(size * 0.12) : 6}px 0 34px`, whiteSpace: "nowrap" }}>
       <div>{words.map((w, j) => renderWord(w, j))}</div>
       {anyOn && (
         <Reflection t={t} k={kRow}>
