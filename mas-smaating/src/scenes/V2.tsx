@@ -1,5 +1,5 @@
 import React from "react";
-import { C, P2, clamp, easeInOut, easeOut, inv, lerp, mix, on, poly, pulse, rng } from "../lib";
+import { C, P2, backOut, clamp, easeInOut, easeOut, inv, lerp, mix, on, poly, pulse, rng } from "../lib";
 import { at } from "../data/timing";
 import { Cam, Frame, SP, handheld } from "../engine/Scene";
 import { Bokeh, Dust, Glint, Halo, Haze, Moon, Sparks, StarTrails, Trail } from "../engine/Light";
@@ -64,6 +64,108 @@ export const S7Dryp: React.FC<SP> = ({ t, lt }) => {
   );
 };
 
+/* Capri-Sun-pose (egen tegning: sølvpose med krympede kanter, sugerør i hjørnet, navnet som tekst – ikke mærkets logo) */
+const Pouch: React.FC<{ t: number; sweep: number; juice: number; squeeze: number }> = ({ t, sweep, juice, squeeze }) => {
+  const W2 = 112;
+  const H = 350;
+  // flad stand-pose: lige forsegling foroven, siderne buer let ud mod bunden, bred bundfold
+  const outline = `M${-W2 + 6},-${H} L${W2 - 6},-${H} Q${W2 + 4},-${H * 0.55} ${W2 + 16},-46 Q${W2 + 16},0 ${W2 - 16},8 Q0,20 ${-W2 + 16},8 Q${-W2 - 16},0 ${-W2 - 16},-46 Q${-W2 - 4},-${H * 0.55} ${-W2 + 6},-${H}Z`;
+  return (
+    <g transform={`scale(${1 - squeeze * 0.06},${1 + squeeze * 0.02})`}>
+      <defs>
+        <linearGradient id="gFoil" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#3a3f4c" />
+          <stop offset="0.18" stopColor="#c9d0dc" />
+          <stop offset="0.32" stopColor="#f4f7fc" />
+          <stop offset="0.5" stopColor="#8f97a8" />
+          <stop offset="0.7" stopColor="#d9dee8" />
+          <stop offset="0.88" stopColor="#6d7486" />
+          <stop offset="1" stopColor="#2c303b" />
+        </linearGradient>
+        <linearGradient id="gSweep" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
+          <stop offset="0.5" stopColor="#fff6e0" stopOpacity="0.85" />
+          <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+        </linearGradient>
+        <clipPath id="cpPouch">
+          <path d={outline} />
+        </clipPath>
+      </defs>
+      {/* skygge i kopholderen */}
+      <ellipse cx={0} cy={8} rx={W2 + 10} ry={26} fill="#000" opacity={0.75} filter="url(#glow8)" />
+      {/* sugerør (bag forsiden i toppen, stikker op i højre hjørne) */}
+      <g transform={`translate(${W2 - 38},-${H - 10}) rotate(14)`}>
+        <rect x={-7} y={-150} width={14} height={190} rx={4} fill="#f2efe6" opacity={0.92} />
+        <rect x={-4} y={-150 + 150 * (1 - juice)} width={8} height={150 * juice} fill="#ff9a2e" opacity={0.95} />
+        <rect x={-7} y={-150} width={4} height={190} fill="#ffffff" opacity={0.7} />
+        <path d="M-7,-112 L7,-112 M-7,-106 L7,-106 M-7,-100 L7,-100" stroke="#cfc9b8" strokeWidth={2} />
+      </g>
+      {/* selve posen */}
+      <path d={outline} fill="url(#gFoil)" />
+      <g clipPath="url(#cpPouch)">
+        {/* rynker i folien */}
+        {[-70, -32, 12, 48, 84].map((x, i) => (
+          <path key={i} d={`M${x},-${H - 30} Q${x + 14 * Math.sin(i * 2.1)},-${H / 2} ${x - 8},-20`} stroke={i % 2 ? "#ffffff" : "#3b404d"} strokeWidth={i % 2 ? 4 : 3} opacity={0.35} fill="none" />
+        ))}
+        {/* navy etiket med navnet, egen sol og appelsinskive */}
+        <rect x={-W2 + 10} y={-250} width={2 * W2 - 20} height={148} rx={18} fill="#14284a" />
+        <rect x={-W2 + 10} y={-250} width={2 * W2 - 20} height={148} rx={18} fill="none" stroke="#2f4f86" strokeWidth={3} />
+        <g transform="translate(-52,-212) scale(0.8)">
+          <circle r={20} fill={C.amber} />
+          {Array.from({ length: 10 }).map((_, i) => {
+            const a = (i / 10) * Math.PI * 2 + t * 0.6;
+            return <line key={i} x1={Math.cos(a) * 26} y1={Math.sin(a) * 26} x2={Math.cos(a) * 36} y2={Math.sin(a) * 36} stroke={C.gold} strokeWidth={4} strokeLinecap="round" />;
+          })}
+        </g>
+        <text x={0} y={-132} textAnchor="middle" fontFamily="Playfair, Georgia, serif" fontStyle="italic" fontWeight={700} fontSize={44} textLength={172} lengthAdjust="spacingAndGlyphs" fill="#fff7e8">
+          Capri-Sun
+        </text>
+        <g transform="translate(52,-40)">
+          <circle r={42} fill="#ff8a1f" />
+          <circle r={34} fill="#ffc15a" />
+          {Array.from({ length: 8 }).map((_, i) => {
+            const a = (i / 8) * Math.PI * 2;
+            return <line key={i} x1={0} y1={0} x2={Math.cos(a) * 34} y2={Math.sin(a) * 34} stroke="#ff9a2e" strokeWidth={3} />;
+          })}
+          <circle r={6} fill="#fff1c9" />
+        </g>
+        {/* krympet forsegling i toppen */}
+        <rect x={-W2 - 10} y={-H} width={2 * W2 + 20} height={30} fill="#d7dce6" opacity={0.6} />
+        {Array.from({ length: 30 }).map((_, i) => (
+          <line key={i} x1={-W2 + i * 7.6} y1={-H} x2={-W2 + i * 7.6} y2={-H + 30} stroke="#6d7486" strokeWidth={2} opacity={0.7} />
+        ))}
+        {/* krympede side-forseglinger */}
+        {[-1, 1].map((s) => (
+          <g key={s}>
+            <path d={`M${s * (W2 - 6)},-${H} Q${s * (W2 + 4)},-${H * 0.55} ${s * (W2 + 16)},-46`} stroke="#e6ebf3" strokeWidth={22} fill="none" opacity={0.35} />
+            {Array.from({ length: 26 }).map((_, i) => {
+              const y = -H + 10 + i * ((H - 60) / 26);
+              const k = (y + H) / (H - 46);
+              const x = s * (W2 - 6 + 22 * k * k);
+              return <line key={i} x1={x - s * 10} y1={y} x2={x + s * 2} y2={y + 4} stroke="#6d7486" strokeWidth={2} opacity={0.6} />;
+            })}
+          </g>
+        ))}
+        {/* bundfold */}
+        <path d={`M${-W2 + 8},-34 Q0,-10 ${W2 - 8},-34`} stroke="#ffffff" strokeWidth={4} opacity={0.4} fill="none" />
+        <path d={`M${-W2 + 8},-28 Q0,-4 ${W2 - 8},-28`} stroke="#2a2e38" strokeWidth={4} opacity={0.5} fill="none" />
+        {/* lys fra forbikørende gadelamper glider hen over folien */}
+        <rect x={lerp(-W2 - 160, W2 + 40, sweep)} y={-H - 20} width={120} height={H + 60} fill="url(#gSweep)" transform="skewX(-18)" style={{ mixBlendMode: "screen" }} />
+        {/* rav kantlys fra instrumentbrættet */}
+        <path d={`M${W2},-${H} L${W2 + 4},-40`} stroke={C.amber} strokeWidth={8} opacity={0.7} />
+        {/* kondens-dråber */}
+        {[[-74, -290], [-58, -70], [-86, -150], [30, -300], [84, -230], [70, -110]].map(([x, y], i) => (
+          <g key={i}>
+            <circle cx={x} cy={y} r={4 + (i % 3)} fill="#eef4ff" opacity={0.75} />
+            <circle cx={x - 1.5} cy={y - 1.5} r={1.6} fill="#ffffff" />
+          </g>
+        ))}
+      </g>
+      <path d={outline} fill="none" stroke="#e9eef7" strokeWidth={3} opacity={0.6} />
+    </g>
+  );
+};
+
 /* ───────────── S8 · KOPHOLDER: i bilen om natten – damp fra lungen, en sølvpose i kopholderen ───────────── */
 export const S8Kop: React.FC<SP> = ({ t, lt }) => {
   const hvaes = at("hvæs", 7);
@@ -80,9 +182,14 @@ export const S8Kop: React.FC<SP> = ({ t, lt }) => {
   const steamK = easeOut(inv(hvaes - 0.05, lunge + 0.8, t));
   const glint = pulse(t, kop, 2.5);
   const hh = handheld(t, 1.2, 540, 960);
+  const push = easeInOut(inv(capri - 0.1, capri + 0.5, t));
+  const drop = backOut(clamp((t - (capri - 0.12)) / 0.34));
+  const sweep = clamp((t - capri - 0.15) / 0.55);
+  const juice = easeOut(inv(kop + 0.05, kop + 0.45, t));
+  const squeeze = Math.sin(clamp((t - kop) / 0.3) * Math.PI) * on(t, kop, 0.05);
   return (
     <Frame>
-      <Cam c={{ z: 1.02 + lt * 0.012, x: hh.x, y: hh.y + Math.sin(t * 13) * 1.5, rot: hh.rot }}>
+      <Cam c={{ z: 1.02 + lt * 0.012 + push * 0.36, x: hh.x + push * 250, y: hh.y + Math.sin(t * 13) * 1.5 + push * 330, rot: hh.rot }}>
         {/* udsigt gennem forruden */}
         <Sky horizon={640} top="#05070f" mid="#0d1832" bot="#2d3a64" />
         <g>
@@ -167,22 +274,15 @@ export const S8Kop: React.FC<SP> = ({ t, lt }) => {
         <path d="M620,1980 L700,1360 L1020,1360 L1140,1980Z" fill="#0d1018" stroke="#232a3c" strokeWidth={4} />
         <ellipse cx={870} cy={1560} rx={120} ry={46} fill="#030407" stroke={C.amber} strokeWidth={4 + glint * 6} opacity={0.9} />
         <ellipse cx={870} cy={1560} rx={120} ry={46} fill="none" stroke={C.amber} strokeWidth={14} opacity={0.25 + glint * 0.6} filter="url(#glow8)" />
-        {/* sølvpose med sugerør (ingen logo) */}
-        <g transform={`translate(870,${1560 - on(t, capri - 0.15, 0.3) * 40}) rotate(-6)`}>
-          <defs>
-            <linearGradient id="gPouch" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#5c6170" />
-              <stop offset="0.35" stopColor="#e9edf5" />
-              <stop offset="0.55" stopColor="#9aa1b2" />
-              <stop offset="1" stopColor="#3c404c" />
-            </linearGradient>
-          </defs>
-          <path d="M-62,-10 L-56,-250 Q0,-262 56,-250 L62,-10 Q0,6 -62,-10Z" fill="url(#gPouch)" />
-          <path d="M-56,-250 Q0,-262 56,-250" stroke="#f5f7fb" strokeWidth={3} fill="none" />
-          <rect x={18} y={-330} width={10} height={100} fill="#e9e3d2" transform="rotate(8 23 -280)" />
-          <path d="M-40,-200 L-36,-40" stroke="#ffffff" strokeWidth={6} opacity={0.6} />
-          <Glint x={-30} y={-180} s={20 + glint * 60} color="#ffffff" />
-        </g>
+        {/* Capri-Sun falder ned i kopholderen på CAPRI-SUN */}
+        {t > capri - 0.1 && (
+          <g transform={`translate(870,${1575 - (1 - drop) * 1750}) rotate(${-5 + (1 - drop) * 18})`}>
+            <Pouch t={t} sweep={sweep} juice={juice} squeeze={squeeze} />
+            <Glint x={-60} y={-300} s={18 + glint * 70} color="#ffffff" />
+          </g>
+        )}
+        {/* kopholderens forkant foran posen */}
+        <path d="M750,1575 Q870,1625 990,1575" stroke={C.amber} strokeWidth={5} fill="none" opacity={0.9} />
         <Dust t={t} n={30} area={[0, 300, 1080, 800]} color="#cfd8ea" op={0.4} />
       </Cam>
     </Frame>

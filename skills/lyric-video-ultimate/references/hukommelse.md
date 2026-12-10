@@ -7,6 +7,7 @@ Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen 
 - Vil have, at du bare kører hele vejen (storyboard → scener → render → levering) uden at spørge om godkendelse undervejs.
 - Skriver ofte via diktering/hurtigt: "Continental", "Co", "Continue" = **fortsæt**. Afbryder du en lang kommando, så tjek om den stadig kører, før du starter den igen.
 - Vil have, at hukommelsen opdateres og skillet bliver bedre efter HVER video (regel fra 2026-12-09).
+- Når et produkt nævnes (fx "Capri-Sun"), vil brugeren se det tydeligt som DET produkt. Mærkets foto/logo må ikke kopieres → tegn en egen, genkendelig version (form, materiale, sugerør osv.) med navnet som tekst, og animér den på ordet (fald ind, lys-sweep, detalje der reagerer).
 - Beder om en længde (fx "55 sec"). Kan sangteksten ikke rummes + outro, så sig tydeligt hvorfor videoen bliver længere, og tilbyd en præcis-længde-version.
 
 ## Lavede videoer (kort, detaljer i stil-register.md)
@@ -27,6 +28,7 @@ Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen 
 - Overlappende dialog (skits/intro) høres kun delvist → sæt rækkefølge og tider manuelt.
 - Italic-markup over flere ord (`_a b_`) bryder parseren – ét ord ad gangen.
 - `stills.mjs ... | tail` skjuler crashes: et opslag der kaster (fx `at("op", 999)`) gav exit 0 og manglende stills. Tjek altid antal filer / læs fejlen.
+- Wikimedia/Openverse giver ofte 429 (delt IP) og Octen 403 – stol ikke på billedsøgning; tegn selv eller brug brugerens egne billeder.
 - Octen-billedsøgning kan give 403 og Wikimedia rate-limit → WebSearch + og:image fra Viberate/YouTube-thumbnails.
 - Brand-logoer på kunstnerens tøj tegnes ikke (kun form/farver).
 - Hurtige reveals (<0,5 s) ses ikke – gør store "wow"-overgange ≥0,9 s.
