@@ -5,4 +5,3 @@
 - Find altid billeder af rapperne (Deezer API: kunstnerfoto + covers) og brug dem som karakterer. Søg navn + "rapper" for at ramme den rigtige person.
 - Nævner teksten et brand, en bil, et ur, et sted eller et flag (Mercedes, YSL, Lamborghini, Monaco …), så find det rigtige logo/billede og sæt det fancy ind (guldfolie, skilte, poser, flag der vajer).
 - Svar på dansk. Videoer: 9:16, 1080×1920, typisk 55 s.
-- **TikTok-regler:** aldrig gambling i billedet (roulette, spillemaskiner, jetoner, spillekort, CASINO/JACKPOT/ALL IN-skilte), stjern bandeord ud i teksten, pas på alkohol/stoffer/våben. Monte Carlo v1 blev afvist pga. kasino-grafik.
