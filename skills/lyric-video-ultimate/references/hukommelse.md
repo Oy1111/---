@@ -3,6 +3,7 @@
 Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen før hver kørsel. Efter hver video tilføjes nye punkter, og forældede punkter rettes eller slettes (filen skal forblive kort og sand).
 
 ## Brugeren
+- **Ingen SFX** i lyric-videoerne: kun sangen (bad om at fjerne dem 2026-12-10, Kærlighed v2 → v3). Gælder også selv om lyrik-videos-dk §1.5 nævner SFX.
 - Når brugeren nævner **lyrik-videos-dk**, er det master-skillet for alle danske lyric-videoer: dets finish (§4), anti-slop-tjekliste (§5) og levering (crf 25) skal med, også når stilen opfindes med lyric-video-ultimate.
 - Svar altid på dansk, kort og konkret.
 - Vil have, at du bare kører hele vejen (storyboard → scener → render → levering) uden at spørge om godkendelse undervejs.

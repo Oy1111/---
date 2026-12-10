@@ -28,7 +28,7 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
    - Skriv planen som en tabel: tid, tekst, motiv, overgang ind, hvad lander på beatet.
    - Ord-til-objekt-regler: §3.
 4. **Byg i canvas.** Kopiér den skabelon, der ligner mest, og hold kontrakten: `#c`, `renderAt(t)`, `TOTAL`, `window.ready`, `?scale=`. Hver scene er en funktion `sX(t)` på egen lag-canvas. Bag på kommer det fælles finish-pas i `renderAt` (§4).
-5. **Lyd.** Brug brugerens sang. Læg SFX præcis på morph, landinger, klik og pop (whoosh, thud, slap, creak, pop, click, hiss), og mix dem lavt under vokalen.
+5. **Lyd.** Brug kun brugerens sang. **Ingen SFX**, medmindre brugeren selv beder om det (brugeren fik SFX fjernet igen på Kærlighed, 2026-12-10). `template/remotion-fin/sfx.py` findes, hvis de en dag ønskes.
 6. **Kritik-loop.** Render stills: `node template/render.mjs stills side.html mappe t1 t2 …`. Byg et kontaktark med `ffmpeg … tile=8x3` og læg det ved siden af referencens ark. Ret de 3 største afvigelser, og gentag mindst 2 gange.
 7. **Render og lever.**
    - Render: `node template/render.mjs video side.html ud.mp4 --audio lyd.wav --workers 4`. Den skriver crf 18 og frames i `ud.mp4_frames`.
@@ -104,7 +104,7 @@ Objekter **bouncer på beatet** (`FIN.bounce`: squash/stretch 2–4 %). Alt, der
 - [ ] Figurer er høje og facetterede (hat, frakke, taske, cigaret), ikke pinde. Proportioner som N21/N24.
 - [ ] Teksten ligger i den øverste zone, nøgleord slammes på ordtiden, og gamle linjer bliver grå, blurrer og glider op.
 - [ ] Mindst ét ord er delt sort/hvidt over en lyskant (hvis scenen har lys og mørke).
-- [ ] Hver landing har shake og SFX. Hvert beat har en lille bounce.
+- [ ] Hver landing har shake. Hvert beat har en lille bounce. (SFX kun hvis brugeren beder om det.)
 - [ ] Ingen watermark, @-handle eller TikTok-logo fra referencerne, og ingen kopierede figurer. Egne motiver i stilens grammatik.
 - [ ] Outro: titel i verdenen → ♥ LIKE "hvis den ramte" · ⊕ FØLG "for mere" · 💬 SKRIV "hvad du synes" + "og ønsk det næste nummer". Rækkerne kommer én ad gangen (~0,25 s mellemrum). Ikoner er tegnet med paths, ikke emoji.
 - [ ] Byer og steder er 3D-verdener med dybde, kamerabevægelse og spejling, ikke flade fotos.
@@ -115,7 +115,7 @@ Objekter **bouncer på beatet** (`FIN.bounce`: squash/stretch 2–4 %). Alt, der
 `template/remotion-fin/` er FIN porteret til Remotion (brugt på Kirkevinduet, Gilli, Atypisk, Kesi - Kærlighed):
 - `fin.ts`: `bob(t, nøgletider)` på de rigtige beats (BEATS), `weave`, `shake(t, [[tid, px]])`, `bounce`, `drift`. Læg dem på kamera-transformen; teksten får bob+shake+weave, men ikke drift/zoom.
 - `FilmFinish.tsx`: støv/hår, flimmer og svage ridser som overlay øverst. Grain og løftet sort (`colorlevels` ~0,075) lægges på i ffmpeg-postfx, hver frame.
-- `sfx.py`: syntetiske SFX (glas-ting, skår, revne, whoosh, thud, chime, pop) lagt på ordtider og mixet ved −17 dB under vokalen. Ret hændelseslisten pr. sang.
+- `sfx.py`: syntetiske SFX (glas-ting, skår, revne, whoosh, thud, chime, pop) på ordtider, −17 dB under vokalen. **Bruges ikke som standard**: brugeren vil kun have sangen.
 - `render-chunks.sh`: render i bidder på ~420 frames (én lang Remotion-render med tung SVG dør med Chrome-OOM).
 - **Glatte 2,5D-stile** (én verden, kamera-rejse): ingen 2'ere. Brug i stedet bob + weave + drift, så "moving" når ~0,7 i `finish_scan.py` (uden dem: 0,51).
 - **Ord-slam på lange ord:** skalér slam ned (0,35× for ord over 8 bogstaver), ellers klippes de ved kanten.
