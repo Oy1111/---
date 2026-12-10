@@ -63,6 +63,7 @@ Regler:
 
 ## 6. Steder (København og Danmark)
 
-- **Foto:** Nyhavn, Christiansborg, Rundetårn, Den Lille Havfrue, Tivoli, Bispebjerg, Nørrebro (Openverse har mange CC-fotos). Ton dem navy eller sepia, og læg tusch-linjer og korn på, så de passer ind i stilen.
+- **Byen selv er altid en 3D-verden** (`city()` i `lyrik-showcase.html`), aldrig et foto sat ind som baggrund. Det har brugeren bedt om.
+- **Fotos af steder** (Nyhavn, Christiansborg, Rundetårn …) bruges kun som billede i billedet: i projektoren, i en ramme eller som postkort. Ton dem navy eller sepia, og læg korn på.
 - **Tegnet:** skyline-silhuetten `kbh()` (Christiansborgs tårn, Marmorkirken, Børsens drage-spir) i noir, og Danmarkskortet `denmark()` (lon/lat).
 - Allerede i `assets/`: `nyhavn1.jpg` (CC0) og `nyhavn2.jpg` (CC BY 2.0, ^Joe).

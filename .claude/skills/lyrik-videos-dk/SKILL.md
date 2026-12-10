@@ -44,7 +44,7 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
 | **Rød dør / graphic novel** (hjerte-lås, rapper, døre) | V3 | dette skill: `lyrik-showcase.html` s2–s3 |
 | **Y2K-web / YouTube 2012** | V4 | dette skill: s4 + stil-overgange (`stil-kit.html` page/xpDialog) |
 | **Projektor med rigtige fotos** | N10 | dette skill: s5 + `billeder-og-brands.md` |
-| Diskette/cover → sol/måne → by | V5, N07 | dette skill: s1 (foto-by) eller nat-streg-lyric-stil (streg-by) |
+| Diskette/cover → sol/måne → by | V5, N07 | dette skill: s1 (3D pop-up-København) eller nat-streg-lyric-stil (streg-by) |
 | Mørkt papirklip | N27 | papirklip-moerk-lyric-stil |
 | Filt-collage sommer | N06 | papir-collage-lyric-stil |
 | 404-nat gradient | N11, N14 | gradient-nat-lyric-stil |
@@ -68,7 +68,10 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
   - Pres-/albumfotos fra nettet må kun bruges, hvis brugeren har rettighederne eller selv sender dem.
 - **Penge / kroner / "lapper"**: illustrerede danske sedler, der regner ned og stables, med et tal-skilt (`note()`, `bundle()`). Eller et CC-foto af sedler i projektoren.
   - Lav aldrig en 1:1 printbar kopi af en rigtig seddel: altid stiliseret, skæv eller i perspektiv.
-- **København / by**: rigtigt CC-foto (Nyhavn, Christiansborg, Rundetårn) tonet navy med tusch-linjer og spejling. Eller den tegnede skyline `kbh()` i noir.
+- **København / by / et sted**: byg det ALTID som en **3D-verden**, ikke et indsat foto (brugerens krav).
+  - Brug `city()` i `lyrik-showcase.html`: en kanal i Nyhavn-stil, der folder sig op som en pop-up-bog, med gavle, tage, skorstene, både, lygter og spejling. Kameraet flyver ind.
+  - Til noir: skylinen `kbh()`.
+  - Fotos bruges KUN som "billede i billedet" (projektor, ramme, avis).
 - **Danmark / landet**: lon/lat-kortet `denmark()` folder ud (piktogram-noir).
 - **Fart / bil / "250"**: cabrio fra lyskeglen, speedometer med fartstriber (`speedo()`).
 - **Røg / "røg" / cigar**: plume-røg med kornet stipple (`FIN.plume` + mønster), aldrig glat grå.
@@ -104,6 +107,7 @@ Objekter **bouncer på beatet** (`FIN.bounce`: squash/stretch 2–4 %). Alt, der
 - [ ] Hver landing har shake og SFX. Hvert beat har en lille bounce.
 - [ ] Ingen watermark, @-handle eller TikTok-logo fra referencerne, og ingen kopierede figurer. Egne motiver i stilens grammatik.
 - [ ] Outro: titel i verdenen → ♥ LIKE "hvis den ramte" · ⊕ FØLG "for mere" · 💬 SKRIV "hvad du synes" + "og ønsk det næste nummer". Rækkerne kommer én ad gangen (~0,25 s mellemrum). Ikoner er tegnet med paths, ikke emoji.
+- [ ] Byer og steder er 3D-verdener med dybde, kamerabevægelse og spejling, ikke flade fotos.
 - [ ] Fotos og brands er krediteret (`assets/KREDITERING.md`).
 
 ## 6. Værktøjer og plugins (undersøgt 2026-12-10)

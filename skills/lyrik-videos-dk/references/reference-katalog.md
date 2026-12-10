@@ -19,7 +19,7 @@ Brugerens 34 referencer: V1–V5 og N01–N29 (N28 = N15). Fulde noter og kontak
 | Billedramme / lampe-portal | V3 | Billedramme med lampekegle som portal til næste scene | (ikke bygget endnu: brug `light()` + ramme) |
 | Sedler, bundter, tal-skilt | V3 | Illustrerede 1000-kr-sedler, stakke, skilt "38 LAPPER 38.000 kr." | `s7`, `note`, `bundle` |
 | YouTube 2012 | V4 | Side med afspiller, note-pille "Kan du huske, da man så lyrics sådan her?", gule pop-up-skilte med X, MS Paint, Google autocomplete, Street View, udklippede fotos | `s4`, `player`, `ytWord` (+ `stil-kit.html` til XP/BSOD) |
-| Diskette → sol/måne → by | V5, N07 | Cover/diskette på mørk bund med ætsede bølgelinjer; skodden glider, navet bliver hvid måne/sol; realistisk ætset København (kanal, vindue, roser) eller figur på tag | `s1`, `floppy`, `hub`, `city`, `ENG` |
+| Diskette → sol/måne → by | V5, N07 | Cover/diskette på mørk bund med ætsede bølgelinjer; skodden glider, navet bliver hvid måne/sol; realistisk ætset København (kanal, vindue, roser) eller figur på tag | `s1`, `floppy`, `hub`, `city()` (3D pop-up-kanal), `ENG` |
 | Projektor med fotos | N10 | Projektor i mørkt rum viser rigtige fotos og grafik; tinte-split; vinyl, knust glas | `s5`, `projImg` |
 | Landkort med rute | N07 | Danmarkskort med rød stiplet rute (Lolland → Skagen) | `denmark()` + stiplet path med `setLineDash` |
 | Partikler → form | V2 | Slik strømmer ud og lægger sig som et kranie | `stil-kit.html` `candies[]` (stil-overgange) |

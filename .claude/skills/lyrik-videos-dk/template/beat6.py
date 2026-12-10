@@ -1,7 +1,7 @@
 # Lyd til LYRIK SHOWCASE (90 BPM, 30 s). Kun numpy. Lo-fi boom bap med SFX lagt på hver hændelse i lyrik-showcase.html.
 import numpy as np, wave
-SR=44100; BPM=90; B=60/BPM; E8=B/2; TOTAL=45*B
-T2,T3,T4,T5,T6,T7,TO=6*B,12*B,16*B,23*B,29*B,34*B,39*B
+SR=44100; BPM=90; B=60/BPM; E8=B/2; TOTAL=51*B
+T2,T3,T4,T5,T6,T7,TO=12*B,18*B,22*B,29*B,35*B,40*B,45*B
 n=int(TOTAL*SR); out=np.zeros(n); r=np.random.default_rng(66)
 def add(sig,t,g=1.0):
     i=int(t*SR)
@@ -43,10 +43,19 @@ for bar in range(int(TOTAL/(4*B))+1):
         if k in (0,5): add(kick(),t,.85)
         if k in (2,6): add(snare(),t,.65)
         add(hat(),t,1 if k%2==0 else .6)
-# --- 1 diskette -> sol -> by -> hjerte
+# --- 1 diskette -> sol -> 3D-København (pop-up) -> hjerte
 add(thud(55,.4,.9),.3); add(slap(),.3,.7); add(slide(.6),.6,1); add(click(),1.2,.8)
 add(chime(880),1.3); add(sweep(220,880,.9,.12),1.95); add(whoosh(.7,True),2.05,.8); add(chime(1318),2.8,.7)
-add(whoosh(.4),3.62,.9)
+def splash(): t=T(.6); return sm(nz(.6),6)*np.exp(-t*7)*.9+np.sin(2*np.pi*(90+200*np.exp(-t*30))*t)*np.exp(-t*12)*.5
+def gull(): t=T(.35); f=1500+500*np.sin(np.pi*t/.35); return np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*t/.35)**2*(1+.5*np.sin(2*np.pi*28*t))*.05
+add(sm(nz(5.4),60)*np.minimum(1,T(5.4)/.6)*np.minimum(1,(5.4-T(5.4))/.4)*.5,2.1)                 # vand og havn
+for i in range(14): add(slap(),2.3+i*.095,.35); add(thud(90+i*4,.12,.15),2.3+i*.095)   # husene folder sig op
+for t in (2.62,3.1,3.52): add(thud(50,.35,.6),t)
+for i in range(8): add(splash(),3.54+i*.1,.55)                                            # bådene lander
+for i in range(6): add(pop(500+i*60),3.9+i*.08,.25)                                       # lygterne
+add(chime(1568),4.7,.35)
+for t in (4.8,5.6,6.5): add(gull(),t)
+add(whoosh(.6,True),7.2,1.0); add(sweep(200,1600,.5,.12),7.25); add(whoosh(.4),7.62,.9)
 # --- 2 hjerte/rapper
 add(pop(600),T2+.85,.5); add(whoosh(1.0),T2+1.3,.6); add(whoosh(.5,True),T2+2.9,.8)
 add(creak(.5),T2+3.12,1.2); add(thud(46,.45,.9),T2+3.2); add(sweep(150,1200,.6,.15),T2+3.4)
@@ -70,7 +79,7 @@ for i in range(7): add(thud(52,.35,.8),T7+1.24+i*.17); add(slap(),T7+1.24+i*.17,
 add(thud(44,.5,1.0),T7+2.55); add(slap(),T7+2.55,.8)
 # --- pushes og nøgleord
 for t in (T5,T6,T7,TO): add(whoosh(.3),t-.15,.8)
-for t in [.5,2.25,3.2,T2+.95,T2+2.3,T2+3.4,T3+.45,T5+.8,T5+2.8,T6+.4,T6+2.5,T7+.45]: add(thud(46,.5,.9),t); add(slap(),t,.6)
+for t in [.5,2.25,3.25,4.75,6.85,T2+.95,T2+2.3,T2+3.4,T3+.45,T5+.8,T5+2.8,T6+.4,T6+2.5,T7+.45]: add(thud(46,.5,.9),t); add(slap(),t,.6)
 add(keys([261.6,329.6,392,493.9,587.3],TOTAL-TO,.06),TO); add(kick(),TO+.1,.9)
 for t in [.55,.8,1.05]: add(slap(),TO+t); add(thud(60,.25,.6),TO+t)
 out/=np.max(np.abs(out))*1.12

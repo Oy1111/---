@@ -111,20 +111,62 @@ Kamera i `s2`:
 - lys for enden vokser;
 - hvidt blink de sidste 0,3 s → næste scene.
 
-## G. Diskette → sol → rigtigt København (V5/N07)
+## G. Diskette → sol → 3D-København (V5/N07)
+
+**Byen er en 3D-verden, ikke et foto.** Brugeren afviste det indsatte foto.
 
 `floppy()`: metal-skodde med gradient glider til side (,6–1,2 s), etiket "lyrik dk" på et grønt bånd, skrivebeskyttelse.
 
 Navet (`hub()`):
 - lyser op (1,3–1,7 s);
 - disketten falmer (1,75–2,3 s);
-- navet flytter sig og vokser til en orange sol med stråler og glød (1,95–2,8 s).
+- navet flytter sig og vokser til en orange sol (1,95–2,8 s).
 
-Samtidig rejser byen sig nedefra (`city()`, 2,05–2,75 s):
-- CC-foto (`assets/nyhavn2.jpg`) med navy multiply-toning;
-- `ENG` (bølgende tusch-linjer, "gamle noder") lagt på med overlay;
-- en gradient der blender himlen ind i mørket;
-- spejling under fotoet: lodret flip, alpha ,5 og bølgelinjer.
+Navet krydsfades med solen i byens himmel (`lin(hk,.7,1)`), så det går sømløst.
+
+**3D-motoren** (`city()` og hjælperne over den i `lyrik-showcase.html`):
+
+- **Projektion:**
+  - Ægte perspektiv: `pj([x,y,z]) = [540+F*(x-C.x)/(z-C.z), HY-F*(y-C.y)/(z-C.z)]` med `F=980`, horisont `HY=930` og øjenhøjde 120 over kajen.
+  - `clipN` klipper polygoner ved near-planet (Sutherland–Hodgman), så huse kan passere kameraet.
+  - `f3`, `path3` og `l3` fylder, laver stier og tegner linjer i 3D.
+- **Verden:**
+  - kajmure og kajer (`quays()`, `QX=330`) med pullerter;
+  - vand i `WL=-45`;
+  - facaderne står i planet `x=±FX` (420) fra z=280 til `ZEND` (3800);
+  - åbent hav bag kanalen;
+  - fjern kyst (`farShore()`, z=6000) med snoet spir og kuppel lige ved solen, så det læses som København.
+- **Huse** (`HOUSES`, seedet):
+  - 3–5 etager, 4 gavltyper (flad gesims, trekant, trappegavl, svungen hals-gavl) og 10 Nyhavn-farver;
+  - vinduer med hvid ramme og sprosser, der tænder én for én;
+  - gavlvindue, dør, butiksvindue, stribet markise, gesims, skorsten;
+  - tagflade og gavlvæg i modlys, rim-light på gavlkanten;
+  - bundmørkning og halftone.
+  - Venstre side er lysere og varmere, højre side er i skygge.
+  - Dis med dybden: `hz(col,z)` blander mod `#e9a46f`.
+- **Pop-up-fold:** `fold(h,a)` roterer hele huset om kajkanten (`th=PI/2-a`): `outward=dx*cos(th)+v*sin(th)`, `up=-dx*sin(th)+v*cos(th)`.
+  - `a=PI/2*backO(k,1.6)` giver overshoot.
+  - Rækkefølgen går fjernt → nært (2,3–3,85 s). Taget, gavlvæggen og skorstenen kommer først på, når huset står.
+- **Både** (`BOATS`):
+  - de falder i vandet (3,5–4,3 s) med plask-ringe, shake 4 og plaske-lyd;
+  - de vugger (`sin(t*2.2)`);
+  - de har inderside, stribe, dæk, agterspejl, kahyt med lys vindue, mast med rig og rødt flag.
+- **Lygter** (`LAMPS`) folder op ved 3,9 s og tænder med glød ved 4,7 s.
+- **Måger** flakser på 2'ere.
+- **Himmel og lys:**
+  - himmel-gradient (navy → lilla → orange) med `ENG`-tuschlinjer;
+  - papirklip-skyer med varm underside og halftone;
+  - solglimmer i vandet (`screen`);
+  - bloom over hele byen.
+- **Spejling** (`reflect()`):
+  - hele verdenen tegnes igen med `MIR=1` (y → `2*WL-y`) i et offscreen-lag;
+  - laget kopieres i striber på 2 px med bølge-forskydning (`sin(d*.045+t*2.6)*(.6+d*.007)`) og alpha ,5;
+  - mørke krusningsstreger lægges ovenpå.
+  - Fælde: for stor forskydning giver takket "savtak". Hold amplituden lav.
+- **Kamera:** dolly `C.z=1500*eio(4,4→7,25)` + et ryk mod solen (`2700*u²`, 7,25–7,8 s) + lille sideværts sving. Byen fader ud (7,45–7,8 s), mens solen bliver til hjertet (7,62–8,0 s).
+- **Fælde:** skyer må ikke ligge i tekstzonen (y 200–650). Tynde lyse kanter giver striber gennem ordene, når teksten deles sort/hvidt.
+
+Det samme kan bruges til andre steder: byt facadefarver og gavle, og byt kanalen ud med en gade (fortov i stedet for vand, biler i stedet for både) eller en havnefront.
 
 ## H. YouTube 2012 (V4)
 
