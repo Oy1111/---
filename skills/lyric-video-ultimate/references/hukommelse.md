@@ -32,6 +32,7 @@ Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen 
 - Brand-logoer på kunstnerens tøj tegnes ikke (kun form/farver).
 - Hurtige reveals (<0,5 s) ses ikke – gør store "wow"-overgange ≥0,9 s.
 - Figurer i forgrunden bliver for små/afskårne, når kameraet zoomer; placér hovedfiguren i y≈1300–1650 og s≥1,0.
+- **Lang Remotion-render med tung SVG (mange mønstre/felter) dør med "Page crashed"** (Chrome-fanen OOM ~3 GB efter ~1200 frames). Render i bidder på ~420 frames med frisk browser pr. bid og `ffmpeg -f concat -c copy` (se `gilli-kaerlighed/post/render-chunks.sh`). Bidder er også hurtigere end én lang render.
 - Ordopslag med normaliseret ord: `wt(linje, "speed")`, ikke `"speed'"` (apostrof/tegnsætning strippes) – ellers kaster opslaget.
 - Farve-`mix` mellem komplementærfarver (blå→amber) bliver gråt midtvejs → krydsfade lag i stedet.
 - Tekstur-billede strakt over store felter ligner tåge → mønster i fast verdensskala.
