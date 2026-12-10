@@ -1,0 +1,114 @@
+---
+name: lyric-video-ultimate
+description: "Ultimativ lyric-video (TikTok 9:16, 1080x1920) hvor HVER kørsel opfinder en helt ny, gennemarbejdet edit-stil: graphic novel, projektor, Y2K-web, linjetegning, papir-klip, landkort, plakat-noir, 2,5D-nat og uendeligt mange flere. Kan bygge stilen ud fra et billede eller albumcover, søge en rapper frem på nettet og lave ham om til en karakter, fortælle sangen som en historie eller køre det hele som én kamerabevægelse. Brug når brugeren skriver lyric-video-ultimate, 'ny stil', 'lav en stil ud fra det her billede/cover', 'lav rapperen om til en karakter' eller sender en sang til en lyric-video og vil have noget vildt og nyt."
+---
+
+# Lyric-video ultimate
+
+Svar altid på dansk. Skillet er brugerens "mester-skill" til lyric-videoer. Den har ét løfte: **hver gang den bruges, kommer der en NY stil**, som er lige så gennemarbejdet som referencerne i `references/stil-bibliotek.md`, og aldrig en kopi af en tidligere stil. Motoren (ord-sync, render, outro, film-look) genbruges fra de andre lyric-skills. Det nye her er, at stilen opfindes og bygges med omhu, og at hver scene får lang tid.
+
+**Start ALTID med at læse `references/hukommelse.md`** (brugerens præferencer, hvad der virker, fælder). Slut ALTID med at opdatere den (§8).
+
+Læs disse filer, når de bliver relevante:
+- `references/stil-bibliotek.md`: de 7 referencestile nedbrudt til "stil-DNA" og listen over de gemte stil-skills.
+- `references/stil-generator.md`: de akser, nye stile bygges af, og hvordan man sikrer, at en stil er ny.
+- `references/karakter-pipeline.md`: find en rapper på nettet og gør ham til en karakter.
+- `references/cover-til-verden.md`: albumcover eller billede → palet, motiver og en hel verden.
+- `references/scene-haandvaerk.md`: tjeklisten for hver scene (lag, lys, sekundær bevægelse, kamera, overgang).
+- `references/stil-register.md`: ALLE stile, der er lavet med skillet. Læs den før hver ny stil, og skriv i den bagefter.
+
+Scripts i `scripts/`:
+- `character.py FOTO UD [--looks …] [--tint #hex --dark #hex --light #hex]`: udklip + 7 karakter-looks (projector, duotone, cel, poster, ink, halftone, sticker) + kontaktark.
+- `palette.py BILLEDE [swatch.png]`: palet og roller (bg, ink, accent, glow, mid) fra et cover eller en reference.
+- `reference_sheet.sh VIDEO UD`: kontaktark, frames og klip-rytme fra en referencevideo.
+- `render.mjs`: Playwright-render af en canvas-side (`node render.mjs video side.html ud.mp4 --fps 30 --audio klip.wav --workers 4`) eller stills (`node render.mjs stills side.html mappe 1.0 2.5 …`).
+- `sheet.py MAPPE ud.jpg [kolonner]`: stills-ark til kontrol.
+- `scripts/ord/`: præcise ordtider (asr.py, scan.py, align.py, verify.py; se hukommelse.md). Fejler `align.py` (fyld, ad-libs eller skits dominerer scanningen), så brug `probe.py` (1,4 s-vinduer på de usikre steder) og `ankre.py` (manuelle ankre på nøgleord og linjestarter → stavelsesvægtet interpolation).
+- `templates/remotion-enverden/`: motor til én verden/ét take i Remotion (log-zoom-kamera, kamera låst til et objekt i nærbilleder, retnings-smear + dybdeskarphed med skarpt fokus-lag, kig gennem en luge som indlejret `<svg>`, krom-ord med vandspejling). Læs README'en før en "én verden"-video.
+- `templates/remotion-papir/`: Remotion-startkit (papir-lag, parallax, skygger, captions-markup, papir-wipe, stills.mjs). Genbrug motoren, men opfind altid ny stil ovenpå.
+- Fonte (Anton, Playfair Display italic, Space Mono) ligger i `fonts/`. Flere fonte: `npm pack @fontsource/<navn>` og brug `files/<navn>-latin-*.woff2` (latin dækker æøå).
+
+## 0. Hvad brugeren vil have (barren)
+- **Fedt, ikke simpelt.** Hver stil skal kunne stå ved siden af referencerne: rige lag, rigtigt lys, tekstur, detaljer, figurer, der ligner noget, og kamera, der lever. En flad baggrund med en tekst og ét ikon er en fejl.
+- **Lang tid på HVER scene.** Byg én scene ad gangen, render stills af den på 3 tidspunkter, se dem, og forbedr mindst én gang, før næste scene påbegyndes. Lav aldrig 15 hurtige scener i ét hug. Det er hellere 10 scener, der hver er et lille kunstværk, end 25 skitser.
+- **Engageret i hver video.** Læs teksten som et manuskript, find dobbeltbetydninger, ordspil og en rød tråd, og giv hvert nøgleord sin egen hændelse på præcis det ord.
+- **Uendelig variation.** Ny stil hver gang, så ingen video ligner den forrige (se `stil-register.md`). Nogle stile har mange scener, andre er én verden, hvor kun kameraet bevæger sig.
+- **Perfekt når der er en reference.** Sender brugeren et billede, et cover eller en video, rammer stilen dens niveau og grammatik: palet, streg, lys, typografi, tempo. Den bliver alligevel et eget univers (se §9).
+
+## 1. Vælg tilstand ud fra beskeden (de kan kombineres)
+| Brugeren siger/sender | Tilstand | Gør |
+|---|---|---|
+| "lyric-video-ultimate" + sang, intet andet | **Ny stil** | Generér en frisk stil med `stil-generator.md`, som ikke findes i registret. |
+| "ny stil" på en sang, der allerede er lavet | **Ny stil, samme timing** | Genbrug ordtider og lyd, byg en helt anden verden, og gem som `(edit v2)`, `v3` … |
+| Et billede/screenshot "lav sådan en stil" | **Stil fra billede** | Analysér billedet (§3), byg stil-DNA, og lav videoen i den stil. |
+| Et album- eller sangcover | **Cover-verden** | `cover-til-verden.md`: hele videoen bliver en rejse gennem coverets univers. |
+| "Rapperen X skal med som karakter" | **Karakter** | `karakter-pipeline.md`: søg, hent, skær ud, stilisér og placér ham i alle scener. |
+| "Historiefortællende" / "fortæl historien" | **Historie** | Graphic-novel-grammatik (Rød dør-DNA): hovedperson, kapitler og bogstavelig handling linje for linje. |
+| "Kun kamera" / "ingen scener" / "én tagning" | **Én verden** | Ét sammenhængende sted, hvor kameraet rejser mellem stationer (se også `en-tagning-lyric-stil`). |
+| En referencevideo | **Ny gemt stil** | `reference_sheet.sh` → DNA i `stil-bibliotek.md` (eller en ny `<navn>-lyric-stil`) → brug den. |
+
+Er der tvivl om tilstanden, så vælg selv den mest spændende og sig det i én linje. Spørg kun, hvis der mangler noget, der ikke kan gættes (se §2).
+
+## 2. Input og tidslinje
+- Brugeren sender lyd (mp3/m4a/wav), "Kunstner - Titel", tekst (ofte HappyScribe-tekst eller .srt med tidsstempler) og evt. billeder, cover eller noter om slang.
+- **Find afsnit og ordtider præcis som i `viral-lyric-edit`** ("Finding the section and timing") og `lyric-video-cinematic` §8 (Whisper turbo, scanning med korte vinduer og verifikation af nøgleord). Mangler der både tidsstempel og .srt, så bed om .srt (eller tidsstemplet), før der bygges.
+- Standardlængde 40 s (inkl. outro på ~4–6 s), medmindre brugeren siger andet. Gem timing som `words.json` `[[ord, tid], …]`, `beats.json` og `lines.json` i projektmappen, så "ny stil" kan genbruge dem.
+- Find beats/downbeats og energi (librosa) → sektioner (vers/hook/drop), så kameraet og skiftene følger musikken.
+
+## 3. Byg stilen (før der tegnes noget)
+Udfyld et **stil-DNA-kort** og vis det kort for brugeren (3–8 linjer) sammen med storyboardet:
+```
+STIL: <navn i to ord>          KONCEPT: <én sætning, hele videoen hænger på den>
+MEDIE: <fx graphic novel / projektor-foto / Y2K-web / blæk-streg 3D / papir-klip / plakat>
+PALET: bg #… · mid #… · ink #… · accent #… (· glow #…)   LYS: <én tydelig lyskilde-logik>
+FORM: <streg/fyld/tekstur/kornet>   FIGURER: <hvem, hvordan tegnet, kunstnerens rolle>
+KAMERA: <scener med klip / én verden med rejse / fast figur + skiftende bagtæppe>
+OVERGANGE: <match-cut på form / lyskegle / wipe / popup / side vendes …>
+TYPOGRAFI: små ord <font/farve> · store ord <font> · nøgleord <særlig behandling>
+MOTIV: <et gennemgående objekt, der ændrer sig hen over videoen>   OUTRO: <titlen inde i verdenen → LIKE/FØLG/SKRIV>
+```
+- **Fra billede/reference:** kør `palette.py` og se billedet i fuld størrelse. Beskriv medie, stregtykkelse, fyld (fladt/gradient/tekstur), lys, skygger, hvordan figurer er bygget (proportioner, ansigter, tøj), typografi og komposition (hvor sidder teksten, hvor sidder motivet). Byg DNA'et ud fra det. Mål for "perfekt": en still fra videoen ved siden af referencen skal ligne samme kunstner og serie.
+- **Ny stil uden reference:** brug `stil-generator.md` (vælg én værdi på hver akse, tjek registret, og forkast hvis den ligner noget tidligere).
+- Hold DNA'et hele videoen: én palet (eller en bevidst palet pr. sektion), én typografi-logik, ét figur-system.
+
+## 4. Manuskript → shotliste → storyboard
+1. **"Historien: …"** i én sætning + konceptet. Find hovedperson, rød tråd, gennemgående motiv og sangens stærkeste ord (wow-øjeblikket).
+2. **Shotliste pr. linje:** tid · tekst · nøgleord · billede · udsnit (total/halvnær/detalje) · lys · `ORD → hændelse` (mindst én pr. linje, gerne 2–3) · kamera · overgang. Aldrig to ens udsnit i træk.
+3. **Bogstaveligt + ordspil:** steder → selve stedet (eller et kort med rute), tal → antal ting / tallet fylder skærmen, handlinger → handlingen, abstrakte ord → et symbol (skygge på væg, tom stol, ur, hjerte på en snor). Dobbeltbetydninger er guld.
+4. **Scener eller kamera?** Vælg bevidst pr. sektion: (a) klip pr. frase (2–3 s, skift på downbeat), (b) én verden, hvor kameraet glider fra station til station, (c) fast figur + skiftende bagtæppe, (d) dvælende scener (4–8 s), hvor kun kamera, lys og detaljer ændrer sig, mens ordene kommer. Et godt edit blander typisk to af dem (fx vers = én verden, hook = hurtige klip).
+5. **Storyboard:** 10–16 lodrette rammer i ét billede (detaljerede SVG/canvas-skitser i den rigtige palet) med tid, tekst, `ORD → hændelse` (blå), kamera (gul) og overgang (grøn). Vis storyboard + stil-DNA, og byg derefter videre (brugeren vil have, at du bare kører, medmindre de har bedt om at godkende først).
+
+## 5. Byg scenerne (her bruges tiden)
+- Én HTML-side med canvas (kontrakt: `#c`, `renderAt(t)`, `TOTAL`, `window.ready`, `?scale=`; 1080×1920) eller et Remotion-projekt, når der skal ægte 3D/React til (se `neon-avatar-lyric-stil` → "Ægte 3D i Remotion"). Øverst i filen: `WORDS`, `LINES`, `SCENES`, `HITS`, `PALETTE`, så timing rettes ét sted.
+- **Byg scene for scene** efter tjeklisten i `references/scene-haandvaerk.md`: ≥4 dybdelag, én tydelig lyskilde, tekstur/korn, mindst 2 sekundære bevægelser (røg, støv, hår, regn, blink, flimmer), kamera der altid bevæger sig, ordhændelser på præcis ordtiden og en designet overgang ind og ud.
+- **Nærbilleder af små objekter** (telefon, glas, ur): zoom ≥ 11 og dybdeskarphed, og lås kameraet til objektet, hvis det selv bevæger sig (båd, bil). Tjek på stills, at objektet ligger UNDER tekstzonen.
+- Efter hver scene: `node scripts/render.mjs stills side.html stills/<scene> t1 t2 t3` → se billederne (beskåret tæt på ansigter, hænder og objekter) → ret → næste scene. Gem en backup af siden før hver større rettelse.
+- Genbrugsfigurer og -objekter bygges som funktioner med options (vinkel, lys, udtryk), så de bliver konsistente på tværs af scener.
+- Typografi efter DNA'et: små fyldord i italic serif (accentfarve), normale ord i heavy grotesk med versaler, og nøgleordet stort med stilens særlige behandling. Ord dukker op på deres ordtid (pop 1.15→1.0 + fade 0,12 s, eller stilens egen reveal), og ord, der ikke er sunget endnu, kan stå svagt. Teksten holdes i den øverste tekstzone (y≈180–620), medmindre stilen gør teksten til en del af scenen (skilt, popup, seddel, spray).
+
+## 6. Kontrol før render
+- `sheet.py` på 2 stills pr. scene → ét ark. Tjek: læselig tekst, palet og lys konsekvent, scenen matcher ordet, ingen tomme/flade scener, ingen to scener ens.
+- Nærbilleder: ansigter (øjne, mund, kvinder ligner kvinder), hænder der griber om ting, væske/røg fra kilden og objekter, der ligger rigtigt i rummet (tjeklisten i `lyric-video-cinematic` §3b).
+- Ord-sync: kontrollér nøgleordene mod lyden (cinematic §8). Brugeren tjekker det altid.
+- Spørg dig selv: "Ville det her kunne stå ved siden af referencerne?" Hvis nej, så forbedr de svageste 3 scener, før der renderes.
+
+## 7. Render og efterbehandling
+- `node scripts/render.mjs video side.html "Kunstner - Titel.mp4" --fps 30 --audio klip.wav --workers 4` (render i baggrunden, og hold øje med fremdriften).
+- Film-look efter stilen (kun når det passer): bloom/halation, korn, let rgbashift, vignet og flimmer via ffmpeg som i cinematic §9 (`-crf 21 -maxrate 14M`).
+- Outro (sidste 4–6 s): titlen vises først INDE i verdenen (på et skilt, en diskette, en vinylplade, en popup, en plakat), derefter kunstner + titel og rækkerne ♥ LIKE "hvis den ramte" · ✓ FØLG "for mere" · 💬 SKRIV "hvad du synes" + "og ønsk det næste nummer" i stilens typografi. Ingen TikTok-logo eller -watermark.
+- Lever: MP4'en (send den med SendUserFile), stil-DNA-kortet og en kort liste over 3–5 af de bedste ord-hændelser.
+
+## 8. Efter hver video: opdatér hukommelsen og gør skillet bedre (OBLIGATORISK, uden at blive bedt om det)
+Videoen er ikke færdig, før alle punkter herunder er gjort, synkroniseret og committet:
+- **Hukommelse:** tilføj/ret i `references/hukommelse.md`: nye præferencer fra brugeren, videoen i "Lavede videoer", hvad der virkede, og nye fælder. Slet det, der ikke længere er sandt.
+- **Forbedr skillet med mindst én konkret ting** pr. video: et genbrugeligt script/komponent i `scripts/` eller `templates/`, en skarpere regel i SKILL.md eller en ny teknik i en reference-fil. Skriv i commit-beskeden, hvad der blev bedre.
+- **Synkronisér alle kopier:** `skills/lyric-video-ultimate/` (repo) → `.claude/skills/lyric-video-ultimate/` og `~/.claude/skills/lyric-video-ultimate/`, og byg `dist/lyric-video-ultimate.zip` igen. Commit og push.
+- Tilføj stilen i `references/stil-register.md` (sang, stilnavn, koncept, medie, palet, nøgleordsbehandling, kamera-grammatik), så den aldrig gentages.
+- Nye tekniske lærdomme (fælder, gode tricks, nye effekter) skrives i den relevante reference-fil.
+- Ny referencevideo fra brugeren → nyt DNA-afsnit i `stil-bibliotek.md` (eller en egen `<navn>-lyric-stil`, hvis den er stor) + en note i `viral-lyric-edit`'s liste over gemte stile, hvis den skill er i brug.
+
+## 9. Regler (altid)
+- **Rigtige personer:** kunstneren/rapperen må med som stiliseret karakter (projektor-foto, duotone, sticker, tegnet karakter) ud fra brugerens egne fotos eller pressefotos fundet på nettet (se `karakter-pipeline.md`). Vis aldrig en rigtig person med våben, stoffer eller i noget nedværdigende eller seksuelt, og lad aldrig ansigtet blive en grim karikatur. Våben- og stof-ord vises som symboler eller dobbeltbetydninger (9'ere → trøjenumre, skud → kamerablitz, "hvæs" → røg/damp/en dampende kop).
+- **Brands og andres værker:** navne må stå som tekst. Tegn ikke rigtige logoer eller kendte figurer, og kopiér ikke andres cover-art 1:1. Sangens eget cover må vises (fx i outroen), og verdenen bygges ud fra dets palet og motiver.
+- **Referencer = niveau og grammatik, ikke kopi:** tag referencens håndværk, kamera og typografi-logik, men lav eget univers, egne motiver og egne farvevalg inden for DNA'et. Kopiér aldrig andre skaberes watermark/handle.
+- Teksten skrives kun ud for sange, brugeren selv har givet teksten til eller ejer, aldrig udgivne numre, de ikke har sendt tekst til.
