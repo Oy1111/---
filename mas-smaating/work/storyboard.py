@@ -1,6 +1,6 @@
 import os, sys
 from PIL import Image, ImageDraw, ImageFont
-D = 'work/stills/all'
+D = sys.argv[1] if len(sys.argv) > 1 else 'work/stills/final'
 fs = sorted(os.listdir(D))
 SC = [
  ("0:00","GADEN","BEDST' → guldring glimter · SNAK' → spøgelser med talebobler"),

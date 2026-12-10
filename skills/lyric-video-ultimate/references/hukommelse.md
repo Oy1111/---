@@ -35,4 +35,6 @@ Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen 
 - Lysstriber tæt på kameraet bliver kæmpe flader → begræns bredden og start dem ≥1,5 enheder foran kameraet.
 - Store glødende halos med hvid kerne ligner grå skiver; kerne kun på små lys og solen.
 - Fødder/hænder set oppefra ligner klatter (sko på pedal = "dumpling"). Vis handlinger i profil, med benet der kommer fra kroppen.
+- Postfx med fuld bloom vasker hvide flader og tekst ud i stile, der allerede gløder → `templates/remotion-lys/postfx.sh` (tærskel 0,7, opacitet 0,3/0,4, gamma 1,0). Den kan også tage en ny lydfil som 3. argument (blødere fade).
+- Korn gør den færdige MP4 ~100 MB (55 s): commit den ikke; send den med SendUserFile.
 - Origami/fugle i lysstreg: fire spidser op = krone. Lad vingerne overlappe og hælde samme vej, hals og hale i fladere vinkel, og fyld fladerne svagt.
