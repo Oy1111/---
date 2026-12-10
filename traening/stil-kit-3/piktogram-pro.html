@@ -1,0 +1,207 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- PIKTOGRAM PRO: piktogram i referencekvalitet (målt på N24 og N21), med egne motiver og tekst.
+     Pipeline pr. frame: fotograferet papir -> skud-lag (stop-motion på 2'ere, papirklip-skygger)
+     -> push-overgang med lodret smear -> tekst (slam med smear, gamle linjer grå/blur/op) -> kamera-bob
+     -> grain (hver frame) -> støv -> vignet (multiply).
+     Kontrakt: #c, renderAt(t), TOTAL, window.ready, ?scale=  (render med render.mjs) -->
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:Play;font-style:italic;src:url(fonts/playfair-display-latin-400-italic.woff2)}
+html,body{margin:0;background:#000}canvas{width:540px;height:960px;display:block}
+</style></head><body><canvas id="c"></canvas><script src="fin.js"></script><script>
+const W=1080,H=1920,BPM=75,BEAT=60/BPM,GRID=BEAT/2,SHOT=6*BEAT,OUT=4.2,TOTAL=4*SHOT+OUT;
+const SC=+(new URLSearchParams(location.search).get('scale')||1);
+const c=document.getElementById('c');c.width=W*SC;c.height=H*SC;const M=c.getContext('2d');let X=M;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lin=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,backO=(x,a=1.9)=>1+(a+1)*Math.pow(x-1,3)+a*Math.pow(x-1,2);
+const PI=Math.PI,TAU=PI*2,R=FIN.R,stp=t=>FIN.step(t);
+const INK='#0e0e0e',RED='#d4392b',RED2='#9e271e',REDL='#e45a4a',WP='#f5f0e6',LINE='#8b867d',CREAM='#ece4d4',DARK='#121212';
+const mix=(a,b,k)=>{const h=x=>[1,3,5].map(i=>parseInt(x.substr(i,2),16));const A=h(a),C=h(b);return'rgb('+A.map((v,i)=>Math.round(lerp(v,C[i],k))).join(',')+')'};
+// ---------- finish-lag ----------
+const PAPER=FIN.paper(W*SC,H*SC,{col:'#efe8da',seed:3,mott:.5,specks:80});
+const VIG=FIN.vig(W*SC,H*SC);
+const L1=FIN.mk(W*SC,H*SC),L2=FIN.mk(W*SC,H*SC),LX=[L1.getContext('2d'),L2.getContext('2d')];
+const HT=FIN.halftone(M,150,58,5,3),HTD=FIN.halftone(M,86,44,7,2),HTL=FIN.halftone(M,176,34,9,2);
+const cut=(on,o={})=>FIN.cut(X,on,SC,{col:'rgba(60,52,44,.42)',b:3.5,x:7,y:4,...o});
+const rp=(pts,seed=1,amp=.8)=>FIN.rp(X,pts,amp,seed);
+function fillP(pts,col,seed,sh=true,amp=.8){X.fillStyle=col;if(sh)cut(1);rp(pts,seed,amp);X.fill();if(sh)cut(0)}
+let STEP=0;const jit=(id,a=1)=>(R(STEP*131+id*7919)()-.5)*2*a;
+
+// ---------- figurer (papirklip, facetterede) ----------
+// front-mand, målt på N24 (gitter-opmåling): fødder i (0,0), 697 høj ved s=1, hoved forskudt +12 (kigger let til højre).
+// Slank: skuldre 215 bred, talje 155, ben 2x ~65 med 12 px mellemrum, arme med papir-mellemrum til kroppen og spids "hånd".
+// o: col, cap, hat, spread (benvinkel), aL/aR (armvinkel), seed, collar
+function manF(x,y,s,o={}){X.save();X.translate(x,y);X.scale(s*(o.sx||1),s);const col=o.col||INK,sd=o.seed||1,sp=o.spread||0,solid=col===INK;
+ X.save();X.translate(-40,-296);X.rotate(sp);fillP([[-32,0],[30,0],[19,278],[-24,278]],col,sd+1);fillP([[-30,274],[24,274],[27,296],[-38,296],[-41,287]],col,sd+3);X.restore();
+ X.save();X.translate(41,-296);X.rotate(-sp);fillP([[-31,0],[34,0],[27,278],[-18,278]],col,sd+2);fillP([[-23,274],[31,274],[38,287],[35,296],[-25,296]],col,sd+4);X.restore();
+ fillP([[-92,-566],[94,-566],[104,-540],[86,-430],[80,-292],[-78,-292],[-82,-430],[-98,-540]],col,sd+5);
+ X.save();X.translate(-100,-550);X.rotate(o.aL??.05);fillP([[6,-16],[-6,-8],[-16,8],[-34,120],[-31,250],[-22,288],[-10,304],[-2,282],[7,250],[8,120],[16,50],[28,0]],col,sd+10);X.restore();
+ X.save();X.translate(102,-550);X.rotate(o.aR??-.05);fillP([[-6,-16],[7,-2],[14,16],[38,144],[29,294],[11,306],[-2,288],[-11,256],[-10,125],[-16,50],[-28,0]],col,sd+11);X.restore();
+ if(solid&&o.collar!==false){X.fillStyle=WP;rp([[-38,-563],[53,-563],[44,-527],[-25,-527]],sd+6,.5);X.fill()}
+ fillP([[-8,-602],[20,-602],[22,-556],[14,-548],[0,-548],[-10,-556]],col,sd+8,false);
+ fillP([[-12,-650],[0,-661],[26,-661],[38,-646],[41,-618],[35,-594],[22,-581],[4,-581],[-8,-592],[-12,-606],[-18,-612],[-17,-626],[-12,-628]],col,sd+9);
+ if(o.cap)cap(12,-640,o.capT||0);
+ if(o.hat)fedora(12,-652,col);
+ X.restore()}
+function cap(x,y,tilt=0){X.save();X.translate(x,y);X.rotate(tilt+.06);
+ fillP([[-30,2],[-28,-26],[-14,-48],[10,-57],[34,-52],[44,-34],[42,2]],RED,71);
+ X.fillStyle=RED2;rp([[-30,-6],[42,-6],[42,3],[-30,3]],72,.4);X.fill();
+ fillP([[34,-8],[88,10],[90,18],[36,6]],REDL,73);
+ X.restore()}
+function fedora(x,y,col){X.save();X.translate(x,y);
+ fillP([[-38,6],[-34,-40],[-14,-50],[0,-42],[14,-50],[34,-40],[38,6]],col,82);
+ fillP([[-70,2],[70,2],[64,13],[-64,13]],col,81);
+ X.fillStyle=col===INK?'#2a2a2a':'rgba(30,30,30,.55)';X.fillRect(-38,-9,76,10);X.restore()}
+// trenchcoat-mand set fra siden (mod højre), ca. 560 høj ved s=1. ph = gang-fase (opdateres på 2'ere)
+function trench(x,y,s,ph,o={}){X.save();X.translate(x,y);X.scale(s,s);const col=o.col||INK,sd=o.seed||20,sw=Math.sin(ph);
+ const leg=(a,sh)=>{X.save();X.translate(-4,-118);X.rotate(a);fillP([[-16,0],[16,0],[14,98],[-14,98]],sh,sd+1,false);fillP([[-15,94],[14,94],[46,104],[48,118],[-16,118]],sh,sd+2,false);X.restore()};
+ leg(-sw*.34,col===INK?'#161616':col);leg(sw*.34,col);
+ fillP([[-40,-420],[28,-420],[40,-384],[44,-300],[52,-172],[63,-112],[-61,-112],[-51,-196],[-47,-330]],col,sd+3);
+ if(col===INK){X.strokeStyle='#272727';X.lineWidth=3;X.beginPath();X.moveTo(24,-414);X.lineTo(8,-330);X.lineTo(15,-114);X.moveTo(-44,-250);X.lineTo(44,-256);X.stroke()}
+ X.save();X.translate(-6,-404);X.rotate(-sw*.2);fillP([[-16,0],[16,0],[20,130],[12,176],[0,190],[-12,177],[-18,130]],col,sd+4);X.restore();
+ fillP([[-38,-447],[24,-447],[30,-410],[-44,-404]],col,sd+5,false);
+ fillP([[-30,-494],[24,-494],[28,-478],[39,-466],[33,-458],[36,-447],[27,-441],[25,-431],[-6,-424],[-28,-440],[-34,-470]],col===INK?'#1c1c1c':col,sd+6,false);
+ if(col===INK){X.fillStyle='#090909';rp([[-34,-494],[0,-494],[-4,-470],[-14,-450],[-28,-440],[-34,-470]],sd+7,.5);X.fill()}
+ fillP([[-38,-490],[-34,-536],[-13,-546],[4,-539],[16,-546],[35,-536],[39,-490]],col,sd+9);
+ fillP([[-66,-494],[74,-494],[68,-482],[-60,-482]],col,sd+8);
+ X.fillStyle=col===INK?'#2a2a2a':'rgba(30,30,30,.5)';X.fillRect(-38,-502,77,9);
+ X.restore()}
+// sedan fra siden, kører mod venstre. wr = hjulrotation, dip = affjedring
+function sedan(x,y,s,wr=0,dip=0){X.save();X.translate(x,y);X.scale(s,s);
+ for(const wx of [-222,232]){X.save();X.translate(wx,-50);cut(1);X.fillStyle=INK;X.beginPath();X.arc(0,0,60,0,TAU);X.fill();cut(0);
+  X.fillStyle=HT;X.beginPath();X.arc(0,0,35,0,TAU);X.fill();X.rotate(wr);X.fillStyle=INK;for(let i=0;i<5;i++){X.rotate(TAU/5);X.fillRect(-5,-31,10,22)}X.beginPath();X.arc(0,0,9,0,TAU);X.fill();X.restore()}
+ X.translate(0,dip);
+ fillP([[-372,-72],[-366,-130],[-330,-152],[-214,-168],[-132,-254],[146,-254],[228,-172],[338,-158],[370,-130],[374,-72],[352,-54],[300,-54],[296,-82],[266,-108],[198,-108],[168,-82],[164,-54],[-160,-54],[-164,-82],[-192,-108],[-254,-108],[-282,-82],[-286,-54],[-352,-54]],INK,31);
+ X.fillStyle=WP;rp([[-112,-242],[-14,-242],[-14,-174],[-182,-174]],32,.5);X.fill();rp([[2,-242],[134,-242],[200,-174],[2,-174]],33,.5);X.fill();
+ X.strokeStyle='#353535';X.lineWidth=3;X.beginPath();X.moveTo(-358,-120);X.lineTo(362,-120);X.moveTo(-8,-168);X.lineTo(-8,-62);X.moveTo(-196,-168);X.lineTo(-190,-66);X.stroke();
+ X.fillStyle=WP;rp([[-366,-142],[-340,-142],[-342,-128],[-366,-128]],34,.4);X.fill();X.fillStyle=HT;X.fillRect(352,-148,16,18);
+ X.fillStyle='#3a3a3a';X.fillRect(-60,-142,30,7);X.fillRect(120,-142,30,7);
+ X.restore()}
+function puff(x,y,k,seed){if(k<=0||k>=1)return;const r=R(seed);X.save();X.globalAlpha=1-k*k;X.fillStyle=HTL;for(let i=0;i<4;i++){const a=PI+r()*1.2-.6,d=20+k*90*(.6+r()*.6),rr=(18+r()*16)*(.6+k*.8);X.beginPath();X.arc(x+Math.cos(a)*d,y-10-k*30*r()+Math.sin(a)*d*.3,rr,0,TAU);X.fill()}X.restore()}
+function lamp(x,y,s){X.save();X.translate(x,y);X.scale(s,s);fillP([[-7,-560],[7,-560],[8,-8],[-8,-8]],INK,41);fillP([[-26,-12],[26,-12],[28,2],[-28,2]],INK,42);fillP([[-36,-606],[36,-606],[54,-570],[-54,-570]],INK,43);X.restore()}
+function statue(x,y,s){X.save();X.translate(x,y);X.scale(s,s); // sokkel + rytter (målt på N24)
+ fillP([[-118,-186],[118,-186],[118,0],[-118,0]],INK,51);fillP([[-134,-204],[134,-204],[134,-182],[-134,-182]],INK,52);
+ fillP([[-78,-204],[-66,-262],[-30,-280],[46,-280],[70,-300],[96,-330],[110,-318],[100,-290],[92,-262],[80,-204],[60,-204],[48,-246],[-36,-246],[-52,-204]],INK,53);
+ fillP([[-38,-280],[-4,-280],[-12,-392],[-28,-392]],INK,54);fillP([[-6,-280],[22,-250],[16,-244],[-14,-266]],INK,56);
+ X.fillStyle=INK;cut(1);X.beginPath();X.arc(-20,-414,19,0,TAU);X.fill();cut(0);X.restore()}
+function floorP(hz,gb,lines=true){if(lines){X.save();X.beginPath();X.rect(0,hz,W,gb-hz);X.clip();X.strokeStyle=LINE;X.lineWidth=2.4;X.beginPath();const vx=540,vy=hz-520;
+ for(let i=-10;i<=10;i++){const bx=540+i*250,by=gb+420,k=(hz-vy)/(by-vy);X.moveTo(vx+(bx-vx)*k,hz);X.lineTo(bx,by)}X.stroke();X.restore()}
+ X.fillStyle=HTD;rp([[-30,hz-4],[W+30,hz-4],[W+30,hz+5],[-30,hz+5]],91,1);X.fill();
+ cut(1,{b:4,x:3,y:5});X.fillStyle=INK;rp([[-30,gb-8],[W+30,gb-8],[W+30,gb+9],[-30,gb+9]],92,.8);X.fill();cut(0)}
+function clockP(cx,cy,r,mins,sec){X.save();X.translate(cx,cy);
+ X.fillStyle='#f3ede1';cut(1,{b:9,x:10,y:10,col:'rgba(52,44,36,.4)'});X.beginPath();X.arc(0,0,r,0,TAU);X.fill();cut(0);
+ X.strokeStyle=INK;X.lineWidth=19;X.beginPath();X.arc(0,0,r-9,0,TAU);X.stroke();
+ X.fillStyle=INK;for(let i=0;i<12;i++){if(i%3==0)continue;X.save();X.rotate(i/12*TAU);X.fillRect(-4,-r+42,8,24);X.restore()}
+ X.fillRect(-5,-r+22,10,34);X.fillRect(-5,r-56,10,34);X.fillRect(r-56,-5,34,10);X.fillRect(-r+22,-5,34,10);
+ X.font='84px Anton';X.textAlign='center';[['12',0,-r+140],['3',r-100,30],['6',0,r-74],['9',-r+100,30]].forEach(([s,x,y])=>X.fillText(s,x,y));
+ const ha=mins/720*TAU,ma=(mins%60)/60*TAU;
+ X.save();X.rotate(ha);fillP([[-13,22],[13,22],[8,-r*.5],[0,-r*.56],[-8,-r*.5]],INK,61);X.restore();
+ X.save();X.rotate(ma);fillP([[-9,26],[9,26],[5,-r*.8],[0,-r*.85],[-5,-r*.8]],INK,62);X.restore();
+ X.save();X.rotate(sec);fillP([[-4,64],[4,64],[2.2,-r*.74],[-2.2,-r*.74]],RED,63,true,.3);X.restore();
+ X.fillStyle=INK;X.beginPath();X.arc(0,0,15,0,TAU);X.fill();X.fillStyle=RED;X.beginPath();X.arc(0,0,6,0,TAU);X.fill();X.restore()}
+// stråle-scene: mørk flade med lys kile og halftone-kanter
+function band(P,Q,w0,w1,pat,seed){const dx=Q[0]-P[0],dy=Q[1]-P[1],L=Math.hypot(dx,dy),nx=dy/L,ny=-dx/L;X.fillStyle=pat;
+ rp([[P[0]+nx*w0,P[1]+ny*w0],[Q[0]+nx*w0,Q[1]+ny*w0],[Q[0]+nx*w1,Q[1]+ny*w1],[P[0]+nx*w1,P[1]+ny*w1]],seed,2.2);X.fill()}
+function beamBG(){X.fillStyle=DARK;X.fillRect(0,0,W,H);const A=[-40,600],B=[1120,945],C=[1120,1960],D=[352,1960],E=[-40,1130];
+ X.save();X.globalCompositeOperation='destination-out';rp([A,B,C,D,E],95,1.4);X.fill();X.restore();
+ band(A,B,0,84,HTD,96);band(A,B,0,34,HT,97);band(D,E,0,64,HTD,98);band(D,E,0,24,HT,99)}
+
+// ---------- skud (tegnes i lag, lt = lokal tid, allerede på 2'ere) ----------
+const CREW=[[120,'b',{}],[265,'g',{hat:1}],[400,'b',{cap:1}],[700,'g',{}],[845,'b',{hat:1}],[985,'g',{hat:1}]];
+function shot1(lt){ // banden ruller ind
+ floorP(1290,1800,false);
+ const ck=eo(lin(lt,.25,1.15)),cx=lerp(1560,560,ck),arr=lt>=1.15;
+ X.save();X.beginPath();X.rect(0,0,W,1797);X.clip();
+ CREW.forEach(([x,ty,o],i)=>{const t0=1.3+i*.08,k=lin(lt,t0,t0+.2);if(k<=0)return;const yy=1797+(1-backO(k))*470;
+  manF(x+jit(i,.8),yy,.62,{col:ty==='b'?INK:HT,seed:100+i*20,...o,spread:i===3?.1:0,aL:.03+(i%2)*.05,aR:-.04})});X.restore();
+ const dip=arr?[7,-3,2,0][Math.min(3,Math.round((lt-1.15)*15))]:0;
+ sedan(cx,1790,1,-(1560-cx)/60,dip);
+ if(arr){const pk=lin(lt,1.15,1.75);puff(cx+232+80,1780,pk,7);puff(cx-222+80,1785,pk,9)}}
+function shot2(lt){ // lillebror på vagt (A/B mod N24 6.0)
+ floorP(1215,1505);
+ const pop=(t0)=>{const k=lin(lt,t0,t0+.2);return k<=0?null:(1-backO(k))*260};
+ let d=pop(.25);if(d!==null){X.save();X.beginPath();X.rect(0,0,W,1213);X.clip();manF(281,1212+d,.36,{col:HT,sx:.82,spread:.2,aL:.32,aR:-.32,seed:300});X.restore()}
+ d=pop(.35);if(d!==null){X.save();X.beginPath();X.rect(0,0,W,1213);X.clip();const wx=1003-stp(lt)*10,ph=Math.sin(stp(lt)*9);manF(wx+jit(3,.6),1212+d,.36,{col:HT,sx:.82,hat:1,spread:.05+ph*.07,aL:.12+ph*.1,aR:-.12+ph*.1,seed:320});X.restore()}
+ statue(791,1215,1);lamp(168,1505,1);
+ manF(470+jit(1,.5),1497,1,{cap:1,seed:1,capT:lt>2.4&&lt<2.6?-.08:0})}
+function shot3(lt){ // tre skygger i lyset (N21-opbygning)
+ beamBG();
+ const adv=stp(lt)*26;
+ [[300,0],[520,1],[740,2]].forEach(([x,i])=>{const xx=x+adv-60;brush(xx+20,1512,xx+360,1546,20,'#0c0c0c',600+i);brush(xx+40,1520,xx+300,1560,8,'#0c0c0c',650+i)});
+ [[300,0],[520,1],[740,2]].forEach(([x,i])=>{const xx=x+adv-60;trench(xx+jit(i,.6),1510,.95,stp(lt)*7.5+i*.9,{seed:400+i*20})})}
+function brush(x0,y0,x1,y1,w,col,seed){FIN.brush(X,x0,y0,x1,y1,w,col,seed,1)}
+function shot4(lt){ // ude fra klokken 10 -> time-lapse til solopgang
+ const tl=lt>=2.4?Math.floor(stp(lt-2.4)*15):0,mins=Math.min(600+tl*14,1080)-(lt<.6?2:0);
+ const sec=lt<2.4?Math.floor(lt*2)*TAU/60:tl*TAU*.37;
+ clockP(540,1150,330,mins,sec);
+ manF(880,1500,.7,{cap:1,seed:500,aR:.12})}
+const SHOTS=[shot1,shot2,shot3,shot4],DARKSHOT=[0,0,1,0];
+
+// ---------- tekst ----------
+const TX=96;const A_=(w,t,s=96,o={})=>({w,t,s,...o}),I_=(w,t,s=92,o={})=>({w,t,s,f:'P',...o});
+const S1=0,S2=SHOT,S3=2*SHOT,S4=3*SHOT;
+const BLOCKS=[
+ {t0:.1,t1:3.2,rows:[{y:300,items:[A_('RULLER',.2),A_('UP',.45),A_('MED',.65)]},{y:410,items:[A_('HELE',.95),A_('BANDEN,',1.25),I_('vi',1.55),I_('kom',1.72)]},{y:640,keep:1,items:[A_('MANGE',2.0,176,{key:1})]}]},
+ {t0:3.2,t1:S2+.25,rows:[{y:640,keep:1,items:[A_('MANGE',2.0,176),A_('MAND',3.4,176,{key:1})]}]},
+ {t0:S2+.25,t1:S2+1.6,rows:[{y:300,keep:1,items:[A_('LILLEBROR',S2+.3)]},{y:640,items:[A_('MANGE',0,176),A_('MAND',0,176)]}]},
+ {t0:S2+1.6,t1:S3,rows:[{y:300,items:[A_('LILLEBROR',0),A_('HOLDER',S2+1.75)]},{y:530,items:[A_('VAGT',S2+2.4,250,{key:1,col:INK})]},{y:650,items:[I_('hele',S2+3.2,96),I_('natten',S2+3.45,96)]}]},
+ {t0:S3+.1,t1:S3+2.4,dark:1,rows:[{y:330,items:[I_('Skridt',S3+.25,112),A_('I',S3+.55,112),A_('NATTEN,',S3+.75,112)]},{y:540,items:[A_('TRE',S3+1.4,190,{col:RED}),A_('SKYGGER',S3+1.7,190,{col:RED,key:1})]}]},
+ {t0:S3+2.4,t1:S4,dark:1,rows:[{y:330,items:[I_('ingen',S3+2.55,112),A_('SIGER',S3+2.85,112),A_('NOGET',S3+3.15,112)]},{y:560,items:[A_('STILLE',S3+3.7,250,{col:RED,key:1})]}]},
+ {t0:S4+.15,t1:S4+2.4,rows:[{y:300,items:[A_('UDE',S4+.25),A_('FRA',S4+.5),I_('klokken',S4+.75)]},{y:540,items:[A_('10',S4+1.3,250,{key:1})]}]},
+ {t0:S4+2.4,t1:4*SHOT,rows:[{y:300,items:[A_('TIL',S4+2.55),A_('SOLEN',S4+2.8),I_('står',S4+3.1)]},{y:540,items:[A_('OP',S4+3.6,250,{key:1,col:RED})]}]}];
+const KEYS=BLOCKS.flatMap(b=>b.rows.flatMap(r=>r.items.filter(i=>i.key).map(i=>i.t)));
+const fnt=it=>it.f==='P'?`italic ${it.s}px Play`:`${it.s}px Anton`;
+const EXIT=.2;
+function paintWord(it,x,y,age,ex,dark){const f=Math.floor(age*30+1e-4),w=(X.font=fnt(it),X.measureText(it.w).width);let col=it.col||(dark?CREAM:INK);
+ X.save();let sc=1,gh=[];if(it.key){sc=[1.26,1.13,1.05][f]??1;gh=[[14,28,42,56],[9,18,27],[6],[]][f]??[]}else sc=[1.09,1.09,1.03,1.03][f]??1;
+ if(ex>0){col=mix(col.startsWith('#')?col:INK,dark?'#6d6a64':'#8f8a82',cl(ex*2.5));X.globalAlpha=1-eo(ex);y-=70*eo(ex);X.filter=`blur(${(ex*11*SC).toFixed(1)}px)`}
+ const cx=x+w/2,cy=y-it.s*.36;X.translate(cx,cy);X.scale(sc,sc);if(it.key&&f<2)X.rotate(-.025*(2-f));X.translate(-cx,-cy);
+ X.textAlign='left';X.font=fnt(it);
+ gh.forEach((d,i)=>{X.save();X.globalAlpha*=.34-i*.07;X.fillStyle=dark?'#55524c':'#77726a';X.fillText(it.w,x,y+d);X.restore()});
+ X.shadowColor=dark?'rgba(0,0,0,.7)':'rgba(40,32,24,.32)';X.shadowBlur=4*SC;X.shadowOffsetX=4*SC;X.shadowOffsetY=6*SC;X.fillStyle=col;X.fillText(it.w,x,y);X.restore()}
+function drawText(t){for(const b of BLOCKS){if(t<b.t0||t>=b.t1+EXIT)continue;const ex=t>=b.t1?(t-b.t1)/EXIT:0;
+ for(const row of b.rows){if(ex>0&&row.keep)continue;let x=TX;
+  row.items.forEach((it,i)=>{X.font=fnt(it);const w=X.measureText(it.w).width;if(t>=it.t||it.t===0)paintWord(it,x,row.y,it.t===0||it.t<b.t0-.3?9:t-it.t,ex,b.dark);const nx=row.items[i+1];x+=w+it.s*(nx&&nx.f==='P'||it.f==='P'?.2:.24)})}}}
+
+// ---------- outro ----------
+function heartPath(cx,cy,s){X.beginPath();X.moveTo(cx,cy+s*.42);X.bezierCurveTo(cx-s*.1,cy+s*.32,cx-s*.56,cy+s*.02,cx-s*.5,cy-s*.26);X.bezierCurveTo(cx-s*.44,cy-s*.56,cx-s*.06,cy-s*.56,cx,cy-s*.28);X.bezierCurveTo(cx+s*.06,cy-s*.56,cx+s*.44,cy-s*.56,cx+s*.5,cy-s*.26);X.bezierCurveTo(cx+s*.56,cy+s*.02,cx+s*.1,cy+s*.32,cx,cy+s*.42);X.closePath()}
+function oIcon(type,x,y){X.save();X.translate(x,y);cut(1);
+ if(type==='heart'){X.fillStyle=RED;heartPath(0,0,92);X.fill()}
+ else if(type==='plus'){X.fillStyle=INK;X.beginPath();X.arc(0,0,40,0,TAU);X.fill();cut(0);X.fillStyle=WP;X.fillRect(-20,-5,40,10);X.fillRect(-5,-20,10,40)}
+ else{X.fillStyle=INK;rp([[-42,-32],[42,-32],[42,22],[-6,22],[-26,42],[-22,22],[-42,22]],121,.6);X.fill();cut(0);X.fillStyle=WP;[-18,0,18].forEach(d=>X.fillRect(d-4,-9,8,8))}
+ cut(0);X.restore()}
+function outroLayer(u){ // tegnes som et skud (i lag)
+ [[400,0],[540,1],[680,2]].forEach(([x,i])=>{const k=lin(u,.1+i*.07,.3+i*.07);if(k<=0)return;X.save();X.beginPath();X.rect(0,0,W,700);X.clip();trench(x,700+(1-backO(k))*300,.5,0,{seed:700+i*20,col:i===1?INK:HT});X.restore()});
+ X.fillStyle=INK;rp([[300,697],[780,697],[780,709],[300,709]],131,.6);X.fill();
+ [['heart','LIKE','hvis den ramte',.55],['plus','FØLG','for mere',.8],['bubble','SKRIV','hvad du synes',1.05]].forEach(([ic,a,b,t0],i)=>{const k=lin(u,t0,t0+.13);if(k<=0)return;const y=940+i*165,s=1+(1-backO(k))*.25;
+  X.save();X.translate(190,y-38);X.scale(s,s);oIcon(ic,0,0);X.restore()})}
+function outroText(u){const items=[['LIKE','hvis den ramte',.55],['FØLG','for mere',.8],['SKRIV','hvad du synes',1.05]];
+ items.forEach(([a,b,t0],i)=>{if(u<t0)return;const y=940+i*165;paintWord({w:a,s:118,key:1},270,y,u-t0,0,0);X.font='118px Anton';const w=X.measureText(a).width;if(u>t0+.2)paintWord({w:b,s:54,f:'P'},270+w+26,y-8,u-t0-.2,0,0)});
+ if(u>1.5)paintWord({w:'og ønsk det næste nummer',s:50,f:'P',col:'#5b554c'},270,1420,u-1.5,0,0);
+ if(u>.25){X.save();X.font='170px Anton';const w=X.measureText('TRE SKYGGER').width;paintWord({w:'TRE SKYGGER',s:170,key:1},(W-w)/2,1700,u-.25,0,0);X.restore()}
+ if(u>.6){X.save();X.font='italic 54px Play';const w=X.measureText('stil-kit III · piktogram').width;paintWord({w:'stil-kit III · piktogram',s:54,f:'P',col:RED},(W-w)/2,1790,u-.6,0,0);X.restore()}}
+
+// ---------- komposition ----------
+const PUSH=[1,1,1,1].map((_,i)=>(i+1)*SHOT); // overgange efter skud 0..3 (sidste -> outro)
+const PK=[0,.2,.5,.78,.94,1.035,1.05,1.0,.985,1]; // push-kurve pr. frame (overshoot + settle)
+function pushAt(t){for(let i=0;i<PUSH.length;i++){const f=Math.round((t-PUSH[i])*30*1000)/1000;if(f>=0&&f<PK.length){const fi=Math.floor(f);return{i,p:PK[fi],v:(PK[fi]-(PK[fi-1]??0))*H}}}return null}
+function drawLayer(i,lt,L){const x=LX[L];x.setTransform(SC,0,0,SC,0,0);x.clearRect(0,0,W,H);x.globalAlpha=1;x.filter='none';x.globalCompositeOperation='source-over';const keep=X;X=x;
+ if(i<4)SHOTS[i](stp(lt));else outroLayer(lt);X=keep;return[L1,L2][L]}
+function cam(t){const b=FIN.bob(t,GRID,KEYS.concat(PUSH));const si=Math.floor(t/SHOT),u=(t-si*SHOT)/SHOT,dz=1+.05*eio(cl(u)),dx=(si%2?-1:1)*22*u;const s=1.018*b.s*dz;M.setTransform(1,0,0,1,0,0);M.translate((W/2+b.dx+dx)*SC,(H/2+b.dy)*SC);M.rotate(b.rot);M.scale(s,s);M.translate(-W/2*SC,-H/2*SC)}
+function renderAt(t){STEP=Math.floor(t*15+1e-4);
+ M.setTransform(1,0,0,1,0,0);M.globalAlpha=1;M.filter='none';M.globalCompositeOperation='source-over';M.shadowColor='transparent';M.drawImage(PAPER,0,0);
+ let si=Math.min(4,Math.floor(Math.round(t*30)/30/SHOT+1e-6));const pu=pushAt(t);let dark=DARKSHOT[si]||0;
+ cam(t);
+ if(pu){const a=pu.i,b=a+1;const La=drawLayer(a,t-a*SHOT,0),Lb=drawLayer(b,t-b*SHOT,1);const off=pu.p*H*SC,v=pu.v*SC*.45;
+  FIN.smear(M,La,0,-off,W*SC,H*SC,-v);
+  if(DARKSHOT[b]&&pu.p>1){M.fillStyle=DARK;M.fillRect(-60*SC,2*H*SC-off-2,(W+120)*SC,(H+120)*SC)}
+  FIN.smear(M,Lb,0,H*SC-off,W*SC,H*SC,-v);dark=pu.p>.5?DARKSHOT[b]:DARKSHOT[a]}
+ else M.drawImage(drawLayer(si,t-si*SHOT,0),0,0);
+ // tekst (følger kameraet, ikke pushet)
+ M.save();M.scale(SC,SC);X=M;if(t<4*SHOT+EXIT)drawText(t);if(t>=4*SHOT)outroText(t-4*SHOT);M.restore();
+ M.setTransform(1,0,0,1,0,0);
+ FIN.grain(M,t,W*SC,H*SC,.075,.27,SC);FIN.dust(M,t,W*SC,H*SC,!!dark);
+ M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over'}
+window.renderAt=renderAt;window.TOTAL=TOTAL;
+Promise.all(['150px Anton','italic 100px Play'].map(f=>document.fonts.load(f))).then(()=>{renderAt(0);window.ready=true});
+</script></body></html>

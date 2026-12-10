@@ -1,6 +1,6 @@
 ---
 name: stil-overgange
-description: "Bevægelses-DNA og signatur-overgange for brugerens 5 referencestile (plakat-noir/piktogram, rød dør graphic novel, varm nat 2,5D, Y2K-web 2012, navy blæk-streg 3D), målt frame for frame, med færdig canvas-kode i template/stil-kit.html. Brug sammen med lyric-video-ultimate eller en <stil>-lyric-stil, når en video skal ramme referencernes tempo, ord-animation og overgange, eller når brugeren sender en ny referencevideo, der skal 'trænes' på."
+description: "Motion DNA, signature transitions and the reference-quality FINISH layer (photographed paper, per-frame grain, stop-motion on twos, beat camera bob, cut-paper shadows, halftone, word slam with smear, blurred push) measured frame by frame on the user's 34 reference lyric videos, with running canvas code in template/ (fin.js, piktogram-pro.html, stile-pro.html, stil-kit.html, stil-kit-2.html). Use with lyric-video-ultimate or any <stil>-lyric-stil whenever a video must look and move exactly like the references, or when the user sends a new reference video to train on."
 ---
 
 # Stil-overgange: sådan BEVÆGER referencerne sig
@@ -45,6 +45,37 @@ Kontrakt: `#c`, `renderAt(t)`, `TOTAL`, `window.ready`, `?scale=` → render med
 - Ved zoom fra fuld skærm ind i et 16:9-vindue: start-zoom = `H/vindueshøjde`, så første frame er identisk med forrige scene (sømløst).
 - Figurer, der går ind i en korridor, skal starte ved z≈1,6 (ikke 1,0), ellers er fødderne under billedkanten.
 
-## 5. Plugins og hentede skills
+## 5. Referencekvalitet: finish-laget (SKAL med i hver video)
+Læs `references/finish-referencekvalitet.md`. Kort fortalt: en canvas-tegning ligner først referencen, når den ligner et FOTO af papir/film. Det kræver:
+- fotograferet papir med kraftig vignet (multiply);
+- grain der skifter hver frame (sort løftes til ~#171717) og støv;
+- objekter på 2'ere i papirstilene;
+- beat-bob på hver ottendedel og punch på nøgleord;
+- langsom kamera-drift, så der sker noget i ~70 % af alle frames;
+- papirklip-skygger og facetterede figurer med de målte proportioner;
+- halftone-grå til sekundære figurer;
+- tekst-slam med grå smear i 3 frames, og gamle linjer der går grå, blurrer og glider op;
+- push-overgange med glat motion blur og overshoot.
+
+Kode: `template/fin.js` (paper, vig, grain, dust, step, bob, cut, rp, halftone, brush, smear, tex). Færdige eksempler:
+- `template/piktogram-pro.html` (N24/N21 genopbygget med egne motiver, lyd `beat3.py`);
+- `template/stile-pro.html` (mørkt papirklip N27, filt-collage N06, 404-nat N11, grøn ild N08, match-zoom sol→måne, lyd `beat4.py`);
+- `template/stil-kit-2.html` (første batch-2-øvelse, uden finish, til sammenligning).
+
+Mål din egen video med `tools/finish_scan.py` (ligger i `template/`) og sammenlign med tabellen.
+
+## 6. Batch 2: 29 nye referencer (N01–N29) og stilfamilier
+| Stilfamilie | Videoer | Skill |
+|---|---|---|
+| Piktogram (creme papir, sort silhuet, ét rødt) | V1, N01, N03, N05, N16, N17, N19, N21, N22, N24, N29 | piktogram-lyric-stil + `references/piktogram-ordbog.md` + `piktogram-pro.html` |
+| Mørkt papirklip | N27 | papirklip-moerk-lyric-stil |
+| Filt-collage sommer | N06 | papir-collage-lyric-stil |
+| 404-nat gradient | N11, N14 | gradient-nat-lyric-stil |
+| Grøn ild | N08 | groen-ild-lyric-stil |
+| Nat-streg / natkørsel / neon-avatar / VHS / graffiti / chat / månegade | V5, N13, N23, N26 / N25 / N15 / N02 / N09 / N20 / N04 | de eksisterende <stil>-lyric-stil-skills (finish-tal i tabellen) |
+
+Klip-rytme (gns. s pr. hårdt klip): piktogram 1,3–2,0 (lange byggende 3,7–5,3), mørkt papir 5,1, 404-nat 1,9–3,6, neon 3,3, collage 2,8, grøn ild 2,4. Nat-streg, chat og natkørsel har 0 hårde klip. Fulde noter: `traening/referencer/NOTER.md`.
+
+## 7. Plugins og hentede skills
 - **Motion Reel** (installeret 2026-12-10): beat-grid, shot list, kritik-loop på kontaktark, three.js 3D, -14 LUFS-mix. Brug den til lyd-mix og kritik-loopet, når en video skal leveres.
 - **HyperFrames-skills** (Apache 2.0) ligger i `skills/_downloadet/hyperframes/`: `reverse-any-video/references/match.md` (tekst målt efter blæk, ord gennem hele livet, retningsbestemt motion blur, sweep-fill, glas-tekst) og `style-sampling`. Deres CLI kræver konto/cloud, så brug kun metoden og opskrifterne.
