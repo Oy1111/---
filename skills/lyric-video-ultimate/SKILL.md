@@ -37,6 +37,7 @@ For hver linje: **nøgleord → bogstaveligt billede → ord-trigger → overgan
 3. Er der et verbum? → handlingen udføres på ordet (rulle, træde ind, vinde, stoppe).
 4. Er der en dobbeltbetydning/oversættelse? → brug den (murciélago, bagateller = små 1-kr.-jetoner der snakker).
 5. Kan rapperne selv være med? → udklip/kort/mønt med deres ansigt.
+6. Alkohol, stoffer og våben må gerne vises bogstaveligt, når teksten handler om det (brugerens valg).
 Mindst 2 ord-hændelser pr. scene, og ét WOW pr. 10 s (guld-glimt + punch + shake, se `WOW` i `monte-carlo/src/Video.tsx`).
 
 ## 3. Projektskabelon (fra `monte-carlo/`)

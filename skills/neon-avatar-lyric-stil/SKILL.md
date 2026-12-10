@@ -5,7 +5,7 @@ description: Use with lyric-video-cinematic when the user wants the MusikFraFloo
 
 # Neon-avatar style (MusikFraFloor reference, D1MA "Never Sober", tiktok @musikfrafloor/video/7707256930875788547)
 
-Bruges sammen med `lyric-video-cinematic` (ord-sync, regler om våben/stoffer/brands, outro og film-look kommer derfra). Svar på dansk.
+Bruges sammen med `lyric-video-cinematic` (ord-sync, brands, outro og film-look kommer derfra). Svar på dansk.
 
 ## Hvad referencen gør
 - **Kunstneren står fast i midten** fra taljen og op, forfra, hele videoen (fylder nederste ~55 %: hoved ved y≈880, bund ved 1920). Han bevæger sig næsten ikke – kun let vugge/beat-puls.
@@ -25,8 +25,8 @@ Bruges sammen med `lyric-video-cinematic` (ord-sync, regler om våben/stoffer/br
 
 ## Ord → billede (fra "Branco – Ingen Introduktion – 4x4")
 - "fire gang' fire'n" → boxy 4x4 forfra kører ind bag ham, dørene slår op; "fire brødre" → fire hættefigurer med neon-kant træder frem.
-- "9'ere" → de fire vender ryggen til med **nr. 9 på trøjerne** + kæmpe neon-"9" (ALDRIG våben).
-- "15 hurtig' skud" → **15 kamerablitz** med tæller 01/15–15/15 (dobbeltbetydning, aldrig skud/våben).
+- "9'ere" → de fire vender ryggen til med **nr. 9 på trøjerne** + kæmpe neon-"9" (valgt til den video; våben må gerne vises, når teksten handler om det).
+- "15 hurtig' skud" → **15 kamerablitz** med tæller 01/15–15/15 (dobbeltbetydning valgt til den video).
 - "hvem der bli'r med dig" → publikum-silhuetter fader ud, kun de fire bliver.
 - "spiller stille og roligt" → neon-skakkonge; "familien" → oplyst vindue med mor og børn; "glemmer" → polaroids der driver op (kort, max 1,4 s).
 - "frygten i deres øjne" → mørket falder, mange par lysende øjne + øjnene spejlet i hans briller.
