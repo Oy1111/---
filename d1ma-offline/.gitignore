@@ -10,4 +10,4 @@ out
 timing/*.wav
 timing/sherpa-onnx-whisper-turbo
 stills/
-out_render.log
+out_*.log
