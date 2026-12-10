@@ -231,7 +231,11 @@ export const Boot: React.FC<BootOpts> = (o) => {
       {wingS > 0 && <Wing id={id + "w1"} open={o.wings ?? 0} s={wingS} />}
 
       {/* kantlys */}
-      {o.rim && <path d={UPPER} fill="none" stroke={o.rim} strokeOpacity={0.55} strokeWidth={4} transform="translate(-2,-2)" style={{ mixBlendMode: "screen" }} />}
+      {o.rim && (
+        <g clipPath={`url(#${id}cl)`} style={{ mixBlendMode: "screen" }}>
+          <path d={UPPER} fill="none" stroke={o.rim} strokeOpacity={0.35} strokeWidth={16} transform="translate(-6,0)" filter="url(#b5)" />
+        </g>
+      )}
     </g>
   );
 };
@@ -285,12 +289,12 @@ const Drips: React.FC<{ id: string; k: number }> = ({ id, k }) => {
 
 /** læder-vinge syet på ved anklen; open 0..1 */
 const Wing: React.FC<{ id: string; open: number; s: number; far?: boolean }> = ({ open, s, far }) => {
-  const ang = lerp(18, -38, open) + (far ? -10 : 0);
+  const ang = lerp(-14, 62, open) + (far ? 8 : 0);
   const feathers = 6;
   return (
     <g transform={`translate(${far ? 120 : 110},${far ? 250 : 270}) scale(${s * (far ? 0.85 : 1)}) rotate(${ang})`} opacity={far ? 0.7 : 1}>
       {Array.from({ length: feathers }).map((_, i) => {
-        const a = -i * lerp(6, 15, open);
+        const a = -i * lerp(3, 12, open);
         const L = 300 - i * 30;
         return (
           <g key={i} transform={`rotate(${a})`}>
@@ -317,10 +321,11 @@ const Face: React.FC<{ e: number; s: number }> = ({ e, s }) => {
     const sc = p < 1 ? p * 1.25 : 1;
     return (
       <g transform={`translate(${x},${y}) scale(${sc})`}>
-        <circle r={20} fill="#3a220e" opacity={0.5} />
-        <circle r={16} fill="#d7a63f" />
-        <circle r={9} fill="#2a1608" />
-        <circle cx={-5} cy={-6} r={4} fill="#fff7d6" />
+        <circle r={27} fill="#3a220e" opacity={0.5} />
+        <circle r={22} fill="#d7a63f" />
+        <circle r={22} fill="none" stroke="#fff0b8" strokeWidth={2} opacity={0.6} />
+        <circle r={12} fill="#2a1608" />
+        <circle cx={-6} cy={-8} r={5} fill="#fff7d6" />
       </g>
     );
   };
@@ -331,8 +336,8 @@ const Face: React.FC<{ e: number; s: number }> = ({ e, s }) => {
       {eye(540, 432, e * 2 - 1)}
       {sm > 0 && (
         <g fill="none" strokeLinecap="round">
-          <path d={`M500 ${492 - sm * 4} Q548 ${506 + sm * 34} 590 ${478 - sm * 14}`} stroke="#4a2a10" strokeWidth={6} opacity={0.6} />
-          <path d={`M500 ${492 - sm * 4} Q548 ${506 + sm * 34} 590 ${478 - sm * 14}`} stroke={PALSTITCH} strokeWidth={3} strokeDasharray="7 5" />
+          <path d={`M488 ${494 - sm * 8} Q548 ${508 + sm * 46} 598 ${474 - sm * 22}`} stroke="#4a2a10" strokeWidth={10} opacity={0.6} />
+          <path d={`M488 ${494 - sm * 8} Q548 ${508 + sm * 46} 598 ${474 - sm * 22}`} stroke={PALSTITCH} strokeWidth={5} strokeDasharray="9 6" />
         </g>
       )}
     </g>
