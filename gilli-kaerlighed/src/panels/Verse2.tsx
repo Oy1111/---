@@ -1,5 +1,5 @@
 import React from "react";
-import { C, Gp, Pt, Lead, rect, poly, circ, ell, heart, line, star, leaf, Pearls } from "../glass/kit";
+import { C, Gp, Pt, Lead, rect, poly, circ, ell, heart, line, star, leaf, Pearls, Banner } from "../glass/kit";
 import { Medallion } from "../glass/Medallion";
 import { Person, OpenHand, Face } from "../glass/figures";
 import { clamp, easeOut, step, shade, hr, lerp, mix } from "../lib";
@@ -303,6 +303,8 @@ export const Rose: React.FC<{ t: number; dawn: number }> = ({ t, dawn }) => {
         <Gp d={circ(10, -90, 140)} c={C.NIGHT} lw={0.1} />
         <Face x={90} y={130} r={70} eyes="wide" mouth="line" />
         <Gp d={poly([[-10, 200], [190, 200], [230, 330], [-50, 330]])} c={C.BLUE} />
+        {/* rapperen nævnes ("som KESI") → tegnet figur med navnet på et skilt (lyrik-videos-dk §3, mulighed 3) */}
+        <Banner x={90} y={292} w={380} h={86} text="KESI" c={C.CREAM} size={58} curl={14} reveal={step(t, tK1 - 0.05, 0.35)} />
         {/* ur */}
         <g transform="translate(-170,150)">
           <Gp d={circ(0, 0, 60)} c={C.CLEAR} lw={7} />

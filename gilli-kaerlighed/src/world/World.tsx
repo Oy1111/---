@@ -7,6 +7,7 @@ import { PHeart } from "../panels/Heart";
 import { PUnge, PInsta, PRamme, PSedler, NaBand } from "../panels/Verse1";
 import { PSagt, PGivet, PPlejede, PLigetil, PNi, PFamilie, Rose } from "../panels/Verse2";
 import { clamp, easeOut } from "../lib";
+import { bounce } from "../fin";
 
 const WX = 1110; // vinduets halve bredde
 const WB = 1000; // bund (y)
@@ -127,8 +128,10 @@ export const World: React.FC<{ t: number; view: View; dawn: number; intro: numbe
           const [x, y] = POS[key];
           if (!vis(x, y, r + 60)) return null;
           const dim = focusDim(x, y);
+          const near = clamp(1 - (Math.hypot(x - view.cx, y - view.cy) - 300) / 400);
+          const bo = bounce(t, 0.02 * near * (1 - dawn));
           return (
-            <g key={key} transform={`translate(${x},${y})`}>
+            <g key={key} transform={`translate(${x},${y}) scale(${bo.sx},${bo.sy})`}>
               <P t={t} />
               {dim > 0.01 && <circle cx={0} cy={0} r={r} fill="#04050b" fillOpacity={dim} />}
             </g>

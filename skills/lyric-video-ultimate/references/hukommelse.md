@@ -3,6 +3,7 @@
 Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen før hver kørsel. Efter hver video tilføjes nye punkter, og forældede punkter rettes eller slettes (filen skal forblive kort og sand).
 
 ## Brugeren
+- Når brugeren nævner **lyrik-videos-dk**, er det master-skillet for alle danske lyric-videoer: dets finish (§4), anti-slop-tjekliste (§5) og levering (crf 25) skal med, også når stilen opfindes med lyric-video-ultimate.
 - Svar altid på dansk, kort og konkret.
 - Vil have, at du bare kører hele vejen (storyboard → scener → render → levering) uden at spørge om godkendelse undervejs.
 - Skriver ofte via diktering/hurtigt: "Continental", "Co", "Continue" = **fortsæt**. Afbryder du en lang kommando, så tjek om den stadig kører, før du starter den igen.
@@ -11,7 +12,7 @@ Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen 
 
 ## Lavede videoer (kort, detaljer i stil-register.md)
 - 2026-12: D1ma - Vågn op · Papirteatret (Remotion, papirklip, 13 scener, 58,6 s). Projekt: `projects/d1ma-vaagn-op/`.
-- 2026-12: Gilli, Atypisk, Kesi - Kærlighed · Kirkevinduet (Remotion, glasmosaik, én verden + kamera-rejse, 55 s). Projekt: `gilli-kaerlighed/` (repo `oy1111/---`).
+- 2026-12: Gilli, Atypisk, Kesi - Kærlighed · Kirkevinduet (Remotion, glasmosaik, én verden + kamera-rejse, 55 s). Projekt: `gilli-kaerlighed/` (repo `oy1111/---`). v2 = samme video med lyrik-videos-dk-finish (bob/weave/drift, drop-shake, ord-slam, exit, støv, løftet sort, SFX, KESI-skilt).
 
 ## Det virker (genbrug)
 - **Remotion + SVG papirklip:** `templates/remotion-papir/` (paper.tsx med `rough()`, `Layer` parallax, skygge-filtre, `captions.tsx` med markup `*nøgle*` `!rød!` `_italic_`, `Main.tsx` med revet papir-wipe, `stills.mjs` til hurtige stills fra én bundle).
@@ -36,4 +37,4 @@ Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen 
 - Ordopslag med normaliseret ord: `wt(linje, "speed")`, ikke `"speed'"` (apostrof/tegnsætning strippes) – ellers kaster opslaget.
 - Farve-`mix` mellem komplementærfarver (blå→amber) bliver gråt midtvejs → krydsfade lag i stedet.
 - Tekstur-billede strakt over store felter ligner tåge → mønster i fast verdensskala.
-- Ikke-eksisterende skills (fx "lyrik-videos-dk") → brug den nærmeste (`lyric-video`), og sig det i leveringen.
+- **Et skill brugeren nævner, men som ikke er indlæst, kan ligge på en anden gren.** "lyrik-videos-dk" og "stil-overgange" lå kun på `claude/cool-allen-vh9yns` (`.claude/skills/`). Søg ALTID i alle remote-grene før du siger, at det ikke findes: `for b in $(git branch -r); do git ls-tree -r --name-only $b | grep -i <navn>; done`. Kopiér til `~/.claude/skills/<navn>` (bliver indlæst med det samme) og til `.claude/skills/` på arbejdsgrenen.
