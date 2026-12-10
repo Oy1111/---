@@ -20,6 +20,7 @@ export type BenchState = {
   extra?: React.ReactNode; // ekstra ting i bænk-rum
   front?: React.ReactNode; // ekstra forgrund
   warm?: number; // ekstra varme i lyset 0..1
+  noHammer?: boolean;
 };
 
 export const BOOT_X = 230;
@@ -111,7 +112,7 @@ export const BenchSet: React.FC<BenchState> = (st) => {
           <Nails x={820} y={1520} n={8} seed={5} w={160} jump={jump} />
           <path d="M620 1700 C700 1690 760 1720 800 1700 L820 1740 C760 1760 680 1740 610 1745 Z" fill="#b06a2a" opacity={0.9} />
           <path d="M300 1760 C360 1740 420 1770 470 1750 L480 1790 C420 1800 360 1790 300 1795 Z" fill="#d39a4c" opacity={0.85} />
-          <Hammer x={760} y={1660} r={-10 - jump * 25} s={1} />
+          {!st.noHammer && <Hammer x={760} y={1660} r={-10 - jump * 25} s={1} />}
           {st.extra}
           {/* kontaktskygge under støvlen */}
           <ellipse cx={BOOT_X + 310 + (st.bootX ?? 0)} cy={BOOT_Y + 640} rx={340 - Math.min(0, st.bootY ?? 0) * -0.6} ry={34} fill="#000" opacity={0.7 - Math.min(0.5, Math.abs(Math.min(0, st.bootY ?? 0)) / 400)} filter="url(#b8)" />

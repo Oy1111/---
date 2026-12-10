@@ -8,18 +8,12 @@ import { S5Splash } from "./S5Splash";
 import { S6Phone } from "./S6Phone";
 import { S7Scroll } from "./S7Scroll";
 import { S8Wings, S9Smile } from "./S8Wings";
+import { S10Crew } from "./S10Crew";
+import { S11Beat } from "./S11Beat";
+import { Outro } from "./Outro";
 
 /** [start, slut, navn, komponent] – videotid */
 export type SceneDef = [number, number, string, React.FC<{ t: number }>];
-
-const Todo: (name: string) => React.FC<{ t: number }> = (name) => () => (
-  <g>
-    <rect width={1080} height={1920} fill="#1a1010" />
-    <text x={540} y={1200} textAnchor="middle" fontFamily="Anton" fontSize={80} fill="#5a3a2a">
-      {name}
-    </text>
-  </g>
-);
 
 export const SCENES: SceneDef[] = [
   [0, 6.3, "ude", Exterior],
@@ -32,7 +26,7 @@ export const SCENES: SceneDef[] = [
   [30.4, 36.35, "fugle", S7Scroll],
   [36.35, 38.3, "vinger", S8Wings],
   [38.3, 42.4, "smil", S9Smile],
-  [42.4, 46.0, "holdet", Todo("HOLDET")],
-  [46.0, 50.55, "beat", Todo("BEAT")],
-  [50.55, 55.1, "outro", Todo("OUTRO")],
+  [42.4, 46.0, "holdet", S10Crew],
+  [46.0, 50.55, "beat", S11Beat],
+  [50.55, 55.1, "outro", Outro],
 ];

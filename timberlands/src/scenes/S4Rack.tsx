@@ -146,7 +146,7 @@ export const S4Rack: React.FC<{ t: number }> = ({ t }) => {
           </g>
         ))}
         {order.map(([r, i], n) => {
-          const tIn = n < 4 ? words[n] - 0.08 : tR - 0.12 + (n - 4) * 0.03;
+          const tIn = n < 8 ? words[Math.floor(n / 2)] - 0.08 + (n % 2) * 0.06 : tR - 0.12 + (n - 8) * 0.03;
           const k = clamp((t - tIn) / 0.22);
           const lidT = tNu + ((r * 4 + i) % 9) * 0.07;
           const lid = easeOut(clamp((t - lidT) / 0.25));
