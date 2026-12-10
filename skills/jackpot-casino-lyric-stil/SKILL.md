@@ -3,7 +3,9 @@ name: jackpot-casino-lyric-stil
 description: Stil nr. 6 (brugt til "Jimilian, Fouli – Monte Carlo"). Grønt kasinofilt med art-deco-guldramme, rapperne som spillekort (konger) og præge-guldmønter, rigtige luksuslogoer i guldfolie, roulette/spillemaskine/jetoner. MÅ IKKE genbruges som den er – brug som opslag på teknikker (se lyric-video-ultimate §0).
 ---
 
-# Jackpot Casino (Remotion-projekt `monte-carlo/`)
+# Jackpot Casino → v2 "Monaco-guld" (Remotion-projekt `monte-carlo/`)
+
+> **ADVARSEL:** v1 med roulette, spillemaskine, jetoner, spillekort og CASINO-skilte blev AFVIST af TikTok (gambling-reglen). v2 er den gyldige version: jetoner → guldmønter/pengestakke, roulette → guldfælg på en luksusbil, spillemaskine/JACKPOT → Monaco Grand Prix-pokal + ternede målflag, spillekort → VIP-portrætkort uden kulører, CASINO-skilte → MONACO/MONTE CARLO, ALL IN-skilt → stakkene smelter til én guldmønt, "fucking" → "f*cking". Teksten nedenfor beskriver v1; byg ALDRIG de kasino-elementer igen.
 
 **Koncept i én sætning:** hele videoen er ét spin i kasinoet i Monte Carlo – fra blokken (grå beton) op til guld-bordet, og kuglen lander på "MONTE CARLO" i omkvædet. Inspireret af singlens cover (to guldmønter med rappernes ansigter på grønt).
 

@@ -21,7 +21,7 @@ export const S_Lift: React.FC<SP> = ({ t }) => {
         </div>
         <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 2200, background: "linear-gradient(180deg,#0d5a3c,#063524)" }}>
           {Array.from({ length: 9 }).map((_, i) => <div key={i} style={abs(80 + i * 115, 0, { width: 6, height: 2200, background: GOLD, opacity: 0.35 })} />)}
-          <div style={abs(540, 1480, { transform: "translateX(-50%)", fontFamily: "Cinzel900", fontSize: 90, letterSpacing: 10, backgroundImage: GOLD, WebkitBackgroundClip: "text", color: "transparent" })}>CASINO</div>
+          <div style={abs(540, 1480, { transform: "translateX(-50%)", fontFamily: "Cinzel900", fontSize: 90, letterSpacing: 10, backgroundImage: GOLD, WebkitBackgroundClip: "text", color: "transparent" })}>MONACO</div>
         </div>
       </div>
       {/* etage-viser (art deco) */}
@@ -86,7 +86,7 @@ export const S_Club: React.FC<SP> = ({ t }) => {
   );
 };
 
-/** 12-14 · "Eh-eh-eh-ey / Stadig på den blok, for de ved, vi går all in / Eh-eh-eh-ey" — kort-ekko, så skubbes alle jetoner ind: ALL IN */
+/** 12-14 · "Eh-eh-eh-ey / Stadig på den blok, for de ved, vi går all in / Eh-eh-eh-ey" — fire VIP-kort vendes, så samles alle pengestakke til én stor guldmønt */
 export const S_AllIn: React.FC<SP> = ({ t }) => {
   const tE1 = wt(12, 0), tBl = wt(13, 0), tAll = wf(13, "all"), tE2 = wt(14, 0);
   const eh = (t0: number) => Math.min(4, Math.floor((t - t0) / 0.22) + 1);
@@ -108,7 +108,6 @@ export const S_AllIn: React.FC<SP> = ({ t }) => {
       {t > tBl && (
         <>
           {/* bordets felt-markering */}
-          <div style={centered(540, 1300, { width: 300, height: 300, borderRadius: "50%", border: "4px solid #e3b55288", opacity: clamp((t - tBl) / 0.3) })} />
           {stacks.map(([x, y], i) => (
             <div key={i} style={centered(x, y)}>
               {Array.from({ length: 6 + (i % 3) }).map((_, j) => (
@@ -119,8 +118,8 @@ export const S_AllIn: React.FC<SP> = ({ t }) => {
             </div>
           ))}
           {push > 0.9 && (
-            <div style={centered(540, 860, { transform: `translate(-50%,-50%) scale(${back((t - tAll - 0.3) / 0.3) * (1 + bp * 0.06)})`, padding: "18px 60px", borderRadius: 16, background: `linear-gradient(180deg,${C.red},${C.redD})`, border: "6px solid #e3b552", boxShadow: "0 0 60px rgba(200,16,46,.6)" })}>
-              <div style={{ fontFamily: "Cinzel900", fontSize: 120, letterSpacing: 8, backgroundImage: foil((t * 0.8) % 1.4), WebkitBackgroundClip: "text", color: "transparent", whiteSpace: "nowrap" }}>ALL IN</div>
+            <div style={centered(540, 1300, { transform: `translate(-50%,-50%) scale(${back((t - tAll - 0.3) / 0.35) * (1 + bp * 0.04)})` })}>
+              <Coin who="jim" d={420} spin={0} sweep={(t * 0.8) % 1.4} />
             </div>
           )}
           <div style={abs(-80, 1920 - 520 * easeOut((t - tBl) / 0.4))}><Cutout who="fouli" h={520} /></div>
@@ -262,7 +261,7 @@ export const S_Lambo: React.FC<SP> = ({ t }) => {
   );
 };
 
-/** 19 · "Spiller fin, drikker vin i Monte Carlo" — to glas skåler på "vin", kasinoets facade tænder */
+/** 19 · "Spiller fin, drikker vin i Monte Carlo" — to glas skåler på "vin", Monte Carlos facade tænder */
 export const S_Wine: React.FC<SP> = ({ t }) => {
   const t0 = wt(19, 0), tVi = wf(19, "vin"), tMC = wf(19, "monte");
   const clink = easeOut((t - tVi + 0.35) / 0.35);
@@ -284,7 +283,7 @@ export const S_Wine: React.FC<SP> = ({ t }) => {
         <path d="M120 330 L540 230 L960 330 Z" fill="#d8c7a0" />
         {[180, 860].map((x) => <g key={x}><rect x={x - 50} y={140} width={100} height={200} fill="#e9dcc0" /><path d={`M${x - 60} 150 Q${x} 40 ${x + 60} 150 Z`} fill="#4f7a6a" /></g>)}
         {Array.from({ length: 6 }).map((_, i) => <path key={i} d={`M${220 + i * 110} 820 L${220 + i * 110} 470 Q${265 + i * 110} 420 ${310 + i * 110} 470 L${310 + i * 110} 820 Z`} fill={fac > 0.3 ? "#ffd27a" : "#6b5a3a"} opacity={0.4 + fac * 0.6} />)}
-        <text x={540} y={300} textAnchor="middle" fontFamily="Cinzel900" fontSize={46} fill="#8c5c16" letterSpacing={8}>CASINO</text>
+        <text x={540} y={300} textAnchor="middle" fontFamily="Cinzel900" fontSize={46} fill="#8c5c16" letterSpacing={8}>MONTE CARLO</text>
         {Array.from({ length: 26 }).map((_, i) => <circle key={i} cx={150 + i * 31} cy={325} r={6} fill="#fff3b0" opacity={fac * (0.5 + 0.5 * Math.sin(t * 6 + i))} />)}
       </svg>
       <div style={abs(lerp(-120, 230, clink), 1020, { transform: `rotate(${lerp(-25, 14, clink)}deg)`, transformOrigin: "120px 420px" })}><Glass s={1} /></div>
@@ -296,7 +295,7 @@ export const S_Wine: React.FC<SP> = ({ t }) => {
   );
 };
 
-/** 20-22 · "Åh-åh, Monte Carlo …" — kuglen lander, de to mønter fra coveret snurrer og lander, MONTE CARLO i guld */
+/** 20-22 · "Åh-åh, Monte Carlo …" — guldfælgen kører ud, de to mønter fra coveret snurrer og lander, MONTE CARLO i guld */
 export const S_Finale: React.FC<SP> = ({ t }) => {
   const t0 = wt(20, 0), tA = wf(20, "monte"), tB = wf(20, "carlo"), tC = wf(21, "monte");
   const d = t - t0;

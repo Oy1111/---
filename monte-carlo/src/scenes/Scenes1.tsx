@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Img } from "remotion";
-import { Bill, Bubble, Card, Chip, Coin, Cutout, Roulette, Slot, Sparkles } from "../c/Props";
+import { Bill, Bubble, Card, Chip, Coin, Cutout, Roulette, Sparkles } from "../c/Props";
 import { C, at, back, beatPulse, clamp, easeOut, foil, img, lerp, rnd, smooth, wf, wt } from "../lib";
 
 export type SP = { t: number };
@@ -38,7 +38,7 @@ export const S_Bills: React.FC<SP> = ({ t }) => {
   );
 };
 
-/** 1 · "For det' fucking ligemeget, for vi' spændt op til det" — kortbunken blandes, og på "spændt op" springer den op i en vifte af konger */
+/** 1 · "For det' fucking ligemeget, for vi' spændt op til det" — en bunke VIP-kort blandes og springer op i en vifte på "spændt op" */
 export const S_Shuffle: React.FC<SP> = ({ t }) => {
   const tSp = wf(1, "spænd"), t0 = wt(1, 0);
   const riffle = clamp((t - t0) / (tSp - t0));
@@ -192,44 +192,55 @@ export const S_Dawn: React.FC<SP> = ({ t }) => {
   );
 };
 
-/** 6 · "For det' Monaco, ved, de hader se os vinde, ey" — Monaco-flaget, jackpot 7-7-7 og guldmønter med deres ansigter vælter ud */
+/** 6 · "For det' Monaco, ved, de hader se os vinde, ey" — Monaco-flaget vajer, ternet målflag, guldpokalen løftes og mønter med deres ansigter regner */
 export const S_Jackpot: React.FC<SP> = ({ t }) => {
   const t0 = wt(6, 0), tMo = wf(6, "monaco"), tVi = wf(6, "vind");
-  const reel = (k: number) => {
-    const stop = tVi - 0.25 + k * 0.12;
-    const spin = (x: number) => (x - t0 + 2) * 15 + k * 2;
-    if (t < stop) return spin(t);
-    const land = Math.ceil(spin(stop) / 6) * 6;
-    return lerp(spin(stop), land, easeOut((t - stop) / 0.15));
-  };
-  const jp = t > tVi + 0.15 ? 1 : 0;
   const flag = back((t - tMo) / 0.4);
+  const win = clamp((t - tVi + 0.1) / 0.5);
+  const lift = back((t - tVi + 0.1) / 0.5);
   return (
     <AbsoluteFill>
-      {/* Monaco-flaget som baggrundsbanner */}
-      <div style={centered(540, 980, { width: 900, height: 520, transform: `translate(-50%,-50%) scale(${flag}) rotate(${Math.sin(t * 2) * 1.5}deg)`, overflow: "hidden", borderRadius: 10, boxShadow: "0 30px 40px rgba(0,0,0,.5)" })}>
+      <div style={centered(540, 960, { width: 900, height: 520, transform: `translate(-50%,-50%) scale(${flag}) rotate(${Math.sin(t * 2) * 1.5}deg)`, overflow: "hidden", borderRadius: 10, boxShadow: "0 30px 40px rgba(0,0,0,.5)" })}>
         {Array.from({ length: 30 }).map((_, i) => (
           <div key={i} style={{ position: "absolute", left: i * 30, width: 31, top: Math.sin(t * 4 + i * 0.4) * 14, height: 560 }}>
             <Img src={img("monaco.svg")} style={{ position: "absolute", left: -i * 30, width: 900, height: 520, filter: `brightness(${0.85 + Math.sin(t * 4 + i * 0.4) * 0.15})` }} />
           </div>
         ))}
       </div>
-      <div style={centered(540, 1380)}>
-        <Slot w={560} reels={[reel(0), reel(1), reel(2)]} lever={clamp((t - t0) / 0.3) < 1 ? Math.sin(clamp((t - t0) / 0.5) * Math.PI) : 0} jackpot={jp} t={t} />
+      {/* ternede målflag der svinges */}
+      {[-1, 1].map((sd) => (
+        <div key={sd} style={{ position: "absolute", left: 540 + sd * 330 - 150, top: 1180, width: 300, height: 200, transformOrigin: sd < 0 ? "100% 100%" : "0% 100%", transform: `rotate(${sd * (20 + Math.sin(t * 9) * 14) * clamp((t - t0) / 0.3)}deg)` }}>
+          <div style={{ position: "absolute", inset: 0, backgroundImage: "repeating-conic-gradient(#111 0 25%, #f4f1ea 0 50%)", backgroundSize: "50px 50px", borderRadius: 4, boxShadow: "0 14px 20px rgba(0,0,0,.5)" }} />
+          <div style={{ position: "absolute", [sd < 0 ? "right" : "left"]: -10, top: 0, width: 12, height: 420, background: "linear-gradient(90deg,#888,#eee,#888)" } as React.CSSProperties} />
+        </div>
+      ))}
+      {/* guldpokal */}
+      <div style={centered(540, lerp(1900, 1420, lift), { transform: `translate(-50%,-50%) scale(${0.7 + win * 0.3}) rotate(${Math.sin(t * 6) * 3 * win}deg)` })}>
+        <svg width={420} height={560} viewBox="0 0 420 560" style={{ overflow: "visible", filter: "drop-shadow(0 30px 30px rgba(0,0,0,.6))" }}>
+          <defs><linearGradient id="trG" x1="0" x2="1"><stop offset="0" stopColor="#8c5c16" /><stop offset=".35" stopColor="#fff2b8" /><stop offset=".6" stopColor="#e3b552" /><stop offset="1" stopColor="#7a4e10" /></linearGradient></defs>
+          <path d="M80 40 L340 40 Q340 250 210 290 Q80 250 80 40 Z" fill="url(#trG)" />
+          <path d="M80 70 Q10 70 20 150 Q30 220 110 220" stroke="url(#trG)" strokeWidth={22} fill="none" />
+          <path d="M340 70 Q410 70 400 150 Q390 220 310 220" stroke="url(#trG)" strokeWidth={22} fill="none" />
+          <rect x={185} y={285} width={50} height={120} fill="url(#trG)" />
+          <path d="M120 470 L150 400 L270 400 L300 470 Z" fill="url(#trG)" />
+          <rect x={90} y={470} width={240} height={70} rx={8} fill="#1a1208" stroke="#e3b552" strokeWidth={4} />
+          <text x={210} y={516} textAnchor="middle" fontFamily="Cinzel900" fontSize={34} fill="#e9c46a" letterSpacing={4}>MONACO</text>
+          <path d="M140 60 Q130 180 190 250" stroke="#fffbe8" strokeWidth={10} opacity={0.6} fill="none" />
+        </svg>
       </div>
-      {jp > 0 && Array.from({ length: 18 }).map((_, i) => {
-        const d = t - tVi - 0.15 - i * 0.05;
+      {win > 0 && Array.from({ length: 16 }).map((_, i) => {
+        const d = t - tVi - 0.1 - i * 0.06;
         if (d < 0) return null;
-        const x = 540 + (rnd("cx" + i) - 0.5) * 300 + (rnd("cvx" + i) - 0.5) * 900 * d;
-        const y = 1650 - 1300 * d + 1500 * d * d;
-        return <Coin key={i} who={i % 2 ? "jim" : "fouli"} d={170} spin={d * 9 + i} sweep={0.6} style={centered(x, y)} />;
+        const x = 540 + (rnd("cx" + i) - 0.5) * 900;
+        const y = 620 + d * 900 + 300 * d * d;
+        return <Coin key={i} who={i % 2 ? "jim" : "fouli"} d={150} spin={d * 9 + i} sweep={0.6} style={centered(x, y)} />;
       })}
-      <Sparkles t={t} n={30} seed="jp" o={jp} />
+      <Sparkles t={t} n={30} seed="jp" o={win} />
     </AbsoluteFill>
   );
 };
 
-/** 7 · "Started' det hele op selv" — én enkelt jeton i mørket, der bygger sit eget tårn */
+/** 7 · "Started' det hele op selv" — én enkelt mønt i mørket, der bygger sit eget tårn */
 export const S_Stack: React.FC<SP> = ({ t }) => {
   const t0 = wt(7, 0), tOp = wf(7, "op");
   const n = Math.floor(clamp((t - tOp + 0.1) / 0.9) * 18) + 1;
@@ -250,7 +261,7 @@ export const S_Stack: React.FC<SP> = ({ t }) => {
   );
 };
 
-/** 8 · "På det beat, de ved, vi ruller op stilet" — roulettehjulet snurrer på beatet, kuglen ruller */
+/** 8 · "På det beat, de ved, vi ruller op stilet" — en guldfælg på en luksusbil snurrer på beatet */
 export const S_Wheel: React.FC<SP> = ({ t }) => {
   const t0 = wt(8, 0), tRu = wf(8, "rull");
   const z = 1 + clamp((t - tRu) / 1.2) * 0.25;
@@ -274,7 +285,7 @@ const Roulette2: React.FC<{ t: number; t0: number }> = ({ t, t0 }) => {
   return <Roulette d={940} rot={d * 140} ball={-d * 7.5} ballR={clamp(1 - d / 3)} />;
 };
 
-/** 9 · "Bagateller snakker til mig, som om folk de ved" — små 1-kr.-jetoner snakker op til den store guldmønt og bliver knipset væk */
+/** 9 · "Bagateller snakker til mig, som om folk de ved" — små 1-kr.-mønter snakker op til den store guldmønt og bliver knipset væk */
 export const S_Small: React.FC<SP> = ({ t }) => {
   const t0 = wt(9, 0), tSo = wf(9, "som");
   const coinIn = back((t - t0) / 0.5);

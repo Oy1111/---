@@ -54,6 +54,7 @@ Fin-scan [x, x+0,8] i trin på 0,1 s (whisper-turbo, sherpa-onnx) → aflæs hvi
 Find sektionerne med en grov transskription (6 s vinduer). Bedst: hele vers 1 + hele omkvædet, så videoen slutter på titel-ordet. Outroen (titel + LIKE/FØLG/SKRIV) lægges over det sidste titel-ord.
 
 ## 6. Lærdomme (opdateres efter HVER video)
+- **TIKTOK-REGLER (vigtigst – Monte Carlo blev afvist):** vis ALDRIG gambling: ingen roulette, spillemaskiner/"JACKPOT", jetoner, spillekort med kulører, terninger, "CASINO"-skilte, "ALL IN"-skilte eller odds. Synger rapperen om kasino/all in, så oversæt det til noget lovligt (guldmønter, pengestakke, trofæ, bilfælg, Monaco-havn). Stjern bandeord i teksten (f*cking). Vær forsigtig med alkohol (glas der skåler er i den lyse ende; ingen flasker/druk/fuldskab), stoffer, våben og vold. Tjek shotlisten mod disse regler FØR storyboardet.
 - (Monte Carlo) Singlens cover kan give hele konceptet – hent det altid først.
 - (Monte Carlo) Objekter i midten skal være store (kort ≥ 480 px bredde); små rekvisitter på et stort filt ser tomme ud.
 - (Monte Carlo) Tekst-zonen (y 205–645) skal holdes fri for baggrundstekst (fx "CASINO" i en skakt der scroller forbi).
@@ -68,4 +69,4 @@ Find sektionerne med en grov transskription (6 s vinduer). Bedst: hele vers 1 + 
 | 3 | Gigis – Gertrud / Node – Pull Up | (cinematic §8) | vektor-busts, ren 404-stil |
 | 4 | Will – Sætter Sig Fast | `en-tagning-lyric-stil` | én stue, én tagning, regn |
 | 5 | Branco – Ingen Introduktion | `neon-avatar-lyric-stil` | kunstner i midten, neon-by, ægte 3D |
-| 6 | Jimilian, Fouli – Monte Carlo | `jackpot-casino-lyric-stil` | grønt kasinofilt, art-deco-guld, rapperne som spillekort/guldmønter, rigtige luksuslogoer i guldfolie |
+| 6 | Jimilian, Fouli – Monte Carlo | `jackpot-casino-lyric-stil` (v2 "Monaco-guld") | grønt fløjl, art-deco-guld, rapperne som VIP-kort/guldmønter, rigtige luksuslogoer i guldfolie, Grand Prix-trofæ, guldfælg (v1 med kasino blev afvist af TikTok) |

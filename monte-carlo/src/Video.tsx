@@ -37,17 +37,17 @@ const SCENES: [number, React.FC<{ t: number }>, Tr][] = [
   [19, S_Wine, "chip"],
   [20, S_Finale, "flip"],
 ];
-const WOW: number[] = [wf(6, "monaco"), wf(6, "vind"), wf(11, "valent"), wf(13, "all"), wf(15, "overt"), wf(16, "ysl"), wf(18, "lamb"), wf(19, "monte"), wf(20, "monte"), wf(21, "monte")];
+const WOW: number[] = [wf(6, "monaco"), wf(6, "vind"), wf(11, "valent"), wf(15, "overt"), wf(16, "ysl"), wf(18, "lamb"), wf(19, "monte"), wf(20, "monte"), wf(21, "monte")];
 const wowAt = (t: number) => { let v = 0; for (const w of WOW) { const d = t - w; if (d >= 0 && d < 0.5) v = Math.max(v, Math.exp(-d * 7)); } return v; };
 const starts = SCENES.map(([li], i) => (i === 0 ? -1 : wt(li, 0) - 0.14));
 
-/** Kæmpe jeton der ruller hen over skærmen som overgang */
+/** Kæmpe guldmønt der ruller hen over skærmen som overgang */
 const ChipWipe: React.FC<{ p: number }> = ({ p }) => {
   if (p <= 0 || p >= 1) return null;
   const x = lerp(-900, 1980, p);
   return (
     <div style={{ position: "absolute", left: x - 900, top: 960 - 900, transform: `rotate(${p * 540}deg)` }}>
-      <Chip d={1800} col={C.red} label="MC" />
+      <Chip d={1800} label="MC" />
     </div>
   );
 };
@@ -56,7 +56,7 @@ const Outro: React.FC<{ t: number }> = ({ t }) => {
   const lt = t - OUTRO;
   if (lt < 0) return null;
   const k = (a: number, d = 0.35) => easeOut((lt - a) / d);
-  const rows: [string, string, string][] = [["♥", "LIKE", "hvis du er all in"], ["♠", "FØLG", "for næste spin"], ["♦", "SKRIV", "dit næste ønske"]];
+  const rows: [string, string, string][] = [["♥", "LIKE", "hvis den ramte"], ["✓", "FØLG", "for mere"], ["✎", "SKRIV", "dit næste ønske"]];
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ background: `rgba(4,20,13,${0.7 * k(0, 0.4)})` }} />
