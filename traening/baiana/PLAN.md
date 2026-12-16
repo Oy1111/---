@@ -63,6 +63,7 @@ Munden bevæger sig til vokalen:
 - Grain for hver frame.
 - Støv.
 - Vignet.
+- Vandmærket RAPFRADK: lille, gennemsigtigt, midt i billedet (`FIN.watermark`), fast og uden rystelse.
 - Beat-bob og rystelser på nøgleord.
 - Motiver på 2'ere (stop-motion), mund og kamera på 1'ere.
 

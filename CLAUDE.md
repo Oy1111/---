@@ -6,3 +6,4 @@
 - Elefanthue over rapperens ansigt (N31), musikvideo-klip bag muren (N32) og Remotion Studio: se `skills/lyrik-videos-dk/references/rapper-og-musikvideo.md`.
 - Remotion-projekter (fx `traening/stil-kit-3/remotion/`): `npm install && npm run dev` åbner Remotion Studio.
 - Aldrig: watermarks, handles eller TikTok-logo fra referencerne; tegnede våben eller stoffer; 1:1-kopier af pengesedler.
+- **Altid brugerens eget vandmærke `RAPFRADK`** på hver video: lille, gennemsigtigt og midt i billedet (`FIN.watermark(M,W*SC,H*SC,'RAPFRADK')` lige før grain). Det er brugerens eget navn, ikke et watermark fra referencerne.

@@ -382,7 +382,7 @@ function renderAt(t){t=Math.min(Math.max(t,0),TOTAL-1e-3);TNOW=t;const ts=Math.f
  M.setTransform(SC,0,0,SC,0,0);outro(t);
  // finish: lærreds-vævning, grain, støv, vignet
  M.setTransform(SC,0,0,SC,0,0);M.globalCompositeOperation='overlay';M.globalAlpha=.2;M.fillStyle=WEAVEP;M.fillRect(0,0,W,H);M.globalAlpha=1;M.globalCompositeOperation='source-over';
- M.setTransform(1,0,0,1,0,0);FIN.grain(M,t,W*SC,H*SC,.05,.26,SC);FIN.dust(M,t,W*SC,H*SC,true,.5);M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over'}
+ M.setTransform(1,0,0,1,0,0);FIN.watermark(M,W*SC,H*SC,'RAPFRADK');FIN.grain(M,t,W*SC,H*SC,.05,.26,SC);FIN.dust(M,t,W*SC,H*SC,true,.5);M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over'}
 
 const FONTS=[['Anton','fonts/anton-latin-400-normal.woff2',{}],['Play','fonts/playfair-display-latin-400-italic.woff2',{style:'italic'}],['Play7','fonts/playfair-display-latin-700-italic.woff2',{style:'italic'}]];
 const fontsP=Promise.all(FONTS.map(([fam,src,desc])=>{const f=new FontFace(fam,`url(${BASE}${src})`,desc);document.fonts.add(f);return f.load().catch(()=>null)}));

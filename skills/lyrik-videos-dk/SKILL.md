@@ -106,7 +106,8 @@ Rækkefølge pr. frame (se `renderAt` i begge skabeloner):
 3. Kamera: `FIN.bob` × `FIN.shake` (drop-shake) × `FIN.weave` (filmgate) × langsom drift.
 4. Push-overgange med `FIN.smear`.
 5. Tekst-split: `FIN.lumMask` af billedet. Lys tekst bliver klippet til de mørke områder og mørk tekst til de lyse, så ordet er halvt hvidt og halvt sort over en lyskant (N21).
-6. Efterbehandling i denne rækkefølge:
+6. **Brugerens vandmærke (ALTID):** `FIN.watermark(M,W*SC,H*SC,'RAPFRADK')`. Det er lille (Anton 40 px på 1080), gennemsigtigt (28 % hvid med en svag mørk kant) og står midt i billedet. Det ligger fast og ryster ikke med kameraet. Kald det i device-koordinater lige før grain.
+7. Efterbehandling i denne rækkefølge:
    1. `FIN.grain`;
    2. `FIN.dust`;
    3. `FIN.film` (flimmer, ridser, klat: gammel film);
@@ -124,6 +125,7 @@ Objekter **bouncer på beatet** (`FIN.bounce`: squash/stretch 2–4 %). Alt, der
 - [ ] Mindst ét ord er delt sort/hvidt over en lyskant (hvis scenen har lys og mørke).
 - [ ] Hver landing har shake og SFX. Hvert beat har en lille bounce.
 - [ ] Ingen watermark, @-handle eller TikTok-logo fra referencerne, og ingen kopierede figurer. Egne motiver i stilens grammatik.
+- [ ] Brugerens EGET vandmærke **RAPFRADK** er med på hele videoen: lille, gennemsigtigt og midt i billedet (`FIN.watermark`).
 - [ ] Outro: titel i verdenen → ♥ LIKE "hvis den ramte" · ⊕ FØLG "for mere" · 💬 SKRIV "hvad du synes" + "og ønsk det næste nummer". Rækkerne kommer én ad gangen (~0,25 s mellemrum). Ikoner er tegnet med paths, ikke emoji.
 - [ ] Byer og steder er 3D-verdener med dybde, kamerabevægelse og spejling, ikke flade fotos.
 - [ ] Fotos og brands er krediteret (`assets/KREDITERING.md`).
