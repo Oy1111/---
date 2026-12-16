@@ -51,7 +51,10 @@ Brugerens referencer (skærmoptagelse af TikTok-edits: Gilli "Knokler hårdt", B
 - Tjek: stills ved `0` og `TOTAL − 1/FPS` ved siden af hinanden, og afspil overgangen (`ffmpeg -stream_loop 1`).
 
 ## Note (ALTID)
-TikTok-tekst-note som i brugerens referencer: hvid afrundet label (radius ~16), sort fed TikTok Sans ~44 px, centreret ved y≈0,69 H, 1–2 linjer, ingen animation ud over et hurtigt fade. Tonen er en hook til kommentarfeltet ("POV: …", "<kunstner>s mest undervurderede sang?", "Tag en der …"). Sproget følger sangen (engelsk sang → engelsk note). Den står hele videoen indtil outroen og må ikke ligge oven i titlen/outro-rækkerne. Placér scenernes vigtigste detalje (ansigt, hænder, ordhændelse) uden for y≈1290–1370.
+TikTok-tekst-note som i brugerens referencer: mørk afrundet label (rgba(30,30,30,.86), radius ~20), hvid fed TikTok Sans ~44 px, centreret ved y≈0,645 H (1240), 1–2 linjer, ingen animation ud over et hurtigt fade. Tonen er en hook til kommentarfeltet ("POV: …", "<kunstner>s mest undervurderede sang?", "Tag en der …"). Sproget følger sangen (engelsk sang → engelsk note). Den står hele videoen indtil outroen og må ikke ligge oven i titlen/outro-rækkerne. Placér scenernes vigtigste detalje (ansigt, hænder, ordhændelse) uden for y≈1200–1330.
+
+## Vandmærke (ALTID)
+Brugerens navn **MUSICFRAMES** centreret lige under noten (y≈1310): hvid ~.3 alpha, TikTok Sans 700 ~36 px, letterSpacing 4 px, svag skygge. Står på hele videoen (også i outroen og når noten er væk), tegnes øverst over alt andet. Referencerne har deres eget navn samme sted ("MusikFraFloor") – brug ALDRIG andres navn.
 
 ## Kontrol (efter hver scene)
 `node scripts/render.mjs stills side.html stills/<scene> <start+0.2> <midt> <slut-0.2>` → se dem → find det svageste og forbedr det. Spørg: "Har denne scene sit eget lille wow?" Hvis ikke: tilføj en detalje, en lysændring eller en bedre ordhændelse.

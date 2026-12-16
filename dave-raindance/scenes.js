@@ -767,8 +767,8 @@ const S14 = {
       c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
     }
     // TITLEN males i himlen med guldregn (bogstav for bogstav) · offscreen så glimtet kun rammer bogstaverne
-    const T0 = 51.85, word = 'Raindance', by = 1455, tc = titleCan.getContext('2d');
-    tc.setTransform(1, 0, 0, 1, 0, 0); tc.clearRect(0, 0, 1080, 320); tc.font = 'italic 700 176px CGI'; tc.textBaseline = 'alphabetic';
+    const T0 = 51.85, word = 'Raindance', by = 1508, tc = titleCan.getContext('2d');
+    tc.setTransform(1, 0, 0, 1, 0, 0); tc.clearRect(0, 0, 1080, 320); tc.font = 'italic 700 152px CGI'; tc.textBaseline = 'alphabetic';
     const tw2 = tc.measureText(word).width, oy = 230; let x = 540 - tw2 / 2; const drops = [];
     const g = tc.createLinearGradient(0, oy - 130, 0, oy + 20); g.addColorStop(0, '#fffbe6'); g.addColorStop(.45, '#f6dc8e'); g.addColorStop(.8, '#d8a94e'); g.addColorStop(1, '#a87a30');
     for (let i = 0; i < word.length; i++) {
