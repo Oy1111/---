@@ -66,12 +66,20 @@ function drawNote(c, t) {
   c.fillStyle = '#ffffff'; lines.forEach((l, i) => c.fillText(l, W / 2, NOTE.y - h / 2 + padY + lh * (i + .5) + 2));
   c.restore();
 }
+let WM_L = .3;
+function measureWM(c) { // lysheden bag vandmærket (lærredet har SCALE-størrelse)
+  const S = c.canvas.width / W, x = Math.round((W / 2 - 180) * S), y = Math.round((WATERMARK.y - 20) * S), w = Math.round(360 * S), h = Math.round(40 * S);
+  const d = c.getImageData(x, y, w, h).data; let s = 0, n = 0;
+  for (let i = 0; i < d.length; i += 16) { s += d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11; n++; }
+  WM_L = s / n / 255;
+}
 function drawWatermark(c) {
   if (!WATERMARK.text) return;
+  const k = clamp((WM_L - .38) / .25); // farven følger baggrunden: 0 = mørk (hvid tekst), 1 = lys (mørk blæk)
   c.save(); c.font = `700 ${WATERMARK.px}px TTS`; c.textAlign = 'center'; c.textBaseline = 'middle';
   if ('letterSpacing' in c) c.letterSpacing = '4px';
-  c.shadowColor = 'rgba(0,0,0,.25)'; c.shadowBlur = 6; c.fillStyle = `rgba(255,255,255,${WATERMARK.a})`;
-  c.fillText(WATERMARK.text, W / 2 + 2, WATERMARK.y);
+  if (k < 1) { c.globalAlpha = 1 - k; c.shadowColor = 'rgba(0,0,0,.25)'; c.shadowBlur = 6; c.fillStyle = `rgba(255,255,255,${WATERMARK.a})`; c.fillText(WATERMARK.text, W / 2 + 2, WATERMARK.y); }
+  if (k > 0) { c.globalAlpha = k; c.shadowColor = 'rgba(255,255,245,.45)'; c.shadowBlur = 4; c.fillStyle = `rgba(20,20,20,${WATERMARK.a * .9})`; c.fillText(WATERMARK.text, W / 2 + 2, WATERMARK.y); }
   c.restore();
 }
 
@@ -99,6 +107,7 @@ function renderAt(t) {
   // tekstzone: mørk røg øverst så guldet kan læses
   const tz = ctx.createLinearGradient(0, 80, 0, 820); tz.addColorStop(0, 'rgba(14,9,4,.0)'); tz.addColorStop(.25, 'rgba(14,9,4,.42)'); tz.addColorStop(.7, 'rgba(14,9,4,.3)'); tz.addColorStop(1, 'rgba(14,9,4,0)');
   ctx.fillStyle = tz; ctx.fillRect(0, 80, W, 740);
+  measureWM(ctx); // før tekst/outro/note, så kun baggrunden måles
   if (typeof drawOutro === 'function') drawOutro(ctx, t);
   drawLyrics(ctx, t);
   drawNote(ctx, t);

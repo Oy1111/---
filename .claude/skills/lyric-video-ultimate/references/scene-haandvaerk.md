@@ -54,7 +54,16 @@ Brugerens referencer (skærmoptagelse af TikTok-edits: Gilli "Knokler hårdt", B
 TikTok-tekst-note som i brugerens referencer: SORT afrundet label (rgba(0,0,0,.88), radius ~20), hvid fed TikTok Sans ~44 px, centreret ved y≈0,645 H (1240), KUN i starten (ind 0,2→0,6 s, ud 3,6→4,1 s), 1–2 linjer, ingen animation ud over et hurtigt fade. Tonen er en hook til kommentarfeltet ("POV: …", "<kunstner>s mest undervurderede sang?", "Tag en der …"). Sproget følger sangen (engelsk sang → engelsk note). Hold de første ~4 s' vigtigste detalje (ansigt, hænder, ordhændelse) uden for y≈1200–1330.
 
 ## Vandmærke (ALTID)
+- Farven følger baggrunden: hvid ~.32 på mørkt, mørk blæk ~.29 på lyst (mål lysheden bag det i den færdige frame, `measureWM()`).
 Brugerens navn **MUSICFRAMES** centreret lige under noten (y≈1310): hvid ~.3 alpha, TikTok Sans 700 ~36 px, letterSpacing 4 px, svag skygge. Står på hele videoen (også i outroen og når noten er væk), tegnes øverst over alt andet. Referencerne har deres eget navn samme sted ("MusikFraFloor") – brug ALDRIG andres navn.
+
+## Graverede verdener (pengeseddel, kobberstik, frimærke)
+- Tegn ALDRIG linjerne selv: tegn en blød tone (gradienter, ellipser, et foto) og lad `engravePass()` lave intaglio-linjer pr. pixel (`templates/graverings-motor/`). Så får alle scener samme håndværk.
+- Linjerne skal være forankret i verden (bevæger sig med kameraet) og have linje-oktaver, så man kan zoome fra hel seddel til makro. Lad `px` vokse lidt med zoom, så makro ser grafisk ud.
+- Mørke dybder og rene hvide: kontrast `con ≈ 1,18`, `hi ≈ .94–.975` (intet blæk på det lyseste papir), krydsskravering under `hatch ≈ .25`.
+- `mode: 'rings'` til linser, pengeskabe og medaljer. Farvet tone giver farvet blæk (brun træ → brun intaglio).
+- Skarpe ornamenter (guilloche, rammer, valører, tekst i verdenen) tegnes i `over()` efter graveringen.
+- Et fast "plade-layout" (vignet + bånd med serienavn + hjørne-valører) gør mange scener til én serie. Varier overgangene (dive/press/flip), så det ikke bliver ens.
 
 ## Kontrol (efter hver scene)
 `node scripts/render.mjs stills side.html stills/<scene> <start+0.2> <midt> <slut-0.2>` → se dem → find det svageste og forbedr det. Spørg: "Har denne scene sit eget lille wow?" Hvis ikke: tilføj en detalje, en lysændring eller en bedre ordhændelse.

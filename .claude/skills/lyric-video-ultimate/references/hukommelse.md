@@ -14,6 +14,7 @@ Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen 
 
 ## Lavede videoer (kort, detaljer i stil-register.md)
 - 2026-12: D1ma - Vågn op · Papirteatret (Remotion, papirklip, 13 scener, 58,6 s). Projekt: `projects/d1ma-vaagn-op/`.
+- 2026-12: NorthSideBenji - Left Hollywood · Den levende seddel (canvas graverings-motor, pengeseddel/intaglio, 17 scener, 57,4 s = 21 takter, looper: finalen lander i åbningens hele seddel; brugeren bad om 55 s, men verset fra "I'll use you as a focal point" til "But for now" fylder alene 54,7 s, så det blev 21 takter – sig det og tilbyd 55 s-version). Projekt: `benji-left-hollywood/` i repoet.
 - 2026-12: Dave & Tems - Raindance · Det gyldne regnmaleri (canvas maler-motor, olie-impasto, 15 scener, 55,8 s = 33 takter, looper: finalen ender i åbningens cover-himmel; vers 1 + Tems' pre-hook, outro oven på de sidste to linjer). Projekt: `dave-raindance/` i repoet.
 
 ## Det virker (genbrug)
@@ -22,6 +23,8 @@ Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen 
 - **Engelske ordtider:** `scripts/ord/fw_multi.py` (faster-whisper medium.en + small.en, 5 start-offsets) → `fw_median.py` (median pr. ord). Ret de ord, hvor kørslerne er uenige, manuelt i overrides.
 - **Malede stile:** `templates/maler-motor/` (grov scene i 360×640 → penselstrøg der koger hver 3. frame → glød → skarpe overlays). Albumcoveret (renset for logo/tekst med cv2.inpaint) kan bruges som verden i første og sidste scene.
 - Rapperen som malet karakter: Wikimedia-pressefoto (CC BY-SA) → `character.py` udklip → farvegradér mod paletten (mix ~.7) → mørkere `tintImg()`-version til natscener.
+- **Graverede stile:** `templates/graverings-motor/` (tone → pixel-pass med verdens-forankrede intaglio-linjer + linje-oktaver = uendelig zoom fra hel seddel til makro; guilloche/rosetter/mikrotekst; blindpræg→tryk-nøgleord; UV-lampe; overgange dive/press/flip). Rapper-portræt: pressefoto → `character.py` udklip → tonebillede (CLAHE, lysere midtoner) → tegnes i en oval og graveres live (zoom ind i brilleglasset virker).
+- En hel video som ÉT objekt (fantasi-pengeseddel) + "plader" (vignetter i samme design-system) gav en stærk rød tråd. Dobbeltbetydninger: trap → musefælde med en 1-seddel som agn, tank → pansret pengebil, Frank's → FRANCS-seddel stemplet NO, nothin' → tom plade med 0-vandmærke, fake → UV-test ("REAL ONE" lyser).
 - Slå ord op pr. linje (`at(linje, ord)`) – aldrig "n-te forekomst" i hele sangen.
 - Kontaktark af ALLE scener (2–3 stills pr. scene) før endelig render fanger de fleste fejl.
 
@@ -38,4 +41,10 @@ Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen 
 - Tekst malet ind i scenen (skilte, skærme) blev ulæselig efter penselstrøgene → tegn den i `over()` efter malingen.
 - Tegnede figurer så robot-agtige ud med tykke kapsel-lemmer og blåt jakkesæt → tilspidsede lemmer, varme mørke farver, rim light, hår/ansigtsskygge.
 - Lys-figurer (coverets glød) brændte ud i hvidt → lav glød-alpha og bloomThr .7.
+- Hvidt vandmærke forsvandt på lyst papir → vandmærkets farve skal følge baggrunden (`measureWM()`).
+- Mørk tekst forsvandt ved makro-zoom ind i et mørkt ansigt → tekstfarven skal følge baggrunden (`chunkL()`).
+- `destination-out` (huller i et stempel) direkte på scene-lærredet gennemhuller ALT under → tegn stemplet i sit eget lærred først.
+- Halation-film-look blæser lyst papir ud → kun højlys over ~0,9 må gløde.
+- Producer-tag lige før verset og næste vokal lige efter gjorde et helt-takt-loop umuligt med START efter tagget → lås SLUT før næste vokal (minus crossfade) og regn START baglæns (`loop_audio.py --bars N --barlen SEK`); stille intro-lyd før START er OK.
+- `timeout` på en ffmpeg-kommando dræbte postfx midt i og efterlod en halv MP4 (42 MB) → kør lange encodes i baggrunden uden timeout, og tjek varigheden med ffprobe før levering.
 - Krydstoning mellem to tekstbidder gav ord oven i hinanden → `chunkWin()` (ingen overlap).
