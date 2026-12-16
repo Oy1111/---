@@ -20,6 +20,7 @@ Svar altid på dansk. **Brug dette skill automatisk** ved enhver lyric-video, ly
 | Kørende kode | `template/piktogram-noir.html` (N21-grammatik), `template/lyrik-showcase.html` (V3/V4/V5/N10-scener), `template/stil-nye.html` (N30 dugget glas, N31 grime-zine, N32 bag muren), `template/rapper-foto.html` + `rapper-foto-scene.js` (rigtigt foto + elefanthue + filmisk mur). Alle bruger `template/fin.js`, fotoscenerne også `template/foto.js` |
 | Remotion Studio | `template/remotion/` (`npm install && npm run dev`). `src/CanvasScene.tsx` viser enhver canvas-scene i Remotion |
 | **Cover → 3D-gård, døgn-paletter, time-lapse, skygger på muren, dansk politi, whip-klip** (Drama-eksemplet) | `references/scene-opskrifter.md` §N + `traening/drama/` |
+| **Levende oliemaleri (coveret males frem med penselstrøg) + rapperens rigtige foto, hvor MUNDEN BEVÆGER SIG med vokalen** (Baiana-eksemplet) | `references/scene-opskrifter.md` §O + `template/mundsync.js` + `template/mund_js.py` + `traening/baiana/` |
 
 ## 1. Arbejdsgang (følg den hver gang)
 

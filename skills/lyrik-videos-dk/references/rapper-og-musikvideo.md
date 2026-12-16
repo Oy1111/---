@@ -126,6 +126,16 @@ Huen og fotoet er ÉN gruppe i billedets koordinater. Den tegnes i `GRP` (foto +
 - **Overgang R1 → R2:** samme objekt glider. Matrix-interpolation (`mlerp`) mellem zine-kameraet og musikvideo-kameraet, s/h krydstones til farve, papiret glider op, muren skyder op, og et lyslæk fejer over.
 - **Outro:** kameraet tilter ned ad muren med rack focus (blød → skarp). LIKE · FØLG · SKRIV klistres op som plakater, der tager murens relief. Ikoner er tegnet med paths.
 
+## 4b. Rapperen rapper med (mund-sync på et rigtigt foto)
+
+Når brugeren beder om, at rapperen "bevæger munden" eller "synger med", bruges `template/mundsync.js` på det udklippede foto.
+- Mål munden i hånden: midten af læbe-sprækken, halv bredde, maks. åbning og retningen nedad langs kæben.
+- Mund-åbningen kommer fra vokal-stemmen (`mund_js.py`).
+- Munden åbnes kun i rapperens egne linjer.
+- Samme teknik virker på en malet figur på coveret, fx en sample-sangerinde.
+
+Opskrift og lærdomme: `scene-opskrifter.md` §O. Kørende eksempel: `traening/baiana/` (Gilli – Baiana).
+
 ## 5. Remotion Studio
 
 `template/remotion/` er et færdigt Remotion-projekt, der viser scenen i Studio. Det bruger samme scenefil via `public/`, som `sync.mjs` fylder.

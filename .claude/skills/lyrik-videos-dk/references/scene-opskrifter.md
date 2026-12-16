@@ -262,3 +262,40 @@ Brug det, når coveret er et sted (boligblok, gade, gård), og sangen handler om
 - **Før fuld render:** kør `template/scan.mjs side.html`. Den tegner alle frames i lav opløsning og melder exceptions. Det fanger fx negative radier, når et punkt ligger bag kameraet, så en render på 2,5 min ikke dør på frame 1200.
 - **Dansk tekst-timing:** `template/da_lyrics.py` (demucs + faster-whisper large-v3-turbo, `language="da"`). Kør derefter motion-reels `align.py` med `ord|udtale`-former (æ→ae, ø→oe, å→aa, kun a–z og _).
 - **SFX:** `template/sfx_eksempel.py` er Drama-sporet: whoosh på klip, thud på slag, sirene, pift, sedler der blafrer, brand, riser til solopgang og pop på outro. Mix det −7 dB under sangen med `alimiter`.
+
+## O. Levende oliemaleri + rapperens foto der rapper med (Baiana, Gilli, 2026-12-16)
+
+Kørende eksempel: `traening/baiana/` (`baiana.html`, `baiana-scene.js`, `baiana-tekst.js`, `baiana-mund.js`, `baiana-foto.js`, `PLAN.md`, Remotion i `remotion/`).
+Brug det, når coveret er et maleri eller en tegning med stærke farver, og brugeren vil have rapperens rigtige foto med "munden der bevæger sig".
+
+- **Penselstrøg som sprites.** 6 former × alle palet-farver laves én gang ved load (`makeStrokes`):
+  - børstehår (rækkestøj),
+  - en impasto-kam (lys stribe foroven, mørk forneden),
+  - en våd klat i starten,
+  - en tør, flosset ende med huller.
+  Tegn et strøg med `stk(x0,y0,x1,y1,bredde,farve,form,k)`. `k` er "males frem" 0→1 (kildebredde × k) og afspilles på 2'ere. Det er billigt nok til ~40 strøg pr. frame.
+- **Coveret "tørrer frem".** Strøget males først i sin farve. 0,27 s senere tegnes det samme strøg som alfa-maske i et lag, og så `source-in` med coveret.
+  - Mundpatchen lægges ovenpå med `source-atop`, ALDRIG `source-in`, for `source-in` sletter resten af laget.
+  - Efter ~4,5 s krydstones til det fulde cover. Brug den samme mekanik baglæns til at male coveret tilbage før breaket.
+- **Fotos af rapperen.** Officielle YouTube-autoframes (`maxres1/2/3.jpg`) eller thumbnail. Behandl hvert foto sådan:
+  - klip fri med rembg (`u2net` giver ren kontur, `u2net_human_seg` er bedst til hel krop),
+  - mal over med OpenCV `edgePreservingFilter` + `detailEnhance` + lidt mætning,
+  - giv det en klistermærke-kant: dilatér silhuetten (30 forskudte kopier, ujævn radius), creme papir-farve, og bag skyggen ind i canvasset.
+- **Mund-sync (`template/mundsync.js`).** Mål munden i hånden på et forstørret gitter-udsnit, ikke med Haar.
+  - Mål: `mouth` = midt i læbe-sprækken, `mw` = halv bredde, `open` ≈ 0,07 × ansigtshøjden og `dir` = nedad langs kæben.
+  - Fejl på 6 px giver "to munde".
+  - Mund-åbningen kommer fra vokal-stemmen (`align.py` skriver lipsync.json, og `template/mund_js.py` laver den om til video-tid).
+  - Åbn kun munden inde i den syngendes linjer: rapperen i vers og omkvæd, og cover-figuren på samples eller intro.
+  - Mundhulen skal være blød (`blur` ~1,3 px × skærmskala) med svage tænder. Hårde kanter ligner en tegneserie.
+- **Ét foto-skift pr. linje** (forfra / hoved-close-up / profil, også spejlvendt). Hvert skift popper ind med 1,16 → 1,07 → 1,02. Hold ansigtet under teksten (y ≥ 700).
+- **Motiver tegnes i fotoets egne koordinater**, så de følger med. En kasket lander på hovedet med squash, og en sele krydser brystet. Fjerkronen (radiale strøg) ligger BAG klistermærket.
+- **Følsomme ord:**
+  - "røveri" bliver til fest-hænder med farvet kant og lyskegler.
+  - "strapped up" bliver til en sikkerhedssele, der klikker.
+  - "tagger" bliver til generiske @-klistermærker uden rigtige handles.
+  - "paid" bliver til stiliserede sedler.
+  - "hate" bliver til "#@!"-bobler, der splatter mod et skjold.
+- **"Står stille"-frys:** kopier verdenslaget gennem `grayscale(1) brightness(.7)` til et temp-canvas og tilbage, stop strøgenes `ts` og sæt bob-amplituden til 0. Rapperen tegnes bagefter, i farver.
+- **Tekst:** nøgleord står på en malet klat i en af coverets farver, med mørk eller creme tekst efter klattens lyshed. Portugisiske/engelske linjer får en dansk oversættelse i parentes under sig.
+  - Linjer med en pause på over 0,6 s bagefter skal forsvinde 0,3 s før næste linje. Ellers overlapper de på et drop.
+- **SFX:** `traening/baiana/` bruger pensel-swish pr. strøg, drop-thud, pop ved fotoskift, klik på selen, neon-knitren, vækkeur og pop i outroen (se `baiana_sfx`-mønstret i `template/sfx_eksempel.py`).
