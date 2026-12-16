@@ -1,0 +1,6 @@
+stills/
+raw.mp4_frames/
+raw.mp4
+*.wav
+char/
+__pycache__/
