@@ -299,3 +299,50 @@ Brug det, når coveret er et maleri eller en tegning med stærke farver, og brug
 - **Tekst:** nøgleord står på en malet klat i en af coverets farver, med mørk eller creme tekst efter klattens lyshed. Portugisiske/engelske linjer får en dansk oversættelse i parentes under sig.
   - Linjer med en pause på over 0,6 s bagefter skal forsvinde 0,3 s før næste linje. Ellers overlapper de på et drop.
 - **SFX:** `traening/baiana/` bruger pensel-swish pr. strøg, drop-thud, pop ved fotoskift, klik på selen, neon-knitren, vækkeur og pop i outroen (se `baiana_sfx`-mønstret i `template/sfx_eksempel.py`).
+
+## P. Kridt på coverets grå væg + mørkekammer-intro (Begyndelsen, Ukendt Kunstner, 2026-12-16)
+
+Kørende eksempel: `traening/begyndelsen/` (`begyndelsen.html`, `begyndelsen-scene.js`, `begyndelsen-tekst.js`, `PLAN.md`, `beg_sfx.py`, Remotion i `remotion/`).
+Brug det, når coveret er et **sort-hvidt foto** (personer foran en neutral væg), og der ikke er nogen musikvideo, kun en cover-video.
+
+- **Udsnit uden grimme linjer.** Hvis teksten har n-ordet, stoffer eller nedsættende ord, skal 55 s-vinduet lægges, så de linjer slet ikke er med.
+  - Begyndelsen: vers-linje 1–18, cut i vokalpauser fundet på vokal-stemmens RMS-kort.
+  - Tegn ALDRIG sådan en linje sammen med en rigtig person på coveret.
+  - Fortæl brugeren i rapporten, hvad der er udeladt og hvorfor.
+- **Mørkekammer-intro.**
+  - Rødt sikkerhedslys (radial gradient + lampe), en bakke og krusninger på væsken.
+  - Coveret "fremkaldes": hvidt papir, coveret med stigende alfa, og så `multiply` med rgb(255,118,104).
+  - Titlen skrives ét bogstav pr. 1/11 af fire beats, med rød tape under.
+  - De sidste 0,7 s før droppet kører kameraet ind i væggen mellem personerne (zoom ×8,6), og det røde tones ud.
+  - På droppet klippes der til en grå, plettet væg (`FIN.paper` mørk + store soft-light-pletter + gamle udviskede kridtspor) med et hvidt blink. Væggen ER tavlen resten af videoen.
+- **Kridt-motor.**
+  - Kridt-mønster: 256² hvid med vn-støj i alfa og 8 % huller, brugt som `strokeStyle` og `fillStyle`.
+  - `chalk(punkter,{w,k,cl,fill,sd})`:
+    - deler linjen op for hver ~34 px,
+    - wobble ±1,1 px med nyt seed for hver 2. frame (boil),
+    - anden, tyndere streg med alfa 0,3,
+    - afsløring `k` via `setLineDash([L*k, L+60])`.
+  - Silhuetter er sorte med en lys kridt-kant: tegn formen først i kridtfarve forskudt (-4,-3), så sort ovenpå (`sil(fn)`).
+  - Én generisk figur `fig(x,y,s,{aL,aR,lL,lR,kL,kR,hood,cap,lean,col})` dækker alle personer: forfra/bagfra, arme og ben med vinkler, hætte eller kasket.
+- **Én bogstavelig kridt-scene pr. linje**, med sceneskift på linjens første ord (−0,06 s): pop 1,07 → 1,035 → 1,012 + 2 frames kridtstøv-blink. Eksempler, der virkede:
+  - jungle med panter der brøler,
+  - BLA BLA-ballon der springer på "overdriver",
+  - ulv der springer mod kameraet på "struben",
+  - kirke og skole der synker ned i sumpen,
+  - tavle med knude,
+  - dukkefører med jordklode og narrehue,
+  - rotteræs med startlys,
+  - dansker på kloden med Dannebrog og krone,
+  - smertemåler hvor TÆRSKEL-klodsen skubbes,
+  - ANSVAR-sten,
+  - panser fra Sydkap til Svalbard,
+  - neon og plade med UOPFØRT-stempel,
+  - kridt-gade i perspektiv,
+  - sure ansigter,
+  - kulørte blade,
+  - sladderblad med blitz,
+  - mikrofoner om coveret.
+- **Kridt-jordklode** (`globe(cx,cy,r,rot,tilt)`): ortografisk projektion med hældning, grove kontinent-polygoner (lon, lat) og gradnet. Punkter bag kloden projiceres ud på kanten.
+  - Returnerer `sph(lon,lat)`, så nåle kan sættes på rigtige steder: Sydkap (18,5; −34,3) og Svalbard (16; 78) ligger på næsten samme længdegrad, så rot = −17°.
+- **Én accentfarve** (sikkerhedslysets rød) på tape, øjne, flag, nåle, neon og stempel. Brud den kun, når teksten siger det ("kulørte blade": gråt → farver på ordet).
+- **Slut = coveret igen** midt i blitz og mikrofoner, med titel på hvid tape under, så videoen looper til mørkekammeret.
