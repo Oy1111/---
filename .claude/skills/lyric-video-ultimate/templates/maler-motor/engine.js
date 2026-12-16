@@ -39,6 +39,7 @@ const fbm = (x, y) => vnoise(x, y) * .55 + vnoise(x * 2.1 + 5, y * 2.1 + 9) * .3
 function hexA(hex, a = 1) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; }
 // ordets lokale envelope: 0 før t0, rampe til 1
 const after = (t, t0, d = .3) => clamp((t - t0) / d);
+const pmod = (v, m) => ((v % m) + m) % m; // positiv modulo (negativ tid bruges til loop)
 const pulse = (t, t0, d = .5) => { const k = (t - t0) / d; return k < 0 || k > 1 ? 0 : Math.sin(k * Math.PI); };
 
 // ---------- palet (fra coveret: palette.py) ----------
@@ -158,7 +159,7 @@ function rain(c, t, o = {}) {
     const z = rnd(i * 3.3 + 1); // dybde
     const sp = (1400 + z * 2200) * spd, len = 40 + z * 120, wd = .8 + z * 2.6;
     const x0 = rnd(i * 7.1) * (W + 400) - 200, ph = rnd(i * 5.7) * (H + 400);
-    let y = (ph + t * sp) % (H + 400) - 200; const x = x0 + y * Math.tan(ang) * .4 + (o.dx || 0) * (0.3 + z);
+    let y = pmod(ph + t * sp, H + 400) - 200; const x = x0 + y * Math.tan(ang) * .4 + (o.dx || 0) * (0.3 + z);
     if (o.stopBox && x > o.stopBox[0] && x < o.stopBox[2] && y > o.stopBox[1] && y < o.stopBox[3]) continue;
     c.strokeStyle = `rgba(${col},${(.08 + z * .3) * alpha})`; c.lineWidth = wd;
     c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.sin(ang) * len, y + Math.cos(ang) * len); c.stroke();
@@ -181,8 +182,8 @@ function splashes(c, t, area, n = 26, alpha = 1) {
 function motes(c, t, n, box, col = '255,240,200', a = .6) {
   c.save(); c.globalCompositeOperation = 'lighter';
   for (let i = 0; i < n; i++) {
-    const x = box[0] + (rnd(i * 3.7) * box[2] + Math.sin(t * .6 + i) * 18 + t * 9) % box[2];
-    const y = box[1] + (rnd(i * 8.1) * box[3] - t * (8 + rnd(i) * 14) + box[3] * 10) % box[3];
+    const x = box[0] + pmod(rnd(i * 3.7) * box[2] + Math.sin(t * .6 + i) * 18 + t * 9, box[2]);
+    const y = box[1] + pmod(rnd(i * 8.1) * box[3] - t * (8 + rnd(i) * 14), box[3]);
     const s = 1 + rnd(i * 2.3) * 2.6, fl = .5 + .5 * Math.sin(t * 3 + i * 1.7);
     c.fillStyle = `rgba(${col},${a * fl * (.3 + rnd(i * 1.1) * .7)})`; c.beginPath(); c.arc(x, y, s, 0, 7); c.fill();
   }

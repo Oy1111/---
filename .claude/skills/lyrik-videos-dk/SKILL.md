@@ -106,6 +106,7 @@ Objekter **bouncer på beatet** (`FIN.bounce`: squash/stretch 2–4 %). Alt, der
 - [ ] Mindst ét ord er delt sort/hvidt over en lyskant (hvis scenen har lys og mørke).
 - [ ] Hver landing har shake. Hvert beat har en lille bounce. (SFX kun hvis brugeren beder om det.)
 - [ ] Ingen watermark, @-handle eller TikTok-logo fra referencerne, og ingen kopierede figurer. Egne motiver i stilens grammatik.
+- [ ] LOOP (altid): sidste 1–2 s vender tilbage til præcis åbningsbilledet (samme baggrund/udsnit, tidsstyrede effekter kørt med t − TOTAL), outroen står oven på det, ingen fade til sort; lyden er et helt antal takter med crossfade bagt ind i begge ender (`lyric-video-ultimate/scripts/loop_audio.py`). Tjek stills ved 0 og TOTAL − 1/FPS.
 - [ ] Outro: titel i verdenen → ♥ LIKE "hvis den ramte" · ⊕ FØLG "for mere" · 💬 SKRIV "hvad du synes" + "og ønsk det næste nummer". Rækkerne kommer én ad gangen (~0,25 s mellemrum). Ikoner er tegnet med paths, ikke emoji.
 - [ ] Byer og steder er 3D-verdener med dybde, kamerabevægelse og spejling, ikke flade fotos.
 - [ ] Fotos og brands er krediteret (`assets/KREDITERING.md`).

@@ -25,29 +25,34 @@ function heartPath(c, x, y, s) {
   c.bezierCurveTo(x + s * .55, y + s * .05, x + s * .1, y + s * .2, x, y + s * .35); c.closePath();
 }
 
+// ---------------- coverets himmel (fælles for S0 og finalen S14 -> sømløst loop) ----------------
+// z/cy = kamera; o: {pk (glød-puls), haloA, hs (glorie-skala), coverA, cs (cover-skala), tp (gnist-ord), under(c)}
+function coverSky(c, t, z, cy, o = {}) {
+  c.fillStyle = vgrad(c, 0, 0, 0, H, [[0, '#2a2214'], [.5, '#4a3d22'], [1, '#1e180e']]); c.fillRect(0, 0, W, H);
+  cam(c, 540, cy, z);
+  smokeField(c, t, -200, -100, 1480, 2100, [P.ochre, P.bronze, P.olive, P.deep], 30, 4);
+  if (o.under) o.under(c);
+  const pk = o.pk || 0, cs = 1260 * (o.cs ?? 1), ca = o.coverA ?? 1;
+  if (ca > 0) { c.save(); c.globalAlpha = ca; c.drawImage(coverSoft, 540 - cs / 2, 960 - cs / 2, cs, cs); c.restore(); }
+  glow(c, 540, 980, 200 + pk * 160, '#fff6d8', (.08 + pk * .22) * ca);
+  // glorie-ringen (videoens gennemgående motiv)
+  const ha = o.haloA ?? .25, hs = o.hs ?? 1;
+  if (ha > 0) { c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = hexA('#fff1c0', ha); c.lineWidth = 10;
+    c.beginPath(); c.ellipse(540, 985, (150 + pk * 20) * hs, (205 + pk * 24) * hs, 0, 0, 7); c.stroke(); c.restore(); }
+  // vingerne gnistrer
+  if (o.tp != null) for (let i = 0; i < 40; i++) { const side = i % 2 ? 1 : -1, u = rnd(i * 3.3); const x = 540 + side * (120 + u * 300), y = 900 - u * 380 + rnd(i * 5.1) * 120 + pmod(t * 60 * rnd(i), 90);
+    const a = after(t, o.tp - .2 + rnd(i) * .5, .3) * (.4 + .6 * Math.sin(t * 6 + i) ** 2); glow(c, x, y, 26, '#ffe7a0', a * .6); }
+}
+function coverSkyOver(c, t, n) { rain(c, t, { n, alpha: .9, ang: .1 }); motes(c, t, 50, [0, 300, W, 1500], '255,236,180', .7); }
+
 // ---------------- S0 · COVERET (Let's get the party started) ----------------
 const S0 = {
   t0: 0, draw(c, t, lt) {
     const tp = at(0, 'party'), ts = at(0, 'started');
-    c.fillStyle = vgrad(c, 0, 0, 0, H, [[0, '#2a2214'], [.5, '#4a3d22'], [1, '#1e180e']]); c.fillRect(0, 0, W, H);
-    const z = .92 + eio(lt / 2.2) * .38;
-    cam(c, 540, 1000, z);
-    smokeField(c, t, -200, -100, 1480, 2100, [P.ochre, P.bronze, P.olive, P.deep], 30, 4);
-    c.drawImage(coverSoft, -90, 330, 1260, 1260);
-    // gløden fra figuren pulserer på PARTY og blusser op på STARTED
     const pk = pulse(t, tp, .8) * .6 + after(t, ts, .6) * .9;
-    glow(c, 540, 980, 200 + pk * 160, '#fff6d8', .08 + pk * .22);
-    // glorie-ringen (videoens gennemgående motiv)
-    c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = hexA('#fff1c0', .25 + after(t, ts, .4) * .55); c.lineWidth = 10;
-    c.beginPath(); c.ellipse(540, 985, 150 + pk * 20, 205 + pk * 24, 0, 0, 7); c.stroke(); c.restore();
-    // vingerne gnistrer
-    for (let i = 0; i < 40; i++) { const side = i % 2 ? 1 : -1, u = rnd(i * 3.3); const x = 540 + side * (120 + u * 300), y = 900 - u * 380 + rnd(i * 5.1) * 120 + (t * 60 * rnd(i)) % 90;
-      const a = after(t, tp - .2 + rnd(i) * .5, .3) * (.4 + .6 * Math.sin(t * 6 + i) ** 2); glow(c, x, y, 26, '#ffe7a0', a * .6); }
+    coverSky(c, t, .92 + eio(lt / 2.2) * .38, 1000, { pk, haloA: .25 + after(t, ts, .4) * .55, tp });
   },
-  over(c, t, lt) {
-    rain(c, t, { n: Math.round(40 + 160 * after(t, .3, 1.4)), alpha: .9, ang: .1 });
-    motes(c, t, 50, [0, 300, W, 1500], '255,236,180', .7);
-  },
+  over(c, t, lt) { coverSkyOver(c, t, Math.round(40 + 160 * after(t, .3, 1.4))); },
   bloom: .28, bloomThr: .72, detail: () => [[300, 650, 480, 700]]
 };
 
@@ -676,9 +681,11 @@ const S13 = {
 // ---------------- S14 · FINALE (My darling, / can't you see? / I love you) ----------------
 // solen stiger op og bliver coverets lysfigur; glorien bliver en guldring på LOVE; titlen males i himlen
 const titleCan = mk(1080, 320);
+// LOOP: finalen tilter op i coverets himmel og ender PRÆCIS i S0's første billede (samme kamera, røg, regn og glorie),
+// så TikTok-loopet glider fra outroen direkte ind i "Let's get the party started".
 function s14cam(t) {
-  const t0 = 50.85, k = eio(after(t, t0, 1.2)), z = 1.0 + .06 * eio(after(t, t0 + 1.2, 4)) + .05 * eio(after(t, at(22, 'love') - .1, 1.6));
-  return [540, lerp(2140, 1040, k), z];
+  const kT = eio(after(t, 50.85, 1.25)), zb = .035 * (1 - Math.cos(2 * Math.PI * after(t, 52.1, TOTAL - 52.1))) / 2;
+  return [540, lerp(2140, 1000, kT), lerp(1.0, .92, kT) + zb, kT];
 }
 function goldRing(c, x, y, R, spin, a = 1) {
   const rx = R * (.28 + .72 * Math.abs(Math.cos(spin))), th = R * .2;
@@ -704,59 +711,59 @@ function goldRing(c, x, y, R, spin, a = 1) {
   return [x, dy - d * .15];
 }
 function s14ring(t) {
-  // glorie -> ring: (x, y, R, spin, fase)
-  const tL = at(22, 'love'), k = eio(after(t, tL - .12, .9));
-  const y = lerp(965, 1190, k), Rv = lerp(205, 100, k), spin = k * Math.PI * 2 + Math.sin((t - tL) * 1.6) * .35 * k;
-  return { x: 540, y, R: Rv, rx0: lerp(150, 100, k), spin, k };
+  // glorie -> guldring (falder ned på LOVE) -> tilbage til glorie (stiger op i loopets sidste sekund)
+  const tL = at(22, 'love'), k = eio(after(t, tL - .12, .7)), b = eio(after(t, TOTAL - .95, .85));
+  const y = lerp(lerp(985, 1200, k), 985, b), R = lerp(lerp(205, 100, k), 205, b), rx0 = lerp(lerp(150, 100, k), 150, b);
+  const spin = k * Math.PI * 2 + Math.sin((t - tL) * 1.6) * .35 * k * (1 - b);
+  return { x: 540, y, R, rx0, spin, k, b, solid: clamp((k - .55) / .3) * (1 - clamp(b / .45)) };
 }
 const S14 = {
   t0: 50.85, trans: { type: 'flare', d: .5, x: 540, y: 1000 },
   draw(c, t, lt) {
-    const tD = at(21, 'darling'), tS = at(21, 'see'), tL = at(22, 'love');
-    const [cx, cy, z] = s14cam(t); cam(c, cx, cy, z);
-    // himmel (fra coverets umbra til strandens rav ved horisonten)
-    c.fillStyle = vgrad(c, 0, -300, 0, 2260, [[0, '#1e180e'], [.3, '#3a2e1a'], [.62, '#6a5432'], [.85, '#c09a62'], [1, '#f2d49a']]); c.fillRect(-400, -400, 1900, 2700);
-    smokeField(c, t, -300, 200, 1700, 1900, [P.ochre, P.bronze, P.olive, P.sand], 30, 77, .7);
-    // hav og strand forneden (ses i starten af tiltet)
-    c.fillStyle = vgrad(c, 0, 2250, 0, 2520, [[0, '#7a6a52'], [1, '#3a3428']]); c.fillRect(-400, 2250, 1900, 280);
-    c.save(); c.globalCompositeOperation = 'lighter'; for (let i = 0; i < 50; i++) { const y = 2260 + rnd(i * 2.1) * 240; c.fillStyle = hexA('#ffe8b0', .3 + .3 * Math.sin(t * 3 + i)); c.fillRect(540 + (rnd(i * 5.5) - .5) * (200 + (y - 2250) * 2), y, 40 + rnd(i * 3.3) * 70, 5); } c.restore();
-    c.fillStyle = vgrad(c, 0, 2510, 0, 3000, [[0, '#b08a58'], [1, '#5a4024']]); c.fillRect(-400, 2510, 1900, 600);
-    // parret som små silhuetter på stranden
-    c.fillStyle = '#20150a'; blob(c, 505, 2700, 34, 70, '#20150a'); blob(c, 505, 2615, 22, 24, '#20150a'); blob(c, 578, 2696, 40, 78, '#1a1108'); blob(c, 578, 2604, 24, 26, '#1a1108');
-    // solen stiger op og bliver til lysfiguren
-    const rise = eio(after(t, this.t0 + .05, 1.2)), sy = lerp(2200, 990, rise);
-    const fig = eio(after(t, this.t0 + .45, 1.0)) * (1 - .3 * eio(after(t, at(22, 'love'), .8)));
-    // coveret: vingerne folder sig ud på DARLING
-    const wing = eout(after(t, tD - .2, .9)), cs = 1050 * (.86 + .14 * wing);
-    if (fig > 0) { c.save(); c.globalAlpha = fig; c.drawImage(coverSoft, 540 - cs / 2 - 10, 910 - cs / 2 - 40, cs, cs); c.restore(); }
-    glow(c, 540, sy, 360, '#fff0c0', .55 * (1 - fig * .5)); blob(c, 540, sy, 110 * (1 - fig * .6), 110 * (1 - fig * .6), hexA('#fff6dc', 1 - fig * .7));
-    // SEE: glorien blusser op med stråler
-    const sk = pulse(t, tS, 1.1);
-    const r = s14ring(t);
-    if (r.k < 1) { c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = hexA('#fff1c0', (.3 + .6 * sk) * fig * (1 - r.k)); c.lineWidth = 12; c.beginPath(); c.ellipse(540, 965, 150 + sk * 26, 205 + sk * 30, 0, 0, 7); c.stroke(); c.restore(); }
+    const tD = at(21, 'darling'), tS = at(21, 'see'), tL = at(22, 'love'), tt = t - TOTAL; // tt: loop-tid (= S0's tid efter loopet)
+    const [cx, cy, z, kT] = s14cam(t);
+    const fig = eio(after(t, this.t0 + .45, 1.0)), sunK = 1 - fig;
+    const wing = eout(after(t, tD - .2, .9)), sk = pulse(t, tS, 1.1), r = s14ring(t);
+    const dim = eio(after(t, tL - .1, .6)) * (1 - r.b);
+    const haloA = fig * (.25 + .6 * sk) * (1 - r.k) + .25 * r.b;
+    coverSky(c, tt, z, cy, {
+      pk: sk * .5, haloA, coverA: fig * (1 - .3 * dim), cs: .86 + .14 * wing,
+      under: c => {
+        // strandens solnedgangslys forneden (toner væk, mens kameraet tilter op)
+        const hz = 1 - kT;
+        if (hz > 0) { c.save(); c.globalAlpha = hz; c.fillStyle = vgrad(c, 0, 1450, 0, 2260, [[0, 'rgba(242,212,154,0)'], [.6, '#c09a62'], [1, '#f2d49a']]); c.fillRect(-400, 1450, 1900, 810); c.restore(); }
+        c.fillStyle = vgrad(c, 0, 2250, 0, 2520, [[0, '#7a6a52'], [1, '#3a3428']]); c.fillRect(-400, 2250, 1900, 280);
+        c.save(); c.globalCompositeOperation = 'lighter'; for (let i = 0; i < 50; i++) { const y = 2260 + rnd(i * 2.1) * 240; c.fillStyle = hexA('#ffe8b0', .3 + .3 * Math.sin(t * 3 + i)); c.fillRect(540 + (rnd(i * 5.5) - .5) * (200 + (y - 2250) * 2), y, 40 + rnd(i * 3.3) * 70, 5); } c.restore();
+        c.fillStyle = vgrad(c, 0, 2510, 0, 3000, [[0, '#b08a58'], [1, '#5a4024']]); c.fillRect(-400, 2510, 1900, 600);
+        blob(c, 505, 2700, 34, 70, '#20150a'); blob(c, 505, 2615, 22, 24, '#20150a'); blob(c, 578, 2696, 40, 78, '#1a1108'); blob(c, 578, 2604, 24, 26, '#1a1108');
+        // solen stiger op og bliver til lysfiguren
+        const sy = lerp(2200, 990, eio(after(t, this.t0 + .05, 1.2)));
+        if (sunK > 0) { glow(c, 540, sy, 360, '#fff0c0', .55 * sunK); blob(c, 540, sy, 110, 110, hexA('#fff6dc', sunK)); }
+      }
+    });
+    // SEE: stråler fra glorien
     if (sk > 0) { c.save(); c.globalCompositeOperation = 'lighter'; for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2 + t * .2; c.strokeStyle = hexA('#ffe8b0', .22 * sk); c.lineWidth = 18; c.beginPath(); c.moveTo(540 + Math.cos(a) * 240, 965 + Math.sin(a) * 300); c.lineTo(540 + Math.cos(a) * (520 + 200 * sk), 965 + Math.sin(a) * (640 + 200 * sk)); c.stroke(); } c.restore(); }
-    // LOVE: glorien falder ned og bliver en guldring (lyset dæmpes bag den)
+    // LOVE: glorien falder ned og bliver en guldring; til sidst stiger den op og bliver glorie igen
     if (r.k > 0) {
-      glow(c, r.x, r.y, 260, '#ffd27a', .45 * r.k);
-      c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = hexA('#fff1c0', .6 * (1 - r.k)); c.lineWidth = 12; c.beginPath(); c.ellipse(r.x, r.y, r.rx0, r.R, 0, 0, 7); c.stroke(); c.restore();
-      if (r.k > .55) goldRing(c, r.x, r.y, r.R, r.spin, clamp((r.k - .55) / .3));
+      glow(c, r.x, r.y, 260, '#ffd27a', .45 * r.k * (1 - r.b));
+      const ea = (r.b > 0 ? 0 : .6 * (1 - r.k)) + .5 * Math.sin(Math.PI * r.b);
+      if (ea > 0) { c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = hexA('#fff1c0', ea); c.lineWidth = 12; c.beginPath(); c.ellipse(r.x, r.y, r.rx0, r.R, 0, 0, 7); c.stroke(); c.restore(); }
+      if (r.solid > 0) goldRing(c, r.x, r.y, r.R, r.spin, r.solid);
     }
   },
   over(c, t, lt) {
-    const tL = at(22, 'love'); const [cx, cy, z] = s14cam(t);
-    rain(c, t, { n: Math.round(150 - 90 * after(t, tL - .2, .8)), alpha: .8, ang: .08, speed: .9 });
-    motes(c, t, 60, [0, 500, W, 1100], '255,238,190', .7);
+    const tL = at(22, 'love'), tt = t - TOTAL; const [cx, cy, z] = s14cam(t);
+    coverSkyOver(c, tt, Math.round(lerp(150, 40, after(t, tL - .2, .8))));
     c.save(); cam(c, cx, cy, z);
     // skarp ring + diamant-glimt (efter malingen)
     const r = s14ring(t);
-    if (r.k > .55) {
-      const [gx, gy] = goldRing(c, r.x, r.y, r.R, r.spin, clamp((r.k - .55) / .3));
+    if (r.solid > 0) {
+      const [gx, gy] = goldRing(c, r.x, r.y, r.R, r.spin, r.solid);
       const tw = .6 + .4 * Math.sin(t * 7) ** 2, fl = pulse(t, tL + .55, .9);
-      c.globalCompositeOperation = 'lighter'; c.fillStyle = hexA('#ffffff', .9 * tw);
+      c.globalCompositeOperation = 'lighter'; c.fillStyle = hexA('#ffffff', .9 * tw * r.solid);
       for (const [L, a] of [[90 + 120 * fl, 0], [60 + 80 * fl, Math.PI / 2], [40, Math.PI / 4], [40, -Math.PI / 4]]) { c.save(); c.translate(gx, gy); c.rotate(a + t * .3); c.beginPath(); c.moveTo(-L, 0); c.lineTo(0, -3.5); c.lineTo(L, 0); c.lineTo(0, 3.5); c.closePath(); c.fill(); c.restore(); }
-      c.drawImage(sparkTex, gx - 50, gy - 50, 100, 100);
-      // guldgnister der drysser fra ringen
-      for (let i = 0; i < 26; i++) { const ph = (t - tL + rnd(i * 4.4) * 2) % 2; if (t < tL) break; const x = r.x + (rnd(i * 7.7) - .5) * 260 + Math.sin(ph * 3 + i) * 12, y = r.y - 40 + ph * 230; const s = rr(i, 10, 26) * (1 - ph / 2); c.globalAlpha = (1 - ph / 2) * .8; c.drawImage(sparkTex, x - s / 2, y - s / 2, s, s); }
+      c.globalAlpha = r.solid; c.drawImage(sparkTex, gx - 50, gy - 50, 100, 100);
+      for (let i = 0; i < 26; i++) { const ph = (t - tL + rnd(i * 4.4) * 2) % 2; if (t < tL) break; const x = r.x + (rnd(i * 7.7) - .5) * 260 + Math.sin(ph * 3 + i) * 12, y = r.y - 40 + ph * 230; const s = rr(i, 10, 26) * (1 - ph / 2); c.globalAlpha = (1 - ph / 2) * .8 * r.solid; c.drawImage(sparkTex, x - s / 2, y - s / 2, s, s); }
       c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
     }
     // TITLEN males i himlen med guldregn (bogstav for bogstav) · offscreen så glimtet kun rammer bogstaverne
@@ -778,7 +785,7 @@ const S14 = {
     c.restore();
     c.restore();
   },
-  detail: (t, lt) => [[300, 640, 480, 700]], bloom: .32, bloomThr: .7
+  detail: () => [[300, 650, 480, 700]], bloom: .28, bloomThr: .72
 };
 
 // ---------------- OUTRO-UI: kunstner + LIKE / FØLG / SKRIV (skarpt, over malingen) ----------------

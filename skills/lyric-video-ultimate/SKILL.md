@@ -33,6 +33,7 @@ Scripts i `scripts/`:
 - **Lang tid på HVER scene.** Byg én scene ad gangen, render stills af den på 3 tidspunkter, se dem, og forbedr mindst én gang, før næste scene påbegyndes. Lav aldrig 15 hurtige scener i ét hug. Det er hellere 10 scener, der hver er et lille kunstværk, end 25 skitser.
 - **Engageret i hver video.** Læs teksten som et manuskript, find dobbeltbetydninger, ordspil og en rød tråd, og giv hvert nøgleord sin egen hændelse på præcis det ord.
 - **Uendelig variation.** Ny stil hver gang, så ingen video ligner den forrige (se `stil-register.md`). Nogle stile har mange scener, andre er én verden, hvor kun kameraet bevæger sig.
+- **Altid et loop.** Slutningen glider direkte over i starten (outro på åbningsscenen), så seeren ser den igen uden at opdage klippet.
 - **Perfekt når der er en reference.** Sender brugeren et billede, et cover eller en video, rammer stilen dens niveau og grammatik: palet, streg, lys, typografi, tempo. Den bliver alligevel et eget univers (se §9).
 
 ## 1. Vælg tilstand ud fra beskeden (de kan kombineres)
@@ -94,7 +95,8 @@ MOTIV: <et gennemgående objekt, der ændrer sig hen over videoen>   OUTRO: <tit
 ## 7. Render og efterbehandling
 - `node scripts/render.mjs video side.html "Kunstner - Titel.mp4" --fps 30 --audio klip.wav --workers 4` (render i baggrunden, og hold øje med fremdriften).
 - Film-look efter stilen (kun når det passer): bloom/halation, korn, let rgbashift, vignet og flimmer via ffmpeg som i cinematic §9 (`-crf 21 -maxrate 14M`).
-- Outro (sidste 4–6 s): titlen vises først INDE i verdenen (på et skilt, en diskette, en vinylplade, en popup, en plakat), derefter kunstner + titel og rækkerne ♥ LIKE "hvis den ramte" · ✓ FØLG "for mere" · 💬 SKRIV "hvad du synes" + "og ønsk det næste nummer" i stilens typografi. Ingen TikTok-logo eller -watermark.
+- **LOOP ALTID (brugerens faste regel):** videoen skal loope sømløst på TikTok. Sidste scene ender PRÆCIS i åbningsscenens første billede (samme kamera, baggrund, røg/regn/partikler – kør dem med `t − TOTAL`, så de fortsætter ind i loopet), og outroen ligger oven på det billede. Ingen ind-/udtoning til sort. Lyden: `scripts/loop_audio.py sang.mp3 START SLUT klip.wav --beats beats.json` (længde = helt antal takter, crossfade bagt ind i begge ender); brug den udskrevne længde som TOTAL. Tjek: render stills ved `0` og `TOTAL − 1/FPS` – de skal være ens bortset fra teksten. Se `references/scene-haandvaerk.md` → Loop.
+- Outro (sidste 4–6 s, oven på åbningsbilledet): titlen vises først INDE i verdenen (på et skilt, en diskette, en vinylplade, en popup, en plakat), derefter kunstner + titel og rækkerne ♥ LIKE "hvis den ramte" · ✓ FØLG "for mere" · 💬 SKRIV "hvad du synes" + "og ønsk det næste nummer" i stilens typografi. Ingen TikTok-logo eller -watermark.
 - Lever: MP4'en (send den med SendUserFile), stil-DNA-kortet og en kort liste over 3–5 af de bedste ord-hændelser.
 
 ## 8. Efter hver video: opdatér hukommelsen og gør skillet bedre (OBLIGATORISK, uden at blive bedt om det)

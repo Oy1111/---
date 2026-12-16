@@ -74,9 +74,7 @@ function renderAt(t) {
   ctx.fillStyle = tz; ctx.fillRect(0, 80, W, 740);
   if (typeof drawOutro === 'function') drawOutro(ctx, t);
   drawLyrics(ctx, t);
-  // ind- og udtoning
-  const fi = 1 - after(t, 0, .18), fo = after(t, TOTAL - .35, .35);
-  if (fi + fo > 0) { ctx.fillStyle = `rgba(0,0,0,${Math.max(fi, fo)})`; ctx.fillRect(0, 0, W, H); }
+  // LOOP: ingen ind-/udtoning – sidste frame glider direkte over i første (S14 ender i S0's åbningsbillede)
 }
 
 (async () => {

@@ -41,6 +41,15 @@ Når en scene skal holde 4–8 s uden klip, skal den have **et forløb**: kamera
 - Hver scene har en designet vej ind og ud (match-cut, lys-whiteout, side der vendes, zoom gennem en åbning, popup der lukker, sort dip). Aldrig bare crossfade.
 - Skift lige før første ord i linjen og på et beat.
 
+## Loop (ALTID – brugerens regel fra 2026-12-16)
+Brugerens referencer (skærmoptagelse af TikTok-edits: Gilli "Knokler hårdt", B100 · 5ifty5ive "Bigbro 2 telefoner") looper sådan:
+- **Outroen står på åbningsscenen.** Sidste 1–2 s vender tilbage til præcis det billede, videoen starter med (samme baggrund, samme udsnit, samme motiv glider ind igen). Kunstner + titel står, hvor sangteksten plejer at stå; "LIKE · FØLG · ØNSK NÆSTE SANG" står i scenens egen typografi (fx i en label, hvor en billedtekst sad).
+- **Når videoen starter forfra, skifter kun teksten** (outro → første linje). Ingen sort, ingen fade, intet hop i kameraet.
+- Byg det sådan: lav åbningens baggrund som en funktion (fx `coverSky(c, t, z, cy, o)`) og kald den både i første og sidste scene. Sidste scene bruger `tt = t − TOTAL` til alt tidsstyret (røg, regn, støv, flimmer), så det fortsætter uden hop. Kameraet lander med hastighed 0 i åbningens startposition (eio/cos-kurver), og alle ekstra effekter er væk på sidste frame.
+- Brug positiv modulo (`pmod`) i partikel-/regnfunktioner – negativ tid med `%` får dem til at forsvinde.
+- Lyd: `scripts/loop_audio.py` (helt antal takter + bagt crossfade). Videoens TOTAL = lydens længde.
+- Tjek: stills ved `0` og `TOTAL − 1/FPS` ved siden af hinanden, og afspil overgangen (`ffmpeg -stream_loop 1`).
+
 ## Kontrol (efter hver scene)
 `node scripts/render.mjs stills side.html stills/<scene> <start+0.2> <midt> <slut-0.2>` → se dem → find det svageste og forbedr det. Spørg: "Har denne scene sit eget lille wow?" Hvis ikke: tilføj en detalje, en lysændring eller en bedre ordhændelse.
 

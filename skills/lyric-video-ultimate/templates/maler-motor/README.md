@@ -18,6 +18,9 @@ Kør demoen: `node ../../scripts/render.mjs stills index.html ud 1.5 3.3 4.5`
 3. Frøet skifter hver 3. frame (`Math.floor(f/3)`) → strøgene koger som stop-motion-maleri.
 4. `bloom` kun på højlys (`thr`), `over()` lægger regn/gnister/skarp tekst ovenpå, så lærred (overlay .28) + vignet (multiply).
 
+## Loop (altid)
+`main.js` har ingen ind-/udtoning: videoen skal loope. Gør åbningsscenens verden til en funktion (Raindance: `coverSky(c, t, z, cy, o)` i `dave-raindance/scenes.js`) og kald den også i sidste scene med `tt = t − TOTAL`, kamera der lander i åbningens startposition, og effekter der er væk på sidste frame. `rain()`/`motes()` bruger `pmod`, så negativ tid virker. Lyd: `scripts/loop_audio.py`.
+
 ## Regler (lært den hårde vej)
 - **Tekst inde i verdenen tegnes i `over()`, ikke i `draw()`** – malingen gør den ulæselig. Brug samme `cam()`-kald i `over()`, så den følger kameraet.
 - Lys-figurer (glød) brænder ud: hold glød-alpha lav (≤.3) og sæt `bloomThr` op (.7) i lyse scener.
