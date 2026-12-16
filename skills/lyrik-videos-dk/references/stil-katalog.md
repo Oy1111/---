@@ -309,7 +309,7 @@ Fælles regler for alle familier står i bunden (§ Fælles grammatik).
 3. **Finish:** korn hver frame, støv og vignet. Papir-stile har fotograferet papir og papirklip-skygger. Gamle film-stile har flimmer og ridser.
 4. **Rytme:**
    - bob på hvert beat og drop-shake på hver landing;
-   - SFX på hvert pop, klask og whoosh;
+   - INGEN SFX: lyden er kun sangen (brugerens regel);
    - stop-motion på 2'ere for objekter.
 5. **Overgange:** mindst halvdelen er morph, match-cut eller stilens egen overgang:
    - revet papir;

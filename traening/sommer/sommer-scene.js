@@ -7,7 +7,8 @@
 // bilen mod "den gode tid", kalenderen, grill-aften, is-tårne, dans på bordet, drip, Nyhavn i 3D-filt med klassen,
 // pomfritter og burger, Peter Pan-hat, FORÅR-skiltet der blæser af, strand, årstidshjul, pool, badebro, solsikke,
 // hængekøje og hele banden på bakken i solnedgang.
-// Udsnit: sang 18,5–73,5 s = vers 1 + omkvæd ×2. Producer-tagget før verset er fjernet (instrumental-stem de første 2 s).
+// Udsnit: sang 18,5–73,37 s (præcis 24 takter) = vers 1 + omkvæd ×2. LOOPER: sidste frame = første frame, beatet fortsætter rent.
+// INGEN SFX: lyden er kun sangen. Producer-tagget før verset er fjernet (instrumental-stem de første 2 s).
 // Kunstneren vises IKKE (ingen fotos). Navne (Zeppy, Loke Lund, Anker) står kun som tekst. Ingen alkohol, ingen logoer.
 // Sedler er stiliserede filt-sedler, aldrig 1:1. Brugerens eget vandmærke RAPFRADK er med.
 (function(){
@@ -23,14 +24,17 @@ const CONF=['#e24c2e','#f3972c','#fac43e','#4aa0e0','#f4a0b4','#7cc36a','#fbfaf6
 
 function SommerScene(canvas,opt){opt=opt||{};
 const SC=opt.scale||1,BASE=opt.base||'';
-const W=1080,H=1920,BPM=105.001,BEAT=60/BPM,B0=.4425,TOTAL=55;
+// LOOP: længden er præcis 96 beats (24 takter) rundet til hele frames, så beatet fortsætter rent, når videoen starter forfra.
+const W=1080,H=1920,BPM=105.001,BEAT=60/BPM,B0=.4425,TOTAL=1646/30;
 canvas.width=W*SC;canvas.height=H*SC;const M=canvas.getContext('2d');let X=M;
 const LY=window.SOM_LY||[];const R=FIN.R,mk=FIN.mk;
 const step=t=>Math.floor(t*15+1e-4)/15;
 const BT=k=>B0+k*BEAT,bph=t=>(((t-B0)/BEAT)%1+1)%1,bi=t=>Math.floor((t-B0)/BEAT+1e-4);
 const WT=(li,wi)=>LY[li]&&LY[li].w[wi]?LY[li].w[wi][1]:99;
 const LT=li=>LY[li]?LY[li].t0:99,LE=li=>LY[li]?LY[li].t1:99;
-const TITLE=BT(89),HV=[BT(90),BT(91),BT(92),BT(93)];
+const TITLE=BT(89),HV=[BT(89.5),BT(90),BT(90.5),BT(91)];
+// LOOP-slut: titel/outro flyver ud, så glider åbningsbilledet (bakken ved t=0) ned som et papirark -> sidste frame = første frame
+const OUTX=BT(94),WIPE0=OUTX+.15,WIPE1=WIPE0+.4;
 let WLC,WLX,VIG,CAMO,TS=0;const P={},TP={};let K=[];
 let SHADOW={col:'rgba(20,40,70,.32)',b:10,x:5,y:9};
 const cut=on=>FIN.cut(X,on,SC,SHADOW);
@@ -433,12 +437,12 @@ function icon(kind,x,y,age){const f=Math.floor(age*15+1e-4),sc=[1.45,1.16,1.04][
  else{X.moveTo(-26,-18);X.lineTo(26,-18);X.quadraticCurveTo(30,-18,30,-14);X.lineTo(30,8);X.quadraticCurveTo(30,12,26,12);X.lineTo(-4,12);X.lineTo(-16,24);X.lineTo(-15,12);X.lineTo(-26,12);X.quadraticCurveTo(-30,12,-30,8);X.lineTo(-30,-14);X.quadraticCurveTo(-30,-18,-26,-18);X.stroke();
   X.beginPath();[-12,0,12].forEach(d=>{X.moveTo(d+3,-3);X.arc(d,-3,3,0,TAU)});X.fill()}X.restore()}
 const OUT=[['hjerte','LIKE','hvis den ramte',HV[0]],['plus','FØLG','for mere',HV[1]],['boble','SKRIV','hvad du synes',HV[2]]];
-function outro(t){if(t<HV[0]-.05)return;
+function outro(t){if(t<HV[0]-.05||t>=OUTX+.25)return;const xo=t>=OUTX?eo(lin(t,OUTX,OUTX+.25)):0;X.save();X.globalAlpha=1-xo;X.translate(0,-xo*90);if(xo>0)X.filter=`blur(${(xo*8*SC).toFixed(1)}px)`;
  OUT.forEach(([kd,a,b,t0],i)=>{if(t<t0-.03)return;const y=1430+i*130,age=t-t0+.03;icon(kd,165,y,age);const sc=[1.3,1.1,1.03][Math.floor(age*15)]??1;X.save();X.translate(250,y);X.scale(sc,sc);
   X.font='100px Anton';const w=X.measureText(a).width;X.textBaseline='middle';X.textAlign='left';X.lineJoin='round';X.lineWidth=15;X.strokeStyle='#fbfaf6';X.shadowColor='rgba(10,30,60,.42)';X.shadowBlur=10*SC;X.shadowOffsetX=5*SC;X.shadowOffsetY=9*SC;X.strokeText(a,0,8);
   X.font='italic 700 54px Play7';X.lineWidth=10;X.strokeText(b,w+24,10);X.shadowColor='transparent';X.font='100px Anton';X.fillStyle='#141416';X.fillText(a,0,8);X.font='italic 700 54px Play7';X.fillStyle=i===0?TP.redf:'#141416';X.fillText(b,w+24,10);X.restore()});
- if(t>=HV[3]-.03){const age=t-HV[3]+.03;X.save();X.globalAlpha=cl(age/.12);X.translate(0,12*(1-eo(cl(age/.2))));sticker('og ønsk det næste nummer',540,1838,'italic 700 54px Play7',TP.redf,.2,54);X.restore()}}
-function title(t){if(t<TITLE-.03)return;const age=t-TITLE+.03,f=Math.floor(age*15),sc=[1.35,1.12,1.03][f]??1;X.save();X.translate(540,560);X.scale(sc,sc);
+ if(t>=HV[3]-.03){const age=t-HV[3]+.03;X.save();X.globalAlpha=cl(age/.12);X.translate(0,12*(1-eo(cl(age/.2))));sticker('og ønsk det næste nummer',540,1838,'italic 700 54px Play7',TP.redf,.2,54);X.restore()}X.restore()}
+function title(t){if(t<TITLE-.03||t>=OUTX+.25)return;const age=t-TITLE+.03,f=Math.floor(age*15),sc=[1.35,1.12,1.03][f]??1,xo=t>=OUTX?eo(lin(t,OUTX,OUTX+.25)):0;X.save();X.globalAlpha=1-xo;if(xo>0)X.filter=`blur(${(xo*8*SC).toFixed(1)}px)`;X.translate(540,560-xo*90);X.scale(sc,sc);
  sticker('JAKOB THEANDER',0,-235,'76px Anton','#141416',.17,76);X.rotate(-.03);sticker('SOMMER',0,0,'240px Anton',TP.ora,.15,240);X.restore()}
 
 // ================= rystelser, bob, blitz =================
@@ -452,9 +456,11 @@ const FL=[[WT(1,1),.35,.18],[WT(4,8),.25,.15],[WT(12,4),.3,.16],[WT(13,0),.6,.3]
 function renderAt(t){t=Math.min(Math.max(t,0),TOTAL-1e-3);const ts=step(t);TS=ts;
  X=WLX;WLX.setTransform(SC,0,0,SC,0,0);WLX.globalAlpha=1;WLX.globalCompositeOperation='source-over';WLX.filter='none';WLX.shadowColor='transparent';WLX.setLineDash([]);
  const si=sceneIdx(t);SHADOW={col:'rgba(20,40,70,.32)',b:10,x:5,y:9};SCN[si](t,ts,ts-SS[si]);
+ const kw=si===SCN.length-1?eio(lin(ts,WIPE0,WIPE1)):0;
+ if(kw>0){X.save();X.translate(0,-(1-kw)*(H+220));const g=X.createLinearGradient(0,H+80,0,H+150);g.addColorStop(0,'rgba(20,40,70,.38)');g.addColorStop(1,'rgba(20,40,70,0)');X.fillStyle=g;X.fillRect(-80,H+80,W+160,70);hills(0,0,0);X.restore()}
  X=M;M.setTransform(1,0,0,1,0,0);M.globalAlpha=1;M.globalCompositeOperation='source-over';M.filter='none';M.shadowColor='transparent';M.fillStyle='#8dc5ea';M.fillRect(0,0,W*SC,H*SC);
  const b=FIN.bob(t,BEAT/2,KEYT,.7),sh=FIN.shake(t,SHK);let z=1.035*b.s;
- if(si>0){const a=t-SS[si];z*=(1+.02*Math.min(a,3.6))*([1.08,1.08,1.03,1.03,1.01][Math.floor(a*30+1e-4)]??1)}else if(t>=LT(0)-.06)z*=1+.02*(t-LT(0)+.06);
+ if(si>0){const a=t-SS[si];z*=lerp((1+.02*Math.min(a,3.6))*([1.08,1.08,1.03,1.03,1.01][Math.floor(a*30+1e-4)]??1),1,kw)}else if(t>=LT(0)-.06)z*=1+.02*(t-LT(0)+.06);
  M.setTransform(SC,0,0,SC,0,0);M.translate(540+b.dx+sh.dx,960+b.dy+sh.dy);M.rotate(b.rot+sh.rot);M.scale(z,z);M.translate(-540,-960);M.drawImage(WLC,0,0,W,H);
  if(si>0){const a=t-SS[si];if(a<.067){M.fillStyle=`rgba(255,253,244,${a<.034?.28:.1})`;M.fillRect(-80,-80,W+160,H+160)}}
  if(si===17){const a=t-SS[17];if(a<.45){M.fillStyle=`rgba(250,200,70,${.95*(1-eo(a/.45))})`;M.fillRect(-80,-80,W+160,H+160)}}

@@ -28,18 +28,25 @@ Svar altid på dansk. **Brug dette skill automatisk** ved enhver lyric-video, ly
 
 1. **Sang og tekst.** Tag brugerens lyd og tekst. Find BPM og beat-grid, og lav ordtider.
    - Brug **motion-reel** til transskription og word alignment, hvis teksten ikke er timet. Dens `lyrics.py` er engelsk: til dansk bruges `template/da_lyrics.py` (demucs + faster-whisper, `language="da"`) og derefter `align.py`.
-   - Uden lyd: lav et beat med `template/beat6.py` som skabelon (kun numpy, 90 BPM, SFX på hver hændelse).
+   - Uden lyd: lav et beat med `template/beat6.py` som skabelon (kun numpy, 90 BPM). Slå dens SFX-del fra: brugeren vil ALDRIG have SFX.
 2. **Vælg stil.** Brug tabellen i §2: ud fra coveret, stemningen eller brugerens ønske. Én stil pr. video, eller én pr. del i en lang sang. Er der et cover, så byg verdenen i coverets farver og motiver (V5 og N07 starter med coveret).
 3. **Scene-plan: én bogstavelig scene pr. linje.**
    - Overgangene skal være *morph eller match-cut*, ikke bare klip. Det, der slutter en scene, bliver til det, der starter den næste.
    - Skriv planen som en tabel: tid, tekst, motiv, overgang ind, hvad lander på beatet.
    - Ord-til-objekt-regler: §3.
 4. **Byg i canvas.** Kopiér den skabelon, der ligner mest, og hold kontrakten: `#c`, `renderAt(t)`, `TOTAL`, `window.ready`, `?scale=`. Hver scene er en funktion `sX(t)` på egen lag-canvas. Bag på kommer det fælles finish-pas i `renderAt` (§4).
-5. **Lyd.** Brug brugerens sang. Læg SFX præcis på morph, landinger, klik og pop (whoosh, thud, slap, creak, pop, click, hiss), og mix dem lavt under vokalen.
+5. **Lyd: KUN sangen, ALDRIG SFX** (brugerens regel 2026-12-16). Lydsporet er brugerens sang-udsnit med krydsfade og limiter (~0,82). Ingen whoosh, pop, thud, klik, riser eller plask, heller ikke svagt. Bevægelsen synkes til beatet og vokalen i stedet.
+   - **ALTID LOOP** (brugerens regel 2026-12-16):
+     - Længden er et helt antal takter tæt på den ønskede længde: `TOTAL = round(N·4·BEAT·30)/30`.
+     - Udsnittet starter ~en halv takt før en downbeat, så slut → start rammer beatet.
+     - Lyden klippes kun med ~12 ms mikro-fade.
+     - Billedet: titel og outro går ud ~0,7 s før slut. Derefter vender åbningsbilledet tilbage (papir-wipe, zoom, morph), så sidste frame = første frame, og kamera-zoom ender på frame 0's værdi.
+     - Tjek ved at sammenligne still 0 og still TOTAL−1/30.
 6. **Kritik-loop.** Kør først `node template/scan.mjs side.html`: den tegner alle frames hurtigt og fanger exceptions før den lange render. Render stills: `node template/render.mjs stills side.html mappe t1 t2 …`. Byg et kontaktark med `ffmpeg … tile=8x3` og læg det ved siden af referencens ark. Ret de 3 største afvigelser, og gentag mindst 2 gange.
 7. **Render og lever.**
    - Render: `node template/render.mjs video side.html ud.mp4 --audio lyd.wav --workers 4`. Den skriver crf 18 og frames i `ud.mp4_frames`.
    - Lever: `ffmpeg -i ud.mp4 -c:v libx264 -crf 25 -preset slow -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart "Navn.mp4"`.
+   - Lyden må ikke kodes to gange (AAC → AAC giver clipping). Læg lyd-filen direkte på: `ffmpeg -i "Navn.mp4" -i lyd.m4a -map 0:v -map 1:a -c copy -movflags +faststart ny.mp4`. Tjek bagefter, at peak er under −0,5 dBFS.
    - Slet `_frames`-mappen bagefter (den fylder ~0,5 GB).
 
 ## 2. Stil-kort (hvilket skill til hvad)
@@ -125,7 +132,8 @@ Objekter **bouncer på beatet** (`FIN.bounce`: squash/stretch 2–4 %). Alt, der
 - [ ] Figurer er høje og facetterede (hat, frakke, taske, cigaret), ikke pinde. Proportioner som N21/N24.
 - [ ] Teksten ligger i den øverste zone, nøgleord slammes på ordtiden, og gamle linjer bliver grå, blurrer og glider op.
 - [ ] Mindst ét ord er delt sort/hvidt over en lyskant (hvis scenen har lys og mørke).
-- [ ] Hver landing har shake og SFX. Hvert beat har en lille bounce.
+- [ ] Hver landing har shake. Hvert beat har en lille bounce. **Ingen SFX**: lyden er kun sangen.
+- [ ] **Videoen looper**: et helt antal takter, lyden er klippet på beatet, og sidste frame = første frame.
 - [ ] Ingen watermark, @-handle eller TikTok-logo fra referencerne, og ingen kopierede figurer. Egne motiver i stilens grammatik.
 - [ ] Brugerens EGET vandmærke **RAPFRADK** er med på hele videoen: lille, gennemsigtigt og midt i billedet (`FIN.watermark`).
 - [ ] Outro: titel i verdenen → ♥ LIKE "hvis den ramte" · ⊕ FØLG "for mere" · 💬 SKRIV "hvad du synes" + "og ønsk det næste nummer". Rækkerne kommer én ad gangen (~0,25 s mellemrum). Ikoner er tegnet med paths, ikke emoji.

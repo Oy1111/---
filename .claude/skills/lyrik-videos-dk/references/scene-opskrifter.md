@@ -226,9 +226,8 @@ Titel i verdenen (piktogram-noir: små gående mænd i lyset; showcase: hjerte-l
 ## M. Lyd (beat5.py / beat6.py, kun numpy)
 
 - **Byggeklodser:** `kick`, `snare`, `hat`, `bass`/`b808`, `keys`/`pad`, `crackle` (vinyl).
-- **SFX:** `thud` (landing), `slap` (papir), `whoosh`, `sweep` (op/ned), `slide` (metal-skodde), `creak` (dør), `chime`, `pop`, `click`, `whir` (projektor), `squelch` (pose), `flutter` (sedler), `hiss` (røg), `engine`, `flap` (kort).
-
-Læg SFX på præcis samme tider som `SHK`-listen og nøgleordene i HTML'en.
+- **ALDRIG SFX** (brugerens regel 2026-12-16). Beat-skabelonerne må kun bruges til selve beatet, når der ikke er en sang. Lydsporet er ellers KUN brugerens sang.
+- **ALTID LOOP:** længden er et helt antal takter, og lyden er klippet på beat-gitteret (12 ms mikro-fade). Sidste frame = første frame. Se SKILL.md trin 5 og §Q.
 
 ## N. Coveret bliver til en 3D-gård (Drama, ZK feat. Sivas, 2026-12-16)
 
@@ -261,7 +260,7 @@ Brug det, når coveret er et sted (boligblok, gade, gård), og sangen handler om
 - **Nøgleord der slammes** (skala 1,32 → 1,15 → 1,05) skal have ekstra luft (`KP`, 7,5 % af ordets bredde på hver side). Ellers klistrer de til nabo-ordet i slam-øjeblikket.
 - **Før fuld render:** kør `template/scan.mjs side.html`. Den tegner alle frames i lav opløsning og melder exceptions. Det fanger fx negative radier, når et punkt ligger bag kameraet, så en render på 2,5 min ikke dør på frame 1200.
 - **Dansk tekst-timing:** `template/da_lyrics.py` (demucs + faster-whisper large-v3-turbo, `language="da"`). Kør derefter motion-reels `align.py` med `ord|udtale`-former (æ→ae, ø→oe, å→aa, kun a–z og _).
-- **SFX:** `template/sfx_eksempel.py` er Drama-sporet: whoosh på klip, thud på slag, sirene, pift, sedler der blafrer, brand, riser til solopgang og pop på outro. Mix det −7 dB under sangen med `alimiter`.
+- **Lyd:** kun sangen (Drama blev oprindeligt leveret med SFX; brugeren vil ALDRIG have SFX igen).
 
 ## O. Levende oliemaleri + rapperens foto der rapper med (Baiana, Gilli, 2026-12-16)
 
@@ -298,11 +297,11 @@ Brug det, når coveret er et maleri eller en tegning med stærke farver, og brug
 - **"Står stille"-frys:** kopier verdenslaget gennem `grayscale(1) brightness(.7)` til et temp-canvas og tilbage, stop strøgenes `ts` og sæt bob-amplituden til 0. Rapperen tegnes bagefter, i farver.
 - **Tekst:** nøgleord står på en malet klat i en af coverets farver, med mørk eller creme tekst efter klattens lyshed. Portugisiske/engelske linjer får en dansk oversættelse i parentes under sig.
   - Linjer med en pause på over 0,6 s bagefter skal forsvinde 0,3 s før næste linje. Ellers overlapper de på et drop.
-- **SFX:** `traening/baiana/` bruger pensel-swish pr. strøg, drop-thud, pop ved fotoskift, klik på selen, neon-knitren, vækkeur og pop i outroen (se `baiana_sfx`-mønstret i `template/sfx_eksempel.py`).
+- **Lyd:** kun sangen (Baiana blev oprindeligt leveret med SFX; brugeren vil ALDRIG have SFX igen).
 
 ## P. Kridt på coverets grå væg + mørkekammer-intro (Begyndelsen, Ukendt Kunstner, 2026-12-16)
 
-Kørende eksempel: `traening/begyndelsen/` (`begyndelsen.html`, `begyndelsen-scene.js`, `begyndelsen-tekst.js`, `PLAN.md`, `beg_sfx.py`, Remotion i `remotion/`).
+Kørende eksempel: `traening/begyndelsen/` (`begyndelsen.html`, `begyndelsen-scene.js`, `begyndelsen-tekst.js`, `PLAN.md`, Remotion i `remotion/`).
 Brug det, når coveret er et **sort-hvidt foto** (personer foran en neutral væg), og der ikke er nogen musikvideo, kun en cover-video.
 
 - **Udsnit uden grimme linjer.** Hvis teksten har n-ordet, stoffer eller nedsættende ord, skal 55 s-vinduet lægges, så de linjer slet ikke er med.
@@ -382,4 +381,8 @@ Brug det, når der hverken er cover eller musikvideo, sangen er glad/sommerlig, 
   - hængekøje,
   - banden i solnedgang som slutbillede under titel og outro.
 - **Navne på rigtige personer** i teksten (andre rappere, venner) vises kun som tekst eller som navneskilt på en generisk dukke, aldrig som en tegning der skal ligne dem.
-- **Lyd**: `som_sfx.py`-mønsteret, dvs. `beg_sfx.py`-hjælperne plus `plink`, `splash`, `boing`, `rip`, `sizzle` og `slap`. Det mixes −7 dB under sangen med limiter 0,89.
+- **Lyd: kun sangen, ingen SFX.** Limiter 0,82, så toppen efter AAC holder sig under −0,5 dBFS.
+- **Loop:**
+  - Længden er 96 beats (24 takter) = 1646 frames ved 105 BPM. Udsnittet starter 0,44 s før en downbeat og slutter i breaket før vers 2, så slut → start lyder som et drop.
+  - Titel og outro flyver ud på `OUTX = BT(94)`.
+  - Derefter glider åbningsbilledet `hills(0,0,0)` ned som et papirark (`WIPE0..WIPE1`, 0,4 s), og scene-zoomen lerper til 1. Sidste frame = første frame (gns. pixel-forskel ~5/255, kun korn og bob).

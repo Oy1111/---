@@ -1,8 +1,11 @@
-# Jakob Theander – "Sommer" · plan (55 s, 9:16)
+# Jakob Theander – "Sommer" · plan (54,9 s loop, 9:16)
 
-**Udsnit:** sang 18,5–73,5 s = hele vers 1 + omkvædet to gange. Videotid = sangtid − 18,5.
+**Udsnit:** sang 18,5–73,37 s = hele vers 1 + omkvædet to gange. Videotid = sangtid − 18,5.
+**LOOP:** præcis 96 beats (24 takter) = 1646 frames. Lyden klippes på beat-gitteret (12 ms mikro-fade), og breaket før vers 2 går direkte ind i
+startens beat. Titel og outro flyver ud på BT(94), og bakken fra frame 0 glider ned som et papirark, så sidste frame = første frame.
+**Lyd:** KUN sangen. Ingen SFX (brugerens regel).
 Producer-tagget ("Yo, yo …") lige før verset er skåret væk: de første 2 s bruger sangens instrumental-stem (demucs),
-og der krydsfades ind i det fulde mix ved 20,1–20,4 s, hvor vokalen alligevel er stille. Slut i pausen før vers 2.
+og der krydsfades ind i det fulde mix ved 20,1–20,4 s, hvor vokalen alligevel er stille.
 
 **Beat:** 105,0 BPM, første downbeat i videoen 0,4425 s. Ord-tider: demucs-vokal → whisper → align.py (median +2 ms).
 
@@ -33,7 +36,7 @@ småord i kursiv Playfair), stop-motion på toere, bob på beatet og rystelse p�
 | 17 | Ayy, kun sommeren tilbage | badebro, hop i søen, plask |
 | 18 | Der røg foråret, kun sommer tilbage | tulipanen blæser væk, solsikken skyder op |
 | 19 | Livet det er godt, behøver ikke at klage | hængekøje, tommel op, sur-tanke streget ud |
-| 20 | Glæder mig så meget, for nu' sommeren tilbage | hele banden på bakken i solnedgang → titel + LIKE/FØLG/SKRIV |
+| 20 | Glæder mig så meget, for nu' sommeren tilbage | hele banden på bakken i solnedgang → titel + LIKE/FØLG/SKRIV → papir-wipe tilbage til åbningsbilledet (loop) |
 
 **Tekst-afvigelser:** sangen synger en ekstra linje i verset ("Glæder mig så meget til det endelig bliver sommer"),
 og omkvædets 4. linje er "Glæder mig så meget, for nu' sommeren tilbage". Teksten i videoen følger det, der synges.
