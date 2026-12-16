@@ -22,6 +22,7 @@ Svar altid på dansk. **Brug dette skill automatisk** ved enhver lyric-video, ly
 | **Cover → 3D-gård, døgn-paletter, time-lapse, skygger på muren, dansk politi, whip-klip** (Drama-eksemplet) | `references/scene-opskrifter.md` §N + `traening/drama/` |
 | **Levende oliemaleri (coveret males frem med penselstrøg) + rapperens rigtige foto, hvor MUNDEN BEVÆGER SIG med vokalen** (Baiana-eksemplet) | `references/scene-opskrifter.md` §O + `template/mundsync.js` + `template/mund_js.py` + `traening/baiana/` |
 | **Sort-hvidt foto-cover → mørkekammer-intro → hvidt kridt på coverets grå væg, én bogstavelig kridt-scene pr. linje, kridt-jordklode med rigtige steder, udsnit der springer grimme linjer over** (Begyndelsen-eksemplet) | `references/scene-opskrifter.md` §P + `traening/begyndelsen/` |
+| **Intet cover og ingen fotos, glad sommer-sang: lys filt-collage (N06) med papirdukke-venner, filt-sol, sticker-tekst, Nyhavn i 3D-filt, producer-tag fjernet med instrumental-stem** (Sommer-eksemplet) | `references/scene-opskrifter.md` §Q + `traening/sommer/` |
 
 ## 1. Arbejdsgang (følg den hver gang)
 

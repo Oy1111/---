@@ -346,3 +346,40 @@ Brug det, når coveret er et **sort-hvidt foto** (personer foran en neutral væg
   - Returnerer `sph(lon,lat)`, så nåle kan sættes på rigtige steder: Sydkap (18,5; −34,3) og Svalbard (16; 78) ligger på næsten samme længdegrad, så rot = −17°.
 - **Én accentfarve** (sikkerhedslysets rød) på tape, øjne, flag, nåle, neon og stempel. Brud den kun, når teksten siger det ("kulørte blade": gråt → farver på ordet).
 - **Slut = coveret igen** midt i blitz og mikrofoner, med titel på hvid tape under, så videoen looper til mørkekammeret.
+
+## Q. Lys sommer-filt-collage uden cover og uden fotos (Sommer, Jakob Theander, 2026-12-16)
+
+Kørende eksempel: `traening/sommer/` (`sommer.html`, `sommer-scene.js`, `sommer-tekst.js`, `PLAN.md`, Remotion i `remotion/`).
+Brug det, når der hverken er cover eller musikvideo, sangen er glad/sommerlig, og kunstneren er ung eller ukendt (så ingen fotos).
+
+- **Producer-tag væk.** Ligger der et tag ("Yo, yo … Production") lige før verset, så start udsnittet med sangens instrumental-stem
+  (`no_vocals.wav` fra demucs) og krydsfade ind i det fulde mix i en vokalpause (fundet på vokal-stemmens RMS-kort).
+- **Stil N06** (`papir-collage-lyric-stil`): alt er `FIN.tex`-filt (himmel, bakker, vej, hvid, navy, hud, orange, gul, rød, pink, blå, sand, træ),
+  skygge `rgba(20,40,70,.32)` blur 10 forskudt (5,9), håndklippede kanter med `FIN.rp`. Stop-motion: hele scenen tegnes med `ts = floor(t·15)/15`.
+- **Papirdukke `kid(x,y,s,{aL,aR,lL,lR,puff,rot,shades,chain,pan,shirt,mouth,blink,hair})`**: fødder i (x,y), arme løftes med vinkel (0 = ned, π = op),
+  `puff` gør krop og hoved bredere ("tykke"), `rot` lægger den ned (flyve, hængekøje), hår: strimler/kort/krøller/kasket.
+  `hand(x,y,s,side,vinkel)` giver håndens position, så ting (is, flag) kan holdes. Fire faste venner (K[0..3]) går igen i alle scener.
+- **Filt-sol** `sun(x,y,r,{k,rays,rot,shades,s})`: fire ringe der popper ind én ad gangen (k), stråler der drejer, solbriller der glider ned.
+- **Sticker-tekst**: sort Anton med hvid kant (14–17 % af størrelsen) + blå-sort skygge, nøgleord i orange/rød filt-mønster med lille tilt,
+  småord i kursiv Playfair. Ord popper på toere (1,32 → 1,12 → 1,04).
+- **Én bogstavelig scene pr. linje.** Eksempler, der virkede:
+  - venner der popper op bag bakken og letter på "flyvende",
+  - nonfirmation med Dannebrog-ranke og stiliserede filt-sedler op af lommerne ("skejserne"),
+  - POV fra bilen med vejskilt "DEN GODE TID 2 KM" (og senere "SOMMER 0 KM" + match-zoom ind i solen til omkvæd 2),
+  - JUNI-kalender der krydses af,
+  - grill-aften med lyskæde, der tændes på "hygge",
+  - is-tårne,
+  - dans på bordet med konfetti,
+  - "drippy" = outfittet drypper bogstaveligt vand,
+  - Nyhavn i 3D-filt (facader som planer langs kanalen, projiceret med `pr(x,y,z)`, kameraet sejler frem) med klassen på kajen,
+  - pomfritter + burger lag for lag uden logo,
+  - Peter Pan-hat,
+  - FORÅR-skilt der rives af og afslører SOMMER,
+  - årstidshjul,
+  - pool oppefra med "KLAGER"-kasse der får LUKKET-stempel,
+  - badebro med plask,
+  - tulipan → solsikke,
+  - hængekøje,
+  - banden i solnedgang som slutbillede under titel og outro.
+- **Navne på rigtige personer** i teksten (andre rappere, venner) vises kun som tekst eller som navneskilt på en generisk dukke, aldrig som en tegning der skal ligne dem.
+- **Lyd**: `som_sfx.py`-mønsteret, dvs. `beg_sfx.py`-hjælperne plus `plink`, `splash`, `boing`, `rip`, `sizzle` og `slap`. Det mixes −7 dB under sangen med limiter 0,89.
