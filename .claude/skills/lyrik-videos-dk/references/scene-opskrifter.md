@@ -229,3 +229,36 @@ Titel i verdenen (piktogram-noir: små gående mænd i lyset; showcase: hjerte-l
 - **SFX:** `thud` (landing), `slap` (papir), `whoosh`, `sweep` (op/ned), `slide` (metal-skodde), `creak` (dør), `chime`, `pop`, `click`, `whir` (projektor), `squelch` (pose), `flutter` (sedler), `hiss` (røg), `engine`, `flap` (kort).
 
 Læg SFX på præcis samme tider som `SHK`-listen og nøgleordene i HTML'en.
+
+## N. Coveret bliver til en 3D-gård (Drama, ZK feat. Sivas, 2026-12-16)
+
+Kørende eksempel: `traening/drama/` (`drama.html`, `drama-scene.js`, `drama-tekst.js`, `PLAN.md`, Remotion i `remotion/`).
+Brug det, når coveret er et sted (boligblok, gade, gård), og sangen handler om det sted.
+
+- **Cover → verden (match-cut).** Vis coveret i 1,3 s med et glimt hen over guldet. Derefter fader 3D-verden ind i samme komposition, og guldbogstaverne flyver forbi kameraet.
+  - Skær guldet ud med en farvemaske: `r>g>b*1.15`, mætning > .35, `r>110`, `r-b>60`, `b<.5r`, `g>.55r`.
+  - Lav en "cover uden guld"-kopi (`makeCov2`): huller ud, sløret udfyldning ind i hullerne. Så står guldet ikke dobbelt, mens det flyver.
+  - Den flyvende kopi skal have præcis samme push-transform som coveret. Ellers springer bogstaverne.
+- **3D-gård med painter's algorithm.**
+  - Blokke deles i ~15 m segmenter, og fladerne sorteres efter afstand.
+  - Vinduer, altaner og trappeglas tegnes som et ekstra lag på facaden.
+  - Tilføj tåge, lygter, træer og stier.
+- **Paletter efter tid på døgnet** (dag, skumring = coverets farver, nat, daggry), blandet med `todAt(t)`. Til "hver dag ×5": ét helt døgn pr. ord (time-lapse), og solen farer over himlen.
+- **Kamera-keyframes med ease og klip.**
+  - To keyframes under 0,07 s fra hinanden giver et hårdt klip. Læg et whip-blur (WLC tegnet 5× forskudt) på klippet.
+  - **Lærdom:** lad aldrig kameraet flyve hen over gården mellem to scener. Det flyver gennem træer og facader. Lav et whip-klip i stedet: pan 0,1 s, klip, og land.
+- **Figurer.**
+  - `sideFig` er et skelet i profil med gang, løb, IK-arme og hætte. `sil()` giver rim-lys, og `fillFn` fylder figuren med lys (lanterne / "varm indeni").
+  - **Skygger på muren:** en gulvlampe står mellem barnet og muren. Projicér barnets fødder og hoved fra lampen ind på murplanet (`s=(mur-lampe)/(barn-lampe)`) og tegn skyggen med `blur`. På "ældre" vokser skyggen til en voksen.
+  - Står lampen tæt på barnet (≈2 m), bliver skyggen stor. Står den langt væk, er skyggen næsten lige så lille som barnet.
+- **Altan, set udefra:** oplyst altandør bag børnene, så tegnes børnene, og til sidst gelænderet som tremmer.
+  - Det skal være ÉN samlet tegning i listen, ellers sorterer facaden hen over døren.
+  - Gelænderet må ikke være højere end ~1 m, ellers forsvinder børnene.
+- **Dansk politi** tegnes som ægte bil i vores stil: hvid, blå/gul battenburg, "POLITI", blå blink og lygter. Drej bilerne lidt, så siderne ses.
+- **Følsomme ord:**
+  - "riffler" = blå strobe + split-tekst, ingen våben.
+  - "cocaini" = stiliserede 1000-kr-sedler der brænder, ingen stoffer.
+- **Nøgleord der slammes** (skala 1,32 → 1,15 → 1,05) skal have ekstra luft (`KP`, 7,5 % af ordets bredde på hver side). Ellers klistrer de til nabo-ordet i slam-øjeblikket.
+- **Før fuld render:** kør `template/scan.mjs side.html`. Den tegner alle frames i lav opløsning og melder exceptions. Det fanger fx negative radier, når et punkt ligger bag kameraet, så en render på 2,5 min ikke dør på frame 1200.
+- **Dansk tekst-timing:** `template/da_lyrics.py` (demucs + faster-whisper large-v3-turbo, `language="da"`). Kør derefter motion-reels `align.py` med `ord|udtale`-former (æ→ae, ø→oe, å→aa, kun a–z og _).
+- **SFX:** `template/sfx_eksempel.py` er Drama-sporet: whoosh på klip, thud på slag, sirene, pift, sedler der blafrer, brand, riser til solopgang og pop på outro. Mix det −7 dB under sangen med `alimiter`.

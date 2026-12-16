@@ -19,11 +19,12 @@ Svar altid på dansk. **Brug dette skill automatisk** ved enhver lyric-video, ly
 | Hvilken referencevideo viser hvad | `references/reference-katalog.md` |
 | Kørende kode | `template/piktogram-noir.html` (N21-grammatik), `template/lyrik-showcase.html` (V3/V4/V5/N10-scener), `template/stil-nye.html` (N30 dugget glas, N31 grime-zine, N32 bag muren), `template/rapper-foto.html` + `rapper-foto-scene.js` (rigtigt foto + elefanthue + filmisk mur). Alle bruger `template/fin.js`, fotoscenerne også `template/foto.js` |
 | Remotion Studio | `template/remotion/` (`npm install && npm run dev`). `src/CanvasScene.tsx` viser enhver canvas-scene i Remotion |
+| **Cover → 3D-gård, døgn-paletter, time-lapse, skygger på muren, dansk politi, whip-klip** (Drama-eksemplet) | `references/scene-opskrifter.md` §N + `traening/drama/` |
 
 ## 1. Arbejdsgang (følg den hver gang)
 
 1. **Sang og tekst.** Tag brugerens lyd og tekst. Find BPM og beat-grid, og lav ordtider.
-   - Brug **motion-reel** til transskription og word alignment, hvis teksten ikke er timet.
+   - Brug **motion-reel** til transskription og word alignment, hvis teksten ikke er timet. Dens `lyrics.py` er engelsk: til dansk bruges `template/da_lyrics.py` (demucs + faster-whisper, `language="da"`) og derefter `align.py`.
    - Uden lyd: lav et beat med `template/beat6.py` som skabelon (kun numpy, 90 BPM, SFX på hver hændelse).
 2. **Vælg stil.** Brug tabellen i §2: ud fra coveret, stemningen eller brugerens ønske. Én stil pr. video, eller én pr. del i en lang sang. Er der et cover, så byg verdenen i coverets farver og motiver (V5 og N07 starter med coveret).
 3. **Scene-plan: én bogstavelig scene pr. linje.**
@@ -32,7 +33,7 @@ Svar altid på dansk. **Brug dette skill automatisk** ved enhver lyric-video, ly
    - Ord-til-objekt-regler: §3.
 4. **Byg i canvas.** Kopiér den skabelon, der ligner mest, og hold kontrakten: `#c`, `renderAt(t)`, `TOTAL`, `window.ready`, `?scale=`. Hver scene er en funktion `sX(t)` på egen lag-canvas. Bag på kommer det fælles finish-pas i `renderAt` (§4).
 5. **Lyd.** Brug brugerens sang. Læg SFX præcis på morph, landinger, klik og pop (whoosh, thud, slap, creak, pop, click, hiss), og mix dem lavt under vokalen.
-6. **Kritik-loop.** Render stills: `node template/render.mjs stills side.html mappe t1 t2 …`. Byg et kontaktark med `ffmpeg … tile=8x3` og læg det ved siden af referencens ark. Ret de 3 største afvigelser, og gentag mindst 2 gange.
+6. **Kritik-loop.** Kør først `node template/scan.mjs side.html`: den tegner alle frames hurtigt og fanger exceptions før den lange render. Render stills: `node template/render.mjs stills side.html mappe t1 t2 …`. Byg et kontaktark med `ffmpeg … tile=8x3` og læg det ved siden af referencens ark. Ret de 3 største afvigelser, og gentag mindst 2 gange.
 7. **Render og lever.**
    - Render: `node template/render.mjs video side.html ud.mp4 --audio lyd.wav --workers 4`. Den skriver crf 18 og frames i `ud.mp4_frames`.
    - Lever: `ffmpeg -i ud.mp4 -c:v libx264 -crf 25 -preset slow -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart "Navn.mp4"`.
