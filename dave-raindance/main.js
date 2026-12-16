@@ -49,20 +49,20 @@ function composeBase(t) {
 }
 
 // ---------- NOTE + VANDMÆRKE (som brugerens referencer) ----------
-// NOTE: mørk afrundet label med hvid fed TikTok Sans, centreret ved y≈0,645 H, fra start til outroen (på sangens sprog).
+// NOTE: SORT afrundet label med hvid fed TikTok Sans, centreret ved y≈0,645 H, KUN i starten – toner ind og ud (på sangens sprog).
 // VANDMÆRKE: brugerens navn, svagt og gennemsigtigt, centreret lige under noten – på HELE videoen.
-const NOTE = { text: 'POV: you went from friends to lovers', t0: 0, t1: 51.8, y: 1240, maxW: 820, px: 44 };
+const NOTE = { text: 'POV: you went from friends to lovers', t0: .2, t1: 4.1, fadeIn: .4, fadeOut: .5, y: 1240, maxW: 820, px: 44 };
 const WATERMARK = { text: 'MUSICFRAMES', y: 1310, px: 36, a: .32 };
 function rrect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 function drawNote(c, t) {
   if (!NOTE.text || t < NOTE.t0 || t >= NOTE.t1) return;
-  const a = 1 - after(t, NOTE.t1 - .15, .15);
+  const a = eio(Math.min(after(t, NOTE.t0, NOTE.fadeIn), 1 - after(t, NOTE.t1 - NOTE.fadeOut, NOTE.fadeOut)));
   c.save(); c.font = `700 ${NOTE.px}px TTS`; c.textAlign = 'center'; c.textBaseline = 'middle';
   const words = NOTE.text.split(' '), lines = []; let cur = '';
   for (const w of words) { const tr = cur ? cur + ' ' + w : w; if (c.measureText(tr).width > NOTE.maxW && cur) { lines.push(cur); cur = w; } else cur = tr; }
   if (cur) lines.push(cur);
   const lh = NOTE.px * 1.22, padX = 26, padY = 14, w = Math.max(...lines.map(l => c.measureText(l).width)) + padX * 2, h = lines.length * lh + padY * 2;
-  c.globalAlpha = a; c.fillStyle = 'rgba(30,30,30,.86)'; rrect(c, W / 2 - w / 2, NOTE.y - h / 2, w, h, 20); c.fill();
+  c.globalAlpha = a; c.fillStyle = 'rgba(0,0,0,.88)'; rrect(c, W / 2 - w / 2, NOTE.y - h / 2, w, h, 20); c.fill();
   c.fillStyle = '#ffffff'; lines.forEach((l, i) => c.fillText(l, W / 2, NOTE.y - h / 2 + padY + lh * (i + .5) + 2));
   c.restore();
 }

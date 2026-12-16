@@ -107,7 +107,7 @@ Objekter **bouncer på beatet** (`FIN.bounce`: squash/stretch 2–4 %). Alt, der
 - [ ] Hver landing har shake. Hvert beat har en lille bounce. (SFX kun hvis brugeren beder om det.)
 - [ ] Ingen watermark, @-handle eller TikTok-logo fra referencerne, og ingen kopierede figurer. Egne motiver i stilens grammatik.
 - [ ] VANDMÆRKE (altid): "MUSICFRAMES" lille og gennemsigtigt (hvid ~.3), centreret lige under noten (y≈1310), hele videoen.
-- [ ] NOTE (altid): TikTok-tekst-note som i referencerne (mørk afrundet label, hvid fed TikTok Sans ~44 px, midt på ved y≈1240, fx "POV: …" / "<kunstner>s mest undervurderede sang?") fra start til outroen; dansk sang → dansk note, engelsk sang → engelsk.
+- [ ] NOTE (altid, kun i starten): TikTok-tekst-note som i referencerne (SORT afrundet label, hvid fed TikTok Sans ~44 px, midt på ved y≈1240, toner ind 0,2→0,6 s og ud 3,6→4,1 s, fx "POV: …" / "<kunstner>s mest undervurderede sang?"); dansk sang → dansk note, engelsk sang → engelsk.
 - [ ] LOOP (altid): sidste 1–2 s vender tilbage til præcis åbningsbilledet (samme baggrund/udsnit, tidsstyrede effekter kørt med t − TOTAL), outroen står oven på det, ingen fade til sort; lyden er et helt antal takter med crossfade bagt ind i begge ender (`lyric-video-ultimate/scripts/loop_audio.py`). Tjek stills ved 0 og TOTAL − 1/FPS.
 - [ ] Outro: titel i verdenen → ♥ LIKE "hvis den ramte" · ⊕ FØLG "for mere" · 💬 SKRIV "hvad du synes" + "og ønsk det næste nummer". Rækkerne kommer én ad gangen (~0,25 s mellemrum). Ikoner er tegnet med paths, ikke emoji.
 - [ ] Byer og steder er 3D-verdener med dybde, kamerabevægelse og spejling, ikke flade fotos.
