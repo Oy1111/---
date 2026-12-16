@@ -1,6 +1,6 @@
 # Reference-katalog: hvilken video viser hvad
 
-Brugerens 34 referencer: V1–V5 og N01–N29 (N28 = N15). Fulde noter og kontaktark ligger i repoet under `traening/referencer/` (`NOTER.md`, `ark/`). De er alle edits fra andre skabere: kopiér aldrig deres figurer, watermark eller handles (MusikFraFloor, @404musikdk). Brug kun grammatikken.
+Brugerens 37 referencer: V1–V5 og N01–N32 (N28 = N15). N30 dugget glas, N31 grime-zine (Wesmo – Top Boy, elefanthue), N32 musikvideo bag muren (DC ft. Jamaika): se `stil-katalog.md` familie 19–21 og `rapper-og-musikvideo.md`. Fulde noter og kontaktark ligger i repoet under `traening/referencer/` (`NOTER.md`, `ark/`). De er alle edits fra andre skabere: kopiér aldrig deres figurer, watermark eller handles (MusikFraFloor, @404musikdk). Brug kun grammatikken.
 
 ## Scene-typer → reference → vores opskrift
 

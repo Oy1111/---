@@ -16,7 +16,12 @@
 4. **MCP-muligheder** (søgt i registret 2026-12-10):
    - Parallel Search: uden login, med image search. Kan tilføjes.
    - Octen `image_search`: kræver betalingsmetode (403). Brug den ikke, før brugeren har sat det op.
-5. **Tegnet i stedet.** Når der ikke findes et frit foto, så byg motivet i stilen (silhuet, papirklip, streg). Det er altid sikkert.
+5. **Officielle kilder** (rappere, covers, musikvideoer), fundet med de godkendte søgeværktøjer:
+   - presseside eller Wikipedia-billede: `hent_billede.py --url "<billed-URL>" UD --side "<side>"`;
+   - thumbnail fra den officielle musikvideo: `hent_billede.py --youtube "<link>" UD`.
+   - Krediteres som "ikke fri: kun til brugerens egen fan-edit". Detaljer i `rapper-og-musikvideo.md` §2.
+   - Scrape aldrig søgemaskiners interne billed-API'er.
+6. **Tegnet i stedet.** Når der ikke findes et foto, så byg motivet i stilen (silhuet, papirklip, streg). Det er altid sikkert.
 
 ## 2. Kreditering (altid)
 
@@ -27,7 +32,8 @@
 - **Når teksten nævner en rapper** (fx "Gilli", "Kesi", "Branco", "Tessa"), så vis personen som foto i projektoren (`s5`), i en billedramme på væggen eller som et udklip med papirkant og skygge.
 - **Foto:**
   - Brug brugerens eget, eller et CC-foto (Openverse eller Wikimedia har ofte koncertfotos med CC BY-SA).
-  - Pressefotos og albumcovers fra nettet bruges kun, hvis brugeren har rettighederne (fx kunstnerens egen sang og eget cover).
+  - Brugeren har bedt om, at videoerne **nogle gange** bruger fotos af rapperen fra nettet. Officielle pressefotos, Wikipedia-billedet og musikvideoens thumbnail må bruges i brugerens egen fan-edit, logget som "ikke fri" i `KREDITERING.md`. Sig til brugeren, at rettighederne er deres ansvar, hvis de lægger videoen op.
+  - Elefanthue over rapperens ansigt (N31) og musikvideo-klip bag muren (N32): se `rapper-og-musikvideo.md`.
 - **Behandling:** sepia/kontrast i projektoren, halftone eller duotone i piktogram-stil, papirklip-kant (`FIN.rp`) + `cut()`-skygge i collage-stil.
 - Gør aldrig en rigtig person til en karikatur, der kan krænke. Placér ingen rigtig person i en scene med kriminalitet. Brug en anonym silhuet til den slags linjer.
 

@@ -1,6 +1,6 @@
-# Træningsnoter: 34 referencevideoer (musikfrafloor-edits)
+# Træningsnoter: 37 referencevideoer (musikfrafloor-edits)
 
-Alle 576×1024 (enkelte 464×832/480×848), 30 fps, danske rap-edits. Nummereret N01–N29 (nye) + V1–V5 (første runde).
+Alle 576×1024 (enkelte 464×832/480×848), 30 fps, danske rap-edits. Nummereret N01–N29 (anden runde), N30–N32 (tredje runde, `Refferences.zip`) + V1–V5 (første runde).
 Kontaktark: `ark/N<nn>_s1.jpg` (+ `_s2`). Klip-tider (sek.): `ark/N<nn>_cuts.txt`. Finish-scan af alle: `finish_scan.txt`.
 
 | # | Fil | Længde | Stil (familie) | Kendt skill |
@@ -154,9 +154,38 @@ Dublet af N15. Har en TikTok-slutskærm til sidst (den laver vi IKKE).
 Den længste. Kalender med røde cirkler (gentaget motiv / dato), martini-glas, **silo-tårn** med rød sol (CHILLER PÅ TOPPEN AF SILO — gentaget 2 gange), Marrakech-skyline, bil der flyver i rummet med rød planet, kæmpe "0", gruppe med telefoner, folk der løber, hånd med sedler-vifte, kvinde i rød kjole ved bord der tæller penge, T-shirt med kalender, **pengetræ**, dør, ugekalender med røde X, **håndjern med prismærke**, telefon "0 KR ringer...", **bingo-hjul**, **søjlediagram af seddelbundter med rød pil op** (GET YOUR MONEY UP — omkvæd), trappe, grill-tænder, studie-mikrofon + mixer, maske, rose + filmklap, fodbold-mål, briller.
 **Outro:** NY opsætning: LIKE/FØLG/SKRIV **i midten** og titlen GET YOUR MONEY UP + "EL x 1HUNNA" rødt **nederst**.
 
+### N30 · Download (37)1221 · 40,8 s · NY: DUGGET GLAS (Gilli-nummer, "Knokler hårdt")
+- **Grundidé:** hele videoen er en **duggede brusedør/glasdør** i aluminiumsramme, med fliser i siderne og en lysstrimmel foroven. Tågen er grå-blå (#a9b2bd → #c9cfd6), blød og lidt ujævn.
+- **Tekst = fingerskrift i duggen.** Bogstaverne skrives ét streg ad gangen, som en finger der tørrer duggen væk. Derfor er bogstaverne MØRKE: de er klare vinduer ind til det mørke rum bag glasset. På "DIG" ses den varme orange lampe bag glasset GENNEM bogstaverne. Håndtegnet sans med runde ender og ujævn stregtykkelse.
+- **Dråber:** fra bunden af bogstaverne løber vanddråber ned og trækker en klar stribe efter sig. Gammel tekst dugger langsomt til igen (fader ind i tågen).
+- **Reveals:** en hånd tørrer et bånd (vandret eller diagonalt, med ujævn, revnet kant) og afslører s/h-fotos bag glasset: øjne, ansigter, vinduesgitter. Et **gitter af mange øjne-spalter** på "SER DIG". En klat tørres og viser et ansigt.
+- **Bag glasset:** slørede silhuetter i modlys fra en orange dør, et mørkt panel der glider (en dør der åbnes), en figur der kommer tættere og bliver skarpere.
+- **Ting på glasset (klistret på indersiden/ydersiden):** RYKKER-brev med rødt logo og beløb, LØNSEDDEL, 1000-kr-sedler (fotos), brev fra "Kommunen" der krølles af en hånd, to knytnæver der støder sammen (fist bump) på "LOYALITET", polaroid af tre silhuetter, håndflade presset mod glasset, kasser "MIG → MÅL", revne/ringe i glasset.
+- **Hook-pille øverst/midt:** "Gillis mest undervurderede sang?" i mørk afrundet pille (som N08).
+- **Klip:** få (2,4–3,4 · 7 · 8,3 · 10,7 · 14,6 · 18,4 · 20 · 27,3 · 29,1 s). Resten er tørre-/dug-overgange: duggen lukker sig og en ny linje skrives.
+- **35–38 s:** sepia gadefoto med silhuet i modlys der går, tekst henover, sedler.
+- **Outro:** "KNOKLER HÅRDT" + "GILLI" skrevet i duggen, LIKE · FØLG · ØNSK NÆSTE SANG skrevet med finger, et tørret bånd med ansigt.
+
+### N31 · Download (4114) · 31,1 s · NY: GRIME-ZINE / RANSOM-COLLAGE (Wesmo – Top Boy)
+- **Grundidé:** fotokopieret fanzine. Creme avispapir med revne kanter og fotokopi-snavs; **s/h halftone-fotoudklip** med hvid klistermærke-kant og hård skygge. **Én accentfarve: neon-lime #d8f22a.**
+- **Tekst som løsesumsbrev:** hvert ord er et udklippet papir-label (hvid eller sort boks, condensed versaler, let skæv). Nøgleord har **blandede bogstav-fonte** (hver bogstav sin font/boks: "TRUST ME", "CLASH", "SELSKAB", "WHEEL"). Nøgleordet sidder på en **lime label**. Lime tusch-krusedulle og cirkler ("EKSTRA", knapper på en forstærker). Ord kommer ét ad gangen; gamle ord flimrer til grå.
+- **Scener:** rapper i halftone med mikrofon + pladespiller der drejer (label "WESMO TOP BOY"), balaklava-nærbillede (strikket mønster), publikum-silhuetter med lys-gitter bag, **"VS" split** (to figurer, revet midte), højttaler med afspærringstape **"ULOVLIGT"**, **fængselstremmer der bøjes** op på "BARS" og afslører boligblokke, papkasse "WAGWAN RECORDS" (PAKKERI), forstærker med lime-cirkler, mikrofon i scenelys der glitcher (MAND ER DU GRIMEY?), "SHUTDOWN" på sort, kassette med "PLAYBACK" streget over, Maybach i halftone foran blokke, korridor med tre silhuetter mod lys, figur revet i to (WASTEMAN), polaroid + saks, CRT-tv "TOP BOY".
+- **Baggrund:** mørk væg med gitter af halftone-spotlights og en revet papirstrimmel øverst (som tape).
+- **Bevægelse:** mange hurtige klip (~0,7 s), fotokopi-glitch (vandrette forskudte striber, flimmer), xerox-flimmer mellem lys og mørk.
+- **Outro:** ransom "WESMO" + lime "TOP BOY" + labels LIKE · FØLG · ØNSK NÆSTE SANG.
+
+### N32 · Download (421212) · 44,0 s · NY: MUSIKVIDEO BAG MUREN (DC ft. Jamaika – Jer)
+- **Grundidé:** rigtige klip fra musikvideoen, hvor rapperen og crewet er **rotoskoperet ud med hvid klistermærke-kant** og står BAG en **murstensmur i forgrunden** (nederste tredjedel, rød-orange tegl). Baggrunden er udskiftet med sløret himmel/mark, senere en lys bygning og mørkt revet papir.
+- **Tekst:** condensed versaler øverst; almindelige ord hvide/creme med mørk skygge (på lys himmel: sort tekst); **nøgleord store RØDE med hvid kontur og skygge** (CHIPS, CASINO, ALDI, ALBINO, AMIGO, 6 CIFRE, SUS MED). Gammel tekst bliver grå.
+- **Klistermærke-rekvisitter (hvid kant):** kasino-jetoner der flyver og stables på muren, butiksskilte på pinde der stikkes op bag muren (supermarkedsskilte), filmklap "Carlito's Way De Palma 1993", 1000-kr-sedler der flyver, hvide papir-silhuetter rundt om rapperen (ALBINO), pil der flyver (ROBIN HOOD), mursten der lægges ét lag ad gangen (MURERMESTER), rapperen **dukker sig bag muren** (LAY LOW).
+- ⚠️ I referencen dukker der våben op (maskinpistol, revolver). Hos os: aldrig. Brug sirene, et rødt X, et "TRUST"-skilt eller lignende.
+- **Hook-pille:** "Hele blokken kunne den udenad i 2015" + "DC ft. Jamaika – Jer" i mørk pille.
+- **Outro:** LIKE / FØLG / SKRIV-skilte på pinde bag muren + "og ønsk det næste nummer". (Efterfølgende TikTok-slutskærm kopieres ALDRIG.)
+- **Sådan laver vi det:** med brugerens egne klip: frames → baggrund fjernes (segmentering) → hvid kant (dilate af alfa) → læg bag muren. Uden klip: tegnede/CC-udklip af figurer med samme hvide kant.
+
 ---
 
-## SAMLET OVERBLIK (34 filer → 29 nye + 5 dubletter, N28 = N15)
+## SAMLET OVERBLIK (37 filer: V1–V5, N01–N32; N28 = N15)
 
 | Stilfamilie | Videoer | Skill |
 |---|---|---|
@@ -175,6 +204,9 @@ Den længste. Kalender med røde cirkler (gentaget motiv / dato), martini-glas, 
 | Varm/kold nat 2,5D | V3, N12, N18 | en-tagning-lyric-stil / lyric-video-cinematic |
 | **Papir-collage sommer** | N06 | NY → papir-collage-lyric-stil |
 | **Grøn ild / ånde-glød** | N08 | NY → groen-ild-lyric-stil |
+| **Dugget glas** (fingerskrift, tørrede bånd, dråber) | N30 | lyrik-videos-dk → `stil-nye.html` del A |
+| **Grime-zine / ransom-collage** (halftone, lime, labels) | N31 | lyrik-videos-dk → `stil-nye.html` del B |
+| **Musikvideo bag muren** (udklip med hvid kant, mur i forgrunden) | N32 | lyrik-videos-dk → `stil-nye.html` del C |
 
 Konklusion: **Piktogram er klart den vigtigste stil** (11 af 34). Den skal kunnes perfekt, med en stor ordbog af motiver. 4 helt nye stile skal læres fra bunden.
 

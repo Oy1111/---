@@ -1,11 +1,11 @@
 ---
 name: lyrik-videos-dk
-description: "Master skill for Danish TikTok lyric edits (9:16, 1080x1920) in the exact look of the user's 34 reference videos: picks the style skill per song or section, plans one literal scene per line, and builds it in canvas code with the reference finish (paper or old-film grain, stop-motion on twos, beat bounce, drop-shake, cut-paper shadows, split black/white text). Adds scene recipes the references use: morph transitions (light->car, moon->ball, man->smoke->cigar), heart-lock -> 3D opening -> door corridor, floppy -> sun -> 3D pop-up Copenhagen canal world (never a flat photo), YouTube-2012 page with pop-ups, projector with real photos, brand products named in the lyric (e.g. Capri-Sun), Danish banknotes and real rapper photos. Use whenever the user asks for 'lyrik videos dk', a lyric video or lyric edit for a Danish song, a new scene like the references, or sends a song, lyrics, cover or reference video."
+description: "ALWAYS use this skill for ANY lyric video, lyric edit, TikTok/Reels edit, fan-edit or music-video-style edit of a song (above all Danish rap), even when the skill is not named and even if the user only sends a song, lyrics, a cover, a rapper's name, a music-video link or a reference video. Master skill for the user's look (37 reference videos, 9:16 1080x1920): picks the style per section (piktogram, papirklip, dugget glas, grime-zine, musikvideo bag muren, noir, Y2K and more), plans one literal scene per line and builds it in canvas code with the reference finish (grain, stop-motion, beat bounce, drop-shake, cut-paper shadows, split text). Sometimes uses real photos from the internet, also of the rapper (user's own, CC, official press/Wikipedia/YouTube thumbnail), cuts them out, animates a realistic knitted balaclava pulled down over the face, puts music-video clips behind a realistic brick wall, builds 3D Copenhagen, YouTube-2012, projector, brands, banknotes. Renders with Playwright or in Remotion Studio."
 ---
 
 # Lyrik videos DK: master-skillet
 
-Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægger scener, henter billeder og bygger videoen med de nye scene-opskrifter. Målet er referencekvalitet: det skal ligne et fotograferet papirklip eller en gammel filmstrimmel, ikke "AI-slop".
+Svar altid på dansk. **Brug dette skill automatisk** ved enhver lyric-video, lyric-edit, TikTok-edit eller fan-edit af en sang, også når brugeren ikke skriver navnet (brugerens ønske 2026-12-16). Det her skill styrer de andre. Det vælger stil, planlægger scener, henter billeder og bygger videoen med de nye scene-opskrifter. Målet er referencekvalitet: det skal ligne et fotograferet papirklip eller en gammel filmstrimmel, ikke "AI-slop".
 
 ## 0. Hvad du skal læse
 
@@ -13,9 +13,12 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
 |---|---|
 | Bevægelse, finish og overgange (ALTID) | skill **stil-overgange** (SKILL.md + `references/finish-referencekvalitet.md`) |
 | Den nye værktøjskasse: morph, delt tekst, gammel film, skygger, røg, 3D-hjerte, døre, YouTube, projektor, brands, sedler | `references/scene-opskrifter.md` |
+| Alle 21 stil-familier (37 referencer): look, tekst, bevægelse, outro, kode | `references/stil-katalog.md` |
 | Billeder fra nettet, rappere, brands, penge, kreditering | `references/billeder-og-brands.md` |
+| **Rapperens foto fra nettet, elefanthue over ansigtet (N31), musikvideo-klip bag muren (N32), Remotion Studio** | `references/rapper-og-musikvideo.md` |
 | Hvilken referencevideo viser hvad | `references/reference-katalog.md` |
-| Kørende kode | `template/piktogram-noir.html` (N21-grammatik) og `template/lyrik-showcase.html` (V3/V4/V5/N10-scener). Begge bruger `template/fin.js` |
+| Kørende kode | `template/piktogram-noir.html` (N21-grammatik), `template/lyrik-showcase.html` (V3/V4/V5/N10-scener), `template/stil-nye.html` (N30 dugget glas, N31 grime-zine, N32 bag muren), `template/rapper-foto.html` + `rapper-foto-scene.js` (rigtigt foto + elefanthue + filmisk mur). Alle bruger `template/fin.js`, fotoscenerne også `template/foto.js` |
+| Remotion Studio | `template/remotion/` (`npm install && npm run dev`). `src/CanvasScene.tsx` viser enhver canvas-scene i Remotion |
 
 ## 1. Arbejdsgang (følg den hver gang)
 
@@ -50,6 +53,9 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
 | 404-nat gradient | N11, N14 | gradient-nat-lyric-stil |
 | Grøn ild | N08 | groen-ild-lyric-stil |
 | Navy streg | V5, N13, N23, N26 | nat-streg-lyric-stil |
+| **Dugget glas** (fingerskrift i dug, rum bag glasset) | N30 | dette skill: `stil-nye.html` del A |
+| **Grime-zine** (halftone-udklip, løsesums-labels, lime) + rapperens foto med elefanthue | N31 | dette skill: `stil-nye.html` del B, `rapper-foto.html` R1 |
+| **Musikvideo bag muren** (udklip bag mur, røde nøgleord) + filmisk nat/realistisk mur | N32 | dette skill: `stil-nye.html` del C, `rapper-foto.html` R2 |
 | Natkørsel / neon-avatar / VHS / graffiti / chat / månegade / én tagning | N25 / N15 / N02 / N09 / N20 / N04 / N12, N18 | de tilsvarende `*-lyric-stil`-skills |
 | Helt ny stil hver gang | – | lyric-video-ultimate (brug finish og opskrifter herfra) |
 | Generel 1-scene-pr-linje-skabelon | – | viral-lyric-edit |
@@ -60,12 +66,22 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
   - Rigtig form, farver og navnetræk, men som animeret papir/vektor med skygge.
   - Det falder ind med drop-shake og drejer i 3D (`cos(th)`-skalering + glans der flytter sig).
   - Brugeren har bedt om rigtige produkter. Se opskriften `pouch()` og brand-noterne i `billeder-og-brands.md`.
-- **Rapper eller sang nævnt** (fx Gilli, Kesi, Tessa, Branco): vis et foto af personen i projektoren, en billedramme eller en "avis".
+- **Rapper eller sang nævnt** (fx Gilli, Kesi, Tessa, Branco, eller sangens egen rapper): brug **nogle gange et rigtigt foto fra nettet**, mindst én scene pr. video, når rapperen er nævnt.
+  - Vis det i projektoren, i en ramme, som zine-udklip med elefanthue (N31) eller som udklip bag muren (N32).
   - Foto i prioriteret rækkefølge:
-    1. et foto brugeren sender;
-    2. et CC-foto fra Openverse eller Wikimedia (`hent_billede.py`), krediteret i `assets/KREDITERING.md`;
-    3. en tegnet silhuet med navnet på et skilt.
-  - Pres-/albumfotos fra nettet må kun bruges, hvis brugeren har rettighederne eller selv sender dem.
+    1. et foto eller klip brugeren sender;
+    2. et CC-foto fra Openverse eller Wikimedia (`hent_billede.py "søgning"`);
+    3. en officiel kilde fundet med de godkendte søgeværktøjer: presseside, Wikipedia-billedet (`hent_billede.py --url`) eller thumbnail fra den officielle musikvideo (`hent_billede.py --youtube`). Krediteres som "ikke fri: kun til brugerens egen fan-edit";
+    4. en tegnet silhuet med navnet på et skilt.
+  - Kreditér altid i `assets/KREDITERING.md`. Scrape aldrig søgemaskiners interne billed-API'er.
+  - Opskrift: `references/rapper-og-musikvideo.md`.
+- **Elefanthue / maske / "huen ned" / anonym:**
+  - rapperens udklip (`ansigt.py`) i `rapper-foto-scene.js`, hvor huen trækkes ned og op med strik, syning, folder, rulle og skygger;
+  - kasket eller hjelm angives som `"over"` i ansigt-JSON'en;
+  - kun sangens egen kunstner, aldrig tilfældige personer.
+- **"Musikvideoen" / klip fra videoen:**
+  - Brugerens klip, eller et link hentet med `yt-dlp --download-sections` når brugeren beder om det.
+  - Klippet køres gennem `udklip_video.py` og bliver en PNG-sekvens med alfa, der står bag muren (N32).
 - **Penge / kroner / "lapper"**: illustrerede danske sedler, der regner ned og stables, med et tal-skilt (`note()`, `bundle()`). Eller et CC-foto af sedler i projektoren.
   - Lav aldrig en 1:1 printbar kopi af en rigtig seddel: altid stiliseret, skæv eller i perspektiv.
 - **København / by / et sted**: byg det ALTID som en **3D-verden**, ikke et indsat foto (brugerens krav).
@@ -125,3 +141,10 @@ Objekter **bouncer på beatet** (`FIN.bounce`: squash/stretch 2–4 %). Alt, der
   - Octen image_search: kræver betaling (403).
   - MCP-registret har **Parallel Search** (uden login, med image search). Det kan tilføjes, hvis Openverse ikke rækker.
 - Playwright/Chromium er forinstalleret. Brug aldrig `playwright install`.
+- **Foto og klip:**
+  - `pip install "opencv-python-headless<5" "rembg[cpu]" yt-dlp`. OpenCV 5 mangler CascadeClassifier, derfor <5. rembg henter u2net-modellerne fra GitHub første gang.
+  - `ansigt.py` finder ansigt, øjne, mund og hage og laver udklip.
+  - `udklip_video.py` laver klip om til en PNG-sekvens med alfa.
+- **Remotion** (`template/remotion/`, Remotion 4.0.545):
+  - `npm run dev` åbner Studio, `npm run render` laver mp4.
+  - `remotion.config.ts` bruger containerens headless Chrome, hvis den findes.
