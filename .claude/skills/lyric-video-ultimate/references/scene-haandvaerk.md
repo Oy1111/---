@@ -50,6 +50,9 @@ Brugerens referencer (skærmoptagelse af TikTok-edits: Gilli "Knokler hårdt", B
 - Lyd: `scripts/loop_audio.py` (helt antal takter + bagt crossfade). Videoens TOTAL = lydens længde.
 - Tjek: stills ved `0` og `TOTAL − 1/FPS` ved siden af hinanden, og afspil overgangen (`ffmpeg -stream_loop 1`).
 
+## Note (ALTID)
+TikTok-tekst-note som i brugerens referencer: hvid afrundet label (radius ~16), sort fed TikTok Sans ~44 px, centreret ved y≈0,69 H, 1–2 linjer, ingen animation ud over et hurtigt fade. Tonen er en hook til kommentarfeltet ("POV: …", "<kunstner>s mest undervurderede sang?", "Tag en der …"). Sproget følger sangen (engelsk sang → engelsk note). Den står hele videoen indtil outroen og må ikke ligge oven i titlen/outro-rækkerne. Placér scenernes vigtigste detalje (ansigt, hænder, ordhændelse) uden for y≈1290–1370.
+
 ## Kontrol (efter hver scene)
 `node scripts/render.mjs stills side.html stills/<scene> <start+0.2> <midt> <slut-0.2>` → se dem → find det svageste og forbedr det. Spørg: "Har denne scene sit eget lille wow?" Hvis ikke: tilføj en detalje, en lysændring eller en bedre ordhændelse.
 

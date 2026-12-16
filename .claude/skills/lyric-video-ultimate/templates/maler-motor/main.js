@@ -48,6 +48,25 @@ function composeBase(t) {
   } else { c.drawImage(tmpA, 0, 0); }
 }
 
+// ---------- NOTE: TikTok-tekst-note (som brugerens referencer), på sangens sprog ----------
+// Hvid label med sort fed tekst midt på skærmen (y≈0,69 H). Står fra start til outroen, så den også er der, når loopet starter forfra.
+const NOTE = { text: 'POV: you went from friends to lovers', t0: 0, t1: TOTAL - 4.5, // skift tekst pr. sang
+  y: 1330, maxW: 820, px: 44 };
+function drawNote(c, t) {
+  if (!NOTE.text || t < NOTE.t0 || t >= NOTE.t1) return;
+  const a = 1 - after(t, NOTE.t1 - .15, .15);
+  c.save(); c.font = `700 ${NOTE.px}px TTS`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  const words = NOTE.text.split(' '), lines = []; let cur = '';
+  for (const w of words) { const tr = cur ? cur + ' ' + w : w; if (c.measureText(tr).width > NOTE.maxW && cur) { lines.push(cur); cur = w; } else cur = tr; }
+  if (cur) lines.push(cur);
+  const lh = NOTE.px * 1.22, padX = 22, padY = 12, w = Math.max(...lines.map(l => c.measureText(l).width)) + padX * 2, h = lines.length * lh + padY * 2;
+  const x = W / 2 - w / 2, y = NOTE.y - h / 2, r = 16;
+  c.globalAlpha = a; c.fillStyle = '#ffffff';
+  c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); c.fill();
+  c.fillStyle = '#111111'; lines.forEach((l, i) => c.fillText(l, W / 2, y + padY + lh * (i + .5) + 2));
+  c.restore();
+}
+
 let LAST_SEED = -1;
 function renderAt(t) {
   const f = Math.round(t * FPS), i = sceneIndexAt(t), s = SC[i];
@@ -74,13 +93,15 @@ function renderAt(t) {
   ctx.fillStyle = tz; ctx.fillRect(0, 80, W, 740);
   if (typeof drawOutro === 'function') drawOutro(ctx, t);
   drawLyrics(ctx, t);
+  drawNote(ctx, t);
   // LOOP: ingen ind-/udtoning – sidste frame glider direkte over i første (S14 ender i S0's åbningsbillede)
 }
 
 (async () => {
   const fonts = [new FontFace('CG', 'url(fonts/cormorant-garamond-latin-600-normal.woff2)', { weight: '600' }),
     new FontFace('CGI', 'url(fonts/cormorant-garamond-latin-700-italic.woff2)', { weight: '700', style: 'italic' }),
-    new FontFace('Anton', 'url(fonts/anton-latin-400-normal.woff2)')];
+    new FontFace('Anton', 'url(fonts/anton-latin-400-normal.woff2)'),
+    new FontFace('TTS', 'url(fonts/tiktok-sans-latin-700-normal.woff2)', { weight: '700' })];
   for (const f of fonts) { await f.load(); document.fonts.add(f); }
   await Promise.all(Object.entries(ASSETS).map(([k, v]) => loadImg(k, v)));
   buildCanvasTex(); buildVignette();

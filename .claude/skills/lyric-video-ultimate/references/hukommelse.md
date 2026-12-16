@@ -7,6 +7,7 @@ Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen 
 - Vil have, at du bare kører hele vejen (storyboard → scener → render → levering) uden at spørge om godkendelse undervejs.
 - Skriver ofte via diktering/hurtigt: "Continental", "Co", "Continue" = **fortsæt**. Afbryder du en lang kommando, så tjek om den stadig kører, før du starter den igen.
 - Vil have, at hukommelsen opdateres og skillet bliver bedre efter HVER video (regel fra 2026-12-09).
+- **Altid en NOTE** (2026-12-16, vist med samme skærmoptagelse): en TikTok-agtig hvid label med sort fed tekst midt på skærmen, fx "POV: …" eller "<kunstner>s mest undervurderede sang?". Referencerne er danske; til engelske sange skrives noten på engelsk. Se SKILL.md §7 → NOTE.
 - **Videoerne skal ALTID loope** (2026-12-16, vist med skærmoptagelse af TikTok-edits): sidste billede = første billede med outroen ovenpå, ingen fade til sort, lyd der looper på slaget. Se scene-haandvaerk.md → Loop.
 - Beder om en længde (fx "55 sec"). Kan sangteksten ikke rummes + outro, så sig tydeligt hvorfor videoen bliver længere, og tilbyd en præcis-længde-version.
 
