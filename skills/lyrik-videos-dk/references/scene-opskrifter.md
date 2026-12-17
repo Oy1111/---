@@ -463,3 +463,36 @@ Brug det til en glad pop/hverdags-sang med et cover eller et musikvideo-link, hv
 - **Loop-wipe:** et nyt papirark med åbningsbilledet (`opening(t, t−TOTAL)`) glider op med revet kant og skygge; målt forskel første/sidste frame ~3/255.
 - **Hurtige rettelser efter fuld render:** `render.mjs` springer eksisterende frames over → slet kun de berørte frames i `ud.mp4_frames` og kør igen (390 frames på 48 s).
 - **Lyd:** kun sangen, ingen SFX. Limiter 0,82 → −12,4 LUFS, peak −1,6 dBFS.
+
+## T. Revet sort-hvid foto-collage fra thumbnailen (winwin, Noah Carter, 2026-12-17)
+
+Kørende eksempel: `traening/winwin/` (`winwin.html`, `winwin-scene.js`, `winwin-tekst.js`, `PLAN.md`, Remotion i `remotion/`).
+Brug det, når musikvideoens thumbnail eller coveret er et sort-hvidt foto af kunstneren klippet i strimler, og sangen er hurtig rap.
+
+- **Udsnit midt i omkvædet:** 160 BPM giver takter på 1,5 s (halftime-følelse 80). 36 takter = 1620 frames = 54,0 s.
+  - Start ved omkvædets takt 5 ("Fra jeg åbner min' øjn'"), kør vers 1 og et helt omkvæd, og slut ved omkvædets takt 8.
+  - Sømmen går fra takt 8 → takt 5. Tjek med chroma pr. takt, at takt 1 og 5 har samme akkord (her 0,99). Så er det ét sammenhængende uddrag uden interne spring.
+  - Vokal-rampe over i `no_vocals.wav` i de yderste ~0,05–0,15 s, så "okay" og halen af forrige ord ikke hakker i loopet.
+- **Fotostrimler fra thumbnailen:** beskær øjet og munden til to brede strimler (1080 bred), og lysn munden med gamma ~0,6, ellers er den sort i 9:16.
+  - Indlejr dem som data-URL'er (`assets/winwin-foto.js`), så canvas ikke bliver "tainted".
+  - `strip(x,y,w,h,seed,fill)`: revet rektangel (takket top/bund) med en hvid fiberkant (samme form lidt større med en anden seed) og indholdet klippet til den indre kant.
+  - Øjet åbnes: et sort papirlåg med en malet lukket øjenlinje rives af i to ryk ("åbner" → "øjn'").
+  - Træt: låget glider ned over øjet på hvert "træt". Gab: mundstrimlen klippes langs læbernes linje, og de to halvdele trækkes fra hinanden.
+- **Papirklip på sort:** grå halftone-toner (`HTW/HTL/HT/HTD/HTK`), sorte skygger (`rgba(0,0,0,.62)`), og ÉN rød accent (`REDP` = halftone med tint `[106,-64,-74]`).
+  - Brug rød til WIN-WIN, studenterhuens bånd, Dannebrog, boksehandskerne og lynet.
+  - Løsesums-labels: `label(txt,x,y,size,bg,fg,rot,seed,font)`. Gummistempler med slidt blæk: `stamp(...)`.
+  - Tekst-stilen `T` lægger ordet på en revet papirlap. Tekst-laget deles stadig med `FIN.lumMask` (lys tekst på sort, mørk på papir).
+- **Overgange:**
+  - Revne strimler: fire vandrette strimler med takkede kanter (`EDG`) glider ind fra skiftevis venstre og højre med 1,5 frames forskydning, kastet skygge og hvid kant (`stripCompose`). Det er thumbnailens strimmel-look som overgang.
+  - Blandes med lodret push (`FIN.smear`) og hårde klip på slam-ord.
+  - Loop-wipen er de samme strimler med åbningsbilledet (`opening(t,t−TOTAL)`). Når alle strimler er på plads, tegnes billedet direkte, så der ikke står sømme.
+- **Bogstavelige scener for slang/ordspil:**
+  - "indstilling win-win" = en drejeknap med AF / LOSE / WIN / WIN-WIN.
+  - "Ung 22-00'er" = postnummeret 2200 KØBENHAVN N som skilt med løsesums-tal.
+  - "Stilet, det' fra gulv op" = figuren scannes fra gulvet og op.
+  - "student … hatten passer" = studenterhue der kastes og lander.
+  - "Noahs ark, fucking art" = arken med dyr i par i en kunstramme.
+  - "Orale … mexicaner" = fantasi-pas med stempler. Ingen stereotype figurer.
+  - "holder hovedet i min' handsker" = røde boksehandsker i garde.
+- **Finish:** `FIN.film(…,{dark:true})` (flimmer + ridser) + `FIN.dust(…,true)` + grain + `FIN.weave` giver thumbnailens filmkorn.
+- **Lyd:** kun sangen, ingen SFX. Limiter 0,82 → −10,7 LUFS, peak −1,2 dBFS. Målt forskel mellem første og sidste frame: ~3/255 (kun korn).

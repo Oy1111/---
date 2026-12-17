@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- WINWIN (Noah Carter): tynd indpakning om winwin-scene.js (samme scene som Remotion-kompositionen "Winwin" i remotion/).
+     54,0 s loop (36 takter, 160 BPM), sort-hvid collage af revne fotostrimler + papirklip på sort, rød accent. Ordtider i winwin-tekst.js. Plan: PLAN.md.
+     Kontrakt: #c, renderAt(t), TOTAL, window.ready, ?scale=  (render med render.mjs) -->
+<style>html,body{margin:0;background:#000}canvas{width:540px;height:960px;display:block}</style></head>
+<body><canvas id="c"></canvas><script src="fin.js"></script><script src="winwin-tekst.js"></script><script src="assets/winwin-foto.js"></script><script src="winwin-scene.js"></script><script>
+const SC=+(new URLSearchParams(location.search).get('scale')||1);
+const scene=WinScene(document.getElementById('c'),{scale:SC});
+window.renderAt=scene.renderAt;window.TOTAL=scene.TOTAL;scene.ready.then(()=>{window.ready=true}).catch(e=>{window.loadError=String(e)});
+</script></body></html>
