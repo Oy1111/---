@@ -434,3 +434,32 @@ Brug det til en hård/flex-rap-sang uden cover og uden musikvideo-link, især n�
   - Åbningsbilledet tegnes med NEGATIV tid (`opening(t, t−TOTAL)`), så alt, der bevæger sig (bilen på kajen, blink, spejlinger), fortsætter rent hen over sømmen.
   - Målt forskel mellem første og sidste frame: ~3/255.
 - **Lyd:** kun sangen, ingen SFX. Limiter 0,82 → −10,1 LUFS, peak −1,5 dBFS.
+
+## S. Piktogram med coverets accentfarve + medarbejderkort med coverets foto (Hjem fra fabrikken, Andreas Odbjerg, 2026-12-17)
+
+Kørende eksempel: `traening/hjem/` (`hjem.html`, `hjem-scene.js`, `hjem-tekst.js`, `PLAN.md`, Remotion i `remotion/`).
+Brug det til en glad pop/hverdags-sang med et cover eller et musikvideo-link, hvor teksten fortæller en lille historie fra A til B.
+
+- **Udsnit der springer gentagne linjer over:**
+  - Vers 1 lå ikke på takt-grænser, og vokalen startede 0,32 s inde. Derfor tre segmenter, klippet på 4. slag (6,70 → 14,70 og 22,70 → 26,70), så takt-fasen holder.
+  - Tjek først at akkorderne gentager sig: chroma pr. takt (numpy-FFT) viste 4-takts-periode i første halvdel af verset og 2-takts-periode i anden halvdel → begge spring er rene.
+  - 25 ms equal-power-krydsfade ved springene. Rester af næste linje fjernes med en cosinus-rampe over i `no_vocals.wav`.
+  - 27 takter ved 120 BPM = 1620 frames = 54,0 s. Slut på 3. slag looper til start på 3. slag.
+  - Ordtider: MMS-FA af brugerens tekst (whisper lagde hele vers 1 i ét segment). Filtrér linjer, så kun dem med t0 STRENGT inde i et segment kommer med (ellers dukker de sprungne linjer op).
+- **Stil:** V1/N24-piktogram på creme papir (`piktogram-pro.html`-grammatik), sort blæk + ÉN accent hentet fra coveret (koboltblå overalls: `#2c59c9`, mørk `#1d3c90`, lys `#86a3e6`, halftone-mønster i samme blå).
+  - Stop-motion på 2'ere, push-overgange med `FIN.smear`, papirklip-skygger (`FIN.cut`) og håndklippede kanter (`FIN.rp`).
+  - Arbejderen (`workerF` forfra, `workerS` fra siden med gang-fase) bouncer på beatet med `FIN.bounce(TNOW−B0, BEAT, .022)`.
+- **Én bogstavelig scene pr. linje:**
+  - "et minut tilbag'" = stort fabriksur i nærbillede, der zoomer ud til et stempelur (kort stemples på "ur").
+  - "pakker mine ting" = omklædningsskab, ting flyver i tasken. "si'r farvel" = fabriksport med vinken og skorstene.
+  - "dig som jeg skal hjem til" = rutekort, der tegnes ruten til et hus med hjerte; match-cut-zoom ind i mobilens skærm.
+  - "skriver til dig" = chatbobler med tegnede hjerter (aldrig emoji). "supersonisk fart" = flyvende arbejder med gennemsigtig lydmur-kegle (alpha ~.6, ellers ligner den et skjold) og ringe.
+  - "gennem byen" = 3D-by med perspektiv-projektion `P(x,y,z)`, bygninger der bouncer på "byen". "smilet" = ringe der breder sig.
+  - "mangler du noget" = butik/indkøb. "dyrt eller tungt" = tung kasse løftes. "venter på mig" = hjem med dør, kvinde og tre hjerter på "mig, mig, mig".
+- **Delt tekst (N21) i lyse scener:** teksten tegnes to gange med to paletter; `FIN.lumMask(canvas, 88, 132)` klipper den ene til mørke og den anden til lyse områder, så ordene kan stå over mørke bygninger uden at forsvinde.
+- **Titel = medarbejderkort:** coverets/thumbnailens foto af kunstneren beskåret som ID-foto på et kort i en snor (pendul-sving), med "FABRIKKEN" (generisk, intet firmanavn), kunstnernavn, sangtitel og stregkode. Outro-rækkerne kommer ved siden af.
+  - Foto fra den officielle musikvideo-thumbnail (`hent_billede.py --youtube <id>`), krediteret "ikke fri: kun til brugerens egen fan-edit".
+  - Indlejr fotoet som data-URL (`assets/andreas-foto.js`), ellers bliver canvas "tainted" i `scan.mjs`.
+- **Loop-wipe:** et nyt papirark med åbningsbilledet (`opening(t, t−TOTAL)`) glider op med revet kant og skygge; målt forskel første/sidste frame ~3/255.
+- **Hurtige rettelser efter fuld render:** `render.mjs` springer eksisterende frames over → slet kun de berørte frames i `ud.mp4_frames` og kør igen (390 frames på 48 s).
+- **Lyd:** kun sangen, ingen SFX. Limiter 0,82 → −12,4 LUFS, peak −1,6 dBFS.
