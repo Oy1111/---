@@ -659,3 +659,64 @@ i `remotion/`). Brug det til hård gade-/drill-tekst uden cover, hvor teksten ha
   Når pre-hooket er A B A B', er sømmen B' → A musikalsk ren.
 - **Outro og loop:** outro-kort (♥ LIKE · ⊕ FØLG · 💬 SKRIV + rød pille) over brættet, ud ved 56,12 s. Derefter blander kameraet
   tilbage til åbnings-posen, og åbningens rekvisitter (skakuret "S1 | BIN LADEN") toner ind, så sidste frame = første frame.
+
+## X. Forruden: førersædet om natten, dug, frost, viskere og fingerskrift (Bin Laden, S1, 2026-12-17)
+
+Kørende eksempel: `traening/s1-binladen-forruden/` (`forruden.html`, `forrude-scene.js`, `PLAN.md`, Remotion "S1BinLadenForruden"
+i `remotion/`). Samme uddrag, lyd og ordtider som §W, men en helt anden stil. Brug den til gade-/drill-tekst om biler, fart,
+"på farten", opkald, politi og byen, eller når brugeren beder om en anden stil til en sang, der allerede er lavet.
+
+- **Konceptet:** hele sangen ses fra førersædet gennem forruden. Udenfor kører vi på en motorvej om natten. Selve ruden er
+  scenen: den **dugger** (fingerskrift + dryp), **fryser** (frostbregner gror ind fra kanten) og **fejes af viskerne**. Ting
+  klasker på ruden udefra, og telefonen i holderen, instrumentbrættet, bakspejlet, solskærmen og selen gør resten.
+
+  | Tekst | Bil / rude |
+  |---|---|
+  | "frozen … finere" | frost gror ind fra kanten, viskeren fejer en bue ren, displayet viser −3° og snefnug |
+  | "fik et opkald / veninder" | telefonen ringer "UKENDT" → gruppechat "Veninder" med hjerter, farvet skær på ruden |
+  | "svinger forbi dig" | S-sving (rat, panorering og vejkurve), vi svinger forbi en bil i højre bane |
+  | "strapped / nina" | **selen glider ind og klikker** (rødt sele-ikon blinker før), "NINA" skrives i duggen |
+  | "vælter dem begge" | to p-bøder klasker på ruden, viskeren fejer dem af på "begge" |
+  | "luk kæften / retten" | opkaldet lægges på, blåt vejskilt "↑ RETTEN" kører over os på "retten" |
+  | "last man standing / mirakel" | lygterne slukker fra de nærmeste og udad, den sidste står tilbage, månen + lysstråler |
+  | "siden jeg var 13" | "13" skrives og ringes ind i duggen, displayet viser TRIP 13 |
+  | "snak på mit navn" | gruppechat "Byen": "S1?", "hørt om S1?", "S1!!" |
+  | "V12-motor / på farten" | ca. 250 km/t, omdrejninger i rødt, "V12 SPORT", fartstriber, rød lyslist, rysten |
+  | "tar' den" | lygter i bakspejlet, vi overhaler |
+  | "lonely" | "1" i duggen, kortet: "Ingen i nærheden" |
+  | "en halv mil' fra en burner" | GPS "½ MIL – Burner Allé" + gammel klaptelefon på instrumentbrættet lyser |
+  | "murda" | bremselys flammer op langt fremme |
+  | "mest kendt / udeby's" | fem stjerner på telefonen, byskilt "BYEN" med rød streg (byzone slut) |
+  | "intet i gang / uden Mysh" | bil med havariblink i nødsporet, kontaktkort "MYSH" |
+  | "polis / aviser / beviser" | politibil med blåt lys i **modsat** retning + blåt i bakspejlet, avis klasker på ruden, viskeren fejer den væk, solskærmen vippes ned med et generisk førerbevis stemplet "INTET" |
+  | "DMs / Selina" | DM-bobler flyder ud på ruden og fejes væk, hjerte + "SELINA" i duggen |
+- **Udsigten:** pinhole-projektion `P(X,Y,z)`: horisont 770, f 900, kamerahøjde 1,25, panorering `PAN` og kurve
+  `CURV·z²·0,0012`. Vejen er strimler langs z-listen `ZS` (420 → 1,4), stiplet midterlinje hver 6 m, autoværn i midten.
+  Lygter hver 30 m på begge sider med glød, lyskegle og spejlstribe. Biler: modkørende er kun forlygter (z 170 → 1,4 på
+  3,4 s), forankørende har karosseri + baglygter + spejling (`brake` = bremselys, `haz` = havariblink). Skilte og biler sorteres
+  efter dybde sammen med lygterne. By-silhuetten er to canvas (mørke huse + vinduer), og vinduerne slukker sammen med lygterne.
+- **Fart og loop:** `vAt(t)` (24, 12 i mørket, 70 ved V12, 36 ved overhalingen) integreres til `SD`, og strækningen skaleres
+  (`SK`), så den ender på et helt antal lygte-afstande. Rat, `PAN` og `CURV` er 0 i begge ender, og ingen biler eller skilte er
+  i nærheden af sømmen. Kortet på telefonen forskydes med `s·70/30 mod 70`, så det også looper.
+- **Viskerne:** to arme med pivot under instrumentbrættet, vinkel A0 = π+0,03 → A1 = 1,8π og tilbage (0,44 s ud, 0,45 s
+  tilbage). `passT(x,y,w0)` regner baglæns fra vinkel til tid, så hver regndråbe, bøde, avis og frost-pixel ved, hvornår viskeren
+  rammer den. Dråber kommer igen efter en tilfældig forsinkelse (0,35–3,75 s). Frosten fejes med en ringsektor (destination-out)
+  op til den aktuelle viskervinkel.
+- **Frost:** 170 bregner gror fra kanterne ind, tegnet én gang i 6 lag efter afstand til kanten (`edgeDist`). Lagene tones ind
+  efter hinanden, så frosten gror indad. Smelter 0,6–3,2 s efter viskeren.
+- **Dug indefra (N30-opskriften i stort):** dug-tæthed `FD` i halv opløsning (cyklus: dannes på 0,45 s, tørrer nedefra og op på
+  0,75 s med bølget front, + kant-dug og en svag grund-dis hele tiden). Duggen er en sløret, lysnet kopi af billedet (216×384,
+  blur, 'screen' med blågrå) + perle-tekstur, maskeret med `FD`. Fingerskriften (enkeltstregs-glyffer `fw` fra `stil-nye.html`)
+  og hjerte/ring tegnes med destination-out, så den skarpe udsigt ses gennem stregerne. Dryp gror ned fra bogstavernes bund.
+  Placér fingerskrift højt (y 500–900), så den tørrende front når den sidst. Lad ikke en dug-cyklus dække en vigtig ting udenfor
+  (overhaling, bøder): ryk cyklussen, ikke tingen.
+- **Kabinen** er tegnet én gang til en canvas (`mkInt`): loft med tekstur og kuppellys, solskærm, keramisk prikkekant langs
+  ruden, A-stolper, instrumentbræt med hætte, ure med skalaer. Levende ovenpå: visere, midter-display (snefnug/SELE/13/V12/fart),
+  bakspejl (lygter bagfra, blåt lys), højre solskærm (vipper ned), telefon (skala 1,16), klaptelefon, rat (drejer med `steer`,
+  smal markering med `lineCap='butt'`), sele og ambient-lyslist (is-blå, rød ved V12, blå ved politi).
+- **Tekst:** samme Anton-auto-layout som §W, men zonen er loftet: y 58–396, maks. bredde 960.
+- **Sikkerhed:** våben, stoffer og terror-billeder tegnes ALDRIG. "Strapped" = selen, "nina" = et navn i duggen. Navne står kun
+  som tekst. Rapperen kobles ikke med kriminalitet: politiet kører forbi i modsat retning, og kørekortet stemples "INTET".
+  Generiske skilte, avis og førerbevis (ingen rigtig by, intet rigtigt medie, ingen rigtig person). Ingen bilmærker.
+- **Outro og loop:** outro-kort over instrumentbrættet, ud ved 56,12 s. Så dugger ruden til igen, og titlen "S1 / BIN LADEN"
+  skrives med fingeren i samme position som i frame 0 (S1 på 0,22 s, BIN LADEN på 0,45 s), så sidste frame = første frame.
