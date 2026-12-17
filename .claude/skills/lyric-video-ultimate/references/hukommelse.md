@@ -16,6 +16,7 @@ Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen 
 - 2026-12: D1ma - Vågn op · Papirteatret (Remotion, papirklip, 13 scener, 58,6 s). Projekt: `projects/d1ma-vaagn-op/`.
 - 2026-12: NorthSideBenji - Left Hollywood · Den levende seddel (canvas graverings-motor, pengeseddel/intaglio, 17 scener, 57,4 s = 21 takter, looper: finalen lander i åbningens hele seddel; brugeren bad om 55 s, men verset fra "I'll use you as a focal point" til "But for now" fylder alene 54,7 s, så det blev 21 takter – sig det og tilbyd 55 s-version). Projekt: `benji-left-hollywood/` i repoet.
 - 2026-12: King Von - Don't Want to Be Me · Natkridt (canvas kridt-motor, fortovskridt på våd asfalt, én karré + 18 stationer, 55,08 s = 28 takter, looper: kameraet kører én gang rundt om karréen og lander i åbningens kridt-portræt). Brugeren bad om 55 s: hook 2 + hele verset til "bad news, huh?" = 28 takter = 55,08 s. Projekt: `kingvon-dont-want-to-be-me/` i repoet.
+- 2026-12: Pop Smoke - Got It On Me · Rosevinduet (canvas glas-motor, blyindfattet farveglas, 2 lancetter med 25 medaljoner + rosevindue, 53,925 s = 20 takter = hook 1 + vers 1, looper: kameraet stiger én periode op ad vinduet til næste rose, og hook 2 starter lige efter med samme lyd). Brugeren bad om 55 s; 53,9 s er det naturlige loop – tilbød 55 s-version. Projekt: `popsmoke-got-it-on-me/` i repoet.
 - 2026-12: Dave & Tems - Raindance · Det gyldne regnmaleri (canvas maler-motor, olie-impasto, 15 scener, 55,8 s = 33 takter, looper: finalen ender i åbningens cover-himmel; vers 1 + Tems' pre-hook, outro oven på de sidste to linjer). Projekt: `dave-raindance/` i repoet.
 
 ## Det virker (genbrug)
@@ -28,6 +29,10 @@ Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen 
 - En hel video som ÉT objekt (fantasi-pengeseddel) + "plader" (vignetter i samme design-system) gav en stærk rød tråd. Dobbeltbetydninger: trap → musefælde med en 1-seddel som agn, tank → pansret pengebil, Frank's → FRANCS-seddel stemplet NO, nothin' → tom plade med 0-vandmærke, fake → UV-test ("REAL ONE" lyser).
 - **Kridt-stile / én verden med kamera-rejse:** `templates/kridt-motor/` (procedural asfalt med højdekort → kridt-pass pr. pixel, så kridtet sætter sig på stenene; lampekegler, vådt skær, regn; stationer langs en rute rundt om en karré; boble-bogstav-nøgleord). Rigtige ting (mønt, sko, avis, revne) oven på kridtet giver kontrast og "wow".
 - Rapperen som gadekunst-kridt bagfra (coverets pose) virker respektfuldt og kræver intet ansigt.
+- **Glas-stile / periodisk verden:** `templates/glas-motor/` (flade farveformer → pixel-pass med bly, Voronoi-snit, glastekstur, baglys, frost, grisaille). En verden, der er periodisk i rum OG tid (kopi n ved y − n·PERIOD med tiden t − n·TOTAL), giver et loop helt automatisk – slut-hændelser skrives som negativ tid i næste kopi.
+- Bevægelses-uskarphed langs kameraets skærm-hastighed + skarp tekst ovenpå gør hurtige pisk-pans (70–146 px/frame) behagelige og læselige.
+- Uncial Antiqua som glasbogstaver er læselig; ord står svagt (.48 lys) før de synges og tændes på ordet.
+- Rapperen som stiliseret mindefigur i glas (bedende, lukkede øjne, stjernekrone) kræver intet foto og er respektfuld.
 - `scripts/loop_check.py side.html`: renderer frame 0 og TOTAL−1/FPS og viser forskellen i bånd. Kør det før hver endelig render.
 - Slå ord op pr. linje (`at(linje, ord)`) – aldrig "n-te forekomst" i hele sangen.
 - Kontaktark af ALLE scener (2–3 stills pr. scene) før endelig render fanger de fleste fejl.
@@ -58,4 +63,8 @@ Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen 
 - Stationer langs en rute overlappede, fordi afstanden (~440) var mindre end tegningens højde (~900) → to baner skiftevis + større karré.
 - En sen station tæt på startpunktet blev tegnet færdig og sås i slutbilledet, men ikke i startbilledet → loop-hop. Fang det med `loop_check.py`.
 - `render.mjs stills … --scale 0.5` tolkede 0.5 som et ekstra tidspunkt → rettet (værdien efter et --flag springes over).
+- Commons/Wikipedia-API gav 429 og Octen 403 igen → stilisér kunstneren uden foto (glasfigur, silhuet, bagfra), når der ikke er et foto.
+- Grenze Gotisch/fraktur i versaler var ulæselig som sangtekst → kun til titler/inskriptioner; sangtekst i Uncial Antiqua eller en tydelig serif.
+- `destination-in`-maske pr. verdens-kopi slettede de andre kopier → én samlet maske-sti for alle kopier.
+- Bevægelses-uskarphed regnede hastigheden med `camAt(t − 1/120)` ved t = 0, men `camAt` brugte `pmod(t)` uden at forskyde y → hastighed = én PERIOD og spøgelses-kopier i frame 0. Periodiske kamera-funktioner skal give næste/forrige kopi uden for [0, TOTAL). `loop_check.py` fangede det (diff 9,8 i stedet for 2,4).
 - Glimt/flimmer med `sin(t*7.3)` er ikke periodisk i TOTAL → brug `sin(2π·k·t/TOTAL)` til alt, der kan ses ved loop-punktet.
