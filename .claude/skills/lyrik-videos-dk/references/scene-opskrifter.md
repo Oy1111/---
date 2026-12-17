@@ -386,3 +386,51 @@ Brug det, når der hverken er cover eller musikvideo, sangen er glad/sommerlig, 
   - Længden er 96 beats (24 takter) = 1646 frames ved 105 BPM. Udsnittet starter 0,44 s før en downbeat og slutter i breaket før vers 2, så slut → start lyder som et drop.
   - Titel og outro flyver ud på `OUTX = BT(94)`.
   - Derefter glider åbningsbilledet `hills(0,0,0)` ned som et papirark (`WIPE0..WIPE1`, 0,4 s), og scene-zoomen lerper til 1. Sidste frame = første frame (gns. pixel-forskel ~5/255, kun korn og bob).
+
+## R. Glat 404-nat-gradient med gade-slang vist bogstaveligt (Præsident, Carmon, 2026-12-17)
+
+Kørende eksempel: `traening/praesident/` (`praesident.html`, `praesident-scene.js`, `praesident-tekst.js`, `PLAN.md`, Remotion i `remotion/`).
+Brug det til en hård/flex-rap-sang uden cover og uden musikvideo-link, især når teksten har trap-slang, der ALDRIG må tegnes som stoffer eller våben.
+
+- **Whisper missede et helt vers** (vokal-RMS viste tæt vokal, men whisper gav en hallucineret sætning).
+  - Løsning: brugerens tekst går direkte i `align.py` (MMS-FA på vokal-stemmen).
+  - Vinduerne klippes ved vokalens pauser, som findes på RMS-kortet med 50 ms opløsning (`' .:-=+*#%@'`).
+  - Hvis en linje bliver presset sammen (lav score, og vokalen fortsætter efter den), deles vinduet ved næste pause, og alignet køres igen.
+- **Udsnit og loop-søm:**
+  - 33 takter ved 145 BPM = 132 beats = 1639 frames, og video-tid 0 ligger på en downbeat.
+  - Slutningen er sangens eget break før vers 2, og den springer til intro-beatet før vers 1, så det lyder som break → nyt vers.
+  - Vers 2's optakt (de første ord før takten) fjernes ved at krydsfade de sidste 0,7 s over i `no_vocals.wav`.
+- **Stil (gradient-nat-lyric-stil, alt på 1'ere):**
+  - Navy-gradienter, måne med glød og lyskegle, stjerner der blinker, bokeh og regn.
+  - `drawCity()`: to lag skyline med varme vinduer + et kobbergrønt spir og en kuppel (= København uden at kopiere en bygning).
+  - `water()` laver spejlinger i havnen.
+  - Rim-light-silhuetter med `rimFill(path,…)`: `hoodBack` (hætte bagfra), `suitPath` (jakkesæt + solbriller), danser og `runner`.
+  - `crowd()` tegner hele publikum som én sti, så skyggen kun regnes én gang.
+- **Tekst:**
+  - Marmor-Anton (MARBLE-mønster) med stor blød skygge. Accent-ord i kursiv Playfair `#ff5b6e` med ekstra glød.
+  - Ordene fader og skalerer ind (1,24 → 1) på 1'ere.
+  - Kursive ord får +12 % luft, ellers hælder de ind i næste ord.
+  - Ingen ord-pop på toere i denne stil.
+- **Kamera:** dolly-in 1,2 %/s, et let skub ved hvert klip og bob på beatet.
+  - Bob-amplituden er 0 i frame 0 og i loop-slutningen.
+  - Rystelse på nøgleord.
+  - `rgbSplit()`: rød- og blå-kanal forskudt i 6–7 frames på de store slag.
+  - Blitz på "præsident", "skejs", "litty" og "intenst".
+- **Slang → bogstaveligt billede (aldrig stoffer/våben):**
+  - "varerene … for days" = VARER-flyttekasser + kalender der river dage af → ∞.
+  - "de trapper" = TRAPPER (dansk ordspil): figurer løber op ad en trappe til et pengeskab. I omkvædet er trend-grafen selv en trappe.
+  - "keys … piano" = en nøglering, der falder ned på et klaver.
+  - "første firma, det var bando" = et tilnagglet hus med DIREKTØR-skilt og neon "Firma nr. 1".
+  - "dør sparket op" = opgangsdør med støvlespor og blåt blink i vinduet (ingen betjente, ingen våben).
+  - "umuligt at fange ham" = overvågningskamera, der kun fanger en sløret streg → "INGEN MATCH".
+  - "star som the ceiling" = fiber-stjerner i bilens loft + panorama-tag.
+- **Præsident-motivet:**
+  - Generisk sort sedan uden logo (`car()`) med små fantasiflag (rød med hvid stjerne).
+  - Rød løber, gyldent segl (`seal()`), søjlefacade, paparazzi-blitz.
+  - Talerstol i finalen og kortege over en hængebro.
+  - Figuren der stiger ud er et anonymt jakkesæt, aldrig kunstneren.
+- **Overgang:** baglygte-bjælken (rød lys-stribe) glider over billedet ved omkvædet og igen i loop-wipen.
+- **Loop-wipe:**
+  - Åbningsbilledet tegnes med NEGATIV tid (`opening(t, t−TOTAL)`), så alt, der bevæger sig (bilen på kajen, blink, spejlinger), fortsætter rent hen over sømmen.
+  - Målt forskel mellem første og sidste frame: ~3/255.
+- **Lyd:** kun sangen, ingen SFX. Limiter 0,82 → −10,1 LUFS, peak −1,5 dBFS.
