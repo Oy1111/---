@@ -15,7 +15,19 @@ for r in json.load(open(mj)):
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, A, B, autojunk=False).get_opcodes():
         if op == 'equal' or (op == 'replace' and i2 - i1 == j2 - j1):
             for k in range(i2 - i1): allt[i1 + k].append(W[j1 + k][1])
-med = [st.median(ts) if ts else None for ts in allt]
+def cmed(ts, w=0.6):
+    # gentagne hooks: kørsler kan matche et ord til den forrige gentagelse -> tag medianen af den STØRSTE klynge (vindue w s)
+    if not ts: return None
+    s = sorted(ts); best = (0, 0, 0)
+    for i in range(len(s)):
+        j = i
+        while j + 1 < len(s) and s[j + 1] - s[i] <= w: j += 1
+        if j - i + 1 > best[0]: best = (j - i + 1, i, j)
+    return st.median(s[best[1]:best[2] + 1])
+med = [cmed(ts) for ts in allt]
+# monoton: et ord kan ikke komme før det forrige
+for i in range(1, len(med)):
+    if med[i] is not None and med[i - 1] is not None and med[i] < med[i - 1]: med[i] = med[i - 1] + 0.02
 # huller: interpolér lineært mellem naboer, så rækkefølgen holder
 for i, m in enumerate(med):
     if m is None:
@@ -24,7 +36,7 @@ for i, m in enumerate(med):
 cur = -1
 for i, (w, li) in enumerate(U):
     if li != cur: print(); print(f'L{li:<2}', end=' '); cur = li
-    ts = allt[i]; sp = (max(ts) - min(ts)) if ts else -1
+    ts = [x for x in allt[i] if abs(x - med[i]) < 1.0]; sp = (max(ts) - min(ts)) if ts else -1
     print(f'{w}@{med[i]:.2f}' + (f'[{sp:.2f}]' if sp > .15 else '') + ('' if ts else '??'), end='  ')
 print()
 json.dump([[w, med[i], li] for i, (w, li) in enumerate(U)], open(out, 'w'), ensure_ascii=False)

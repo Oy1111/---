@@ -15,6 +15,7 @@ Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen 
 ## Lavede videoer (kort, detaljer i stil-register.md)
 - 2026-12: D1ma - Vågn op · Papirteatret (Remotion, papirklip, 13 scener, 58,6 s). Projekt: `projects/d1ma-vaagn-op/`.
 - 2026-12: NorthSideBenji - Left Hollywood · Den levende seddel (canvas graverings-motor, pengeseddel/intaglio, 17 scener, 57,4 s = 21 takter, looper: finalen lander i åbningens hele seddel; brugeren bad om 55 s, men verset fra "I'll use you as a focal point" til "But for now" fylder alene 54,7 s, så det blev 21 takter – sig det og tilbyd 55 s-version). Projekt: `benji-left-hollywood/` i repoet.
+- 2026-12: King Von - Don't Want to Be Me · Natkridt (canvas kridt-motor, fortovskridt på våd asfalt, én karré + 18 stationer, 55,08 s = 28 takter, looper: kameraet kører én gang rundt om karréen og lander i åbningens kridt-portræt). Brugeren bad om 55 s: hook 2 + hele verset til "bad news, huh?" = 28 takter = 55,08 s. Projekt: `kingvon-dont-want-to-be-me/` i repoet.
 - 2026-12: Dave & Tems - Raindance · Det gyldne regnmaleri (canvas maler-motor, olie-impasto, 15 scener, 55,8 s = 33 takter, looper: finalen ender i åbningens cover-himmel; vers 1 + Tems' pre-hook, outro oven på de sidste to linjer). Projekt: `dave-raindance/` i repoet.
 
 ## Det virker (genbrug)
@@ -25,6 +26,9 @@ Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen 
 - Rapperen som malet karakter: Wikimedia-pressefoto (CC BY-SA) → `character.py` udklip → farvegradér mod paletten (mix ~.7) → mørkere `tintImg()`-version til natscener.
 - **Graverede stile:** `templates/graverings-motor/` (tone → pixel-pass med verdens-forankrede intaglio-linjer + linje-oktaver = uendelig zoom fra hel seddel til makro; guilloche/rosetter/mikrotekst; blindpræg→tryk-nøgleord; UV-lampe; overgange dive/press/flip). Rapper-portræt: pressefoto → `character.py` udklip → tonebillede (CLAHE, lysere midtoner) → tegnes i en oval og graveres live (zoom ind i brilleglasset virker).
 - En hel video som ÉT objekt (fantasi-pengeseddel) + "plader" (vignetter i samme design-system) gav en stærk rød tråd. Dobbeltbetydninger: trap → musefælde med en 1-seddel som agn, tank → pansret pengebil, Frank's → FRANCS-seddel stemplet NO, nothin' → tom plade med 0-vandmærke, fake → UV-test ("REAL ONE" lyser).
+- **Kridt-stile / én verden med kamera-rejse:** `templates/kridt-motor/` (procedural asfalt med højdekort → kridt-pass pr. pixel, så kridtet sætter sig på stenene; lampekegler, vådt skær, regn; stationer langs en rute rundt om en karré; boble-bogstav-nøgleord). Rigtige ting (mønt, sko, avis, revne) oven på kridtet giver kontrast og "wow".
+- Rapperen som gadekunst-kridt bagfra (coverets pose) virker respektfuldt og kræver intet ansigt.
+- `scripts/loop_check.py side.html`: renderer frame 0 og TOTAL−1/FPS og viser forskellen i bånd. Kør det før hver endelig render.
 - Slå ord op pr. linje (`at(linje, ord)`) – aldrig "n-te forekomst" i hele sangen.
 - Kontaktark af ALLE scener (2–3 stills pr. scene) før endelig render fanger de fleste fejl.
 
@@ -48,3 +52,10 @@ Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen 
 - Producer-tag lige før verset og næste vokal lige efter gjorde et helt-takt-loop umuligt med START efter tagget → lås SLUT før næste vokal (minus crossfade) og regn START baglæns (`loop_audio.py --bars N --barlen SEK`); stille intro-lyd før START er OK.
 - `timeout` på en ffmpeg-kommando dræbte postfx midt i og efterlod en halv MP4 (42 MB) → kør lange encodes i baggrunden uden timeout, og tjek varigheden med ffprobe før levering.
 - Krydstoning mellem to tekstbidder gav ord oven i hinanden → `chunkWin()` (ingen overlap).
+- Gentaget hook: `fw_median.py` blandede de to gentagelser (spredning 4–40 s) → median af den STØRSTE klynge (±0,6 s) + monoton rækkefølge (rettet i scripts/ord/fw_median.py).
+- Whisper hørte "78th, grandma" som "San Diego in my" → stednavne/tal i rap skal ofte sættes manuelt (overrides) ud fra naboord.
+- Octen-billedsøgning gav 403 igen → YouTube-thumbnail `i.ytimg.com/vi/<id>/maxresdefault.jpg` indeholder ofte coveret.
+- Stationer langs en rute overlappede, fordi afstanden (~440) var mindre end tegningens højde (~900) → to baner skiftevis + større karré.
+- En sen station tæt på startpunktet blev tegnet færdig og sås i slutbilledet, men ikke i startbilledet → loop-hop. Fang det med `loop_check.py`.
+- `render.mjs stills … --scale 0.5` tolkede 0.5 som et ekstra tidspunkt → rettet (værdien efter et --flag springes over).
+- Glimt/flimmer med `sin(t*7.3)` er ikke periodisk i TOTAL → brug `sin(2π·k·t/TOTAL)` til alt, der kan ses ved loop-punktet.
