@@ -543,3 +543,68 @@ der kan blive til skilte. Samme lyd og ordtider kan genbruges fra en tidligere v
   - Regnens x-forskydning `camX·p` skal gå op i 1080 ved slut. Plask-seeds tages mod perioden. Krusninger bruger `TAU·48/TOTAL`.
   - Målt forskel mellem første og sidste frame: ~3,6/255 (korn og regn).
 - **Lyd:** kun sangen, ingen SFX. RAPFRADK midt i billedet før korn.
+
+## V. Skærmtid: hele sangen på telefonen, app-pointer med dobbelt betydning (winwin, Noah Carter, 2026-12-17)
+
+Kørende eksempel: `traening/winwin-skaermtid/` (`skaermtid.html`, `skaerm-scene.js`, `PLAN.md`, Remotion "WinwinSkaermtid" i `remotion/`).
+Brug det, når brugeren beder om "en ny stil" med "ideer ligesom" en creator, der gør ordene bogstavelige med hverdagsting
+(brugerens skærmoptagelse af MusikFraFloor-edits, 2026-12-17), eller når teksten er fuld af ord, der også er noget på en telefon
+(indstilling, tilbage, gentag, besked, kort, kompas, batteri, opdatering, alarm, saldo, oversæt).
+
+- **Idé-grammatikken fra referencen** (lær idéerne, kopiér aldrig materialet):
+  - ordet bliver den ægte hverdagsting ("CHIPS" = casino-jetoner, "regninger" = rykker, "hvidt/sort" = lønseddel + sedler, "plan" = MIG → MÅL);
+  - **dobbeltbetydning** er pointen: et ord, der betyder én ting i sangen og noget andet i hverdagen;
+  - rekvisitterne hober sig op i scenen og forsvinder først ved næste;
+  - rapperen er til stede (udklip/foto), teksten står i Anton-versaler med røde nøgleord;
+  - danske hverdagsreferencer: Nørrebro, 2200, 12-tal, studenterhue, Dannebrog, Kiosk Nørrebrogade.
+- **Konceptet:** ét døgn på rapperens telefon. Låseskærm 07:00 → … → 23:59. Hver linje er én app-skærm, hvis UI selv er pointen:
+
+  | Tekst | Skærm |
+  |---|---|
+  | "åbner min' øjn'" | Face ID scanner rapperens øje (thumbnail-strimmel) → "Genkendt" |
+  | "indstilling win-win" | appen Indstillinger → "Indstilling": Lose-lose / Win-lose / Lose-win / ✓ Win-win |
+  | "tilbage i seng" | ‹ Tilbage-knappen trykkes → Søvn "Gå i seng" |
+  | "Tak til Gud igen, okay" | beskeder til kontakten "Gud" (sky + glorie, verificeret), svaret "okay" |
+  | "Hvor' vi henne? / tjek kompasset" | kortet søger "Hvor er vi henne?" → kompas-appen låser på 55°41′ N |
+  | "indadvendt min frekvens" | Kontrolcenter: Forstyr ikke "indadvendt", musik-flisen 160 BPM |
+  | "én af shabsne" | gruppechatten "Shabsne": "Du blev fjernet fra gruppen" |
+  | "hallo, vent" | opkald sat på hold |
+  | "kan ikk' pas' ind" | vrikkende hjemmeskærm, ikonet DU: "Ingen plads" |
+  | "recidiv, resident" | **gentag-knappen** "GENTAG: TIL", "Afspillet 2.200 gange" (aldrig kriminalitet) |
+  | "sandkassen" | Minder: for 15 år siden / i dag "Stadig de samme" |
+  | "forrest i klassen" | Karakterer: 12-taller, "#1" |
+  | "student / hatten passer" | kamera-filteret "Student", huen lander, "✓ Passer" |
+  | "orale / mexicaner" | Oversæt: "Registreret sprog: spansk (Mexico)" (ingen stereotyper) |
+  | "træt / gaber" | "1 % tilbage. Bror, jeg' træt." → videoopkald med munden, der gaber |
+  | "Noahs ark, fucking art" | autokorrektur ark → **art** + guldramme om telefonen (kunst) |
+  | "handsker / pas' mig" | vejret 2° "Husk handsker" → kalender: "DET DER PASSER MIG" accepteret |
+  | "22-00'er" | uret 22:00 → kolonet falder ud: **2200 KØBENHAVN N** |
+  | "fra gulv og op" | "Dagens stil": sko, bukser, jakke, hue popper nedefra og op |
+  | "ventede på mig" | lavine af notifikationer "vi er udenfor / vi venter på dig" |
+  | "ikk' havde penge" | saldo tæller ned til −12,50 kr., "Afvist" |
+  | "sov længe" | Slumret ×9 → "Vågnede kl. 14:32" |
+  | "instinkt kick ind" | softwareopdatering "Instinkt 2.0" → sort + blitz → "Hej" |
+- **Telefonen:** skærm 640×1360 tegnes på egen canvas (`renderScreen`), clippes med radius 76 i en hvid "klistermærke"-telefon
+  (hvid kant + skygge, sort bezel, knapper). Midt i 1080×1920 ved (540, 1226), så teksten har y 70–480.
+  - UI er egen, generisk iOS-agtig light/dark mode i **Inter** 400/600/700/800 (OFL, @fontsource/inter). Ingen logoer, ingen rigtige apps.
+  - Hjælpere: `statusBar`, `homeBar`, `bigTitle`, `toggle`, `appIcon` (24 egne ikoner), `notif`, `bubble`, `keyboard`, `lockScreen`, `push` (iOS-push mellem to skærme), `tap` (trykring).
+  - Scener med to skærme skifter med `push` ~0,2 s før næste linje; mellem scener swiper hele telefon-kortet (skala 1 − 0,1·sin).
+  - Tegn tegn, som skriften mangler (→, ✓), som paths: subsettet har dem ikke.
+- **Klistermærker** (`mkSticker(w,h,draw)`): tegnes én gang, får hvid kant (16 forskudte kopier, r 9) + skygge-canvas.
+  Listen `st(id, t0, x, y, rot, skala, lag, t1, bevægelse)` i verdens-koordinater (de følger telefonens bob). Bevægelser:
+  `fall` (DU falder ud af gruppen), `land` (huen falder på hovedet), `frame` (guldramme), `gloveL/R` (jab på ordene),
+  `moth` (flyver op af tegnebogen), `ring` (vækkeur ryster). Pop 0,24 s med overshoot, ud på 0,22 s.
+- **Tekst:** Anton-versaler øverst, ord for ord med pop 1,22 → 1 på 0,12 s, sort kant + skygge; nøgleord i rødt `#e8222a`,
+  'T'-ord på rød boks. Hård udgang (0,07 s) når næste blok starter. Samme BSPEC-opdeling som §U kan genbruges.
+- **Baggrund:** thumbnailen i sort-hvid, beskåret og stærkt sløret (blur 20, lysstyrke 0,62), periodisk drift + svag farvetone
+  pr. scene (soft-light). Tonen i sidste scene = første scene.
+- **Outro:** låseskærm 23:59 med widget "AFSPILLER NU winwin – Noah Carter" (titel i verdenen). Outro-rækkerne er **store
+  notifikations-klistermærker (760 px) foran telefonen**, ikke inde i den (for små): ♥ LIKE "hvis den ramte" · ⊕ FØLG
+  "for mere" · 💬 SKRIV "hvad du synes" + blå pille "og ønsk det næste nummer". Ikonerne er tegnede paths.
+- **Loop:** frame 0 = låseskærm 07:00. Efter outroen går skærmen i dvale (sort, OFF0 = 53,36), og 07:00 tænder igen
+  (53,62 → 53,86). Telefonens drift bruger kun sinusser med perioden TOTAL, bob-amplituden er 0 i begge ender, ingen
+  klistermærker er aktive til sidst. Målt forskel første/sidste frame: 2,5/255 (kun korn).
+- **Faldgruber set i kritikken:** glorie-klistermærket lå over teksten (læg dem under y 500); afspilningsknapperne vendte
+  forkert; "Afspillet …" lå oven i bland-ikonet; et stærkt zoomet læbe-foto blev til ulæselig tekstur (brug 1,5 × skærmbredde
+  med bløde kanter over den slørede baggrund); kamera-silhuetten skal have hals, ører, skuldre og ansigts-net + fokus-hjørner.
+- **Lyd:** kun sangen, ingen SFX. RAPFRADK midt i billedet før korn.
