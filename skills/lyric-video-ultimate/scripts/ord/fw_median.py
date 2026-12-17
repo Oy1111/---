@@ -5,7 +5,12 @@ Udskriver linje for linje: ord@tid, [spredning] når kørslerne er uenige >0,15 
 """
 import json, re, sys, difflib, statistics as st
 lyr = sys.argv[1]; mj = sys.argv[2] if len(sys.argv) > 2 else 'multi.json'; out = sys.argv[3] if len(sys.argv) > 3 else 'words_median.json'
-norm = lambda s: re.sub(r"[^a-z0-9æøå]", "", s.lower().replace("'", ""))
+# talesprogs-former (dansk) -> den skrevne form, som Whisper skriver (hva' -> hvad, sku' -> skulle …)
+ALIAS = {'hva': 'hvad', 'sku': 'skulle', 'ikk': 'ikke', 'ik': 'ikke', 'troed': 'troede', 'havd': 'havde', 'ku': 'kunne', 'find': 'finde',
+         'ha': 'have', 'mer': 'mere', 'gir': 'giver', 'ka': 'kan', 'la': 'lad', 'sgu': 'sgu', 'vil': 'vil', 'plejed': 'plejede', 'gør': 'gøre', 'skål': 'skåle', 'forsvind': 'forsvinde'}
+def norm(s):
+    w = re.sub(r"[^a-z0-9æøå]", "", s.lower().replace("'", "").replace("’", ""))
+    return ALIAS.get(w, w)
 L = [l.strip() for l in open(lyr) if l.strip()]
 U = [(w, li) for li, l in enumerate(L) for w in l.split()]
 A = [norm(w) for w, _ in U]

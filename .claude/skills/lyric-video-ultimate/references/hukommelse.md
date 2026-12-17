@@ -17,6 +17,7 @@ Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen 
 - 2026-12: NorthSideBenji - Left Hollywood · Den levende seddel (canvas graverings-motor, pengeseddel/intaglio, 17 scener, 57,4 s = 21 takter, looper: finalen lander i åbningens hele seddel; brugeren bad om 55 s, men verset fra "I'll use you as a focal point" til "But for now" fylder alene 54,7 s, så det blev 21 takter – sig det og tilbyd 55 s-version). Projekt: `benji-left-hollywood/` i repoet.
 - 2026-12: King Von - Don't Want to Be Me · Natkridt (canvas kridt-motor, fortovskridt på våd asfalt, én karré + 18 stationer, 55,08 s = 28 takter, looper: kameraet kører én gang rundt om karréen og lander i åbningens kridt-portræt). Brugeren bad om 55 s: hook 2 + hele verset til "bad news, huh?" = 28 takter = 55,08 s. Projekt: `kingvon-dont-want-to-be-me/` i repoet.
 - 2026-12: Pop Smoke - Got It On Me · Rosevinduet (canvas glas-motor, blyindfattet farveglas, 2 lancetter med 25 medaljoner + rosevindue, 53,925 s = 20 takter = hook 1 + vers 1, looper: kameraet stiger én periode op ad vinduet til næste rose, og hook 2 starter lige efter med samme lyd). Brugeren bad om 55 s; 53,9 s er det naturlige loop – tilbød 55 s-version. Projekt: `popsmoke-got-it-on-me/` i repoet.
+- 2026-12: Ukendt Kunstner - Uden Dig · Solkopien (canvas cyanotypi-motor, solkopier på et valnøddebord i eftermiddagssol, 16 stationer + rekvisitter, 55,958 s = 19 takter = intro-takt + vers 1 til hookens "uden dig?", looper: kameraet kører én periode ned ad bordet og lander i åbningens portræt; "Hva' sku' jeg gøre uden solskin?" følger lige efter i sangen). Brugeren bad om 55 s; 55,96 s er 19 hele takter. Hans Philip som tonet cyanotypi-portræt (Deezer-foto), note "Send den til den, du ikk' ku' undvære". Projekt: `ukendtkunstner-uden-dig/` i repoet.
 - 2026-12: Dave & Tems - Raindance · Det gyldne regnmaleri (canvas maler-motor, olie-impasto, 15 scener, 55,8 s = 33 takter, looper: finalen ender i åbningens cover-himmel; vers 1 + Tems' pre-hook, outro oven på de sidste to linjer). Projekt: `dave-raindance/` i repoet.
 
 ## Det virker (genbrug)
@@ -67,4 +68,15 @@ Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen 
 - Grenze Gotisch/fraktur i versaler var ulæselig som sangtekst → kun til titler/inskriptioner; sangtekst i Uncial Antiqua eller en tydelig serif.
 - `destination-in`-maske pr. verdens-kopi slettede de andre kopier → én samlet maske-sti for alle kopier.
 - Bevægelses-uskarphed regnede hastigheden med `camAt(t − 1/120)` ved t = 0, men `camAt` brugte `pmod(t)` uden at forskyde y → hastighed = én PERIOD og spøgelses-kopier i frame 0. Periodiske kamera-funktioner skal give næste/forrige kopi uden for [0, TOTAL). `loop_check.py` fangede det (diff 9,8 i stedet for 2,4).
+- **Cyanotypi-stile / fotogram:** `templates/cyanotypi-motor/` (ark med lysfølsom belægning → pass med eksponering/skyl/vådt; ting blokerer lyset = hvide silhuetter; rigtige ting i farver ligger ovenpå og løftes af på ordet). Fremkaldelse og blegning ER ord-hændelser: "uden dig" → hendes print bleges væk; "glemmer … minder" → tre minder bleges ét ad gangen.
+- **Kunstnerfoto når Commons/Octen fejler:** Deezer API `api.deezer.com/search/artist?q=<navn>` → `picture_xl` (1000×1000, uden login).
+- **Dansk tempo:** librosa gættede 107,7 BPM, men taktlængden var 2,945 s (4/3-fejl). Mål takten ud fra afstanden mellem vers 1 og vers 2 (krydskorrelation af chroma) eller autokorrelation af onsets, og tjek det mod sangteksten.
+- **Danske ordtider:** `fw_multi.py` tager fulde repo-navne (`mobiuslabsgmbh/faster-whisper-large-v3-turbo`, `--lang da`), og `fw_median.py` har et ALIAS-kort for talesprog (hva'→hvad, sku'→skulle, ikk'→ikke …).
+- Stationer placeret med `SY(tk) = Y(tk) + 80` ud fra kameraets fartprofil står altid midt i billedet på deres nøgleord. Langsomme zoner til lange stationer, normaliseret, så loopet holder.
 - Glimt/flimmer med `sin(t*7.3)` er ikke periodisk i TOTAL → brug `sin(2π·k·t/TOTAL)` til alt, der kan ses ved loop-punktet.
+- `argparse` læser `--offsets -1.2,…` som et nyt flag → skriv `--offsets=-1.2,…`.
+- Pixel-pass dividerede med alpha → forkerte farver. `getImageData` er IKKE præmultipliceret.
+- Debug-script med Playwright under `file://` gav "tainted canvas" → start Chromium med `--disable-web-security --allow-file-access-from-files`.
+- `block(L, poly(...))` tegnede ingenting, fordi sti-funktioner kun bygger stien → brug `blockP` / `fillP` til stier.
+- Mange overlappende ting (fjer) med fuld skygge blev næsten sorte → dæmp skyggen pr. ting (`shK`).
+- Bidder overlappede, når sidste ord + 0,16 s gik forbi næste bids start → `chunkStart = max(t0 − .2, forrige chunkEnd)`.

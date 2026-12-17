@@ -1,5 +1,5 @@
 """Ordtider med faster-whisper: flere kørsler (modeller x start-offsets x prompts) -> multi.json.
-Brug: python fw_multi.py lyd.wav START SLUT [--models medium.en,small.en] [--offsets -3,-1.7,-0.9,-0.1,0.15] [--lang en] [--prompt "første linje"]
+Brug: python fw_multi.py lyd.wav START SLUT [--models medium.en,small.en | mobiuslabsgmbh/faster-whisper-large-v3-turbo] [--offsets=-3,-1.7,-0.9,-0.1,0.15] [--lang en|da] [--prompt "første linje"]  (negative offsets kræver "=")
 Medianen af mange kørsler (fw_median.py) er mere stabil end én kørsel eller korte scan-vinduer.
 - Lyd læses med soundfile og gives som numpy (faster-whisper/PyAV kan fejle med TypeError på metadata_errors).
 - HF Hub 429: modeller hentes med retry-løkke.
@@ -21,7 +21,7 @@ if sr != 16000:
     aud, sr = sf.read(tmp, dtype='float32')
 runs = []
 for model in a.models.split(','):
-    repo = 'Systran/faster-whisper-' + model
+    repo = model if '/' in model else 'Systran/faster-whisper-' + model  # fx mobiuslabsgmbh/faster-whisper-large-v3-turbo (dansk)
     for i in range(8):
         try: path = snapshot_download(repo); break
         except Exception as e: print('retry', model, e, flush=True); time.sleep(15 * (i + 1))
