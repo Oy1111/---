@@ -496,3 +496,50 @@ Brug det, når musikvideoens thumbnail eller coveret er et sort-hvidt foto af ku
   - "holder hovedet i min' handsker" = røde boksehandsker i garde.
 - **Finish:** `FIN.film(…,{dark:true})` (flimmer + ridser) + `FIN.dust(…,true)` + grain + `FIN.weave` giver thumbnailens filmkorn.
 - **Lyd:** kun sangen, ingen SFX. Limiter 0,82 → −10,7 LUFS, peak −1,2 dBFS. Målt forskel mellem første og sidste frame: ~3/255 (kun korn).
+
+## U. Neongaden: én våd natgade, hver linje tænder et neonskilt (winwin, Noah Carter, 2026-12-17)
+
+Kørende eksempel: `traening/winwin-neon/` (`neon.html`, `neon-scene.js`, `PLAN.md`, Remotion "WinwinNeon" i `remotion/`).
+Brug det, når brugeren beder om "en ny stil" eller "en helt ny idé" til en natte-/bysang, eller når teksten er fuld af konkrete ord,
+der kan blive til skilte. Samme lyd og ordtider kan genbruges fra en tidligere version (her `traening/winwin/`).
+
+- **Verden:** én lang facade-række, én 1080-bred facade pr. scene (2 linjer):
+  - mursten (forrenderet 2160×1600-tekstur, forskudt `i*377` pr. facade) og to vinduer øverst, nogle med varmt, dæmpet lys og persienner;
+  - skiltezone y 680–1240, butiksfront 1180–1555 (vindue med bokeh, dør), fortov 1555–1645, våd asfalt resten.
+  - Kameraet holder ved hver facade og whip-panner 1080 px på 0,4 s (`eio`, P−0,2 → P+0,2) med 3 forskudte kopier som bevægelses-slør.
+- **Neonrør (`tube(fn,col,k,w)`):** én sti-funktion tegnes to gange.
+  - Slukket: mørkt glas `#35323e` + 30 % højlys, så skiltene kan ses, før de tænder.
+  - Tændt: bred farvet kant (26 %), kant 1,12·w, hvid kerne 0,46·w (`mixW(col,.8)`) + samme sti på et glød-lag i kvart opløsning.
+  - Gløden lægges på med 'lighter' i tre blur-radier (2/9/30 px), så skiltene lyser murstenene op.
+  - `ntext()` er det samme for tekst (Tilt Neon = enstregs-rør, Neonderthaw = neon-skrift). Glødstregen er begrænset til ≤13 px, ellers flyder store ord ud.
+  - `lightFill(fn,col,k,core,gk)` til lyskasser (fodgængerlys, nødudgang, markise). Hold `gk` lavt (0,1–0,3) på store flader, ellers brænder gløden teksten ud.
+- **Tænding:** `on(lt,t0,off)` giver flimmer-mønsteret `[1,0,.85,0,0,1,.55,1]` (frames efter t0) og en sputter-slukning ved `off`.
+  - Alt, der tændes, sker på ordets tid. Kæder (bølge, prikker, pærer, frekvens-buer) går på `beatPh(lt,div)`.
+- **Teksten er neon:** hele blokken står som slukkede glasrør og tænder ord for ord.
+  - Nøgleord får en farve fra paletten (pink, cyan, gul, grøn, orange, violet), rød for 'r'. 'T' får en neon-ramme om ordet.
+  - Småord står små med lille begyndelsesbogstav i Tilt, ikke i skriveskrift (Neonderthaw er ulæselig under ~120 px). Hvid tekst får lilla glød.
+  - Udgang: rørene sputter ud på 3 frames, blokken løfter sig 70 px og fader på 0,16 s. Med længere udgang står gammel og ny blok oven i hinanden.
+- **Våd gade:** den nederste del af billedet (740 px over fortovet) kopieres vendt ned i en tredjedels-opløsning og lægges med 'lighter' i 36 vandrette striber med sinus-forskydning (krusninger) + et svagt helt lag.
+  - Regn: 170 streger i to parallakse-lag (følger kameraet ×1,5/×2) + plask-ringe på asfalten.
+- **Ord → skilt (bogstaveligt):**
+
+  | Tekst | Skilt |
+  |---|---|
+  | "åbner" | ÅBEN-skilt i butiksvinduet |
+  | "øjn'" | neon-øje om en foto-plakat |
+  | "indstilling win-win" | vælger LET · SVÆR · WIN-WIN med pil |
+  | "hallo, vent" | dansk fodgængerlys skifter grøn/rød på ordene |
+  | "kan ikk' pas' ind" | firkant mod et rundt hul + rødt X |
+  | "tjent penge" | KR-mønten sputter ud, "0 KR", tom tegnebog med en møl |
+  | "ud af døren" | stort grønt nødudgangsskilt + dør der lyser |
+  | "kick ind" | lyn + hvid blitz over hele billedet |
+  | "gaber" | neonlæber om mund-plakaten åbner sig |
+  | titel | biograf-markise med løbende pærer og mørke bogstaver |
+- **Fotos:** thumbnail-strimler hænger som plakater (`poster()`), mørke indtil skiltet ved siden af tænder (`light`-parameter). Aldrig klip fotoet itu: et split ser grimt ud. Lad neonen bevæge sig i stedet.
+- **Loop:** gaden er cirkulær.
+  - Facade 18 tegnes som facade 0 med `t − TOTAL`, så alt er slukket som i frame 0.
+  - Panoreringen til den ender ~0,1 s før slut.
+  - Bob-amplituden rampes til 0 i begge ender.
+  - Regnens x-forskydning `camX·p` skal gå op i 1080 ved slut. Plask-seeds tages mod perioden. Krusninger bruger `TAU·48/TOTAL`.
+  - Målt forskel mellem første og sidste frame: ~3,6/255 (korn og regn).
+- **Lyd:** kun sangen, ingen SFX. RAPFRADK midt i billedet før korn.
