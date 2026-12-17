@@ -608,3 +608,54 @@ Brug det, når brugeren beder om "en ny stil" med "ideer ligesom" en creator, de
   forkert; "Afspillet …" lå oven i bland-ikonet; et stærkt zoomet læbe-foto blev til ulæselig tekstur (brug 1,5 × skærmbredde
   med bløde kanter over den slørede baggrund); kamera-silhuetten skal have hals, ører, skuldre og ansigts-net + fokus-hjørner.
 - **Lyd:** kun sangen, ingen SFX. RAPFRADK midt i billedet før korn.
+
+## W. Skakbrættet: ét natligt skakparti, rapperen er den sorte konge (Bin Laden, S1, 2026-12-17)
+
+Kørende eksempel: `traening/s1-binladen/` (`binladen.html`, `skak-scene.js`, `binladen-tekst.js`, `PLAN.md`, Remotion "S1BinLaden"
+i `remotion/`). Brug det til hård gade-/drill-tekst uden cover, hvor teksten handler om magt, rivaler, retten, politi, snitches og
+"last man standing". Skak er en ren metafor: kampen bliver til træk, ikke til våben.
+
+- **Konceptet:** et sort, blankt marmorbræt under én spotlight om natten. **Rapperen er den SORTE KONGE**, og alle andre er hvide
+  brikker. Hver linje er et træk med dobbelt betydning, med samme idé-grammatik som §V:
+
+  | Tekst | Træk |
+  |---|---|
+  | "frozen" | kongen ises til (is-gradient clippet til brikken + gnister) |
+  | "fik et opkald / veninder" | telefon på brættet ringer "UKENDT", to hvide dronninger glider ind |
+  | "svinger forbi dig" | kongen svinger i en bue forbi en bonde med spøgelses-spor |
+  | "forholdsregler / strapped" | kortet FORHOLDSREGLER krydses af (Ingen snak / Ingen tillid / Altid et træk foran), en **læderrem spændes om kongens fod** |
+  | "vælter dem begge" | to hvide springere vælter til hver side (navne kun som tekst) |
+  | "luk kæften / retten" | bondens "bla bla"-boble **lynes til**, dommerhammer slår |
+  | "last man standing / mirakel" | alle hvide brikker ligger væltet, lysstråler |
+  | "siden jeg var 13" | noteringsarket: træk "13." ringes ind |
+  | "snak på mit navn" | kongen giver SKAK (rød ring om den hvide konge) |
+  | "V12-motor" | kongen kører tværs med spøgelser, fartstriber og motorlys |
+  | "hvem er du … tar' den" | "?" → slaget "K×e5", bonden flyver af |
+  | "lonely" | kongen alene fra oven, glødende "1" på brættet |
+  | "under two mand / murda" | kongen vokser, bønderne skrumper |
+  | "udeby's" | kongen går ud over brættets kant |
+  | "intet i gang" | modstanderens skakur står på 0:00 |
+  | "polis / aviser / beviser" | hviskende bønder, politilys, avis falder ned, bevispose stemplet INTET |
+  | "DMs / Selina" | dronninger kredser med DM-bobler, vælter, pink hjerte med navnet |
+- **3D uden bibliotek:** kamera-pose `[yaw, elev, afstand, tx, ty, tz, brændvidde]` pr. linje (tabellen `PO`, linje → pose i `LP`).
+  `poseAt` holder posen med lidt drift og blander til næste over [t0 − 0,24, t0 + 0,22]. `P3(x,y,z)` giver skærm-x/y, px pr.
+  enhed og dybde. CX = 540, CY = 1290 (brættet i nederste halvdel, teksten i y 110–560). Afstande 4–6 til nærbilleder, 7–9 til
+  totaler. Er brikker eller rekvisitter skåret af, så ryk dem eller kameraet, ikke omvendt.
+- **Brættet:** ramme med tykkelse og guld-indlæg, 64 felter med affin marmor-tekstur (to `mkMarble`-canvas, mørk/lys). Hvert felt
+  fyldes først med en ensfarvet flade, så der ikke kommer sømme. Spotlight som radial ellipse ('screen') + glansbånd.
+- **Brikker:** drejede profiler (`PROF` for K/D/L/S/B) tegnet som én sti med vandret gradient + lodret glans + kant-ellipser,
+  spejling i brættet (skala 1, −0,42, alfa 0,16) og kontaktskygge. Sorte brikker får en kold kantlinje, så de kan ses mod
+  natten. Felter: `{k, col, x, z, tilt, dir, a, sc, frost, lift, face, beat}`. `tilt` vælter om fodkanten (`topple`, 0,3 s med
+  lille efter-vip). Springerens hoved spejles med `scale(-1,1)`, ikke med en spejlet sti.
+- **Rekvisitter:** `flat()` (lagt på brættet, affin) og `bill()` (står op mod kameraet). Svævende skilte, bobler og tal markeres
+  `top:1` og tegnes øverst. Deres skærm-y holdes ≥ 760 og x inden for 170–910, så de aldrig rammer teksten eller kanten.
+  Andre rekvisitter sorteres efter dybde sammen med brikkerne.
+- **Tekst:** Anton, auto-layout: nøgleord 150 px, resten 78 px, maks. bredde 960, zone y 110–560. Farver pr. ord (rød, is-blå
+  med glød, guld, blå, pink), pop + kant + skygge, gamle ord bliver grå. Skældsord censureres med stjerner i visningen.
+- **Sikkerhed:** våben, stoffer og terror-billeder tegnes ALDRIG. Et navn som "Bin Laden" står kun som tekst (sangtitlen på
+  skakuret); ingen bygninger og ingen fly. "Strapped" er en læderrem, "nina" er et navnekort. Rapperen (kongen) kobles ikke med
+  kriminalitet: politi og beviser ender med "INTET".
+- **Udsnit:** pre-hook → omkvæd ×2 → vers 2 → pre-hook = 28 takter ved 118 BPM (56,93 s). Et vers med skældsord springes over.
+  Når pre-hooket er A B A B', er sømmen B' → A musikalsk ren.
+- **Outro og loop:** outro-kort (♥ LIKE · ⊕ FØLG · 💬 SKRIV + rød pille) over brættet, ud ved 56,12 s. Derefter blander kameraet
+  tilbage til åbnings-posen, og åbningens rekvisitter (skakuret "S1 | BIN LADEN") toner ind, så sidste frame = første frame.
