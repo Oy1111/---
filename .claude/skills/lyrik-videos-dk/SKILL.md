@@ -112,7 +112,7 @@ Objekter **bouncer på beatet** (`FIN.bounce`: squash/stretch 2–4 %). Alt, der
 - [ ] Outro: titel i verdenen → ♥ LIKE "hvis den ramte" · ⊕ FØLG "for mere" · 💬 SKRIV "hvad du synes" + "og ønsk det næste nummer". Rækkerne kommer én ad gangen (~0,25 s mellemrum). Ikoner er tegnet med paths, ikke emoji.
 - [ ] Byer og steder er 3D-verdener med dybde, kamerabevægelse og spejling, ikke flade fotos.
 - [ ] Fotos og brands er krediteret (`assets/KREDITERING.md`).
-- [ ] **Loop (brugerens krav, altid):** sidste frame glider sømløst over i første frame. Ingen fade til sort, lyset/scenen er tændt fra frame 0, og kameraet er tilbage i startindstillingen. Lyden er et helt antal slag (helst delelig med 8), og slutningen crossfader ind i lyden lige før klippets start. Opskrift: `references/scene-opskrifter.md` §O.
+- [ ] **Loop (brugerens krav, altid):** sidste frame glider sømløst over i første frame. Ingen fade til sort, lyset/scenen er tændt fra frame 0, og kameraet er tilbage i startindstillingen. Lyden er et helt antal slag (helst delelig med 8), og slutningen crossfader ind i lyden lige før klippets start. Opskrift: `references/scene-opskrifter.md` §O (én tagning: §Q, gaden som en ring). Ønsker brugeren en bestemt længde, så vælg det nærmeste hele antal slag, der ikke skærer en linje over, og sig hvorfor.
 
 ## 5b. Finish i Remotion (React/SVG) i stedet for canvas
 
