@@ -1,0 +1,32 @@
+{
+  "name": "nikjay-remotion",
+  "version": "1.0.0",
+  "description": "TopGunn ft. Benjamin Hav - Nik & Jay, ENGANGSKAMERAET (55,57 s loop lyric-edit) som Remotion-komposition: samme canvas-scene som nikjay.html",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.545",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.545",
+    "@remotion/media": "4.0.545"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "sync": "node sync.mjs",
+    "predev": "node sync.mjs",
+    "dev": "remotion studio",
+    "prerender": "node sync.mjs",
+    "render": "remotion render NikJay out/nikjay.mp4",
+    "lint": "tsc"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}

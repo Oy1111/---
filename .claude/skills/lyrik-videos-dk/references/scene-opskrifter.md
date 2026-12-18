@@ -720,3 +720,42 @@ i `remotion/`). Samme uddrag, lyd og ordtider som §W, men en helt anden stil. B
   Generiske skilte, avis og førerbevis (ingen rigtig by, intet rigtigt medie, ingen rigtig person). Ingen bilmærker.
 - **Outro og loop:** outro-kort over instrumentbrættet, ud ved 56,12 s. Så dugger ruden til igen, og titlen "S1 / BIN LADEN"
   skrives med fingeren i samme position som i frame 0 (S1 på 0,22 s, BIN LADEN på 0,45 s), så sidste frame = første frame.
+
+## Y. Engangskameraet: én dag som fremkaldte fotos i en bunke på et strandhåndklæde (Nik & Jay, TopGunn ft. Benjamin Hav, 2026-12-18)
+
+Kørende eksempel: `traening/nikjay/` (`nikjay.html`, `nikjay-scene.js`, `nj-fotos.js`, `PLAN.md`, Remotion "NikJay" i
+`remotion/`). Brug den til glade sommer-/venskabs-sange med "vi"/"os"/"den her dag", strand, sol, bål, Sankt Hans,
+solnedgang/solopgang og "i morgen", og når brugeren vil have noget nyt, der ikke er nat, gade eller papirklip.
+
+- **Konceptet:** hele udsnittet er én dag skudt på et generisk engangskamera. Hver linje = ét fremkaldt foto, der falder ned i
+  en bunke på et stribet strandhåndklæde set oppefra. De 3 forrige fotos ligger synligt under (egen tilfældig forskydning
+  ±29/±19 px og drej ±4°). Det nyeste lander med **blitz** (hvid skærm 0,42–0,62 → 0 på 0,3 s), drop fra skala 1,13 med drej og
+  shake, og er **overeksponeret** de første 0,5 s (hvid hinde der fader), som et foto der fremkaldes.
+- **Kameraet er titlen:** i frame 0 står det stort i midten (skala 1,6) med papomslag "NIK & JAY / ARTIST × ARTIST / ÉN DAG ·
+  24 BILLEDER · ISO 400". På første ord blitzer det og glider ned i hjørnet (skala 0,54). Tælleren tæller 24 → 0 pr. foto,
+  filmhjulet drejer, og blitz-vinduet gløder. Hold tekst og linse adskilt (linsen øverst til højre, titlen til venstre).
+- **Fotomotiverne** (`nj-fotos.js`) tegnes i kode på 800×960 (det rigtige foto i landskab 920×620) og **bages én gang** med
+  film-look: blitz-fald mod kanten på natbilleder (multiply radial), varm soft-light, løftede sorte (`lighten` rgb(30,24,36)),
+  lyslæk i kanten på hvert 3. foto, vignet, indbagt korn (overlay 0,2) og blur 0,7 px. Print = hvidt papir med 32 px kant og
+  150 px bund (der skrives på). Datostemplet er orange 7-segment ('26 6 23) med glød, tegnet live, så det kan skifte
+  ('26 6 24 på "i morgen").
+- **Ét rigtigt foto** blandt de tegnede: thumbnail fra den officielle musikvideo, beskåret så logoet er væk, krediteret "ikke
+  fri". Alle andre figurer er generiske silhuetter (`guy()` med poser: hug, jump, run, five, sit, hold; `backGuy()` ved bålet
+  med varm kant), aldrig rigtige personer og aldrig kriminalitet.
+- **Tusch:** nøgleordet skrives med sort tusch på den hvide kant (`fw`-glyffer + nye '+', '=', '&', '✓'), centreret, på
+  ordtiden. På selve billedet: cirkel om solen/skiltet/skallen, hjerter, pil, stjerne, overstregning (BYEN → TRÆN ✓),
+  smiley på isen, kruseduller over solbrillerne på "blind", vindstreger, og pop-klistermærker (NYE!-stjerne, sol, prikker på
+  "prik"). Alle tegnes frem med `strokeProg` (0,2–0,55 s).
+- **Lys gennem døgnet:** håndklædet ganges med en ambient-farve (eftermiddag → solnedgang → nat 70,78,130 → blå time →
+  solopgang). Fotos og kamera får 35 % af den. Bålnat: flimrende varmt 'screen'-lys fra hjørnet (15 fps-trin).
+  Top-scrim bag teksten.
+- **Tekst:** nøgleord i Anton 150 px i solnedgangsfarver (orange, pink, guld, havblå, hvid); resten i **Playfair Display kursiv
+  700** med original store/små bogstaver. Auto-layout som §W med blandede skrifttyper (mellemrum 0,2 em for Anton, 0,26 em for
+  Playfair). Zone y 78–548.
+- **Kamera:** FIN.bob på hvert andet beat (fase = første beat), shake på landing (9) og nøgleord (5), langsom push-in 2,4 %
+  pr. foto, og et "enormt"-zoom (×1,5) med origo i det, der er cirklet på fotoet.
+- **Outro og loop:** bunken krymper til 0,7 og glider op; tre tapede papirlapper (♥ LIKE · ⊕ FØLG · 💬 SKRIV) + en mørk pille
+  "og ønsk det næste nummer". Ved 54,85 s blæser vinden fotoene væk til højre (det øverste sidst), kameraet kommer tilbage til
+  midten i frame-0-størrelse, tælleren spinner tilbage til 24, og lyset er eftermiddag igen. Sidste frame = første frame
+  (loop-diff 3,7 = kun korn).
+
