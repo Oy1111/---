@@ -46,11 +46,12 @@ Når teksten nævner et produkt, kommer det ÆGTE produkt ind: genkendelig form,
 | Nike / Air Force | sneaker i profil | swoosh som path |
 | Louis Vuitton / Gucci | taske / bælte | monogram-mønster som tile-pattern |
 | Rolex | ur | grøn skive, krone |
-| Mercedes / BMW / Audi | bil i profil | logo-ring på fronten |
+| Mercedes / BMW / Audi | bil i profil eller 2,5D (se scene-opskrifter §S) | Mercedes: ring + tretakket stjerne på gitteret og stående stjerne på motorhjelmen |
 
 Regler:
 - Lav produktet i flere lag (krop, tryk, glans, skygge), så det kan dreje: `scale(cos(th),1)` og highlight-stopperne flytter sig med `th`.
 - Logoet tegnes med tekst og paths, ikke ved at kopiere en fil fra nettet. Det skal se ud som produktet, men være vores egen tegning.
+- Bilmærket må sidde på bilen, når brugeren beder om det eller teksten nævner det (brugeren bad 2026-12-18 om "en Mercedes med Mercedes logoet"): emblemet sidder på bilen som på en rigtig bil, aldrig som et svævende logo eller en reklame.
 - Produktet må aldrig fremstå som sponsoreret ("i samarbejde med", "ad"), og det må ikke vises i en nedsættende sammenhæng, der ligner en påstand om firmaet.
 - Alkohol og tobak: vis dem kun, når teksten siger det, og uden at glorificere. Våben og stoffer tegnes bogstaveligt, når teksten siger det (brugerens ønske 2026-12-18, se SKILL.md §3), men stiliseret og uden at skud rammer mennesker.
 

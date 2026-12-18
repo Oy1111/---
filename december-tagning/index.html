@@ -51,6 +51,7 @@ const VIG=FIN.vig(W*SC,H*SC,{pow:1.05});
 <script src="figs.js"></script>
 <script src="world.js"></script>
 <script src="weapons.js"></script>
+<script src="merc.js"></script>
 <script src="spots.js"></script>
 <script>
 // ---------- kamera: nøgler [t, x, y, zoom, skærm-y] -> centrum; zoom i log-rum, centrum "lige ind" ----------
@@ -121,6 +122,8 @@ function renderAt(t){STEP=Math.floor(t*30+1e-4);
  // tekst-bånd + tekst
  const g=M.createLinearGradient(0,0,0,880);g.addColorStop(0,'rgba(3,6,12,.8)');g.addColorStop(.55,'rgba(3,6,12,.42)');g.addColorStop(1,'rgba(3,6,12,0)');M.fillStyle=g;M.fillRect(0,0,W,880);
  drawText(t);outro(t);
+ // vandmærke (brugerens: RAPFRADK, lille og gennemsigtigt midt i billedet, hele videoen)
+ X.save();X.globalAlpha=.24;txt('RAPFRADK',540,978,40,'#ffffff',{ls:12});X.restore();
  M.setTransform(1,0,0,1,0,0);
  FIN.grain(M,t,W*SC,H*SC,.07,.22,SC);FIN.dust(M,t,W*SC,H*SC,true,.7);
  M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over';

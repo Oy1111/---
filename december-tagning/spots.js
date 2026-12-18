@@ -352,22 +352,24 @@ function photoStrip(x,y,k,t){const L=440*k;X.save();X.beginPath();X.rect(-6,0,11
  const tN=T(18,'november');if(t>tN-.05){const a=eo(lin(t,tN-.05,tN+.15));X.save();X.globalAlpha=a;X.translate(50,12+3*108+80);X.rotate(-.12);txt('NOV',0,0,26,RED,{f:'Mono'});X.restore()}
  X.restore()}
 // ---------- L: vej med bilen (6 mand), knyttet hånd, sne-lavine ----------
-function carX(t){const L=LT(19),b=T(19,'bil'),j=T(19,'jagt'),st=T(20,'stop');
- if(t<L-.3)return null;if(t<b)return lerp(11450,12420,eo(lin(t,L-.3,b)));if(t<j+.1)return 12420;if(t<st-.9)return lerp(12420,12980,eio(lin(t,j+.1,st-.9)));if(t<st)return lerp(12980,13060,eo(lin(t,st-.9,st)));return 13060}
+// Mercedes'ens rute: kører ind mod kameraet (3/4 forfra) på "6 mand … bil", holder på "jagt", drejer og kører videre til "stop"
+function mercPose(t){const L=LT(19),b=T(19,'bil'),L20=LT(20),st=T(20,'stop');if(t<L-.45)return null;let x,yaw;
+ if(t<b){const k=eo(lin(t,L-.45,b));x=lerp(11600,12460,k);yaw=lerp(-1.05,-.78,k)}else if(t<L20){x=12460;yaw=-.78+.06*sm(lin(t,b,L20))}
+ else if(t<st){const k=lin(t,L20,st);x=lerp(12460,13060,eio(k));yaw=lerp(-.72,-.12,sm(k))}else{x=13060;yaw=-.12}
+ return{x,yaw,roll:-(x-11600)/64}}
+function carX(t){const p=mercPose(t);return p?p.x:null}
 function L_back(t){bld({x:12000,w:1300,floors:4,col:'#1e2636',brick:1,cols:[12150,12450,12750,13050],ww:150,wh:210,chim:[12300,12900]},t);
  // stueetage: port + to vinduer
  [12200,12900].forEach(cx=>win(cx,-230,160,200,R(cx)()<.7?1:0));rect(12500,-380,160,380,'#0a0d14');rect(12515,-365,130,365,'#1c1410')}
 function L_front(t){const b=T(19,'bil'),j=T(19,'jagt'),st=T(20,'stop'),kf=T(20,'kæft'),lg=T(22,'læg'),gb=T(21,'gøb'),kn=T(21,'knep'),dm=T(22,'dæmper'),dp=T(22,'dæmpe',2);
  lamp(12320,900,LIGHTSX(t,12320),1);lamp(13180,900,LIGHTSX(t,13180),-1);
  const cx=carX(t);if(cx!==null){const bump=t>b&&t<b+.5?Math.sin((t-b)*30)*10*(1-lin(t,b,b+.5)):0,dip=t>st&&t<st+.4?Math.sin((t-st)*20)*12*(1-lin(t,st,st+.4)):0;
-  X.save();X.translate(cx,400);X.rotate(dip*.002);X.translate(-cx,-400);
-  car(cx,400+bump,1.1,{dir:1,heads:6,mask:1,duck:t>lg-.12?eo(lin(t,lg-.12,lg+.25)):0,t,brake:t>st-.05&&t<st+1.5,beam:t>j-.05?1+.6*bell(t,j-.05,j+.4):.35,win:t>kf-.1?eo(lin(t,kf-.1,kf+.2)):0,lit:1});
-  // pistol ud ad forruden "på jagt"
-  const gk=t>j-.25&&t<st?eo(lin(t,j-.25,j+.05))*(1-lin(t,st-.45,st-.15)):0;
-  if(gk>0){X.save();X.translate(cx+1.1*118,400+bump-1.1*205);X.rotate(-.1);rect(-40,-15,40+120*gk,30,'#0e131c');rect(-40,-15,40+120*gk,3,'rgba(255,230,190,.35)');X.translate(70+120*gk,6);X.scale(1.7,1.7);pistolSil('#0b0e14','rgba(255,230,190,.85)');X.restore()}
-  X.restore();
+  // Mercedes i 2,5D med 6 maskerede mænd; pistol ud ad vinduet "på jagt"; stjernen glimter på "bil"
+  const mp=mercPose(t),gk=t>j-.25&&t<st?eo(lin(t,j-.25,j+.05))*(1-lin(t,st-.45,st-.15)):0;
+  mercedes({x:mp.x,gy:432+bump*.5,yaw:mp.yaw,pitch:.2,roll:mp.roll,dip:dip/12,lights:t>j-.05?1+.6*bell(t,j-.05,j+.4):.7,brake:t>st-.05&&t<st+1.5,
+   men:{duck:t>lg-.12?eo(lin(t,lg-.12,lg+.25)):0,t},gunOut:gk,interior:eo(lin(t,b-.15,b+.2)),win:t>kf-.1?eo(lin(t,kf-.1,kf+.2)):0,glint:.9*bell(t,b-.05,b+.5)});
   if(t>st-.05&&t<st+.7){const k=lin(t,st-.05,st+.7);for(let s=0;s<16;s++){const r=R(s*5),a=-PI*(.55+r()*.4);circ(cx-300+Math.cos(a)*k*220*r(),440+Math.sin(a)*k*160+k*k*120,6+r()*8,`rgba(240,246,252,${1-k})`)}}
-  if(t>b&&t<kf){for(let i=0;i<3;i++){const ph=(t*1.3+i/3)%1;txt('BLA',cx-60+i*70,320-ph*120,26,`rgba(255,255,255,${.7*(1-ph)})`,{})}}}
+  if(t>b&&t<kf){for(let i=0;i<3;i++){const ph=(t*1.3+i/3)%1;txt('BLA',cx-60+i*70,150-ph*120,26,`rgba(255,255,255,${.7*(1-ph)})`,{})}}}
  // helten med pistolen; skjult mens nærbilledet af pistolen vises
  const W1=[gb-.25,kn+.35],W2=[dm-.3,dp+.35],inW=w=>t>w[0]&&t<w[1];
  if(t>LT(21)-.7&&t<W2[0]&&!inW(W1)){const up=t>kn?1:0,a=up?aimA(13420,40,.9,-1,13120,240):.18,el=up?0:.1;
@@ -529,10 +531,10 @@ function CAMKEYS(){const Tt=T,L=LT;return [
  [L(16)+.15,11060,-420,1.02,1350],[Tt(16,'december')+.45,11090,-430,1.12,1350],
  [L(17)+.1,11660,-300,1.0,1350],[Tt(17,'remember')+.3,11710,-320,1.08,1350],
  [L(18)+.2,11833,-200,2.6,1150],[Tt(18,'november')+.45,11833,-190,2.8,1150],
- [L(19)+.3,12320,120,.95,1300],[Tt(19,'jagt')+.6,12660,120,.95,1300],
- [Tt(20,'stop')+.2,13030,120,1.0,1300],[Tt(20,'kæft')+.2,13090,100,1.02,1300],
+ [L(19)+.2,12150,250,1.0,1250],[Tt(19,'bil')+.1,12480,250,1.35,1200],[Tt(19,'jagt')+.05,12575,285,1.6,1150],[Tt(19,'efter')+.1,12585,285,1.68,1150],[L(20)+.35,12800,200,1.05,1300],
+ [Tt(20,'stop')+.2,13060,300,1.05,1300],[Tt(20,'kæft')+.2,13110,290,1.1,1300],
  [Tt(21,'gøb')+.15,13450,-330,2.2,1250],[Tt(21,'knep')+.12,13450,-330,2.4,1250],
- [Tt(22,'læg')+.1,13230,-120,.95,1300],[Tt(22,'dæmper')-.05,13450,-330,2.0,1250],[Tt(22,'dæmpe',2)+.12,13450,-330,2.15,1250],
+ [Tt(22,'læg')+.1,13240,140,.95,1300],[Tt(22,'dæmper')-.05,13450,-330,2.0,1250],[Tt(22,'dæmpe',2)+.12,13450,-330,2.15,1250],
  [Tt(23,'pludselig')+.05,13852,-430,1.75,1250],[Tt(23,'tændt')-.05,13852,-430,1.9,1250],
  [Tt(23,'tændt')+.7,13800,-650,.82,1350],[Tt(24,'sneaky')-.1,13600,-450,.95,1350],[Tt(24,'sætte')+.35,13680,-450,1.05,1350],
  [L(25)+.3,14700,-1180,.6,1250],[Tt(25,'test')-.55,14880,-1050,.6,1250],[Tt(25,'test')+.05,15350,-60,1.22,1350],
