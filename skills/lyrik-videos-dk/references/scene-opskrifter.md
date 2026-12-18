@@ -759,3 +759,33 @@ solnedgang/solopgang og "i morgen", og når brugeren vil have noget nyt, der ikk
   midten i frame-0-størrelse, tælleren spinner tilbage til 24, og lyset er eftermiddag igen. Sidste frame = første frame
   (loop-diff 3,7 = kun korn).
 
+
+## Z. Poolen: en pool set lige oppefra gennem et sommerdøgn, nøgleord som oppustelige badebogstaver (Nik & Jay, TopGunn ft. Benjamin Hav, 2026-12-18)
+
+Kørende eksempel: `traening/nikjay-poolen/` (`poolen.html`, `poolen-scene.js`, `pool-ting.js`, `PLAN.md`, Remotion
+"NikJayPoolen" i `remotion/`). Brug den til glade sommer-/fest-sange (pool, sol, "vi", leg, kærlighed) når brugeren vil have en
+ny stil uden fotos, og som 2. stil til en sang, der allerede har én sommer-version (samme lyd og ordtider, helt nyt look).
+
+- **Bunden:** (W+60)×H mosaik af 30 px fliser på lys fuge, en mørkeblå bane med T-ender, afløb, dybde-gradient (multiply) og
+  støj. Den tegnes i 16 px vandrette strimler, der hver forskydes med to sinusser (`ph = t/TOTAL·TAU·20`) = lysbrydning.
+  **Kaustik:** 24 periodiske Worley-frames (F2−F1, celle 21 på 270×480, punkterne kører i cirkler), lagt på med screen +
+  en større kopi forskudt 12 frames. Frame-index `floor(((t/TOTAL·28)%1)·24)` = periodisk over loopet.
+- **Badebogstaver** (`pool-ting.js word()`): Fredoka 700 med tyk streg (0,15·size) i hver sit farve (`'rb'` = regnbue pr.
+  bogstav), derefter `puff()`: fire source-atop-pas med blur og forskudt kopi af formen = mørk rand, mørk side nede til
+  venstre, hvid highlight oppe til højre og en skarp spec-glans. Plus en søm-streg. Bages én gang pr. ord som sprite med
+  egen skygge. Lander på ordtiden med drop (skala 1,4 → 1 på 0,22 s), plask og en ring, og bobber let derefter.
+- **Badedyr som bogstavelige billeder:** flamingo-ring, generisk cabriolet set oppefra, to figurer i baderinge med durag
+  (generiske, ingen rigtige personer), badeand (lille → KÆMPE på "enormt"), hjerte, læber, solbriller, smiley-/prikket
+  badebold, spillekort der vender, luftmadrasser. Alle har skygge på bunden (forskudt og blurret) og bobber periodisk
+  (frekvenser rundet til hele perioder over TOTAL, så loopet passer).
+- **Plask uden lyd:** hvid skum-glød 0,3 s + dråber 0,6 s + 3 ringe, der breder sig i 2,4 s. Ingen SFX, kun billede.
+- **Døgnet:** ambient-multiply på vandet (dag → solnedgang 255,190,150 → nat 78,92,150 → blå time → solopgang). Solnedgangens
+  spejling er **orange glitter** (190 korte glimt i en ellipse + varm glød), ikke hvide streger. Nat: fire turkise poollys
+  (screen-glød fra væggene, tænder med 20 Hz-flimmer på ordet), bål i fadet med flakkende glød og spejlstribe, lanterner.
+- **Vigtigt for natten:** tingene på vandet tegnes i et **eget lag** (`OBJ`) og får kun en mild udgave af ambient
+  (source-atop-farve med alpha `0,12 + 0,5·(1 − lysstyrke)`), ellers bliver badedyrene grumsede om natten.
+- **Tekst:** nøgleord = badebogstaver i 156 px; småord i Fredoka 600 64 px hvid med navy kant. Zone y 96–640 og en mørk
+  top-scrim. Terrasse nederst med håndklæde, hvor artistnavnene står (bliver til "og ønsk det næste nummer" i outroen).
+- **Outro og loop:** tre luftmadrasser (pink/turkis/orange) glider ind en ad gangen med ♥ LIKE · ⊕ FØLG · 💬 SKRIV, glider ud
+  igen ved 54,85 s, og titelbogstaverne "NIK & JAY" flyder tilbage til deres frame-0-pladser. Ringene fades ud før slut.
+  Loop-diff sidste → første frame = samme som to almindelige nabo-frames (kun kaustik og korn).
