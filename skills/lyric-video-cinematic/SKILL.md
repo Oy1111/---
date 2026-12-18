@@ -148,6 +148,7 @@ Energi-fordeling alene giver fejl på 0,5–1,9 s. Brug i stedet denne kæde:
 - Vektor-figurer (Remotion-projekt "gigis-gertrud"): parametrisk `Bust` (ansigt med skin-gradient + rim, øjne med iris/glans/blink, bryn-vinkel, mund med overlæbe/underlæbe/tænder for smil, `talk` synket til ordtider) giver pæne, konsistente personer i den rene 404musikdk-stil. Hold hænder ude af billedet eller som simple former; busts frem for helkrop.
 
 ## 9. Brugerens faste ønsker (lært over flere videoer – gælder ALTID)
+- **Altid sømløst loop (2026-12-18):** slutningen glider over i starten, ingen fade til sort; længden er et helt antal slag, og lydens slutning crossfades ind i lyden lige før klippets start. Opskrift i `lyrik-videos-dk/references/scene-opskrifter.md` §O.
 - **Udvikl skillen hver gang:** efter hver ny video skrives nye lærdomme ind her (og i en-tagning-skillen ved én-tagnings-videoer), uden at brugeren skal bede om det.
 - **Én tagning frem for sceneskift:** brugeren foretrækker ét sammenhængende sted, hvor kun kameraet bevæger sig efter teksten (se `en-tagning-lyric-stil`). Hvert ord får en hændelse i samme verden.
 - **Realisme:** facader/rum med mange detaljer (teksturer genereret som PNG-mønstre: mursten, puds, tapet, trægulv), lyspøler og mørke (SVG-maske med "huller" omkring lyskilder), slagskygger, våde spejlinger, dis.

@@ -65,10 +65,10 @@ const SFN=[s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15,s16];
 const SCONE=['spot','diag','low','spot','band','spot','wide','right','full','none','rays','spot','diag','full','low','wide','spot'];
 const SDARK=[1,1,1,1,1,1,1,1,0,1,1,1,1,0,1,1,1];
 const PUSHES=[[SCN[9],8,9]];
-function coneAt(i,t){const P=CN[SCONE[i]];if(i===0){if(t<.12)return CN.none;return P}const k=eio(lin(t,SCN[i],SCN[i]+.32));if(k>=1)return P;const Q=CN[SCONE[i-1]];return Q.map((q,j)=>[lerp(q[0],P[j][0],k),lerp(q[1],P[j][1],k)])}
+function coneAt(i,t){const P=CN[SCONE[i]];if(i===0)return P;const k=eio(lin(t,SCN[i],SCN[i]+.32));if(k>=1)return P;const Q=CN[SCONE[i-1]];return Q.map((q,j)=>[lerp(q[0],P[j][0],k),lerp(q[1],P[j][1],k)])}
 function sceneAt(t){let s=0;for(let i=0;i<SCN.length;i++)if(t>=SCN[i]-1e-6)s=i;return s}
 function drawScene(i,t){coneNow=coneAt(i,t);X.fillStyle=DARK;X.fillRect(-60,-60,W+120,H+120);
- if(i===0&&t>=.12&&t<.36&&STEP%2==0){}else light(coneNow,95+i*7);
+ light(coneNow,i===SCN.length-1&&t>TOTAL-.3?95:95+i*7);// lyset er tændt fra første frame (loop)
  SFN[i](stp(t-SCN[i]),stp(t),i)}
 // ---------- tekst ----------
 const SMALL=new Set(['og','i','på','at','det','en','et','som','så','der','er','jeg','du','til','af','mig','dig','din','for','om','men','ikk','ikke','har','hvad','hva','vil','ha','helt','den','når','man','ved','bare','la','alt','kan','selv','snart','nogen','lave','prøver','længer','går','yeah','åh','gir','jeg','selvom','det','min']);
@@ -103,12 +103,12 @@ function oIcon(type,x,y){X.save();X.translate(x,y);cut(1);
  else if(type==='plus'){X.fillStyle=INK;X.beginPath();X.arc(0,0,40,0,TAU);X.fill();cut(0);X.fillStyle=WP;X.fillRect(-20,-5,40,10);X.fillRect(-5,-20,10,40)}
  else{X.fillStyle=INK;rp([[-42,-32],[42,-32],[42,22],[-6,22],[-26,42],[-22,22],[-42,22]],121,.6);X.fill();cut(0);X.fillStyle=WP;[-18,0,18].forEach(d=>X.fillRect(d-4,-9,8,8))}
  cut(0);X.restore()}
-function outroText(u,dark){
- if(u>.1){X.font='200px Anton';const a=X.measureText('FOR ').width,b=X.measureText('LIVET').width,x0=(W-a-b)/2;paintWord({w:'FOR',s:200,key:1},x0,420,u-.1,0,dark);if(u>.25)paintWord({w:'LIVET',s:200,key:1,red:1},x0+a,420,u-.25,0,dark)}
- if(u>.4){X.font='italic 62px Play';const w=X.measureText('Ukendt Kunstner').width;paintWord({w:'Ukendt Kunstner',s:62,f:'P'},(W-w)/2,530,u-.4,0,dark)}
- [['LIKE','hvis den ramte',.5],['FØLG','for mere',.75],['SKRIV','hvad du synes',1.0]].forEach(([a,b,t0],i)=>{if(u<t0)return;const y=1330+i*150;paintWord({w:a,s:112,key:1},250,y,u-t0,0,dark);X.font='112px Anton';const w=X.measureText(a).width;if(u>t0+.15)paintWord({w:b,s:52,f:'P'},250+w+24,y-8,u-t0-.15,0,dark)});
- if(u>1.3)paintWord({w:'og ønsk det næste nummer',s:50,f:'P'},250,1770,u-1.3,0,dark)}
-function outroIcons(u){[['heart',.5],['plus',.75],['bubble',1.0]].forEach(([ic,t0],i)=>{const k=lin(u,t0,t0+.13);if(k<=0)return;const y=1330+i*150,s=1+(1-backO(k))*.25;X.save();X.translate(170,y-38);X.scale(s,s);oIcon(ic,0,0);X.restore()})}
+function outroText(u,dark){const ex=cl((u+OUTRO-(TOTAL-.75))/.2);if(ex>=1)return;
+ if(u>.1){X.font='200px Anton';const a=X.measureText('FOR ').width,b=X.measureText('LIVET').width,x0=(W-a-b)/2;paintWord({w:'FOR',s:200,key:1},x0,420,u-.1,ex,dark);if(u>.25)paintWord({w:'LIVET',s:200,key:1,red:1},x0+a,420,u-.25,ex,dark)}
+ if(u>.4){X.font='italic 62px Play';const w=X.measureText('Ukendt Kunstner').width;paintWord({w:'Ukendt Kunstner',s:62,f:'P'},(W-w)/2,530,u-.4,ex,dark)}
+ [['LIKE','hvis den ramte',.5],['FØLG','for mere',.75],['SKRIV','hvad du synes',1.0]].forEach(([a,b,t0],i)=>{if(u<t0)return;const y=1330+i*150;paintWord({w:a,s:112,key:1},250,y,u-t0,ex,dark);X.font='112px Anton';const w=X.measureText(a).width;if(u>t0+.15)paintWord({w:b,s:52,f:'P'},250+w+24,y-8,u-t0-.15,ex,dark)});
+ if(u>1.3)paintWord({w:'og ønsk det næste nummer',s:50,f:'P'},250,1770,u-1.3,ex,dark)}
+function outroIcons(u){const ex=cl((u+OUTRO-(TOTAL-.75))/.2);if(ex>=1)return;[['heart',.5],['plus',.75],['bubble',1.0]].forEach(([ic,t0],i)=>{const k=lin(u,t0,t0+.13);if(k<=0)return;const y=1330+i*150-70*eo(ex),s=(1+(1-backO(k))*.25)*(1-eo(ex));X.save();X.translate(170,y-38);X.scale(s,s);oIcon(ic,0,0);X.restore()})}
 // ---------- komposition ----------
 const PK=[0,.2,.5,.78,.94,1.035,1.05,1.0,.985,1];
 function pushAt(t){for(const [pt,a,b] of PUSHES){const f=Math.round((t-pt)*30*1000)/1000;if(f>=0&&f<PK.length){const fi=Math.floor(f);return{a,b,p:PK[fi],v:(PK[fi]-(PK[fi-1]??0))*H}}}return null}
@@ -116,7 +116,7 @@ function drawLayer(i,t,L){const x=LX[L];x.setTransform(SC,0,0,SC,0,0);x.clearRec
  drawScene(i,t);X=keep;return[L1,L2][L]}
 let SHK=[],KEYS=[];
 function cam(t){const b=FIN.bob(t,GRID,KEYS),sh=FIN.shake(t,SHK),wv=FIN.weave(t,.8);
- const si=sceneAt(t),t0=SCN[si],t1=si<SCN.length-1?SCN[si+1]:TOTAL,u=(t-t0)/(t1-t0),dz=1+.04*eio(cl(u)),dx=(si%2?-1:1)*16*u;
+ const si=sceneAt(t),t0=SCN[si],t1=si<SCN.length-1?SCN[si+1]:TOTAL,u=(t-t0)/(t1-t0),bk=1-eio(lin(t,TOTAL-.6,TOTAL)),dz=1+.04*eio(cl(u))*bk,dx=(si%2?-1:1)*16*u*bk;
  const s=1.018*b.s*dz;M.setTransform(1,0,0,1,0,0);M.translate((W/2+b.dx+dx+sh.dx+wv.dx)*SC,(H/2+b.dy+sh.dy+wv.dy)*SC);M.rotate(b.rot+sh.rot);M.scale(s,s);M.translate(-W/2*SC,-H/2*SC)}
 function textPass(ctx,t,dark){ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.filter='none';ctx.clearRect(0,0,W*SC,H*SC);
  const b=FIN.bob(t,GRID,KEYS),sh=FIN.shake(t,SHK),wv=FIN.weave(t,.8);ctx.translate((b.dx+sh.dx+wv.dx)*SC,(b.dy*.6+sh.dy+wv.dy)*SC);ctx.scale(SC,SC);X=ctx;
@@ -135,8 +135,8 @@ function renderAt(t){STEP=Math.floor(t*15+1e-4);
  M.setTransform(1,0,0,1,0,0);M.drawImage(TXD,0,0);M.drawImage(TXL,0,0);
  FIN.grain(M,t,W*SC,H*SC,.085,.3,SC);FIN.dust(M,t,W*SC,H*SC,!!dark,1.3);FIN.film(M,t,W*SC,H*SC,{dark:!!dark});
  M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over';
- // fade ud til sidst
- if(t>TOTAL-.35){M.fillStyle=`rgba(8,8,8,${lin(t,TOTAL-.35,TOTAL)})`;M.fillRect(0,0,W*SC,H*SC)}}
+ // ingen fade til sort: slutningen glider over i starten (sømløst TikTok-loop)
+}
 window.renderAt=renderAt;window.TOTAL=TOTAL;
 Promise.all(['150px Anton','italic 100px Play'].map(f=>document.fonts.load(f))).then(()=>{
  BLOCKS=buildBlocks();KEYS=BLOCKS.flatMap(b=>b.items.filter(i=>i.key).map(i=>i.t));

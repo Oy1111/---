@@ -242,3 +242,11 @@ Mørk baggrund (#141414), creme papir kun inde i en lyskegle (5-punkts polygon, 
 - **Tekst-layout:** det sidste nøgleord starter sin egen store række. Er det et kort ord med flere ord efter (fx "Seksten *år* går så hurtigt"), hænger det alene ude til venstre, indtil resten kommer. Gør i stedet det lange ord til nøgleord. Rækker med et stort Å/Æ/Ø skal have lidt mere luft (0,95 × højden), ellers rammer ringen rækken ovenover.
 - **Lyd:** klip sangen med `afade` ind 0,04 s og ud de sidste 0,65 s, så outroen ikke stopper brat midt i vokalen.
 
+## O. Sømløst loop (brugerens krav: "Husk altid og lave loop", 2026-12-18)
+
+TikTok afspiller videoen igen og igen. Slutningen skal derfor glide direkte over i starten.
+
+- **Billedet:** de sidste ~0,75 s er en overgang tilbage til første scenes startbillede. Outro-teksten glider ud (grå, blur, op over 0,2 s), og outroens hovedmotiv bliver til det, første scene starter med. I "For Livet" falder hjertet ned i jorden, og rosen vokser op af den samme jord i starten. Lampen glider ned igen, keglen er den samme (`spot`), og kameraets zoom/pan lerpes tilbage til 1/0 i de sidste 0,6 s. Første scene må IKKE starte i sort (ingen "lyset tænder"-intro): frame 0 skal ligne sidste frame. Brug også samme seed til lyskeglens kanter.
+- **Lyden:** vælg længden som et helt antal slag, helst delelig med 8 (For Livet: 120 slag à 0,4648 s ≈ 55,77 s, afrundet til hele frames: 1673/30). Så rammer slutningen samme sted i takten som starten. De sidste 0,45 s crossfades (equal-power, cos/sin) med lyden LIGE FØR klippets start (`x[S0-0,45 : S0]`). Når videoen starter forfra, fortsætter lyden derfor naturligt. Lav det i numpy (soundfile), ikke med ffmpeg `acrossfade`, som gav en tom fil, når 2. input var præcis lige så langt som fade-tiden. Ingen fade ind i starten.
+- **Tjek:** render stills af [TOTAL−0,13, TOTAL−1/30, 0, 1/30, 0,1, 0,2] side om side. De skal ligne hinanden.
+

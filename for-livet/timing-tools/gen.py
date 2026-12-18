@@ -5,7 +5,7 @@
 import re, json, sys, numpy as np
 SCR='/tmp/claude-0/s/123556048734/scratchpad/'
 S0=float(sys.argv[1]) if len(sys.argv)>1 else 28.0
-TOTAL=55.0
+TOTAL=float(sys.argv[4]) if len(sys.argv)>4 else 55.0  # loop: helt antal slag (fx 120), afrundet til hele frames
 syl=json.load(open(SCR+'syl.json'))
 ons=np.array(syl['ons']);env=np.array(syl['env']);edt=syl['envdt'];EOFF=15.0
 thr=np.percentile(env,40)

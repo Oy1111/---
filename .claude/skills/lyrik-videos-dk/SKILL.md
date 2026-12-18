@@ -31,7 +31,8 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
 4. **Byg i canvas.** Kopiér den skabelon, der ligner mest, og hold kontrakten: `#c`, `renderAt(t)`, `TOTAL`, `window.ready`, `?scale=`. Hver scene er en funktion `sX(t)` på egen lag-canvas. Bag på kommer det fælles finish-pas i `renderAt` (§4).
 5. **Lyd.** Brug kun brugerens sang. **Ingen SFX**, medmindre brugeren selv beder om det (brugeren fik SFX fjernet igen på Kærlighed, 2026-12-10). `template/remotion-fin/sfx.py` findes, hvis de en dag ønskes.
 6. **Kritik-loop.** Render stills: `node template/render.mjs stills side.html mappe t1 t2 …`. Byg et kontaktark med `ffmpeg … tile=8x3` og læg det ved siden af referencens ark. Ret de 3 største afvigelser, og gentag mindst 2 gange.
-7. **Render og lever.**
+7. **Loop.** Planlæg overgangen fra outro tilbage til første scene allerede i scene-planen (se §5 og opskrift §O). Tjek med stills af de sidste 3 og første 3 frames side om side.
+8. **Render og lever.**
    - Render: `node template/render.mjs video side.html ud.mp4 --audio lyd.wav --workers 4`. Den skriver crf 18 og frames i `ud.mp4_frames`.
    - Lever: `ffmpeg -i ud.mp4 -c:v libx264 -crf 25 -preset slow -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart "Navn.mp4"`.
    - Slet `_frames`-mappen bagefter (den fylder ~0,5 GB).
@@ -110,6 +111,7 @@ Objekter **bouncer på beatet** (`FIN.bounce`: squash/stretch 2–4 %). Alt, der
 - [ ] Outro: titel i verdenen → ♥ LIKE "hvis den ramte" · ⊕ FØLG "for mere" · 💬 SKRIV "hvad du synes" + "og ønsk det næste nummer". Rækkerne kommer én ad gangen (~0,25 s mellemrum). Ikoner er tegnet med paths, ikke emoji.
 - [ ] Byer og steder er 3D-verdener med dybde, kamerabevægelse og spejling, ikke flade fotos.
 - [ ] Fotos og brands er krediteret (`assets/KREDITERING.md`).
+- [ ] **Loop (brugerens krav, altid):** sidste frame glider sømløst over i første frame. Ingen fade til sort, lyset/scenen er tændt fra frame 0, og kameraet er tilbage i startindstillingen. Lyden er et helt antal slag (helst delelig med 8), og slutningen crossfader ind i lyden lige før klippets start. Opskrift: `references/scene-opskrifter.md` §O.
 
 ## 5b. Finish i Remotion (React/SVG) i stedet for canvas
 

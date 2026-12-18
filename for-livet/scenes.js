@@ -272,7 +272,11 @@ function s16(lt,t,i){const T0=LS(i),tR=wt(i,'regn'),tS=wt(i,'storm'),k=backO(lin
   X.strokeStyle=CREAM;X.lineWidth=4;for(let j=0;j<46;j++){const r=R(j*13+5),x=r()*W,sp=900,y=((t*sp+r()*2000)%1100)+840;X.beginPath();X.moveTo(x,y);X.lineTo(x-16,y+60);X.stroke()}X.globalAlpha=1}
  // lyn på "storm"
  if(t>=tS&&t<tS+.35){const f=Math.floor((t-tS)*15);if(f%2==0){X.fillStyle='rgba(236,228,212,.35)';X.fillRect(0,0,W,H)}X.strokeStyle=CREAM;X.lineWidth=12;X.beginPath();let x=600,y=820;X.moveTo(x,y);[[-60,120],[50,60],[-80,150],[40,70]].forEach(([dx,dy])=>{x+=dx;y+=dy;X.lineTo(x,y)});X.stroke()}
- const o=eio(lin(t,OUTRO,OUTRO+.45)),beat=FIN.bounce(t,BEAT,.04);X.save();X.translate(540,lerp(cyH,930,o));X.scale(beat.sx,beat.sy);heart3d(0,0,sH*lerp(1,.62,o),lin(t,tR,OUTRO-.3)*.8,t);X.restore()}
+ const o=eio(lin(t,OUTRO,OUTRO+.45)),beat=FIN.bounce(t,BEAT,.04);
+ // loop: hjertet falder ned i jorden (rosen vokser op af den i starten), lampen glider ned igen
+ const lf=lin(t,TOTAL-.7,TOTAL-.12);
+ X.save();X.translate(540,lerp(cyH,930,o)+lf*lf*1550);X.rotate(lf*.5);X.scale(beat.sx,beat.sy);heart3d(0,0,sH*lerp(1,.62,o)*lerp(1,.6,lf),lin(t,tR,OUTRO-.3)*.8,t);X.restore();
+ const lp=backO(lin(t,TOTAL-.6,TOTAL-.2));if(lp>0){X.save();X.translate(0,(1-lp)*-200);X.strokeStyle=INK;X.lineWidth=5;X.beginPath();X.moveTo(540,-40);X.lineTo(540,40);X.stroke();fillP([[500,40],[580,40],[640,120],[440,120]],INK,30,false);X.restore()}}
 
 // ---------------- drop-shake: [tid, styrke] (stort 12-15, mellem 6-8, lille 3-4) ----------------
 function SHAKES(){const w=(i,s,d=0)=>wt(i,s)+d;return [
