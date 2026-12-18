@@ -229,3 +229,16 @@ Titel i verdenen (piktogram-noir: små gående mænd i lyset; showcase: hjerte-l
 - **SFX:** `thud` (landing), `slap` (papir), `whoosh`, `sweep` (op/ned), `slide` (metal-skodde), `creak` (dør), `chime`, `pop`, `click`, `whir` (projektor), `squelch` (pose), `flutter` (sedler), `hiss` (røg), `engine`, `flap` (kort).
 
 Læg SFX på præcis samme tider som `SHK`-listen og nøgleordene i HTML'en.
+
+## N. Lyskeglen som rød tråd (piktogram-noir, "For Livet", 2026-12-18)
+
+Mørk baggrund (#141414), creme papir kun inde i en lyskegle (5-punkts polygon, `destination-out` + halftone-penumbra), sorte papirsilhuetter og ÉN rød accent (#d4392b). Keglerne ligger i en tabel (`spot`, `diag`, `low`, `band`, `wide`, `right`, `full`, `rays`, `none`) og lerpes over 0,32 s ved hvert sceneskift. Kode: `for-livet/index.html` + `scenes.js` + `figs.js`.
+
+- **Overgang = arvet form.** Det, der slutter en scene, starter den næste: rosens blade → sløjfen på en gaveæske, æsker → sandsække til en dæmning, vand → spiral, spiralens skår → fartstriber, striber → lampen over to stole, taleboble → grå sky, røg fra askebægeret → hovedprofil (`FIN.resample` + `alignOff` + `morph`), telefonens lys → månen på vandet, flaske-tal → 16-tæller, kalenderblad → kort, kort → pop-up-skov, handske → hjerte.
+- **Grå dag:** en lille grå sky (cirkler med `HTDK`-halftone) over en figur med hængende hoved, og småregn under skyen fra scenens start. På "grå" bliver hele keglen grå halftone med regn. Lad aldrig scenen stå tom, mens man venter på nøgleordet.
+- **Telefon om natten:** ingen kegle (`none`), kun radial glød fra skærmen. Hånd med tommel, fingre og håndflade, vindue med måne. Chatbobler popper med `backO`, skrive-prikker, klokken 03:12. Rødt hjerte på "op'".
+- **Under vand:** overfladen tipper ned til "dybt". Læg en mørk gradient bag tekstzonen (0–780 px), ellers bliver split-teksten mellemgrå og ulæselig. Figuren flyder med armene ud til siden (armene lige op ligner kaninører).
+- **Boksehandske (tegnes, så den læses som handske og ikke som en rød pille):** mørkerød manchet med cremefarvede kryds-snørebånd, en creme kant mellem manchet og næve, en stor næve der er højere end manchetten, og tommelfingeren som en lap langs OVERSIDEN med en mørk søm på undersiden og en stiplet søm. Tommelfingeren midt på næven ligner en mund. Boksering bag figuren (2 hjørnestolper, reb sort/rød/sort) fortæller "Tyson" uden at tegne en rigtig person.
+- **Tekst-layout:** det sidste nøgleord starter sin egen store række. Er det et kort ord med flere ord efter (fx "Seksten *år* går så hurtigt"), hænger det alene ude til venstre, indtil resten kommer. Gør i stedet det lange ord til nøgleord. Rækker med et stort Å/Æ/Ø skal have lidt mere luft (0,95 × højden), ellers rammer ringen rækken ovenover.
+- **Lyd:** klip sangen med `afade` ind 0,04 s og ud de sidste 0,65 s, så outroen ikke stopper brat midt i vokalen.
+

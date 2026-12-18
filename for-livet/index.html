@@ -62,7 +62,7 @@ let coneNow=null;
 <script>
 // ---------- scener ----------
 const SFN=[s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15,s16];
-const SCONE=['spot','diag','low','spot','band','spot','wide','right','full','phone','rays','spot','diag','full','low','wide','spot'];
+const SCONE=['spot','diag','low','spot','band','spot','wide','right','full','none','rays','spot','diag','full','low','wide','spot'];
 const SDARK=[1,1,1,1,1,1,1,1,0,1,1,1,1,0,1,1,1];
 const PUSHES=[[SCN[9],8,9]];
 function coneAt(i,t){const P=CN[SCONE[i]];if(i===0){if(t<.12)return CN.none;return P}const k=eio(lin(t,SCN[i],SCN[i]+.32));if(k>=1)return P;const Q=CN[SCONE[i-1]];return Q.map((q,j)=>[lerp(q[0],P[j][0],k),lerp(q[1],P[j][1],k)])}
@@ -83,7 +83,7 @@ function buildBlocks(){const out=[];LINES.forEach((L,li)=>{let cur=[];const chun
    b.items.forEach((it,k)=>{it.s=k===lk?Math.min(200,base*1.85):it.f==='P'?base*.92:it.key?base*1.18:base;ctx.font=fnt(it);it.wd=ctx.measureText(it.w).width});
    const rows=[];let row=null;b.items.forEach((it,k)=>{const g=it.s*.24;if(k===lk||!row||row.w+it.wd+g>960){row={items:[],w:-g};rows.push(row)}row.items.push(it);row.w+=it.wd+g});
    rows.forEach(r=>{r.w+=0;if(r.w>960){const q=960/r.w;r.items.forEach(it=>{it.s*=q;it.wd*=q});r.w=960}});
-   let y=236;rows.forEach(r=>{const hs=Math.max(...r.items.map(it=>it.s));y+=hs*.84;r.y=y;y+=hs*.2});return{rows,h:y}};
+   let y=236;rows.forEach((r,ri)=>{const hs=Math.max(...r.items.map(it=>it.s));y+=hs*(ri&&r.items.some(it=>it.f==='A'&&it.s>hs*.9&&/[ÅÄÖ]/.test(it.w))?.95:.84);r.y=y;y+=hs*.2});return{rows,h:y}};
   let L=lay(1);if(L.h>700)L=lay(Math.max(.72,(700-236)/(L.h-236)));b.rows=L.rows;b.h=L.h;
   b.rows.forEach(r=>{let w=0;r.items.forEach((it,k)=>{w+=it.wd+(k<r.items.length-1?it.s*.24:0)});r.w=w})});return out}
 const fnt=it=>it.f==='P'?`italic ${it.s}px Play`:`${it.s}px Anton`;

@@ -111,8 +111,13 @@ function s6(lt,t,i){const T0=LS(i),tG=wt(i,'grå'),tA=wt(i,'askebæger');
  // grå dag: halftone-grå + småregn over lyset
  const g=lin(t,tG,tG+.3);if(g>0){X.save();FIN.rp(X,coneNow,1.4,95);X.clip();X.globalAlpha=.55*g;X.fillStyle=HT;X.fillRect(0,0,W,H);X.globalAlpha=.5*g;X.strokeStyle='#3a3a3a';X.lineWidth=3;
   for(let j=0;j<40;j++){const r=R(j*19+STEP%4),x=r()*W,y=r()*H;X.beginPath();X.moveTo(x,y);X.lineTo(x-14,y+60);X.stroke()}X.restore()}
- // boblen fra før driver op og bliver til en grå sky
- const kb=lin(t,T0,T0+.5);smokeFill(FIN.plume(540,1010-kb*240,10+kb*60,200+kb*200,t,4,16).map(([x,y])=>[x,y-kb*80]),t,(1-kb)*.9);
+ // taleboblen fra før bliver til en lille grå sky over en figur med hængende hoved
+ const kb=eio(lin(t,T0,T0+.45)),cx=lerp(540,880,kb),cy=lerp(1010,930,kb);
+ const draw=()=>fig(880,GY,.9,{hat:'hood',dir:-1,lean:.08,seed:610});castShadow(draw,GY,.5,.08,.6);draw();
+ X.save();X.globalAlpha=kb;X.strokeStyle='#4a4844';X.lineWidth=4;for(let j=0;j<9;j++){const r=R(j*7+3),x=cx-110+r()*220,y=cy+40+((t*700+r()*400)%330);X.beginPath();X.moveTo(x,y);X.lineTo(x-8,y+42);X.stroke()}X.restore();
+ const C=[[-95,18,62],[-35,-22,78],[40,-12,70],[100,20,56],[0,30,64]];
+ X.save();cut(1,{b:6,x:6,y:8});X.fillStyle=mix(WP,'#5b5852',kb);C.forEach(([x,y,r])=>{X.beginPath();X.arc(cx+x*lerp(.8,1,kb),cy+y*lerp(.7,1,kb)+Math.sin(t*2+x)*4,r*lerp(.75,1,kb),0,TAU);X.fill()});cut(0);
+ X.globalAlpha=.6*kb;X.fillStyle=HTDK;C.forEach(([x,y,r])=>{X.beginPath();X.arc(cx+x,cy+y+12,r*.8,0,TAU);X.fill()});X.restore();
  // askebægeret lander på "askebæger"
  if(t>=tA-.22){const k=lin(t,tA-.22,tA),y=1560-(1-k*k)*1100;X.save();X.translate(540,y);X.scale(2.4,2.4);X.translate(-540,-1560);ashtray(540,1560);X.restore();
   if(t>tA){const tip=[540-60*2.4-4,1560-26*2.4];const len=lerp(80,620,lin(t,tA,LE(i)));smokeFill(FIN.plume(tip[0]+10,tip[1]-6,len,90,t,5,18),t,.95);smokeBits(tip[0],tip[1],len,t,.8)}}}
@@ -138,31 +143,39 @@ function s7(lt,t,i){const T0=LS(i),tT=wt(i,'tanker'),tF=wt(i,'flere'),tP=wt(i,'p
   if(t>=tF){const k=lin(t,tF,tF+.5);X.save();X.translate(560+k*60,1000-k*420);const s=backO(cl(k*2),2);X.scale(s,s);X.fillStyle=WP;cut(1);X.beginPath();X.arc(0,0,90,0,TAU);X.fill();cut(0);X.fillStyle=RED;X.font='90px Anton';X.textAlign='center';X.textBaseline='middle';X.fillText('!',0,4);X.restore()}}}
 
 // ---------------- 8: "Hastesager, stress og jag, når alt er svært og alt det der" (lys scene) ----------------
-function s8(lt,t,i){const T0=LS(i),tH=wt(i,'hastesager'),tS=wt(i,'stress'),tJ=wt(i,'jag'),tA=wt(i,'svært');
- // papirer regner ned og lægger sig i en bunke
- const n=Math.floor(lin(t,T0,LE(i))*18);
- for(let j=0;j<n;j++){const r=R(j*37+11),t0=T0+j*(LE(i)-T0)/18,k=lin(t,t0,t0+.35),x=160+r()*760,y=lerp(-200,1500-Math.floor(j/4)*40-r()*60,eo(k));
-  paperSheet(x,y,(r()-.5)*.8+(1-k)*2,.8,{sd:j,stamp:j===2?lin(t,tH,tH+.08):j===5?lin(t,tS,tS+.08):j===9?lin(t,tA,tA+.08):0,word:j===5?'STRESS':j===9?'SVÆRT':'HASTER'})}
+function s8(lt,t,i){const T0=LS(i),T1=LE(i),tH=wt(i,'hastesager'),tS=wt(i,'stress'),tJ=wt(i,'jag'),tA=wt(i,'svært');
+ // papirer i luften der hvirvler hen over billedet
+ for(let j=0;j<11;j++){const r=R(j*53+7),sp=.32+r()*.25,ph=((t-T0)*sp+r())%1,x=-220+ph*1520,y=720+r()*820+Math.sin(ph*6+j)*90;
+  paperSheet(x,y,(ph*7+j)*(r()<.5?-1:1),.42+r()*.25,{sd:40+j})}
+ // bunke der vokser i bunden
+ const n=Math.floor(lin(t,T0,T1)*14);
+ for(let j=0;j<n;j++){const r=R(j*37+11),t0=T0+j*(T1-T0)/14,k=lin(t,t0,t0+.3);paperSheet(120+r()*840,lerp(-260,1720-Math.floor(j/5)*50-r()*40,eo(k)),(r()-.5)*.9+(1-k)*2,.7,{sd:j})}
+ // store ark der smækker ned midt i billedet og bliver stemplet
+ [[tH,'HASTER',-.12,430],[tS,'STRESS',.1,650],[tA,'SVÆRT',-.05,540]].forEach(([tt,wd,ro,x],j)=>{if(t<tt-.18)return;const k=lin(t,tt-.18,tt),sc=lerp(2.2,1.25,eo(k));
+  X.save();X.globalAlpha=Math.min(1,k*3);paperSheet(x,1150+j*40,ro,sc,{sd:90+j,stamp:t>=tt?1:0,word:wd});X.restore()});
  // ur med figur der løber på kanten (jag)
- if(t>=tJ-.3){const k=backO(lin(t,tJ-.3,tJ)),cy=1180;X.save();X.translate(540,cy);X.scale(k,k);X.translate(-540,-cy);
-  clockFace(540,cy,250,t*8,t*60);fig(540,cy-250,.62,{hat:'hood',dir:1,ph:t*16,lean:.18,armF:Math.sin(t*16)*.9,armB:-Math.sin(t*16)*.9,seed:240});X.restore()}}
+ if(t>=tJ-.3){const k=backO(lin(t,tJ-.3,tJ)),cy=1250;X.save();X.translate(540,cy);X.scale(k,k);X.translate(-540,-cy);
+  clockFace(540,cy,230,t*8,t*60);fig(540,cy-230,.6,{hat:'hood',dir:1,ph:t*16,lean:.18,armF:Math.sin(t*16)*.9,armB:-Math.sin(t*16)*.9,seed:240});X.restore()}}
 
 // ---------------- 9: "Er du vågen om natten, så skriv til mig, jeg' altid op'" ----------------
 function s9(lt,t,i){const T0=LS(i),tV=wt(i,'vågen'),tN=wt(i,'natten'),tS=wt(i,'skriv'),tA=wt(i,'altid'),tO=wt(i,'op');
  // vindue med måne
  X.save();X.translate(850,800);fillP([[-150,-200],[150,-200],[150,200],[-150,200]],'#232323',260,false);X.save();X.beginPath();X.rect(-140,-190,280,380);X.clip();moon(40,-60,60+lin(t,tN,tN+.3)*10);X.restore();
  X.fillStyle=INK;X.fillRect(-6,-200,12,400);X.fillRect(-150,-6,300,12);X.restore();
- // telefon i hænderne
- const z=eio(lin(t,T0,T0+.5));const s=lerp(.6,1.05,z),cy=lerp(1500,1240,z);
+ // telefonens skær i mørket
+ const z=eio(lin(t,T0,T0+.5));
+ {const g=X.createRadialGradient(500,1240,40,500,1240,760);g.addColorStop(0,'rgba(236,228,212,.42)');g.addColorStop(.5,'rgba(236,228,212,.12)');g.addColorStop(1,'rgba(236,228,212,0)');X.fillStyle=g;X.fillRect(0,400,W,H)}const s=lerp(.6,1.05,z),cy=lerp(1500,1240,z);
  phone(500,cy,s,{clock:'03:12',msgs:[['ER DU VÅGEN?',-1,lin(t,tV,tV+.15)],['SKRIV TIL MIG',1,lin(t,tS,tS+.15)],['JEG\u2019 ALTID OP\u2019 \u2665',1,lin(t,tA,tA+.15)]],typing:t>tV+.3&&t<tS?t:0});
- // hænder
- X.save();X.translate(500,cy);X.scale(s,s);fillP([[-260,200],[-180,160],[-150,330],[-240,420]],INK,270);fillP([[260,200],[180,160],[150,330],[240,420]],INK,271);X.restore();
+ // hånd: tommel på venstre kant, fingre på højre kant, håndflade bag bunden
+ X.save();X.translate(500,cy);X.scale(s,s);fillP([[-150,300],[190,240],[240,560],[-120,620]],'#1c1c1c',270,false);
+ fillP([[-236,120],[-196,96],[-150,230],[-120,330],[-210,350]],'#262626',271);
+ [0,1,2,3].forEach(j=>fillP([[196,-40+j*92],[232,-30+j*92],[236,30+j*92],[198,40+j*92]],'#262626',272+j,true,.4));X.restore();
  if(t>=tO){const k=backO(lin(t,tO,tO+.2));X.save();X.translate(820,1120);X.scale(k,k);X.fillStyle=RED;heartPath(0,0,160);X.fill();X.restore()}}
 
 // ---------------- 10: "Selvom jeg' på dybt vand, gi'r jeg klar besked som flaskepost" ----------------
 function s10(lt,t,i){const T0=LS(i),tD=wt(i,'dybt'),tK=wt(i,'klar'),tF=wt(i,'flaskepost');
  // tilt ned under overfladen og op igen på "flaskepost"
- const down=eio(lin(t,T0,tD)),up=eio(lin(t,tF-.35,tF+.1));const surf=lerp(1150,420,down)+lerp(0,700,up);
+ const down=eio(lin(t,T0,tD)),up=eio(lin(t,tK,tF));const surf=lerp(1150,420,down)+lerp(0,700,up);
  // himmel over overfladen (mørk), vand under
  const g=X.createLinearGradient(0,surf,0,H);g.addColorStop(0,'rgba(36,34,32,.0)');g.addColorStop(1,'rgba(8,8,8,.85)');
  water(surf,t,{rows:0,amp:10,col:'rgba(18,18,18,.55)'});X.fillStyle=g;X.fillRect(0,surf,W,H);
@@ -170,9 +183,10 @@ function s10(lt,t,i){const T0=LS(i),tD=wt(i,'dybt'),tK=wt(i,'klar'),tF=wt(i,'fla
  X.save();X.beginPath();X.rect(0,surf,W,H);X.clip();X.globalAlpha=.35;X.fillStyle=HT;for(let j=0;j<4;j++){const x=200+j*220+Math.sin(t*.8+j)*30;X.beginPath();X.moveTo(x,surf);X.lineTo(x+60,surf);X.lineTo(x+260,H);X.lineTo(x+120,H);X.fill()}X.restore();
  // måne-spejling på overfladen (fra telefonens lys)
  X.fillStyle=CREAM;X.globalAlpha=.8;for(let j=0;j<5;j++){X.fillRect(700-j*14+Math.sin(t*3+j)*10,surf-30+j*14,60+j*20,5)}X.globalAlpha=1;
+ {const g=X.createLinearGradient(0,0,0,780);g.addColorStop(0,'rgba(12,12,12,.9)');g.addColorStop(.75,'rgba(12,12,12,.6)');g.addColorStop(1,'rgba(12,12,12,0)');X.fillStyle=g;X.fillRect(-60,-60,W+120,840)}
  // figuren (kasket) svæver under vandet med bobler
  const fy=surf+760+Math.sin(t*2)*18+lin(t,tD,tK)*120;
- X.save();X.translate(420,fy);X.rotate(-.15+Math.sin(t*1.6)*.05);fig(0,0,.9,{hat:'cap',dir:1,armF:2.7,elF:-.3,armB:2.9,elB:.2,legF:.25,legB:-.2,knF:.3,knB:.5,seed:300});X.restore();
+ X.save();X.translate(420,fy);X.rotate(-.15+Math.sin(t*1.6)*.05);fig(0,0,.9,{hat:'cap',dir:1,armF:1.75,elF:-.5,armB:-1.6,elB:.6,legF:.25,legB:-.2,knF:.3,knB:.5,seed:300});X.restore();
  X.strokeStyle='rgba(236,228,212,.7)';X.lineWidth=3;for(let j=0;j<8;j++){const r=R(j*11+4),age=((t*.6)+r())%1;X.beginPath();X.arc(440+r()*60+Math.sin(age*8)*10,fy-560-age*600,6+r()*10,0,TAU);X.stroke()}
  // flasken stiger op fra hånden og springer op gennem overfladen
  if(t>=tK){const k=eio(lin(t,tK,tF)),bx=lerp(520,600,k),by=lerp(fy-600,surf-60,k)-(t>tF?Math.sin(PI*lin(t,tF,tF+.4))*200:0);bottle(bx,by,.9,Math.sin(t*3)*.25+.3,{});
@@ -222,7 +236,7 @@ function s14(lt,t,i){const T0=LS(i),tA=wt(i,'alene'),tV=wt(i,'vildmarken'),tS=wt
  // stjerner
  X.fillStyle=CREAM;for(let j=0;j<26;j++){const r=R(j*29+1),tw=.5+.5*Math.sin(t*5+j);X.globalAlpha=lin(t,T0,T0+.6)*(.4+.6*tw);X.beginPath();X.arc(r()*W,680+r()*420,2+r()*3,0,TAU);X.fill()}X.globalAlpha=1;
  const PIN=[[90,520],[230,400],[360,600],[780,560],[900,430],[1010,620],[160,300],[960,300]];
- PIN.forEach(([x,h],j)=>pine(x,GY-20,h,backO(lin(t,T0+.25+j*.07,T0+.55+j*.07),1.4),430+j*6));
+ PIN.forEach(([x,h],j)=>pine(x,GY-20,h,backO(lin(t,T0+.25+j*.07,T0+.55+j*.07),1.4),430+j*6,(x<120||x>990)?INK:HTD));
  tent(720,GY-20,1,backO(lin(t,tA-.2,tA+.1),1.4),lin(t,tV,tV+.3));
  if(t>=tV)campfire(470,GY+20,1,t);
  // to figurer ved bålet
@@ -232,10 +246,13 @@ function s14(lt,t,i){const T0=LS(i),tA=wt(i,'alene'),tV=wt(i,'vildmarken'),tS=wt
 // ---------------- 15: "Så når livet slår som Tyson, hårdt" ----------------
 function s15(lt,t,i){const T0=LS(i),tL=wt(i,'slår'),tT=wt(i,'tyson'),tH=wt(i,'hårdt');
  // boksering-reb
- X.strokeStyle=CREAM;X.lineWidth=12;for(let j=0;j<3;j++){X.beginPath();X.moveTo(-60,1250+j*120);X.lineTo(W+60,1210+j*120);X.stroke()}
+ // ring: hjørnestolper og tre reb (sort, rød, sort) bag figuren
+ fillP([[40,1060],[78,1060],[78,GY+40],[40,GY+40]],INK,520,true,.4);fillP([[1002,1040],[1040,1040],[1040,GY+40],[1002,GY+40]],INK,521,true,.4);
+ [[1130,INK],[1260,RED],[1390,INK]].forEach(([y,c],j)=>{X.strokeStyle=c;X.lineWidth=14;X.beginPath();X.moveTo(-60,y+8);X.quadraticCurveTo(540,y+30+Math.sin(t*3+j)*6,W+60,y-10);X.stroke()});
  X.fillStyle=RED;X.fillRect(-60,1600,W+120,30);
- const draw=()=>fig(640,GY+40,1.0,{hat:'hood',dir:-1,lean:t>tL?-.25*Math.exp(-(t-tL)*3):0,armF:2.2,elF:1.6,armB:2.0,elB:1.7,seed:500});draw();
- const punch=(t0,y,big)=>{const k=lin(t,t0-.12,t0),back=lin(t,t0+.15,t0+.5);if(k<=0||back>=1)return;const x=lerp(-500,big?380:260,eo(k))-back*500;glove(x,y,big?1.5:1.1,-.1)};
+ const kb=t>tH?eo(lin(t,tH,tH+.3)):0;const draw=()=>fig(640+kb*160,GY+40,1.0,{hat:'hood',dir:-1,lean:(t>tL?-.25*Math.exp(-(t-tL)*3):0)-kb*.3*Math.exp(-(t-tH)*1.5),armF:2.2,elF:1.6,armB:2.0,elB:1.7,seed:500});draw();
+ const punch=(t0,y,big)=>{const k=lin(t,t0-.12,t0),back=lin(t,t0+.15,t0+.5);if(k<=0||back>=1)return;const x=lerp(-560,big?470:380,eo(k))-back*560;
+  if(k<1||back<.2){X.fillStyle=INK;for(let j=0;j<5;j++){const yy=y-110+j*55;X.fillRect(x-900+j*40,yy,560-j*30,j%2?6:10)}}glove(x,y,big?1.2:.95,-.06)};
  punch(tL,1080,0);punch(tT,1180,0);punch(tH,1120,1);
  if(t>=tH&&t<tH+.12){X.fillStyle='rgba(236,228,212,.5)';X.fillRect(0,0,W,H)}}
 

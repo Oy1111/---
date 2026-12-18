@@ -21,6 +21,7 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
 
 1. **Sang og tekst.** Tag brugerens lyd og tekst. Find BPM og beat-grid, og lav ordtider.
    - Brug **motion-reel** til transskription og word alignment, hvis teksten ikke er timet.
+   - Eller brug `template/timing/` (Whisper turbo via sherpa-onnx + markup-filen `tekst.txt` → `timing.js`). Se README'en og lyric-video-cinematic §8.
    - Uden lyd: lav et beat med `template/beat6.py` som skabelon (kun numpy, 90 BPM, SFX på hver hændelse).
 2. **Vælg stil.** Brug tabellen i §2: ud fra coveret, stemningen eller brugerens ønske. Én stil pr. video, eller én pr. del i en lang sang. Er der et cover, så byg verdenen i coverets farver og motiver (V5 og N07 starter med coveret).
 3. **Scene-plan: én bogstavelig scene pr. linje.**

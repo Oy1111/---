@@ -204,9 +204,20 @@ function backpack(x,gy,s){X.save();X.translate(x,gy);X.scale(s,s);fillP([[-80,0]
  fillP([[-60,-110],[60,-110],[60,-20],[-60,-20]],RED2,1031,false,.4);X.fillStyle=WP;X.font='30px Anton';X.textAlign='center';X.fillText('SPEJDER',0,-160);X.fillText('SPORT',0,-128);
  X.strokeStyle=INK;X.lineWidth=10;X.beginPath();X.moveTo(-40,-240);X.quadraticCurveTo(0,-290,40,-240);X.stroke();X.restore()}
 
-// ---------- boksehandske ----------
+// ---------- boksehandske (profil, slår mod højre). Origo = knoernes midte ----------
 function glove(cx,cy,s,ro){X.save();X.translate(cx,cy);X.rotate(ro);X.scale(s,s);
- fillP([[-150,-120],[60,-150],[150,-90],[170,20],[120,120],[-40,140],[-150,90]],RED,1040);
- X.fillStyle=RED2;rp([[-150,40],[120,60],[120,120],[-40,140],[-150,90]],1041,.6);X.fill();
- fillP([[-150,-110],[-260,-100],[-260,90],[-150,80]],WP,1042,true,.5);X.fillStyle=RED;X.fillRect(-250,-20,90,26);
- X.fillStyle='rgba(255,255,255,.3)';X.beginPath();X.ellipse(40,-90,70,20,-.2,0,TAU);X.fill();X.restore()}
+ // manchet: mørkerød med snøre, creme-kant mod næven
+ fillP([[-330,-74],[-160,-92],[-160,92],[-330,74]],RED2,1042,true,.5);
+ X.strokeStyle=WP;X.lineWidth=6;X.lineCap='round';for(let i=0;i<3;i++){const x=-300+i*42;X.beginPath();X.moveTo(x,-60);X.lineTo(x+30,-14);X.moveTo(x+30,-60);X.lineTo(x,-14);X.stroke()}
+ // næven: stor rund front, højere end manchetten
+ const fist=()=>{X.beginPath();X.moveTo(-175,-104);X.bezierCurveTo(-130,-176,60,-196,150,-146);X.bezierCurveTo(224,-104,246,4,214,82);X.bezierCurveTo(184,152,60,170,-40,156);X.bezierCurveTo(-110,148,-162,126,-175,104);X.closePath()};
+ X.fillStyle=RED;cut(1,{b:10,x:8,y:10});fist();X.fill();cut(0);
+ X.save();fist();X.clip();X.fillStyle=RED2;X.beginPath();X.moveTo(-180,96);X.bezierCurveTo(-60,128,80,124,240,60);X.lineTo(240,220);X.lineTo(-180,220);X.fill();X.globalAlpha=.4;X.fillStyle=HTD;X.fillRect(-180,70,440,150);X.restore();
+ // tommelfingeren: lap langs oversiden, spids krummer ned foran; søm på undersiden
+ const th=()=>{X.beginPath();X.moveTo(-160,-100);X.bezierCurveTo(-110,-196,70,-214,152,-158);X.bezierCurveTo(196,-128,186,-78,140,-70);X.bezierCurveTo(70,-60,-50,-56,-160,-34);X.closePath()};
+ X.fillStyle=RED;cut(1,{b:6,x:4,y:7});th();X.fill();cut(0);
+ X.strokeStyle=RED2;X.lineWidth=8;X.lineJoin='round';X.lineCap='round';X.beginPath();X.moveTo(152,-158);X.bezierCurveTo(196,-128,186,-78,140,-70);X.bezierCurveTo(70,-60,-50,-56,-160,-34);X.stroke();
+ X.lineWidth=5;X.setLineDash([9,11]);X.beginPath();X.moveTo(-140,-50);X.bezierCurveTo(-40,-70,60,-76,128,-84);X.stroke();X.setLineDash([]);
+ // creme kant mellem manchet og næve
+ fillP([[-192,-100],[-160,-108],[-160,110],[-192,100]],WP,1043,false);
+ X.fillStyle='rgba(255,250,240,.35)';X.beginPath();X.ellipse(20,-168,70,12,-.08,0,TAU);X.fill();X.restore()}
