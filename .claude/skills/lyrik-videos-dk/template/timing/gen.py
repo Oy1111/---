@@ -1,3 +1,4 @@
+import os
 # Bygger ../timing.js ud fra tekst.txt (markup) + vokal-anslag.
 # Markup pr. linje:  ord  |  = ny tekstbid  *ord = nøgleord  !ord = rødt  ord@37.25 = fast tid (anker)
 # Linjens første ord SKAL have et anker. Ord imellem ankre fordeles efter stavelser over den aktive vokal-tid
@@ -5,9 +6,9 @@
 import re, json, sys, numpy as np
 SCR='/tmp/claude-0/s/123556048734/scratchpad/'
 S0=float(sys.argv[1]) if len(sys.argv)>1 else 28.0
-TOTAL=55.0
+TOTAL=float(sys.argv[4]) if len(sys.argv)>4 else 55.0  # loop: helt antal slag (fx 120), afrundet til hele frames
 syl=json.load(open(SCR+'syl.json'))
-ons=np.array(syl['ons']);env=np.array(syl['env']);edt=syl['envdt'];EOFF=15.0
+ons=np.array(syl['ons']);env=np.array(syl['env']);edt=syl['envdt'];EOFF=float(os.environ.get('EOFF','15'))  # hvor vocals.wav starter i mp3'en (sæt EOFF=5 osv.)
 thr=np.percentile(env,40)
 def active(a,b):
     i0=int((a-EOFF)/edt);i1=int((b-EOFF)/edt);seg=env[i0:i1]>thr;return seg,i0
@@ -61,7 +62,7 @@ for L in lines:
         fl=w['key']|(2 if w['brk'] else 0)|(4 if w['red'] else 0)
         ws.append([w['w'],round(w['t']-S0,3),fl])
     out.append({'w':ws})
-beats=json.load(open(SCR+'beats.json'))
+beats=json.load(open(SCR+'beats.json'));beats=beats['beats'] if isinstance(beats,dict) else beats
 B=[round(b-S0,3) for b in beats if S0-.01<=b<=S0+TOTAL]
 BEAT=float(np.median(np.diff(beats)))
 OUTRO=float(sys.argv[3]) if len(sys.argv)>3 else 52.6

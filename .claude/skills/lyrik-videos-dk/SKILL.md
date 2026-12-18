@@ -21,7 +21,8 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
 
 1. **Sang og tekst.** Tag brugerens lyd og tekst. Find BPM og beat-grid, og lav ordtider.
    - Brug **motion-reel** til transskription og word alignment, hvis teksten ikke er timet.
-   - Eller brug `template/timing/` (Whisper turbo via sherpa-onnx + markup-filen `tekst.txt` → `timing.js`). Se README'en og lyric-video-cinematic §8.
+   - Eller brug `template/timing/`. **Bedst: `ctc_align.py`** (forced alignment af den kendte tekst med omnilingual 1B CTC, på både vokal og mix). Whisper turbo (`fine.py`/`ver.py`) bruges kun til at afgøre usikre ord. Resultatet skrives i markup-filen `tekst.txt` → `gen.py` → `timing.js`. Se README'en og lyric-video-cinematic §8.
+   - BPM: autokorrelation af onset-envelopen, ikke `librosa.beat.beat_track` (gav 125 i stedet for 94 BPM på drill).
    - Uden lyd: lav et beat med `template/beat6.py` som skabelon (kun numpy, 90 BPM, SFX på hver hændelse).
 2. **Vælg stil.** Brug tabellen i §2: ud fra coveret, stemningen eller brugerens ønske. Én stil pr. video, eller én pr. del i en lang sang. Er der et cover, så byg verdenen i coverets farver og motiver (V5 og N07 starter med coveret).
 3. **Scene-plan: én bogstavelig scene pr. linje.**
