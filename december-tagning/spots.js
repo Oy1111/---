@@ -21,7 +21,7 @@ function scarfAt(t){const m1=T(8,'mist'),m2=T(8,'mist',2),j=T(12,'mist'),m3=T(13
  return{x:7905,y:-2858,ang:PI*.15+.12*Math.sin(t*4),wav:24,len:230,sp:8,hang:1}}
 // ---------- A: baren DECEMBER ----------
 const HX=560,HY=-700,HS=300;
-function heartState(t){const kn=T(0,'kniv'),on=T(23,'tændt');return{fall:t>=on?0:lin(t,kn-.3,kn),stuck:t>=kn&&t<on,cracked:t>=kn&&t<on}}
+function heartState(t){const kn=T(0,'kniv'),on=T(23,'tændt');return{fly:t>=kn-.22&&t<on?eo(lin(t,kn-.22,kn)):-1,stuck:t>=kn&&t<on,cracked:t>=kn&&t<on}}
 function A_back(t){const st=heartState(t);
  bld({x:0,w:1100,floors:2,gh:460,col:'#25181d',brick:1,cols:[180,550,920],ww:170,wh:220,special:(f,i)=>f===1&&i===1,lit:(f,i)=>f===2?(i===1?0:1):1},t);
  // stueetage: bar-dør + vindue
@@ -42,21 +42,43 @@ function A_back(t){const st=heartState(t);
  snowCap(110,410,-250,14,8);
  // hylde med istapper over hjertet
  rect(370,-990,380,22,'#0b0e14');snowCap(370,750,-990,20,12);icicles(370,750,-968,55,15,8);
- // neonhjerte
- const kn=T(0,'kniv'),sm_=T(0,'smerte'),hj=T(0,'hjerte');let a=1;
- if(st.cracked){a=t<sm_?.9:(t<sm_+.9?(R(STEP*7+1)()<.4?.25:1):.75)}
- const pul=1+.08*bell(t,hj-.05,hj+.3)+.04*bell(t,sm_-.05,sm_+.25);
+ // neonhjerte (kniven stikkes i; smerte = hjertet banker og bløder)
+ const kn=T(0,'kniv'),sm_=T(0,'smerte'),hj=T(0,'hjerte'),on=T(23,'tændt');let a=1;
+ if(st.cracked){a=t<sm_?.9:(t<sm_+.9?(R(STEP*7+1)()<.4?.3:1):.8)}
+ const beat=t>sm_-.05&&t<LT(1)+.8?Math.pow(Math.max(0,Math.sin((t-sm_)*TAU*1.6)),6)*.06:0;
+ const pul=1+.08*bell(t,hj-.05,hj+.3)+.16*bell(t,sm_-.05,sm_+.32)+beat+.05*bell(t,kn,kn+.25);
  X.save();X.translate(HX,HY);X.scale(pul,pul);
  rect(-6,-260,12,90,'#1a1f2a');
  X.strokeStyle='rgba(60,20,20,.9)';X.lineWidth=26;heartPath(0,0,HS);X.stroke();
- X.globalAlpha=a;X.fillStyle='rgba(226,59,46,.16)';heartPath(0,0,HS);X.fill();
+ X.globalAlpha=a;X.fillStyle=`rgba(226,59,46,${.16+.25*bell(t,sm_-.05,sm_+.5)})`;heartPath(0,0,HS);X.fill();
  X.shadowColor='rgba(255,50,30,1)';X.shadowBlur=40*SC;X.strokeStyle='#ff4a36';X.lineWidth=14;heartPath(0,0,HS);X.stroke();X.shadowBlur=0;X.strokeStyle='#ffd0c6';X.lineWidth=4;heartPath(0,0,HS);X.stroke();
- if(st.cracked){X.globalAlpha=1;X.strokeStyle='#05070a';X.lineWidth=7;X.beginPath();X.moveTo(0,-84);X.lineTo(-16,-30);X.lineTo(14,10);X.lineTo(-8,60);X.lineTo(6,110);X.stroke();
-  if(t<kn+.4){const k=lin(t,kn,kn+.4);for(let s=0;s<10;s++){const r=R(s*13),an=r()*TAU,d=k*(80+r()*90);circ(Math.cos(an)*d,-84+Math.sin(an)*d,5*(1-k),'#ffe0b0')}}}
- X.restore();glow(HX,HY,420*pul,'#ff3a24',.75*a);
- // istappen der falder og sidder fast
- const ix=HX,iy0=-968,iy1=-786;if(!st.stuck&&st.fall<=0){/* hænger */X.fillStyle='rgba(215,238,250,.95)';poly([[ix-10,iy0],[ix+10,iy0],[ix+1,iy0+120]],'rgba(215,238,250,.95)')}
- else{const y=st.stuck?iy1:lerp(iy0,iy1,ei(st.fall));X.save();X.translate(ix,y);X.rotate(st.stuck?.12:0);poly([[-11,-120],[11,-120],[1,10]],'rgba(215,238,250,.97)');rect(-3,-110,4,100,'rgba(255,255,255,.7)');X.restore()}}
+ if(st.cracked){X.globalAlpha=1;X.strokeStyle='#05070a';X.lineWidth=6;X.beginPath();X.moveTo(18,-40);X.lineTo(-10,0);X.lineTo(16,40);X.lineTo(-6,90);X.lineTo(8,130);X.moveTo(18,-40);X.lineTo(60,-80);X.lineTo(70,-120);X.stroke();
+  // blodspor ned ad hjertet
+  const bl=eo(lin(t,kn+.05,sm_+.6));X.strokeStyle='#9e1209';X.lineCap='round';[[0,10,1],[26,8,.7],[-14,6,.55]].forEach(([dx,w,f])=>{X.lineWidth=w;X.beginPath();X.moveTo(18+dx*.3,-30);
+   for(let s2=1;s2<=10;s2++){const yy=-30+s2*26*bl*f*1.15;X.lineTo(18+dx+Math.sin(s2*1.7+dx)*5,yy)}X.stroke();circ(18+dx+Math.sin(10*1.7+dx)*5,-30+260*bl*f*1.15,w*.9,'#b3150b')});X.lineCap='butt'}
+ X.restore();glow(HX,HY,420*pul,'#ff3a24',(.75+.4*bell(t,sm_-.05,sm_+.5))*a);
+ // smertebølger på "smerte"
+ for(let j=0;j<3;j++){const t0=sm_-.04+j*.16,k=lin(t,t0,t0+.6);if(k>0&&k<1){X.strokeStyle=`rgba(255,70,50,${.8*(1-k)})`;X.lineWidth=10*(1-k)+2;X.save();X.translate(HX+18,HY-40);X.scale(1+k*1.6,1+k*1.6);heartPath(-18,40,HS*.95);X.restore();X.stroke()}}
+ // dryp fra hjertets spids ned på skiltet
+ if(st.cracked){for(let i=0;i<200;i++){const t0=sm_-.1+i*.42;if(t0>t)break;const k=(t-t0)/.62;if(k>1)continue;const y=lerp(HY+330*pul,-470,k*k);ell(HX+4,y,6,10+8*k,'#b3150b')}}
+ // istap (hænger altid – pynt)
+ const ix=HX,iy0=-968;poly([[ix-10,iy0],[ix+10,iy0],[ix+1,iy0+120]],'rgba(215,238,250,.95)');
+ // kniven: stikkes ind fra højre top, bliver siddende til "tændt"
+ if(st.fly>=0){const th=2.36,c=Math.cos(th),sn=Math.sin(th),ex=HX+18,ey=HY-40,dep=110;
+  const tip=(k)=>[ex+c*(dep-(1-k)*1000),ey+sn*(dep-(1-k)*1000)];
+  const cutOf=k=>{const p=dep-(1-k)*1000;return p>0?-p:60};const k=st.fly;if(k<1){for(let g=3;g>=1;g--){const kg=Math.max(0,k-g*.07),[gx,gy]=tip(kg);X.save();X.globalAlpha=.18;X.translate(gx,gy);X.rotate(th);knifeReal({cut:cutOf(kg)});X.restore()}}
+  const[px,py]=tip(k);X.save();X.translate(px,py);X.rotate(th);knifeReal({cut:cutOf(k),glint:lerp(-300,-60,lin(t,kn,kn+.5))});X.restore();
+  if(t>kn-.02){ell(ex,ey,30,9,'#3a0604');glow(ex,ey,140,'#ff2a14',.9*(1-lin(t,kn,kn+.5))+.25)}
+  if(t>kn&&t<kn+.35){const kk=lin(t,kn,kn+.35);for(let s2=0;s2<12;s2++){const r=R(s2*13),an=r()*TAU,d=kk*(70+r()*110);circ(ex+Math.cos(an)*d,ey+Math.sin(an)*d+kk*kk*80,7*(1-kk),'#d11a0c')}}}}
+// pillerne foran kældervinduet (forgrund: over fortovet)
+function A_front(t){
+ // pilleglasset vælter på "piller" – pillerne ligger i sneen uden for tremmerne
+ {const tp=T(1,'piller'),tOn=T(23,'tændt'),on=t>=tp-.22&&t<tOn,k=on?eo(lin(t,tp-.22,tp+.1)):0;
+  if(k>0){const ck=eo(lin(t,tp-.12,tp+.35));X.save();X.translate(lerp(240,140,ck),lerp(30,80,ck)-Math.sin(ck*PI)*90);X.rotate(ck*4);X.scale(1.45,1.45);X.fillStyle='#f7f7f5';X.beginPath();X.roundRect(-34,-14,68,28,6);X.fill();X.restore()}
+  X.save();X.translate(400,70);X.scale(1.45,1.45);pillBottle(0,0,-k*1.52,k>0);X.restore();
+  if(k>0){for(let i=0;i<18;i++){const r=R(i*29+3),ex=250-r()*230,ey=60+r()*60,kk=eo(lin(t,tp-.06+i*.014,tp+.34+i*.014));const x=lerp(250,ex,kk),y=lerp(40,ey,kk)-Math.sin(kk*PI)*(40+r()*60);
+    if(kk>0){X.save();X.translate(x,y);X.scale(1.8,1.8);(i%3?capsule(0,0,r()*PI,RED):tablet(0,0));X.restore()}}glow(200,80,260,'#ffffff',.14)}}
+}
 // ---------- B: opgang ----------
 function B_back(t){const tT=T(2,'tekster'),tK=T(2,'kæreste'),tQ=T(3,'kvinden'),tS=T(3,'sværeste');
  bld({x:1100,w:1400,floors:4,col:'#1c2535',cols:[1250,1600,1950,2300],ww:160,wh:220,chim:[1350,2200],
@@ -73,6 +95,15 @@ function winMother(cx,cy,t,tQ,tS){win(cx,cy,180,240,1,{curt:.1,room:(x,y,w,h,k)=
  const lx=cx+44,ly=cy+120;rect(lx-14,ly-110,28,110,'#f4efe6');for(let i=0;i<5;i++)rect(lx-14,ly-104+i*20,28,3,RED);txt('24',lx,ly-40,18,'#7a1d14',{f:'Mono'});
  const fl=1+.25*Math.sin(t*23)+(t>tS?.3*bell(t,tS,tS+.6):0);ell(lx,ly-128,7,16*fl,'#ffe7a8');glow(lx,ly-128,140*fl,'#ffb45a',.9)}
 function B_front(t){const tT=T(2,'tekster'),L2=LT(2),L4=LT(4);
+ // "tekster til murders": banden fra blokken træder frem med machetes og pistoler
+ {const mu=T(2,'murders'),a=Math.min(eo(lin(t,mu-.4,mu+.02)),1-lin(t,L4-.4,L4));if(a>0){X.save();X.globalAlpha=a;
+  const G=[[1880,{hat:'hood',seed:301},.1,.12,'m',.2,.9],[1995,{hat:'cap',seed:311},.22,.32,'p',0,.96],[2105,{hat:'hood',seed:321},.55,2.1,'m',-1.9,.92],[2215,{hat:'hood',seed:331},.5,2.35,'p',0,.95]];
+  G.forEach(([x,o,aF,eF,w,rel,sc],i)=>{const st=lerp(50,0,eo(lin(t,mu-.4+i*.06,mu+.1+i*.06))),xx=x-st;footShadow(xx,40,100);
+   person(xx,40,sc,{...o,dir:-1,armF:aF,elF:eF,armB:.1+i*.05,legF:[.22,.3,.18,.26][i],legB:[-.2,-.26,-.16,-.22][i],knF:.06,knB:.04,side:-1,rim:'#d6ebff',rk:8});
+   rect(xx-sc*36,40-sc*536,sc*24,sc*6,'rgba(214,232,250,.85)');
+   const h=handOf(xx,40,sc,-1,aF,eF);
+   if(w==='m')atHand(h,1.05,()=>macheteDraw({rel}));else atHand(h,1.5,()=>pistolSil('#0b0e14','rgba(214,235,255,.95)'))});
+  glow(1960,-250,520,'#9fc8ff',.12*a);X.restore()}}
  if(t>LT(1)+1&&t<L4+.5){// helten sidder på trappen og skriver
   person(1555,-60+.85*228,.85,{sit:1,legF:-1.45,knF:1.45,legB:-1.35,knB:1.5,armF:.95,elF:1.25,armB:.5,elB:.9,hat:'hood',seed:120,side:-1,
    extra:col=>{}});
@@ -126,6 +157,9 @@ function E_back(t){rect(4500,-1500,800,1500,'#090e17');
  tree(4700,-40,-.05,480,40,7);tree(5120,-40,.08,420,34,7);X.lineCap='butt';
  for(let i=0;i<5;i++){const r=R(i*9);ell(4550+i*180,-20,160,40+r()*20,'#cdd9e4')}}
 function E_front(t){const L=LT(7),tL=T(7,'leder'),tF=T(7,'find');
+ {const tc=T(7,'tchicka'),gx=lerp(5300,5470,eio(lin(t,tc-.1,tF-.1)));
+  // pigen ("tchicka") i lygtens lys – hun går væk, og kun halstørklædet er tilbage
+  const ga=lin(t,tc-.3,tc-.05)*(1-lin(t,tF-.35,tF-.12));if(ga>0){X.save();X.globalAlpha=ga;footShadow(gx,-30,80);person(gx,-30,.82,{hat:'bun',dress:RED,dir:1,ph:(gx-5300)/30,seed:285,armF:.1,side:-1,rim:'#fff0dc'});X.restore()}}
  // hegn
  for(let x=4510;x<5360;x+=46){rect(x,-190,9,190,'#05080d');poly([[x-6,-190],[x+15,-190],[x+4.5,-214]],'#05080d')}rect(4500,-170,860,10,'#05080d');rect(4500,-60,860,10,'#05080d');snowCap(4500,5360,-172,8,55);
  // knækket lygte der blinker
@@ -134,7 +168,9 @@ function E_front(t){const L=LT(7),tL=T(7,'leder'),tF=T(7,'find');
  for(let i=0;i<14;i++){const x=4660+i*46,y=i%2?52:78;ell(x,y,13,6,'rgba(70,90,120,.5)')}
  // helten med lommelygte
  if(t>L-.6&&t<LT(8)+.5){const x=lerp(4720,4930,lin(t,L-.4,tF-.2)),walking=t<tF-.2;
-  let tx,ty;if(t<tL)tx=x+260,ty=60;else if(t<T(7,'tchicka'))tx=lerp(x+260,x+420,lin(t,tL,tL+.5)),ty=lerp(60,-80,lin(t,tL,tL+.5));else if(t<tF)tx=lerp(x+420,5000,lin(t,T(7,'tchicka'),tF)),ty=lerp(-80,90,lin(t,T(7,'tchicka'),tF));else{const k=eo(lin(t,tF,tF+.2));tx=lerp(5000,5272,k);ty=lerp(90,-120,k)}
+  const tc=T(7,'tchicka'),gx=lerp(5300,5470,eio(lin(t,tc-.1,tF-.1)));let tx,ty;
+  if(t<tL){tx=x+260;ty=60}else if(t<tc){const k=eo(lin(t,tL,tc));tx=lerp(x+260,gx,k);ty=lerp(60,-250,k)}else if(t<tF-.18){tx=gx;ty=-250}
+  else if(t<tF){const k=eo(lin(t,tF-.18,tF));tx=lerp(gx,5150,k);ty=lerp(-250,20,k)}else{const k=eo(lin(t,tF,tF+.2));tx=lerp(5150,5272,k);ty=lerp(20,-120,k)}
   const hx=x+48,hy=-330;X.save();X.globalCompositeOperation='lighter';const g=X.createLinearGradient(hx,hy,tx,ty);g.addColorStop(0,'rgba(230,245,255,.55)');g.addColorStop(1,'rgba(230,245,255,.12)');X.fillStyle=g;
   const ang=Math.atan2(ty-hy,tx-hx),dd=Math.hypot(tx-hx,ty-hy),sp=.16;X.beginPath();X.moveTo(hx,hy);X.lineTo(hx+Math.cos(ang-sp)*dd,hy+Math.sin(ang-sp)*dd);X.lineTo(hx+Math.cos(ang+sp)*dd,hy+Math.sin(ang+sp)*dd);X.closePath();X.fill();X.restore();
   glowE(tx,ty,130,70,'#e6f4ff',.9);footShadow(x,40,110);
@@ -175,34 +211,52 @@ function F_front(t){const tK=T(8,'kør'),L=LT(8);
 function karPhase(t){const tK=T(8,'kør');// integreret vinkel: base 0.7 rad/s + ekstra 2.6 rad/s fra "kør"
  const a=Math.max(0,t-(tK-.1)),b=Math.max(0,t-(tK+1.5));return t*.7+2.6*Math.min(a,1.6)-2.6*0+(b>0?-2.6*Math.min(b,2.5)*.5:0)}
 // ---------- G: basketbane ----------
+// ---------- G: banden skyder i alle retninger ("shooters i holdet, ved ikke hvor de sigter") ----------
+const GP=[7110,7250,7390,7530,7670],GS=1.0,GY=-40;let _SH=null;
+function SHOTS(){if(_SH)return _SH;const S=[],TG={board:[8011,-1020,'m'],rim:[7958,-862,'m'],flood:[8220,-1530,'l'],score:[6875,-1085,'m'],fence:[7880,-846,'m'],fence2:[8150,-846,'m'],
+  sky1:[7650,-2700,'s'],sky2:[8400,-2300,'s'],sky3:[7000,-2800,'s'],gr1:[7960,-40,'g'],gr2:[8120,-40,'g'],gr3:[7840,-40,'g']};
+ const add=(t,i,k,dx=0,dy=0)=>{const g=TG[k];S.push({t,i,x:g[0]+dx,y:g[1]+dy,k:g[2]})};
+ const s9=T(9,'shooter'),h9=T(9,'holdet'),g9=T(9,'sigter'),s10=T(10,'sigter'),s11=T(11,'shooters'),ho11=T(11,'holdet'),g11=T(11,'sigter');
+ add(s9,2,'gr1');add(s9+.08,0,'fence');add(s9+.16,4,'gr2',40);add(T(9,'hele'),1,'board');add(h9,3,'sky1');add(h9+.1,2,'gr3');
+ add(g9,0,'sky3');add(g9+.05,1,'score');add(g9+.1,3,'gr1',-60);add(g9+.15,4,'rim');add(g9+.2,2,'fence2');
+ add(T(10,'hvor'),1,'sky2');add(T(10,'han'),3,'fence',80);add(s10,2,'flood');add(s10+.08,4,'gr2',-50);
+ [0,1,2,3,4].forEach(i=>add(s11+i*.06,i,['board','sky1','gr3','score','fence2'][i],i*10));add(ho11,0,'gr1',30);add(ho11+.08,3,'sky2');
+ const ks=['sky1','sky2','sky3','gr1','gr2','gr3','fence','fence2','board','score'];for(let j=0;j<10;j++){const r=R(j*31+7);add(g11+j*.045,j%5,ks[Math.floor(r()*10)],(r()-.5)*120,(r()-.5)*60)}
+ S.sort((a,b)=>a.t-b.t);return _SH=S}
+function floodT(){return SHOTS().find(s=>s.k==='l').t}
+function gangPose(i,t){const S=SHOTS();let prev=null,next=null;for(const s of S){if(s.i!==i)continue;if(s.t<=t)prev=s;else{next=s;break}}
+ const x=GP[i],P=prev?[prev.x,prev.y]:[7900,-420],N=next?[next.x,next.y]:P;const aP=aimA(x,GY,GS,1,P[0],P[1]),aN=aimA(x,GY,GS,1,N[0],N[1]);
+ let a=next?lerp(aP,aN,eo(lin(t,next.t-.2,next.t-.03))):aP;if(prev&&t-prev.t<.14)a+=.32*(1-(t-prev.t)/.14);
+ const up=lin(t,LT(9)-.45,LT(9)-.1)*(1-lin(t,LT(12)-.3,LT(12)+.2));return{a:lerp(.2,a,up),el:lerp(.25,0,up),up}}
 function courtLit(t){const s=T(9,'shooter');if(t<s-.1)return 0;if(t<s+.25)return R(STEP*5+3)()<.5?.3:1;return 1}
 function G_back(t){const k=courtLit(t);
  // gulv på banen (bag hegnet)
  rect(6620,-60,1660,60,mix('#1a2230','#53657c',k));snowCap(6620,8280,-60,10,66);
  // lysmaster
- [6700,8220].forEach(x=>{rect(x-12,-1500,24,1500,'#0b0f17');rect(x-90,-1560,180,70,'#0b0f17');for(let i=0;i<3;i++)rect(x-78+i*56,-1540,44,36,mix('#20242c','#f4fbff',k));
+ const kM=k;[6700,8220].forEach(x=>{let k=kM;if(x>8000){const tf=floodT();if(t>tf)k=t<tf+.35?(R(STEP*11+2)()<.5?.25:.9)*kM:0}rect(x-12,-1500,24,1500,'#0b0f17');rect(x-90,-1560,180,70,'#0b0f17');for(let i=0;i<3;i++)rect(x-78+i*56,-1540,44,36,mix('#20242c','#f4fbff',k));
   if(k>0){glow(x,-1520,520,'#dff2ff',.85*k);X.save();X.globalCompositeOperation='lighter';const g=X.createLinearGradient(0,-1500,0,0);g.addColorStop(0,`rgba(225,240,255,${.16*k})`);g.addColorStop(1,`rgba(225,240,255,${.05*k})`);X.fillStyle=g;X.beginPath();X.moveTo(x-80,-1500);X.lineTo(x+80,-1500);X.lineTo(x+(x<7000?700:-700),0);X.lineTo(x+(x<7000?-100:100),0);X.closePath();X.fill();X.restore()}});
  // kurv
  rect(8070,-1060,14,1060,'#0b0f17');rect(8000,-1110,22,280,'#e8eef4');rect(8006,-1050,10,90,RED);ell(7958,-860,48,9,'#d2552a');
  X.strokeStyle='rgba(230,240,250,.7)';X.lineWidth=2;for(let i=0;i<6;i++){X.beginPath();X.moveTo(7915+i*17,-858);X.lineTo(7930+i*11,-790);X.stroke()}
  // resultattavle
  rect(6760,-1140,230,120,'#0b0f17');txt('0 : 0',6875,-1060,64,mix('#3a2a1a','#ffb45a',k),{f:'Mono',glow:k?'rgba(255,170,80,.8)':undefined})}
-function ballAt(t,t0,from,miss){// t0 = slag mod ring; kaster 0,7 s før
- const r0=t0-.7;if(t<r0||t>t0+1.4)return null;const rim=[7930,-862];
- if(t<t0){const k=(t-r0)/.7;return[lerp(from[0],rim[0],k),lerp(from[1],rim[1],k)-Math.sin(k*PI)*520]}
- const k=(t-t0)/1.4,dir=miss||1;return[rim[0]-dir*k*700,rim[1]-Math.sin(k*PI*.9)*300+k*k*760]}
-function G_front(t){const k=courtLit(t),rim=k?'#dff0ff':AMB;
- const s10=T(9,'sigter'),s11=T(10,'sigter'),s12=T(11,'sigter'),jmp=T(12,'mist');
- const P=[6950,7150,7350,7550,7720];
- if(t>LT(9)-1&&t<LT(13)+1){P.forEach((x,i)=>{let arms=0;const rels=[];if(i===2)rels.push(s10);if(i===3)rels.push(s11);rels.push(s12);rels.forEach(r=>{arms=Math.max(arms,bell(t,r-1.0,r-.55))});
-   let y=-40,jy=0;if(i===3&&t>jmp-.5&&t<jmp+.5){jy=-Math.sin(lin(t,jmp-.4,jmp+.4)*PI)*170;arms=Math.max(arms,bell(t,jmp-.4,jmp+.4))}
-   footShadow(x,-30,80);person(x,y+jy,.78,{hat:['cap','hood','none','hood','cap'][i],seed:200+i*10,armF:lerp(.3,2.9,arms),elF:lerp(.2,.15,arms),armB:lerp(-.2,2.6,arms),elB:.2,side:-1,rim:k?'#dff0ff':'#6f8aa8'})});
-  // bolde
-  const balls=[[s10,[7350,-560],1],[s11,[7550,-560],-1]];[0,1,2,3,4].forEach(i=>balls.push([s12+i*.05-.1,[P[i],-560],i%2?1:-1]));
-  balls.forEach(([t0,f,m])=>{const p=ballAt(t,t0,f,m);if(!p)return;circ(p[0],p[1],34,'#c8622a');X.strokeStyle='#3a1a0a';X.lineWidth=3;X.beginPath();X.arc(p[0],p[1],34,0,TAU);X.moveTo(p[0]-34,p[1]);X.lineTo(p[0]+34,p[1]);X.stroke()});
-  [s10,s11,s12].forEach(s=>{if(t>s&&t<s+.25)glow(7930,-862,160,'#ffe0b0',1-lin(t,s,s+.25))})}
+function G_front(t){const k=courtLit(t);
+ if(t>LT(9)-1.2&&t<LT(13)+1.2){
+  // rivalen der løber – alle skud rammer forbi
+  const r0=LT(9)-.3,r1=T(9,'sigter')+.7;if(t>r0&&t<r1){const rx=lerp(7860,8600,lin(t,r0,r1));footShadow(rx,GY+10,80);person(rx,GY,.95,{ph:(rx-7860)/40,dir:1,hat:'cap',seed:260,lean:.16,side:1,rim:'#ffb08a'})}
+  const S=SHOTS(),H=[];
+  GP.forEach((x,i)=>{const p=gangPose(i,t),gs=GS*[1,1.06,.96,1.04,.98][i];footShadow(x,GY+10,95);
+   person(x,GY,gs,{hat:['cap','hood','hood','cap','hood'][i],seed:200+i*10,armF:p.a,elF:p.el,armB:lerp(-.1,.5,p.up),elB:lerp(.2,1.1,p.up),legF:[.2,.28,.14,.24,.18][i],legB:[-.18,-.24,-.12,-.2,-.16][i],lean:-.04*p.up,side:-1,rim:k?'#dff0ff':'#6f8aa8'});
+   rect(x+gs*12,GY-gs*536,gs*24,gs*6,'rgba(214,232,250,.85)');
+   const h=handOf(x,GY,gs,1,p.a,p.el);H[i]=h;atHand(h,1.3,()=>pistolSil('#0b0e14','rgba(220,238,255,.9)'))});
+  // kuglehuller bliver siddende
+  S.forEach(s=>{if(s.k==='m'&&t>s.t+.03)bulletHole(s.x,s.y,5)});
+  // mundingsglimt, sporlys og nedslag
+  S.forEach((s,j)=>{const dt=t-s.t;if(dt<0||dt>.45)return;const h=H[s.i],m=gunPt(h,PMUZ[0],PMUZ[1],1.3);
+   muzzle(m[0],m[1],h.ang,46,dt/.07);tracer(m[0],m[1],s.x,s.y,dt/.12);const ki=(dt-.03)/.35;
+   if(s.k==='m')sparks(s.x,s.y,ki,j*17+3);else if(s.k==='g')snowPuff(s.x,s.y,ki,j*13+5);else if(s.k==='l'){sparks(s.x,s.y,ki,j*17+3,26,'#eaf6ff');for(let q=0;q<8;q++){const r=R(j*5+q),kk=lin(dt,.03,.6);if(kk>0&&kk<1)poly([[s.x+(r()-.5)*120*kk,s.y+kk*kk*700],[s.x+(r()-.5)*120*kk+12,s.y+kk*kk*700+4],[s.x+(r()-.5)*120*kk+4,s.y+kk*kk*700+16]],`rgba(220,240,255,${1-kk})`)}}})}
  // hegn (foran)
- X.save();X.strokeStyle='rgba(150,170,195,.28)';X.lineWidth=3;for(let x=6600;x<8320;x+=34){X.beginPath();X.moveTo(x,0);X.lineTo(x+300,-820);X.moveTo(x+300,0);X.lineTo(x,-820);X.stroke()}X.restore();
+ const fa=1-.7*lin(t,LT(9)-.6,LT(9)-.2)*(1-lin(t,LT(12)+.3,LT(12)+.8));X.save();X.strokeStyle=`rgba(150,170,195,${.28*fa})`;X.lineWidth=3;for(let x=6600;x<8320;x+=34){X.beginPath();X.moveTo(x,0);X.lineTo(x+300,-820);X.moveTo(x+300,0);X.lineTo(x,-820);X.stroke()}X.restore();
  for(let x=6620;x<=8280;x+=332)rect(x-8,-840,16,840,'#0b0f17');rect(6620,-848,1668,14,'#0b0f17');snowCap(6620,8288,-848,12,71)}
 // ---------- H: højhus bag banen, tag med antenne og neonskilt ----------
 function H_back(t){bld({x:8300,w:1000,floors:6,col:'#1a2231',cols:[8430,8680,8930,9180],ww:140,wh:200,chim:[8500],litp:.5},t);
@@ -231,10 +285,13 @@ function I_back(t){const tSa=T(14,'sandheden'),tN=T(14,'nægter'),tH=T(15,'held'
  // pub
  rect(10000,-470,680,80,'#0a0d14');txt('PUB',10340,-408,58,'#ffe2b0',{glow:'rgba(255,180,90,.9)',gb:18,ls:14});
  rect(10010,-385,500,310,'#0a0d14');const g2=X.createLinearGradient(0,-370,0,-90);g2.addColorStop(0,'#ffcf86');g2.addColorStop(1,'#8a3e1c');X.fillStyle=g2;X.fillRect(10025,-370,470,280);
- // dartskive
- const bx=10360,by=-250;[[66,'#0b0b0b'],[58,'#f0e6d0'],[46,'#0b0b0b'],[36,'#f0e6d0'],[22,RED],[12,'#0b0b0b'],[6,RED]].forEach(([r,c])=>circ(bx,by,r,c));
- const dart=(t0,ex,ey)=>{if(t<t0-.3)return;const k=eo(lin(t,t0-.3,t0));const x=lerp(10060,ex,k),y=lerp(-215,ey,k)-Math.sin(k*PI)*30;X.save();X.translate(x,y);X.rotate(-.06);rect(-40,-3,40,6,'#20140c');poly([[-40,-10],[-28,0],[-40,10]],RED);rect(0,-2,10,4,'#ddd');X.restore();if(t>t0&&t<t0+.2)glow(ex,ey,90,'#fff0d0',1-lin(t,t0,t0+.2))};
- dart(tR,bx+40,by-30);dart(tSi,bx,by);
+ // skydeskive tapet på pubvinduet ("rammer ... når jeg sigter")
+ const bx=10380,by=-240;X.save();X.translate(bx,by);X.rotate(.03);rect(-78,-98,156,196,'#efebe0');rect(-78,-98,156,196,'rgba(0,0,0,0)');
+ [[66,'#151515'],[54,'#efebe0'],[42,'#151515'],[30,'#efebe0'],[18,'#151515'],[8,RED]].forEach(([r,c])=>circ(0,0,r,c));
+ X.strokeStyle='rgba(239,235,224,.8)';X.lineWidth=1.5;[60,48,36,24].forEach(r=>{X.beginPath();X.arc(0,0,r,0,TAU);X.stroke()});
+ [[-70,-90],[60,-90],[-70,80],[60,80]].forEach(([x,y])=>{X.save();X.translate(x+5,y+5);X.rotate(.6);rect(-12,-5,24,10,'rgba(230,220,190,.75)');X.restore()});X.restore();
+ if(t>tR&&t<LT(16)+3){bulletHole(bx+34,by-30,6);if(t<tR+.35)sparks(bx+34,by-30,(t-tR)/.35,41,10,'#fff0d0')}
+ if(t>tSi&&t<LT(16)+3){bulletHole(bx+2,by+1,7);if(t<tSi+.5){sparks(bx,by,(t-tSi)/.4,57,14,'#fff0d0');glow(bx,by,140,RED,.9*(1-lin(t,tSi,tSi+.5)))}}
  circ(10120,-160,30,'#140a06');rect(10090,-130,60,50,'#140a06');glow(10260,-300,320,'#ffb060',.5*LIGHTSX(t,10260));
  rect(10540,-380,130,380,'#0a0d14');rect(10552,-366,106,366,'#3a2010');
  // avis-plakat (A-skilt) på fortovet
@@ -242,7 +299,12 @@ function I_back(t){const tSa=T(14,'sandheden'),tN=T(14,'nægter'),tH=T(15,'held'
  const ka=t>tSa-.05?eo(lin(t,tSa-.05,tSa+.15)):0;txt('SANDHEDEN',0,-200,42+ka*4,mix('#2a2a2a','#000000',ka),{});for(let i=0;i<5;i++)rect(-84,-160+i*24,168-(i%2)*40,8,'#bdb6a8');
  if(t>tN-.12){const k=lin(t,tN-.12,tN),s=lerp(2.4,1,eo(k));X.save();X.translate(0,-120);X.rotate(-.22);X.scale(s,s);X.globalAlpha=eo(k)*.92;X.strokeStyle=RED;X.lineWidth=7;X.strokeRect(-96,-34,192,68);txt('NÆGTET',0,22,58,RED,{});X.restore()}
  X.restore();if(t>tN&&t<tN+.4)glow(9560,-160,220,'#ff3a24',.6*(1-lin(t,tN,tN+.4)))}
-function I_front(t){if(t>LT(14)-1&&t<LT(16)){footShadow(9330,40,110);person(9330,40,.9,{hat:'hood',seed:220,armF:.3,armB:.1,side:1,rim:'#cfefff'})}}
+function I_front(t){if(t>LT(14)-1&&t<LT(16)){const tH=T(15,'held'),tR=T(15,'rammer'),tSi=T(15,'sigter'),w0=LT(15)-.9,w1=tH+.05;
+ const x=lerp(9330,9930,eio(lin(t,w0,w1))),walk=t>w0&&t<w1;const up=eo(lin(t,w1-.1,tR-.2))*(1-lin(t,LT(16)-.3,LT(16)+.2));
+ let a=lerp(.3,aimA(x,40,.9,1,10380,-240),up);[tR,tSi].forEach(s=>{if(t>s&&t<s+.15)a+=.3*(1-(t-s)/.15)});
+ footShadow(x,40,110);person(x,40,.9,{hat:'hood',seed:220,ph:walk?(x-9330)/36:0,armF:a,elF:lerp(.15,0,up),armB:lerp(.1,.6,up),elB:lerp(.1,1.2,up),side:1,rim:'#cfefff'});
+ const h=handOf(x,40,.9,1,a,lerp(.15,0,up));if(t>w0+.3)atHand(h,1.35,()=>pistolSil('#0b0e14','rgba(207,239,255,.9)'));
+ const m=gunPt(h,PMUZ[0],PMUZ[1],1.35);[tR,tSi].forEach((s,j)=>{const d=t-s;if(d>=0&&d<.3){muzzle(m[0],m[1],h.ang,44,d/.07);tracer(m[0],m[1],10380+(j?2:34),-240+(j?1:-30),d/.1)}})}}
 // ---------- J: apotek med julehjerte og LED-tavle ----------
 function J_back(t){const tH=T(16,'hjerte'),tK=T(16,'koldere'),tD=T(16,'december');
  bld({x:10700,w:800,floors:4,col:'#1b2433',cols:[10850,11150,11380],ww:140,wh:200},t);
@@ -295,35 +357,41 @@ function carX(t){const L=LT(19),b=T(19,'bil'),j=T(19,'jagt'),st=T(20,'stop');
 function L_back(t){bld({x:12000,w:1300,floors:4,col:'#1e2636',brick:1,cols:[12150,12450,12750,13050],ww:150,wh:210,chim:[12300,12900]},t);
  // stueetage: port + to vinduer
  [12200,12900].forEach(cx=>win(cx,-230,160,200,R(cx)()<.7?1:0));rect(12500,-380,160,380,'#0a0d14');rect(12515,-365,130,365,'#1c1410')}
-function L_front(t){const b=T(19,'bil'),j=T(19,'jagt'),st=T(20,'stop'),kf=T(20,'kæft'),lg=T(22,'læg');
+function L_front(t){const b=T(19,'bil'),j=T(19,'jagt'),st=T(20,'stop'),kf=T(20,'kæft'),lg=T(22,'læg'),gb=T(21,'gøb'),kn=T(21,'knep'),dm=T(22,'dæmper'),dp=T(22,'dæmpe',2);
  lamp(12320,900,LIGHTSX(t,12320),1);lamp(13180,900,LIGHTSX(t,13180),-1);
  const cx=carX(t);if(cx!==null){const bump=t>b&&t<b+.5?Math.sin((t-b)*30)*10*(1-lin(t,b,b+.5)):0,dip=t>st&&t<st+.4?Math.sin((t-st)*20)*12*(1-lin(t,st,st+.4)):0;
   X.save();X.translate(cx,400);X.rotate(dip*.002);X.translate(-cx,-400);
-  car(cx,400+bump,1.1,{dir:1,heads:6,t,brake:t>st-.05&&t<st+1.5,beam:t>j-.05?1+.6*bell(t,j-.05,j+.4):.35,win:t>kf-.1?eo(lin(t,kf-.1,kf+.2)):0,lit:1});X.restore();
+  car(cx,400+bump,1.1,{dir:1,heads:6,mask:1,duck:t>lg-.12?eo(lin(t,lg-.12,lg+.25)):0,t,brake:t>st-.05&&t<st+1.5,beam:t>j-.05?1+.6*bell(t,j-.05,j+.4):.35,win:t>kf-.1?eo(lin(t,kf-.1,kf+.2)):0,lit:1});
+  // pistol ud ad forruden "på jagt"
+  const gk=t>j-.25&&t<st?eo(lin(t,j-.25,j+.05))*(1-lin(t,st-.45,st-.15)):0;
+  if(gk>0){X.save();X.translate(cx+1.1*118,400+bump-1.1*205);X.rotate(-.1);rect(-40,-15,40+120*gk,30,'#0e131c');rect(-40,-15,40+120*gk,3,'rgba(255,230,190,.35)');X.translate(70+120*gk,6);X.scale(1.7,1.7);pistolSil('#0b0e14','rgba(255,230,190,.85)');X.restore()}
+  X.restore();
   if(t>st-.05&&t<st+.7){const k=lin(t,st-.05,st+.7);for(let s=0;s<16;s++){const r=R(s*5),a=-PI*(.55+r()*.4);circ(cx-300+Math.cos(a)*k*220*r(),440+Math.sin(a)*k*160+k*k*120,6+r()*8,`rgba(240,246,252,${1-k})`)}}
-  // snak-bobler i bilen før "kæft op"
   if(t>b&&t<kf){for(let i=0;i<3;i++){const ph=(t*1.3+i/3)%1;txt('BLA',cx-60+i*70,320-ph*120,26,`rgba(255,255,255,${.7*(1-ph)})`,{})}}}
- // lavinen på "læg dig"
- if(t>lg-.6&&cx!==null){const k=lin(t,lg-.6,lg);if(k<1){const y=lerp(-1880,180,ei(k));X.save();X.translate(cx,y);for(let s=0;s<9;s++){const r=R(s*3);circ((r()-.5)*360,(r()-.5)*120,60+r()*50,SNOW)}X.restore()}
-  else{const k2=eo(lin(t,lg,lg+.25));X.fillStyle=SNOW;X.beginPath();X.moveTo(cx-380,470);X.quadraticCurveTo(cx-300,470-260*k2,cx-80,470-330*k2);X.quadraticCurveTo(cx+160,470-360*k2,cx+330,470-200*k2);X.quadraticCurveTo(cx+380,470,cx+400,470);X.closePath();X.fill();
-   if(t<lg+.6){const kk=lin(t,lg,lg+.6);glow(cx,250,520*kk+100,'#ffffff',.8*(1-kk))}}}
- // helten ved bilen, med knyttet hånd
- if(t>LT(21)-.7&&t<LT(23)-.2&&!(t>T(21,'gøb')-.25&&t<T(21,'knep')+.35)){footShadow(13420,40,110);person(13420,40,.9,{hat:'hood',seed:240,armF:.55,elF:1.1,side:-1})}
- {const g0=T(21,'gøb')-.3,k1=T(21,'knep')+.45;if(t>g0&&t<k1){X.save();X.globalAlpha=Math.min(lin(t,g0,g0+.15),1-lin(t,k1-.2,k1));fistIce(13450,-300,t);X.restore()}}}
-function fistIce(x,y,t){const tB=T(21,'bøs'),tK=T(21,'knep');const sq=eo(lin(t,tB-.08,tB+.12)),br=t>tK-.05?eo(lin(t,tK-.05,tK+.35)):0;
- X.save();X.translate(x,y);X.rotate(-.18);const r=80-10*sq,cy=-40;
- // ærme + håndryg bag kuglen
- poly([[60,40],[230,10],[330,700],[40,700]],'#0f141d');rect(50,10,190,52,'#1b2230');
- X.fillStyle='#161c28';X.beginPath();X.ellipse(70,cy+10,120,95,-.3,0,TAU);X.fill();
- // iskugle
- const g=X.createRadialGradient(-26,cy-30,6,0,cy,r);g.addColorStop(0,'#ffffff');g.addColorStop(.5,'#d6ecf8');g.addColorStop(1,'#86b6d2');X.fillStyle=g;X.beginPath();X.arc(0,cy,r,0,TAU);X.fill();
- X.strokeStyle=`rgba(255,255,255,${.35+.5*sq})`;X.lineWidth=2.5;for(let i=0;i<6;i++){const a=-2.6+i*.5;X.beginPath();X.moveTo(Math.cos(a)*r*.15,cy+Math.sin(a)*r*.15);X.lineTo(Math.cos(a)*r*(.5+.45*sq),cy+Math.sin(a)*r*(.5+.45*sq));X.stroke()}
- circ(-28,cy-32,12,'rgba(255,255,255,.95)');
- // fingre der griber om kuglens forside/underside + tommelfinger
- const fs=1-.12*sq;for(let i=0;i<4;i++){const a=PI*.35+i*.32,fx=Math.cos(a)*r*.78*fs,fy=cy+Math.sin(a)*r*.78*fs;X.save();X.translate(fx,fy);X.rotate(a+PI/2);X.fillStyle=i%2?'#1f2736':'#1a2130';X.beginPath();X.roundRect(-34,-22,68,44,20);X.fill();rect(-26,-20,40,4,'rgba(255,255,255,.07)');X.restore()}
- X.save();X.translate(-r*.62,cy+r*.05);X.rotate(-1.0-.25*sq);X.fillStyle='#222a3a';X.beginPath();X.roundRect(-20,-62,40,104,20);X.fill();X.restore();
- X.restore();glow(x,y-40,170,'#bfe6f7',.18+.25*sq);
- if(br>0){for(let s=0;s<22;s++){const rr=R(s*11),a=-PI*rr(),d=br*(70+rr()*260);X.save();X.translate(x+Math.cos(a)*d,y-40+Math.sin(a)*d);X.rotate(a);poly([[-9,0],[9,0],[0,-22]],`rgba(225,244,255,${1-br})`);X.restore()}glow(x,y-40,300,'#e6f6ff',.7*(1-br))}}
+ // helten med pistolen; skjult mens nærbilledet af pistolen vises
+ const W1=[gb-.25,kn+.35],W2=[dm-.3,dp+.35],inW=w=>t>w[0]&&t<w[1];
+ if(t>LT(21)-.7&&t<W2[0]&&!inW(W1)){const up=t>kn?1:0,a=up?aimA(13420,40,.9,-1,13120,240):.18,el=up?0:.1;
+  footShadow(13420,40,110);person(13420,40,.9,{hat:'hood',seed:240,dir:-1,armF:a,elF:el,armB:up?.5:.1,elB:up?1.1:.1,side:-1});
+  rect(13420-.9*36,40-.9*536,.9*24,.9*6,'rgba(214,232,250,.8)');
+  const h=handOf(13420,40,.9,-1,a,el);atHand(h,1.4,()=>pistolSil('#0b0e14','rgba(220,235,255,.85)'))}
+ const a1=Math.min(lin(t,W1[0]-.05,W1[0]+.12),1-lin(t,W1[1]-.15,W1[1])),a2=Math.min(lin(t,W2[0]-.05,W2[0]+.12),1-lin(t,W2[1]-.15,W2[1]));
+ if(a1>0||a2>0){X.save();X.globalAlpha=Math.max(a1,a2);pistolClose(13560,-290,t);X.restore()}}
+// nærbillede af pistolen: rejses på "gøb", ladegreb på "bøs", skud på "knep"; lyddæmper skrues på ved "dæmper", dæmpet skud på "dæmpe"
+function pistolClose(x,y,t){const gb=T(21,'gøb'),bs=T(21,'bøs'),kn=T(21,'knep'),dm=T(22,'dæmper'),pa=T(22,'på'),dp=T(22,'dæmpe',2);
+ const rise=t<dm-.5?1-eo(lin(t,gb-.32,gb+.05)):0;
+ const sl=Math.max(bell(t,bs-.12,bs+.16),t>kn&&t<kn+.12?bell(t,kn,kn+.12):0,t>dp&&t<dp+.12?.7*bell(t,dp,dp+.12):0);
+ const rec=(t>kn&&t<kn+.4?Math.sin(lin(t,kn,kn+.4)*PI)*(1-.5*lin(t,kn,kn+.4)):0)+(t>dp&&t<dp+.3?.35*Math.sin(lin(t,dp,dp+.3)*PI):0);
+ const sup=t<dm-.5?0:eo(lin(t,dm-.15,dm+.12)),spin=lin(t,dm,pa+.15)*3,th=-.06-rec*.32,S=.95,yy=y+rise*560;
+ glowE(x-170,yy-60,520,260,'#8fb8e8',.32);glowE(x-120,yy-40,300,140,'#ffffff',.08);
+ X.save();X.translate(x,yy);X.scale(-1,1);X.rotate(th);X.scale(S,S);pistolReal({sl,sup,spin});X.restore();
+ const W=(px,py)=>{const qx=px*S,qy=py*S,c=Math.cos(th),s=Math.sin(th);return[x-(qx*c-qy*s),yy+(qx*s+qy*c)]},ang=Math.atan2(Math.sin(th),-Math.cos(th));
+ if(t>bs-.05&&t<bs+.3){const[gx,gy]=W(-20,-52);glow(gx,gy,80,'#dfeaff',.8*bell(t,bs-.05,bs+.3))}
+ // skud på "knep": stort mundingsglimt, hylster, røg
+ const d=t-kn;if(d>=0&&d<1.2){const[mx,my]=W(RMUZ[0],RMUZ[1]);muzzle(mx,my,ang,120,d/.09);
+  const[px,py]=W(60,-46),cx=px+260*d,cy=py-520*d+1400*d*d;if(d<.7){X.save();X.translate(cx,cy);X.rotate(d*22);rect(-9,-4,18,8,'#d9a441');rect(-9,-4,18,2,'#fff0b8');X.restore()}
+  for(let q=0;q<5;q++){const k=lin(d,.05+q*.04,.9+q*.05);if(k>0&&k<1)circ(mx+60*k*(q%2?1:.5),my-140*k-q*10,10+26*k,`rgba(190,200,210,${.16*(1-k)})`)}}
+ const d2=t-dp;if(d2>=0&&d2<.9&&sup>.99){const[mx,my]=W(RMUZS[0],RMUZS[1]);muzzle(mx,my,ang,60,d2/.12,{quiet:1});
+  const k=lin(d2,0,.9);X.strokeStyle=`rgba(200,210,220,${.5*(1-k)})`;X.lineWidth=6*(1-k)+1;X.beginPath();X.ellipse(mx-80*k,my-30*k,20+50*k,12+30*k,0,0,TAU);X.stroke()}}
 // ---------- M: mur, telefonen, snigende skygger ----------
 function M_back(t){const tS=T(24,'sneaky'),tSa=T(24,'sætte');
  bld({x:13300,w:900,floors:3,col:'#251c20',brick:1,cols:[13450,13750,14050],ww:150,wh:210},t);
@@ -411,7 +479,7 @@ function Q_back(t){bld({x:17400,w:600,floors:3,col:'#212a39',cols:[17550,17850],
 function Q_front(t){lamp(17700,900,LIGHTSX(t,17700),1);lamp(18300,900,LIGHTSX(t,18300),1)}
 // ---------- alle steder ----------
 const SPOTS=[
- {a:0,b:1100,back:A_back},{a:1100,b:2500,back:B_back,front:B_front},{a:2500,b:3500,back:C_back,front:C_front},{a:3500,b:4500,back:D_back},
+ {a:0,b:1100,back:A_back,front:A_front},{a:1100,b:2500,back:B_back,front:B_front},{a:2500,b:3500,back:C_back,front:C_front},{a:3500,b:4500,back:D_back},
  {a:4500,b:5360,back:E_back,front:E_front},{a:5300,b:6600,back:F_back,front:F_front},{a:6600,b:8300,back:G_back,front:G_front},{a:7400,b:9300,back:H_back},
  {a:9300,b:10700,back:I_back,front:I_front},{a:10700,b:11500,back:J_back},{a:11500,b:12000,back:K_back,front:K_front},{a:12000,b:13300,back:L_back,front:L_front},
  {a:13300,b:14200,back:M_back,front:M_front},{a:14200,b:15200,back:N_back},{a:15200,b:16600,back:O_back,front:O_front},{a:16600,b:17400,back:P_back,front:P_front},{a:17400,b:18600,back:Q_back,front:Q_front}];
@@ -425,6 +493,7 @@ function world(t,C){const z=C.z,x0=C.x-760/z,x1=C.x+760/z;const ks=[];for(let k=
 // ---------- skærm-ekstra: vindstød, frost, efterårsblade, mørke ----------
 function SNOWDENS(t){const L=LT(29);return 1+.6*lin(t,L,L+1.5)*(1-lin(t,TOTAL-1.2,TOTAL-.2))+.5*bell(t,T(6,'vinter')-.1,T(6,'vinter')+1.2)}
 function FXEXTRA(t,C){const tW=T(6,'vinter');
+ FXSHOOT(t);
  if(t>tW-.1&&t<tW+1.3){const g=bell(t,tW-.1,tW+1.3);X.strokeStyle=`rgba(240,246,252,${.75*g})`;X.lineWidth=4;for(let j=0;j<34;j++){const r=R(j*7+STEP%3),y=500+r()*1400,x=W-(((t-tW)*2600+r()*1500)%1700);X.beginPath();X.moveTo(x,y);X.lineTo(x+150+r()*140,y-20);X.stroke()}}
  // frost i hjørnerne på "koldere end december" og "frozen"
  const fz=Math.max(bell(t,T(16,'koldere')-.1,T(16,'december')+1.2),bell(t,T(26,'frozen')-.1,T(26,'november')+.9));
@@ -433,11 +502,17 @@ function FXEXTRA(t,C){const tW=T(6,'vinter');
    for(let b=1;b<4;b++){const bx=lerp(cx,ex,b/4),by=lerp(cy,ey,b/4);M.moveTo(bx,by);M.lineTo(bx+Math.cos(a+.8)*l*.22,by+Math.sin(a+.8)*l*.22);M.moveTo(bx,by);M.lineTo(bx+Math.cos(a-.8)*l*.22,by+Math.sin(a-.8)*l*.22)}M.stroke()}}
  // efterårsblade (husker tilbage ... november)
  const lv=bell(t,LT(18)-.2,T(18,'november')+.8);if(lv>0){for(let j=0;j<26;j++){const r=R(j*17+4),x=(r()*1200+Math.sin(t*2+j)*60)%1200-60,y=((r()*2000+t*380)%2100)-90;M.save();M.globalAlpha=lv*.9;M.translate(x,y);M.rotate(t*3+j);M.fillStyle=j%3?'#d0602a':'#a8231a';M.beginPath();M.ellipse(0,0,14,7,0,0,TAU);M.fill();M.restore()}}}
-function SHAKES(){return [[T(0,'kniv'),14],[T(1,'trammer'),10],[T(5,'knækket'),12],[T(9,'shooter'),6],[T(10,'sigter'),6],[T(11,'sigter'),9],[T(14,'nægter'),10],[T(15,'sigter'),6],[T(19,'bil'),8],[T(20,'stop'),12],[T(21,'knep'),10],[T(22,'læg'),16],[T(23,'tændt'),8],[T(25,'test'),10],[T(26,'frozen'),8]]}
+function FXSHOOT(t){// lysglimt fra skud + rød smerte i kanten
+ let f=0;for(const s of SHOTS()){const d=t-s.t;if(d>=0&&d<.09)f=Math.max(f,1-d/.09)}
+ [[T(21,'knep'),1.4],[T(15,'rammer'),1],[T(15,'sigter'),1]].forEach(([s,a])=>{const d=t-s;if(d>=0&&d<.1)f=Math.max(f,a*(1-d/.1))});
+ if(f>0){M.save();M.globalCompositeOperation='lighter';M.fillStyle=`rgba(255,200,140,${.11*f})`;M.fillRect(0,0,W,H);M.restore()}
+ const kn=T(0,'kniv'),sm=T(0,'smerte'),p=Math.max(.6*bell(t,kn-.02,kn+.35),bell(t,sm-.05,sm+.7));
+ if(p>0){const g=M.createRadialGradient(540,960,350,540,960,1150);g.addColorStop(0,'rgba(200,0,0,0)');g.addColorStop(1,`rgba(200,10,0,${.5*p})`);M.fillStyle=g;M.fillRect(0,0,W,H)}}
+function SHAKES(){return [[T(0,'kniv'),14],[T(1,'trammer'),10],[T(5,'knækket'),12],[T(0,'smerte'),9],[T(9,'shooter'),6],[T(9,'holdet'),4],[T(9,'sigter'),8],[T(10,'sigter'),8],[T(11,'shooters'),6],[T(11,'holdet'),4],[T(11,'sigter'),10],[T(14,'nægter'),10],[T(15,'rammer'),6],[T(15,'sigter'),9],[T(19,'bil'),8],[T(20,'stop'),12],[T(21,'knep'),10],[T(22,'læg'),6],[T(22,'dæmpe',2),4],[T(23,'tændt'),8],[T(25,'test'),10],[T(26,'frozen'),8]]}
 // ---------- kamera-rute ----------
 function CAMKEYS(){const Tt=T,L=LT;return [
  [0,560,-700,1.35,1250],[.75,560,-700,1.42,1250],[Tt(0,'smerte')+.25,555,-690,1.5,1250],
- [Tt(1,'bag')-.1,270,-150,1.35,1350],[Tt(1,'væreste')+.45,275,-150,1.5,1350],
+ [Tt(1,'piller')-.12,250,-90,1.5,1300],[Tt(1,'væreste')+.45,255,-95,1.62,1300],
  [L(2)+.15,1580,-170,1.2,1360],[Tt(2,'kæreste')-.3,1760,-420,.98,1350],[Tt(2,'kæreste')+.4,1770,-430,1.0,1350],
  [Tt(3,'kvinden')-.1,1610,-1320,1.45,1250],[Tt(3,'sværeste')+.55,1615,-1320,1.75,1250],
  [L(4)+.35,2860,-250,.95,1350],[Tt(4,'elsker')-.05,3050,-80,1.12,1250],[Tt(4,'elsker')+.75,3070,-80,1.2,1250],
@@ -445,7 +520,7 @@ function CAMKEYS(){const Tt=T,L=LT;return [
  [L(6)-.08,4000,-300,1.15,1320],[Tt(6,'vinter')+.45,4005,-300,1.28,1320],
  [L(7)+.25,4820,-250,1.02,1350],[Tt(7,'find')-.1,5030,-250,1.0,1350],[Tt(7,'find')+.45,5140,-230,1.1,1350],
  [L(8)+.15,5820,-460,.82,1350],[Tt(8,'mist',2)+.05,5980,-700,.78,1350],
- [L(9)+.5,7480,-520,.7,1400],[Tt(9,'sigter')+.5,7520,-520,.72,1400],[Tt(11,'sigter')+.6,7540,-540,.76,1400],
+ [L(9)+.1,7640,-450,.92,1350],[Tt(9,'sigter')+.5,7650,-450,.94,1350],[Tt(11,'sigter')+.6,7660,-470,.96,1350],
  [Tt(12,'mist')-.35,7520,-640,.86,1400],[Tt(12,'mist')+.45,7560,-680,.86,1400],
  [L(13)+.3,7740,-1150,.8,1300],[Tt(13,'mist')+.8,7880,-2300,.8,1100],
  [36.9,8500,-2760,.6,1100],[39.3,8580,-2780,.64,1100],
@@ -457,7 +532,7 @@ function CAMKEYS(){const Tt=T,L=LT;return [
  [L(19)+.3,12320,120,.95,1300],[Tt(19,'jagt')+.6,12660,120,.95,1300],
  [Tt(20,'stop')+.2,13030,120,1.0,1300],[Tt(20,'kæft')+.2,13090,100,1.02,1300],
  [Tt(21,'gøb')+.15,13450,-330,2.2,1250],[Tt(21,'knep')+.12,13450,-330,2.4,1250],
- [Tt(22,'læg')+.05,13150,-200,.62,1250],[Tt(22,'dæmpe',2)+.3,13400,-400,.9,1350],
+ [Tt(22,'læg')+.1,13230,-120,.95,1300],[Tt(22,'dæmper')-.05,13450,-330,2.0,1250],[Tt(22,'dæmpe',2)+.12,13450,-330,2.15,1250],
  [Tt(23,'pludselig')+.05,13852,-430,1.75,1250],[Tt(23,'tændt')-.05,13852,-430,1.9,1250],
  [Tt(23,'tændt')+.7,13800,-650,.82,1350],[Tt(24,'sneaky')-.1,13600,-450,.95,1350],[Tt(24,'sætte')+.35,13680,-450,1.05,1350],
  [L(25)+.3,14700,-1180,.6,1250],[Tt(25,'test')-.55,14880,-1050,.6,1250],[Tt(25,'test')+.05,15350,-60,1.22,1350],

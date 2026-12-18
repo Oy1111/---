@@ -52,7 +52,7 @@ Regler:
 - Lav produktet i flere lag (krop, tryk, glans, skygge), så det kan dreje: `scale(cos(th),1)` og highlight-stopperne flytter sig med `th`.
 - Logoet tegnes med tekst og paths, ikke ved at kopiere en fil fra nettet. Det skal se ud som produktet, men være vores egen tegning.
 - Produktet må aldrig fremstå som sponsoreret ("i samarbejde med", "ad"), og det må ikke vises i en nedsættende sammenhæng, der ligner en påstand om firmaet.
-- Alkohol og tobak: vis dem kun, når teksten siger det, og uden at glorificere. Stoffer og våben tegnes aldrig: brug symboler.
+- Alkohol og tobak: vis dem kun, når teksten siger det, og uden at glorificere. Våben og stoffer tegnes bogstaveligt, når teksten siger det (brugerens ønske 2026-12-18, se SKILL.md §3), men stiliseret og uden at skud rammer mennesker.
 
 ## 5. Penge
 

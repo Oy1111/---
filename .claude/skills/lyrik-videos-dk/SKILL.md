@@ -80,7 +80,7 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
 - **Røg / "røg" / cigar**: plume-røg med kornet stipple (`FIN.plume` + mønster), aldrig glat grå.
 - **Hjerte / følelser**: hjerte-lås med øje → åbner → døre (V3).
 - **Internet / "kan du huske"**: YouTube 2012-siden med pop-up-skilte og note-pillen "Kan du huske, da man så lyrics sådan her?".
-- **Våben og stoffer tegnes ALDRIG.** Brug symboler i stedet: rystende hånd, sirene, en "X" over et objekt, røg uden kilde.
+- **Gangster-/rapsange vises bogstaveligt (brugerens ønske 2026-12-18):** står der kniv, piller, pistol, machete eller "shooters", så tegnes det: en realistisk kniv i hjertet med smerte (blod løber, hjertet banker, rødt i kanten), piller der vælter ud, folk fra blokken med machetes/pistoler, banden der skyder i alle retninger. Ingen pæne omskrivninger (istap for kniv, snebolde for skud). Hold det stiliseret: skud rammer ting (gnister, kuglehuller, sne der sprøjter), aldrig mennesker, og ingen blod på mennesker. Rigtige kunstnere tegnes ikke med våben. Kode: `december-tagning/weapons.js` (`knifeReal`, `pistolReal`, `pistolSil`, `macheteDraw`, `muzzle`, `tracer`, `pillBottle`). Slå gadesprog op ("gøb"/"bøs" = pistol, "tchicka" = pige, "trammer" = tremmer).
 
 ## 4. Finish-passet (skal med i hver video)
 
