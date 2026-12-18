@@ -19,6 +19,7 @@ Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen 
 - 2026-12: Pop Smoke - Got It On Me · Rosevinduet (canvas glas-motor, blyindfattet farveglas, 2 lancetter med 25 medaljoner + rosevindue, 53,925 s = 20 takter = hook 1 + vers 1, looper: kameraet stiger én periode op ad vinduet til næste rose, og hook 2 starter lige efter med samme lyd). Brugeren bad om 55 s; 53,9 s er det naturlige loop – tilbød 55 s-version. Projekt: `popsmoke-got-it-on-me/` i repoet.
 - 2026-12: Ukendt Kunstner - Uden Dig · Solkopien (canvas cyanotypi-motor, solkopier på et valnøddebord i eftermiddagssol, 16 stationer + rekvisitter, 55,958 s = 19 takter = intro-takt + vers 1 til hookens "uden dig?", looper: kameraet kører én periode ned ad bordet og lander i åbningens portræt; "Hva' sku' jeg gøre uden solskin?" følger lige efter i sangen). Brugeren bad om 55 s; 55,96 s er 19 hele takter. Hans Philip som tonet cyanotypi-portræt (Deezer-foto), note "Send den til den, du ikk' ku' undvære". Projekt: `ukendtkunstner-uden-dig/` i repoet.
 - 2026-12: Ndotz - Embrace It · Blik-jackpotten (canvas blik-motor, litograferet blik-spilleautomat med 12 paneler på et hjul, 54,259 s = 26 takter à 2,0869 s = intro-takt + hook + vers til "Only you, and me", looper: hjulet lander på jackpot-plakaten igen, og "Homebody" følger lige efter i sangen). Brugeren bad om 55 s; 54,26 s er 26 hele takter. Ndotz er halvtone-tryk på en blikplakat (Deezer-foto), note "POV: this hook lives in your head". Projekt: `ndotz-embrace-it/` i repoet.
+- 2026-12: Ndotz - Embrace It (edit v2) · Voksprintet (canvas stof-motor, afrikansk voksprint, 14 stykker stof + portræt-stof, samme timing og lyd som v1 = 54,259 s, looper: sidste stof kastes ind som portræt-stoffet, farverne vaskes tilbage til voks, og banneret går fra EMBRACE IT tilbage til NDOTZ). Brugeren skrev bare "New style" → tilstanden "ny stil, samme timing". Note "POV: she bad and you like this". Projekt: `ndotz-embrace-it-v2/` i repoet.
 - 2026-12: Dave & Tems - Raindance · Det gyldne regnmaleri (canvas maler-motor, olie-impasto, 15 scener, 55,8 s = 33 takter, looper: finalen ender i åbningens cover-himmel; vers 1 + Tems' pre-hook, outro oven på de sidste to linjer). Projekt: `dave-raindance/` i repoet.
 
 ## Det virker (genbrug)
@@ -46,6 +47,13 @@ Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen 
 - **Tempo:** krydskorrelation af chroma mellem hook 1 og hook 2 (66,79 s = 32 takter) fastlåste takten præcist (115 BPM). librosa gættede 112.
 - **Tekst og titler:** blikplader, der viser stålryggen før ordet og vipper om på ordet (hængsel forneden). Titlen vipper ind i krone-skiltet + plakatens bånd i outroen.
 
+- **Stof-stile:** `templates/stof-motor/`.
+  - Voks→farve på nøgleordet (formen står hvid og farven flyder ud fra et punkt) er en tydelig ord-hændelse, der virker til alle motiver.
+  - Stof-kast (næste stof kastes ind med bølget kant, søm og skygge) er en flot og billig overgang.
+  - Lodrette folder (bølger med stor ku, lille kv) ligner hængende stof. Runde bølger i alle retninger lignede skyer/snavs.
+- **Klip-planlægning først:** `scripts/klip_plan.mjs timing.js` gav CUTS før scenerne blev bygget, og `overgang_check` var grøn i første forsøg.
+- Mange pisk-pans inde i samme stof (1000+ px på 0,3–0,4 s) virker energisk, når scenerne er mønstrede.
+
 ## Fælder (er sket – undgå)
 - Whisper-scan afkortes uden `max_tokens_per_second=25`.
 - Overlappende dialog (skits/intro) høres kun delvist → sæt rækkefølge og tider manuelt.
@@ -67,6 +75,12 @@ Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen 
 - `timeout` på en ffmpeg-kommando dræbte postfx midt i og efterlod en halv MP4 (42 MB) → kør lange encodes i baggrunden uden timeout, og tjek varigheden med ffprobe før levering.
 - Krydstoning mellem to tekstbidder gav ord oven i hinanden → `chunkWin()` (ingen overlap).
 - Gentaget hook: `fw_median.py` blandede de to gentagelser (spredning 4–40 s) → median af den STØRSTE klynge (±0,6 s) + monoton rækkefølge (rettet i scripts/ord/fw_median.py).
+- Kontur-tryk i et separat lag over farverne: baggrundens mønster-streger skinnede igennem forgrunds-motiver → `dye()` visker kontur-laget ud under hvert fyld.
+- Global funktion `at(x, y, …)` i motoren kolliderede med timing.js' `at(linje, ord)` → giv motorens hjælpere andre navne (`tf`, `T`).
+- Helte-motiver tegnet i "naturlig" størrelse (300 px) var for små på 1080×1920 → skalér hovedmotivet til ~45–60 % af bredden.
+- Motiv i samme farve som bunden (safran-hat på safran-stof) forsvandt → tjek kontrast mellem motiv og repeat.
+- Fodspor tæt efter hinanden lignede en perlekæde → hold afstand, forskyd venstre/højre, og giv dem en svang.
+- Stof-tekstur (crackle, vævning, korn) giver store filer: 84 MB ved crf 21 / maxrate 12M (under 100 MB, men hold øje).
 - Whisper hørte "78th, grandma" som "San Diego in my" → stednavne/tal i rap skal ofte sættes manuelt (overrides) ud fra naboord.
 - Octen-billedsøgning gav 403 igen → YouTube-thumbnail `i.ytimg.com/vi/<id>/maxresdefault.jpg` indeholder ofte coveret.
 - Stationer langs en rute overlappede, fordi afstanden (~440) var mindre end tegningens højde (~900) → to baner skiftevis + større karré.
