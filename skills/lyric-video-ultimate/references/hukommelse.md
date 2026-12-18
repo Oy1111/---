@@ -18,6 +18,7 @@ Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen 
 - 2026-12: King Von - Don't Want to Be Me · Natkridt (canvas kridt-motor, fortovskridt på våd asfalt, én karré + 18 stationer, 55,08 s = 28 takter, looper: kameraet kører én gang rundt om karréen og lander i åbningens kridt-portræt). Brugeren bad om 55 s: hook 2 + hele verset til "bad news, huh?" = 28 takter = 55,08 s. Projekt: `kingvon-dont-want-to-be-me/` i repoet.
 - 2026-12: Pop Smoke - Got It On Me · Rosevinduet (canvas glas-motor, blyindfattet farveglas, 2 lancetter med 25 medaljoner + rosevindue, 53,925 s = 20 takter = hook 1 + vers 1, looper: kameraet stiger én periode op ad vinduet til næste rose, og hook 2 starter lige efter med samme lyd). Brugeren bad om 55 s; 53,9 s er det naturlige loop – tilbød 55 s-version. Projekt: `popsmoke-got-it-on-me/` i repoet.
 - 2026-12: Ukendt Kunstner - Uden Dig · Solkopien (canvas cyanotypi-motor, solkopier på et valnøddebord i eftermiddagssol, 16 stationer + rekvisitter, 55,958 s = 19 takter = intro-takt + vers 1 til hookens "uden dig?", looper: kameraet kører én periode ned ad bordet og lander i åbningens portræt; "Hva' sku' jeg gøre uden solskin?" følger lige efter i sangen). Brugeren bad om 55 s; 55,96 s er 19 hele takter. Hans Philip som tonet cyanotypi-portræt (Deezer-foto), note "Send den til den, du ikk' ku' undvære". Projekt: `ukendtkunstner-uden-dig/` i repoet.
+- 2026-12: Ndotz - Embrace It · Blik-jackpotten (canvas blik-motor, litograferet blik-spilleautomat med 12 paneler på et hjul, 54,259 s = 26 takter à 2,0869 s = intro-takt + hook + vers til "Only you, and me", looper: hjulet lander på jackpot-plakaten igen, og "Homebody" følger lige efter i sangen). Brugeren bad om 55 s; 54,26 s er 26 hele takter. Ndotz er halvtone-tryk på en blikplakat (Deezer-foto), note "POV: this hook lives in your head". Projekt: `ndotz-embrace-it/` i repoet.
 - 2026-12: Dave & Tems - Raindance · Det gyldne regnmaleri (canvas maler-motor, olie-impasto, 15 scener, 55,8 s = 33 takter, looper: finalen ender i åbningens cover-himmel; vers 1 + Tems' pre-hook, outro oven på de sidste to linjer). Projekt: `dave-raindance/` i repoet.
 
 ## Det virker (genbrug)
@@ -37,6 +38,13 @@ Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen 
 - `scripts/loop_check.py side.html`: renderer frame 0 og TOTAL−1/FPS og viser forskellen i bånd. Kør det før hver endelig render.
 - Slå ord op pr. linje (`at(linje, ord)`) – aldrig "n-te forekomst" i hele sangen.
 - Kontaktark af ALLE scener (2–3 stills pr. scene) før endelig render fanger de fleste fejl.
+
+- **Blik-stile:** `templates/blik-motor/` (flade lag: lak, materiale og højde → blik-pass med pude-præg, softbox-refleks, halvtone, slid og pærer).
+  - Et fast kabinet med et hjul, der skifter panel, gav en tydelig rød tråd og et automatisk loop (panel 12 = panel 0 med negativ tid).
+  - Bliklegetøj som ord-hændelser (høj-stryger, muldvarpe-spil, gribemaskine, radiobiler) passer til flirtende hooks.
+- **Ord-hændelser i skærmrum** (LIKE-sticker og læbestiftkys på glasset) overlever overgangen. Brug det, når et nøgleord lander i et spin eller klip.
+- **Tempo:** krydskorrelation af chroma mellem hook 1 og hook 2 (66,79 s = 32 takter) fastlåste takten præcist (115 BPM). librosa gættede 112.
+- **Tekst og titler:** blikplader, der viser stålryggen før ordet og vipper om på ordet (hængsel forneden). Titlen vipper ind i krone-skiltet + plakatens bånd i outroen.
 
 ## Fælder (er sket – undgå)
 - Whisper-scan afkortes uden `max_tokens_per_second=25`.
@@ -80,3 +88,9 @@ Skillets langtidshukommelse om brugeren og om, hvad der virker. Læs hele filen 
 - `block(L, poly(...))` tegnede ingenting, fordi sti-funktioner kun bygger stien → brug `blockP` / `fillP` til stier.
 - Mange overlappende ting (fjer) med fuld skygge blev næsten sorte → dæmp skyggen pr. ting (`shK`).
 - Bidder overlappede, når sidste ord + 0,16 s gik forbi næste bids start → `chunkStart = max(t0 − .2, forrige chunkEnd)`.
+- Spin lagt på downbeats (lige før næste linje) ramte linjens SIDSTE nøgleord ved alle 12 skift → læg overgangen i pausen mellem sidste nøgleord og næste første (`scripts/overgang_check.mjs` fanger det).
+- En `const` på topniveau, der bruger en konstant fra en senere indlæst fil (`PH` fra main.js i panels.js), kaster ReferenceError og dræber resten af filen (`THEME` "before initialization"). Samme globale `const`-navn i to filer (`OUT`) → "already declared".
+- Halvtone-prikker direkte på en farvet baggrund gjorde ansigtet grumset → læg en papir-silhuet (masken som alfa) under prikkerne (`scripts/halftone.py` laver begge).
+- Kabinettets uigennemsigtige rude-felt dækkede hjulet, da outro-pladen blev tegnet med `keep` → ryd rude-området i lagene først.
+- `fx: true` (spejlvendt objekt) spejlvender også teksten på det (radiobil "2" blev "S") → tegn teksten med `fx: false`.
+
