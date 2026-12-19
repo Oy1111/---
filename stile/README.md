@@ -1,0 +1,40 @@
+# Stil-bibliotek
+
+Alle stile, der er lavet til lyrik-videoerne, med navn, mappe og opskrift. Hver video får en **ny** stil (brugerens ønske 2026-12-19). Vil du genbruge en stil, så skriv bare fx **"brug stilen Telefonen på den her sang"**.
+
+Sådan genbruges en stil:
+1. Kopiér stilens mappe til en ny mappe (uden mp4-filen).
+2. Lav nye ordtider til den nye sang (`timing-tools/` → `timing.js`, se `.claude/skills/lyrik-videos-dk/template/timing/README.md`).
+3. Behold motoren (`index.html`, `fin.js`), rekvisitterne (`props.js` m.fl.) og stilens regler; skriv kun scenerne om, så de passer til den nye tekst (én bogstavelig scene pr. linje).
+4. Regler, der altid gælder: sømløst loop, vandmærke RAPFRADK i midten, kun sangens egen lyd, LIKE / FØLG / SKRIV-outro.
+
+## Canvas-stile (december 2026)
+
+| Navn | Udseende | Sang | Mappe | Opskrift | Preview |
+|---|---|---|---|---|---|
+| **Lyskeglen** | Sort-hvid papir med ét rødt, gammel film, én lyskegle der glider fra scene til scene, morph-overgange | Ukendt Kunstner – For Livet | `for-livet/` | §N + §O + skabelonen `piktogram-noir.html` | ![](preview/lyskeglen.jpg) |
+| **Vinter-noir** | Mørkeblå nat, sne, ét rødt; pausen inde i en snekugle; kalender der bladrer | 5ifty5ive x S1 – December | `december/` | §P | ![](preview/vinter-noir.jpg) |
+| **Snegaden (én tagning)** | Ét kamera gennem én snevejrs-gade bygget som en ring, rødt halstørklæde; bogstavelige våben og en 2,5D-Mercedes | 5ifty5ive x S1 – December (én tagning) | `december-tagning/` | §Q, §R, §S | ![](preview/snegaden.jpg) |
+| **Dukkehuset** | Tværsnit af et hus i én tagning, rum for rum | Ukendt Kunstner – Hun sagde | `hun-sagde/` | §T | ![](preview/dukkehuset.jpg) |
+| **Rød dør** | Graphic novel i grå, sort og creme med ét rødt: hjerte-lås, døre, match-cuts | Ukendt Kunstner – Hun sagde (Rød dør) | `hun-sagde-roed-doer/` | §U | ![](preview/roed-doer.jpg) |
+| **Telefonen** | Hele historien på hans telefon i hånden: chat, kamera, noter, kalender | Ukendt Kunstner – Hun sagde (Telefonen) | `hun-sagde-telefon/` | §V | ![](preview/telefonen.jpg) |
+| **Blå time** | Papirklip i blåt og guld: himmel, limousine, planeter, København → Bellevue | Kesi, Hans Philip – Blå himmel | `blaa-himmel/` | §W | ![](preview/blaa-time.jpg) |
+| **Blitz** | Engangskamera til en fest: hårdt blitzlys, skarp skygge, røde øjne, orange datostempel, filmrullen spoles frem mellem billederne | Artigeardit, Lamin – Hvor fuck er min drink | `min-drink/` | §X | ![](preview/blitz.jpg) |
+
+Opskrifterne ligger i `.claude/skills/lyrik-videos-dk/references/scene-opskrifter.md`.
+
+## Ældre stile (november 2026, Remotion/React)
+
+Videoerne ligger ikke i repoet, men koden gør. De bygges med `npx remotion render` i mappen (se `.claude/skills/lyrik-videos-dk/SKILL.md` §5b).
+
+| Navn | Udseende | Sang | Mappe |
+|---|---|---|---|
+| **Zira-film** | Filmisk lyrik-video med præcis ord-sync | Zira – Jovina, Zira – Tunge følelser | `videoer/zira-jovina/` (med video), `videoer/zira-tunge-foelelser/` |
+| **Natby med fotos** | Natby, Strøget, G-klasse, tegnede (cel-shadede) figurer | Node – Pull Up | `node-pull-up/` |
+| **Vektor-hverdag** | Vektor-figurer, skole, klasseværelse, boligblok, egne tekst-stile pr. linje | Gigis – Gertrud | `gigis-gertrud/` |
+| **Varm nattegade** | Én tagning gennem en detaljeret nattegade, bil-cockpit, café-bord, film-look | Lamin – 100% | `lamin-100/` |
+| **Stuen om natten** | Én tagning gennem en stue om natten | Will – Sætter Sig Fast | `will-saetter-sig-fast/` |
+| **Neon-avatar** | Neon-avatar-stil | Branco – Ingen Introduktion – 4x4 | `branco-4x4/` (+ skill `skills/neon-avatar-lyric-stil/`) |
+| **Ægte 3D-gade** | Ægte 3D med egen karakter, 3D-gade og sæt-stykker | Branco – 4x4 (3D) | `branco-3d/` |
+
+Flere grundstile (piktogram, papirklip, filt-collage, 404-nat, grøn ild, navy streg, VHS, graffiti, chat, månegade m.fl.) står i stil-kortet i `.claude/skills/lyrik-videos-dk/SKILL.md` §2.

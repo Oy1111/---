@@ -24,7 +24,8 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
    - Eller brug `template/timing/`. **Bedst: `ctc_align.py`** (forced alignment af den kendte tekst med omnilingual 1B CTC, på både vokal og mix). Whisper turbo (`fine.py`/`ver.py`) bruges kun til at afgøre usikre ord. Resultatet skrives i markup-filen `tekst.txt` → `gen.py` → `timing.js`. Se README'en og lyric-video-cinematic §8.
    - BPM: autokorrelation af onset-envelopen, ikke `librosa.beat.beat_track` (gav 125 i stedet for 94 BPM på drill).
    - Uden lyd: lav et beat med `template/beat6.py` som skabelon (kun numpy, 90 BPM, SFX på hver hændelse).
-2. **Vælg stil.** Brug tabellen i §2: ud fra coveret, stemningen eller brugerens ønske. Én stil pr. video, eller én pr. del i en lang sang. Er der et cover, så byg verdenen i coverets farver og motiver (V5 og N07 starter med coveret).
+2. **Vælg stil – en NY hver gang** (brugerens ønske 2026-12-19: "lav ny stil hver edit og gem alle styles"). Se `stile/README.md` for alle stile, der allerede er brugt, og vælg en, der ikke står der, medmindre brugeren beder om en bestemt stil ved navn. Når videoen er færdig: tilføj stilen i `stile/README.md` (navn, udseende, sang, mappe, opskrift) og et preview (`stile/preview/<navn>.jpg`, 8 frames side om side), og skriv en opskrift i `scene-opskrifter.md`.
+   **Tidligere:** Brug tabellen i §2: ud fra coveret, stemningen eller brugerens ønske. Én stil pr. video, eller én pr. del i en lang sang. Er der et cover, så byg verdenen i coverets farver og motiver (V5 og N07 starter med coveret).
 3. **Scene-plan: én bogstavelig scene pr. linje.**
    - Overgangene skal være *morph eller match-cut*, ikke bare klip. Det, der slutter en scene, bliver til det, der starter den næste.
    - Skriv planen som en tabel: tid, tekst, motiv, overgang ind, hvad lander på beatet.
@@ -47,6 +48,7 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
 | **Rød dør / graphic novel** (hjerte-lås, rapper, døre) | V3 | dette skill: `lyrik-showcase.html` s2–s3; hel video: `hun-sagde-roed-doer/` + opskrift §U |
 | **Telefonen** (hele historien på hans telefon: chat, kamera, noter, kalender i 2,5D med hånd) | – | dette skill: `hun-sagde-telefon/` + opskrift §V |
 | **Blå time** (papirklip i blåt og guld: himmel, limousine, planeter, København → Bellevue; lyse, drømmende numre) | – | dette skill: `blaa-himmel/` + opskrift §W |
+| **Blitz** (engangskamera til en fest: hårdt blitzlys, røde øjne, datostempel, filmrulle mellem billederne; fest-/klubnumre) | – | dette skill: `min-drink/` + opskrift §X |
 | **Y2K-web / YouTube 2012** | V4 | dette skill: s4 + stil-overgange (`stil-kit.html` page/xpDialog) |
 | **Projektor med rigtige fotos** | N10 | dette skill: s5 + `billeder-og-brands.md` |
 | Diskette/cover → sol/måne → by | V5, N07 | dette skill: s1 (3D pop-up-København) eller nat-streg-lyric-stil (streg-by) |
