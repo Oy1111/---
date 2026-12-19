@@ -45,6 +45,7 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
 | Piktogram / plakat-noir (creme papir, sort silhuet, ét rødt) | V1, N01, N03, N05, N16, N17, N19, N22, N24, N29 | piktogram-lyric-stil + stil-overgange (`piktogram-pro.html`) |
 | **Piktogram noir / spotlight** (mørkt, lyskegle, røg, morph, gammel film) | N21 | dette skill: `piktogram-noir.html` |
 | **Rød dør / graphic novel** (hjerte-lås, rapper, døre) | V3 | dette skill: `lyrik-showcase.html` s2–s3; hel video: `hun-sagde-roed-doer/` + opskrift §U |
+| **Telefonen** (hele historien på hans telefon: chat, kamera, noter, kalender i 2,5D med hånd) | – | dette skill: `hun-sagde-telefon/` + opskrift §V |
 | **Y2K-web / YouTube 2012** | V4 | dette skill: s4 + stil-overgange (`stil-kit.html` page/xpDialog) |
 | **Projektor med rigtige fotos** | N10 | dette skill: s5 + `billeder-og-brands.md` |
 | Diskette/cover → sol/måne → by | V5, N07 | dette skill: s1 (3D pop-up-København) eller nat-streg-lyric-stil (streg-by) |

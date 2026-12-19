@@ -1,0 +1,143 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- UKENDT KUNSTNER – HUN SAGDE (55 s, 9:16). Stil: TELEFONEN – hele historien foregår på hans telefon i et mørkt værelse med regn.
+     Hånd + telefon i 2,5D (kamera zoomer på skærmen), egen generisk UI (ingen rigtige brands): chat -> klistermærke -> kamera ved hendes dør ->
+     chat (revne) -> hjemmeskærm (ikoner falder ud som skruer) -> selfie (kat, duer) -> låseskærm dør -> noter -> taget -> favoritter -> søgning ->
+     kalender (Barbie/Ken, VENINDE) -> galleri -> chatten spoles tilbage til første frame (sømløst loop). Vandmærke RAPFRADK. CTA som ark i telefonen.
+     Kontrakt: #c, renderAt(t), TOTAL, window.ready, ?scale= -->
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
+@font-face{font-family:Play;font-style:italic;src:url(fonts/playfair-display-latin-400-italic.woff2)}
+html,body{margin:0;background:#000}canvas{width:540px;height:960px;display:block}
+</style></head><body><canvas id="c"></canvas>
+<script src="fin.js"></script>
+<script src="timing.js"></script>
+<script>
+const W=1080,H=1920,GRID=BEAT/2;
+const SC=+(new URLSearchParams(location.search).get('scale')||1);
+const c=document.getElementById('c');c.width=W*SC;c.height=H*SC;const M=c.getContext('2d');let X=M;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lin=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,backO=(x,a=1.9)=>1+(a+1)*Math.pow(x-1,3)+a*Math.pow(x-1,2);
+const PI=Math.PI,TAU=PI*2,R=FIN.R,stp=t=>FIN.step(t);
+const INK='#0e0e0e',RED='#ff3d6e',RED2='#9e271e',REDL='#e45a4a',WP='#f2ede2',CREAM='#ece4d4',DARK='#141414';
+const mix=(a,b,k)=>{const h=x=>[1,3,5].map(i=>parseInt(x.substr(i,2),16));const A=h(a),C=h(b);return'rgb('+A.map((v,i)=>Math.round(lerp(v,C[i],k))).join(',')+')'};
+// ---------- tider ----------
+const norm=s=>s.toLowerCase().replace(/[^a-zæøå0-9]/g,'');
+const SCN=LINES.map((L,i)=>i===0?0:L.w[0][1]-.1);
+const LS=i=>SCN[i],LE=i=>i+1<SCN.length?SCN[i+1]:OUTRO;
+function wt(i,s){const L=LINES[i].w;for(const w of L)if(norm(w[0]).startsWith(s))return w[1];console.warn('mangler',i,s);return L[0][1]}
+// ---------- finish ----------
+const PAPER=FIN.paper(W*SC,H*SC,{col:'#efe8da',seed:3,mott:.55,specks:90});
+const VIG=FIN.vig(W*SC,H*SC,{pow:1.15});
+const L1=FIN.mk(W*SC,H*SC),L2=FIN.mk(W*SC,H*SC),LX=[L1.getContext('2d'),L2.getContext('2d')];
+const TXD=FIN.mk(W*SC,H*SC),TXL=FIN.mk(W*SC,H*SC),TDX=TXD.getContext('2d'),TLX=TXL.getContext('2d');
+const SHC=FIN.mk(W*SC,H*SC),SHX=SHC.getContext('2d');
+const HT=FIN.halftone(M,150,58,5,3),HTD=FIN.halftone(M,86,44,7,2),HTL=FIN.halftone(M,176,34,9,2),HTDK=FIN.halftone(M,44,30,11,2),HTS=FIN.halftone(M,146,62,13,2);
+let NOSH=0;const cut=(on,o={})=>{if(!NOSH)FIN.cut(X,on,SC,{col:'rgba(60,52,44,.42)',b:3.5,x:7,y:4,...o})};
+const rp=(pts,seed=1,amp=.8)=>FIN.rp(X,pts,amp,seed);
+function fillP(pts,col,seed,sh=true,amp=.8){X.fillStyle=col;if(sh)cut(1);rp(pts,seed,amp);X.fill();if(sh)cut(0)}
+let STEP=0;const jit=(id,a=1)=>(R(STEP*131+id*7919)()-.5)*2*a;
+function castShadow(draw,fy,sk=.95,sq=.1,a=.8){const keep=X;SHX.setTransform(SC,0,0,SC,0,0);SHX.globalCompositeOperation='source-over';SHX.clearRect(0,0,W,H);
+ const tr=keep.getTransform();SHX.setTransform(tr);X=SHX;NOSH=1;
+ SHX.save();SHX.translate(0,fy);SHX.transform(1,0,-sk,-sq,0,0);SHX.translate(0,-fy);draw();SHX.restore();NOSH=0;
+ SHX.setTransform(1,0,0,1,0,0);SHX.globalCompositeOperation='source-in';SHX.fillStyle=HTDK;SHX.fillRect(0,0,W*SC,H*SC);SHX.globalCompositeOperation='source-over';X=keep;
+ X.save();X.setTransform(1,0,0,1,0,0);X.globalAlpha=a;X.filter=`blur(${1.6*SC}px)`;X.drawImage(SHC,0,0);X.restore()}
+function band(P,Q,w0,w1,pat,seed){const dx=Q[0]-P[0],dy=Q[1]-P[1],L=Math.hypot(dx,dy)||1,nx=dy/L,ny=-dx/L;X.fillStyle=pat;
+ rp([[P[0]+nx*w0,P[1]+ny*w0],[Q[0]+nx*w0,Q[1]+ny*w0],[Q[0]+nx*w1,Q[1]+ny*w1],[P[0]+nx*w1,P[1]+ny*w1]],seed,2.2);X.fill()}
+function light(P,sd=95){X.save();X.globalCompositeOperation='destination-out';rp(P,sd,1.4);X.fill();X.restore();
+ band(P[0],P[1],0,84,HTD,sd+1);band(P[0],P[1],0,34,HT,sd+2);band(P[3],P[4],0,64,HTD,sd+3);band(P[3],P[4],0,24,HT,sd+4);
+ band(P[1],P[2],0,64,HTD,sd+5);band(P[1],P[2],0,24,HT,sd+6)}
+function moon(x,y,r){X.fillStyle=CREAM;cut(1,{b:12,x:0,y:0,col:'rgba(236,228,212,.35)'});X.beginPath();X.arc(x,y,r,0,TAU);X.fill();cut(0);
+ X.save();X.beginPath();X.arc(x,y,r,0,TAU);X.clip();X.fillStyle=HT;[[.3,-.2,.25],[-.35,.25,.18],[.12,.45,.14],[-.2,-.42,.1]].forEach(([a,b,c])=>{X.beginPath();X.arc(x+a*r,y+b*r,c*r,0,TAU);X.fill()});X.restore()}
+function ashtray(x,y){fillP([[x-92,y+4],[x+92,y+4],[x+78,y+22],[x-78,y+22]],INK,801);fillP([[x-100,y-8],[x+100,y-8],[x+96,y+6],[x-96,y+6]],INK,802);
+ X.save();X.translate(x-60,y-26);X.rotate(-.2);fillP([[0,-8],[120,-8],[120,8],[0,8]],WP,803);X.fillStyle='#bdb5a6';X.fillRect(84,-8,36,16);X.fillStyle=RED;X.fillRect(-4,-8,8,16);X.restore();
+ X.save();X.translate(x+40,y-14);X.rotate(.3);fillP([[0,-6],[40,-6],[40,6],[0,6]],'#bdb5a6',804,false);X.restore()}
+function smokeFill(P,t,a){if(a<=0)return;HTS.setTransform(new DOMMatrix().translate(R(STEP)()*60,-(t*90)%192));X.save();X.globalAlpha=a;X.fillStyle=HTS;FIN.rp(X,P,1.6,900+STEP%3);X.fill();X.restore()}
+function smokeBits(tx,ty,len,t,a){HTS.setTransform(new DOMMatrix().translate(0,-(t*90)%192));X.save();X.fillStyle=HTS;for(let i=0;i<9;i++){const age=((t*.55)+i/9)%1,x=tx-len*.08+Math.sin(age*4+i)*60,y=ty-len*(.55+age*.55);X.globalAlpha=a*(1-age)*.8;X.beginPath();X.arc(x,y,6+age*26,0,TAU);X.fill()}X.restore()}
+function heartPath(cx,cy,s){X.beginPath();X.moveTo(cx,cy+s*.42);X.bezierCurveTo(cx-s*.1,cy+s*.32,cx-s*.56,cy+s*.02,cx-s*.5,cy-s*.26);X.bezierCurveTo(cx-s*.44,cy-s*.56,cx-s*.06,cy-s*.56,cx,cy-s*.28);X.bezierCurveTo(cx+s*.06,cy-s*.56,cx+s*.44,cy-s*.56,cx+s*.5,cy-s*.26);X.bezierCurveTo(cx+s*.56,cy+s*.02,cx+s*.1,cy+s*.32,cx,cy+s*.42);X.closePath()}
+let coneNow=null;
+</script>
+<script src="props.js"></script>
+<script src="phone.js"></script>
+<script src="screens.js"></script>
+<script>
+// ---------- scener ----------
+const SFN=LINES.map(()=>null);
+const SDARK=LINES.map(()=>1);
+const PUSHES=[];
+function sceneAt(t){let s=0;for(let i=0;i<SCN.length;i++)if(t>=SCN[i]-1e-6)s=i;return s}
+function drawScene(i,t){phoneScene(t)}// glat 2,5D (ikke på 2'ere): telefonen er én verden
+// ---------- tekst ----------
+const SMALL=new Set(['da','hun','var','lige','de','den','blev','mit',"hend'",'hendes','lagd','hør','hvordan','fuld','af','sig','over','efter','ville','nu','nu\'','fra','vi','ugens','dage','skulle','sted','ja','med','noget','mens','ligesom','mine','langsomt','og','i','på','at','det','en','et','som','så','der','er','jeg','du','til','af','mig','dig','din','for','om','men','ikk','ikke','har','hvad','hva','vil','ha','helt','den','når','man','ved','bare','la','alt','kan','selv','snart','nogen','lave','prøver','længer','går','yeah','åh','gir','jeg','selvom','det','min']);
+const EXIT=.2;
+function buildBlocks(){const out=[];LINES.forEach((L,li)=>{let cur=[];const chunks=[];L.w.forEach((w,k)=>{cur.push(w);if(w[2]&2||k===L.w.length-1){chunks.push(cur);cur=[]}});
+ chunks.forEach(ch=>{const items=ch.map(([w,t,f])=>{const key=!!(f&1),red=!!(f&4),small=!key&&SMALL.has(norm(w));return{w:small?w.toLowerCase():w.toUpperCase(),t,key,red,f:small?'P':'A'}});out.push({li,items})})});
+ out.forEach(b=>{b.t0=b.items[0].t-.04});
+ out.forEach((b,i)=>{const nx=out[i+1];b.t1=nx?Math.min(nx.t0-.02,b.items[b.items.length-1].t+1.7):TOTAL-.33});
+ // layout: ordene ombrydes i rækker; det SIDSTE nøgleord starter sin egen store række (efterfølgende småord må stå ved siden af)
+ const ctx=M;out.forEach(b=>{const n=b.items.length;let lk=-1;b.items.forEach((it,k)=>{if(it.key)lk=k});
+  const lay=f=>{const base=(n<=4?124:n<=7?106:94)*f;
+   b.items.forEach((it,k)=>{it.s=k===lk?Math.min(200,base*1.85):it.f==='P'?base*.92:it.key?base*1.18:base;ctx.font=fnt(it);it.wd=ctx.measureText(it.w).width});
+   const rows=[];let row=null;b.items.forEach((it,k)=>{const g=it.s*.24;if(k===lk||!row||row.w+it.wd+g>960){row={items:[],w:-g};rows.push(row)}row.items.push(it);row.w+=it.wd+g});
+   rows.forEach(r=>{r.w+=0;if(r.w>960){const q=960/r.w;r.items.forEach(it=>{it.s*=q;it.wd*=q});r.w=960}});
+   let y=236;rows.forEach((r,ri)=>{const hs=Math.max(...r.items.map(it=>it.s));y+=hs*(ri&&r.items.some(it=>it.f==='A'&&it.s>hs*.9&&/[ÅÄÖ]/.test(it.w))?.95:.84);r.y=y;y+=hs*.2});return{rows,h:y}};
+  let L=lay(1);if(L.h>700)L=lay(Math.max(.72,(700-236)/(L.h-236)));b.rows=L.rows;b.h=L.h;
+  b.rows.forEach(r=>{let w=0;r.items.forEach((it,k)=>{w+=it.wd+(k<r.items.length-1?it.s*.24:0)});r.w=w})});return out}
+const fnt=it=>it.f==='P'?`italic ${it.s}px Play`:`${it.s}px Anton`;
+function paintWord(it,x,y,age,ex,dark){const f=Math.floor(age*30+1e-4),w=(X.font=fnt(it),X.measureText(it.w).width);let col=it.red?RED:(dark?CREAM:INK);
+ X.save();let sc=1,gh=[];if(it.key){sc=[1.26,1.13,1.05][f]??1;gh=[[14,28,42,56],[9,18,27],[6],[]][f]??[]}else sc=[1.09,1.09,1.03,1.03][f]??1;
+ if(ex>0){col=mix(col,dark?'#6d6a64':'#8f8a82',cl(ex*2.5));X.globalAlpha=1-eo(ex);y-=70*eo(ex);X.filter=`blur(${(ex*11*SC).toFixed(1)}px)`}
+ const cx=x+w/2,cy=y-it.s*.36;X.translate(cx,cy);X.scale(sc,sc);if(it.key&&f<2)X.rotate(-.025*(2-f));X.translate(-cx,-cy);
+ X.textAlign='left';X.font=fnt(it);
+ gh.forEach((d,i)=>{X.save();X.globalAlpha*=.34-i*.07;X.fillStyle=dark?'#5a574f':'#77726a';X.fillText(it.w,x,y+d);X.restore()});
+ X.shadowColor=dark?'rgba(0,0,0,.75)':'rgba(40,32,24,.34)';X.shadowBlur=4*SC;X.shadowOffsetX=4*SC;X.shadowOffsetY=6*SC;X.fillStyle=col;X.fillText(it.w,x,y);X.restore()}
+let BLOCKS=null;
+function drawText(t,dark){for(const b of BLOCKS){if(t<b.t0||t>=b.t1+EXIT)continue;const ex=t>=b.t1?(t-b.t1)/EXIT:0;
+ for(const r of b.rows){let x=(W-r.w)/2;r.items.forEach(it=>{if(t>=it.t-.04)paintWord(it,x,r.y,t-it.t+.04,ex,dark);x+=it.wd+it.s*.24})}}}
+// ---------- outro ----------
+function oIcon(type,x,y){X.save();X.translate(x,y);cut(1);
+ if(type==='heart'){X.fillStyle=RED;heartPath(0,0,92);X.fill()}
+ else if(type==='plus'){X.fillStyle=INK;X.beginPath();X.arc(0,0,40,0,TAU);X.fill();cut(0);X.fillStyle=WP;X.fillRect(-20,-5,40,10);X.fillRect(-5,-20,10,40)}
+ else{X.fillStyle=INK;rp([[-42,-32],[42,-32],[42,22],[-6,22],[-26,42],[-22,22],[-42,22]],121,.6);X.fill();cut(0);X.fillStyle=WP;[-18,0,18].forEach(d=>X.fillRect(d-4,-9,8,8))}
+ cut(0);X.restore()}
+function outroText(u,dark){const ex=cl((u+OUTRO-(TOTAL-.75))/.2);if(ex>=1)return;
+ [['LIKE','hvis den ramte',.5],['FØLG','for mere',.75],['SKRIV','hvad du synes',1.0]].forEach(([a,b,t0],i)=>{if(u<t0)return;const y=1330+i*150;paintWord({w:a,s:112,key:1},250,y,u-t0,ex,dark);X.font='112px Anton';const w=X.measureText(a).width;if(u>t0+.15)paintWord({w:b,s:52,f:'P'},250+w+24,y-8,u-t0-.15,ex,dark)});
+ if(u>1.3)paintWord({w:'og ønsk det næste nummer',s:50,f:'P'},250,1770,u-1.3,ex,dark)}
+function outroIcons(u){const ex=cl((u+OUTRO-(TOTAL-.75))/.2);if(ex>=1)return;[['heart',.5],['plus',.75],['bubble',1.0]].forEach(([ic,t0],i)=>{const k=lin(u,t0,t0+.13);if(k<=0)return;const y=1330+i*150-70*eo(ex),s=(1+(1-backO(k))*.25)*(1-eo(ex));X.save();X.translate(170,y-38);X.scale(s,s);oIcon(ic,0,0);X.restore()})}
+// ---------- komposition ----------
+const PK=[0,.2,.5,.78,.94,1.035,1.05,1.0,.985,1];
+function pushAt(t){for(const [pt,a,b] of PUSHES){const f=Math.round((t-pt)*30*1000)/1000;if(f>=0&&f<PK.length){const fi=Math.floor(f);return{a,b,p:PK[fi],v:(PK[fi]-(PK[fi-1]??0))*H}}}return null}
+function drawLayer(i,t,L){const x=LX[L];x.setTransform(SC,0,0,SC,0,0);x.clearRect(0,0,W,H);x.globalAlpha=1;x.filter='none';x.globalCompositeOperation='source-over';const keep=X;X=x;
+ drawScene(i,t);X=keep;return[L1,L2][L]}
+let SHK=[],KEYS=[];
+function cam(t){const b=FIN.bob(t,GRID,KEYS),sh=FIN.shake(t,SHK),wv=FIN.weave(t,.8);
+ const dz=1+.014*(1-Math.cos(TAU*7*t/TOTAL))/2,dx=10*Math.sin(TAU*5*t/TOTAL);// langsom drift, hele perioder over TOTAL (loop)
+ const s=1.018*b.s*dz;M.setTransform(1,0,0,1,0,0);M.translate((W/2+b.dx+dx+sh.dx+wv.dx)*SC,(H/2+b.dy+sh.dy+wv.dy)*SC);M.rotate(b.rot+sh.rot);M.scale(s,s);M.translate(-W/2*SC,-H/2*SC)}
+function textPass(ctx,t,dark){ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.filter='none';ctx.clearRect(0,0,W*SC,H*SC);
+ const b=FIN.bob(t,GRID,KEYS),sh=FIN.shake(t,SHK),wv=FIN.weave(t,.8);ctx.translate((b.dx+sh.dx+wv.dx)*SC,(b.dy*.6+sh.dy+wv.dy)*SC);ctx.scale(SC,SC);X=ctx;
+ drawText(t,dark);X=M}// CTA'en ligger som et ark i telefonen (ctaSheet)
+function renderAt(t){STEP=Math.floor(t*15+1e-4);
+ M.setTransform(1,0,0,1,0,0);M.globalAlpha=1;M.filter='none';M.globalCompositeOperation='source-over';M.shadowColor='transparent';M.drawImage(PAPER,0,0);
+ const tf=Math.round(t*30)/30,si=sceneAt(tf),pu=pushAt(t);let dark=SDARK[si];
+ cam(t);
+ if(pu){const La=drawLayer(pu.a,t,0),Lb=drawLayer(pu.b,t,1),off=pu.p*H*SC,v=pu.v*SC*.45;FIN.smear(M,La,0,-off,W*SC,H*SC,-v);FIN.smear(M,Lb,0,H*SC-off,W*SC,H*SC,-v);dark=pu.p>.5?SDARK[pu.b]:SDARK[pu.a]}
+ else M.drawImage(drawLayer(si,t,0),0,0);
+ // tekst: mørk version i det lyse, lys version i det mørke (delt hen over lyskanten)
+ const mask=FIN.lumMask(c);
+ textPass(TDX,t,0);textPass(TLX,t,1);
+ for(const [ctx,op] of [[TLX,'destination-in'],[TDX,'destination-out']]){ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation=op;ctx.imageSmoothingEnabled=true;ctx.drawImage(mask,0,0,W*SC,H*SC);ctx.globalCompositeOperation='source-over'}
+ M.setTransform(1,0,0,1,0,0);M.drawImage(TXD,0,0);M.drawImage(TXL,0,0);
+ // vandmærke (brugerens: RAPFRADK, lille og gennemsigtigt i midten, hele videoen)
+ M.save();M.setTransform(SC,0,0,SC,0,0);M.globalAlpha=.24;M.font='40px Anton';M.letterSpacing='12px';M.textAlign='center';M.fillStyle='#ffffff';M.fillText('RAPFRADK',540,978);M.restore();
+ FIN.grain(M,t,W*SC,H*SC,.085,.3,SC);FIN.dust(M,t,W*SC,H*SC,!!dark,1.3);FIN.film(M,t,W*SC,H*SC,{dark:!!dark});
+ M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over';
+ // ingen fade til sort: slutningen glider over i starten (sømløst TikTok-loop)
+}
+window.renderAt=renderAt;window.TOTAL=TOTAL;
+Promise.all(['150px Anton','italic 100px Play','400 30px Inter','600 30px Inter','700 30px Inter','800 30px Inter'].map(f=>document.fonts.load(f))).then(()=>{
+ BLOCKS=buildBlocks();KEYS=BLOCKS.flatMap(b=>b.items.filter(i=>i.key).map(i=>i.t));
+ SHK=SHAKES();renderAt(0);window.ready=true});
+</script></body></html>
