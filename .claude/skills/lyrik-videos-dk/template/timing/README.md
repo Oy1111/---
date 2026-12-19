@@ -33,3 +33,5 @@ Whisper turbo på drill-vokal med autotune/808 gav mest opdigtet tekst. Når tek
 
 ## Beat-grid
 `librosa.beat.beat_track` gav 125 BPM på et 94 BPM drill-beat. Brug i stedet autokorrelation af onset-envelopen (find perioden mellem 0,4 og 0,9 s) og fas den mod de stærkeste kick-onsets. Downbeat = den fase, hvor flest store onsets lander.
+
+Triol-fælde ("Hun sagde", 144 BPM): autokorrelationen gav både 0,62 s og 0,42 s som toppe. Kør autokorrelationen pr. frekvensbånd (kick, snare, hihat) og se efter takt-toppen (4 slag = 1,67 s): den afgør, at slaget er 0,4166 s. Forfin perioden over hele sangen (fejl på 1 ms bliver 0,1 s efter 100 slag). CTC på både vokal og mix virkede igen: 18 linjer, alle ord ankret i `tekst.txt`, og `gen.py` springer fuldt ankrede spænd over, så `syl.json` ikke behøves.
