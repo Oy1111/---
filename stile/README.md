@@ -20,6 +20,7 @@ Sådan genbruges en stil:
 | **Telefonen** | Hele historien på hans telefon i hånden: chat, kamera, noter, kalender | Ukendt Kunstner – Hun sagde (Telefonen) | `hun-sagde-telefon/` | §V | ![](preview/telefonen.jpg) |
 | **Blå time** | Papirklip i blåt og guld: himmel, limousine, planeter, København → Bellevue | Kesi, Hans Philip – Blå himmel | `blaa-himmel/` | §W | ![](preview/blaa-time.jpg) |
 | **Blitz** | Engangskamera til en fest: hårdt blitzlys, skarp skygge, røde øjne, orange datostempel, filmrullen spoles frem mellem billederne | Artigeardit, Lamin – Hvor fuck er min drink | `min-drink/` | §X | ![](preview/blitz.jpg) |
+| **Overvågning** | Politiets kameraer: grønlig sort-hvid CCTV, termisk helikopter og bagagerum, bodycam, skærmvæg med 9 feeds; røde sporingsrammer der låser på det, han rapper om; pixel-zoom, støj og spol-tilbage som overgange | Cezar, Jamaika – HerEllerHabez | `her-eller-habez/` | §Y | ![](preview/overvaagning.jpg) |
 
 Opskrifterne ligger i `.claude/skills/lyrik-videos-dk/references/scene-opskrifter.md`.
 

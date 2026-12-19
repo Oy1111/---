@@ -1,0 +1,125 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- CEZAR, JAMAIKA – HEREllERHABEZ (54,87 s = 64 slag à 70 BPM, 9:16). Stil: OVERVÅGNING – alt er politiets kameraer.
+     Grønlig sort-hvid CCTV på 2'ere, termisk helikopter-/varmekamera, bodycam og en skærmvæg med 9 feeds. Den røde tråd: sporingsrammen,
+     der låser på det, han rapper om (MÅL / LÅST). Overgange: digital zoom ind i rammen med pixelering, feed-skift med støj, termisk scanning,
+     kamera-pan, spol tilbage (+7 dage), og skærmvæggen der zoomer ud af sidste feed. Udsnit: hook 1 + vers 1 + hook 2; slutter med støj, der
+     går over i første feed (sømløst loop). Vandmærke RAPFRADK. Kontrakt: #c, renderAt(t), TOTAL, window.ready, ?scale= -->
+<style>
+@font-face{font-family:BSD;src:url(fonts/big-shoulders-display-latin-900-normal.woff2)}
+@font-face{font-family:VT;src:url(fonts/vt323-latin-400-normal.woff2)}
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
+html,body{margin:0;background:#000}canvas{width:540px;height:960px;display:block}
+</style></head><body><canvas id="c"></canvas>
+<script src="fin.js"></script>
+<script src="timing.js"></script>
+<script>
+const W=1080,H=1920,GRID=BEAT/2,BOFF=BEATS[0]%GRID;
+const SC=+(new URLSearchParams(location.search).get('scale')||1);
+const c=document.getElementById('c');c.width=W*SC;c.height=H*SC;const M=c.getContext('2d');let X=M;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lin=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,backO=(x,a=1.9)=>1+(a+1)*Math.pow(x-1,3)+a*Math.pow(x-1,2);
+const PI=Math.PI,TAU=PI*2,R=FIN.R,stp=t=>Math.floor(t*15+1e-4)/15;
+const RED='#ff2a2a',WHT='#eef6ee',OSD='#e8f2e8';
+const mix=(a,b,k)=>{const h=x=>[1,3,5].map(i=>parseInt(x.substr(i,2),16));const A=h(a),C=h(b);return'rgb('+A.map((v,i)=>Math.round(lerp(v,C[i],k))).join(',')+')'};
+// ---------- tider ----------
+const norm=s=>s.toLowerCase().replace(/[^a-zæøå0-9]/g,'');
+const SCN=LINES.map((L,i)=>i===0?0:L.w[0][1]-.1);
+const LE=i=>i+1<SCN.length?SCN[i+1]:TOTAL;
+function wt(i,s){const L=LINES[i].w;for(const w of L)if(norm(w[0]).startsWith(s))return w[1];console.warn('mangler',i,s);return L[0][1]}
+let PASS=0;const B=f=>{if(PASS===0)f()},A=f=>{if(PASS===1)f()};
+let STEP=0;
+</script>
+<script src="weapons.js"></script>
+<script src="props.js"></script>
+<script src="look.js"></script>
+<script src="scenes.js"></script>
+<script>
+// ---------- scene-lag ----------
+const LAY=[FIN.mk(W*SC,H*SC),FIN.mk(W*SC,H*SC)],LCX=LAY.map(l=>l.getContext('2d',{willReadFrequently:true}));
+function sceneLayer(i,t,L=0,zoom=null){const x=LCX[L];x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.filter='none';x.globalCompositeOperation='source-over';x.shadowColor='transparent';
+ x.fillStyle='#000';x.fillRect(0,0,W*SC,H*SC);const keep=X;X=x;const mode=SCENES[i].mode;
+ const base=()=>{x.setTransform(SC,0,0,SC,0,0);if(zoom){x.translate(zoom.cx,zoom.cy);x.scale(zoom.s,zoom.s);x.translate(-zoom.cx,-zoom.cy)}};
+ const lt=stp(t-SCN[i]),gt=stp(t);
+ base();PASS=0;SCENES[i].f(lt,gt,i);
+ LOOK.post(x,mode,LAY[L]);
+ base();PASS=1;SCENES[i].f(lt,gt,i);PASS=0;
+ if(zoom&&zoom.px>1.01)LOOK.pixelate(x,LAY[L],zoom.px);
+ X=keep;return LAY[L]}
+function sceneAt(t){let s=0;for(let i=0;i<SCN.length;i++)if(t>=SCN[i]-1e-6)s=i;return s}
+const ZOUT=.24,ZIN=.3;
+function zoomFor(i,t){const k=t-SCN[i],nx=i+1;let z=null;
+ if(nx<SCN.length&&SCENES[nx].tin==='zoom'){const u=lin(t,SCN[nx]-ZOUT,SCN[nx]);if(u>0){const [cx,cy]=SCENES[i].zc;z={cx,cy,s:1+2.4*eio(u),px:1+26*u*u}}}
+ if(SCENES[i].tin==='zoom'&&k<ZIN){const u=1-eo(lin(k,0,ZIN)),[cx,cy]=SCENES[i].zi||[540,1200];z={cx,cy,s:1+.9*u,px:1+22*u*u}}
+ return z}
+// ---------- tekst ----------
+const SMALL=new Set(['det','eller','du','ka','mig','jeg','dem','den','vil','ramme','på','hvis','kommer','har','noget','nah','lige','nu','wallahi','skal','ikk','med','nogen','inde','i','og','de','andet','ud','bliver','gør','næste','der','en','af','ligger','hvad','bag','sig','anden','ka','sagde'].map(norm));
+const EXIT=.16;
+const fnt=it=>it.f==='P'?`${it.s}px VT`:`${it.s}px BSD`;
+function buildBlocks(){const out=[];LINES.forEach((L,li)=>{let cur=[];const chunks=[];L.w.forEach((w,k)=>{cur.push(w);if(w[2]&2||k===L.w.length-1){chunks.push(cur);cur=[]}});
+ chunks.forEach(ch=>{const items=ch.map(([w,t,f])=>{const key=!!(f&1),red=!!(f&4),small=!key&&(SMALL.has(norm(w))||w.startsWith('('));return{w:small?w.toLowerCase():w.toUpperCase(),t,key,red,f:small?'P':'A'}});out.push({li,items})})});
+ out.forEach(b=>{b.t0=b.items[0].t-.04});
+ out.forEach((b,i)=>{const nx=out[i+1];b.t1=nx?Math.min(nx.t0-.02,b.items[b.items.length-1].t+1.7):TOTAL+1});
+ const ctx=M;out.forEach(b=>{const n=b.items.length;let lk=-1;b.items.forEach((it,k)=>{if(it.key)lk=k});
+  const lay=f=>{const base=(n<=4?132:n<=7?114:100)*f;
+   b.items.forEach((it,k)=>{it.s=k===lk?Math.min(230,base*1.9):it.f==='P'?base*.96:it.key?base*1.2:base;ctx.font=fnt(it);it.wd=ctx.measureText(it.w).width});
+   const rows=[];let row=null;b.items.forEach((it,k)=>{const g=it.s*.22;if(k===lk||!row||row.w+it.wd+g>960){row={items:[],w:-g};rows.push(row)}row.items.push(it);row.w+=it.wd+g});
+   rows.forEach(r=>{if(r.w>960){const q=960/r.w;r.items.forEach(it=>{it.s*=q;it.wd*=q});r.w=960}});
+   let y=250;rows.forEach((r,ri)=>{const hs=Math.max(...r.items.map(it=>it.s));y+=hs*(ri&&r.items.some(it=>it.f==='A'&&it.s>hs*.9&&/[ÅÆØ]/.test(it.w))?.9:.8);r.y=y;y+=hs*.14});return{rows,h:y}};
+  let L=lay(1);if(L.h>700)L=lay(Math.max(.7,(700-250)/(L.h-250)));b.rows=L.rows;b.h=L.h;
+  b.rows.forEach(r=>{let w=0;r.items.forEach((it,k)=>{w+=it.wd+(k<r.items.length-1?it.s*.22:0)});r.w=w})});return out}
+function paintWord(it,x,y,age,ex){const f=Math.floor(age*30+1e-4);let col=it.red?RED:WHT;
+ X.save();let sc=1,gh=[],rgb=0;if(it.key){sc=[1.24,1.12,1.04][f]??1;gh=[[14,28,42],[9,18],[5],[]][f]??[];rgb=[10,7,4,2][f]??0}else sc=[1.08,1.08,1.02][f]??1;
+ if(ex>0){X.globalAlpha=1-eo(ex);x+=(R(Math.floor(age*30)*7+it.w.length)()-.5)*60*ex;X.filter=`blur(${(ex*8*SC).toFixed(1)}px)`}
+ X.font=fnt(it);const w=X.measureText(it.w).width,cx=x+w/2,cy=y-it.s*.36;X.translate(cx,cy);X.scale(sc,sc);X.translate(-cx,-cy);X.textAlign='left';
+ gh.forEach((d,i)=>{X.save();X.globalAlpha*=.3-i*.08;X.fillStyle=it.red?'#7a1010':'#55705c';X.fillText(it.w,x,y+d);X.restore()});
+ X.shadowColor='rgba(0,0,0,.9)';X.shadowBlur=10*SC;X.shadowOffsetX=0;X.shadowOffsetY=4*SC;
+ if(rgb){X.save();X.globalAlpha*=.7;X.fillStyle='#ff2020';X.fillText(it.w,x-rgb,y);X.fillStyle='#20e8ff';X.fillText(it.w,x+rgb,y);X.restore()}
+ X.fillStyle=col;X.fillText(it.w,x,y);X.restore()}
+let BLOCKS=null;
+function drawText(t){for(const b of BLOCKS){if(t<b.t0||t>=b.t1+EXIT)continue;const ex=t>=b.t1?(t-b.t1)/EXIT:0;
+ for(const r of b.rows){let x=(W-r.w)/2;r.items.forEach(it=>{if(t>=it.t-.04)paintWord(it,x,r.y,t-it.t+.04,ex);x+=it.wd+it.s*.22})}}}
+// ---------- outro (LIKE / FØLG / SKRIV) ----------
+function heartP(cx,cy,s){X.beginPath();X.moveTo(cx,cy+s*.42);X.bezierCurveTo(cx-s*.1,cy+s*.32,cx-s*.56,cy+s*.02,cx-s*.5,cy-s*.26);X.bezierCurveTo(cx-s*.44,cy-s*.56,cx-s*.06,cy-s*.56,cx,cy-s*.28);X.bezierCurveTo(cx+s*.06,cy-s*.56,cx+s*.44,cy-s*.56,cx+s*.5,cy-s*.26);X.bezierCurveTo(cx+s*.56,cy+s*.02,cx+s*.1,cy+s*.32,cx,cy+s*.42);X.closePath()}
+function oIcon(type){X.shadowColor='rgba(0,0,0,.8)';X.shadowBlur=10*SC;
+ if(type==='heart'){X.fillStyle=RED;heartP(0,0,92);X.fill()}
+ else if(type==='plus'){X.fillStyle=WHT;X.beginPath();X.arc(0,0,40,0,TAU);X.fill();X.shadowColor='transparent';X.fillStyle='#0d130f';X.fillRect(-20,-5,40,10);X.fillRect(-5,-20,10,40)}
+ else{X.fillStyle=WHT;X.beginPath();[[-42,-32],[42,-32],[42,22],[-6,22],[-26,42],[-22,22],[-42,22]].forEach(([x,y],i)=>i?X.lineTo(x,y):X.moveTo(x,y));X.closePath();X.fill();X.shadowColor='transparent';X.fillStyle='#0d130f';[-18,0,18].forEach(d=>X.fillRect(d-4,-9,8,8))}
+ X.shadowColor='transparent'}
+function outro(t){const u=t-OUTRO;if(u<0)return;const ex=cl((t-(TOTAL-.5))/.18);if(ex>=1)return;
+ // mørk bund bag rækkerne, så de kan læses over feedet
+ X.save();X.globalAlpha=.55*(1-ex)*cl(u/.3);const g=X.createLinearGradient(0,1200,0,1860);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.3,'rgba(0,0,0,.8)');g.addColorStop(1,'rgba(0,0,0,.9)');X.fillStyle=g;X.fillRect(0,1200,W,700);X.restore();
+ [['LIKE','hvis den ramte',.5,'heart'],['FØLG','for mere',.75,'plus'],['SKRIV','hvad du synes',1.0,'bubble']].forEach(([a,b,t0,ic],i)=>{if(u<t0)return;const y=1390+i*140;
+  const k=lin(u,t0,t0+.13),s=(1+(1-backO(k))*.25)*(1-eo(ex));X.save();X.translate(170,y-40-60*eo(ex));X.scale(s,s);oIcon(ic);X.restore();
+  paintWord({w:a,s:118,key:1},250,y,u-t0,ex);X.font='118px BSD';const w=X.measureText(a).width;if(u>t0+.15)paintWord({w:b,s:64,f:'P'},250+w+24,y-6,u-t0-.15,ex)});
+ if(u>1.3)paintWord({w:'og ønsk det næste nummer',s:58,f:'P'},250,1790,u-1.3,ex)}
+// ---------- kamera ----------
+let SHK=[],KEYS=[];
+function camT(t){const b=FIN.bob(t-BOFF,GRID,KEYS,.55),sh=FIN.shake(t,SHK);return{dx:b.dx+sh.dx,dy:b.dy+sh.dy,rot:(b.rot+sh.rot)*.6,s:1+(b.s-1)*.8}}
+function renderAt(t){STEP=Math.floor(t*15+1e-4);
+ M.setTransform(1,0,0,1,0,0);M.globalAlpha=1;M.filter='none';M.globalCompositeOperation='source-over';M.shadowColor='transparent';M.fillStyle='#000';M.fillRect(0,0,W*SC,H*SC);
+ const cm=camT(t);
+ // scenen (feed) med kamera-rystelse; CCTV er blødt: let blur
+ const fx=LOOK.FRAME.getContext('2d');fx.setTransform(1,0,0,1,0,0);fx.clearRect(0,0,W*SC,H*SC);const i=drawScenesTo(fx,t);
+ M.save();M.translate((W/2+cm.dx)*SC,(H/2+cm.dy)*SC);M.rotate(cm.rot);M.scale(1.02*cm.s,1.02*cm.s);M.translate(-W/2*SC,-H/2*SC);M.filter=`blur(${(.7*SC).toFixed(2)}px)`;M.drawImage(LOOK.FRAME,0,0);M.filter='none';M.restore();
+ LOOK.screen(M,t,i);
+ // tekst og outro
+ M.save();M.setTransform(SC,0,0,SC,0,0);X=M;M.translate(cm.dx*.5,cm.dy*.5);drawText(t);outro(t);X=M;M.restore();
+ // vandmærke (brugerens: RAPFRADK, lille og gennemsigtigt i midten, hele videoen)
+ M.save();M.setTransform(SC,0,0,SC,0,0);M.globalAlpha=.24;M.font='40px Anton';M.letterSpacing='12px';M.textAlign='center';M.fillStyle='#ffffff';M.fillText('RAPFRADK',540,978);M.restore();
+ LOOK.finish(M,t,i);
+}
+function drawScenesTo(ctx,t){const i=sceneAt(t),k=t-SCN[i],tin=SCENES[i].tin;ctx.save();ctx.setTransform(1,0,0,1,0,0);
+ // spol tilbage: de sidste 0,42 s før et 'rew'-skift kører feedet baglæns og hurtigt
+ const nx=i+1;if(nx<SCN.length&&SCENES[nx].tin==='rew'){const r0=SCN[nx]-.42;if(t>r0){const tt=r0-(t-r0)*3.5;ctx.drawImage(sceneLayer(i,tt,0,null),0,0);ctx.restore();return i}}
+ if(i>0&&tin==='pan'&&k<.26){const e=eio(lin(k,0,.26)),off=W*SC*e;const Lp=sceneLayer(i-1,t,1,zoomFor(i-1,t)),Ln=sceneLayer(i,t,0,zoomFor(i,t));
+  for(const [L,dx] of [[Lp,-off],[Ln,W*SC-off]]){ctx.globalAlpha=1;ctx.drawImage(L,dx,0);ctx.globalAlpha=.3;ctx.drawImage(L,dx+46*SC*Math.sin(e*PI),0);ctx.globalAlpha=1}
+  ctx.fillStyle='#000';ctx.fillRect(W*SC-off-6*SC,0,12*SC,H*SC)}
+ else if(i>0&&tin==='therm'&&k<.36){const e=eio(lin(k,0,.36)),y=H*SC*e;const Lp=sceneLayer(i-1,t,1,zoomFor(i-1,t)),Ln=sceneLayer(i,t,0,zoomFor(i,t));
+  ctx.drawImage(Lp,0,0);ctx.save();ctx.beginPath();ctx.rect(0,0,W*SC,y);ctx.clip();ctx.drawImage(Ln,0,0);ctx.restore();
+  const g=ctx.createLinearGradient(0,y-70*SC,0,y+6*SC);g.addColorStop(0,'rgba(255,230,160,0)');g.addColorStop(.85,'rgba(255,240,200,.5)');g.addColorStop(1,'rgba(255,255,255,.95)');ctx.fillStyle=g;ctx.fillRect(0,y-70*SC,W*SC,76*SC)}
+ else ctx.drawImage(sceneLayer(i,t,0,zoomFor(i,t)),0,0);
+ ctx.restore();return i}
+document.fonts.load('100px BSD').then(()=>document.fonts.load('60px VT')).then(()=>document.fonts.load('40px Anton')).then(()=>{
+ BLOCKS=buildBlocks();KEYS=BLOCKS.flatMap(b=>b.items.filter(i=>i.key).map(i=>i.t));
+ SHK=SHAKES();renderAt(0);window.ready=true});
+</script></body></html>
