@@ -1,0 +1,164 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- UKENDT KUNSTNER – OVERLEVE (55,17 s = 80 slag à 87 BPM, 9:16). Stil: ASFALT-KRIDT – farvet gadekridt på asfalt, set lige oppefra.
+     Hver linje tegnes frem streg for streg på asfalten (stop-motion på 2'ere, kridtet "koger"), teksten skrives med kridt i toppen.
+     Rigtige ting i 2,5D med skygge: kridtet der tegner, en sten i hinkeruden, 5-kroner, perler, svamp, blade, lommelygte, bevismærke.
+     Overgange: kameraet kører op ad gaden til næste tegning (pan), en svamp tørrer af (erase), regnvand skyller kridtet væk (wash), zoom-match (sol -> ansigt, pære -> kortnål).
+     Udsnit: hook 1 + vers 1 + første halvdel af broen; til sidst skyller regnen alt væk og efterlader den våde, tomme asfalt fra frame 0 (sømløst loop). Vandmærke RAPFRADK.
+     Kontrakt: #c, renderAt(t), TOTAL, window.ready, ?scale= -->
+<style>
+@font-face{font-family:CB;src:url(fonts/caveat-brush-latin-400-normal.woff2)}
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
+html,body{margin:0;background:#000}canvas{width:540px;height:960px;display:block}
+</style></head><body><canvas id="c"></canvas>
+<script src="fin.js"></script>
+<script src="timing.js"></script>
+<script>
+const W=1080,H=1920,GRID=BEAT/2,BOFF=BEATS[0]%GRID;
+const SC=+(new URLSearchParams(location.search).get('scale')||1);
+const c=document.getElementById('c');c.width=W*SC;c.height=H*SC;const M=c.getContext('2d');let X=M;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lin=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const PI=Math.PI,TAU=PI*2,stp=t=>Math.floor(t*15+1e-4)/15;
+const norm=s=>s.toLowerCase().replace(/[^a-zæøå0-9]/g,'');
+const SCN=LINES.map((L,i)=>i===0?0:L.w[0][1]-.1);
+function wt(i,s,n=0){const L=LINES[i].w;let m=n;for(const w of L)if(norm(w[0])===s){if(m--<=0)return w[1]}m=n;for(const w of L)if(norm(w[0]).startsWith(s)){if(m--<=0)return w[1]}console.warn('mangler',i,s);return L[0][1]}
+let CAM={dx:0,dy:0};
+const mk=(w,h)=>FIN.mk(Math.round(w),Math.round(h));
+const DKC=mk(W*SC,H*SC),DKX=DKC.getContext('2d');
+</script>
+<script src="chalk.js"></script>
+<script src="scenes.js"></script>
+<script>
+// ---------- gaden: én lang asfaltstribe (4 skærmhøjder, gentager sig lodret), kameraet kører op ad den ----------
+const PADX=170,SW=W+2*PADX;
+const POS=[];SCENES.forEach((s,i)=>POS.push(i===0?0:POS[i-1]+(s.tin==='pan'?1:0)));
+const rowB=b=>(((-b)%4)+4)%4*H;
+function mkAsphalt(){const w=Math.round(SW*SC),h=Math.round(4*H*SC),cv=mk(w,h),x=cv.getContext('2d'),r=FIN.R(11),S=SC;
+ x.fillStyle='#3d3f42';x.fillRect(0,0,w,h);const wrap=fn=>{for(const oy of[-h,0,h]){x.save();x.translate(0,oy);fn();x.restore()}};
+ for(let k=0;k<150;k++){const bx=r()*w,by=r()*h,br=(140+r()*440)*S,l=r()<.45;wrap(()=>{const g=x.createRadialGradient(bx,by,0,bx,by,br);g.addColorStop(0,l?'rgba(255,255,255,.05)':'rgba(0,0,0,.1)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(bx-br,by-br,br*2,br*2)})}
+ // sten i asfalten
+ const N=Math.round(SW*4*H/260);for(let k=0;k<N;k++){const px=r()*w,py=r()*h,sz=(1+r()*2.8)*S,lt=r()<.62;const v=lt?110+r()*90|0:14+r()*30|0;x.fillStyle=`rgba(${v},${v},${v+4},${.3+r()*.5})`;x.beginPath();x.ellipse(px,py,sz,sz*(.6+r()*.4),r()*3,0,TAU);x.fill()}
+ // olie-pletter
+ for(let k=0;k<8;k++){const bx=r()*w,by=r()*h,br=(60+r()*120)*S;wrap(()=>{const g=x.createRadialGradient(bx,by,0,bx,by,br);g.addColorStop(0,'rgba(8,8,12,.32)');g.addColorStop(.7,'rgba(8,8,12,.15)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.ellipse(bx,by,br,br*.7,r()*3,0,TAU);x.fill()})}
+ // revner
+ for(let k=0;k<18;k++){let px=r()*w,py=r()*h,a=r()*TAU;const pts=[[px,py]];const n=14+r()*30|0;for(let j=0;j<n;j++){a+=(r()-.5)*1.1;const L=(10+r()*22)*S;px+=Math.cos(a)*L;py+=Math.sin(a)*L;pts.push([px,py])}
+  wrap(()=>{x.lineJoin='round';x.strokeStyle='rgba(12,12,14,.85)';x.lineWidth=(1.5+r()*2)*S;x.beginPath();pts.forEach(([a,b],j)=>j?x.lineTo(a,b):x.moveTo(a,b));x.stroke();x.strokeStyle='rgba(255,255,255,.07)';x.lineWidth=1*S;x.beginPath();pts.forEach(([a,b],j)=>j?x.lineTo(a+1.5*S,b+1.5*S):x.moveTo(a+1.5*S,b+1.5*S));x.stroke()})}
+ // finkornet støj
+ const id=x.getImageData(0,0,w,h),d=id.data;let s=12345;const rnd=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};for(let i=0;i<w*h;i++){const dv=(rnd()-.5)*24;d[i*4]+=dv;d[i*4+1]+=dv;d[i*4+2]+=dv}x.putImageData(id,0,0);
+ // slidt kantlinje (hvid vejmaling) langs venstre side + kloakdæksel
+ x.fillStyle='rgba(226,224,214,.62)';x.fillRect((PADX-4)*S,0,30*S,h);x.save();x.globalCompositeOperation='destination-out';for(let k=0;k<9000;k++){x.globalAlpha=.4+r()*.6;x.fillRect((PADX-8+r()*40)*S,r()*h,(2+r()*7)*S,(2+r()*7)*S)}
+ for(let k=0;k<14;k++){x.globalAlpha=1;x.fillRect((PADX-10)*S,r()*h,44*S,(30+r()*120)*S)}x.restore();
+ const mh=(cx,cy)=>{x.save();x.translate(cx*S,cy*S);x.fillStyle='#2a2b2e';x.beginPath();x.arc(0,0,118*S,0,TAU);x.fill();x.strokeStyle='#4b4c50';x.lineWidth=6*S;x.beginPath();x.arc(0,0,106*S,0,TAU);x.stroke();
+  x.strokeStyle='rgba(90,92,98,.8)';x.lineWidth=5*S;for(let k=-4;k<=4;k++){x.beginPath();x.moveTo(-90*S,k*20*S);x.lineTo(90*S,k*20*S);x.stroke()}x.restore()};mh(PADX+1060,2*H+1500);mh(PADX-90,3*H+600);
+ // løse kridtstykker (rigtige) i kanterne af hvert felt
+ const keep=X;X=x;x.setTransform(S,0,0,S,0,0);
+ [[0,1048,1886,K.p,.5],[0,62,1894,K.b,-.3],[0,-90,1300,K.y,1.2],[1,1046,1846,K.g,2.1],[1,-60,700,K.w,.9],[2,34,760,K.o,-.8],[2,1180,1200,K.p,.3],[3,1036,1856,K.v,.6],[3,-100,1500,K.y,-1.1]].forEach(([b,px,py,col,a])=>{for(const oy of[0,4*H])stickFlat(px+PADX,py+rowB(b)+oy-(rowB(b)+py>4*H-100?4*H:0),col,a,120)});
+ X=keep;return cv}
+function asphaltAt(ctx,b,oy){const y0=oy-rowB(b);for(const k of[-1,0,1])ctx.drawImage(AS,-PADX*SC,(y0+k*4*H)*SC)}
+function asphaltFast(ctx,b){ctx.drawImage(AS,PADX*SC,rowB(b)*SC,W*SC,H*SC,0,0,W*SC,H*SC)}
+// kridtets "tænder": asfalten river hul i kridtet (3 varianter, skifter på 2'ere = kogende kridt)
+function mkTooth(seed){const w=Math.round(W*SC),h=Math.round(H*SC),cv=mk(w,h),x=cv.getContext('2d'),id=x.createImageData(w,h),d=id.data,cs=Math.max(8,Math.round(26*SC)),gw=Math.ceil(w/cs)+2,gh=Math.ceil(h/cs)+2,G=new Float32Array(gw*gh);
+ let s=seed*7919+1;const rnd=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};for(let i=0;i<G.length;i++)G[i]=rnd();
+ for(let yy=0;yy<h;yy++){const gy=yy/cs,iy=gy|0,fy=gy-iy;for(let xx=0;xx<w;xx++){const gx=xx/cs,ix=gx|0,fx=gx-ix,a=G[iy*gw+ix]*(1-fx)+G[iy*gw+ix+1]*fx,b=G[(iy+1)*gw+ix]*(1-fx)+G[(iy+1)*gw+ix+1]*fx,lf=a*(1-fy)+b*fy;
+  const thr=.1+.26*lf,v=rnd();d[(yy*w+xx)*4+3]=v<thr?255:v<thr+.14?120:0}}x.putImageData(id,0,0);return cv}
+function mkWet(){const cv=mk(W*SC,H*SC),x=cv.getContext('2d'),r=FIN.R(5);const g=x.createLinearGradient(0,0,0,H*SC);g.addColorStop(0,'rgba(120,140,172,.4)');g.addColorStop(1,'rgba(40,52,74,.12)');x.fillStyle=g;x.fillRect(0,0,W*SC,H*SC);
+ for(let k=0;k<26;k++){const bx=r()*W*SC,by=r()*H*SC,rx=(120+r()*320)*SC,ry=rx*(.25+r()*.4);x.save();x.translate(bx,by);x.rotate(r()*PI);x.scale(1,ry/rx);const gg=x.createRadialGradient(0,0,0,0,0,rx);gg.addColorStop(0,'rgba(185,200,222,.5)');gg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gg;x.fillRect(-rx,-rx,rx*2,rx*2);x.restore()}return cv}
+function mkFol(){const w=(W+300)*SC,h=(H+300)*SC,cv=mk(w,h),x=cv.getContext('2d'),r=FIN.R(9);x.filter=`blur(${22*SC}px)`;x.fillStyle='#000';
+ for(const[cx,cy,R]of[[-20,-20,380],[W+320,300,420],[W+260,H+320,520],[-60,H*.64,300]]){for(let k=0;k<70;k++){const a=r()*TAU,dd=Math.sqrt(r())*R,rr=(20+r()*55)*SC;x.globalAlpha=.5+r()*.5;x.beginPath();x.ellipse((cx+Math.cos(a)*dd)*SC,(cy+Math.sin(a)*dd)*SC,rr,rr*.7,r()*PI,0,TAU);x.fill()}}
+ x.globalCompositeOperation='destination-out';x.filter=`blur(${10*SC}px)`;for(let k=0;k<170;k++){x.globalAlpha=.6;x.beginPath();x.arc(r()*w,r()*h,(8+r()*22)*SC,0,TAU);x.fill()}return cv}
+function mkLight(){const cv=mk(W*SC,H*SC),x=cv.getContext('2d'),g=x.createLinearGradient(0,0,W*SC,H*SC);g.addColorStop(0,'#ffe0ae');g.addColorStop(.5,'#808080');g.addColorStop(1,'#33405e');x.fillStyle=g;x.fillRect(0,0,W*SC,H*SC);return cv}
+const VIG=(()=>{const v=mk(W*SC,H*SC),x=v.getContext('2d'),g=x.createRadialGradient(W*SC/2,H*SC*.47,H*SC*.24,W*SC/2,H*SC*.5,H*SC*.74);g.addColorStop(0,'#fff');g.addColorStop(1,'#4c4f58');x.fillStyle=g;x.fillRect(0,0,W*SC,H*SC);return v})();
+let AS,TOOTH,WETT,FOL,LIGHT;
+// ---------- tekst: skrevet med kridt i toppen ----------
+const SMALL=new Set(['vi','så','ka','få','det','for','at','er','en','den','også','op','i','og','når','du','ah','nogen','der','hvor','samme','gør','din','jaer','starter','med','men','ender','til','vil','lede','finde','ud','af','ikk','ikke','de','se','dig','mine','os','fra','ligesom','på','jeg','siger','dine','kommer'].map(norm));
+const EXIT=.18;
+function buildBlocks(){const out=[];LINES.forEach((L,li)=>{let cur=[];const chunks=[];L.w.forEach((w,k)=>{cur.push(w);if(w[2]&2||k===L.w.length-1){chunks.push(cur);cur=[]}});const kc=SCENES[li].kc||K.y;
+ chunks.forEach(ch=>{const items=ch.map(([w,t,f])=>{const key=!!(f&1),acc=!!(f&4),small=!key&&SMALL.has(norm(w));return{w:w.toUpperCase(),t,key,acc,small,col:key?kc:K.w,rot:(hs(Math.round(t*100))-.5)*.06}});out.push({li,items})})});
+ out.forEach(b=>{b.t0=b.items[0].t-.04});out.forEach((b,i)=>{const nx=out[i+1];b.t1=nx&&nx.li===b.li?nx.t0-.02:TOTAL+5});
+ out.forEach(b=>b.items.forEach((it,k)=>{const nt=k+1<b.items.length?b.items[k+1].t:it.t+.3;it.dur=cl((nt-it.t)*.85,.08,.2)}));
+ const ctx=M;out.forEach(b=>{const n=b.items.length;let big=b.items.findIndex(it=>it.acc);if(big<0)b.items.forEach((it,k)=>{if(it.key)big=k});
+  const lay=f=>{const base=(n<=2?160:n<=3?146:n<=5?124:108)*f;b.items.forEach((it,k)=>{it.s=k===big?Math.min(236,base*1.45):it.small?base*.78:it.key?base*1.1:base;ctx.font=`${it.s}px CB`;it.wd=ctx.measureText(it.w).width});
+   const rows=[];let row=null;b.items.forEach((it,k)=>{const g=it.s*.24;if(k===big&&n>3||!row||row.w+it.wd+g>960){row={items:[],w:-g};rows.push(row)}row.items.push(it);row.w+=it.wd+g});
+   rows.forEach(r=>{if(r.w>960){const q=960/r.w;r.items.forEach(it=>{it.s*=q;it.wd*=q});r.w=960}});let y=190;rows.forEach(r=>{const hs_=Math.max(...r.items.map(it=>it.s));y+=hs_*.8;r.y=y;y+=hs_*.1});return{rows,h:y}};
+  let L=lay(1);if(L.h>660)L=lay(Math.max(.62,(660-190)/(L.h-190)));b.rows=L.rows;b.rows.forEach(r=>{let w=0;r.items.forEach((it,k)=>{w+=it.wd+(k<r.items.length-1?it.s*.24:0)});r.w=w})});return out}
+function paintWord(it,x,y,ex){const age=T-it.t+.04;if(age<0)return;const p=cl(age/it.dur);X.save();let sc=1;if(it.key){sc=[1.14,1.06,1.02][Math.floor(age*15)]??1}
+ if(ex>0){X.globalAlpha=1-eo(ex);X.filter=`blur(${(ex*7*SC).toFixed(1)}px)`;x+=30*ex}
+ X.font=`${it.s}px CB`;const w=it.wd,cx=x+w/2,cy=y-it.s*.34;X.translate(cx,cy);X.rotate(it.rot);X.scale(sc,sc);X.translate(-cx,-cy);
+ if(p<1){X.beginPath();X.rect(x-20,y-it.s*1.3,(w+40)*p,it.s*1.9);X.clip()}
+ const jx=(hs(BOIL*3+it.t)-.5)*1.6,jy=(hs(BOIL*5+it.t)-.5)*1.6;X.fillStyle=it.col;X.globalAlpha*=.97;X.fillText(it.w,x+jx,y+jy);X.globalAlpha*=.4;X.strokeStyle=it.col;X.lineWidth=2.5;X.strokeText(it.w,x+jx,y+jy);
+ X.restore();if(p<1&&ex===0)TIPT={x:x+w*p,y:y-it.s*.32,c:it.col}}
+let BLOCKS=null;
+function drawText(li){for(const b of BLOCKS){if(b.li!==li||T<b.t0||T>=b.t1+EXIT)continue;const ex=T>=b.t1?(T-b.t1)/EXIT:0;for(const r of b.rows){let x=(W-r.w)/2;r.items.forEach(it=>{paintWord(it,x,r.y,ex);x+=it.wd+it.s*.24})}}}
+// ---------- et felt på gaden: kridt (+ tænder) og rigtige ting ----------
+const LAY=[mk(W*SC,H*SC),mk(W*SC,H*SC)],LCX=LAY.map(l=>l.getContext('2d'));
+function reset(x){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.filter='none';x.globalCompositeOperation='source-over';x.shadowColor='transparent'}
+function panel(i,t,L){const x=LCX[L];reset(x);x.clearRect(0,0,W*SC,H*SC);const keep=X;X=x;x.setTransform(SC,0,0,SC,0,0);T=stp(t);BOIL=((Math.floor(t*15+1e-4)%4)+4)%4;TIP=null;TIPT=null;
+ x.save();SCENES[i].f(i,t);x.restore();x.save();drawText(i);x.restore();
+ reset(x);x.globalCompositeOperation='destination-out';x.globalAlpha=.92;x.drawImage(TOOTH[BOIL%3],0,0);reset(x);x.setTransform(SC,0,0,SC,0,0);
+ x.save();x.translate(CAM.dx*.5,CAM.dy*.5);if(SCENES[i].o)SCENES[i].o(i,t);if(TIP)chalkStick(TIP.x,TIP.y,TIP.c);if(TIPT)chalkStick(TIPT.x,TIPT.y,TIPT.c,.7,104);x.restore();
+ if(SCENES[i].fx){x.save();SCENES[i].fx(i,t);x.restore()}X=keep;return LAY[L]}
+// ---------- outro: LIKE / FØLG / SKRIV skrevet med kridt (fast på skærmen) ----------
+const OVC=mk(W*SC,H*SC),OVX=OVC.getContext('2d');
+function ctaLayer(t){reset(OVX);OVX.clearRect(0,0,W*SC,H*SC);const keep=X;X=OVX;OVX.setTransform(SC,0,0,SC,0,0);T=stp(t);BOIL=((Math.floor(t*15+1e-4)%4)+4)%4;const u=T-OUTRO;
+ [['LIKE','HVIS DEN RAMTE',.5,'heart',K.r],['FØLG','FOR MERE',.75,'plus',K.y],['SKRIV','HVAD DU SYNES',1.0,'bubble',K.b]].forEach(([a,b,t0,ic,col],k)=>{if(u<t0)return;const y=1400+k*140,v=u-t0,f=eo(cl(v/.2)),cx=170,cy=y-36;
+  if(ic==='heart'){fl(heartP(cx,cy+4,112),col,f,{a:.8});ln(heartP(cx,cy+4,112),col,12,f,{notip:1})}
+  else if(ic==='plus'){ln(circP(cx,cy,54),col,12,f,{notip:1});const g=cl(f*2-1);ln([[cx-28,cy],[cx+28,cy]],col,13,g,{notip:1});ln([[cx,cy-28],[cx,cy+28]],col,13,g,{notip:1})}
+  else{const bp=[[cx-52,cy-38],[cx+52,cy-38],[cx+52,cy+24],[cx-4,cy+24],[cx-26,cy+46],[cx-22,cy+24],[cx-52,cy+24],[cx-52,cy-38]];fl(bp,col,f,{a:.65});ln(bp,col,11,f,{notip:1})}
+  const w=ctxt(a,250,y,100,K.w,cl((v-.05)/.16),{al:'l'});ctxt(b,250+w+26,y-8,46,col,cl((v-.16)/.22),{al:'l'})});
+ if(u>1.3){ctxt('OG ØNSK DET NÆSTE NUMMER',540,1790,50,K.w,cl((u-1.3)/.35));ln([[220,1814],[860,1808]],K.y,8,D(OUTRO+1.5,.3),{notip:1})}
+ reset(OVX);OVX.globalCompositeOperation='destination-out';OVX.globalAlpha=.92;OVX.drawImage(TOOTH[(BOIL+1)%3],0,0);reset(OVX);X=keep;return OVC}
+// ---------- vådt, regn og overgange ----------
+const TR={pan:.52,erase:.42,wash:.62,zoom:.3};
+function trStart(i){const k=SCENES[i].tin;return k==='zoom'?SCN[i]-.2:k==='wash'?SCN[i]-.15:SCN[i]-.12}
+function sceneAt(t){let s=0;for(let i=1;i<SCN.length;i++)if(t>=trStart(i)-1e-6)s=i;return s}
+const LR0=TOTAL-.45,WIN=[];SCENES.forEach((s,i)=>{if(s.tin==='wash')WIN.push([trStart(i),trStart(i)+TR.wash,'down']);if(s.tin==='erase')WIN.push([trStart(i),trStart(i)+TR.erase,'right'])});WIN.push([LR0,TOTAL,'down']);
+const DRZ0=trStart(16)+TR.wash;const tw=t=>t<1.6?t+TOTAL:t;
+function wetBase(t){const u=tw(t);let w=0;for(const[s,e,d]of WIN){if(u>=e)w=Math.max(w,d==='down'?1-lin(u,e,e+1.4):.5*(1-lin(u,e,e+.8)))}if(u>=DRZ0&&u<=TOTAL)w=Math.max(w,.42);return w}
+function rainAmt(t){const u=tw(t);let r=0;for(const[s,e,d]of WIN){if(d!=='down')continue;if(u>=s-.5&&u<e)r=Math.max(r,lin(u,s-.5,s));else if(u>=e)r=Math.max(r,1-lin(u,e,e+1.1))}if(u>=DRZ0-.3&&u<=TOTAL)r=Math.max(r,.32);return r}
+function wetFx(ctx,a){if(a<=.005)return;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='multiply';ctx.globalAlpha=a*.55;ctx.fillStyle='#6a707b';ctx.fillRect(0,0,W*SC,H*SC);ctx.globalCompositeOperation='screen';ctx.globalAlpha=a*.55;ctx.drawImage(WETT,0,0);ctx.restore()}
+function rainFx(ctx,t,amt){if(amt<=.01)return;const st=Math.floor(t*15),fr=Math.floor(t*30);ctx.save();ctx.setTransform(SC,0,0,SC,0,0);ctx.lineWidth=2.2;
+ for(let s=st-6;s<=st;s++){const n=Math.round(amt*18);for(let k=0;k<n;k++){const x=hs(s*31.7+k*7.3)*W,y=hs(s*17.1+k*3.9+5)*H,age=t-s/15;if(age<0)continue;const al=1-age/.42;if(al<=0)continue;const rr=5+age*80;ctx.strokeStyle=`rgba(225,235,246,${.5*al})`;ctx.beginPath();ctx.ellipse(x,y,rr,rr*.92,0,0,TAU);ctx.stroke()}}
+ const n2=Math.round(amt*30);ctx.lineWidth=2.6;ctx.strokeStyle='rgba(232,240,250,.42)';for(let k=0;k<n2;k++){const x=hs(fr*13.3+k*5.1)*W,y=hs(fr*7.7+k*2.3+1)*H,dx=(x-540)*.07,dy=(y-960)*.07;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dx,y+dy);ctx.stroke()}ctx.restore()}
+const TMP=mk(W*SC,H*SC),TX=TMP.getContext('2d');
+function frontPts(u,dir){const e=eio(u),P=[];if(dir==='down'){const F=-170+(H+360)*e;for(let x=W+60;x>=-60;x-=30)P.push([x,F+22*Math.sin(x*.012+u*8)+9*Math.sin(x*.041+u*15)]);return{F,P}}
+ const F=-200+(W+420)*e;for(let y=-60;y<=H+60;y+=40)P.push([F+(y-960)*-.18+16*Math.sin(y*.01+u*6),y]);return{F,P}}
+function clipBehind(ctx,P,dir){ctx.beginPath();if(dir==='down'){ctx.moveTo(-100*SC,-100*SC);ctx.lineTo((W+100)*SC,-100*SC)}else{ctx.moveTo(-200*SC,(H+100)*SC);ctx.lineTo(-200*SC,-100*SC)}P.forEach(([x,y])=>ctx.lineTo(x*SC,y*SC));ctx.closePath();ctx.clip()}
+function sweep(ctx,oi,ni,t,u,dir,tNew,extra){const b=POS[ni];asphaltFast(ctx,b);const OLD=panel(oi,t,1);if(extra)extra(LCX[1]);const NEW=panel(ni,tNew,0);ctx.drawImage(OLD,0,0);
+ const{F,P}=frontPts(u,dir);ctx.save();clipBehind(ctx,P,dir);asphaltFast(ctx,b);
+ reset(TX);TX.clearRect(0,0,W*SC,H*SC);TX.globalAlpha=.3;for(const d of[16,36,62])TX.drawImage(OLD,dir==='down'?0:d*SC,dir==='down'?d*SC:0);TX.globalAlpha=1;TX.globalCompositeOperation='destination-in';
+ const g=dir==='down'?TX.createLinearGradient(0,(F-440)*SC,0,F*SC):TX.createLinearGradient((F-420)*SC,0,F*SC,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,1)');TX.fillStyle=g;TX.fillRect(0,0,W*SC,H*SC);reset(TX);
+ ctx.drawImage(TMP,0,0);ctx.drawImage(NEW,0,0);wetFx(ctx,dir==='down'?1:.7);ctx.restore();
+ ctx.save();ctx.setTransform(SC,0,0,SC,0,0);if(dir==='down'){ctx.lineJoin='round';ctx.strokeStyle='rgba(235,242,250,.28)';ctx.lineWidth=26;ctx.beginPath();P.forEach(([x,y],k)=>k?ctx.lineTo(x,y-6):ctx.moveTo(x,y-6));ctx.stroke();
+  ctx.strokeStyle='rgba(245,248,252,.7)';ctx.lineWidth=7;ctx.beginPath();P.forEach(([x,y],k)=>k?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.fillStyle='rgba(245,248,252,.6)';P.forEach(([x,y],k)=>{for(let j=0;j<2;j++){ctx.beginPath();ctx.arc(x+hs(k*3+j+u*40)*30,y-8-hs(k*5+j)*40,2+hs(k+j)*4,0,TAU);ctx.fill()}})}
+ else{const keep=X;X=ctx;const yc=lerp(1450,520,eio(u));ctx.translate(F-(yc-960)*.18-150,yc);ctx.scale(1.9,1.9);sponge(0,0,-1.35);X=keep}ctx.restore()}
+function drawPan(ctx,i,t,u){const e=eio(u),s=1-.2*Math.sin(PI*e);ctx.save();ctx.translate(540*SC,960*SC);ctx.scale(s,s);ctx.translate(-540*SC,-960*SC);
+ const sm=Math.sin(PI*e);if(sm>.3)ctx.filter=`blur(${(sm*3*SC).toFixed(1)}px)`;asphaltAt(ctx,POS[i-1],e*H);ctx.drawImage(panel(i-1,t,1),0,e*H*SC);ctx.drawImage(panel(i,t,0),0,(e-1)*H*SC);ctx.filter='none';ctx.restore()}
+const ZA=mk(W*SC,H*SC),ZB=mk(W*SC,H*SC);
+function full(i,t,L,dst){const x=dst.getContext('2d');reset(x);asphaltFast(x,POS[i]);x.drawImage(panel(i,t,L),0,0);return dst}
+function drawZoom(ctx,t,i){const k=t-trStart(i),[cx,cy]=SCENES[i-1].zc||[540,1100],[ix,iy]=SCENES[i].zi||[540,1100];
+ if(k<.2){const u=eio(k/.2),s=1+3.2*u*u;ctx.save();ctx.translate(cx*SC,cy*SC);ctx.scale(s,s);ctx.translate(-cx*SC,-cy*SC);ctx.drawImage(full(i-1,t,1,ZA),0,0);ctx.restore();
+  if(k>.13){ctx.globalAlpha=lin(k,.13,.2);ctx.save();ctx.translate(ix*SC,iy*SC);ctx.scale(3.2,3.2);ctx.translate(-ix*SC,-iy*SC);ctx.drawImage(full(i,t,0,ZB),0,0);ctx.restore();ctx.globalAlpha=1}}
+ else{const u=eo(lin(k,.2,.2+TR.zoom)),s=1+2.2*(1-u);ctx.save();ctx.translate(ix*SC,iy*SC);ctx.scale(s,s);ctx.translate(-ix*SC,-iy*SC);ctx.drawImage(full(i,t,0,ZB),0,0);ctx.restore()}}
+function drawScenes(ctx,t){const i=sceneAt(t),k=t-trStart(i),tin=SCENES[i].tin;reset(ctx);ctx.fillStyle='#3d3f42';ctx.fillRect(0,0,W*SC,H*SC);
+ if(t>=LR0)sweep(ctx,SCENES.length-1,0,t,lin(t,LR0,TOTAL),'down',t-TOTAL,x=>{reset(x);x.drawImage(ctaLayer(t),0,0)});
+ else if(i>0&&tin==='wash'&&k<TR.wash)sweep(ctx,i-1,i,t,k/TR.wash,'down',t);
+ else if(i>0&&tin==='erase'&&k<TR.erase)sweep(ctx,i-1,i,t,k/TR.erase,'right',t);
+ else if(i>0&&tin==='pan'&&k<TR.pan)drawPan(ctx,i,t,k/TR.pan);
+ else if(i>0&&tin==='zoom'&&k<.2+TR.zoom)drawZoom(ctx,t,i);
+ else{asphaltFast(ctx,POS[i]);ctx.drawImage(panel(i,t,0),0,0)}
+ reset(ctx);if(t>=OUTRO&&t<LR0)ctx.drawImage(ctaLayer(t),0,0);
+ wetFx(ctx,wetBase(t));rainFx(ctx,t,rainAmt(t));return i}
+// ---------- kamera og finish ----------
+let SHK=[],KEYS=[];
+function camT(t){const b=FIN.bob(t-BOFF,GRID,KEYS,.6),sh=FIN.shake(t,SHK),ph=TAU*t/TOTAL;return{dx:b.dx+sh.dx+9*Math.sin(ph*3),dy:b.dy+sh.dy+7*Math.sin(ph*2+1),rot:(b.rot+sh.rot)*.6+.004*Math.sin(ph*2),s:1+(b.s-1)*.8}}
+const FRAME=mk(W*SC,H*SC),FX=FRAME.getContext('2d');
+function renderAt(t){reset(M);M.fillStyle='#2e3033';M.fillRect(0,0,W*SC,H*SC);const cm=camT(t);CAM=cm;drawScenes(FX,t);
+ M.save();M.translate((W/2+cm.dx)*SC,(H/2+cm.dy)*SC);M.rotate(cm.rot);M.scale(1.03*cm.s,1.03*cm.s);M.translate(-W/2*SC,-H/2*SC);M.drawImage(FRAME,0,0);M.restore();
+ const ph=TAU*t/TOTAL;M.save();M.globalAlpha=.3;M.drawImage(FOL,(-150+22*Math.sin(ph*2))*SC,(-150+14*Math.cos(ph*2))*SC);M.restore();
+ M.save();M.globalCompositeOperation='soft-light';M.globalAlpha=.55;M.drawImage(LIGHT,0,0);M.restore();
+ // vandmærke (brugerens: RAPFRADK, lille og gennemsigtigt i midten, hele videoen)
+ M.save();M.setTransform(SC,0,0,SC,0,0);M.globalAlpha=.24;M.font='40px Anton';M.letterSpacing='12px';M.textAlign='center';M.fillStyle='#ffffff';M.fillText('RAPFRADK',540,978);M.restore();
+ M.save();M.globalCompositeOperation='multiply';M.globalAlpha=.7;M.drawImage(VIG,0,0);M.restore();FIN.grain(M,t,W*SC,H*SC,.05,.16)}
+document.fonts.load('100px CB').then(()=>document.fonts.load('40px Anton')).then(()=>{AS=mkAsphalt();TOOTH=[1,2,3].map(mkTooth);WETT=mkWet();FOL=mkFol();LIGHT=mkLight();
+ BLOCKS=buildBlocks();KEYS=BLOCKS.flatMap(b=>b.items.filter(i=>i.key).map(i=>i.t));SHK=SHAKES();renderAt(0);window.ready=true});
+</script></body></html>

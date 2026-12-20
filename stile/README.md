@@ -22,6 +22,7 @@ Sådan genbruges en stil:
 | **Blitz** | Engangskamera til en fest: hårdt blitzlys, skarp skygge, røde øjne, orange datostempel, filmrullen spoles frem mellem billederne | Artigeardit, Lamin – Hvor fuck er min drink | `min-drink/` | §X | ![](preview/blitz.jpg) |
 | **Overvågning** | Politiets kameraer: grønlig sort-hvid CCTV, termisk helikopter og bagagerum, bodycam, skærmvæg med 9 feeds; røde sporingsrammer der låser på det, han rapper om; pixel-zoom, støj og spol-tilbage som overgange | Cezar, Jamaika – HerEllerHabez | `her-eller-habez/` | §Y | ![](preview/overvaagning.jpg) |
 | **Napoli-plakat** | Hver linje er en gammel italiensk plakat klistret på en solblegt mur i Napoli: flade serigrafi-farver, halvtone-skygger, papir og klister-rynker, 2,5D-lag; teksten er trykt på plakaten; overgange: plakaten rives af, kameraet kører langs muren, ny plakat klistres over, zoom-match | Cizzo – Turbo S | `turbo-s/` | §Z | ![](preview/napoli-plakat.jpg) |
+| **Asfalt-kridt** | Farvet gadekridt på asfalt set lige oppefra: hver linje tegnes frem streg for streg (kridtet koger på 2'ere), teksten skrives med kridt; rigtige ting i 2,5D med skygge (kridt der tegner, sten, mønter, perler, svamp, blade); overgange: kameraet kører op ad gaden, en svamp tørrer af, regnvand skyller væk, zoom-match | Ukendt Kunstner – Overleve | `overleve/` | §Æ | ![](preview/asfalt-kridt.jpg) |
 
 Opskrifterne ligger i `.claude/skills/lyrik-videos-dk/references/scene-opskrifter.md`.
 
