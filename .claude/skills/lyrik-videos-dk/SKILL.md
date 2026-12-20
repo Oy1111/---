@@ -56,6 +56,14 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
 | Helt ny stil hver gang | – | lyric-video-ultimate (brug finish og opskrifter herfra) |
 | Generel 1-scene-pr-linje-skabelon | – | viral-lyric-edit |
 
+## 2b. Gemte stile (brugeren kan bede om dem ved navn)
+
+| Navn | Sådan beder brugeren om den | Kode | Opskrift | Preview | Eksempel |
+|---|---|---|---|---|---|
+| **Ægte-3D historie** (gemt 2026-12-20) | "Ægte-3D", "realistisk 3D som Jamaika-videoen", "med rigtige sedler/Netto/Lidl og rapperens billede" | `template/aegte-3d/` | `references/aegte-3d-historie.md` | `references/aegte-3d-preview.jpg` | `videoer/eksempel-aegte-3d/` ("Fuld Tank") |
+
+Når en gemt stil bruges på en ny sang: kopiér kode-mappen, skriv `LINES` og `CAM` efter ordtiderne, byg stederne fra teksten, bed om rapperens foto (`?foto=`), og hold RAPFRADK-vandmærket og det sømløse loop. Ægte-3D har sin egen finish (dybdeskarphed, bloom, motion blur på whip, korn, vignet), så papir- og 2'er-punkterne i §4–§5 gælder ikke for den.
+
 ## 3. Ord → objekt (bogstaveligt, med de ægte ting)
 
 - **Brand nævnt i teksten** (Capri-Sun, Cocio, Faxe Kondi, Haribo, Nike, Louis Vuitton …): tegn det ÆGTE produkt genkendeligt.

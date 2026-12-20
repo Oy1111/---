@@ -3,6 +3,7 @@
 Brugerens ønske (2026-12-20): "Han bruger altid realistiske ting i virkeligheden, så det ikke bare er noget animeret": rigtige danske penge, tankstationen, masken i 3D, regninger der ligner de rigtige, rigtige Lidl- og Netto-logoer, realistiske hænder. Der skal altid være et billede af rapperen. Det skal være 3D og fortælle en historie.
 
 Kode: `template/aegte-3d/` (three.js, kører headless). Eksempel: `videoer/eksempel-aegte-3d/` ("Fuld Tank", 26,7 s, 90 BPM).
+Preview-ark (24 frames fra eksemplet): `references/aegte-3d-preview.jpg`.
 
 ## 1. Hvad referencerne gør (analyseret frame for frame)
 
