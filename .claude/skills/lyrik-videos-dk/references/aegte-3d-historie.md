@@ -2,7 +2,7 @@
 
 Brugerens ønske (2026-12-20): "Han bruger altid realistiske ting i virkeligheden, så det ikke bare er noget animeret": rigtige danske penge, tankstationen, masken i 3D, regninger der ligner de rigtige, rigtige Lidl- og Netto-logoer, realistiske hænder. Der skal altid være et billede af rapperen. Det skal være 3D og fortælle en historie.
 
-Kode: `template/aegte-3d/` (three.js, kører headless). Eksempel: `videoer/eksempel-aegte-3d/` ("Fuld Tank", 26,7 s, 90 BPM).
+Kode: `template/aegte-3d/` (three.js, kører headless). Eksempel: `videoer/eksempel-aegte-3d/` ("Fuld Tank", 32 s = 48 slag, 90 BPM, med Anonymous-masken på pistolen).
 Preview-ark (24 frames fra eksemplet): `references/aegte-3d-preview.jpg`.
 
 ## 1. Hvad referencerne gør (analyseret frame for frame)
@@ -68,7 +68,7 @@ Preview-ark (24 frames fra eksemplet): `references/aegte-3d-preview.jpg`.
 | Netto, Lidl, Aldi, Rema, Føtex | det rigtige butiksskilt der tænder (lysstofrørs-flimmer) på ordet |
 | tank, tankstation, benzin | pumpe med tællende display, Blyfri 95 E10 / Diesel B7, prispylon |
 | klokken X | vægur der viser præcis det klokkeslæt; sekundviseren tikker |
-| maske, anonym | 3D-maske, der hænger realistisk (glTF-model, se §5) |
+| maske, anonym, ansigt, ingen ved hvem | Anonymous-masken i 3D (`maske.js`, `mkMaske()`): hænger i elastikken over standerens pistol, svinger på ordet og drejer sig mod kameraet på nøgleordet. Kameraet whipper ned til den og følger den (`aimMaske`). Kold hvid/blå glød på ordet (farve `b`). |
 | mor, familie | mors hænder på køkkenbordet, krus, briller, regninger |
 | tæller, krone, mønt | POV-hånd med håndfladen op, mønter der lander én ad gangen på ordene |
 
@@ -81,6 +81,12 @@ Preview-ark (24 frames fra eksemplet): `references/aegte-3d-preview.jpg`.
 - `world.js`: tankstation, Netto + Lidl over vejen og køkken (KX=60) i samme scene.
   - Fast antal lys hele vejen (ingen shader-genkompilering).
   - `mkPump`, `mkCoin`, `mkHand(src, højre, skin, F, N)` og bøjede papir-planer.
+- `maske.js`: Anonymous-masken (Guy Fawkes-typen) bygget i kode, ingen glTF.
+  - Fladen er et gitter, der følger omridset (`hw(y)`). Dybden (`depth(x,y)`) er en kuglekalot plus former: pande, brynbuer, øjenhuler, næse, høje smilekinder, smilefure, mund og hage.
+  - Malingen tegnes i canvas i maskens egne koordinater (meter): hvid blank plastik med clearcoat, lyserøde kinder, sorte bryn, overskæg der krøller op, smalt fipskæg.
+  - Øjnene er rigtige huller (alphaMap) med sort net bagved. Kanten er rullet (tube), og elastikken går op over en krog.
+  - `mkMaske()` giver `{pivot, mask}`. `pivot` har origo i krogen: sæt den på krogen, og drej den for sving og twist.
+  - `maske-preview.html` viser masken alene forfra, 3/4 og i profil (`stills … aegte-3d/maske-preview.html … 0 1 2 3 4`).
 - `tex.js`: canvas-teksturer i høj opløsning.
   - `banknote(v)`: guilloche, rosetter, bro, foliestribe med metal-kort, serienumre, fold.
   - `indbetalingskort`, `rykker({n})`, `loenseddel`, `stempel`.
@@ -92,6 +98,11 @@ Preview-ark (24 frames fra eksemplet): `references/aegte-3d-preview.jpg`.
   - `night.exr` og `city.exr`: CC0 HDR fra npm `@pmndrs/assets`;
   - `haand-*.glb`: MIT, npm `@webxr-input-profiles/assets`;
   - three r170 (MIT) ligger i `lib/`.
+
+**Sæt et nyt afsnit ind midt i en færdig tidslinje** (sådan kom maske-afsnittet ind i eksemplet):
+- Skriv det gamle i den oprindelige tid (`OT`), og flyt alt efter indsættelsen `MD` frem med `flyt(t)` (LINES, SHK, CAM).
+- Verdenen får `oT(t)`, som står stille under det nye afsnit. Så skal pumpe, butikker og køkken ikke skrives om.
+- `MD` skal være et helt antal slag (8 = 2 takter), og beatet forlænges tilsvarende (`NB` og `BREAKS` i `beat.py`).
 
 **Ny sang i stilen:**
 1. Kopiér mappen.
@@ -132,6 +143,11 @@ NODE_PATH=$(npm root -g) node aegte-3d/render3d.mjs video  . aegte-3d/index.html
 - **Billedsøgning:** Openverse og Wikimedia er blokeret af netværket i dette miljø. Alle ægte ting tegnes derfor i `tex.js`. Rigtige fotos kommer fra brugeren.
 - **Kamera tæt på en genstand:** sigt over genstanden (mål-y ≈ 1,95 ved displayet), så teksten øverst ikke dækker cifrene.
 - **Pladsholder:** sang-pillen skjules, når den ville lande i tekstzonen (`py < 720`).
+- **Masken:**
+  - Kant-afrulningen i `depth()` skal bruge samme mindste-bredde som gitteret (`.0012`), ellers trækkes top- og bundkanten meterlangt bagud og tegner et stort rektangel.
+  - Uden sort net bag øjnene ser man den lyse baggrund gennem hullerne, så det ligner hvide øjne.
+  - Masken hænger foran krogen, så den flytter sig sidelæns, når den drejer. Lad kameraet sigte på maskens rigtige position (`aimMaske`), ellers glider den ud af billedet.
+  - Skyggeacne (striber) på den blanke flade: `shadow.normalBias=.004` på spotlyset.
 - **BokehPass (dybdeskarphed) virker** i ren three.js headless (i modsætning til `@react-three/postprocessing` i Remotion).
   - `focus` er afstanden i meter, `aperture` ,0006–,012, `maxblur` ,0075.
   - Sæt fokus på genstanden med key-parameteren `fd` (POV-hånd: ,4).
@@ -139,6 +155,7 @@ NODE_PATH=$(npm root -g) node aegte-3d/render3d.mjs video  . aegte-3d/index.html
 ## 6. Rettigheder og grænser
 
 - **Sedler:** vores egen tegning i de rigtige farver og motiver, altid i 3D, i perspektiv og i bevægelse. Aldrig en flad, printbar 1:1-kopi, og eksportér aldrig `banknote()` som et fladt billede til brugeren.
+- **Masken:** vores egen modellering af Guy Fawkes-masken, som Anonymous bruger (designet stammer fra "V for Vendetta"). Vis den kun, når teksten handler om maske, at være anonym eller at skjule ansigtet. Den sættes aldrig på en rigtig person.
 - **Logoer:** egne vektor-genskabelser af butiksskiltene (Netto: gul + sort skotsk terrier + "netto"; Lidl: blå firkant, gul cirkel med rød kant, LIDL med rød prik over i'et). Vis dem kun, når teksten nævner butikken. Intet "sponsoreret".
 - **Firmanavne på dokumenter** er opdigtede ("Vand & Varme A/S", "Rengøring Øst ApS"), aldrig rigtige firmaer på en rykker.
 - **Rapperens foto:** kun brugerens egne filer eller fotos, brugeren har ret til. Rigtige personer placeres ikke i en kriminel scene. Våben og piller vises, når teksten siger det (brugerens regel fra 2026-12-18): stiliseret, uden blod på mennesker, og aldrig i hånden på en rigtig kunstner.

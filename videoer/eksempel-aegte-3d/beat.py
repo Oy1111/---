@@ -1,7 +1,7 @@
-# Beat til ÆGTE-3D-eksemplet "Fuld Tank" (90 BPM, 40 slag = 26,67 s, sømløst loop). Kun numpy. Ingen SFX.
-# Mørk boom bap / trap: Cm - Ab - Fm - G, 808-bas, klap på 2 og 4, hats med små ruller. Breaks på whip-pans (5,33 / 10,67 / 21,33).
+# Beat til ÆGTE-3D-eksemplet "Fuld Tank" (90 BPM, 48 slag = 32 s, sømløst loop). Kun numpy. Ingen SFX.
+# Mørk boom bap / trap: Cm - Ab - Fm - G, 808-bas, klap på 2 og 4, hats med små ruller. Breaks på whip-pans (5,33 maske / 10,67 Netto / 16,0 uret / 26,67 fuld tank).
 import numpy as np, wave
-SR=44100; BPM=90; B=60/BPM; E=B/2; S16=B/4; NB=40; TOTAL=NB*B; TAIL=2.0
+SR=44100; BPM=90; B=60/BPM; E=B/2; S16=B/4; NB=48; TOTAL=NB*B; TAIL=2.0
 n=int((TOTAL+TAIL)*SR); out=np.zeros(n); r=np.random.default_rng(7)
 T=lambda d: np.arange(int(d*SR))/SR
 def add(sig,t,g=1.0):
@@ -22,7 +22,7 @@ def pad(fs,d,g=.02): t=T(d); s=sum(np.sin(2*np.pi*f*t+np.sin(2*np.pi*.3*t)) for 
 def riser(d): t=T(d); return sm(nz(d),8)*(t/d)**2*.25
 CH=[[130.8,155.6,196.0],[103.8,130.8,155.6],[87.3,103.8,130.8],[98.0,123.5,146.8]]   # Cm Ab Fm G
 ROOT=[65.4,51.9,43.65,49.0]
-BREAKS=[5.33,10.67,21.33]
+BREAKS=[5.33,10.67,16.0,26.67]
 for bar in range(NB//4+1):
     t0=bar*4*B; ch=CH[bar%4]
     add(pad([f*2 for f in ch],4*B),t0); add(keys(ch,1.5*B),t0); add(keys(ch,1.5*B,.03),t0+2*B); add(keys([f*2 for f in ch],B,.02),t0+3.5*B)

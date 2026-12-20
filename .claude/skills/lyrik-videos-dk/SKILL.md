@@ -1,6 +1,6 @@
 ---
 name: lyrik-videos-dk
-description: "Master skill for Danish TikTok lyric edits (9:16, 1080x1920) in the exact look of the user's 34 reference videos: picks the style skill per song or section, plans one literal scene per line, and builds it in canvas code with the reference finish (paper or old-film grain, stop-motion on twos, beat bounce, drop-shake, cut-paper shadows, split black/white text). Adds scene recipes the references use: morph transitions (light->car, moon->ball, man->smoke->cigar), heart-lock -> 3D opening -> door corridor, floppy -> sun -> real Copenhagen photo, YouTube-2012 page with pop-ups, projector with real photos, brand products named in the lyric (e.g. Capri-Sun), Danish banknotes and real rapper photos. Includes the photoreal 'Ægte-3D historie' style (three.js, template/aegte-3d/): a realistic 3D place at night with the rapper's real photo in a lightbox, a counter that ticks with the song (fuel-pump display), real-looking Danish banknotes, indbetalingskort, rykker and lønseddel, Netto/Lidl/Aldi signs, realistic hands, BETALT stamps and motion-blurred whip-pans. Use whenever the user asks for 'lyrik videos dk', a lyric video or lyric edit for a Danish song, a new scene like the references, or sends a song, lyrics, cover or reference video."
+description: "Master skill for Danish TikTok lyric edits (9:16, 1080x1920) in the exact look of the user's 34 reference videos: picks the style skill per song or section, plans one literal scene per line, and builds it in canvas code with the reference finish (paper or old-film grain, stop-motion on twos, beat bounce, drop-shake, cut-paper shadows, split black/white text). Adds scene recipes the references use: morph transitions (light->car, moon->ball, man->smoke->cigar), heart-lock -> 3D opening -> door corridor, floppy -> sun -> real Copenhagen photo, YouTube-2012 page with pop-ups, projector with real photos, brand products named in the lyric (e.g. Capri-Sun), Danish banknotes and real rapper photos. Includes the photoreal 'Ægte-3D historie' style (three.js, template/aegte-3d/): a realistic 3D place at night with the rapper's real photo in a lightbox, a counter that ticks with the song (fuel-pump display), real-looking Danish banknotes, indbetalingskort, rykker and lønseddel, Netto/Lidl/Aldi signs, a 3D Anonymous (Guy Fawkes) mask hanging on the pump nozzle, realistic hands, BETALT stamps and motion-blurred whip-pans. Use whenever the user asks for 'lyrik videos dk', a lyric video or lyric edit for a Danish song, a new scene like the references, or sends a song, lyrics, cover or reference video."
 ---
 
 # Lyrik videos DK: master-skillet
@@ -14,7 +14,7 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
 | Bevægelse, finish og overgange (ALTID) | skill **stil-overgange** (SKILL.md + `references/finish-referencekvalitet.md`) |
 | Den nye værktøjskasse: morph, delt tekst, gammel film, skygger, røg, 3D-hjerte, døre, YouTube, projektor, brands, sedler | `references/scene-opskrifter.md` |
 | Billeder fra nettet, rappere, brands, penge, kreditering | `references/billeder-og-brands.md` |
-| **Ægte-3D historie** (realistisk 3D-verden, rapperens foto, ægte danske sedler/regninger/Netto/Lidl, hænder) | `references/aegte-3d-historie.md` + `template/aegte-3d/` |
+| **Ægte-3D historie** (realistisk 3D-verden, rapperens foto, ægte danske sedler/regninger/Netto/Lidl, Anonymous-maske i 3D, hænder) | `references/aegte-3d-historie.md` + `template/aegte-3d/` |
 | Hvilken referencevideo viser hvad | `references/reference-katalog.md` |
 | Kørende kode | `template/piktogram-noir.html` (N21-grammatik) og `template/lyrik-showcase.html` (V3/V4/V5/N10-scener). Begge bruger `template/fin.js` |
 
@@ -60,7 +60,7 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
 
 | Navn | Sådan beder brugeren om den | Kode | Opskrift | Preview | Eksempel |
 |---|---|---|---|---|---|
-| **Ægte-3D historie** (gemt 2026-12-20) | "Ægte-3D", "realistisk 3D som Jamaika-videoen", "med rigtige sedler/Netto/Lidl og rapperens billede" | `template/aegte-3d/` | `references/aegte-3d-historie.md` | `references/aegte-3d-preview.jpg` | `videoer/eksempel-aegte-3d/` ("Fuld Tank") |
+| **Ægte-3D historie** (gemt 2026-12-20) | "Ægte-3D", "realistisk 3D som Jamaika-videoen", "med rigtige sedler/Netto/Lidl og rapperens billede" | `template/aegte-3d/` | `references/aegte-3d-historie.md` | `references/aegte-3d-preview.jpg` | `videoer/eksempel-aegte-3d/` ("Fuld Tank", 32 s, med 3D-masken) |
 
 Når en gemt stil bruges på en ny sang: kopiér kode-mappen, skriv `LINES` og `CAM` efter ordtiderne, byg stederne fra teksten, bed om rapperens foto (`?foto=`), og hold RAPFRADK-vandmærket og det sømløse loop. Ægte-3D har sin egen finish (dybdeskarphed, bloom, motion blur på whip, korn, vignet), så papir- og 2'er-punkterne i §4–§5 gælder ikke for den.
 

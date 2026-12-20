@@ -1,5 +1,5 @@
 // ÆGTE-3D: verdenen. Tre sæt i én scene (så lys og skygger er de samme hele vejen):
-//  A  tankstation (origo): pumpe med tællende display, rapperens foto i lyskasse, overdækning, kiosk, prisskilt
+//  A  tankstation (origo): pumpe med tællende display, rapperens foto i lyskasse, Anonymous-maske på pistolen, overdækning, kiosk, prisskilt
 //  B  over vejen (z ≈ 22): Netto-butik med lysskilt, Lidl-pylon
 //  C  køkken (x = KX): træbord, lampe, vægur, regninger, mors hænder, sedler der regner ned, BETALT-stempler
 import * as THREE from 'three';
@@ -9,6 +9,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {EXRLoader} from 'three/addons/loaders/EXRLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import * as T from './tex.js';
+import {mkMaske} from './maske.js';
 export const KX=60;
 const ctex=(c,{srgb=true,rep=[1,1],aniso=8}={})=>{const t=new THREE.CanvasTexture(c);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=aniso;if(rep[0]!==1||rep[1]!==1){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1])}return t};
 const std=o=>new THREE.MeshStandardMaterial(o);
@@ -50,6 +51,8 @@ export async function build(renderer,opts={}){
  W.dispC=T.mk(512,512);W.dispT=ctex(W.dispC,{aniso:4});T.pumpDisplay(W.dispC,0,0,13.49);
  W.fotoT=ctex(T.portraet(opts.foto||null));
  const pump=mkPump(W,M,true);A.add(pump);W.pump=pump;
+ // Anonymous-masken hænger i elastikken over højre pistol (krogen = toppen af pistolgrebet)
+ W.maske=mkMaske();W.maske.pivot.position.set(.6,1.315,.115);A.add(W.maske.pivot);
  for(const [x,rz] of [[-4.6,.06],[4.6,-.06]]){const i2=isl.clone();i2.position.x=x;A.add(i2);const p2=mkPump(W,M,false);p2.position.x=x;p2.rotation.y=rz;A.add(p2)}
  // overdækning
  const can=box(15,.7,10,std({color:0x9da2a8,roughness:.6}));can.position.set(0,5.35,-.5);cast(can,true,false);A.add(can);
@@ -149,7 +152,7 @@ export async function build(renderer,opts={}){
  // ================= LYS (fast antal hele videoen: ingen shader-genkompilering) =================
  const hemi=new THREE.HemisphereLight(0x5d6f96,0x1b1a18,.35);S.add(hemi);
  const rect=new THREE.RectAreaLight(0xf2f6ff,2.2,12,7);rect.position.set(0,4.98,-.3);rect.lookAt(0,0,-.3);S.add(rect);
- const sA=new THREE.SpotLight(0xf4f7ff,38,16,.75,.85,1.6);sA.position.set(.6,4.9,2.6);sA.target.position.set(0,1.2,0);sA.castShadow=true;sA.shadow.mapSize.set(2048,2048);sA.shadow.bias=-.0004;sA.shadow.radius=4;S.add(sA,sA.target);
+ const sA=new THREE.SpotLight(0xf4f7ff,38,16,.75,.85,1.6);sA.position.set(.6,4.9,2.6);sA.target.position.set(0,1.2,0);sA.castShadow=true;sA.shadow.mapSize.set(2048,2048);sA.shadow.bias=-.0004;sA.shadow.normalBias=.004;sA.shadow.radius=4;S.add(sA,sA.target);
  const pShop=new THREE.PointLight(0xffe2b0,12,22,1.8);pShop.position.set(-1,2.5,-8.5);S.add(pShop);
  W.pNetto=new THREE.PointLight(0xffd84a,0,16,1.6);W.pNetto.position.set(-2.5,3.8,20.4);S.add(W.pNetto);
  const sB=new THREE.SpotLight(0xffa84f,140,30,.9,.7,1.5);sB.position.set(1,7,9);sB.target.position.set(0,0,14);S.add(sB,sB.target);
@@ -157,6 +160,7 @@ export async function build(renderer,opts={}){
  const sC=new THREE.SpotLight(0xffdcb4,4.2,6,.82,.9,1.3);sC.position.set(KX,1.55,0);sC.target.position.set(KX,0,0);sC.castShadow=true;sC.shadow.mapSize.set(2048,2048);sC.shadow.bias=-.0003;sC.shadow.radius=5;sC.shadow.camera.near=.05;S.add(sC,sC.target);
  const pC=new THREE.PointLight(0xffc48a,.5,8,1.5);pC.position.set(KX+1.2,1.4,1.6);S.add(pC);
  W.pPov=new THREE.PointLight(0xfff0dd,0,3,2);S.add(W.pPov);
+ W.pMaske=new THREE.PointLight(0xe6ecff,0,1.6,2);W.pMaske.position.set(.95,1.4,.95);S.add(W.pMaske);   // blødt fyldlys på masken (styres i index.html)
  W.lights={hemi,rect,sA,sB,sC,pShop,pC};
  return W}
 

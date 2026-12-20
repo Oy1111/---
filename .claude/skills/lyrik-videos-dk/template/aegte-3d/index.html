@@ -14,7 +14,10 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {build,KX} from './world.js';
 import * as TX from './tex.js';
 const Q=new URLSearchParams(location.search),SCALE=+(Q.get('scale')||1),W=Math.round(1080*SCALE),H=Math.round(1920*SCALE),k=W/1080;
-const BPM=90,B=60/BPM,TOTAL=40*B;window.TOTAL=TOTAL;           // 40 slag = 26,67 s (helt antal takter -> sømløst loop)
+const BPM=90,B=60/BPM,TOTAL=48*B;window.TOTAL=TOTAL;           // 48 slag = 32 s (helt antal takter -> sømløst loop)
+// Maske-afsnittet (8 slag) er sat ind efter 'halvtreds kroner'. Resten af historien er skrevet i den oprindelige tid (OT)
+// og flyttes MD frem; verdenen (pumpe, butikker, køkken) får den oprindelige tid via oT(t) og står stille under maske-afsnittet.
+const OT=40*B,MT0=8*B,MD=8*B,oT=t=>t<MT0?t:t<MT0+MD?MT0:t-MD,flyt=t=>t>=MT0-.2?t+MD:t;
 const cv=document.getElementById('c');cv.width=W;cv.height=H;const X=cv.getContext('2d');
 await Promise.all([document.fonts.load('400 80px Anton'),document.fonts.load('900 40px Inter'),document.fonts.load('700 40px Inter'),document.fonts.load('500 30px "JetBrains Mono"')]);
 // ---------- renderer ----------
@@ -36,7 +39,7 @@ function poseHands(t){for(const [side,h] of Object.entries(Wd.hands)){const P=HP
  pv.coins.forEach((c,i)=>{const tl=COIN_T[i];if(t<tl-.14){c.visible=false;return}c.visible=true;const u=clamp((t-(tl-.14))/.14);const o=c.userData.o;
   const bnc=t>tl?.006*Math.abs(Math.sin((t-tl)*22))*Math.exp(-(t-tl)*14):0;const pos=pv.palm.clone().add(pv.fm.clone().multiplyScalar(o[2]-.07)).add(side.clone().multiplyScalar(o[0])).add(pv.nm.clone().multiplyScalar(.004+o[1]+.12*(1-u)*(1-u)+bnc));
   c.position.copy(pos);c.quaternion.setFromUnitVectors(up,pv.nm);c.rotateY(i*1.7);c.rotateX((1-u)*.8)})}
-// ---------- tidslinje: tekst (ord-tider på 8.-dele), *nøgleord*, farve r = rød ----------
+// ---------- tidslinje: tekst (ord-tider på 8.-dele), *nøgleord*, farve r = rød, b = kold hvid/blå ----------
 const L=(t0,s,step=B/2,col='g')=>{const out=[];let t=t0;for(const w of s.split(' ')){if(w==='|'){out.push({br:true});continue}const key=w.startsWith('*');const tx=w.replace(/\*/g,'').replace(/_/g,' ');
  const m=tx.match(/^(.*)@([\d.]+)$/);out.push({w:(m?m[1]:tx).toUpperCase(),t:m?+m[2]:t,key,col});t=(m?+m[2]:t)+(key?step*1.6:step)}return out};
 const LINES=[
@@ -53,11 +56,14 @@ const LINES=[
  {t0:18.62,t1:21.2,w:L(18.72,'Betaler det hele@19.33 for@19.8 *mor@20.0*')},
  {t0:21.4,t1:23.3,w:L(21.5,'*Fuld_tank@21.7* nu@22.4')},
 ];
+for(const ln of LINES){if(ln.t0>=MT0-.2){ln.t0+=MD;ln.t1+=MD;for(const w of ln.w)if(!w.br)w.t+=MD}}
+// maske-afsnittet (rigtig tid)
+LINES.push({t0:5.45,t1:7.95,w:L(5.55,'Ruller op med *masken@6.25* på@7.1')},{t0:7.98,t1:10.55,w:L(8.1,'Ingen ser mit *ansigt@8.9*',B/2,'b')});
 // rystelser når noget lander [tid, px]
-const SHK=[[1.0,3],[3.4,4],[5.62,5],[6.95,4],[8.75,3],[11.6,4],[12.95,7],[13.6,8],[14.27,8],[14.93,9],[17.2,5],[19.33,10],[20.0,11],[20.67,10],[21.7,6]];
+const SHK=[[1.0,3],[3.4,4],[5.62,5],[6.95,4],[8.75,3],[11.6,4],[12.95,7],[13.6,8],[14.27,8],[14.93,9],[17.2,5],[19.33,10],[20.0,11],[20.67,10],[21.7,6]].map(([t,a])=>[flyt(t),a]).concat([[6.25,5],[8.9,6]]).sort((a,b)=>a[0]-b[0]);
 // ---------- kamera: keys [t, pos, look (eller {yaw,pitch}), fov, blænde, ease] ----------
 const K=(t,p,look,fov=44,ap=0,e='io',fd=0)=>({t,p,look,fov,ap,e,fd});const KP=(x,y,z)=>[KX+x,y,z];
-const CAM=[
+const CAM0=[
  K(0,[.9,1.75,6.2],[0,2.05,0],46,.0008),
  K(2.62,[.6,1.72,4.7],[0,1.98,0],45,.0008),
  K(5.0,[.32,1.55,2.75],[0,1.98,0],42,.0012,'io'),
@@ -83,8 +89,16 @@ const CAM=[
  K(21.33,[1.6,1.65,3.2],{yaw:1.2,pitch:-.05},42,0,'cut'),
  K(21.7,[.3,1.55,2.6],[0,1.95,0],42,.0012,'out'),
  K(23.2,[.42,1.66,3.2],[0,1.78,0],43,.001,'io'),
- K(TOTAL,[.9,1.75,6.2],[0,2.05,0],46,.0008,'io'),
+ K(OT,[.9,1.75,6.2],[0,2.05,0],46,.0008,'io'),
 ];
+// maske-afsnittet: whip ned til masken på pistolen, langsom dolly ind, kredser til venstre, da masken drejer sig mod kameraet på ANSIGT
+const MK=[.6,1.115,.3];
+const CAM=[...CAM0.filter(c=>c.t<MT0-.2),
+ K(5.6,[.9,1.2,1.02],MK,40,.005,'io'),
+ K(7.95,[.8,1.17,.86],MK,38,.006,'io'),
+ K(8.55,[.4,1.14,.74],MK,36,.007,'io'),
+ K(10.3,[.45,1.14,.67],MK,36,.008,'io'),
+ ...CAM0.filter(c=>c.t>=MT0-.2).map(c=>({...c,t:c.t+MD}))];
 for(const c of CAM){if(Array.isArray(c.look)){const d=c.look.map((v,i)=>v-c.p[i]);c.yaw=Math.atan2(d[0],-d[2]);c.pitch=Math.atan2(d[1],Math.hypot(d[0],d[2]));c.dist=c.fd||Math.hypot(...d)}else{c.yaw=c.look.yaw;c.pitch=c.look.pitch;c.dist=c.fd||2}}
 for(let i=1;i<CAM.length;i++){let d=CAM[i].yaw-CAM[i-1].yaw;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;CAM[i].yaw=CAM[i-1].yaw+d}
 const ease={io:u=>u<.5?2*u*u:1-2*(1-u)*(1-u),in:u=>u*u*u,out:u=>1-Math.pow(1-u,3),cut:u=>u};
@@ -136,9 +150,9 @@ function drawText(t){X.save();X.textBaseline='alphabetic';X.textAlign='left';
    for(const w of row.w){const ww=X.measureText(w.w).width;const age=t-w.t;if(age<0){x+=ww+sp;continue}
     const a=clamp(age/.07)*(1-out);if(a<=0){x+=ww+sp;continue}X.save();X.globalAlpha=a;const cx=x+ww/2,cy=y-fs*.36;
     if(w.key){const s=1+.55*Math.pow(1-clamp(age/.16),3);X.translate(cx,cy);X.scale(s,s);X.translate(-cx,-cy);
-     const red=w.col==='r';const g=X.createLinearGradient(0,y-fs*.78,0,y);if(red){g.addColorStop(0,'#fff6f6');g.addColorStop(.5,'#ffc4cb');g.addColorStop(1,'#e8485c')}else{g.addColorStop(0,'#fffaf1');g.addColorStop(.5,'#ffd59c');g.addColorStop(1,'#f0954a')}
+     const red=w.col==='r',blaa=w.col==='b';const g=X.createLinearGradient(0,y-fs*.78,0,y);if(red){g.addColorStop(0,'#fff6f6');g.addColorStop(.5,'#ffc4cb');g.addColorStop(1,'#e8485c')}else if(blaa){g.addColorStop(0,'#ffffff');g.addColorStop(.5,'#e6edff');g.addColorStop(1,'#a8bbff')}else{g.addColorStop(0,'#fffaf1');g.addColorStop(.5,'#ffd59c');g.addColorStop(1,'#f0954a')}
      X.shadowColor='rgba(0,0,0,.55)';X.shadowBlur=22*k;X.shadowOffsetY=6*k;X.fillStyle='#000';X.fillText(w.w,x,y);
-     X.shadowOffsetY=0;X.shadowColor=red?'rgba(255,50,80,.75)':'rgba(255,140,40,.75)';X.shadowBlur=(46+30*Math.pow(1-clamp(age/.4),2))*k;X.fillStyle=g;X.fillText(w.w,x,y);X.shadowBlur=0;X.fillText(w.w,x,y)}
+     X.shadowOffsetY=0;X.shadowColor=red?'rgba(255,50,80,.75)':blaa?'rgba(140,170,255,.75)':'rgba(255,140,40,.75)';X.shadowBlur=(46+30*Math.pow(1-clamp(age/.4),2))*k;X.fillStyle=g;X.fillText(w.w,x,y);X.shadowBlur=0;X.fillText(w.w,x,y)}
     else{const dy=(1-eo(clamp(age/.1)))*14*k;X.shadowColor='rgba(0,0,0,.6)';X.shadowBlur=18*k;X.shadowOffsetY=4*k;const g=X.createLinearGradient(0,y-fs*.75,0,y);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#dcdcdc');X.fillStyle=g;X.fillText(w.w,x,y+dy)}
     X.restore();x+=ww+sp}}}
  X.restore()}
@@ -157,7 +171,17 @@ function outro(t){if(t<23.35||t>26.3)return;const fo=1-lin(t,25.95,26.3);const r
  if(t>24.2){X.save();X.globalAlpha=clamp((t-24.2)/.15)*fo*.85;X.font=`500 ${30*k}px Inter`;X.fillStyle='#e8e8e8';X.shadowColor='rgba(0,0,0,.6)';X.shadowBlur=12*k;X.fillText('og ønsk det næste nummer',120*k,1500*k);X.restore()}}
 function watermark(){X.save();X.globalAlpha=.16;X.font=`${44*k}px Anton`;X.textAlign='center';X.fillStyle='#fff';X.letterSpacing=`${7*k}px`;X.fillText('RAPFRADK',540*k,975*k);X.restore()}
 // ---------- render én frame ----------
-function render3(t){const c=camAt(t);setCam(c);updWorld(t);
+// masken: svinger i elastikken på MASKEN, drejer sig mod kameraet på ANSIGT, glider tilbage uden for billedet (loop)
+function updMaske(t){const r0=.05,r1=-.44;const sec=u=>{if(u<6.1)return r0;if(u<8.75){const v=u-6.1;return r0+.34*(1-Math.exp(-2.5*v)*Math.cos(5*v))}const rB=sec(8.7499),v=u-8.75;return r1+(rB-r1)*Math.exp(-3.2*v)*Math.cos(7*v)};
+ let tw=sec(Math.min(t,12));if(t>12)tw=tw+(r0-tw)*eio(lin(t,12,13.5));
+ const imp=(t0,a)=>t<t0?0:a*Math.exp(-2.4*(t-t0))*Math.sin(8*(t-t0));const ph=2*Math.PI*t/TOTAL;
+ Wd.maske.pivot.rotation.set(imp(6.1,.2)+imp(8.75,.07)+.012*Math.sin(ph*8),tw,.016*Math.sin(ph*12),'YXZ');
+ Wd.pMaske.intensity=t>5.3&&t<10.9?.6*Math.min(lin(t,5.3,5.6),1-lin(t,10.6,10.9)):0}
+// i maske-afsnittet sigter kameraet på maskens rigtige position (den flytter sig, når den drejer i elastikken)
+const mp=new THREE.Vector3();function aimMaske(c,t){const w=eio(lin(t,5.42,5.7))*(1-eio(lin(t,10.3,10.5)));if(w<=0)return;Wd.maske.mask.getWorldPosition(mp);mp.y+=.04;
+ const d=[mp.x-c.p[0],mp.y-c.p[1],mp.z-c.p[2]];let yw=Math.atan2(d[0],-d[2]);while(yw-c.yaw>Math.PI)yw-=2*Math.PI;while(yw-c.yaw<-Math.PI)yw+=2*Math.PI;
+ c.yaw+=(yw-c.yaw)*w;c.pitch+=(Math.atan2(d[1],Math.hypot(d[0],d[2]))-c.pitch)*w;c.dist+=(Math.hypot(...d)-c.dist)*w}
+function render3(t){const c=camAt(t);updMaske(t);Wd.maske.pivot.updateMatrixWorld(true);aimMaske(c,t);setCam(c);updWorld(oT(t));
  if(c.ap>0){bokeh.uniforms.focus.value=c.dist;bokeh.uniforms.aperture.value=c.ap;bokeh.uniforms.maxblur.value=.0075;comp.render()}else R3.render(S,cam)}
 let acc=null;
 window.renderAt=async function(t){t=((t%TOTAL)+TOTAL)%TOTAL;
@@ -173,6 +197,6 @@ window.renderAt=async function(t){t=((t%TOTAL)+TOTAL)%TOTAL;
  X.save();X.globalCompositeOperation='screen';X.globalAlpha=.3;X.filter=`blur(${10*k}px)`;X.drawImage(bl,0,0,W,H);X.globalAlpha=.18;X.filter=`blur(${28*k}px)`;X.drawImage(bl,0,0,W,H);X.restore();
  X.save();X.globalCompositeOperation='multiply';X.drawImage(VIG,0,0);X.restore();
  FIN.grain(X,t,W,H,.03,.13);
- X.save();X.translate(ox*.4,oy*.4);drawText(t);pill(t);X.restore();outro(t);watermark();}
+ X.save();X.translate(ox*.4,oy*.4);drawText(t);pill(t);X.restore();outro(oT(t));watermark();}
 window.ready=true;
 </script></body></html>
