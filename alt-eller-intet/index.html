@@ -1,0 +1,133 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- SLEIMAN, GILLI – ALT ELLER INTET (56,0 s = 112 slag à 120 BPM, 9:16). Stil: TEGNESERIE – et pop-art tegneseriehæfte på gulnet avispapir.
+     Rasterprikker (Ben-Day), tyk sort tusch der "koger" på 2'ere, forskudte farveplader, actionlinjer, lydord (BRRR! KRAK! BANG! RIIIP!).
+     Hver linje er én rude med den bogstavelige ting; teksten står i gule fortællebokse øverst. Ruderne glider som en side (op/ned/til siden),
+     zoomer ind gennem et vindue, sprænges ind i et burst, eller vendes som et blad. Til sidst vendes bladet tilbage til side 1 (sømløst loop).
+     Vandmærke RAPFRADK. Kontrakt: #c, renderAt(t), TOTAL, window.ready, ?scale= -->
+<style>
+@font-face{font-family:BG;src:url(fonts/bangers-latin-400-normal.woff2)}
+@font-face{font-family:LG;src:url(fonts/luckiest-guy-latin-400-normal.woff2)}
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
+html,body{margin:0;background:#000}canvas{width:540px;height:960px;display:block}
+</style></head><body><canvas id="c"></canvas>
+<script src="fin.js"></script>
+<script src="timing.js"></script>
+<script>
+const W=1080,H=1920,GRID=BEAT,BOFF=BEATS[0]%GRID;
+const SC=+(new URLSearchParams(location.search).get('scale')||1);
+const c=document.getElementById('c');c.width=W*SC;c.height=H*SC;const M=c.getContext('2d');let X=M,T=0;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lin=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const PI=Math.PI,TAU=PI*2,stp=t=>Math.floor(t*15+1e-4)/15;
+const norm=s=>s.toLowerCase().replace(/[^a-zæøå0-9]/g,'');
+function wt(i,s,n=0){const L=LINES[i].w;let m=n;for(const w of L)if(norm(w[0])===s){if(m--<=0)return w[1]}m=n;for(const w of L)if(norm(w[0]).startsWith(s)){if(m--<=0)return w[1]}console.warn('mangler',i,s);return L[0][1]}
+const mk=(w,h)=>FIN.mk(Math.round(w),Math.round(h));
+</script>
+<script src="ink.js"></script>
+<script src="scenes.js"></script>
+<script src="scenes2.js"></script>
+<script>
+// ---------- ruder på lag ----------
+const PX0=24,PY0=24,PW=1032,PH=1872;
+const LAY=[mk(W*SC,H*SC),mk(W*SC,H*SC)],LCX=LAY.map(l=>l.getContext('2d'));
+function reset(x){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.filter='none';x.globalCompositeOperation='source-over';x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetX=0;x.shadowOffsetY=0;x.setLineDash([]);x.letterSpacing='0px'}
+function layer(i,t,L){const x=LCX[L];reset(x);x.clearRect(0,0,W*SC,H*SC);const keep=X;X=x;x.setTransform(SC,0,0,SC,0,0);
+ let tt=t;if(i===0&&t>TOTAL-2)tt=0;T=stp(tt);
+ x.save();x.beginPath();x.rect(PX0,PY0,PW,PH);x.clip();x.fillStyle=PAPER;x.fillRect(0,0,W,H);
+ const S=SCENES[i],cm=S.cam?S.cam(tt):null;if(cm){x.translate(cm[0],cm[1]);x.scale(cm[2],cm[2]);x.translate(-cm[0],-cm[1])}
+ S.f(T,tt);x.restore();
+ x.lineWidth=11;x.strokeStyle=INK;x.lineJoin='miter';x.strokeRect(PX0,PY0,PW,PH);X=keep;return LAY[L]}
+const TR={up:.5,down:.5,left:.5,right:.5,zoom:.5,burst:.38,flip:.62};
+function sceneAt(t){let s=0;for(let i=1;i<SCENES.length;i++)if(t>=SCENES[i].ts-1e-6)s=i;return s}
+function put(ctx,img,dx,dy,s=1,a=1){if(a<=.003)return;ctx.save();ctx.globalAlpha=a;ctx.translate(dx*SC,dy*SC);ctx.drawImage(img,0,0);ctx.restore()}
+function scaleDraw(ctx,img,cx,cy,s,a,tx=cx,ty=cy){if(a<=.003)return;ctx.save();ctx.globalAlpha=a;ctx.translate(tx*SC,ty*SC);ctx.scale(s,s);ctx.translate(-cx*SC,-cy*SC);ctx.drawImage(img,0,0);ctx.restore()}
+// sidevending: bladet foldes fra nederste højre hjørne op mod venstre
+function flipDraw(ctx,outImg,inImg,u){ctx.drawImage(inImg,0,0);const dv=[-.55,-1],dl=Math.hypot(...dv),d=[dv[0]/dl,dv[1]/dl],n=[-d[1],d[0]],Q=[W,H],Lmax=(0-Q[0])*d[0]+(0-Q[1])*d[1];
+ const s=Lmax*eio(u)*1.015,q=[Q[0]+d[0]*s,Q[1]+d[1]*s],BIG=6000,half=(sg)=>{ctx.beginPath();const p=(a,b)=>[(q[0]+n[0]*a+d[0]*b)*SC,(q[1]+n[1]*a+d[1]*b)*SC];
+  [p(-BIG,0),p(BIG,0),p(BIG,sg*BIG),p(-BIG,sg*BIG)].forEach((v,i)=>i?ctx.lineTo(v[0],v[1]):ctx.moveTo(v[0],v[1]));ctx.closePath()};
+ // skygge på den nye side ved folden
+ ctx.save();half(-1);ctx.clip();const g=ctx.createLinearGradient(q[0]*SC,q[1]*SC,(q[0]-d[0]*90)*SC,(q[1]-d[1]*90)*SC);g.addColorStop(0,'rgba(0,0,0,.45)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W*SC,H*SC);ctx.restore();
+ // resten af den gamle side
+ ctx.save();half(1);ctx.clip();ctx.drawImage(outImg,0,0);ctx.restore();
+ // flappen (bagsiden af bladet, spejlet i folden)
+ const qd=q[0]*d[0]+q[1]*d[1];ctx.save();half(1);ctx.clip();ctx.setTransform(SC,0,0,SC,0,0);ctx.transform(1-2*d[0]*d[0],-2*d[0]*d[1],-2*d[0]*d[1],1-2*d[1]*d[1],2*qd*d[0],2*qd*d[1]);
+ ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();const keepX=X;X=ctx;half2(ctx,q,d,n);ctx.clip();
+ ctx.fillStyle='#ecdcb6';ctx.fillRect(0,0,W,H);ctx.globalAlpha=.13;ctx.drawImage(outImg,0,0,W,H);ctx.globalAlpha=1;
+ const g2=ctx.createLinearGradient(q[0],q[1],q[0]-d[0]*420,q[1]-d[1]*420);g2.addColorStop(0,'rgba(80,60,30,.35)');g2.addColorStop(.25,'rgba(255,255,255,.18)');g2.addColorStop(1,'rgba(60,40,20,.12)');ctx.fillStyle=g2;ctx.fillRect(0,0,W,H);
+ X=keepX;ctx.restore();
+ // skygge fra flappen ned på den gamle side
+ ctx.save();half(1);ctx.clip();const g3=ctx.createLinearGradient(q[0]*SC,q[1]*SC,(q[0]+d[0]*70)*SC,(q[1]+d[1]*70)*SC);g3.addColorStop(0,'rgba(0,0,0,.0)');g3.addColorStop(1,'rgba(0,0,0,0)');ctx.restore()}
+function half2(ctx,q,d,n){const BIG=6000,p=(a,b)=>[q[0]+n[0]*a+d[0]*b,q[1]+n[1]*a+d[1]*b];ctx.beginPath();[p(-BIG,0),p(BIG,0),p(BIG,-BIG),p(-BIG,-BIG)].forEach((v,i)=>i?ctx.lineTo(v[0],v[1]):ctx.moveTo(v[0],v[1]));ctx.closePath()}
+function drawScenes(ctx,t){const i=sceneAt(t),S=SCENES[i],k=t-S.ts,tin=S.tin,dur=TR[tin]||0;reset(ctx);ctx.fillStyle=PAPER;ctx.fillRect(0,0,W*SC,H*SC);let mid=false;
+ if(i>0&&dur&&k<dur){mid=true;const u=k/dur,e=eio(u);
+  if(tin==='up'||tin==='down'||tin==='left'||tin==='right'){const dv={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[tin],D=[W+30,H+30],z=1-.14*Math.sin(PI*u);
+   ctx.save();ctx.translate(W/2*SC,H/2*SC);ctx.scale(z,z);ctx.rotate(.014*Math.sin(PI*u)*(dv[0]||-dv[1]));ctx.translate(-W/2*SC,-H/2*SC);
+   const A=layer(i-1,t,1),Bm=layer(i,t,0),ox=-dv[0]*D[0]*e,oy=-dv[1]*D[1]*e,ix=dv[0]*D[0]*(1-e),iy=dv[1]*D[1]*(1-e),sm=Math.sin(PI*u)*60;
+   ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect((ox+14)*SC,(oy+16)*SC,W*SC,H*SC);ctx.fillRect((ix+14)*SC,(iy+16)*SC,W*SC,H*SC);
+   for(const[img,x,y]of[[A,ox,oy],[Bm,ix,iy]]){put(ctx,img,x-dv[0]*sm,y-dv[1]*sm,1,.22);put(ctx,img,x+dv[0]*sm,y+dv[1]*sm,1,.22);put(ctx,img,x,y,1,1)}ctx.restore()}
+  else if(tin==='zoom'){const[zx,zy]=SCENES[i-1].zc||[540,960];
+   if(u<.62){const q=eio(u/.62);scaleDraw(ctx,layer(i-1,t,1),zx,zy,1+7*q*q,1)}
+   if(u>.34){const q=eo(lin(u,.34,1));scaleDraw(ctx,layer(i,t,0),540,960,lerp(.2,1,q),lin(u,.34,.5),lerp(zx,540,q),lerp(zy,960,q))}
+   const keep=X;X=ctx;ctx.save();ctx.setTransform(SC,0,0,SC,0,0);focusLines(540,960,lerp(700,260,u),70,77,{a:.7*Math.sin(PI*u),boil:1});ctx.restore();X=keep}
+  else if(tin==='burst'){const[bx,by]=S.bc||[540,1100],r=lerp(30,2100,eio(u)),A=layer(i-1,t,1),Bm=layer(i,t,0);ctx.drawImage(A,0,0);
+   const keep=X;X=ctx;ctx.save();ctx.setTransform(SC,0,0,SC,0,0);const P=burstPts(bx,by,r,r*.66,13,41);pp(P);ctx.save();ctx.clip();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(Bm,0,0);ctx.restore();
+   ctx.setTransform(SC,0,0,SC,0,0);pp(P);ctx.lineWidth=26;ctx.strokeStyle=INK;ctx.stroke();ctx.lineWidth=10;ctx.strokeStyle=Y;ctx.stroke();ctx.restore();X=keep}
+  else if(tin==='flip'){flipDraw(ctx,layer(i-1,t,1),layer(i,t,0),u)}}
+ else ctx.drawImage(layer(i,t,0),0,0);
+ reset(ctx);return{i,mid}}
+// ---------- tekst: gule fortællebokse (Bangers), ord tændes når de synges ----------
+const CAPEND={11:46.62};
+function buildCaps(){const ctx=M,out=[];LINES.forEach((L,li)=>{let cur=[];const ch=[];L.w.forEach((w,k)=>{cur.push(w);if(w[2]&2||k===L.w.length-1){ch.push(cur);cur=[]}});
+ const nx=LINES[li+1],last=L.w[L.w.length-1][1];const t0=L.w[0][1]-.1,t1=CAPEND[li]??(nx?Math.min(nx.w[0][1]-.08,last+1.1):TOTAL+1);
+ let y=150;const boxes=ch.map((items,k)=>{const its=items.map(([w,t,f])=>({w:w.toUpperCase(),t,key:!!(f&1),acc:!!(f&4)}));const LIM=900;
+  const lay=s=>{its.forEach(it=>{it.s=it.acc?s*1.3:s;ctx.font=`${it.s}px BG`;ctx.letterSpacing='1px';it.wd=ctx.measureText(it.w).width});const g=s*.26;
+   const tot=its.reduce((a,it)=>a+it.wd+g,-g),n=Math.ceil(tot/LIM),tg=tot/n*1.12;let rows=[[]],rw=[0];
+   its.forEach(it=>{const r=rows.length-1;if(rw[r]>0&&(rw[r]+g+it.wd>Math.min(LIM,tg)))(rows.push([]),rw.push(0));const q=rows.length-1;rw[q]+=(rw[q]>0?g:0)+it.wd;rows[q].push(it)});return{rows,rw,g,s}};
+  let Lr=lay(100);const mw=Math.max(...Lr.rw);if(mw>LIM)Lr=lay(100*LIM/mw);
+  const rh=Lr.rows.map(r=>Math.max(...r.map(it=>it.s)));const bw=Math.max(...Lr.rw)+64,bh=rh.reduce((a,b)=>a+b,0)+34+(rh.length-1)*4;
+  const bx=540-bw/2+(k%2?34:-34),b={k,its,rows:Lr.rows,rw:Lr.rw,g:Lr.g,rh,bw,bh,bx,by:y,rot:(k%2?1:-1)*(.012+.006*hs(li*3+k)),t0:its[0].t-.1};y+=bh+26;return b});
+ out.push({li,t0,t1,boxes})});return out}
+let CAPS=null;
+// boksen vokser med ordene (venstrestillet), så der aldrig står en tom gul kasse
+function drawCaps(F){for(const C of CAPS){if(T<C.t0||T>C.t1+.25)continue;const ex=T>C.t1?eo((T-C.t1)/.25):0;
+ for(const b of C.boxes){if(T<b.t0)continue;const p=bk(cl((T-b.t0)/.2)),sc=lerp(.55,1,p);
+  let vw=0,vh=17;b.rows.forEach((row,ri)=>{let w=0,any=false;row.forEach((it,k)=>{const q=eo(cl((T-it.t+.06)/.12));if(q>0){any=true;w+=(k?b.g:0)+it.wd*q}});if(any){vw=Math.max(vw,w);vh+=b.rh[ri]+(ri?4:0)}});
+  const bw=Math.max(150,vw+64),bh=Math.max(b.rh[0]+34,vh+17);
+  X.save();X.globalAlpha=F*(1-ex);X.translate(b.bx,b.by-ex*90);X.rotate(b.rot+ex*(b.k%2?.12:-.12));X.translate(0,b.bh/2);X.scale(sc,sc);X.translate(0,-b.bh/2);
+  X.fillStyle=INK;X.fillRect(12,14,bw,bh);X.fillStyle=Y;X.fillRect(0,0,bw,bh);X.save();X.globalAlpha*=.3;X.fillStyle=dotPat(O,10,2.4,20);X.fillRect(0,bh*.55,bw,bh*.45);X.restore();
+  X.lineWidth=6;X.strokeStyle=INK;X.strokeRect(0,0,bw,bh);
+  let y=17;b.rows.forEach((row,ri)=>{const h=b.rh[ri];let x=32;y+=h;row.forEach(it=>{const age=T-it.t+.03;if(age>=0){const s=1+.35*Math.exp(-age*16)*(it.acc?1.4:1);
+   X.save();X.translate(x+it.wd/2,y-it.s*.38);X.scale(s,s);if(it.acc)X.rotate(-.05);X.font=`${it.s}px BG`;X.letterSpacing='1px';X.textAlign='center';X.lineJoin='round';
+   if(it.acc){X.lineWidth=14;X.strokeStyle=INK;X.strokeText(it.w,0,it.s*.38);X.lineWidth=6;X.strokeStyle=WH;X.strokeText(it.w,0,it.s*.38)}
+   X.fillStyle=it.key||it.acc?R:INK;X.fillText(it.w,0,it.s*.38);X.restore()}x+=it.wd+b.g});y+=4});X.restore()}}}
+// ---------- outro: LIKE / FØLG / SKRIV som tegneserie-mærkater ----------
+function icon(k,x,y){X.save();X.translate(x,y);X.fillStyle=WH;X.strokeStyle=INK;X.lineWidth=5;X.lineJoin='round';
+ if(k==='heart'){X.beginPath();X.moveTo(0,22);X.bezierCurveTo(-44,-6,-28,-38,0,-18);X.bezierCurveTo(28,-38,44,-6,0,22);X.closePath();X.fill();X.stroke()}
+ else if(k==='plus'){X.beginPath();X.roundRect(-9,-30,18,60,5);X.roundRect(-30,-9,60,18,5);X.fill();X.beginPath();X.moveTo(-9,-30);X.lineTo(9,-30);X.lineTo(9,-9);X.lineTo(30,-9);X.lineTo(30,9);X.lineTo(9,9);X.lineTo(9,30);X.lineTo(-9,30);X.lineTo(-9,9);X.lineTo(-30,9);X.lineTo(-30,-9);X.lineTo(-9,-9);X.closePath();X.stroke()}
+ else{X.beginPath();X.moveTo(-30,-22);X.lineTo(30,-22);X.quadraticCurveTo(36,-22,36,-14);X.lineTo(36,10);X.quadraticCurveTo(36,18,30,18);X.lineTo(-2,18);X.lineTo(-16,32);X.lineTo(-14,18);X.lineTo(-30,18);X.quadraticCurveTo(-36,18,-36,10);X.lineTo(-36,-14);X.quadraticCurveTo(-36,-22,-30,-22);X.closePath();X.fill();X.stroke()}X.restore()}
+function drawCTA(F){const u=T-OUTRO;[['LIKE','hvis den ramte',0,'heart',R],['FØLG','for mere',.25,'plus',C],['SKRIV','hvad du synes',.5,'bubble',O]].forEach(([a,b,t0,ic,col],k)=>{if(u<t0)return;const p=bk(cl((u-t0)/.22)),y=1270+k*150;
+  X.save();X.globalAlpha=F;X.translate(540,y);X.rotate((k%2?1:-1)*.02);X.scale(lerp(.4,1,p),lerp(.4,1,p));X.fillStyle=INK;X.fillRect(-380+12,-58+14,760,118);X.fillStyle=WH;X.fillRect(-380,-58,760,118);X.lineWidth=7;X.strokeStyle=INK;X.strokeRect(-380,-58,760,118);
+  X.beginPath();X.arc(-300,0,46,0,TAU);X.fillStyle=col;X.fill();X.lineWidth=6;X.stroke();icon(ic,-300,2);
+  X.font='78px LG';X.textBaseline='middle';X.fillStyle=INK;X.fillText(a,-228,6);const w=X.measureText(a).width;X.font='54px BG';X.fillStyle=col===O?'#c4601a':col;X.letterSpacing='1px';X.fillText(b,-228+w+22,4);X.restore()});
+ if(u>.85){const p=bk(cl((u-.85)/.22));X.save();X.globalAlpha=F;X.translate(540,1712);X.rotate(-.015);X.scale(p,p);X.font='54px BG';X.letterSpacing='1px';const s='OG ØNSK DET NÆSTE NUMMER!',w=X.measureText(s).width+56;
+  X.fillStyle=INK;X.fillRect(-w/2+10,-40+12,w,80);X.fillStyle=Y;X.fillRect(-w/2,-40,w,80);X.lineWidth=6;X.strokeStyle=INK;X.strokeRect(-w/2,-40,w,80);X.fillStyle=INK;X.textAlign='center';X.textBaseline='middle';X.fillText(s,0,4);X.restore()}}
+// ---------- kamera og finish ----------
+let SHK=[],KEYS=[];
+function camT(t){const b=FIN.bob(t-BOFF,GRID,KEYS,.6),sh=FIN.shake(t,SHK),ph=TAU*t/TOTAL;return{dx:b.dx+sh.dx+5*Math.sin(ph*3),dy:b.dy+sh.dy+4*Math.sin(ph*2+1),rot:(b.rot+sh.rot)*.6,s:1+(b.s-1)*.7}}
+const FRAME=mk(W*SC,H*SC),FX=FRAME.getContext('2d');let PAPERTEX=null,VIG=null;
+const LOOPF=TOTAL-.65;
+function renderAt(t){reset(M);const cm=camT(t);
+ if(t>=LOOPF){// sidste side (med tekst og outro) vendes tilbage til side 1
+  const A=layer(SCENES.length-1,t,1),keep=X;X=LCX[1];reset(X);X.setTransform(SC,0,0,SC,0,0);T=stp(t);drawCaps(1);drawCTA(1);X=keep;
+  const Bm=layer(0,t,0);reset(FX);FX.fillStyle=PAPER;FX.fillRect(0,0,W*SC,H*SC);flipDraw(FX,A,Bm,(t-LOOPF)/.65)}
+ else drawScenes(FX,t);
+ M.fillStyle=PAPER;M.fillRect(0,0,W*SC,H*SC);M.save();M.translate((W/2+cm.dx)*SC,(H/2+cm.dy)*SC);M.rotate(cm.rot);M.scale(1.02*cm.s,1.02*cm.s);M.translate(-W/2*SC,-H/2*SC);M.drawImage(FRAME,0,0);M.restore();
+ if(t<LOOPF){reset(M);const keep=X;X=M;M.setTransform(SC,0,0,SC,0,0);M.translate(cm.dx*.7,cm.dy*.7);T=stp(t);drawCaps(1);if(t>=OUTRO)drawCTA(1);X=keep}
+ // tryk på avispapir
+ reset(M);M.save();M.globalCompositeOperation='multiply';M.globalAlpha=.6;M.drawImage(PAPERTEX,0,0);M.restore();
+ // vandmærke (brugerens: RAPFRADK, lille og gennemsigtigt i midten, hele videoen)
+ reset(M);M.save();M.setTransform(SC,0,0,SC,0,0);M.globalAlpha=.24;M.font='40px Anton';M.letterSpacing='12px';M.textAlign='center';M.fillStyle='#ffffff';M.shadowColor='rgba(0,0,0,.55)';M.shadowBlur=5*SC;M.fillText('RAPFRADK',540,978);M.restore();
+ M.save();M.globalCompositeOperation='multiply';M.globalAlpha=.4;M.drawImage(VIG,0,0);M.restore();FIN.grain(M,t,W*SC,H*SC,.03,.11)}
+Promise.all(['100px BG','100px LG','40px Anton'].map(f=>document.fonts.load(f))).then(()=>{PAPERTEX=FIN.paper(W*SC,H*SC,{col:'#f7eed6',seed:4});VIG=FIN.vig(W*SC,H*SC);
+ CAPS=buildCaps();KEYS=LINES.flatMap(L=>L.w.filter(w=>w[2]&1).map(w=>w[1]));SHK=SHAKES();renderAt(0);window.ready=true});
+</script></body></html>
