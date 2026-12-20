@@ -50,6 +50,7 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
 | **Blå time** (papirklip i blåt og guld: himmel, limousine, planeter, København → Bellevue; lyse, drømmende numre) | – | dette skill: `blaa-himmel/` + opskrift §W |
 | **Blitz** (engangskamera til en fest: hårdt blitzlys, røde øjne, datostempel, filmrulle mellem billederne; fest-/klubnumre) | – | dette skill: `min-drink/` + opskrift §X |
 | **Overvågning** (politiets kameraer: grønlig CCTV, termisk helikopter, bodycam, skærmvæg med 9 feeds, røde sporingsrammer; gade-/gangster-rap) | – | dette skill: `her-eller-habez/` + opskrift §Y |
+| **Napoli-plakat** (gamle italienske rejse-/sports-/reklameplakater på en mur: flade serigrafi-farver, halvtone, papir og klister-rynker, 2,5D-lag, riv/kør langs muren/klistre over; bil-/luksus-/Italien-rap) | – | dette skill: `turbo-s/` + opskrift §Z |
 | **Y2K-web / YouTube 2012** | V4 | dette skill: s4 + stil-overgange (`stil-kit.html` page/xpDialog) |
 | **Projektor med rigtige fotos** | N10 | dette skill: s5 + `billeder-og-brands.md` |
 | Diskette/cover → sol/måne → by | V5, N07 | dette skill: s1 (3D pop-up-København) eller nat-streg-lyric-stil (streg-by) |

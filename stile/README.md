@@ -21,6 +21,7 @@ Sådan genbruges en stil:
 | **Blå time** | Papirklip i blåt og guld: himmel, limousine, planeter, København → Bellevue | Kesi, Hans Philip – Blå himmel | `blaa-himmel/` | §W | ![](preview/blaa-time.jpg) |
 | **Blitz** | Engangskamera til en fest: hårdt blitzlys, skarp skygge, røde øjne, orange datostempel, filmrullen spoles frem mellem billederne | Artigeardit, Lamin – Hvor fuck er min drink | `min-drink/` | §X | ![](preview/blitz.jpg) |
 | **Overvågning** | Politiets kameraer: grønlig sort-hvid CCTV, termisk helikopter og bagagerum, bodycam, skærmvæg med 9 feeds; røde sporingsrammer der låser på det, han rapper om; pixel-zoom, støj og spol-tilbage som overgange | Cezar, Jamaika – HerEllerHabez | `her-eller-habez/` | §Y | ![](preview/overvaagning.jpg) |
+| **Napoli-plakat** | Hver linje er en gammel italiensk plakat klistret på en solblegt mur i Napoli: flade serigrafi-farver, halvtone-skygger, papir og klister-rynker, 2,5D-lag; teksten er trykt på plakaten; overgange: plakaten rives af, kameraet kører langs muren, ny plakat klistres over, zoom-match | Cizzo – Turbo S | `turbo-s/` | §Z | ![](preview/napoli-plakat.jpg) |
 
 Opskrifterne ligger i `.claude/skills/lyrik-videos-dk/references/scene-opskrifter.md`.
 

@@ -1,0 +1,173 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- CIZZO – TURBO S (55,0 s = 88 slag à 96 BPM, 9:16). Stil: NAPOLI-PLAKAT – hver linje er en gammel italiensk rejse-/sports-/reklameplakat
+     klistret op på en solblegt mur i Napoli. Flade serigrafi-farver (creme papir, middelhavsblå, italiensk rød, citrongul), halvtone-skygger,
+     papir og klister-rynker, 2,5D-lag der glider i hver plakat. Teksten er trykt PÅ plakaten. Overgange: plakaten rives af og afslører den næste,
+     kameraet kører langs muren til næste plakat, en ny plakat klistres over (rulles ned), zoom-match (bold -> spænde, hjul -> bold).
+     Udsnit: "Lady kom med mig" + vers 1 + hook + vers 2; sidste plakat rives af og afslører første plakat (sømløst loop). Vandmærke RAPFRADK.
+     Kontrakt: #c, renderAt(t), TOTAL, window.ready, ?scale= -->
+<style>
+@font-face{font-family:AF;src:url(fonts/abril-fatface-latin-400-normal.woff2)}
+@font-face{font-family:OS;font-weight:500;src:url(fonts/oswald-latin-500-normal.woff2)}
+@font-face{font-family:OSB;src:url(fonts/oswald-latin-700-normal.woff2)}
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
+html,body{margin:0;background:#000}canvas{width:540px;height:960px;display:block}
+</style></head><body><canvas id="c"></canvas>
+<script src="fin.js"></script>
+<script src="timing.js"></script>
+<script>
+const W=1080,H=1920,GRID=BEAT/2,BOFF=BEATS[0]%GRID;
+const SC=+(new URLSearchParams(location.search).get('scale')||1);
+const c=document.getElementById('c');c.width=W*SC;c.height=H*SC;const M=c.getContext('2d');let X=M;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lin=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,backO=(x,a=1.9)=>1+(a+1)*Math.pow(x-1,3)+a*Math.pow(x-1,2);
+const PI=Math.PI,TAU=PI*2,R=FIN.R,stp=t=>Math.floor(t*15+1e-4)/15;
+const C={paper:'#f3e6c9',cream:'#fbf1dc',navy:'#1c2a4a',ink:'#191c29',blue:'#2c6fb7',azz:'#4fa3e3',sky:'#9fd0ee',red:'#d8392d',dred:'#9e2620',yel:'#f4b733',org:'#ea7a32',
+ grn:'#2f7d4e',dgrn:'#1f5636',terra:'#c56a3e',brn:'#5b3a27',skin:'#c98d62',dskin:'#7a4a2e',blk:'#17161a',gry:'#8d9096',lgry:'#c9c6bd',gold:'#d6a640',night:'#1b2140',purp:'#4b2e5e',sea:'#2a79b8'};
+// ---------- tider ----------
+const norm=s=>s.toLowerCase().replace(/[^a-zæøå0-9]/g,'');
+const SCN=LINES.map((L,i)=>i===0?0:L.w[0][1]-.1);
+const LE=i=>i+1<SCN.length?SCN[i+1]:TOTAL;
+function wt(i,s,n=0){const L=LINES[i].w;let m=n;for(const w of L)if(norm(w[0])===s){if(m--<=0)return w[1]}m=n;for(const w of L)if(norm(w[0]).startsWith(s)){if(m--<=0)return w[1]}console.warn('mangler',i,s);return L[0][1]}
+const beatK=t=>{let b=0;for(const x of BEATS)if(x<=t+1e-4)b=x;return t-b};// tid siden sidste slag
+let CAM={dx:0,dy:0};
+</script>
+<script src="props.js"></script>
+<script src="scenes.js"></script>
+<script>
+// ---------- tekst (trykt på plakaten) ----------
+const SMALL=new Set(['kom','med','mig','til','ka','fra','en','der','som','det','nu','vi','og','selv','sørge','for','at','du','dig','igen','jeg','klart','få','ved','de','ikke','har','ik','hos','dem','noget','kun','hun','vil','men','er','her','sir','gern','han','burd','lave','den','tog','i','sagde','bare','ind','hop','direct','min','lig','afsoner','elsker','spiser','hurtig','lady','ved','up'].map(norm));
+const EXIT=.16;
+const fnt=it=>it.f==='P'?`${it.s}px OSB`:`${it.s}px AF`;
+function buildBlocks(){const out=[];LINES.forEach((L,li)=>{let cur=[];const chunks=[];L.w.forEach((w,k)=>{cur.push(w);if(w[2]&2||k===L.w.length-1){chunks.push(cur);cur=[]}});
+ chunks.forEach(ch=>{const items=ch.map(([w,t,f])=>{const key=!!(f&1),red=!!(f&4),small=!key&&SMALL.has(norm(w));return{w:small?w.toUpperCase():w.toUpperCase(),t,key,red,f:small?'P':'A',rot:(R(Math.round(t*100))()-.5)*.05}});out.push({li,items})})});
+ out.forEach(b=>{b.t0=b.items[0].t-.04});
+ out.forEach((b,i)=>{const nx=out[i+1];b.t1=nx&&nx.li===b.li?nx.t0-.02:TOTAL+5});
+ const ctx=M;out.forEach(b=>{const n=b.items.length;let lk=-1;b.items.forEach((it,k)=>{if(it.key)lk=k});
+  const lay=f=>{const base=(n<=3?150:n<=5?124:106)*f;
+   b.items.forEach((it,k)=>{it.s=k===lk?Math.min(250,base*1.75):it.f==='P'?base*.8:it.key?base*1.15:base;ctx.font=fnt(it);it.wd=ctx.measureText(it.w).width});
+   const rows=[];let row=null;b.items.forEach((it,k)=>{const g=it.s*.2;if(k===lk||!row||row.w+it.wd+g>940){row={items:[],w:-g};rows.push(row)}row.items.push(it);row.w+=it.wd+g});
+   rows.forEach(r=>{if(r.w>940){const q=940/r.w;r.items.forEach(it=>{it.s*=q;it.wd*=q});r.w=940}});
+   let y=200;rows.forEach((r,ri)=>{const hs=Math.max(...r.items.map(it=>it.s));y+=hs*.86;r.y=y;y+=hs*.12});return{rows,h:y}};
+  let L=lay(1);if(L.h>640)L=lay(Math.max(.66,(640-200)/(L.h-200)));b.rows=L.rows;b.h=L.h;
+  b.rows.forEach(r=>{let w=0;r.items.forEach((it,k)=>{w+=it.wd+(k<r.items.length-1?it.s*.2:0)});r.w=w})});return out}
+function paintWord(it,x,y,age,ex,ink){const f=Math.floor(age*30+1e-4);
+ const light=ink!=='D',fill=it.red?C.red:light?C.cream:C.navy,sh=light?C.ink:C.cream,sh2=it.red?(light?C.ink:C.navy):C.red;
+ X.save();let sc=1;if(it.key)sc=[1.36,1.16,1.05][f]??1;else sc=[1.1,1.03][f]??1;
+ if(ex>0){X.globalAlpha=1-eo(ex);y-=40*eo(ex);X.filter=`blur(${(ex*7*SC).toFixed(1)}px)`}
+ X.font=fnt(it);const w=X.measureText(it.w).width,cx=x+w/2,cy=y-it.s*.36;X.translate(cx,cy);X.rotate(it.rot||0);X.scale(sc,sc);X.translate(-cx,-cy);X.textAlign='left';
+ const d=Math.max(4,it.s*.045);
+ // serigrafi: mørk skygge-plade forskudt, rød (eller blå) plade lidt skævt registreret, så selve farven
+ X.fillStyle=sh;X.fillText(it.w,x+d,y+d);
+ if(it.key){X.save();X.globalAlpha*=.55;X.fillStyle=sh2;X.fillText(it.w,x-d*.55,y+d*.35);X.restore()}
+ X.fillStyle=fill;X.fillText(it.w,x,y);X.restore()}
+let BLOCKS=null;
+function drawText(t,li){const ink=SCENES[li].ink||'L';for(const b of BLOCKS){if(b.li!==li||t<b.t0||t>=b.t1+EXIT)continue;const ex=t>=b.t1?(t-b.t1)/EXIT:0;
+ for(const r of b.rows){let x=(W-r.w)/2;r.items.forEach(it=>{if(t>=it.t-.04)paintWord(it,x,r.y,t-it.t+.04,ex,ink);x+=it.wd+it.s*.2})}}}
+// ---------- plakat-lag ----------
+const LAY=[FIN.mk(W*SC,H*SC),FIN.mk(W*SC,H*SC),FIN.mk(W*SC,H*SC)],LCX=LAY.map(l=>l.getContext('2d'));
+const PAP=FIN.paper(Math.round(W*SC),Math.round(H*SC),{col:'#f6efe0',seed:7});
+const WRK=[0,1,2].map(s=>wrinkles(W*SC,H*SC,s));
+function poster(i,t,L){const x=LCX[L];x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.filter='none';x.globalCompositeOperation='source-over';x.shadowColor='transparent';
+ x.fillStyle=C.paper;x.fillRect(0,0,W*SC,H*SC);const keep=X;X=x;x.setTransform(SC,0,0,SC,0,0);
+ const lt=stp(t-SCN[i]),gt=stp(t);PXK=SCENES[i].drift||[0,0,0];PXU=lin(t,SCN[i]-.3,LE(i)+.3);
+ x.save();SCENES[i].f(lt,gt,i,t);x.restore();
+ x.save();caption(i);x.restore();
+ x.save();drawText(t,i);x.restore();
+ // papir: fibre (multiply), klister-rynker, solblegning
+ x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='multiply';x.globalAlpha=.6;x.drawImage(PAP,0,0);
+ x.globalCompositeOperation='soft-light';x.globalAlpha=.9;x.drawImage(WRK[i%3],0,0);
+ x.globalCompositeOperation='screen';x.globalAlpha=.07;x.fillStyle='#f6e6c4';x.fillRect(0,0,W*SC,H*SC);
+ x.globalCompositeOperation='source-over';x.globalAlpha=1;X=keep;return LAY[L]}
+// 2,5D: lag med dybde d glider (drift pr. scene + kameraets slag-bob) – fjerne lag næsten stille, forgrund mest
+let PXK=[0,0,0],PXU=0;
+function L(d,fn){X.save();const u=eio(PXU),sx=PXK[0]*(u-.5)*d+CAM.dx*1.6*d,sy=PXK[1]*(u-.5)*d+CAM.dy*1.6*d,s=1+PXK[2]*u*d;
+ X.translate(540+sx,1100+sy);X.scale(s,s);X.translate(-540,-1100);fn();X.restore()}
+// ---------- overgange ----------
+const TR={rip:.34,pan:.52,paste:.36,zoom:.3,cut:0};
+function trStart(i){const k=SCENES[i].tin;return k==='zoom'?SCN[i]-.2:SCN[i]-.12}
+function sceneAt(t){let s=0;for(let i=1;i<SCN.length;i++)if(t>=trStart(i)-1e-6)s=i;return s}
+// riv-linje: fra øverste højre hjørne skråt ned mod venstre; u 0..1 -> takket linje
+function tearPts(u,sd){const r=R(sd),pts=[];const a0=-300+u*2900;// linjens skæring med x=0-aksen langs diagonalen
+ for(let k=0;k<=24;k++){const x=-40+k*48;const y=a0-x*1.1+(r()-.5)*44+Math.sin(k*1.7+sd)*16;pts.push([x,y])}return pts}
+function drawRip(ctx,top,under,u,sd){// top = gammel plakat der rives, under = ny
+ ctx.drawImage(under,0,0);if(u>=1)return;const p=tearPts(eio(u),sd),S=SC;
+ // skygge af den resterende plakat på den nye
+ ctx.save();ctx.beginPath();ctx.moveTo(p[0][0]*S,p[0][1]*S);p.forEach(([x,y])=>ctx.lineTo(x*S,y*S));ctx.lineTo(1200*S,3000*S);ctx.lineTo(-60*S,3000*S);ctx.closePath();
+ ctx.shadowColor='rgba(20,12,6,.55)';ctx.shadowBlur=26*S;ctx.shadowOffsetX=-6*S;ctx.shadowOffsetY=-10*S;ctx.fillStyle='#000';ctx.fill();ctx.restore();
+ // resten af den gamle plakat (under linjen)
+ ctx.save();ctx.beginPath();ctx.moveTo(p[0][0]*S,p[0][1]*S);p.forEach(([x,y])=>ctx.lineTo(x*S,y*S));ctx.lineTo(1200*S,3000*S);ctx.lineTo(-60*S,3000*S);ctx.closePath();ctx.clip();ctx.drawImage(top,0,0);
+ // hvid papirkant langs flængen
+ ctx.strokeStyle='rgba(252,246,232,.95)';ctx.lineWidth=9*S;ctx.lineJoin='round';ctx.beginPath();p.forEach(([x,y],k)=>k?ctx.lineTo(x*S,(y+3)*S):ctx.moveTo(x*S,(y+3)*S));ctx.stroke();ctx.restore();
+ // flappen der foldes tilbage: spejling af stykket lige over linjen, set fra bagsiden (creme)
+ const q=tearPts(eio(Math.max(0,u-.16)),sd);ctx.save();ctx.beginPath();
+ // spejl over linjen y=a0-1.1x -> fold-flap ligger "under" linjen visuelt
+ const fl=[];p.forEach(([x,y],k)=>fl.push([x,y]));for(let k=q.length-1;k>=0;k--){const [x,y]=q[k];const [px,py]=p[k];fl.push([px-(x-px)*.9+ (y-py)*.35,py+(py-y)*.9+30*(1-u)])}
+ ctx.moveTo(fl[0][0]*S,fl[0][1]*S);fl.forEach(([x,y])=>ctx.lineTo(x*S,y*S));ctx.closePath();
+ ctx.shadowColor='rgba(20,12,6,.5)';ctx.shadowBlur=18*S;ctx.shadowOffsetY=8*S;const g=ctx.createLinearGradient(0,(p[12][1]-120)*S,0,(p[12][1]+160)*S);g.addColorStop(0,'#fbf4e4');g.addColorStop(1,'#d8c8a6');ctx.fillStyle=g;ctx.fill();ctx.restore()}
+function drawPaste(ctx,top,under,u){// ny plakat (top) rulles ned over den gamle
+ ctx.drawImage(under,0,0);const y=eio(u)*H*SC;if(y<=0)return;
+ ctx.save();ctx.shadowColor='rgba(20,12,6,.5)';ctx.shadowBlur=24*SC;ctx.shadowOffsetY=10*SC;ctx.fillStyle='#000';ctx.fillRect(0,0,W*SC,y);ctx.restore();
+ ctx.save();ctx.beginPath();ctx.rect(0,0,W*SC,y);ctx.clip();ctx.drawImage(top,0,0);ctx.restore();
+ if(u<1){const g=ctx.createLinearGradient(0,y-70*SC,0,y+40*SC);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.6,'rgba(255,250,236,.55)');g.addColorStop(.75,'#efe3c6');g.addColorStop(1,'#bba77f');ctx.fillStyle=g;ctx.fillRect(0,y-70*SC,W*SC,110*SC);
+  // våd klister-glans
+  ctx.globalAlpha=.25*(1-u);ctx.fillStyle='#fff';ctx.fillRect(0,Math.max(0,y-260*SC),W*SC,190*SC);ctx.globalAlpha=1}}
+const WALL=mkWall();
+function drawPan(ctx,prev,cur,u){const e=eio(u),s=1-.3*Math.sin(PI*e),cx=1240*e;ctx.save();
+ ctx.setTransform(1,0,0,1,0,0);ctx.translate(540*SC,960*SC);ctx.scale(s,s);ctx.translate(-540*SC-cx*SC,-960*SC);
+ ctx.drawImage(WALL,-1300*SC,-700*SC,3900*SC,3320*SC);
+ for(const [img,x0] of [[prev,0],[cur,1240]]){ctx.save();ctx.shadowColor='rgba(30,14,4,.5)';ctx.shadowBlur=30*SC;ctx.shadowOffsetX=10*SC;ctx.shadowOffsetY=14*SC;ctx.drawImage(img,x0*SC,0);ctx.restore()}
+ ctx.restore()}
+function drawZoom(ctx,prev,cur,t,i){const t0=trStart(i),k=t-t0;const [cx,cy]=SCENES[i-1].zc||[540,1100],[ix,iy]=SCENES[i].zi||[540,1100];
+ if(k<.2){const u=eio(k/.2),s=1+3.2*u*u;ctx.save();ctx.translate(cx*SC,cy*SC);ctx.scale(s,s);ctx.translate(-cx*SC,-cy*SC);ctx.drawImage(prev,0,0);ctx.restore();
+  if(k>.13){ctx.globalAlpha=lin(k,.13,.2);ctx.save();const s2=1+2.2;ctx.translate(ix*SC,iy*SC);ctx.scale(s2,s2);ctx.translate(-ix*SC,-iy*SC);ctx.drawImage(cur,0,0);ctx.restore();ctx.globalAlpha=1}}
+ else{const u=eo(lin(k,.2,.2+TR.zoom)),s=1+2.2*(1-u);ctx.save();ctx.translate(ix*SC,iy*SC);ctx.scale(s,s);ctx.translate(-ix*SC,-iy*SC);ctx.drawImage(cur,0,0);ctx.restore()}}
+function drawScenes(ctx,t){const i=sceneAt(t),k=t-trStart(i),tin=SCENES[i].tin;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=C.paper;ctx.fillRect(0,0,W*SC,H*SC);
+ // loop: sidste plakat rives af og afslører første plakat
+ const LR0=TOTAL-.3;
+ if(t>=LR0){const top=poster(i,t,1),under=poster(0,t-TOTAL,0);drawRip(ctx,top,under,lin(t,LR0,TOTAL),77)}
+ else if(i>0&&tin==='rip'&&k<TR.rip){const top=poster(i-1,t,1),cur=poster(i,t,0);drawRip(ctx,top,cur,k/TR.rip,i*31)}
+ else if(i>0&&tin==='paste'&&k<TR.paste){const prev=poster(i-1,t,1),cur=poster(i,t,0);drawPaste(ctx,cur,prev,k/TR.paste)}
+ else if(i>0&&tin==='pan'&&k<TR.pan){const prev=poster(i-1,t,1),cur=poster(i,t,0);drawPan(ctx,prev,cur,k/TR.pan)}
+ else if(i>0&&tin==='zoom'&&k<.2+TR.zoom){const prev=k<.2?poster(i-1,t,1):null,cur=poster(i,t,0);drawZoom(ctx,prev,cur,t,i)}
+ else{ctx.drawImage(poster(i,t,0),0,0);if(i>0&&tin==='cut'&&k<.07){ctx.globalAlpha=.85*(1-k/.07);ctx.fillStyle=C.cream;ctx.fillRect(0,0,W*SC,H*SC);ctx.globalAlpha=1}}
+ ctx.restore();return i}
+// ---------- outro: klistermærker (LIKE / FØLG / SKRIV) ----------
+function heartP(cx,cy,s){X.beginPath();X.moveTo(cx,cy+s*.42);X.bezierCurveTo(cx-s*.1,cy+s*.32,cx-s*.56,cy+s*.02,cx-s*.5,cy-s*.26);X.bezierCurveTo(cx-s*.44,cy-s*.56,cx-s*.06,cy-s*.56,cx,cy-s*.28);X.bezierCurveTo(cx+s*.06,cy-s*.56,cx+s*.44,cy-s*.56,cx+s*.5,cy-s*.26);X.bezierCurveTo(cx+s*.56,cy+s*.02,cx+s*.1,cy+s*.32,cx,cy+s*.42);X.closePath()}
+function sticker(type){X.shadowColor='rgba(20,10,4,.55)';X.shadowBlur=14*SC;X.shadowOffsetY=6*SC;
+ const bg=type==='heart'?C.red:type==='plus'?C.yel:C.azz;circ(0,0,62,C.cream);X.shadowColor='transparent';circ(0,0,53,bg);
+ if(type==='heart'){X.fillStyle=C.cream;heartP(0,2,64);X.fill()}
+ else if(type==='plus'){X.fillStyle=C.navy;X.fillRect(-24,-7,48,14);X.fillRect(-7,-24,14,48)}
+ else{X.fillStyle=C.cream;X.beginPath();[[-30,-22],[30,-22],[30,14],[-4,14],[-18,30],[-15,14],[-30,14]].forEach(([x,y],i)=>i?X.lineTo(x,y):X.moveTo(x,y));X.closePath();X.fill();[-13,0,13].forEach(d=>circ(d,-4,4.5,bg))}}
+function outro(t){const u=t-OUTRO;if(u<0)return;const LR0=TOTAL-.3;
+ [['LIKE','hvis den ramte',.5,'heart'],['FØLG','for mere',.75,'plus'],['SKRIV','hvad du synes',1.0,'bubble']].forEach(([a,b,t0,ic],i)=>{if(u<t0)return;const y=1390+i*140;
+  // afrivning til loopet: hvert mærke pilles af og flyver ud
+  const pk=eio(lin(t,LR0-.04+i*.05,LR0+.2+i*.05));if(pk>=1)return;
+  X.save();X.translate(560*pk,-260*pk*pk);X.rotate(.6*pk);X.globalAlpha=1-pk*.3;
+  const k=lin(u,t0,t0+.12),s=1+(1-backO(k))*.35;
+  // papirstrimmel bag rækken
+  X.save();X.translate(560,y-38);X.rotate(-.025+i*.018);X.scale(lin(u,t0,t0+.1),1);X.shadowColor='rgba(20,10,4,.45)';X.shadowBlur=12*SC;X.shadowOffsetY=5*SC;rect(-470,-62,940,118,C.navy);X.restore();
+  X.save();X.translate(170,y-40);X.scale(s,s);X.rotate((1-k)*.5);sticker(ic);X.restore();
+  if(u>t0+.04)paintWord({w:a,s:104,key:1,rot:0},258,y,u-t0-.04,0,'L');X.font='104px AF';const w=X.measureText(a).width;
+  if(u>t0+.15)paintWord({w:b.toUpperCase(),s:50,f:'P',rot:0},258+w+26,y-10,u-t0-.15,0,'L');X.restore()});
+ if(u>1.3){const pk=eio(lin(t,LR0+.1,LR0+.3));if(pk<1){X.save();X.globalAlpha=1-pk;X.translate(0,40*pk);X.save();X.translate(560,1772);X.rotate(.01);rect(-330,-50,660,70,C.red);X.restore();paintWord({w:'OG ØNSK DET NÆSTE NUMMER',s:46,f:'P',rot:0},268,1790,u-1.3,0,'L');X.restore()}}}
+// ---------- kamera og finish ----------
+let SHK=[],KEYS=[];
+function camT(t){const b=FIN.bob(t-BOFF,GRID,KEYS,.6),sh=FIN.shake(t,SHK);return{dx:b.dx+sh.dx,dy:b.dy+sh.dy,rot:(b.rot+sh.rot)*.6,s:1+(b.s-1)*.8}}
+const FRAME=FIN.mk(W*SC,H*SC),FX=FRAME.getContext('2d');
+const VIG=(()=>{const v=FIN.mk(W*SC,H*SC),x=v.getContext('2d'),g=x.createRadialGradient(W*SC/2,H*SC*.48,H*SC*.22,W*SC/2,H*SC*.5,H*SC*.72);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(150,96,52,1)');x.fillStyle=g;x.fillRect(0,0,W*SC,H*SC);return v})();
+function renderAt(t){M.setTransform(1,0,0,1,0,0);M.globalAlpha=1;M.filter='none';M.globalCompositeOperation='source-over';M.shadowColor='transparent';M.fillStyle=C.paper;M.fillRect(0,0,W*SC,H*SC);
+ const cm=camT(t);CAM=cm;
+ FX.setTransform(1,0,0,1,0,0);const i=drawScenes(FX,t);
+ M.save();M.translate((W/2+cm.dx)*SC,(H/2+cm.dy)*SC);M.rotate(cm.rot);M.scale(1.025*cm.s,1.025*cm.s);M.translate(-W/2*SC,-H/2*SC);M.drawImage(FRAME,0,0);M.restore();
+ // klistermærker (outro) sidder på muren foran plakaten
+ M.save();M.setTransform(SC,0,0,SC,0,0);X=M;M.translate(cm.dx,cm.dy);outro(t);M.restore();
+ // vandmærke (brugerens: RAPFRADK, lille og gennemsigtigt i midten, hele videoen)
+ M.save();M.setTransform(SC,0,0,SC,0,0);M.globalAlpha=.24;M.font='40px Anton';M.letterSpacing='12px';M.textAlign='center';M.fillStyle='#ffffff';M.fillText('RAPFRADK',540,978);M.restore();
+ // finish: varm vignet (multiply), papirkorn hver frame, lidt støv
+ M.save();M.setTransform(1,0,0,1,0,0);M.globalCompositeOperation='multiply';M.globalAlpha=.55;M.drawImage(VIG,0,0);M.restore();
+ FIN.grain(M,t,W*SC,H*SC,.045,.15);FIN.dust(M,t,W*SC,H*SC,false,.5);
+}
+document.fonts.load('100px AF').then(()=>document.fonts.load('60px OSB')).then(()=>document.fonts.load('40px Anton')).then(()=>{
+ BLOCKS=buildBlocks();KEYS=BLOCKS.flatMap(b=>b.items.filter(i=>i.key).map(i=>i.t));
+ SHK=SHAKES();renderAt(0);window.ready=true});
+</script></body></html>
