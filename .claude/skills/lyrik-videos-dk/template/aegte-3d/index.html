@@ -13,7 +13,7 @@ import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {build,KX} from './world.js';
 import * as TX from './tex.js';
-const Q=new URLSearchParams(location.search),SCALE=+(Q.get('scale')||1),W=Math.round(1080*SCALE),H=Math.round(1920*SCALE),k=W/1080;
+const Q=new URLSearchParams(location.search),REN=Q.get('ren')==='1',SCALE=+(Q.get('scale')||1),W=Math.round(1080*SCALE),H=Math.round(1920*SCALE),k=W/1080;
 const BPM=90,B=60/BPM,TOTAL=48*B;window.TOTAL=TOTAL;           // 48 slag = 32 s (helt antal takter -> sømløst loop)
 // Maske-afsnittet (8 slag) er sat ind efter 'halvtreds kroner'. Resten af historien er skrevet i den oprindelige tid (OT)
 // og flyttes MD frem; verdenen (pumpe, butikker, køkken) får den oprindelige tid via oT(t) og står stille under maske-afsnittet.
@@ -197,6 +197,7 @@ window.renderAt=async function(t){t=((t%TOTAL)+TOTAL)%TOTAL;
  X.save();X.globalCompositeOperation='screen';X.globalAlpha=.3;X.filter=`blur(${10*k}px)`;X.drawImage(bl,0,0,W,H);X.globalAlpha=.18;X.filter=`blur(${28*k}px)`;X.drawImage(bl,0,0,W,H);X.restore();
  X.save();X.globalCompositeOperation='multiply';X.drawImage(VIG,0,0);X.restore();
  FIN.grain(X,t,W,H,.03,.13);
+ if(REN)return;   // ?ren=1: rent billede uden tekst/vandmærke (bruges som 'foto' i andre stile)
  X.save();X.translate(ox*.4,oy*.4);drawText(t);pill(t);X.restore();outro(oT(t));watermark();}
 window.ready=true;
 </script></body></html>

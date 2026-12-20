@@ -2,7 +2,7 @@
 
 Brugerens ønske (2026-12-20): "Han bruger altid realistiske ting i virkeligheden, så det ikke bare er noget animeret": rigtige danske penge, tankstationen, masken i 3D, regninger der ligner de rigtige, rigtige Lidl- og Netto-logoer, realistiske hænder. Der skal altid være et billede af rapperen. Det skal være 3D og fortælle en historie.
 
-Kode: `template/aegte-3d/` (three.js, kører headless). Eksempel: `videoer/eksempel-aegte-3d/` ("Fuld Tank", 32 s = 48 slag, 90 BPM, med Anonymous-masken på pistolen).
+Kode: `template/aegte-3d/` (three.js, kører headless). Eksempel: `videoer/eksempel-aegte-3d/` ("Fuld Tank", 32 s = 48 slag, 90 BPM, med en 3D-maske på pistolen; renderet før masken fik sit eget design. Ny render bruger vores egen hvide maske).
 Preview-ark (24 frames fra eksemplet): `references/aegte-3d-preview.jpg`.
 
 ## 1. Hvad referencerne gør (analyseret frame for frame)
@@ -16,7 +16,7 @@ Preview-ark (24 frames fra eksemplet): `references/aegte-3d-preview.jpg`.
   - indbetalingskort med "+71<"-kodelinje på hylden under displayet;
   - grøn/hvid stribe på overdækningen og en kiosk med varer i baggrunden.
 - **Tekst-bogstavelighed:**
-  - "MASKE" og "ANONYMOUS": en 3D Guy Fawkes-maske hænger i pistolens slange.
+  - "MASKE" og "ANONYMOUS": i referencen hænger en protestmaske i pistolens slange. Vi bruger vores egen glatte hvide 3D-maske.
   - "REGNINGER": en nærbillede-række af indbetalingskort, og ordet står i rød glød.
   - "B*TCH" og "BEDST": 1000-kr-sedler flyver forbi i 3D og drejer.
 - **Kamera:**
@@ -68,7 +68,7 @@ Preview-ark (24 frames fra eksemplet): `references/aegte-3d-preview.jpg`.
 | Netto, Lidl, Aldi, Rema, Føtex | det rigtige butiksskilt der tænder (lysstofrørs-flimmer) på ordet |
 | tank, tankstation, benzin | pumpe med tællende display, Blyfri 95 E10 / Diesel B7, prispylon |
 | klokken X | vægur der viser præcis det klokkeslæt; sekundviseren tikker |
-| maske, anonym, ansigt, ingen ved hvem | Anonymous-masken i 3D (`maske.js`, `mkMaske()`): hænger i elastikken over standerens pistol, svinger på ordet og drejer sig mod kameraet på nøgleordet. Kameraet whipper ned til den og følger den (`aimMaske`). Kold hvid/blå glød på ordet (farve `b`). |
+| maske, anonym, ansigt, ingen ved hvem | Vores egen hvide 3D-maske (`maske.js`, `mkMaske()`, standard `stil:'neutral'`): hænger i elastikken over standerens pistol, svinger på ordet og drejer sig mod kameraet på nøgleordet. Kameraet whipper ned til den og følger den (`aimMaske`). Kold hvid/blå glød på ordet (farve `b`). |
 | mor, familie | mors hænder på køkkenbordet, krus, briller, regninger |
 | tæller, krone, mønt | POV-hånd med håndfladen op, mønter der lander én ad gangen på ordene |
 
@@ -81,7 +81,7 @@ Preview-ark (24 frames fra eksemplet): `references/aegte-3d-preview.jpg`.
 - `world.js`: tankstation, Netto + Lidl over vejen og køkken (KX=60) i samme scene.
   - Fast antal lys hele vejen (ingen shader-genkompilering).
   - `mkPump`, `mkCoin`, `mkHand(src, højre, skin, F, N)` og bøjede papir-planer.
-- `maske.js`: Anonymous-masken (Guy Fawkes-typen) bygget i kode, ingen glTF.
+- `maske.js`: vores egen glatte hvide maske bygget i kode (flade kinder, lige mund, mandeløjne), ingen glTF.
   - Fladen er et gitter, der følger omridset (`hw(y)`). Dybden (`depth(x,y)`) er en kuglekalot plus former: pande, brynbuer, øjenhuler, næse, høje smilekinder, smilefure, mund og hage.
   - Malingen tegnes i canvas i maskens egne koordinater (meter): hvid blank plastik med clearcoat, lyserøde kinder, sorte bryn, overskæg der krøller op, smalt fipskæg.
   - Øjnene er rigtige huller (alphaMap) med sort net bagved. Kanten er rullet (tube), og elastikken går op over en krog.
@@ -155,7 +155,7 @@ NODE_PATH=$(npm root -g) node aegte-3d/render3d.mjs video  . aegte-3d/index.html
 ## 6. Rettigheder og grænser
 
 - **Sedler:** vores egen tegning i de rigtige farver og motiver, altid i 3D, i perspektiv og i bevægelse. Aldrig en flad, printbar 1:1-kopi, og eksportér aldrig `banknote()` som et fladt billede til brugeren.
-- **Masken:** vores egen modellering af Guy Fawkes-masken, som Anonymous bruger (designet stammer fra "V for Vendetta"). Vis den kun, når teksten handler om maske, at være anonym eller at skjule ansigtet. Den sættes aldrig på en rigtig person.
+- **Masken:** vores egen hvide maske med eget design. Vi kopierer ikke film- eller merch-maskers design (fx den fra "V for Vendetta"), heller ikke med små ændringer. Vis den kun, når teksten handler om maske, at være anonym eller at skjule ansigtet. Den sættes aldrig på en rigtig person.
 - **Logoer:** egne vektor-genskabelser af butiksskiltene (Netto: gul + sort skotsk terrier + "netto"; Lidl: blå firkant, gul cirkel med rød kant, LIDL med rød prik over i'et). Vis dem kun, når teksten nævner butikken. Intet "sponsoreret".
 - **Firmanavne på dokumenter** er opdigtede ("Vand & Varme A/S", "Rengøring Øst ApS"), aldrig rigtige firmaer på en rykker.
 - **Rapperens foto:** kun brugerens egne filer eller fotos, brugeren har ret til. Rigtige personer placeres ikke i en kriminel scene. Våben og piller vises, når teksten siger det (brugerens regel fra 2026-12-18): stiliseret, uden blod på mennesker, og aldrig i hånden på en rigtig kunstner.

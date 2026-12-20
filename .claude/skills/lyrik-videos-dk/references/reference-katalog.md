@@ -9,6 +9,13 @@ Brugerens 34 referencer: V1–V5 og N01–N29 (N28 = N15). Fulde noter og kontak
 
 Fuld analyse og opskrift: `aegte-3d-historie.md`.
 
+- **R3** Gilli-edit (40,8 s): duggede brusedøre; teksten skrives i duggen med dryp; rapperens ansigt gennem tørrede striber; gitter af øjne; rykker, lønseddel og kommunebrev; 1000-kr-sedler; hånd- og fist-bump-udklip; polaroid af silhuet-gruppe; varmt solnedgangsfoto af en gade.
+- **R4** DC ft. Jamaika-edit (43 s): rapper og crew klippet ud af musikvideoen med hvid kant, mellem sløret baggrund og murstensmur i forgrunden; ALDI/LIDL-logoer, casino-chips, sedler, hvide silhuetter popper op; røde nøgleord med hvid kant; LIKE/FØLG/SKRIV på muren.
+- **R5** Ukendt Kunstner-edit (51,4 s): YouTube 2012 med rapperen udklippet; rigtige fotos af boligområder og Street View; Google-autoudfyld; Windows XP-popups; Danmarkskort, krone, kassettebånd, MP3-konverter.
+- **R6** B100-edit (25 s): mørk flat lay oppefra med knaptelefon og iPhone (egen skærm), hylstre, afrivningskalender; luftfoto af bil om natten; låseskærm med ubesvarede opkald.
+
+R3–R6 er analyseret i `foto-25d-collage.md` §1: ét gennemgående sæt pr. video, kun rigtige billeder, én ting pr. linje.
+
 ## Scene-typer → reference → vores opskrift
 
 | Scene-type | Reference (tid) | Hvad der sker i referencen | Vores kode |

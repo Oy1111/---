@@ -1,5 +1,5 @@
 // ÆGTE-3D: verdenen. Tre sæt i én scene (så lys og skygger er de samme hele vejen):
-//  A  tankstation (origo): pumpe med tællende display, rapperens foto i lyskasse, Anonymous-maske på pistolen, overdækning, kiosk, prisskilt
+//  A  tankstation (origo): pumpe med tællende display, rapperens foto i lyskasse, vores hvide maske på pistolen, overdækning, kiosk, prisskilt
 //  B  over vejen (z ≈ 22): Netto-butik med lysskilt, Lidl-pylon
 //  C  køkken (x = KX): træbord, lampe, vægur, regninger, mors hænder, sedler der regner ned, BETALT-stempler
 import * as THREE from 'three';
@@ -51,7 +51,7 @@ export async function build(renderer,opts={}){
  W.dispC=T.mk(512,512);W.dispT=ctex(W.dispC,{aniso:4});T.pumpDisplay(W.dispC,0,0,13.49);
  W.fotoT=ctex(T.portraet(opts.foto||null));
  const pump=mkPump(W,M,true);A.add(pump);W.pump=pump;
- // Anonymous-masken hænger i elastikken over højre pistol (krogen = toppen af pistolgrebet)
+ // masken (vores egen hvide maske) hænger i elastikken over højre pistol (krogen = toppen af pistolgrebet)
  W.maske=mkMaske();W.maske.pivot.position.set(.6,1.315,.115);A.add(W.maske.pivot);
  for(const [x,rz] of [[-4.6,.06],[4.6,-.06]]){const i2=isl.clone();i2.position.x=x;A.add(i2);const p2=mkPump(W,M,false);p2.position.x=x;p2.rotation.y=rz;A.add(p2)}
  // overdækning
