@@ -47,16 +47,21 @@ Når teksten nævner et produkt, kommer det ÆGTE produkt ind: genkendelig form,
 | Louis Vuitton / Gucci | taske / bælte | monogram-mønster som tile-pattern |
 | Rolex | ur | grøn skive, krone |
 | Mercedes / BMW / Audi | bil i profil | logo-ring på fronten |
+| Netto | gul lysboks på facaden | sort skotsk terrier + "netto" i fede sorte små bogstaver (`nettoSign()` i `aegte-3d/tex.js`) |
+| Lidl | blå firkant på pylon | gul cirkel med tynd rød kant, "LIDL" i blå med rød prik over i'et (`lidlSign()`) |
+| Aldi | blå boks | Aldi Nord: blå/hvid/turkis striber som et "A" i rød/blå ramme (Aldi lukkede i DK i 2017: brug det kun, når teksten nævner det) |
+| Tankstation | pumpe | "Blyfri 95" i grønt med E10-ring, "Diesel" i sort med B7-firkant, display KR/LITER/KR/LITER i 7-segment med slukkede 8-taller |
 
 Regler:
 - Lav produktet i flere lag (krop, tryk, glans, skygge), så det kan dreje: `scale(cos(th),1)` og highlight-stopperne flytter sig med `th`.
 - Logoet tegnes med tekst og paths, ikke ved at kopiere en fil fra nettet. Det skal se ud som produktet, men være vores egen tegning.
 - Produktet må aldrig fremstå som sponsoreret ("i samarbejde med", "ad"), og det må ikke vises i en nedsættende sammenhæng, der ligner en påstand om firmaet.
-- Alkohol og tobak: vis dem kun, når teksten siger det, og uden at glorificere. Stoffer og våben tegnes aldrig: brug symboler.
+- Alkohol og tobak: vis dem kun, når teksten siger det, og uden at glorificere. Våben og piller: se SKILL.md §3 (bogstaveligt når teksten siger det, aldrig hos en rigtig kunstner).
 
 ## 5. Penge
 
 - **Illustrerede danske sedler** (`NOTE` i `lyrik-showcase.html`): rød/pink 1000-kr-stil med guilloche, rosette og bro. Altid stiliseret og vist i bevægelse eller perspektiv.
+- **Realistiske 3D-sedler** (`banknote(v)` i `aegte-3d/tex.js`): 1000 rød (Storebæltsbro, Solvognen bag), 500 blå, 200 grøn, 50 lilla. Foliestriben er metal (eget metal/ruheds-kort), og sedlen har guilloche, rosetter, serienumre og en fold. De flagrer i 3D og lander i bunker. Det ligner rigtige penge i videoen, men tegningen er vores egen og vises aldrig fladt.
   - Lav aldrig en flad, printbar 1:1-kopi af en rigtig seddel. Nationalbanken tillader kun gengivelser, der tydeligt adskiller sig (størrelse, påskrift, kun en del af sedlen).
 - **Fotos af penge:** et CC-foto af sedler eller mønter i projektoren er fint (det er et foto af en bunke, ikke en kopi).
 - **Tal-skilte** som i V3 ("38 LAPPER | 38.000 kr."): hvidt skilt med rødt tal, popper ind med backO.

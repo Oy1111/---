@@ -1,11 +1,11 @@
 ---
 name: lyrik-videos-dk
-description: "Master skill for Danish TikTok lyric edits (9:16, 1080x1920) in the exact look of the user's 34 reference videos: picks the style skill per song or section, plans one literal scene per line, and builds it in canvas code with the reference finish (paper or old-film grain, stop-motion on twos, beat bounce, drop-shake, cut-paper shadows, split black/white text). Adds scene recipes the references use: morph transitions (light->car, moon->ball, man->smoke->cigar), heart-lock -> 3D opening -> door corridor, floppy -> sun -> real Copenhagen photo, YouTube-2012 page with pop-ups, projector with real photos, brand products named in the lyric (e.g. Capri-Sun), Danish banknotes and real rapper photos. Use whenever the user asks for 'lyrik videos dk', a lyric video or lyric edit for a Danish song, a new scene like the references, or sends a song, lyrics, cover or reference video."
+description: "Master skill for Danish TikTok lyric edits (9:16, 1080x1920) in the exact look of the user's 34 reference videos: picks the style skill per song or section, plans one literal scene per line, and builds it in canvas code with the reference finish (paper or old-film grain, stop-motion on twos, beat bounce, drop-shake, cut-paper shadows, split black/white text). Adds scene recipes the references use: morph transitions (light->car, moon->ball, man->smoke->cigar), heart-lock -> 3D opening -> door corridor, floppy -> sun -> real Copenhagen photo, YouTube-2012 page with pop-ups, projector with real photos, brand products named in the lyric (e.g. Capri-Sun), Danish banknotes and real rapper photos. Includes the photoreal 'Ægte-3D historie' style (three.js, template/aegte-3d/): a realistic 3D place at night with the rapper's real photo in a lightbox, a counter that ticks with the song (fuel-pump display), real-looking Danish banknotes, indbetalingskort, rykker and lønseddel, Netto/Lidl/Aldi signs, realistic hands, BETALT stamps and motion-blurred whip-pans. Use whenever the user asks for 'lyrik videos dk', a lyric video or lyric edit for a Danish song, a new scene like the references, or sends a song, lyrics, cover or reference video."
 ---
 
 # Lyrik videos DK: master-skillet
 
-Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægger scener, henter billeder og bygger videoen med de nye scene-opskrifter. Målet er referencekvalitet: det skal ligne et fotograferet papirklip eller en gammel filmstrimmel, ikke "AI-slop".
+Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægger scener, henter billeder og bygger videoen med de nye scene-opskrifter. Målet er referencekvalitet: det skal ligne et fotograferet papirklip eller en gammel filmstrimmel, ikke "AI-slop". Eller, i stilen **Ægte-3D historie**, en realistisk 3D-verden med ægte danske ting og rapperens rigtige foto (`references/aegte-3d-historie.md`).
 
 ## 0. Hvad du skal læse
 
@@ -14,6 +14,7 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
 | Bevægelse, finish og overgange (ALTID) | skill **stil-overgange** (SKILL.md + `references/finish-referencekvalitet.md`) |
 | Den nye værktøjskasse: morph, delt tekst, gammel film, skygger, røg, 3D-hjerte, døre, YouTube, projektor, brands, sedler | `references/scene-opskrifter.md` |
 | Billeder fra nettet, rappere, brands, penge, kreditering | `references/billeder-og-brands.md` |
+| **Ægte-3D historie** (realistisk 3D-verden, rapperens foto, ægte danske sedler/regninger/Netto/Lidl, hænder) | `references/aegte-3d-historie.md` + `template/aegte-3d/` |
 | Hvilken referencevideo viser hvad | `references/reference-katalog.md` |
 | Kørende kode | `template/piktogram-noir.html` (N21-grammatik) og `template/lyrik-showcase.html` (V3/V4/V5/N10-scener). Begge bruger `template/fin.js` |
 
@@ -39,6 +40,7 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
 
 | Stil | Referencer | Skill |
 |---|---|---|
+| **Ægte-3D historie** (realistisk 3D-sted om natten, rapperens rigtige foto i lyskasse, tællende display, ægte sedler, indbetalingskort, rykker, lønseddel, Netto/Lidl/Aldi-skilte, realistiske hænder, whip-pan med motion blur) | R1, R2 | dette skill: `template/aegte-3d/` + `references/aegte-3d-historie.md` |
 | Piktogram / plakat-noir (creme papir, sort silhuet, ét rødt) | V1, N01, N03, N05, N16, N17, N19, N22, N24, N29 | piktogram-lyric-stil + stil-overgange (`piktogram-pro.html`) |
 | **Piktogram noir / spotlight** (mørkt, lyskegle, røg, morph, gammel film) | N21 | dette skill: `piktogram-noir.html` |
 | **Rød dør / graphic novel** (hjerte-lås, rapper, døre) | V3 | dette skill: `lyrik-showcase.html` s2–s3 |
@@ -77,7 +79,8 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
 - **Røg / "røg" / cigar**: plume-røg med kornet stipple (`FIN.plume` + mønster), aldrig glat grå.
 - **Hjerte / følelser**: hjerte-lås med øje → åbner → døre (V3).
 - **Internet / "kan du huske"**: YouTube 2012-siden med pop-up-skilte og note-pillen "Kan du huske, da man så lyrics sådan her?".
-- **Våben og stoffer tegnes ALDRIG.** Brug symboler i stedet: rystende hånd, sirene, en "X" over et objekt, røg uden kilde.
+- **Våben, piller og bander** vises bogstaveligt, når teksten siger det (brugerens regel, 2026-12-18): stiliseret, ingen blod på mennesker (skud rammer ting), og aldrig i hånden på en rigtig kunstner.
+- **Ægte ting frem for symboler** (brugerens ønske, 2026-12-20): sedler, regninger, butikslogoer, pumpe-displays og hænder skal ligne de rigtige. I stilen Ægte-3D historie er rapperens foto altid i billedet. Se `references/aegte-3d-historie.md`.
 
 ## 4. Finish-passet (skal med i hver video)
 

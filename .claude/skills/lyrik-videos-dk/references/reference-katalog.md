@@ -2,6 +2,13 @@
 
 Brugerens 34 referencer: V1–V5 og N01–N29 (N28 = N15). Fulde noter og kontaktark ligger i repoet under `traening/referencer/` (`NOTER.md`, `ark/`). De er alle edits fra andre skabere: kopiér aldrig deres figurer, watermark eller handles (MusikFraFloor, @404musikdk). Brug kun grammatikken.
 
+## Nye referencer (2026-12-20)
+
+- **R1** "Jamaika – Blændet Af Penge" (24,5 s): 3D-tankstation om natten, pumpe-display der tæller med sangen, rapperens s/h-foto i lyskasse, Anonymous-maske på slangen, indbetalingskort, flyvende 1000-kr-sedler, whip-pans.
+- **R2** profil-scroll (60 s): udklippede crew-fotos med ALDI/LIDL-skilte og casino-jetoner, dugget glas med rykker/lønseddel/sedler, Nokia vs. iPhone med patroner, "2 steppers", YouTube 2012, Branco-hjertet.
+
+Fuld analyse og opskrift: `aegte-3d-historie.md`.
+
 ## Scene-typer → reference → vores opskrift
 
 | Scene-type | Reference (tid) | Hvad der sker i referencen | Vores kode |
@@ -23,6 +30,11 @@ Brugerens 34 referencer: V1–V5 og N01–N29 (N28 = N15). Fulde noter og kontak
 | Projektor med fotos | N10 | Projektor i mørkt rum viser rigtige fotos og grafik; tinte-split; vinyl, knust glas | `s5`, `projImg` |
 | Landkort med rute | N07 | Danmarkskort med rød stiplet rute (Lolland → Skagen) | `denmark()` + stiplet path med `setLineDash` |
 | Partikler → form | V2 | Slik strømmer ud og lægger sig som et kranie | `stil-kit.html` `candies[]` (stil-overgange) |
+| Tællende pumpe-display + rapperfoto i lyskasse | R1 | Pumpen tæller kr/liter hele sangen; fotoet sidder over displayet | `aegte-3d/` `mkPump`, `pumpDisplay`, `pumpState` |
+| Regninger falder på bordet → BETALT-stempel | R1, R2 | Indbetalingskort/rykker i nærbillede, rød glød på REGNINGER | `aegte-3d/` `drop()`, `rykker()`, `stempel()` |
+| Sedler regner ned i 3D | R1, R2 | 1000-kr flagrer, drejer og lander | `aegte-3d/` `banknote()` + flutter i `updWorld` |
+| Butiksskilt tænder på ordet | R2 | ALDI/LIDL-logo popper op på ordet | `aegte-3d/` `nettoSign`, `lidlSign` + lysstofrørs-flimmer |
+| POV-hånd med mønter | (egen) | Mønter lander én ad gangen i hånden på "tæller hver krone" | `aegte-3d/` `mkHand` + `COIN_T` |
 | Sko-tramp-wipe | V1 | Kæmpe sneaker træder ned, shake + støv, skub ind i det sorte | `stil-kit.html` `segPikto` |
 
 ## Overordnede mål (målt)
