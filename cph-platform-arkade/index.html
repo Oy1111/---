@@ -1,0 +1,134 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- MOWGLI – CPH PLATFORM FREESTYLE (56,47 s = 96 slag à 102 BPM = 24 takter, 9:16). Stil: ARKADE.
+     Hele videoen er et 16-bit pixel-platformspil på en gammel CRT-skærm: "CPH Platform" bliver til en sidescroller gennem København om natten
+     (Nyhavn-huse, tårne med snoet spir, metroen under gaden). Mowgli er spilfiguren (skaldet, stort skæg, solbriller, hvid denimjakke).
+     Hver linje er sin egen bane-zone eller spil-skærm: klinik, operationsstue, psykolog, soveværelse, TOP G-platform, rådhustårn 85:00,
+     lab, bar, dialogvalg, mikrofon-bølger og gavebod, kampskærm med K.O., VS-skærm med rapperens foto som pixel-portræt, opdatering,
+     hitliste, scene med blitz, arkadeskab ("gamet fungerer"), gem spil, inventar fuldt og GAME OVER. Teksten står i en RPG-dialogboks.
+     Sidste billede pixelerer (mosaik) over i første billede (sømløst loop). Vandmærke RAPFRADK.
+     Kontrakt: #c, renderAt(t), TOTAL, window.ready, ?scale= -->
+<style>
+@font-face{font-family:PS;src:url(fonts/press-start-2p-latin-400-normal.woff2)}
+@font-face{font-family:PX;src:url(fonts/pixelify-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:PX4;src:url(fonts/pixelify-sans-latin-400-normal.woff2)}
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
+html,body{margin:0;background:#000}canvas{width:540px;height:960px;display:block}
+</style></head><body><canvas id="c"></canvas>
+<script src="fin.js"></script>
+<script src="timing.js"></script>
+<script>
+const W=1080,H=1920,LW=180,LH=320,KP=6;
+const SC=+(new URLSearchParams(location.search).get('scale')||1);
+const c=document.getElementById('c');c.width=W*SC;c.height=H*SC;const M=c.getContext('2d');
+const PI=Math.PI,TAU=PI*2;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lin=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const norm=s=>s.toLowerCase().replace(/[^a-zæøå0-9]/g,'');
+function wt(i,s,n=0){const L=LINES[i].w;let m=n;for(const w of L)if(norm(w[0])===s){if(m--<=0)return w[1]}m=n;for(const w of L)if(norm(w[0]).startsWith(s)){if(m--<=0)return w[1]}console.warn('mangler',i,s);return L[0][1]}
+const LS=i=>i>=LINES.length?TOTAL:LINES[i].w[0][1];
+function reset(x){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.filter='none';x.globalCompositeOperation='source-over';x.shadowColor='transparent';x.shadowBlur=0;x.letterSpacing='0px'}
+</script>
+<script src="px.js"></script>
+<script src="spr.js"></script>
+<script src="world.js"></script>
+<script src="scenes.js"></script>
+<script>
+const LO=FIN.mk(LW,LH),g=LO.getContext('2d');g.imageSmoothingEnabled=false;
+const LC=FIN.mk(LW,LH),gc=LC.getContext('2d');gc.imageSmoothingEnabled=false;
+const LA=FIN.mk(LW,LH),ga=LA.getContext('2d'),LB=FIN.mk(LW,LH),gb=LB.getContext('2d'),LT=FIN.mk(LW,LH),gt=LT.getContext('2d');
+for(const x of[ga,gb,gt])x.imageSmoothingEnabled=false;
+const LOOPA=TOTAL-.36,LOOPM=TOTAL-.18;window.capInfo=()=>CAPS.map(c=>[c.rows,Math.round(c.maxw)]);// mosaik-overgang: slut -> start
+// ---------- dissolve-masker (4x4 bayer i 3x3-blokke) ----------
+const MASK=[];function mkMasks(){for(let l=0;l<=16;l++){const m=FIN.mk(LW,LH),x=m.getContext('2d');x.fillStyle='#fff';for(let y=0;y<LH;y+=3)for(let xx=0;xx<LW;xx+=3){if(PX.BAY[((y/3)&3)*4+((xx/3)&3)]<l)x.fillRect(xx,y,3,3)}MASK.push(m)}}
+function mosaicTo(dst,src,k){k=Math.max(1,Math.round(k));if(k===1){dst.drawImage(src,0,0);return}const w=Math.ceil(LW/k),h=Math.ceil(LH/k);gt.clearRect(0,0,LW,LH);gt.drawImage(src,0,0,w,h);dst.drawImage(LT,0,0,w,h,0,0,w*k,h*k)}
+function compose(dst,type,a){if(type==='flash'){dst.drawImage(LB,0,0);const s=a<.34?.9:a<.67?.5:.2;dst.globalAlpha=s;dst.fillStyle='#ffffff';dst.fillRect(0,0,LW,LH);dst.globalAlpha=1;return}
+ if(type==='wipe'){dst.drawImage(LA,0,0);const e=a*(LW+LH*.5+8);for(let y=0;y<LH;y+=2){const xe=Math.round((e-y*.5)/6)*6;if(xe<=0)continue;dst.drawImage(LB,0,y,Math.min(LW,xe),2,0,y,Math.min(LW,xe),2);if(xe<LW)dst.fillStyle='#ffd23f',dst.fillRect(xe,y,2,2)}return}
+ if(type==='dis'){dst.drawImage(LA,0,0);gb.globalCompositeOperation='destination-in';gb.drawImage(MASK[Math.round(a*16)],0,0);gb.globalCompositeOperation='source-over';dst.drawImage(LB,0,0);return}
+ if(type==='mosaic'){if(a<.5)mosaicTo(dst,LA,1+a*2*8);else mosaicTo(dst,LB,1+(1-a)*2*8);return}
+ if(type==='glitch'){dst.drawImage(LB,0,0);const f=Math.floor(a*8);for(let k=0;k<10;k++){const y=Math.floor(PX.rnd(k*13+f*7)*LH),h=2+Math.floor(PX.rnd(k+f)*14),dx=Math.round((PX.rnd(k*3+f)-.5)*40);dst.drawImage(PX.rnd(k*5+f)>a?LA:LB,0,y,LW,h,dx,y,LW,h)}return}
+ dst.drawImage(LB,0,0)}
+function sceneIdx(t){let i=0;for(let k=0;k<SCN.length;k++)if(t>=SCN[k].t0)i=k;return i}
+function drawScene(dst,t){const i=sceneIdx(t),s=SCN[i];const a=s.td?(t-s.t0)/s.td:1;
+ if(i>0&&a<1&&s.tin!=='pan'&&s.tin!=='cut'&&s.tin!=='none'){ga.clearRect(0,0,LW,LH);SCN[i-1].draw(ga,t);gb.clearRect(0,0,LW,LH);s.draw(gb,t);compose(dst,s.tin,a)}else s.draw(dst,t)}
+// ---------- rystelser og blink ----------
+let SHK=[],FLS=[];
+function shake(t){let v=0;for(const[t0,s]of SHK){const a=t-t0;if(a>=0&&a<.3)v=Math.max(v,s*(1-a/.3))}if(v<.5)return[0,0];const f=Math.floor(t*30);return[Math.round((PX.rnd(f)-.5)*2*v),Math.round((PX.rnd(f*3+1)-.5)*2*v)]}
+function bob(t){for(const b of BEATS){const a=t-b;if(a>=0&&a<1/15)return 1}return 0}
+// ---------- tekstboks (RPG-dialog) ----------
+const CAP={sz:72,lh:84,x0:78,mw:910,cy:330};let CAPS=[];
+function capFont(x,sz){x.font='700 '+sz+'px PX';x.letterSpacing='2px';x.textRendering='optimizeSpeed';x.textBaseline='alphabetic';x.textAlign='left'}
+// balanceret linjebrud: '|' er foretrukne brud; et for langt stykke deles i 2–4 rækker med mindst mulig bredeste række
+function splitRows(ws,sp,mw){const n=ws.length,Wd=(a,b)=>{let t=0;for(let i=a;i<b;i++)t+=ws[i].wd+(i>a?sp:0);return t};if(Wd(0,n)<=mw)return[ws];
+ for(let k=2;k<=4;k++){let best=null,bm=1e9;const rec=(st,left,acc,mx)=>{if(left===1){const m=Math.max(mx,Wd(st,n));if(m<bm){bm=m;best=[...acc,st]}return}for(let e=st+1;e<=n-left+1;e++){const w=Wd(st,e);if(w>mw)break;rec(e,left-1,[...acc,st],Math.max(mx,w))}};
+  rec(0,k,[],0);if(best&&bm<=mw)return best.map((b,i)=>ws.slice(b,i+1<best.length?best[i+1]:n))}return[ws]}
+function buildCaps(){const x=M;capFont(x,CAP.sz);const sp=x.measureText(' ').width+6;
+ CAPS=LINES.map(L=>{const segs=[[]];L.w.forEach(w=>{segs[segs.length-1].push(w);if(w[2]&2)segs.push([])});let rows=[];
+  for(const s of segs){if(!s.length)continue;rows.push(...splitRows(s.map(w=>({w,wd:x.measureText(w[0]).width})),sp,CAP.mw))}
+  const rw=r=>r.reduce((a,b)=>a+b.wd+sp,-sp);while(rows.length>4){let bi=-1,bw=1e9;for(let i=0;i+1<rows.length;i++){const w=rw(rows[i])+sp+rw(rows[i+1]);if(w<bw){bw=w;bi=i}}if(bi<0)break;rows.splice(bi,2,[...rows[bi],...rows[bi+1]])}
+  const out=[];const y0=CAP.cy-rows.length*CAP.lh/2+CAP.lh*.76;rows.forEach((r,j)=>{let xx=CAP.x0;r.forEach(it=>{out.push({w:it.w,x:xx,y:y0+j*CAP.lh});xx+=it.wd+sp})});out.rows=rows.length;out.maxw=Math.max(...rows.map(rw));return out})}
+function lineAt(t){let i=-1;for(let k=0;k<LINES.length;k++)if(t>=LS(k)-.05)i=k;return i}
+function drawBox(g,t){PX.win(g,6,24,168,62,{a:.9});PX.R(g,10,18,52,9,'#6b5bd6');PX.R(g,10,18,52,1,'#9a8af0');PX.txt(g,'MOWGLI',13,19,'#f2efe6',8,'left',null);
+ const i=lineAt(t);if(i<0||t>=TOTAL)return;const L=LINES[i].w;if(t>L[L.length-1][1]+.15&&Math.floor(t*4)%2===0){PX.R(g,163,78,5,2,'#ffd23f');PX.R(g,164,80,3,1,'#ffd23f');PX.P(g,165,81,'#ffd23f')}}
+function drawCaps(X,t){const i=lineAt(t);if(i<0)return;capFont(X,CAP.sz);
+ for(const it of CAPS[i]){const[s,tt,f]=it.w;const a=t-tt;if(a<-.02)continue;const key=f&1,red=f&4;let col=red?'#ff4a5a':key?'#ffd23f':'#f2efe6';let dy=a<1/15?-12:a<2/15?-5:0;
+  if(red&&a<2/30)col='#ffffff';const sz=(key||red)&&a<.1?CAP.sz+8:CAP.sz;let x=it.x;if(sz!==CAP.sz){const w0=X.measureText(s).width;capFont(X,sz);x-=(X.measureText(s).width-w0)/2}const y=it.y+dy;
+  X.fillStyle='#120d1c';X.fillText(s,x+6,y+6);X.fillText(s,x+6,y);X.fillText(s,x,y+6);X.fillStyle=col;X.fillText(s,x,y);if(sz!==CAP.sz)capFont(X,CAP.sz)}}
+// ---------- HUD ----------
+let SCORE=[];
+function hudScore(t){if(t<0||t>TOTAL-.4)return 0;let s=0;for(const[tt,p]of SCORE)if(t>=tt)s+=p;return Math.min(999999,s)}
+function hearts(t){if(t<0)return 3;let h=3;if(t>T_[4].skadet)h=1;if(t>T_[6].glas)h=2;if(t>T_[9].gave)h=3;return h}
+function timer(t){if(t<0)return['99:59',0];const k=T_[5].k85,tm=T_[11].timer;let s;if(t<k)s=5999-Math.floor(t);else if(t<tm)s=5100-Math.floor(t-k);else if(t<tm+.25)s=Math.round((5100-Math.floor(tm-k))*(1-(t-tm)/.25));else if(t<T_[12].t0)s=0;else s=5999;
+ const mm=Math.floor(s/60),ss=s%60;return[String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0'),(t>k&&t<k+.8)||(t>tm&&t<T_[12].t0)?1:0]}
+function drawHud(g,t){const h=hearts(t);for(let k=0;k<3;k++)SPR.item(g,k<h?'heartS':'heartE',6+k*9,90,{out:false,pal:k<h?null:{X:'#6b6890'}});
+ PX.txt(g,String(hudScore(t)).padStart(6,'0'),90,90,'#f2efe6',8,'center');for(const[tt,p]of SCORE){const a=t-tt;if(a>=0&&a<.45){const y=Math.round(100+a*10);PX.txt(g,'+'+p,90,y,p>100?'#ff4a5a':'#ffd23f',8,'center')}}const[tm,fl]=timer(t);PX.txt(g,tm,175,90,fl&&Math.floor(t*8)%2?'#ffffff':fl?'#ff3b4a':'#f2efe6',8,'right')}
+// ---------- outro-menu (LIKE / FØLG / SKRIV) ----------
+const CTA=[['LIKE','hvis den ramte'],['FØLG','for mere'],['SKRIV','hvad du synes']];
+function ctaOn(t){return t>=OUTRO&&t<TOTAL}
+function drawCtaBox(g,t){if(!ctaOn(t))return;const p=lin(t,OUTRO,OUTRO+.18);const y=Math.round(202+(1-p)*120);PX.win(g,10,y,140,96,{title:'FORTSÆT?',e2:'#ffd23f',a:.94});
+ CTA.forEach((r,j)=>{const ts=OUTRO+.15+j*.25;if(t<ts)return;const yy=y+12+j*20+(t<ts+1/15?-2:0);ctaIcon(g,26,yy+6,j)});
+ const nv=CTA.filter((r,j)=>t>=OUTRO+.15+j*.25).length;if(nv&&Math.floor(t*5)%2===0)PX.txt(g,'▶',13,y+14+(nv-1)*20,'#ffd23f',8,'left',null)}
+function ctaIcon(g,x,y,j){if(j===0){const c=PX.spr(SPR.MAPS.heart,SPR.PAL,'hrt');g.save();g.translate(x-7,y-6);g.scale(2,2);g.drawImage(c,0,0);g.restore()}
+ if(j===1){PX.ring(g,x,y,6,'#3ee8ff',2);PX.R(g,x-3,y-1,7,3,'#3ee8ff');PX.R(g,x-1,y-3,3,7,'#3ee8ff')}
+ if(j===2){PX.R(g,x-7,y-5,14,9,'#f2efe6');PX.R(g,x-6,y-6,12,11,'#f2efe6');PX.R(g,x-4,y+5,3,2,'#f2efe6');PX.P(g,x-5,y+7,'#f2efe6');for(let k=-3;k<=3;k+=3)PX.R(g,x+k-1,y-1,2,2,'#120d1c')}}
+function drawCtaText(X,t){if(!ctaOn(t))return;const p=lin(t,OUTRO,OUTRO+.18);const y=(202+(1-p)*120)*KP;
+ CTA.forEach(([a,b],j)=>{const ts=OUTRO+.15+j*.25;if(t<ts)return;const yy=y+(12+j*20+4)*KP+46+(t<ts+1/15?-12:0);X.font='700 64px PX';X.letterSpacing='2px';X.textRendering='optimizeSpeed';X.textAlign='left';
+  X.fillStyle='#120d1c';X.fillText(a,276,yy+6);X.fillStyle='#ffd23f';X.fillText(a,270,yy);const aw=X.measureText(a).width;X.font='700 42px PX';X.fillStyle='#120d1c';X.fillText(b,270+aw+26,yy+5);X.fillStyle='#f2efe6';X.fillText(b,270+aw+20,yy-1)});
+ if(t>OUTRO+.9){X.font='700 40px PX';X.fillStyle='#120d1c';X.fillText('og ønsk det næste nummer',126,y+86*KP+5);X.fillStyle=Math.floor(t*3)%2?'#c9c4ff':'#ffffff';X.fillText('og ønsk det næste nummer',120,y+86*KP)}}
+// ---------- trip: bølge + regnbue på hele billedet ----------
+function tripFx(t){const tt=T_[14].trip;const p=lin(t,tt-.03,tt+.05)*(1-lin(t,tt+.45,tt+.7));if(p<=0)return;gt.clearRect(0,0,LW,LH);gt.drawImage(LO,0,0);g.clearRect(0,0,LW,LH);
+ g.filter=`hue-rotate(${Math.floor(t*15)*47%360}deg) saturate(1.6)`;for(let y=0;y<LH;y+=2){const dx=Math.round(Math.sin(y*.09+t*18)*4*p);g.drawImage(LT,0,y,LW,2,dx,y,LW,2)}g.filter='none'}
+// ---------- CRT ----------
+let SL,VG;const BL=FIN.mk(LW,LH),bl=BL.getContext('2d'),BL2=FIN.mk(LW,LH),bl2=BL2.getContext('2d');
+function mkCrt(){SL=FIN.mk(W*SC,H*SC);const x=SL.getContext('2d');for(let y=0;y<LH;y++){x.fillStyle='rgba(0,0,0,.26)';x.fillRect(0,(y*KP+4)*SC,W*SC,2*SC);x.fillStyle='rgba(255,255,255,.03)';x.fillRect(0,y*KP*SC,W*SC,1*SC)}
+ VG=FIN.mk(W*SC,H*SC);const v=VG.getContext('2d');const gr=v.createRadialGradient(W*SC/2,H*SC*.48,H*SC*.32,W*SC/2,H*SC*.48,H*SC*.72);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.5)');v.fillStyle=gr;v.fillRect(0,0,W*SC,H*SC)}
+function crt(t){reset(M);bl.imageSmoothingEnabled=true;bl.clearRect(0,0,LW,LH);bl.drawImage(c,0,0,LW,LH);bl2.clearRect(0,0,LW,LH);bl2.filter='blur(2px)';bl2.drawImage(BL,0,0);bl2.filter='none';
+ M.imageSmoothingEnabled=true;M.globalCompositeOperation='screen';M.globalAlpha=.32;M.drawImage(BL2,0,0,W*SC,H*SC);M.globalAlpha=1;M.globalCompositeOperation='source-over';M.drawImage(SL,0,0);
+ const ry=((t/TOTAL*3)%1)*H*1.4-H*.2;const gr=M.createLinearGradient(0,(ry-160)*SC,0,(ry+160)*SC);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,'rgba(255,255,255,.035)');gr.addColorStop(1,'rgba(255,255,255,0)');M.fillStyle=gr;M.fillRect(0,(ry-160)*SC,W*SC,320*SC);
+ M.drawImage(VG,0,0);FIN.grain(M,t,W*SC,H*SC,.025,.09)}
+// ---------- render ----------
+function renderAt(t){const te=t>=LOOPM?t-TOTAL:t;reset(g);g.imageSmoothingEnabled=false;g.clearRect(0,0,LW,LH);
+ gc.clearRect(0,0,LW,LH);drawScene(gc,te);const[sx,sy]=shake(te);g.drawImage(LC,sx,sy+bob(te));
+ for(const[t0,d,col]of FLS){const a=te-t0;if(a>=0&&a<d){g.globalAlpha=a<d*.34?.85:a<d*.67?.5:.2;g.fillStyle=col;g.fillRect(0,0,LW,LH);g.globalAlpha=1}}
+ tripFx(te);
+ drawBox(g,te);const si=sceneIdx(te);if(SCN[si].hud)drawHud(g,te);drawCtaBox(g,te);
+ reset(M);M.imageSmoothingEnabled=false;M.drawImage(LO,0,0,W*SC,H*SC);M.setTransform(SC,0,0,SC,0,0);drawCaps(M,te);drawCtaText(M,te);reset(M);
+ if(t>=LOOPA){const a=t<LOOPM?lin(t,LOOPA,LOOPM):1-lin(t,LOOPM,TOTAL);const k=Math.max(1,Math.round(1+a*9));if(k>1){const w=Math.ceil(W*SC/(KP*k*SC)),h=Math.ceil(H*SC/(KP*k*SC));bl.imageSmoothingEnabled=false;
+   const tmp=FIN.mk(w,h),tx=tmp.getContext('2d');tx.imageSmoothingEnabled=false;tx.drawImage(c,0,0,w,h);M.imageSmoothingEnabled=false;M.drawImage(tmp,0,0,w,h,0,0,w*KP*k*SC,h*KP*k*SC)}}
+ crt(t);
+ M.save();M.setTransform(SC,0,0,SC,0,0);M.globalAlpha=.24;M.font='40px Anton';M.letterSpacing='12px';M.textAlign='center';M.textBaseline='alphabetic';M.shadowColor='rgba(0,0,0,.6)';M.shadowBlur=5;M.fillStyle='#ffffff';M.fillText('RAPFRADK',540,978);M.restore()}
+// ---------- start ----------
+let IMG=new Image();IMG.src='assets/mowgli.jpg';
+function mkPortrait(){const s=FIN.mk(100,120),x=s.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(IMG,150,22,200,240,0,0,100,120);
+ const o=FIN.mk(50,60),y=o.getContext('2d');y.imageSmoothingEnabled=true;y.imageSmoothingQuality='high';y.drawImage(s,0,0,50,60);const d=y.getImageData(0,0,50,60),p=d.data;
+ const pal=['#120d1c','#2a2030','#3a2a2e','#5a3e36','#7a5040','#a06a50','#c88a68','#e8b490','#f4d8bc','#efe6d2','#cfc4a8','#9a9080','#5a5e70','#3a3c4a','#c9c4ff','#a8a0d8','#6a3a5a'].map(h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]);
+ for(let i=0;i<50*60;i++){const xx=i%50,yy=Math.floor(i/50);const dth=(PX.BAY[(yy&3)*4+(xx&3)]/16-.5)*28;let r=p[i*4]+dth,gg=p[i*4+1]+dth,b=p[i*4+2]+dth;
+  const lum=(r+gg+b)/3,sat=Math.max(r,gg,b)-Math.min(r,gg,b);if(lum>200&&sat<22&&(yy<34||xx<8||xx>41)){r=201;gg=196;b=255}let bi=0,bd=1e9;for(let k=0;k<pal.length;k++){const q=pal[k],dd=(q[0]-r)**2*.8+(q[1]-gg)**2+(q[2]-b)**2*.7;if(dd<bd){bd=dd;bi=k}}p[i*4]=pal[bi][0];p[i*4+1]=pal[bi][1];p[i*4+2]=pal[bi][2];p[i*4+3]=255}
+ y.putImageData(d,0,0);const f=FIN.mk(54,64),z=f.getContext('2d');z.fillStyle='#120d1c';z.fillRect(0,0,54,64);z.fillStyle='#f2efe6';z.fillRect(1,1,52,62);z.drawImage(o,2,2);PORT=f}
+window.ready=false;
+Promise.all([document.fonts.load('8px PS'),document.fonts.load('700 62px PX'),document.fonts.load('40px Anton'),new Promise(r=>{if(IMG.complete)r();else{IMG.onload=r;IMG.onerror=r}})]).then(()=>{
+ WORLD.build();buildScenes();mkMasks();mkCrt();buildCaps();mkPortrait();
+ for(const L of LINES)for(const w of L.w){if(w[2]&4)SCORE.push([w[1],500]);else if(w[2]&1)SCORE.push([w[1],100])}
+ SHK=[[T_[1].blod,2],[T_[5].ballade,2],[T_[8].talefod,3],[T_[9].gave,1],[T_[10].noget+.55,2],[T_[12].fuck,1],[T_[12].dig,1],[T_[12].op,3],[T_[12].oh,2],[T_[15].pis,2],[T_[16].v1,2],[T_[18].shit,2],[T_[23].kap,1],[T_[23].boll,3],[T_[24].fuck,3]];
+ FLS=[[T_[19].blitz,.3,'#ffffff'],[T_[12].oh,.1,'#ffffff'],[T_[24].fuck,.12,'#ff3b4a']];
+ renderAt(0);window.ready=true});
+</script></body></html>

@@ -449,3 +449,52 @@ Kode: `cph-platform/` (`xr.js` = objekt-lag + materialer + kranie forfra/profil,
 - **Patientkort:** papirkort med rød top, rapperens foto (brugerens eget), navn, stregkode og metal-clips; flyver ind med `bk`-ease. Rigtige kunstnere tegnes ikke som skelet med våben.
 - **Udsnit og loop:** 102 BPM (båndvis autokorrelation gav takt 2,356 s; 136 BPM-toppen var punkterede hihats). 96 slag = 24 takter = 56,47 s fra nedslaget lige før første ord. Lyd: crossfade på kun 0,12 s mellem slutordet ("fucked", slut 65,57) og næste linjes første ord (65,61), resten er lyden 96 slag tidligere. Billede: sidste scene er kraniet forfra på samme sted som scene 0; de sidste 0,3 s glitcher det over i scene 0's start-tilstand (scene 0 tegnes med `t0 = TOTAL`, så lt er negativ og alt er nulstillet). Scene 0 må kun bruge lokal tid.
 - **Faldgruber:** en hånd der "holder" noget, dækker det i røntgen (det lyser igennem) – læg tingen ved fingerspidserne og krum fingrene. Handsker oven i kæben forsvinder: læg dem i gard foran og under hagen. Arme med negativ skulder-vinkel peger bagud i `skelP` (positiv = fremad).
+
+## AD. Arkade: 16-bit pixel-platformspil på en CRT-skærm ("Mowgli – CPH Platform Freestyle", ny stil, 2026-12-20)
+Kode: `cph-platform-arkade/` (`px.js` = pixel-primitiver; `spr.js` = figur-rig + ting som tekst-kort; `world.js` = himmel, skyline, Nyhavn-huse, gade, metro, rum i snit; `scenes.js` = bane-zoner, helten pr. linje, spilskærme, scene-tabel; `index.html` = motor, overgange, dialogboks, HUD, menu-outro, CRT, loop).
+- **Idé:** titlen "CPH Platform" bliver et platformspil. Rapperen er spilfiguren (tegnet efter brugerens foto: skaldet, stort sort skæg, solbriller, hvid denimjakke). Første halvdel er en sidescroller gennem København om natten (én zone pr. linje, kameraet panorerer, helten løber). Anden halvdel er spilskærme: kamp med livsbjælker og K.O., VS-skærm, opdatering, hitliste, arkadeskab, gem spil, inventar, GAME OVER.
+- **Pixel-motoren:** alt tegnes på et 180×320-lærred (`LO`), og hver pixel bliver 6×6 i videoen (`drawImage` med `imageSmoothingEnabled=false`). Kun hele pixels: `fillRect`, egne linjer (Bresenham), cirkler og polygoner i rækker. Aldrig `arc()`/`stroke()`, de giver antialiasing.
+- **Skrift:** Press Start 2P er skarp i 8/16/24/32 px direkte på `LO` (HUD, skilte, "K.O.", "GAME OVER"). Teksten står i høj opløsning i Pixelify Sans 700 (72 px). Sæt `letterSpacing='2px'` og `textRendering='optimizeSpeed'`, ellers laver fontens fi/fl-ligaturer "flere fisser" om til "Aere Asser".
+- **Figurer:** et rig med led-vinkler (`POSE`: idle, run i 4 billeder, jump, punch, upper, guard, sit, mic, cheer, hold, throw, lie, ko …). Hovederne er 10 pixel brede tekst-kort pr. type. Hele figuren tegnes i et midlertidigt lærred og får et 1-px mørkt omrids (`PX.outlined`: silhuetten forskudt 4 retninger). `rot` = kvarte omgange. `pv:20` drejer om kroppens midte (salto); uden den drejer figuren om fødderne og ryger ned i gaden.
+- **Ting:** tekst-kort med fælles palet (`SPR.MAPS`: krone, øje, hjerte, vækkeur, reagensglas, drink, pille, mikrofon, gave, timeglas, toilet, slikkepind, sut, hukommelseskort, mønt, kranie …). Skærmen bliver levende af små pixel-hop: `pop()` giver -3, -1, 0 px over to billeder, `dropY()` giver fald med et lille hop og `sparkle()` blink.
+- **Verden:** himlen er dither-bånd. Bag den ligger en fjern skyline (parallakse 0,2) med snoet spir, rådhustårn, kuppel, dragespir, kraner og møller, og Nyhavn-huse (0,5) med trappegavle og tændte vinduer. Forrest er gaden, og under den ligger metroen med "CPH PLATFORM"-skilte og et tog, der kører forbi. Rum ses i snit (`WORLD.room`: væg, vindue, gulv, skilt) og butiksfacader (`shop()`). Facaderne vælges efter teksten: KIOSK ved snakken, PLADER ved mikrofonerne, URMAGER ved "timer nok", WC ved "pis" og en graffiti-mur med hegn som kamp-arena.
+- **Tekst = RPG-dialogboks** øverst med navne-fane. Ordene skrives ind på ordtiden med et pixel-hop. Nøgleord er gule og røde ord røde, og de popper 8 px større, centreret om ordet. Når linjen er færdig, blinker en ▼. Linjebrud er balancerede (`splitRows`: '|' er foretrukne brud, et langt stykke deles i 2–4 rækker med mindst mulig bredeste række). Over 4 rækker slås de korteste naborækker sammen.
+- **HUD:** hjerter (falder ved "skadet", fyldes ved potion og gave), point (+100 pr. nøgleord, +500 pr. rødt ord, med flydende "+100") og et ur. Uret hopper til 85:00 på "Klokken den er 85:00" og løber ned til 00:00 og "TIME UP!" på "timer nok". I kampen er HUD'en skiftet ud med livsbjælker.
+- **Overgange** (scene-tabel i `buildScenes`):
+  - `pan`: kamera og løbende helt.
+  - `flash`: hvid i tre trin.
+  - `wipe`: diagonal trappekant med gul kant.
+  - `dis`: 4×4 bayer i 3×3-blokke.
+  - `mosaic`: pixelerer op og ned.
+  - `glitch`: rækker byttes.
+  - Arkadeskabet: zoom ud fra 2,5× til 1×. Skabet tegnes skaleret, og banen tegnes ind i skabets skærm.
+- **CRT til sidst:** bloom (1/6-opløsning, blur 2, screen 0,32), scanlinjer på hver 6. række, en lys bånd der ruller 3 gange pr. video, vignet og let korn. Vandmærket lægges oven på CRT'en.
+- **Outro:** spilmenu "FORTSÆT?" nederst med pixel-ikoner (hjerte ×2, plus i ring, taleboble) og en blinkende ▶ på den nyeste række. Rækkerne kommer én ad gangen. Teksten LIKE / FØLG / SKRIV står i Pixelify i høj opløsning.
+- **Ord → spil:**
+  - "set" → et øje-tæller der kører til 9999.
+  - "blod" → en blodpose sprænger og pøler på gulvet, ikke på folk.
+  - "skøre historier" → en tankeboble med skiftende ikoner.
+  - "sover over sig" → et vækkeur der viser 14:37 og ringer.
+  - "Top G" → en krone på en platform.
+  - "ballade" → en slagsmålssky med POW og BAM.
+  - "drinks" → en pille der falder i glasset.
+  - "talefod" → en kæmpefod der tramper på et dialogvalg.
+  - "gavebod" → en gave med "+1 MIC".
+  - "én mod én" og "fuck dig op" → ROUND 1, FIGHT, combo, uppercut og K.O.
+  - "sut" → en sut.
+  - "trip" → en regnbuepille med bølge og hue-rotate på hele billedet.
+  - "diss" → bogstaver der preller af et skjold og skylles ud.
+  - "1v1" → en VS-skærm med fotoet som pixel-portræt.
+  - "suck'r this" → en slikkepind og "SUCKER!".
+  - "opdaterings rapper" → en statuslinje til 99 % og Dropbox-logo.
+  - "charten" → en hitliste, hvor han klatrer til nr. 1.
+  - "label shit" → en kontrakt der rives over.
+  - "blitz" → telefoner der blitzer hvidt.
+  - "gamet fungerer" → zoom ud til arkadeskabet.
+  - "memorise" → gem spil på et hukommelseskort.
+  - "kapaciteten er bollet" → INVENTAR fuldt, og vinduet revner.
+  - "øjnene … registrerer" → store pixeløjne og FEJL.
+  - "fucked" → sprite-korruption og GAME OVER.
+- **Pixel-portræt af et foto:** beskær hoved og skuldre, skalér ned i to trin til 50×60 med `imageSmoothingQuality='high'`, og kvantisér til 17 farver med ordnet 4×4-dither. Lys, grå baggrund i toppen og kanterne bliver lys lavendel.
+- **Loop:** mosaikken pixelerer GAME OVER op i 0,18 s og derefter ned i startbilledet i de sidste 0,18 s, så sidste billede glider over i første. Alt efter `LOOPM` renderes med `te = t − TOTAL`, så tekst, HUD, point og kamera er i starttilstanden. Mosaikken ligger på hele det færdige billede før CRT'en, så også teksten pixeleres. HUD'en skal også tegnes for `te < 0`, ellers dukker den op i ét hop i første billede.
+- **Faldgruber:** "én" normaliseres til "n" af `norm()` (é fjernes), så slå ordet op som `'n'`. Panorering skal starte senest 0,2 s før linjen, ellers glider sidste linjes pointe (fx "skadet") ud af billedet.
