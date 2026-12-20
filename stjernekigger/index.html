@@ -1,0 +1,107 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- UKENDT KUNSTNER – STJERNEKIGGER (56,1 s = 72 slag à 77 BPM, 9:16). Stil: STJERNEBILLEDE – et gammelt stjerneatlas om natten.
+     Vi ligger på ryggen i græsset og kigger op: dybblå himmel med Mælkevej og tusindvis af stjerner der drejer om en pol under billedet
+     (2,5D: græs og blade i forgrunden, felt-stjerner i baggrunden, stjernebillederne i midten). Hver linje bliver et stjernebillede:
+     stjernerne popper frem, forbindes med tynde linjer, og en guld-gravering (kobberstik) af den bogstavelige ting tegner sig over dem.
+     Overgange: himlen drejer (stjernespor), stjernerne morpher fra ét billede til det næste, zoom ind i en stjerne, stjerneskud der visker over.
+     Himlen drejer præcis én omgang på hele videoen, og til sidst toner billederne ud til den tomme himmel fra frame 0 (sømløst loop). Vandmærke RAPFRADK.
+     Kontrakt: #c, renderAt(t), TOTAL, window.ready, ?scale= -->
+<style>
+@font-face{font-family:CZ;src:url(fonts/cinzel-latin-700-normal.woff2)}
+@font-face{font-family:FE;src:url(fonts/im-fell-english-latin-400-italic.woff2)}
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
+html,body{margin:0;background:#000}canvas{width:540px;height:960px;display:block}
+</style></head><body><canvas id="c"></canvas>
+<script src="fin.js"></script>
+<script src="timing.js"></script>
+<script>
+const W=1080,H=1920,GRID=BEAT/2,BOFF=BEATS[0]%GRID;
+const SC=+(new URLSearchParams(location.search).get('scale')||1);
+const c=document.getElementById('c');c.width=W*SC;c.height=H*SC;const M=c.getContext('2d');let X=M,T=0;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lin=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const PI=Math.PI,TAU=PI*2,stp=t=>Math.floor(t*15+1e-4)/15;
+const norm=s=>s.toLowerCase().replace(/[^a-zæøå0-9]/g,'');
+const SCN=LINES.map((L,i)=>i===0?0:L.w[0][1]-.1);
+function wt(i,s,n=0){const L=LINES[i].w;let m=n;for(const w of L)if(norm(w[0])===s){if(m--<=0)return w[1]}m=n;for(const w of L)if(norm(w[0]).startsWith(s)){if(m--<=0)return w[1]}console.warn('mangler',i,s);return L[0][1]}
+let CAM={dx:0,dy:0};
+const mk=(w,h)=>FIN.mk(Math.round(w),Math.round(h));
+</script>
+<script src="astro.js"></script>
+<script src="scenes.js"></script>
+<script>
+// ---------- scener på lag ----------
+const LAY=[mk(W*SC,H*SC),mk(W*SC,H*SC)],LCX=LAY.map(l=>l.getContext('2d'));
+function reset(x){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.filter='none';x.globalCompositeOperation='source-over';x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;x.setLineDash([])}
+function layer(i,t,L){const x=LCX[L];reset(x);x.clearRect(0,0,W*SC,H*SC);const keep=X;X=x;x.setTransform(SC,0,0,SC,0,0);T=stp(t);const nx=i+1<SCENES.length?trStart(i+1):TOTAL,zs=1+.045*lin(t,Math.max(0,trStart(i)),nx+.6);x.save();x.translate(CX,CY);x.scale(zs,zs);SCENES[i].f(i,t);x.restore();X=keep;return LAY[L]}
+const TR={sweep:.8,morph:.6,zoom:.5,shoot:.62},TPRE={sweep:.4,morph:.15,zoom:.25,shoot:.3};
+function trStart(i){return i===0?-9:SCN[i]-(TPRE[SCENES[i].tin]||.1)}
+function sceneAt(t){let s=0;for(let i=1;i<SCN.length;i++)if(t>=trStart(i)-1e-6)s=i;return s}
+SCENES.forEach((s,i)=>{if(s.tin==='sweep')SWEEPS.push([trStart(i),trStart(i)+TR.sweep])});
+const PHI=SCENES.map((s,i)=>phi(i===0?0:trStart(i)+(s.tin==='sweep'?TR.sweep:0)+.001));
+function rotDraw(ctx,img,a,al){if(al<=.003)return;ctx.save();ctx.globalAlpha=al;ctx.translate(POLE[0]*SC,POLE[1]*SC);ctx.rotate(a);ctx.translate(-POLE[0]*SC,-POLE[1]*SC);ctx.drawImage(img,0,0);ctx.restore()}
+function scaleDraw(ctx,img,cx,cy,s,al){if(al<=.003)return;ctx.save();ctx.globalAlpha=al;ctx.translate(cx*SC,cy*SC);ctx.scale(s,s);ctx.translate(-cx*SC,-cy*SC);ctx.drawImage(img,0,0);ctx.restore()}
+function halfDraw(ctx,img,hx,hy,ang,ahead,al){ctx.save();ctx.globalAlpha=al;ctx.translate(hx*SC,hy*SC);ctx.rotate(ang);ctx.beginPath();if(ahead)ctx.rect(0,-4000*SC,5000*SC,8000*SC);else ctx.rect(-5000*SC,-4000*SC,5000*SC,8000*SC);ctx.clip();ctx.rotate(-ang);ctx.translate(-hx*SC,-hy*SC);ctx.drawImage(img,0,0);ctx.restore()}
+function meteor(ctx,hx,hy,nx,ny,u,F){const keep=X;X=ctx;ctx.save();ctx.setTransform(SC,0,0,SC,0,0);ctx.globalCompositeOperation='lighter';const L=1000,g=ctx.createLinearGradient(hx,hy,hx-nx*L,hy-ny*L);g.addColorStop(0,`rgba(255,250,235,${.95*F})`);g.addColorStop(.15,`rgba(255,215,160,${.5*F})`);g.addColorStop(1,'rgba(255,180,120,0)');
+ ctx.strokeStyle=g;ctx.lineCap='round';for(const[w,a]of[[34,.25],[14,.6],[5,1]]){ctx.globalAlpha=a;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(hx-nx*L,hy-ny*L);ctx.stroke()}ctx.globalAlpha=1;
+ star(hx,hy,16,F,1,true);for(let k=0;k<12;k++){const d=60+k*70,s=(hs(k+Math.floor(u*30))-.5)*60;star(hx-nx*d-ny*s,hy-ny*d+nx*s,2.5,F*(1-k/12),k%2?1:3)}ctx.restore();X=keep}
+function drawScenes(ctx,t,F){const i=sceneAt(t),k=t-trStart(i),tin=SCENES[i].tin;reset(ctx);let mid=false;
+ if(i>0&&tin==='sweep'&&k<TR.sweep){mid=true;const p=phi(t);rotDraw(ctx,layer(i-1,t,1),-(p-PHI[i-1]),F*(1-lin(k,.3,.75)));rotDraw(ctx,layer(i,t,0),-(p-PHI[i]),F*lin(k,0,.35))}
+ else if(i>0&&tin==='morph'&&k<TR.morph){mid=true;if(k<.25){ctx.globalAlpha=F*(1-k/.25);ctx.drawImage(layer(i-1,t,1),0,0)}ctx.globalAlpha=F;ctx.drawImage(layer(i,t,0),0,0)}
+ else if(i>0&&tin==='zoom'&&k<TR.zoom){mid=true;const[zx,zy]=SCENES[i-1].zc,[ix,iy]=SCENES[i].zi,u=k/TR.zoom;
+  if(u<.62){const e=eio(u/.62);scaleDraw(ctx,layer(i-1,t,1),zx,zy,1+5*e*e,F*(1-lin(u,.32,.62)))}
+  if(u>.3)scaleDraw(ctx,layer(i,t,0),ix,iy,lerp(.1,1,eo(lin(u,.3,1))),F*lin(u,.3,.55));
+  const fl=Math.sin(PI*cl(u/.75)),keep=X;X=ctx;ctx.save();ctx.setTransform(SC,0,0,SC,0,0);ctx.globalCompositeOperation='lighter';glint(lerp(zx,ix,eio(u)),lerp(zy,iy,eio(u)),1100*fl,fl*F,1);star(lerp(zx,ix,eio(u)),lerp(zy,iy,eio(u)),22*fl,fl*F,0,true);ctx.restore();X=keep}
+ else if(i>0&&tin==='shoot'&&k<TR.shoot){mid=true;const u=k/TR.shoot,e=eio(u),A=[1240,240],B=[-200,1760],hx=lerp(A[0],B[0],e),hy=lerp(A[1],B[1],e),dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy),ang=Math.atan2(dy,dx);
+  halfDraw(ctx,layer(i-1,t,1),hx,hy,ang,true,F);halfDraw(ctx,layer(i,t,0),hx,hy,ang,false,F);meteor(ctx,hx,hy,dx/l,dy/l,u,F)}
+ else{ctx.globalAlpha=F;ctx.drawImage(layer(i,t,0),0,0)}
+ reset(ctx);return{i,mid}}
+// ---------- tekst: klassiske versaler (Cinzel), nøgleord i guld der tænder som en stjerne ----------
+const SMALL=new Set(['jeg','har','på','at','se','for','min','men','hun','din','og','så','dig','med','ku','være','dit','ind','der','hvor','det','sig','mig','er','bar','du','var','i','nu','må','som','ikke','hva','hendes','ville','siger']);
+const EXIT=.22;
+function buildBlocks(){const out=[];LINES.forEach((L,li)=>{let cur=[];const chunks=[];L.w.forEach((w,k)=>{cur.push(w);if(w[2]&2||k===L.w.length-1){chunks.push(cur);cur=[]}});
+ chunks.forEach(ch=>{const items=ch.map(([w,t,f])=>{const key=!!(f&1),acc=!!(f&4),small=!key&&SMALL.has(norm(w));return{w:w.toUpperCase(),t,key,acc,small}});out.push({li,items})})});
+ out.forEach(b=>{b.t0=b.items[0].t-.04});out.forEach((b,i)=>{const nx=out[i+1];b.t1=nx&&nx.li===b.li?nx.t0-.02:nx?nx.t0-.06:OUTRO-.1});
+ const ctx=M;out.forEach(b=>{const n=b.items.length;let big=b.items.findIndex(it=>it.acc);
+  const lay=f=>{const base=(n<=2?128:n<=3?116:n<=5?98:86)*f;b.items.forEach((it,k)=>{it.s=k===big?Math.min(176,base*1.42):it.small?base*.74:it.key?base*1.1:base;ctx.font=`${it.s}px CZ`;ctx.letterSpacing='0px';it.wd=ctx.measureText(it.w).width});
+   const rows=[];let row=null;b.items.forEach((it,k)=>{const g=it.s*.28;if(k===big&&n>3||!row||row.w+it.wd+g>960){row={items:[],w:-g};rows.push(row)}row.items.push(it);row.w+=it.wd+g});
+   rows.forEach(r=>{if(r.w>960){const q=960/r.w;r.items.forEach(it=>{it.s*=q;it.wd*=q});r.w=960}});let y=210;rows.forEach(r=>{const h=Math.max(...r.items.map(it=>it.s));y+=h*.82;r.y=y;y+=h*.2});return{rows,h:y}};
+  let L=lay(1);if(L.h>650)L=lay(Math.max(.6,(650-210)/(L.h-210)));b.rows=L.rows;b.rows.forEach(r=>{let w=0;r.items.forEach((it,k)=>{w+=it.wd+(k<r.items.length-1?it.s*.28:0)});r.w=w})});return out}
+function paintWord(it,x,y,ex,F){const age=T-it.t+.04;if(age<0)return;const e=eo(cl(age/.24));let a=e*F*(it.small?.86:1),yy=y,blur=(1-e)*9;if(ex>0){a*=1-eo(ex);yy-=34*ex;blur+=ex*9}if(a<=.003)return;
+ X.save();if(blur>.4)X.filter=`blur(${(blur*SC).toFixed(1)}px)`;X.globalAlpha=a;X.font=`${it.s}px CZ`;const w=it.wd,cx=x+w/2,cy=yy-it.s*.36;let sc=1+.08*(1-e);if(it.key)sc*=[1.16,1.07,1.02][Math.floor(age*15)]??1;
+ X.translate(cx,cy);X.scale(sc,sc);X.translate(-cx,-cy);X.shadowColor='rgba(0,2,14,.9)';X.shadowBlur=18*SC;X.shadowOffsetY=4*SC;
+ if(it.key){const g=X.createLinearGradient(x,yy-it.s,x+w,yy),sh=((T*.45+it.t*.13)%1.8)-.4;g.addColorStop(0,'#c99a4a');g.addColorStop(cl(sh-.18),GOLD);g.addColorStop(cl(sh),'#fff6d6');g.addColorStop(cl(sh+.18),GOLD);g.addColorStop(1,'#c99a4a');X.fillStyle=g}else X.fillStyle=CREAM;
+ X.fillText(it.w,x,yy);if(it.key){X.shadowColor='rgba(246,200,110,.7)';X.shadowBlur=30*SC;X.shadowOffsetY=0;X.globalAlpha=a*.45;X.fillText(it.w,x,yy)}X.restore();
+ if(ex===0&&age<.34){const q=age/.34;X.save();X.globalCompositeOperation='lighter';glint(x+w*(it.key?.88:.5),yy-it.s*.74,(it.key?170:90)*Math.sin(PI*q),F*(1-q*.4),it.key?3:0);X.restore()}}
+let BLOCKS=null;
+function drawText(F){for(const b of BLOCKS){if(T<b.t0||T>=b.t1+EXIT)continue;const ex=T>=b.t1?(T-b.t1)/EXIT:0;for(const r of b.rows){let x=(W-r.w)/2;r.items.forEach(it=>{paintWord(it,x,r.y,ex,F);x+=it.wd+it.s*.28})}}}
+// ---------- outro: titel + LIKE / FØLG / SKRIV med ikoner som stjernebilleder ----------
+const ICON={heart:{p:sampleAlong(heartPts(0,0,118),9).slice(0,8).map(q=>[q[0],q[1],.8]),e:[...Array(8)].map((_,k)=>[k,(k+1)%8])},plus:{p:[[0,0,1.1],[0,-50,.8],[50,0,.8],[0,50,.8],[-50,0,.8]],e:[[0,1],[0,2],[0,3],[0,4]]},
+ bubble:{p:[[-56,-40,.8],[56,-40,.8],[56,26,.8],[0,26,.7],[-24,52,.9],[-24,26,.7],[-56,26,.8]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0]]}};
+function drawCTA(F){const u=T-OUTRO;
+ const ta=eo(cl((u-.05)/.4))*F;if(ta>0){X.save();X.globalAlpha=ta;X.textAlign='center';X.font='108px CZ';X.letterSpacing='8px';const g=X.createLinearGradient(140,240,940,340);g.addColorStop(0,'#c99a4a');g.addColorStop(.5,'#fff2cc');g.addColorStop(1,'#c99a4a');X.fillStyle=g;X.shadowColor='rgba(246,200,110,.5)';X.shadowBlur=26*SC;X.fillText('STJERNEKIGGER',544,340);X.restore();label('Ukendt Kunstner',540,420,ta,46)}
+ [['LIKE','hvis den ramte',.45,'heart',2],['FØLG','for mere',.7,'plus',3],['SKRIV','hvad du synes',.95,'bubble',0]].forEach(([a,b,t0,ic,col],k)=>{if(u<t0)return;const y=1120+k*160,v=u-t0;
+  X.save();X.translate(200,y-34);con(ICON[ic],{t0:OUTRO+t0,dt:.03,a:F,col,lc:col===2?'#ffb3aa':ICE});X.restore();
+  X.save();X.globalAlpha=F*eo(cl((v-.05)/.2));X.font='88px CZ';X.letterSpacing='4px';X.fillStyle=CREAM;X.shadowColor='rgba(0,2,14,.9)';X.shadowBlur=16*SC;X.fillText(a,300,y);const w=X.measureText(a).width;X.globalAlpha=F*eo(cl((v-.18)/.22));X.font='54px FE';X.letterSpacing='1px';X.fillStyle=GOLD2;X.fillText(b,300+w+26,y-6);X.restore()});
+ if(u>1.3){X.save();X.globalAlpha=F*eo(cl((u-1.3)/.35));X.textAlign='center';X.font='56px FE';X.fillStyle=CREAM;X.shadowColor='rgba(0,2,14,.9)';X.shadowBlur=16*SC;X.fillText('og ønsk det næste nummer',540,1640);X.restore()}}
+// ---------- kamera og finish ----------
+let SHK=[],KEYS=[];
+function camT(t){const b=FIN.bob(t-BOFF,GRID,KEYS,.5),sh=FIN.shake(t,SHK),ph=TAU*t/TOTAL;return{dx:b.dx+sh.dx+8*Math.sin(ph*3),dy:b.dy+sh.dy+6*Math.sin(ph*2+1),rot:(b.rot+sh.rot)*.6+.003*Math.sin(ph*2),s:1+(b.s-1)*.7}}
+const FRAME=mk(W*SC,H*SC),FX=FRAME.getContext('2d'),BW=Math.round(W*SC/6),BH=Math.round(H*SC/6),BL=mk(BW,BH),BX=BL.getContext('2d');
+const VIG=(()=>{const v=mk(W*SC,H*SC),x=v.getContext('2d'),g=x.createRadialGradient(W*SC/2,H*SC*.48,H*SC*.22,W*SC/2,H*SC*.5,H*SC*.72);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#3a4466');x.fillStyle=g;x.fillRect(0,0,W*SC,H*SC);return v})();
+const LR0=TOTAL-.72;
+function renderAt(t){reset(M);const cm=camT(t);CAM=cm;const F=1-eio(lin(t,LR0,TOTAL-.05));
+ reset(FX);drawSky(FX,t,skyLight(t),skyDim(t));const sc=drawScenes(FX,t,F);
+ M.fillStyle='#02051a';M.fillRect(0,0,W*SC,H*SC);M.save();M.translate((W/2+cm.dx)*SC,(H/2+cm.dy)*SC);M.rotate(cm.rot);M.scale(1.04*cm.s,1.04*cm.s);M.translate(-W/2*SC,-H/2*SC);M.drawImage(FRAME,0,0);M.restore();
+ // glød (bloom) af de lyse dele
+ reset(BX);BX.clearRect(0,0,BW,BH);BX.filter=`blur(${(2.2).toFixed(1)}px)`;BX.drawImage(c,0,0,BW,BH);BX.filter='none';BX.globalCompositeOperation='multiply';BX.drawImage(BL,0,0);BX.drawImage(BL,0,0);
+ M.save();M.globalCompositeOperation='screen';M.globalAlpha=.7;M.drawImage(BL,0,0,W*SC,H*SC);M.restore();
+ const S=SCENES[sc.i];if(S.fg&&!sc.mid){const keep=X;X=M;T=stp(t);M.save();M.setTransform(SC,0,0,SC,0,0);M.translate(cm.dx,cm.dy);M.globalAlpha=F;S.fg(sc.i,t);M.restore();X=keep}
+ drawFg(M,t,cm);
+ reset(M);const keep=X;X=M;M.setTransform(SC,0,0,SC,0,0);M.translate(cm.dx*.6,cm.dy*.6);T=stp(t);drawText(F);if(t>=OUTRO)drawCTA(F);X=keep;
+ // vandmærke (brugerens: RAPFRADK, lille og gennemsigtigt i midten, hele videoen)
+ reset(M);M.save();M.setTransform(SC,0,0,SC,0,0);M.globalAlpha=.24;M.font='40px Anton';M.letterSpacing='12px';M.textAlign='center';M.fillStyle='#ffffff';M.fillText('RAPFRADK',540,978);M.restore();
+ M.save();M.globalCompositeOperation='multiply';M.globalAlpha=.75;M.drawImage(VIG,0,0);M.restore();FIN.grain(M,t,W*SC,H*SC,.035,.14)}
+Promise.all(['100px CZ','40px FE','40px Anton'].map(f=>document.fonts.load(f))).then(()=>{initSprites();genSky();SKYBG=mkSkyBg();GRASS=mkGrass();LEAVES=mkLeaves();MOONC=mkMoon();
+ BLOCKS=buildBlocks();KEYS=BLOCKS.flatMap(b=>b.items.filter(i=>i.key).map(i=>i.t));SHK=SHAKES();renderAt(0);window.ready=true});
+</script></body></html>

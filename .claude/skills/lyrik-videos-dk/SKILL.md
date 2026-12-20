@@ -52,6 +52,7 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
 | **Overvågning** (politiets kameraer: grønlig CCTV, termisk helikopter, bodycam, skærmvæg med 9 feeds, røde sporingsrammer; gade-/gangster-rap) | – | dette skill: `her-eller-habez/` + opskrift §Y |
 | **Napoli-plakat** (gamle italienske rejse-/sports-/reklameplakater på en mur: flade serigrafi-farver, halvtone, papir og klister-rynker, 2,5D-lag, riv/kør langs muren/klistre over; bil-/luksus-/Italien-rap) | – | dette skill: `turbo-s/` + opskrift §Z |
 | **Asfalt-kridt** (farvet gadekridt på asfalt set oppefra: tegnes frem streg for streg, kogende kridt, rigtige ting med skygge, kameraet kører op ad gaden, svamp og regnvand som overgange; håb/kamp/livet-numre) | – | dette skill: `overleve/` + opskrift §Æ |
+| **Stjernebillede** (gammelt stjerneatlas om natten: stjernebilleder der popper frem og forbindes, guld-gravering af tingen, latinske atlas-navne, himlen drejer med stjernespor, morph/zoom/stjerneskud; kærligheds-/længsels-/natte-numre) | – | dette skill: `stjernekigger/` + opskrift §Ø |
 | **Y2K-web / YouTube 2012** | V4 | dette skill: s4 + stil-overgange (`stil-kit.html` page/xpDialog) |
 | **Projektor med rigtige fotos** | N10 | dette skill: s5 + `billeder-og-brands.md` |
 | Diskette/cover → sol/måne → by | V5, N07 | dette skill: s1 (3D pop-up-København) eller nat-streg-lyric-stil (streg-by) |
