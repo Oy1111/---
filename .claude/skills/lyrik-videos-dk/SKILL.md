@@ -54,6 +54,7 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
 | **Asfalt-kridt** (farvet gadekridt på asfalt set oppefra: tegnes frem streg for streg, kogende kridt, rigtige ting med skygge, kameraet kører op ad gaden, svamp og regnvand som overgange; håb/kamp/livet-numre) | – | dette skill: `overleve/` + opskrift §Æ |
 | **Stjernebillede** (gammelt stjerneatlas om natten: stjernebilleder der popper frem og forbindes, guld-gravering af tingen, latinske atlas-navne, himlen drejer med stjernespor, morph/zoom/stjerneskud; kærligheds-/længsels-/natte-numre) | – | dette skill: `stjernekigger/` + opskrift §Ø |
 | **Tegneserie** (pop-art tegneseriehæfte på avispapir: rasterprikker, tyk tusch der koger, forskudte farveplader, gule fortællebokse, lydord KRAK!/BANG!, ruder der glider/zoomer/sprænger/vendes som blade; gangster-/drømme-/fra-bunden-numre) | – | dette skill: `alt-eller-intet/` + opskrift §AA |
+| **Tatovering** (sort-grå tatoveringer på brun hud: kameraet kører hen over én krop, lilla stencil → maskine i sort handske trækker stregerne → skygge → rødme; levende tatoveringer; kroppen vender; køkkenrulle tørrer af til loopet; gangster-/gade-/fra-bunden-numre) | – | dette skill: `alt-eller-intet-tatovering/` + opskrift §AB |
 | **Y2K-web / YouTube 2012** | V4 | dette skill: s4 + stil-overgange (`stil-kit.html` page/xpDialog) |
 | **Projektor med rigtige fotos** | N10 | dette skill: s5 + `billeder-og-brands.md` |
 | Diskette/cover → sol/måne → by | V5, N07 | dette skill: s1 (3D pop-up-København) eller nat-streg-lyric-stil (streg-by) |
