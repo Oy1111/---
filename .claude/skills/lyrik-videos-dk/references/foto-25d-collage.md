@@ -51,6 +51,7 @@ R1 og R2 er Jamaika-videoen og profil-scrollen (se `aegte-3d-historie.md`). De n
 | CD-cover / indlægshæfte | Booklet der foldes ud, fotos på hver side, CD'en drejer (lidt 3D) | Album-promo, "gamle dage" |
 | Bilens instrumentbræt | Speedometer, bakspejl med foto, vejen udenfor (parallakse), lygter | Kørsel, fart, "på vej" |
 | Skuffe / skotøjsæske | Ting lægges i en æske set oppefra: sedler, nøgler, polaroids, kvitteringer | Hemmeligheder, penge |
+| **Motorhjelmen om natten** (brugt: Cizzo - 26) | Sort blank bilhjelm oppefra i regn, gadelys glider hen over lakken, tingene lander på hjelmen, kameraet whipper ned ad hjelmen. Slut: forlygte-blink fører tilbage til nummerpladen | Biler, penge, "på vej", nat |
 
 ## 3. Ord → rigtigt billede (reglen hver gang)
 
@@ -99,8 +100,15 @@ Lever med crf 25 (se SKILL.md §1.7), og slet `_frames` bagefter.
 | Dato | Sang | Sæt | Note |
 |---|---|---|---|
 | 2026-12-20 | Eksempel "Hele historien" (egen tekst) | Opslagstavle med rød snor | Nokia med dansk skærm, Lidl-logo, polaroids, rykker, egen 3D-maske, faldende sedler, tilbagetræk |
+| 2026-12-20 | Cizzo - 26 (56,8 s, 96 slag à 101 BPM) | Motorhjelmen om natten | Nummerplade "CIZZO 26", krom-nøgleord med lys-streg, nøgle, postkort, telefon (status/opkald), filmstrimmel, lighter der slukkes, TURBO S-emblem, FALSK-seddel, pakke med fragt-label, pose, pas + boardingkort, kalender 2026, spilleautomat 7→0, revisor-regnskab, X-polaroids, seddel-regn, forlygte-blink til loop. Kode: `videoer/cizzo-26/index.html` |
 
 ## 6. Faldgruber
+
+- **Når billed-API'erne er lukket (429 på både Commons og Openverse):** byg tingene realistisk i kode (nøgle, telefon, pakke, pas, kalender, dokumenter, sedler fra tex.js) og lad siden tage rigtige fotos automatisk fra `assets/`, hvis de findes (se `videoer/cizzo-26/index.html`: `FOTO`). Bed brugeren sende fotos (Google, musikvideo).
+- **YouTube-links** kan ikke hentes herfra. Bed brugeren sende musikvideoen som fil (fx skærmoptagelse), så klipper `udklip.py --video` rapperen ud.
+- **Tempo:** librosa kan gætte 4:3 forkert (136 i stedet for 101). Tjek mod linje-afstanden (en rap-linje ≈ én takt) og autokorrelationen i flere BPM-bånd.
+- **Ordtider:** sherpa-onnx whisper turbo (int8) giver ingen token-tidsstempler. Brug 1,6 s vinduer med 0,25 s skridt (`fine.py`) til linjestarter og takt-gitteret til at placere ordene.
+- **Krom/lys-streg på tekst:** tegn ordet på sit eget lærred, før `source-atop` bruges. Ellers rammer lys-stregen hele billedet (hvide firkanter).
 
 - **Alt for mørkt:** en lampe uden for billedet gør alt til omgivelseslys. Læg spot-centeret i skærmkoordinater (`x .36, y .42, r 1.05, amb ~rgb(74,68,72)`).
 - **Teksten dækker tingen:** brug `TOP` (≈250 px), så tingen sidder under midten.
