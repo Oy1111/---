@@ -1,0 +1,138 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- MOWGLI – CPH PLATFORM FREESTYLE (56,47 s = 96 slag à 102 BPM = 24 takter, 9:16). Stil: RØNTGEN.
+     Hele videoen er levende røntgenbilleder (gennemlysning): knogler, metal og glas lyser op på mørk blå film, blødt væv er en svag tåge.
+     Hver linje er sin egen røntgen-scene (kranie, kirurgbakke, briks, vækkeur, krone, reagensglas, drink med pille, mikrofoner, boksehandsker,
+     sut, toilet, armlægning, telefon og Dropbox-kasse, hitliste, scene med blitz, controller, hukommelseskort …). En radiolog tegner noter
+     med rød tusch, og "spildt blod" er det eneste røde i billedet. Skift: scanner-linje, film-skift på lyskassen, blitz og signal-glitch.
+     Rapperens eget foto sidder på et patientkort. Sidste scene (kraniet forfra) glitcher tilbage til første frame (sømløst loop). Vandmærke RAPFRADK.
+     Kontrakt: #c, renderAt(t), TOTAL, window.ready, ?scale= -->
+<style>
+@font-face{font-family:BC;src:url(fonts/barlow-condensed-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:BC6;src:url(fonts/barlow-condensed-latin-600-normal.woff2)}
+@font-face{font-family:PM;src:url(fonts/permanent-marker-latin-400-normal.woff2)}
+@font-face{font-family:MONO;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2)}
+@font-face{font-family:MONO6;src:url(fonts/ibm-plex-mono-latin-600-normal.woff2)}
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
+html,body{margin:0;background:#000}canvas{width:540px;height:960px;display:block}
+</style></head><body><canvas id="c"></canvas>
+<script src="fin.js"></script>
+<script src="timing.js"></script>
+<script>
+const W=1080,H=1920;
+const SC=+(new URLSearchParams(location.search).get('scale')||1);
+const c=document.getElementById('c');c.width=W*SC;c.height=H*SC;const M=c.getContext('2d');
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lin=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,bk=x=>{const s=1.9;return 1+(s+1)*Math.pow(x-1,3)+s*Math.pow(x-1,2)},
+ el=x=>x<=0?0:x>=1?1:Math.pow(2,-10*x)*Math.sin((x*10-.75)*TAU/3)+1;
+const PI=Math.PI,TAU=PI*2;
+const norm=s=>s.toLowerCase().replace(/[^a-zæøå0-9]/g,'');
+function wt(i,s,n=0){const L=LINES[i].w;let m=n;for(const w of L)if(norm(w[0])===s){if(m--<=0)return w[1]}m=n;for(const w of L)if(norm(w[0]).startsWith(s)){if(m--<=0)return w[1]}console.warn('mangler',i,s);return L[0][1]}
+const LS=i=>i>=LINES.length?TOTAL:LINES[i].w[0][1];
+const mk=(w,h)=>FIN.mk(Math.round(w),Math.round(h));
+const LY=(k=1)=>{const c=mk(W*SC*k,H*SC*k);return[c,c.getContext('2d')]};
+function reset(x){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.filter='none';x.globalCompositeOperation='source-over';x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetX=0;x.shadowOffsetY=0;x.setLineDash([]);x.letterSpacing='0px';x.lineCap='round';x.lineJoin='round'}
+let IMG=null;
+</script>
+<script src="xr.js"></script>
+<script src="mark.js"></script>
+<script src="obj.js"></script>
+<script src="scenes.js"></script>
+<script>
+const[XRc,XRx]=LY(),[XOc,XOx]=LY(),[SAc,SAx]=LY(),[SBc,SBx]=LY(),[BLc,BLx]=LY(.5),[TXc,TXx]=LY();
+XRo.c=XOc;XRo.x=XOx;XRo.dst=XRx;
+let VIG=null,BG=null;
+// ---------- kamera: let bob på slaget + rystelser ----------
+function bobT(t){const ph=((t/BEAT)%1+1)%1,e=Math.exp(-ph*7);return{dy:-5*e+Math.sin(t*TAU/(BEAT*8))*3,dx:Math.sin(t*TAU/(BEAT*16))*3,s:1+.006*e}}
+let SHK=[];function shakeT(t){return FIN.shake(t,SHK)}
+// scene i's kameramatrix
+function camM(i,t,lt){const sc=SCN[i],cm=sc.c?sc.c(lt,t):{};const b=bobT(t),sh=shakeT(t);const x=cm.x??540,y=cm.y??960,z=(cm.z??1)*b.s,r=(cm.r||0)+sh.rot;
+ return new DOMMatrix().scale(SC).translate(540+sh.dx+b.dx,960+sh.dy+b.dy).rotate(r*180/PI).scale(z).translate(-x,-y)}
+// ---------- én scene → fuld billed-canvas ----------
+function renderScene(g,i,t){const sc=SCN[i],lt=t-sc.t0;reset(XRx);XRx.fillStyle='#000';XRx.fillRect(0,0,W*SC,H*SC);
+ XRo.m=camM(i,t,lt);if(sc.x)sc.x(lt,t);
+ reset(g);g.drawImage(BG,0,0);g.globalCompositeOperation='lighter';g.drawImage(XRc,0,0);
+ // halation/bloom fra lyskassen
+ reset(BLx);BLx.clearRect(0,0,BLc.width,BLc.height);BLx.filter=`blur(${9*SC}px)`;BLx.drawImage(XRc,0,0,BLc.width,BLc.height);reset(BLx);
+ g.globalCompositeOperation='screen';g.globalAlpha=.62;g.drawImage(BLc,0,0,W*SC,H*SC);reset(g);
+ if(sc.a){g.setTransform(XRo.m);sc.a(g,lt,t);reset(g)}}
+// ---------- overgange ----------
+// type: 'scan' (scannerlinje ned), 'scanU' (op), 'slide' (filmen skiftes på lyskassen), 'flash' (blitz), 'glitch', 'cut' (scenen styrer selv)
+function compose(t){let i=0;while(i<SCN.length-1&&t>=SCN[i+1].t0)i++;
+ // loop-hale: sidste scene glitcher tilbage til scene 0 i dens start-tilstand
+ if(t>=LOOPG){renderScene(SAx,SCN.length-1,t);const sv=SCN[0].t0;SCN[0].t0=TOTAL;renderScene(SBx,0,t);SCN[0].t0=sv;const u=lin(t,LOOPG,TOTAL);glitchMix(M,SAc,SBc,u,t,1-u);return}
+ const nx=SCN[i+1],cur=SCN[i];
+ // overgang ind i scene i (fra i-1) – vindue [t0-pre, t0+post]
+ if(i>0){const tr=cur.tr||'scan',pre=cur.pre??.16,post=cur.post??.1;if(t<cur.t0+post&&tr!=='cut'){const u=lin(t,cur.t0-pre,cur.t0+post);renderScene(SAx,i-1,t);renderScene(SBx,i,t);mixT(tr,u,t);return}}
+ if(nx&&nx.tr!=='cut'&&t>=nx.t0-(nx.pre??.16)){const u=lin(t,nx.t0-(nx.pre??.16),nx.t0+(nx.post??.1));renderScene(SAx,i,t);renderScene(SBx,i+1,t);mixT(nx.tr||'scan',u,t);return}
+ renderScene(M,i,t)}
+function mixT(tr,u,t){reset(M);
+ if(tr==='scan'||tr==='scanU'){const e=eio(u),down=tr==='scan',y=(down?lerp(-60,H+60,e):lerp(H+60,-60,e))*SC;
+  M.drawImage(SAc,0,0);M.save();M.beginPath();down?M.rect(0,0,W*SC,y):M.rect(0,y,W*SC,H*SC-y);M.clip();M.drawImage(SBc,0,0);M.restore();
+  // scannerlinjen: lys bjælke + glød + fine støjlinjer
+  const gd=M.createLinearGradient(0,y-90*SC,0,y+90*SC);gd.addColorStop(0,'rgba(140,220,255,0)');gd.addColorStop(.5,'rgba(190,240,255,.55)');gd.addColorStop(1,'rgba(140,220,255,0)');
+  M.globalCompositeOperation='screen';M.fillStyle=gd;M.fillRect(0,y-90*SC,W*SC,180*SC);M.fillStyle='rgba(235,250,255,.95)';M.fillRect(0,y-3*SC,W*SC,6*SC);reset(M);return}
+ if(tr==='slide'){const e=eio(u),gap=70*SC,dx=-e*(W*SC+gap);M.fillStyle='#dfeaf0';M.fillRect(0,0,W*SC,H*SC);
+  const v=Math.sin(u*PI);for(let k=0;k<5;k++){const f=(k/4-.5)*v*70*SC;M.globalAlpha=k?.25:1;M.drawImage(SAc,dx+f,0);M.drawImage(SBc,dx+W*SC+gap+f,0)}reset(M);
+  M.globalCompositeOperation='screen';M.globalAlpha=.25*v;M.fillStyle='#bfe6ff';M.fillRect(0,0,W*SC,H*SC);reset(M);return}
+ if(tr==='flash'){const w=u<.5?eo(u*2):1-eio((u-.5)*2);M.drawImage(u<.5?SAc:SBc,0,0);M.globalCompositeOperation='screen';M.globalAlpha=w;M.fillStyle='#f4fbff';M.fillRect(0,0,W*SC,H*SC);reset(M);return}
+ if(tr==='glitch'){glitchMix(M,SAc,SBc,u,t,Math.sin(u*PI));return}
+ if(tr==='fade'){M.drawImage(SAc,0,0);M.globalAlpha=eio(u);M.drawImage(SBc,0,0);reset(M);return}}
+// signal-glitch: vandrette skiver forskydes, RGB-forskydning, støj
+function glitchMix(g,A,B,u,t,amp){reset(g);const f=Math.floor(t*30),r=FIN.R(f*131+7);g.drawImage(u<.5?A:B,0,0);
+ if(amp<.02)return;const n=14;for(let k=0;k<n;k++){const y=r()*H*SC,h=(8+r()*90)*SC*amp,dx=(r()-.5)*160*SC*amp;g.drawImage(r()<u?B:A,0,y,W*SC,h,dx,y,W*SC,h)}
+ g.globalCompositeOperation='screen';g.globalAlpha=.5*amp;g.drawImage(u<.5?A:B,12*SC*amp,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';
+ for(let k=0;k<5;k++){g.fillStyle=`rgba(210,240,255,${.25*amp*r()})`;g.fillRect(0,r()*H*SC,W*SC,(1+r()*3)*SC)}reset(g)}
+// ---------- tekst ----------
+let CAPS=[];
+function buildCaps(){reset(TXx);return LINES.map((L,li)=>{const rows=[[]];L.w.forEach((w,wi)=>{rows[rows.length-1].push({w:w[0].toUpperCase(),t:w[1],f:w[2]});if(w[2]&2&&wi<L.w.length-1)rows.push([])});
+ const out=rows.map(r=>{let s=94;TXx.font=`800 ${s}px BC`;TXx.letterSpacing='1px';const gap=s*.3;let wd=r.reduce((a,o)=>a+TXx.measureText(o.w).width,0)+gap*(r.length-1);if(wd>980){s=s*980/wd}
+  TXx.font=`800 ${s}px BC`;const g=s*.3;r.forEach(o=>o.wd=TXx.measureText(o.w).width);wd=r.reduce((a,o)=>a+o.wd,0)+g*(r.length-1);return{ws:r,s,g,wd}});return{rows:out,t0:L.w[0][1],li}})}
+function drawCaps(g,t){let i=-1;for(let k=0;k<LINES.length;k++)if(t>=LS(k)-.12)i=k;if(i<0)return;const C=CAPS[i];const tEnd=i<LINES.length-1?LS(i+1)-.12:LOOPG+.05;
+ const out=lin(t,tEnd-.1,tEnd),inn=lin(t,C.t0-.12,C.t0+.02);if(out>=1)return;
+ g.save();let y=232;const yo=-28*eio(out);g.globalAlpha=1-out;
+ C.rows.forEach(R=>{let x=540-R.wd/2;const base=y+R.s*.82+yo;R.ws.forEach(o=>{const on=t>=o.t-.02,k=lin(t,o.t-.02,o.t+.1),red=o.f&4,key=o.f&1;
+   g.save();g.font=`800 ${R.s}px BC`;g.letterSpacing='1px';g.textBaseline='alphabetic';const cx=x+o.wd/2;g.translate(cx,base-R.s*.35);
+   const sl=key&&on?1+.14*(1-eo(lin(t,o.t-.02,o.t+.14))):1;g.scale(sl,sl);g.globalAlpha=(1-out)*(on?1:.2)*lerp(.6,1,inn);
+   if(on){g.shadowColor=red?'rgba(255,40,40,.7)':'rgba(150,220,255,.55)';g.shadowBlur=18}
+   g.fillStyle=red&&on?'#ff3b3b':'#f2f8fb';g.fillText(o.w,-o.wd/2,R.s*.35);g.restore();
+   if(red&&on){const p=lin(t,o.t+.02,o.t+.3);mkStroke(g,mkEll(cx,base-R.s*.37,o.wd/2+12,R.s*.5,o.t*97,1.12,-.03),p,5)}
+   x+=o.wd+R.g});y+=R.s*1.04});g.restore()}
+// ---------- røntgen-overlay (DICOM-tekst, bly-markør, lineal) ----------
+function drawHud(g,t){let i=0;for(let k=0;k<LINES.length;k++)if(t>=LS(k)-.12)i=k;if(t>=LOOPG)i=0;
+ g.save();g.fillStyle='rgba(225,240,248,.62)';g.font='24px MONO';g.textAlign='left';g.fillText('CPH PLATFORM · RØNTGEN',44,74);g.fillText('PT: MOWGLI  · FREESTYLE',44,106);
+ g.textAlign='right';g.fillText(`SE 1 · IM ${String(i+1).padStart(2,'0')}/${LINES.length}`,1036,74);g.fillText('kV 102 · mAs 24',1036,106);
+ // bly-markør "R"
+ g.textAlign='center';g.strokeStyle='rgba(235,245,250,.7)';g.lineWidth=3;g.strokeRect(52,1752,62,70);g.font='52px MONO6';g.fillStyle='rgba(240,248,252,.8)';g.fillText('R',83,1806);
+ // lineal i højre kant
+ g.strokeStyle='rgba(220,236,246,.45)';g.lineWidth=2;g.beginPath();for(let k=0;k<=40;k++){const y=760+k*22,l=k%5?12:26;g.moveTo(1050,y);g.lineTo(1050-l,y)}g.moveTo(1050,760);g.lineTo(1050,1640);g.stroke();
+ g.font='18px MONO';g.fillStyle='rgba(220,236,246,.5)';g.textAlign='right';for(let k=0;k<=8;k++)g.fillText(String(k),1016,766+k*110);g.restore()}
+// ---------- outro: hospitals-etiketter ----------
+function drawCTA(g,t){const u0=OUTRO,gone=lin(t,LOOPG-.3,LOOPG-.05);if(t<u0||gone>=1)return;
+ const rows=[['LIKE','hvis den ramte',0],['FØLG','for mere',1],['SKRIV','hvad du synes',2]];
+ rows.forEach(([a,b,k],j)=>{const ts=u0+j*.25,p=lin(t,ts,ts+.22);if(p<=0)return;const y=1330+j*150,rot=[-.025,.018,-.012][j],dy=gone*(500+j*120);
+  g.save();g.translate(540,y+dy);g.rotate(rot+gone*(j-1)*.3);const s=1+.18*(1-eo(p));g.scale(s,s);g.globalAlpha=cl(p*3);
+  g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=24;g.shadowOffsetY=8;g.fillStyle='#eef1ea';g.beginPath();g.roundRect(-330,-62,660,124,12);g.fill();g.shadowColor='transparent';
+  g.fillStyle='rgba(210,40,48,.92)';g.fillRect(-330,-62,16,124);g.fillStyle='rgba(30,40,48,.35)';g.font='18px MONO';g.textAlign='right';g.fillText(`ETIKET ${j+1}/3`,312,-36);
+  g.textAlign='left';g.fillStyle='#141a1f';g.font='800 70px BC';g.fillText(a,-150,22);const aw=g.measureText(a).width;g.fillStyle='#4a565e';g.font='40px BC6';g.fillText(b,-150+aw+22,20);
+  icon(g,-232,0,k,lin(t,ts+.08,ts+.4));g.restore()});
+ const p=lin(t,u0+.85,u0+1.5);if(p>0){g.save();g.globalAlpha=1-gone;mkText(g,'og ønsk det næste nummer',540,1782+gone*200,44,p,-.03);g.restore()}}
+function icon(g,x,y,k,p){const pts=k===0?mkHeart(x,y,40,11):k===1?mkEll(x,y,40,40,23,1.05,0):mkBubble(x,y,46,13);mkStroke(g,pts,p,8);
+ if(k===1&&p>.6){mkStroke(g,[[x-20,y],[x+20,y]],lin(p,.6,.8),8);mkStroke(g,[[x,y-20],[x,y+20]],lin(p,.8,1),8)}}
+// "trip": røntgenbilledet farves i regnbue (falsk-farve) – lægges på hele billedet, så det også farver overgangen til næste linje
+function tripFx(g,t){const tt=TRIP;const p=lin(t,tt-.04,tt+.18)*(1-lin(t,tt+.5,tt+.8));if(p<=0)return;reset(g);g.globalCompositeOperation='color';g.globalAlpha=.9*p;
+ const cg=g.createConicGradient(t*3,540*SC,1100*SC);['#ff3060','#ffb020','#30ff90','#20c0ff','#b040ff','#ff3060'].forEach((c,i)=>cg.addColorStop(i/5,c));g.fillStyle=cg;g.fillRect(0,0,W*SC,H*SC);
+ g.globalCompositeOperation='screen';g.globalAlpha=.18*p;g.fillRect(0,0,W*SC,H*SC);reset(g)}
+let TRIP=0;
+// ---------- render ----------
+let LOOPG=TOTAL-.3;
+function renderAt(t){reset(M);compose(t);tripFx(M,t);
+ M.setTransform(SC,0,0,SC,0,0);const sh=shakeT(t);M.translate(sh.dx*.4,sh.dy*.4);drawHud(M,t);drawCaps(M,t);drawCTA(M,t);reset(M);
+ M.globalCompositeOperation='multiply';M.globalAlpha=.75;M.drawImage(VIG,0,0);reset(M);
+ // vandmærke (brugerens: RAPFRADK, lille og gennemsigtigt i midten, hele videoen)
+ M.save();M.setTransform(SC,0,0,SC,0,0);M.globalAlpha=.24;M.font='40px Anton';M.letterSpacing='12px';M.textAlign='center';M.fillStyle='#ffffff';M.shadowColor='rgba(0,0,0,.55)';M.shadowBlur=5*SC;M.fillText('RAPFRADK',540,978);M.restore();
+ reset(M);FIN.grain(M,t,W*SC,H*SC,.045,.13)}
+const im=new Image();im.src='assets/mowgli.jpg';
+Promise.all(['800 100px BC','100px BC6','100px PM','24px MONO','24px MONO6','40px Anton'].map(f=>document.fonts.load(f)).concat([im.decode()])).then(()=>{IMG=im;
+ VIG=FIN.vig(W*SC,H*SC);BG=mk(W*SC,H*SC);{const x=BG.getContext('2d'),g=x.createRadialGradient(540*SC,1050*SC,0,540*SC,1050*SC,1250*SC);g.addColorStop(0,'#0d1824');g.addColorStop(.55,'#08111a');g.addColorStop(1,'#03070b');x.fillStyle=g;x.fillRect(0,0,W*SC,H*SC)}
+ buildScenes();TRIP=wt(14,'trip');CAPS=buildCaps();renderAt(0);window.ready=true});
+</script></body></html>
