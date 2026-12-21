@@ -112,15 +112,18 @@ function flip(t,t0,t1,P,fn){if(t<t0)return;const n=Math.floor((t1-t0)/P);const k
 const BLOOM=[];
 function bloom(t){for(const [t0,bx,by] of BLOOM){const u=t-t0;if(u<0||u>1.1)continue;const R=380+1500*eo(u/.32),a=u<.16?u/.16*.86:.86*(1-eo((u-.16)/.8));M.setTransform(SC,0,0,SC,0,0);for(let k=0;k<3;k++){const cx=bx+(k-1)*160,cy=by-k*90,g=M.createRadialGradient(cx,cy,0,cx,cy,R*(1-k*.12));g.addColorStop(0,`rgba(200,212,224,${a})`);g.addColorStop(.7,`rgba(196,208,220,${a*.85})`);g.addColorStop(1,'rgba(196,208,220,0)');M.fillStyle=g;M.fillRect(0,0,W,H)}reset(M)}}
 // ---------- tekst: skrevet i duggen (skærm-koordinater) ----------
+// censurerede ord (fx l*tto): stjernen tegnes som tre finger-streger, så den ikke flyder sammen med bogstaverne
+function wW(x,s,sz){if(!s.includes('*'))return x.measureText(s).width;const [a,b]=s.split('*');return x.measureText(a).width+sz*.44+x.measureText(b).width}
+function wDraw(x,s,X,Y,sz){if(!s.includes('*')){x.strokeText(s,X,Y);x.fillText(s,X,Y);return}const [a,b]=s.split('*');x.strokeText(a,X,Y);x.fillText(a,X,Y);const w0=x.measureText(a).width,cx=X+w0+sz*.22,cy=Y-sz*.34,r=sz*.17;x.save();x.lineWidth=sz*.085;x.lineCap='round';x.beginPath();for(const an of [PI/2,PI/6,-PI/6]){x.moveTo(cx-Math.cos(an)*r,cy-Math.sin(an)*r);x.lineTo(cx+Math.cos(an)*r,cy+Math.sin(an)*r)}x.stroke();x.restore();x.strokeText(b,X+w0+sz*.44,Y);x.fillText(b,X+w0+sz*.44,Y)}
 let LAY=[];const LEND=[];
 function buildLay(){const x=KX;LAY=LINES.map((L,li)=>{const rows=[[]];L.w.forEach(w=>{rows[rows.length-1].push(w);if(w[2]&2)rows.push([])});const rr=rows.filter(r=>r.length);const out=[];const n=rr.length;
-  rr.forEach((row,ri)=>{let base=n>=4?94:108;const sz=w=>w[2]&1?base*1.2:base;x.font=`${base}px FH`;const sp=x.measureText(' ').width*.9;let tot=0;row.forEach((w,i)=>{x.font=`${sz(w)}px FH`;tot+=x.measureText(w[0]).width+(i?sp:0)});const f=Math.min(1,960/tot);
-   let xx=540-tot*f/2;const y=(n>=4?300:330)+ri*(n>=4?112:132);row.forEach((w,i)=>{const s=sz(w)*f;x.font=`${s}px FH`;const wd=x.measureText(w[0]).width;out.push({s:w[0],t:w[1],f:w[2],x:xx,y,sz:s,wd});xx+=wd+sp*f})});
+  rr.forEach((row,ri)=>{let base=n>=4?94:108;const sz=w=>w[2]&1?base*1.2:base;x.font=`${base}px FH`;const sp=x.measureText(' ').width*.9;let tot=0;row.forEach((w,i)=>{x.font=`${sz(w)}px FH`;tot+=wW(x,w[0],sz(w))+(i?sp:0)});const f=Math.min(1,960/tot);
+   let xx=540-tot*f/2;const y=(n>=4?300:330)+ri*(n>=4?112:132);row.forEach((w,i)=>{const s=sz(w)*f;x.font=`${s}px FH`;const wd=wW(x,w[0],s);out.push({s:w[0],t:w[1],f:w[2],x:xx,y,sz:s,wd});xx+=wd+sp*f})});
   out.forEach((w,i)=>{const nx=out[i+1];w.d=cl((nx?nx.t:w.t+.3)-w.t,.12,.3)});return out});
  LINES.forEach((L,i)=>LEND.push(i+1<LINES.length?LINES[i+1].w[0][1]-.06:53.72))}
 function lineAlpha(t,i){const t0=LINES[i].w[0][1];if(t<t0-.02)return 0;return 1-eo(lin(t,LEND[i],LEND[i]+.24))}
 function drawLyrics(t){K.setTransform(SC,0,0,SC,0,0);K.textAlign='left';K.textBaseline='alphabetic';
- LAY.forEach((ws,li)=>{const a=lineAlpha(t,li);if(a<=0)return;ws.forEach((w,wi)=>{if(t<w.t)return;const u=lin(t,w.t,w.t+w.d);K.save();K.beginPath();K.rect(w.x-12,w.y-w.sz*1.15,(w.wd+24)*u,w.sz*1.75);K.clip();K.font=`${w.sz}px FH`;K.globalAlpha=a;K.lineWidth=w.sz*.1;K.strokeText(w.s,w.x,w.y);K.fillText(w.s,w.x,w.y);K.restore();
+ LAY.forEach((ws,li)=>{const a=lineAlpha(t,li);if(a<=0)return;ws.forEach((w,wi)=>{if(t<w.t)return;const u=lin(t,w.t,w.t+w.d);K.save();K.beginPath();K.rect(w.x-12,w.y-w.sz*1.15,(w.wd+24)*u,w.sz*1.75);K.clip();K.font=`${w.sz}px FH`;K.globalAlpha=a;K.lineWidth=w.sz*.1;wDraw(K,w.s,w.x,w.y,w.sz);K.restore();
   const id=li*31+wi;if(hr(id)<.4){const td=w.t+w.d+.25+hr(id+1)*.6;if(t>td)drip(t,td,w.x+w.wd*(.15+.7*hr(id+2)),w.y+w.sz*.12,25+hr(id+3)*110,a)}
   if(w.f&4)REDS.push([w.x+w.wd/2,w.y-w.sz*.28,w.wd*.5+70,a*.95*eo(lin(t,w.t,w.t+.2)),w.sz*.75])})})}
 // ---------- outro: LIKE / FØLG / SKRIV skrevet i duggen ----------
