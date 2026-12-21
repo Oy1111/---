@@ -1,7 +1,8 @@
+import os
 # CTC forced alignment af kendt tekst (omnilingual-asr 1B CTC, sherpa-onnx-eksport) -> ordtider
 # brug: python3 ctc_align.py lyd.wav lydoffset chunks.json ud.json
 import sys, json, re, numpy as np, onnxruntime as ort, soundfile as sf, librosa
-M='/tmp/claude-0/s/123556048734/scratchpad/models/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12/'
+M=os.environ.get('MODELS','models')+'/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12/'
 tok={};[tok.__setitem__(l.rstrip('\n').rsplit(' ',1)[0] if not l.startswith('  ') else ' ',int(l.rstrip('\n').rsplit(' ',1)[1])) for l in open(M+'tokens.txt',encoding='utf8')]
 sess=ort.InferenceSession(M+'model.int8.onnx',providers=['CPUExecutionProvider'])
 wav,off,chunks,outp=sys.argv[1],float(sys.argv[2]),json.load(open(sys.argv[3])),sys.argv[4]

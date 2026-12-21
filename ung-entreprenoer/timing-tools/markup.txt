@@ -1,0 +1,32 @@
+# Gilli – Ung Entreprenør. Én linje pr. ctc-linje 4..33 (ctc_voc/ctc_mix).
+# * nøgleord (slam), ! rødt, | rækkeskift efter ordet, ^n = ordet bruger n ctc-ord (fx 100.000 = "hundrede tusind").
+Ung *entreprenør og jeg | sørger for, vi får !*mer'
+De !*panser laver rav | i mit *regnskab
+Så jeg laver *rav | i deres !*hoved
+Du laver *penge, | de laver *penge
+Dine *100.000^2 er ikk' !*noget
+*200.000^3 er ikk' !*noget
+*300.000^3 er ikk' !*noget
+De !*gaffataper | din *gadedrøm
+Til du' *efterladt | i dit !*rod
+For de *penge gør en | *klog mand !*dum
+Og en !*gøb gør en | dum mand *rig
+De har *drøm' om at *leve
+De vil *hyg' sig | i *år, la'
+Os håb' han kan | *undvære !*ni
+La' os håb' han kan | *undvære !*ni
+La' os håb' han | *undvære !*ni
+For det *sus for dem
+Til at *fylde- *fylde | !*magasin
+Bare i håb om | at undvære !*krig, åhh
+Du vil *flyve, du vil *hyg', | du vil *jetset
+De vil !*røve, | de vil !*pløk' på din *X6^2
+De vil rul' op | på *siden af den *bums
+Og bar' !*tøm' | !*magasin til den
+!*Gøb den bli'r | *gemt *væk
+De-de-de^3 *satser alt | for *6 *cifre
+Vi skriver | *dyber' end !*rim
+De har *foden nede | på den !*speeder
+Min *partner | pakker !*problem
+Min *partner | pakker !*problem
+Min *partner | pakker !*problem

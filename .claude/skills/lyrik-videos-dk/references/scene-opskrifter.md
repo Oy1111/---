@@ -561,3 +561,22 @@ Kode: `spor-6/` (`index.html` = motor: måtte, sprites, items, tekst, CTA; `scen
   - En plakat med egen overskrift må ikke ligge op mod 3 rækker løsesums-tekst: flyt den ned, til der er luft.
   - Våben og skiver må ikke dække plakatens vigtigste tekst (DUSØR-beløbet).
 - **Loop:** intro = en bladside ("Nyfødt", SIDE 6) med babyfotoet; saksen klipper langs babyens kontur, og bladsiden falder væk med hullet. Outro: en ny, hel bladside glider ind og saksen glider tilbage til startpositionen, så sidste frame = første frame. Lyd crossfades ind i lyden før klippets start. **Når klippet starter ved sangens begyndelse (S0 = 0)**, findes der ingen lyd før starten: overblænd halens sidste 12 ms mod det TIDSVENDTE hoved (`y[m:0:-1]`), så sidste sample er y[1] og næste er y[0]. Overblænding mod `y[:m]` ender på y[m−1] og giver et klik (fundet og rettet på Spor 6, `spor-6/timing-tools/loopaudio.py`).
+
+## AH. Pitch-deck: hele videoen er en investorpræsentation ("Gilli – Ung Entreprenør", ny stil, 2026-12-21)
+
+Kode: `ung-entreprenoer/` (`index.html` = motor: dias-lærred, 3D-overgange, overskrift, scene, finish; `slides.js` = de 15 dias; `tools/udklip.py` = udklip; `assets/cut/` = 11 udklip; `assets/penge/` = brugerens sedler og mønter). 112 slag à 0,5 s (120 BPM), 56,0 s, S0 = 61,52 s i mp3'en.
+
+- **Idé:** "ung entreprenør" taget bogstaveligt. Hver tekstlinje er overskriften på et dias i et investor-deck, og diasets indhold viser linjen bogstaveligt som forretnings-grafik: regnskab, omsætning (DIG = DEM), vækst-søjler med "IKK' NOGET"-stempler, formler (penge + klog = dum), roadmap, risikoanalyse, lager (magasinet fyldes), exit (jet + boardingkort), trusler (BMW X6 + maskerede personer), likviditet (magasin 15 → 0), mål (6-cifret tæller), tempo (speedometer), næste skridt (tjekliste = CTA).
+- **Dias som lærred:** hvert dias tegnes hver frame i sit eget lærred (940 × 1360, `renderSlide`), med etiket ("02 — REGNSKAB"), sidefod og sidetal. Indholdet får et langsomt push-in (1 → 1,035 over diasets levetid), men overskriften gør ikke.
+- **3D-overgange uden WebGL:** diaset tegnes som lodrette (110) eller vandrette (140) strimler med perspektiv `F/(F+Z)`, F = 2600.
+  - Terning: `X = x·cos θ − d·sin θ`, `Z = d − d·cos θ − x·sin θ` med d = bredde/2; det indkommende dias bruger θ − 90°. Tegn den fjerneste flade først. Skygge pr. flade lægges på dias-lærredet med `source-atop`, ikke på scenen.
+  - Vend: `Y = y·cos a`, `Z = ±y·sin a`, først det gamle dias 0 → 90°, så det nye 90 → 0°.
+  - Skub og magic-move-zoom er flade (skala + alfa).
+  - Brug den eased værdi e (ikke u) i alle skala-dyk (`1 − 0,1·sin(π·e)`): med u snapper diaset den sidste procent på plads, og loop-sømmen springer (11 → 4,3 i sømmåling).
+- **Overskrift:** Inter 800, −2 % tracking, auto-størrelse 100 → 76 px (derefter ombrydning). Hele linjen står som svag forhåndsvisning (alfa 0,13), og ordene bliver mørke på ordtiden: løft 22 px, nøgleord slammes 1,25 → 1 og får en highlighter, der fejer frem (grøn; rød for !-ord). Den forrige linje på samme dias glider op og ud. Forhåndsvisningen gør, at frame 0 aldrig er tom.
+- **Udklip i deck-stil:** ren alfa uden hvid kant (`border=0` i `udklip.py`) og en blød, sløret skygge under (`SHD`). Mørk tone på et udklip (fx bil nr. 2) skal laves på en kopi af udklippet (`darkImg`), ikke med `source-atop` på scenen, ellers får man en grå firkant.
+- **Personer med våben** tegnes som flade, anonyme, maskerede ikoner med hvid kant (`persona(s,{mask,gun,aim})`); uden kanten forsvinder den mørke arm mod bilens dæk. Skud rammer bilen (huller, sporlys), aldrig mennesker. Rapperen vises kun som et navn på et ikon.
+- **Penge:** brugerens sedler regner inde i diaset (klippet til dias-formen) med `scaleY = |cos|` som 3D-flip, stables i bunker (`scaleY 0,42` = liggende), og mønter springer ud med tyngdekraft og `scaleX = |cos|` som spin.
+- **Glas der ikke kan klippes:** en klar glaspære kan ISNet ikke skille fra baggrunden (kun glødetråden blev tilbage). Vælg en pære på sort baggrund, eller tegn den.
+- **Loop:** sidste overgang (55,56–56,0 s) er en terning fra dias 15 til forsiden, der tegnes med `t − TOTAL` (= frame 0-tilstand). Grafens linje starter allerede ved −1,6 s, så den vokser under den sidste overgang og fortsætter i frame 0. Bokeh og kamera-drift er periodiske over TOTAL. Lyd: halens sidste 12 ms overblændes ind i `y[S0−m:S0]`; springet ved sømmen er da præcis sangens eget sample-skridt (0,22 her, fordi der ligger et bas-slag på S0).
+
