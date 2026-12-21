@@ -85,7 +85,7 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
     3. en tegnet silhuet med navnet på et skilt.
   - Pres-/albumfotos fra nettet må kun bruges, hvis brugeren har rettighederne eller selv sender dem.
 - **Ægte fotos skal klippes UD (brugerens krav 2026-12-21):** aldrig et rektangulært foto lagt oven på scenen. Fjern baggrunden (`spor-6/tools/udklip.py`, rembg/ISNet), giv udklippet sakse-kant og skygge, og animér det i stilen. Brug rapperens foto/musikvideo-frames, når brugeren sender dem (YouTube er blokeret her). Se `billeder-og-brands.md` §1b.
-- **Penge / kroner / "lapper"**: illustrerede danske sedler, der regner ned og stables, med et tal-skilt (`note()`, `bundle()`). Eller et CC-foto af sedler i projektoren.
+- **Penge / kroner / "lapper"**: brug BRUGERENS EGNE billeder af danske sedler og mønter i `assets/penge/` (sendt 2026-12-21, se `assets/penge/README.md`): udklippede 1000/500/200/100/50-sedler og 9 mønter, der regner, stables, tælles og triller. Altid i bevægelse/perspektiv, aldrig en flad printbar 1:1-kopi.
   - Lav aldrig en 1:1 printbar kopi af en rigtig seddel: altid stiliseret, skæv eller i perspektiv.
 - **København / by / et sted**: byg det ALTID som en **3D-verden**, ikke et indsat foto (brugerens krav).
   - Brug `city()` i `lyrik-showcase.html`: en kanal i Nyhavn-stil, der folder sig op som en pop-up-bog, med gavle, tage, skorstene, både, lygter og spejling. Kameraet flyver ind.
