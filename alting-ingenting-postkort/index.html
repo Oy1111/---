@@ -1,0 +1,143 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- UKENDT KUNSTNER – ALTING/INGENTING (54,5 s = 80 slag à 88 BPM, 9:16). Stil: POSTKORT – en rejse på et gammelt, foldet verdenskort.
+     Kortet er tegnet af ægte kystlinjer (Natural Earth via world-atlas), og hver linje er et RIGTIGT foto (Open Images, CC BY 2.0), der lander
+     som et postkort med frimærke og poststempel ved det sted, teksten handler om: Nyhavn, Kastrup, Rio, Chicago, Havana, Amazonas, Hollywood,
+     New York … En rød rute med et fly binder byerne sammen, og teksten står skrevet med tusch på malertape.
+     Loop: på det sidste "ingenting" blæser alle postkort af kortet, ruten trækkes tilbage, og kameraet står over København som i frame 0.
+     Vandmærke RAPFRADK. Kontrakt: #c, renderAt(t), TOTAL, window.ready, ?scale= -->
+<style>
+@font-face{font-family:PM;src:url(fonts/permanent-marker-latin-400-normal.woff2)}
+@font-face{font-family:SE;src:url(fonts/special-elite-latin-400-normal.woff2)}
+@font-face{font-family:CV;font-weight:700;src:url(fonts/caveat-latin-700-normal.woff2)}
+@font-face{font-family:PF;font-weight:900;src:url(fonts/playfair-display-latin-900-normal.woff2)}
+@font-face{font-family:PF;font-weight:700;src:url(fonts/playfair-display-latin-700-normal.woff2)}
+@font-face{font-family:PFI;font-weight:700;src:url(fonts/playfair-display-latin-700-italic.woff2)}
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
+html,body{margin:0;background:#000}canvas{width:540px;height:960px;display:block}
+</style></head><body><canvas id="c"></canvas>
+<script src="fin.js"></script>
+<script src="timing.js"></script>
+<script src="data/geo.js"></script>
+<script>
+const W=1080,H=1920,SC=+(new URLSearchParams(location.search).get('scale')||1);
+const c=document.getElementById('c');c.width=W*SC;c.height=H*SC;const M=c.getContext('2d');let X=M,T=0;
+const PI=Math.PI,TAU=PI*2,R=FIN.R;
+const norm=s=>s.toLowerCase().replace(/[^a-zæøåé']/g,'');
+const IMGN=['nyhavn','afgang','vaekkeur','champagne','boardingkort','rio','chicago','pandekager','lagner','cigarer','havana','tukan','tukan2','kamera','haand','solnedgang','sukkertop','marinacity','kufferter','passtempler','fly-cph','slot2','havana2','hotel','bagside','krone','guld','slot','fyrvaerkeri','strand'];
+const IMG={};
+</script>
+<script src="kort.js"></script>
+<script src="scener.js"></script>
+<script>
+// ---------- verden ----------
+const WC=FIN.mk(W*SC,H*SC),WX=WC.getContext('2d');
+function reset(x){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.filter='none';x.globalCompositeOperation='source-over';x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetX=0;x.shadowOffsetY=0;x.setLineDash([]);x.lineCap='butt';x.lineJoin='miter';x.letterSpacing='0px'}
+function camMatrix(t,fx){const c=camAt(t);let dx=0,dy=0,ro=0,s=1;if(fx){const b=FIN.bob(t,BEAT,KEYS,.8),k=FIN.shake(t,SHK);dx=b.dx+k.dx;dy=b.dy+k.dy;ro=b.rot+k.rot;s=b.s}
+ const m=new DOMMatrix().scale(SC,SC).translate(540+dx,FY+dy).rotate((c.r+ro)*180/PI).scale(c.z*s).translate(-c.x,-c.y);return{m,c}}
+function drawWorld(t){const {m,c}=camMatrix(t,true);reset(WX);X=WX;WX.setTransform(m);const z=c.z;
+ drawMap(z);folds(z);
+ for(const r of ROUTES)drawRoute(r,t,z);
+ drawDoodles(t,true);
+ for(const cd of CARDS)drawCard(cd,t,z);
+ for(const p of PINS)drawPin(p,t,z);
+ drawDoodles(t,false);
+ for(const r of ROUTES)drawPlane(r,t,z);
+ return{m,c}}
+function drawDoodles(t,under){for(const d of DOODLES){if(t<d.t0||!!d.under!==under)continue;const a=(1-lin(t,WIND(),WIND()+.25))*(d.t1!=null?1-lin(t,d.t1,d.t1+.3):1);if(a<=0)continue;X.save();X.globalAlpha=a;if(!d.world){X.translate(d.x,d.y);X.scale(1/d.z,1/d.z)}d.fn(t-d.t0,t);X.restore()}}
+const WIND=()=>Tm.ing2;
+function bez(r,u){const A=r.A,B=r.B,dx=B[0]-A[0],dy=B[1]-A[1],d=Math.hypot(dx,dy),cx=(A[0]+B[0])/2-dy/d*d*r.bend,cy=(A[1]+B[1])/2+dx/d*d*r.bend;const v=1-u;
+ return[v*v*A[0]+2*v*u*cx+u*u*B[0],v*v*A[1]+2*v*u*cy+u*u*B[1],Math.atan2(2*v*(cy-A[1])+2*u*(B[1]-cy),2*v*(cx-A[0])+2*u*(B[0]-cx))]}
+function drawRoute(r,t,z){if(t<r.t0)return;const u=eio(lin(t,r.t0,r.t1)),e=lin(t,WIND(),WIND()+.45);if(u<=e)return;const pts=[];for(let i=0;i<=70;i++){const q=lerp(e,u,i/70);pts.push(bez(r,q))}
+ X.save();X.lineCap='round';X.beginPath();pts.forEach((p,i)=>i?X.lineTo(p[0],p[1]):X.moveTo(p[0],p[1]));X.strokeStyle='rgba(255,250,238,.55)';X.lineWidth=11/z;X.stroke();
+ X.setLineDash([18/z,13/z]);X.lineDashOffset=-t*40/z;X.strokeStyle=RED;X.lineWidth=6/z;X.stroke();X.restore()}
+function drawPlane(r,t,z){if(t<r.t0||t>r.t1+.25)return;const u=eio(lin(t,r.t0,r.t1)),a=1-lin(t,r.t1+.05,r.t1+.25);const [x,y,an]=bez(r,u);X.save();X.globalAlpha=a;X.translate(x,y);X.rotate(an);const s=(78+40*Math.sin(PI*u))/z;plane(s);X.restore()}
+function drawPin(p,t,z){if(t<p.t-.16)return;const u=lin(t,p.t-.16,p.t),off=Math.max(lin(t,WIND(),WIND()+.2),p.until!=null?lin(t,p.until,p.until+.25):0);if(off>=1)return;const s=30*p.s*(1-ei(off));X.save();X.translate(p.x,p.y-(1-eo(u))*s*3);X.globalAlpha=cl(u*3);pin(s,p.col);X.restore()}
+function cardSize(c){const im=IMG[c.img],w=c.w;if(c.back)return{w,h:w*im.height/im.width};const b=w*.045,ph=(w-2*b)*im.height/im.width,cap=c.cap?w*.09:b;return{w,h:b+ph+cap}}
+function drawCard(c,t,z){if(t<c.t-.26)return;const u=lin(t,c.t-.26,c.t),e=eo(u),d=t-c.t;let a=cl(u*3),sc=1,rot=c.rot,dx=0,dy=0,lift=1-e;
+ if(u<1){if(c.from==='top')sc=lerp(1.5,1,e);else if(c.from==='left'||c.from==='right'){const s=c.from==='left'?-1:1;dx=s*950/c.zs*(1-e);sc=lerp(1.12,1,e);rot+=s*.4*(1-e)}
+  else{const s=c.from==='fly-left'?-1:1;dx=s*1050/c.zs*(1-e);dy=-Math.sin(PI*(1-e))*300/c.zs;sc=lerp(1.2,1,e);rot+=s*.45*(1-e)+Math.sin(u*TAU*3.5)*.16*(1-e)}}
+ if(d>=0&&d<.35)sc*=1+.04*Math.sin(d/.35*PI)*Math.exp(-d*5);
+ if(c.wob)for(const tw of c.wob){const q=t-tw;if(q>=-.02&&q<.4)rot+=Math.sin(q*75)*.06*Math.exp(-q*7)}
+ if(c.until!=null){a*=1-lin(t,c.until,c.until+.35);if(a<=0)return}
+ if(c.off!=null&&t>c.off){const v=ei(lin(t,c.off,c.off+.5));if(v>=1)return;if(c.big)a*=1-v;else{dx+=2000/z*v;dy-=900/z*v;rot+=v*1.5;lift=Math.max(lift,v*.6)}}
+ const {w,h}=cardSize(c);X.save();X.translate(c.x+dx,c.y+dy);X.rotate(rot);X.scale(sc,sc);X.globalAlpha=a;
+ // vending (alting -> ingenting)
+ let back=!!c.back,fl=1;if(c.flip!=null&&t>c.flip){const f=lin(t,c.flip,c.flip+.34);fl=Math.cos(PI*f);if(f>.5)back=true;lift=Math.max(lift,Math.sin(PI*f)*.5)}
+ X.scale(Math.max(.02,Math.abs(fl)),1);
+ const tear=c.tear!=null&&t>c.tear?eo(lin(t,c.tear,c.tear+.55)):0;
+ const body=()=>{if(back)cardBack(c,w,h);else{cardFace(c);decor(c,t,w,h)}for(const f of c.fx)if(!back||c.back)f(t,w,h)};
+ const shadow=(clip)=>{X.save();X.shadowColor='rgba(40,28,14,.42)';X.shadowBlur=(10+40*lift)*SC;X.shadowOffsetX=(6+34*lift)*SC;X.shadowOffsetY=(9+46*lift)*SC;if(clip)X.clip(clip);rr(-w/2,-h/2,w,h,w*.01);X.fillStyle=CARDW;X.fill();X.restore()};
+ if(tear<=0){shadow();body()}
+ else{const jag=tearPath(c,w,h);[-1,1].forEach(sd=>{X.save();X.translate(sd*w*.3*tear,w*(sd<0?.03:.07)*tear);X.rotate(sd*.2*tear);const cp=new Path2D();cp.moveTo(sd*w,-h);jag.forEach(p=>cp.lineTo(p[0],p[1]));cp.lineTo(sd*w,h);cp.closePath();
+  shadow(cp);X.save();X.clip(cp);body();X.restore();X.beginPath();jag.forEach((p,i)=>i?X.lineTo(p[0]+sd*w*.006,p[1]):X.moveTo(p[0]+sd*w*.006,p[1]));X.strokeStyle='#fbf7ee';X.lineWidth=w*.012;X.stroke();X.restore()})}
+ if(c.pinT!=null&&t>c.pinT-.16){const q=lin(t,c.pinT-.16,c.pinT);X.save();X.translate(0,-h*.42-(1-eo(q))*w*.2);X.globalAlpha*=cl(q*3);pin(w*.16);X.restore()}
+ X.restore()}
+function tearPath(c,w,h){if(c._jag)return c._jag;const r=R(c.img.length*13+5),o=[];for(let i=0;i<=26;i++){const y=-h*.62+i/26*h*1.24;o.push([(r()-.5)*w*.06+Math.sin(i*.9)*w*.015,y])}c._jag=o;return o}
+// frimærke og poststempel (stemples lidt efter landing)
+function decor(c,t,w,h){if(c.st){X.save();X.translate(w*.5-w*.13,-h*.5+w*.16);stamp(c.st[0],c.st[1],c.st[2],w*.17,.04);X.restore()}
+ if(c.pm){const q=lin(t,c.t+.08,c.t+.16);if(q>0){X.save();X.translate(w*.5-w*.3,-h*.5+w*.17);X.scale(1+.3*(1-q),1+.3*(1-q));postmark(c.pm,w*.25,q,-.18);X.restore()}}}
+// ---------- tekst: tusch på malertape ----------
+const SMALL=new Set(['jeg','for','hun','vil',"ha'",'af','to','til','i','op','med','og','os','en','som','ja','end','du','fra','min','siger','hvad','når','skal','nogen','kan','få','mit','eller','det','mig','hør',"hør'",'yeah','vi','gå','mine','meget','tager','denne','sagde','turen','starter','aner']);
+const EXIT=.24;let BLOCKS=null;
+function buildBlocks(){const out=[];LINES.forEach((L,li)=>{let cur=[];const chunks=[];L.w.forEach((w,k)=>{cur.push(w);if(w[2]&2||k===L.w.length-1){chunks.push(cur);cur=[]}});
+ chunks.forEach(ch=>{const items=ch.map(([w,t,f])=>{const key=!!(f&1),acc=!!(f&4),small=!key&&!acc&&SMALL.has(norm(w));return{w:w.toUpperCase(),t,key,acc,small}});out.push({li,items})})});
+ out.forEach(b=>{b.t0=b.items[0].t-.06});out.forEach((b,i)=>{const nx=out[i+1];b.t1=nx?nx.t0-.03:TOTAL-.5});
+ const ctx=M;out.forEach((b,bi)=>{const n=b.items.length;const big=b.items.findIndex(it=>it.acc);
+  const lay=f=>{const base=(n<=2?116:n<=3?106:n<=4?94:84)*f;b.items.forEach((it,k)=>{it.s=k===big?Math.min(150,base*1.32):it.small?base*.72:it.key?base*1.06:base;ctx.font=`${it.s}px PM`;ctx.letterSpacing='1px';it.wd=ctx.measureText(it.w).width});
+   const rows=[];let row=null;b.items.forEach((it,k)=>{const g=it.s*.24;if(k===big&&n>3||!row||row.w+it.wd+g>880){row={items:[],w:-g};rows.push(row)}row.items.push(it);row.w+=it.wd+g});
+   rows.forEach(r=>{if(r.w>880){const q=880/r.w;r.items.forEach(it=>{it.s*=q;it.wd*=q});r.w=880}});let y=196;rows.forEach((r,ri)=>{const hh=Math.max(...r.items.map(it=>it.s));y+=hh*.86;r.y=y;r.h=hh;y+=hh*.34});return{rows,h:y}};
+  let L=lay(1);if(L.h>650)L=lay(Math.max(.6,(650-196)/(L.h-196)));b.rows=L.rows;b.rows.forEach((r,ri)=>{let w=0;r.items.forEach((it,k)=>{w+=it.wd+(k<r.items.length-1?it.s*.24:0)});r.w=w;const rr2=R(bi*31+ri*7);r.rot=(rr2()-.5)*.035;r.dy=(rr2()-.5)*8})});return out}
+function tape(x0,y0,w,h,u,seed){if(u<=0)return;const r=R(seed);X.save();X.beginPath();const ww=w*u;X.moveTo(x0,y0);
+ for(let i=0;i<=6;i++)X.lineTo(x0+(r()-.5)*9,y0+i*h/6);// venstre revne
+ X.lineTo(x0+ww,y0+h);for(let i=6;i>=0;i--)X.lineTo(x0+ww+(r()-.5)*(u<1?2:10),y0+i*h/6);X.closePath();
+ X.shadowColor='rgba(40,30,15,.35)';X.shadowBlur=10*SC;X.shadowOffsetY=4*SC;X.fillStyle='rgba(236,224,190,.94)';X.fill();X.shadowColor='transparent';
+ X.save();X.clip();X.globalAlpha=.5;X.globalCompositeOperation='multiply';NOISEP.setTransform(new DOMMatrix());X.fillStyle=NOISEP;X.fillRect(x0-20,y0,ww+40,h);X.restore();
+ X.strokeStyle='rgba(120,100,60,.18)';X.lineWidth=1.2;X.beginPath();X.moveTo(x0,y0+3);X.lineTo(x0+ww,y0+3);X.moveTo(x0,y0+h-3);X.lineTo(x0+ww,y0+h-3);X.stroke();X.restore()}
+function paintWord(it,x,y,ex){const age=T-it.t+.04;if(age<0)return;const e=eo(cl(age/.16));let a=1,yy=y;if(ex>0){a=1-eo(ex);yy-=40*ex}if(a<=.003)return;
+ X.save();X.globalAlpha=a*(it.small?.9:1);if(ex>0)X.filter=`blur(${(ex*8*SC).toFixed(1)}px)`;X.font=`${it.s}px PM`;X.letterSpacing='1px';const w=it.wd,cx=x+w/2,cy=yy-it.s*.36;let sc=1;if(it.key||it.acc)sc*=[1.16,1.07,1.02][Math.floor(age*15)]??1;
+ X.translate(cx,cy);X.scale(sc,sc);X.translate(-cx,-cy);X.beginPath();X.rect(x-20,yy-it.s*1.3,(w+40)*e,it.s*1.8);X.clip();
+ const col=it.acc||it.key?RED:NAVY;X.fillStyle=col;X.fillText(it.w,x,yy);X.globalAlpha*=.18;X.fillStyle='#000';X.fillText(it.w,x+1.5,yy+1.5);X.restore();
+ if(it.acc&&age>.12){X.save();X.globalAlpha=a;const u=eo((age-.12)/.2),pts=[];for(let i=0;i<=20;i++){const q=i/20;pts.push([x-6+q*(w+12),yy+it.s*.16+Math.sin(q*9)*3])}markerPath(pts,u,it.s*.07,RED);X.restore()}}
+function drawText(){for(const b of BLOCKS){if(T<b.t0||T>=b.t1+EXIT)continue;const ex=T>=b.t1?(T-b.t1)/EXIT:0;b.rows.forEach((r,ri)=>{X.save();const cx=540,cy=r.y-r.h*.36;X.translate(cx,cy+r.dy);X.rotate(r.rot);X.translate(-cx,-cy);
+  const tu=eo(lin(T,r.items[0].t-.1,r.items[0].t+.06))*(1-eo(ex));X.globalAlpha=1-eo(ex);if(ex>0)X.translate(0,-40*ex);tape((W-r.w)/2-34,r.y-r.h*.98,r.w+68,r.h*1.28,tu,b.t0*100+ri);X.restore();
+  X.save();X.translate(cx,cy+r.dy);X.rotate(r.rot);X.translate(-cx,-cy);let x=(W-r.w)/2;r.items.forEach(it=>{paintWord(it,x,r.y,ex);x+=it.wd+it.s*.24});X.restore()})}}
+// ---------- outro: skrevet på bagsiden af et postkort ----------
+function ctaIcon(k,u){X.save();if(k===0)markerPath(heartPts(1.9),u,7,RED);else if(k===1){markerPath(circlePts(30,30,1.05,40,4),u,6,RED);markerPath([[-14,0],[14,0]],(u-.5)*2,6,RED);markerPath([[0,-14],[0,14]],(u-.6)*2.5,6,RED)}
+ else{markerPath([[-30,-18],[30,-18],[30,14],[-4,14],[-16,30],[-14,14],[-30,14],[-30,-18]],u,6,RED)}X.restore()}
+function drawCTA(t){const u=t-OUTRO;if(u<0)return;const off=ei(lin(t,WIND()+.04,WIND()+.5));if(off>=1)return;const v=eo(lin(u,0,.42));
+ const im=IMG.bagside,pw=930,ph=pw*im.height/im.width;X.save();X.translate(540+off*1500,1560+(1-v)*900-off*500);X.rotate(-.025+(1-v)*.12+off*.9);
+ X.save();X.shadowColor='rgba(30,20,10,.5)';X.shadowBlur=30*SC;X.shadowOffsetY=16*SC;X.fillStyle=CARDW;X.fillRect(-pw/2,-ph/2,pw,ph);X.restore();X.drawImage(im,-pw/2,-ph/2,pw,ph);
+ X.save();X.translate(300,-ph/2+120);const q=lin(u,.25,.4);if(q>0){X.scale(1+.3*(1-q),1+.3*(1-q));ctaMark(q)}X.restore();
+ X.translate(-pw/2,-ph/2);
+ [['LIKE','hvis den ramte'],['FØLG','for mere'],['SKRIV','hvad du synes']].forEach(([a,b],k)=>{const t0=.3+k*.25;if(u<t0)return;const e=eo(lin(u,t0,t0+.3)),y=215+k*104;
+  X.save();X.translate(110,y-22);ctaIcon(k,e*1.4);X.restore();X.save();X.beginPath();X.rect(150,y-90,760*e,130);X.clip();txt(a,170,y,'66px PM',NAVY,{al:'left',ls:2});X.font='66px PM';X.letterSpacing='2px';const ww=X.measureText(a).width;txt(b,170+ww+22,y-2,'700 60px CV',RED,{al:'left'});X.restore()});
+ if(u>1.05){const e=eo(lin(u,1.05,1.45));X.save();X.beginPath();X.rect(100,480,760*e,100);X.clip();txt('og ønsk det næste nummer',pw/2,540,'700 54px CV',NAVY);X.restore()}
+ X.restore()}
+function ctaMark(q){X.save();X.globalAlpha*=q*.8;X.globalCompositeOperation='multiply';const col='#26243a',s=170;circ(0,0,s*.5);st(col,5);circ(0,0,s*.37);st(col,3);
+ X.font='19px SE';X.fillStyle=col;X.textAlign='center';X.textBaseline='middle';const s1='ALTING · INGENTING ·';[...s1].forEach((ch,i)=>{const an=-PI/2+(i/(s1.length))*TAU;X.save();X.rotate(an+PI/2);X.fillText(ch,0,-s*.435);X.restore()});
+ X.font='17px SE';X.fillText('UKENDT',0,-9);X.fillText('KUNSTNER',0,13);X.restore()}
+// ---------- efterbehandling ----------
+const VIG=(()=>{const v=FIN.mk(W*SC,H*SC),x=v.getContext('2d'),g=x.createRadialGradient(540*SC,1000*SC,300*SC,540*SC,1000*SC,1300*SC);g.addColorStop(0,'#ffffff');g.addColorStop(.6,'#efe6d6');g.addColorStop(1,'#8e7c62');x.fillStyle=g;x.fillRect(0,0,W*SC,H*SC);return v})();
+function flashAt(t){let f=0,src=null;for(const [ft,fa,cd,dk] of FLASH){const d=t-ft;if(d>=-.03){const v=fa*(d<0?1+d/.03:Math.exp(-d*(dk||6)));if(v>f){f=v;src=cd}}}return{f,src}}
+function worldToScreen(m,x,y){const p=m.transformPoint(new DOMPoint(x,y));return[p.x/SC,p.y/SC]}
+function renderAt(t){T=t;reset(M);
+ const {m,c}=drawWorld(t);
+ const prev=camMatrix(t-1/30,false).m,cur=camMatrix(t,false).m,p0=prev.transformPoint(new DOMPoint(c.x,c.y)),p1=cur.transformPoint(new DOMPoint(c.x,c.y)),vx=(p1.x-p0.x)/SC,vy=(p1.y-p0.y)/SC,sp=Math.hypot(vx,vy);
+ M.fillStyle=SEA;M.fillRect(0,0,W*SC,H*SC);
+ if(sp>26){const n=Math.min(10,Math.ceil(sp/16));for(let i=0;i<n;i++){M.globalAlpha=1/(i+1);const k=i/(n-1)*.75;M.drawImage(WC,-vx*k*SC,-vy*k*SC)}M.globalAlpha=1}else M.drawImage(WC,0,0);
+ M.save();M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.restore();
+ // blitz fra kameraet
+ const {f:fl,src}=flashAt(t);if(fl>.005&&src){const {w,h}=cardSize(src);const lx=src.x+(src.lens[0]*w)*Math.cos(src.rot)-(src.lens[1]*h)*Math.sin(src.rot),ly=src.y+(src.lens[0]*w)*Math.sin(src.rot)+(src.lens[1]*h)*Math.cos(src.rot);const [sx,sy]=worldToScreen(m,lx,ly);
+  M.save();M.setTransform(SC,0,0,SC,0,0);M.globalCompositeOperation='lighter';const g=M.createRadialGradient(sx,sy,0,sx,sy,1500);g.addColorStop(0,`rgba(255,255,255,${Math.min(1,fl)})`);g.addColorStop(.25,`rgba(255,252,240,${Math.min(1,fl*.7)})`);g.addColorStop(1,`rgba(255,248,230,${Math.min(1,fl*fl*.45)})`);M.fillStyle=g;M.fillRect(0,0,W,H);
+  M.globalAlpha=Math.min(1,fl)*.8;M.fillStyle='rgba(255,255,255,.9)';M.beginPath();M.ellipse(sx,sy,1100*Math.min(1,fl),9*Math.min(1,fl),-.05,0,TAU);M.fill();M.restore()}
+ const ab=lin(t,Tm.bla+.1,Tm.bla+.22)*(1-lin(t,Tm.bla+.45,Tm.mig+.15));if(ab>0){M.save();M.setTransform(SC,0,0,SC,0,0);M.globalCompositeOperation='screen';[[360,900,'rgba(255,80,200,'],[720,1200,'rgba(80,255,180,'],[520,1480,'rgba(120,160,255,']].forEach(([x,y,cc])=>{const g=M.createRadialGradient(x,y,0,x,y,140);g.addColorStop(0,cc+(.32*ab)+')');g.addColorStop(1,cc+'0)');M.fillStyle=g;M.fillRect(x-140,y-140,280,280)});M.restore()}
+ // guld-gnister på "alting"
+ reset(M);M.setTransform(SC,0,0,SC,0,0);X=M;for(const [ts,cd] of SPARK){if(t<ts||t>ts+1.6)continue;const {w,h}=cardSize(cd);const r=R(Math.round(ts*100));for(let i=0;i<18;i++){const t0=ts+r()*.7,u=lin(t,t0,t0+.55),ox=(r()-.5)*w*1.1,oy=(r()-.5)*h*1.1,sz=40+r()*70;if(u<=0||u>=1)continue;const [sx,sy]=worldToScreen(m,cd.x+ox,cd.y+oy);glint(sx,sy-u*30,sz*Math.sin(PI*u),1)}}
+ reset(M);X=M;M.setTransform(SC,0,0,SC,0,0);drawText();drawCTA(t);
+ reset(M);FIN.grain(M,t,W*SC,H*SC,.035,.14);FIN.dust(M,t,W*SC,H*SC,false,.6);
+ // vandmærke (brugerens: RAPFRADK, lille og gennemsigtigt i midten, hele videoen)
+ reset(M);M.save();M.setTransform(SC,0,0,SC,0,0);M.globalAlpha=.3;M.font='40px Anton';M.letterSpacing='12px';M.textAlign='center';M.lineJoin='round';M.lineWidth=3.5;M.strokeStyle='rgba(28,20,12,.95)';M.strokeText('RAPFRADK',540,978);M.shadowColor='rgba(0,0,0,.5)';M.shadowBlur=5*SC;M.fillStyle='#ffffff';M.fillText('RAPFRADK',540,978);M.restore()}
+Promise.all([...['40px PM','40px SE','700 40px CV','900 40px PF','700 40px PF','700 40px PFI','40px Anton'].map(f=>document.fonts.load(f)),
+ ...IMGN.map(k=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{IMG[k]=im;ok()};im.onerror=()=>no(new Error('billede '+k));im.src='assets/'+k+'.jpg'}))]).then(()=>{
+ X=M;NOISEP=M.createPattern(NOISE,'repeat');buildScenes();BLOCKS=buildBlocks();renderAt(0);window.ready=true}).catch(e=>{document.title='FEJL '+e.message;console.error(e)});
+</script></body></html>

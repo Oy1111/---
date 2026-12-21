@@ -515,3 +515,31 @@ Kode: `alting-ingenting/` (`kort.js` = kort, jetoner og rekvisitter; `scener.js`
 - **Lyd-loop, fejl og rettelse:** `loopaudio.py` brugte `sh = round(NB·P·sr)` som forskydning, men klippet er afrundet til hele frames og var 10,7 ms kortere, så der kom et klik i sømmen (0,30). Brug altid `sh = n` (klippets præcise længde i samples). Efter rettelsen var sømmen 0,0175.
 - **AAC-polstring:** `seam.py` på den færdige mp4 viser stadig ~0,28 i lyd-sømmen, fordi AAC lægger 768 nul-samples (16 ms) til sidst ved afkodning. Det er codec-niveau og findes i alle videoerne. Tjek lyd-sømmen i wav-filen før kodning, ikke i mp4'en.
 - **Ord-sync:** vokal-CTC fejlede på pre-hooket og hooket (vokalen var for bløde melismer), så linje 9–16 tages fra mix-CTC. Tjek med gentagelser 4 takter fra hinanden (fx "pige" 66,48 = 77,388 − 10,909). Lange holdte "for" (70,6–77,4 og 81,5–86,3) blev fundet med et energiprofil af vokalen.
+
+## AF. Postkort: ægte fotos som postkort på et gammelt verdenskort ("Ukendt Kunstner – Alting/ingenting", ny stil, 2026-12-21)
+
+Kode: `alting-ingenting-postkort/` (`kort.js` = kort og postkort-tegning, `scener.js` = kamera og scener, `index.html` = motor, tekst, CTA). Samme udsnit og ordtider som All-in (80 slag, 54,533 s, `S0 = 42,9574`).
+
+- **Idé:** sangen er en rejse ("turen starter her", Chicago, cubaner, tukaner, "nogen steder"). Hver linje bliver et ÆGTE foto, der lander som et postkort på det rigtige sted på kortet. Brugerens note siger "brug altid ægte billeder", så fotos er hovedsagen her, ikke kun billede-i-billedet.
+- **Fotos uden Openverse:** api.openverse.org gav 403 fra proxyen. Open Images (Google, CC BY 2.0) virker:
+  - Metadata fra `storage.googleapis.com/openimages/v7/` (`oidv7-class-descriptions.csv`, `oidv7-val-annotations-human-imagelabels.csv`, `oidv7-test-…`) og `…/2018_04/{validation,test}/…-images-with-rotation.csv` (titel, fotograf, Flickr-URL, licens).
+  - Billeder fra `https://open-images-dataset.s3.amazonaws.com/{validation|test}/{id}.jpg` (maks. 1024 px).
+  - Søg på label-ID (Toucan, Pancake, Champagne, Alarm clock …) OG på stednavne i titlen (Nyhavn, Havana, Chicago, Rio). Byg kontaktark af ~40 kandidater pr. motiv og vælg med øjnene.
+  - Krediter hvert foto i `assets/KREDITERING.md` (fil, titel, fotograf, Flickr-URL, CC BY 2.0).
+  - **Persondata:** et ægte boardingkort havde navn og billetnummer. Slør dem (GaussianBlur 14 på boksene) før brug, og skriv det i krediteringen.
+- **Kortet:** npm `world-atlas@2` + `topojson-client@3`, forarbejdet af `tools/geo-prep.js` til `data/geo.js` (923 KB):
+  - Mercator, `S = 40` verdens-enheder pr. grad, koordinater gemt ×10 som heltal.
+  - `land`/`bord` i 50m til hele verden; `dk`/`dkb` i 10m klippet (Sutherland–Hodgman) til boksen lon −2..26, lat 48,5..63,5; `dkland` = kun Danmark (10m) til guld-markeringen.
+  - Tegnes i to pas: pas A klippet til ALT UDEN FOR Danmark-boksen (evenodd) med 50m; pas B klippet til boksen med 10m. Så er København skarp på zoom 3, uden at hele verden skal være 10m.
+  - Hvert pas: kystlinje-ringe (3 forskudte streger, som gamle kort), land med et verdensforankret støjmønster (`createPattern` + `setTransform`, så det ikke "svømmer"), kyst-blæk, stiplede grænser. Dertil gradnet, rød stiplet ækvator, landenavne i Playfair kursiv, kompasrose og foldelinjer for hver 1500 enheder.
+- **Kamera:** nøgler `[t, lon, lat, zoom, rot]`. Zoom interpoleres i log, med et dyk midt i lange flyvninger (`z /= 1 + dip·0,85`, `dip = sin(πu)·min(5, afstand·z/1500)`), så kameraet zoomer ud, flyver og zoomer ind. Drift i hele cyklusser over `TOTAL`, så loopet passer.
+- **Placering i skærm-koordinater:** `s2w(t, sx, sy)` regner et skærmpunkt om til verdens-koordinater ved kameraet på tidspunkt t. Kort og tusch-tegninger skrives som "her på skærmen, når de lander", og ligger så fast på kortet, når kameraet flytter sig. Bredde i verden = `ws / z`.
+- **Postkortet:** hvid kant 4,5 %, foto, glans, billedtekst i Special Elite. Perforeret frimærke med mini-foto og landenavn, poststempel med dobbeltring, bynavn på buen og dato, der stemples 0,08 s efter landing. Indgang fra top, venstre/højre eller "flyv"; landing med bounce og shake; skygge efter løft. Rive (to halvdele med hvid flosset kant), vende (`scaleX = cos`) til en ægte blank postkort-bagside, vippe på beatet (`wob`).
+- **Tekst:** Permanent Marker på malertape, der rulles ud, og ordet skrives frem med en klippe-afsløring. Nøgleord rødt med tusch-understregning, resten navy.
+- **Rute og fly:** rød stiplet bue med hvid kant mellem byerne, et fly (path) følger buen under flyvningen.
+- **"Nogen steder"-montage:** kameraet zoomer helt ud (z 0,235). 8 kort på slag med hver sin rute og nål.
+  - **Lektie:** kort og nåle, der er placeret ved lav zoom, er KÆMPESTORE i verdens-enheder (et kort på ~1600 enheder). Når kameraet senere er zoomet ind på København, dukker deres kanter op som store grå flader, og vinden blæser dem gennem billedet. Giv dem `until` (fade ud lige efter montagen) og lad store kort kun fade i vinden, ikke flyve.
+- **Tusch-tegninger over kortene** (HER-cirkel, pil "DENNE VEJ!", HEY-bobler): giv dem en slut-tid, så de ikke ligger oven på de næste kort. Danmarks guld-markering tegnes i et `under`-pas, under kortene.
+- **Blitz:** hændelser `[t, styrke, x, decay]`. Korte blitz med decay 9, "blænder" med 2,4 og decay 4,2, plus lyspletter bagefter.
+- **Outro:** en ægte blank postkort-bagside glider op nederst med et rundt stempel "ALTING · INGENTING" og LIKE / FØLG / SKRIV skrevet med tusch, én række ad gangen.
+- **Loop:** på det sidste "ingenting" blæser vinden alle kort, nåle og tegninger af (små kort flyver, store fader), ruten trækkes tilbage, og kameraet lander på København i startindstillingen. Sidste frame er det tomme kort, som er første frame. Lyd: `klip_loop.wav` fra All-in.

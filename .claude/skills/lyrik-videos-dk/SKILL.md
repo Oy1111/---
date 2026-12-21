@@ -58,6 +58,7 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
 | **Røntgen** (levende røntgenbilleder på mørk blå film: knogler, metal og glas lyser, blødt væv er tåge; radiologens røde tusch; blod er det eneste røde; scannerlinje/film-skift/blitz/glitch; patientkort med rapperens foto; rap med krop, læge, stoffer, slagsmål) | – | dette skill: `cph-platform/` + opskrift §AC |
 | **Arkade** (16-bit pixel-platformspil på CRT: rapperen som spilfigur i en sidescroller gennem nattens København; én bane-zone eller spilskærm pr. linje; RPG-dialogboks, HUD, kampskærm, VS med foto-pixelportræt, hitliste, arkadeskab, GAME OVER; mosaik-loop) | – | dette skill: `cph-platform-arkade/` + opskrift §AD |
 | **All-in** (spillekort og jetoner på grønt casino-filt under en lampe; ét kamera der kører én hel cirkel rundt om bordet, én kort-scene pr. linje; guldfolie-tekst; outro som jetonskilte og croupier-rive; loop: alt skrabes væk og kortene flyver tilbage i dækket) | – | dette skill: `alting-ingenting/` + opskrift §AE |
+| **Postkort** (rejse på et gammelt foldet verdenskort med ægte kystlinjer; hver linje er et ægte foto som postkort med frimærke og poststempel på det rigtige sted; rød stiplet rute med fly; tusch-tekst på malertape; loop: vinden blæser kortene af, kameraet lander på det tomme kort) | – | dette skill: `alting-ingenting-postkort/` + opskrift §AF |
 | **Y2K-web / YouTube 2012** | V4 | dette skill: s4 + stil-overgange (`stil-kit.html` page/xpDialog) |
 | **Projektor med rigtige fotos** | N10 | dette skill: s5 + `billeder-og-brands.md` |
 | Diskette/cover → sol/måne → by | V5, N07 | dette skill: s1 (3D pop-up-København) eller nat-streg-lyric-stil (streg-by) |
@@ -122,7 +123,7 @@ Objekter **bouncer på beatet** (`FIN.bounce`: squash/stretch 2–4 %). Alt, der
 - [ ] Mindst ét ord er delt sort/hvidt over en lyskant (hvis scenen har lys og mørke).
 - [ ] Hver landing har shake. Hvert beat har en lille bounce. (SFX kun hvis brugeren beder om det.)
 - [ ] Ingen watermark, @-handle eller TikTok-logo fra referencerne, og ingen kopierede figurer. Egne motiver i stilens grammatik.
-- [ ] Brugerens EGET vandmærke **RAPFRADK** på hele videoen (brugerens krav 2026-12-18): lille og gennemsigtigt midt i billedet, tegnet til sidst i `renderAt` efter tekst og outro: `X.save();X.globalAlpha=.24;txt('RAPFRADK',540,978,40,'#ffffff',{ls:12});X.restore();` Ét og samme sted hele vejen, så loopet ikke hopper.
+- [ ] Brugerens EGET vandmærke **RAPFRADK** på hele videoen (brugerens krav 2026-12-18): lille og gennemsigtigt midt i billedet, tegnet til sidst i `renderAt` efter tekst og outro: `X.save();X.globalAlpha=.24;txt('RAPFRADK',540,978,40,'#ffffff',{ls:12});X.restore();` Ét og samme sted hele vejen, så loopet ikke hopper. På lyse baggrunde (papir, kort) forsvinder hvid tekst: tilføj en tynd mørk kant før fyldet (`strokeText` med `rgba(28,20,12,.95)`, lineWidth 3,5, alpha .3), og tjek et udsnit i fuld opløsning (Postkort, 2026-12-21).
 - [ ] Outro: titel i verdenen → ♥ LIKE "hvis den ramte" · ⊕ FØLG "for mere" · 💬 SKRIV "hvad du synes" + "og ønsk det næste nummer". Rækkerne kommer én ad gangen (~0,25 s mellemrum). Ikoner er tegnet med paths, ikke emoji.
 - [ ] Byer og steder er 3D-verdener med dybde, kamerabevægelse og spejling, ikke flade fotos.
 - [ ] Fotos og brands er krediteret (`assets/KREDITERING.md`).
