@@ -543,3 +543,70 @@ Kode: `alting-ingenting-postkort/` (`kort.js` = kort og postkort-tegning, `scene
 - **Blitz:** hændelser `[t, styrke, x, decay]`. Korte blitz med decay 9, "blænder" med 2,4 og decay 4,2, plus lyspletter bagefter.
 - **Outro:** en ægte blank postkort-bagside glider op nederst med et rundt stempel "ALTING · INGENTING" og LIKE / FØLG / SKRIV skrevet med tusch, én række ad gangen.
 - **Loop:** på det sidste "ingenting" blæser vinden alle kort, nåle og tegninger af (små kort flyver, store fader), ruten trækkes tilbage, og kameraet lander på København i startindstillingen. Sidste frame er det tomme kort, som er første frame. Lyd: `klip_loop.wav` fra All-in.
+
+## AG. Dugget rude: skrevet med en finger på en dugget rude en vinternat ("Gilli, Amina – Winter Season", ny stil, 2026-12-21)
+
+Kode: `winter-season/`.
+- `rude.js`: teksturer for dug/perler/dråber, isbregner, karm, stearinlys, telefon og sne.
+- `scener.js`: fotoliste, fingertegninger, ånde, frost-forløb og rystelser.
+- `index.html`: motor, tekst-masker, CTA og finish.
+- `timing-tools/`: `mk.py` → `timing.js` og `loopaudio.py` → `klip_loop.wav`.
+
+Udsnittet er 100 slag à 110 BPM (54,533 s) fra mp3 6,836 s, to slag før "Det må ha' krævet" og til lige efter ekkoet "(Skal ogs' bli')".
+
+- **Idé:** "Winter season" = man står inde i varmen og skriver på en dugget rude. Det, der skrives, bliver til et kighul ud til den ægte nat.
+  - Hele billedet er ét fast sted (ruden, karmen, stearinlyset og telefonen).
+  - Fotoet udenfor skifter linje for linje bag duggen.
+- **Lagene pr. frame:**
+  1. `PH`: det skarpe foto og sneen.
+  2. `SM`: 1/8-størrelse med blur, det man ser gennem duggen.
+  3. `OUT`, i denne rækkefølge:
+     - `SM`, så dug-teksturen `FOGT` (farve rgb(170,178,190) med støj, alfa ~.70, tykkere forneden og ved kanterne, 52k mikrodråber og 1400 større).
+     - Glød: `SM` med `screen` α .42, `blur(3px) brightness(.75) contrast(2.4)`, så kun højlys (Tivoli-pærer) spreder sig i duggen.
+     - Stearinlysets varme glød.
+     - Rimfrost.
+     - Perler langs strøgene: `BEADT` klippet til masken `RM` (= fingerstrøgene + 14 px).
+     - Rent glas: `PH` med brightness .8 klippet til `MK`, plus få dråberester.
+     - **Mørk tekst:** rgba(3,5,9,.5) klippet til `DM` (tekst og streg-tegninger, ikke flader).
+     - Rødt glas på accent-ord: `color` .9 + `multiply` .55 + `screen` .3, klippet til `AM`.
+     - Ånde og karm.
+  4. Kamera (bob, shake og drift), vignet, korn, støv og vandmærke.
+- **Lektie, læsbarhed:** hvis tekststrøgene bare viser fotoet, forsvinder de på lyse fotos (sne, hvid himmel) mod den lyse dug.
+  - Masken `DM` gør tekst og stregtegninger altid ~50 % mørkere end fotoet. Det er realistisk: natten bag glasset er mørkere end den oplyste dug.
+  - Aftørrede FLADER (håndflade, spøgelse, jakke, hjerte) får det rigtige foto i fuld lysstyrke, så motivet ses.
+  - Et lyst foto i en flade (spøgelset) får `dim:true`.
+  - Dug-farven skal være mørk nok (rgb ~170). Ved 206 blev ruden kridhvid på lyse fotos.
+- **Tekst:** én blok pr. linje.
+  - '|' i markeringen giver en ny række, så hele linjen står samlet (2–3 rækker øverst, y 190, højst 440 px høj).
+  - Ellers erstatter 2. halvdel den 1. på samme sted, og et halvt skrevet ord står oven i et, der er ved at forsvinde.
+  - Gochi Hand: fyld + rund streg (bredde s·0,075) = fingerens bredde.
+  - Ordet afsløres med et klip fra venstre på ordtiden, og nøgleord pumper (1,14 → 1,06 → 1,02 over 3 frames).
+  - Dryp pr. ord med stop-and-go (`f = eo(u + .045·sin(3·2πu))`). Huff-ånde, når linjen går ud.
+- **Mærker:**
+  - `L()`: stregen tegnes frem langs stien.
+  - `F()`: flade aftørres med mode down/right/radial.
+  - `PALM()`: håndflade = 4 fingerstriber med 80 px bredde og 84 px mellemrum. Smallere striber med store huller ligner en stregkode.
+  - Alle har `t1` (dug kommer tilbage) og dryp fra det laveste punkt.
+- **Fotoplacering:** `[navn, t0, t1, fx, fy, z0, z1, {dx, dy, br, free}]`. Kør `dbg.html` (et symlink til index.html; `location.pathname.endsWith('dbg.html')` viser kun fotolaget) og læg ellipser og tegninger HEN over motivet.
+  - **Lektie:** et liggende foto på et stående lærred har ingen lodret slæk ved zoom 1 (fy virker ikke). Brug `dy`, eller `free` med zoom < 1 på mørk baggrund for at få HELE motivet ind i en aftørret ellipse. Det gjaldt krone og ringe.
+- **Rimfrost:** isbregner = en let krum stilk (skridt 7 px) med parvise sidegrene i 60° hvert 3. skridt. Sidegrenene har selv små modhager. 266 frø:
+  - langs kanterne, korte og tætte;
+  - vifter i hjørnerne;
+  - 70 inde på ruden, som først kommer, når væksten g > .62.
+
+  Hvert segment har en fødselstid. g(t): 0 → .34 på drop'et, .44 i omkvædet, 1,3 på "sommeren" (dækker alt), og smelter (alfa → 0) på "Habibti". Der er to stroke-pas: en blød glød (bredde 3,2, α .16) og skarpe krystaller (bredde 0,75, α .85).
+  - **Lektie:** lange tilfældige stilke, der krydser midten, ligner et spindelvæv eller knust glas, ikke frost.
+- **Rummet:** karm, vindueskarm, et stearinlys i glas med flimmer (summen af `per(t,k)` med hele omgange over TOTAL) og en telefon lænet op ad ruden.
+  - Telefonen har en varm kant og flammens refleks.
+  - På "slide tilbag' i min DM" tænder den med klokken 23:47 og et Instagram-banner ("hende ❄ har sendt dig en besked").
+  - Sne udenfor: 220 fnug med hele antal omgange over TOTAL.
+- **Fotos:** Open Images (CC BY 2.0) som i Postkort. Metadata og et søgeværktøj (`q.py navn label1/label2 -udeluk t:titelord n:N`) i scratchpad. Openverse og Commons-API'et gav 429.
+  - Søg i titler efter stednavne (Nyhavn, Copenhagen), og læg menneskelige og maskinelle labels sammen (conf ≥ .6).
+  - **Privatliv:** ingen genkendelige private personer i negative roller ("jeg så dig i action på Bryggen"). Brug silhuetter, rygge, genstande og steder.
+  - Et første valg (unge mænd i badebukser på havnekanten med fotografens navn i billedet) blev byttet til Nyhavn.
+- **Outro:** LIKE/FØLG/SKRIV skrevet i duggen med tegnede ikoner, én række hvert 0,25 s, og "og ønsk det næste nummer". Rækkerne må ikke ligge bag telefonen.
+- **Loop:** en sidste ånde (54,2 s, radius 1700, α .82) dugger alt til, og alt andet er væk før TOTAL.
+  - Åndens hale skal med i frame 0: ånden evalueres for både t og t+TOTAL.
+  - Tivoli-skuddet i starten og slutningen deler ét zoom-forløb regnet over sømmen.
+  - Lyd: 100 hele slag med equal-power-crossfade ind i lyden lige før S0 (søm 0,0044).
+  - **Lektie, AAC-klik:** en lyd, der starter midt i en bølge på fuld styrke (master til 0 dBFS), giver AAC et overshoot til 1,8 i første frame. Det er et klik. −1,6 dB og en 6 ms fade-in fra 0 i `loopaudio.py` fjerner det. Tjek med `ffmpeg -i ud.mp4 -f f32le -` om nogen samples er > 1.
