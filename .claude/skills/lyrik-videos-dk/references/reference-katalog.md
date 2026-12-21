@@ -30,3 +30,24 @@ Brugerens 34 referencer: V1–V5 og N01–N29 (N28 = N15). Fulde noter og kontak
 - 576×1024, 30 fps. Ny scene hvert 1,3–2,5 s i piktogram-stilene. Lange tagninger i streg- og nat-stilene.
 - Tekst i den øverste zone (y 8–35 %). Småord i italic serif, nøgleord i Anton (rødt eller stilens accent).
 - Finish-tal pr. video: `traening/referencer/finish_scan.txt` (sort-niveau, korn, vignet, kant-skarphed).
+
+## Sæt R: 12 referencer om variation (sendt 2026-12-21, to gange)
+
+Brugerens pointe: hver edit har sin EGEN idé og sit eget medie. Nogle bruger ægte fotos eller rapperen fra musikvideoen, andre er helt tegnede, og penge kan være én seddel i 3D tegnet i stilens udtryk. Kopiér ikke en reference; lav en ny idé i samme ånd. (Referencerne har kontoens eget vandmærke og TikTok-slutkort; de kopieres aldrig.)
+
+| # | Sang (fra videoen) | Idé / verden | Medie | Rapper vist? | Penge / ting |
+|---|---|---|---|---|---|
+| R1 | Ukendt Kunstner – For Livet | Mørk navy streg-by i stik, diskette som start/slut, gult vindue, røde roser, gul telefon | Tegnet streg + ét foto i vinduet | Ja, foto i et vindue | Telefon, lyskegle |
+| R2 | Mellemfingamuzik ft. Gilli – Gadepenge | Projektor/lyskegle på sort med glødende kondenseret tekst | Sort-hvide fotos i lyskeglen, halvtone | Ja, mange fotos | 1000-kr-seddel med et ansigt i, sparegris-silhuet |
+| R3 | (Frøken Escobar) | Grøn ild/røg-ånder: personer lavet af grøn flamme, gnister, spejling | Glød/partikler | Som flamme-figurer | Dankort i 3D ("FRK ESCOBAR") |
+| R4 | (Ti år gammel / Hjertet) | Fladt illustreret billedbog i sort/creme/rød, dreng i stribet trøje, døre, Mercedes-stjerne | 2D-illustration, ingen fotos | Ja, tegnet | Seddelbundt tegnet |
+| R5 | Ukendt Kunstner ft. Gio – Ukronede Konger | YouTube 2012 med pop-ups, WordArt, MS Paint | Skærmbillede-collage + udklippet rapper | Ja, udklip | Pop-up-vinduer |
+| R6 | BigX – 2 Steppers | Japansk plakat: creme, sort, rød cirkel, silhuetter | 2D/2,5D flad grafik | Som silhuetter | Kvittering, kasseapparat, iPhone |
+| R7 | Wesmo – Top Boy | Sort-hvid xerox/halvtone-collage, neongule mærkater, løsesumsbogstaver | Fotocollage med hvid kant | Ja, udklip | Pladespiller, kassettebånd |
+| R8 | 5ifty5ive – BigBro 2 telefoner | Mørkt bord set ovenfra: to telefoner (Nokia + iPhone), patronhylstre, bil ovenfra | Realistisk 3D | Nej | Låseskærm med notifikationer |
+| R9 | (Gilli – undervurderet sang) | Dugget brusevæg: rapperens ansigt kigger frem gennem tørrede striber, håndskrift i duggen, dryp | Foto bag glas + tegnet tekst | Ja, bag glasset | Ægte sedler, lønseddel |
+| R10 | DC ft. Jamsika – Hele blokken | Musikvideo-frames klippet ud foran en murstensmur | Udklippede video-frames (bevægelse) | Ja, filmet | ALDI/LIDL-skilte, våben-udklip |
+| R11 | J-Mix ft. Hakeem – Holy Moly | Hvid bund med filmstrimmel og rund linse/lup, der viser musikvideoen; ting i linsen | Video-frames i linse + udklip | Ja, filmet | Kobe-trøje, basketball, Eiffeltårn |
+| R12 | Jamaika – Blandet af penge | Tankstander, hvor kr/liter-displayet tæller op; rapperens s/h-foto som skilt | Realistisk 3D + foto | Ja, foto | Sedler flyver, kvitteringer, Guy Fawkes-maske |
+
+Fællestræk: én stærk verden pr. sang, kondenseret fed tekst (eller en stil-egen skrift: håndskrift, løsesum), ord-slam på beatet, CTA LIKE/FØLG/SKRIV i stilens eget udtryk.
