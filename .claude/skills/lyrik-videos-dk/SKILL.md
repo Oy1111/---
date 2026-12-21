@@ -60,10 +60,12 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
 
 ## 2b. Gemte stile (brugeren kan bede om dem ved navn)
 
+**Gemte stile bruges KUN, når brugeren selv nævner dem ved navn.** Ingen af dem er standard (brugeren 2026-12-21). Ellers vælges en ny stil til hver video. Uanset stil bruges altid ægte/realistiske billeder: rigtige fotos, logoer, danske sedler, produkter og rapperens foto eller musikvideo.
+
 | Navn | Sådan beder brugeren om den | Kode | Opskrift | Preview | Eksempel |
 |---|---|---|---|---|---|
 | **Ægte-3D historie** (gemt 2026-12-20) | "Ægte-3D", "realistisk 3D som Jamaika-videoen", "med rigtige sedler/Netto/Lidl og rapperens billede" | `template/aegte-3d/` | `references/aegte-3d-historie.md` | `references/aegte-3d-preview.jpg` | `videoer/eksempel-aegte-3d/` ("Fuld Tank", 32 s, med 3D-masken) |
-| **FOTO-2.5D collage-historie** (gemt 2026-12-20) | "foto-2.5D", "kun realistiske billeder", "som Gilli/DC/B100-videoerne", "med billeder fra Google og rapperen klippet ud" | `template/foto-25d/` | `references/foto-25d-collage.md` | `references/foto-25d-preview.jpg` | `videoer/eksempel-foto-25d/` ("Hele historien", 26,7 s, opslagstavle) |
+| **FOTO-2.5D collage-historie** (gemt 2026-12-20) | "foto-2.5D", "2.5D collage", "som Gilli/DC/B100-videoerne" | `template/foto-25d/` | `references/foto-25d-collage.md` | `references/foto-25d-preview.jpg` | `videoer/eksempel-foto-25d/` ("Hele historien", 26,7 s, opslagstavle) |
 
 Når en gemt stil bruges på en ny sang: kopiér kode-mappen, skriv `LINES` og `CAM` efter ordtiderne, byg stederne fra teksten, bed om rapperens foto (`?foto=`), og hold RAPFRADK-vandmærket og det sømløse loop. Ægte-3D har sin egen finish (dybdeskarphed, bloom, motion blur på whip, korn, vignet), så papir- og 2'er-punkterne i §4–§5 gælder ikke for den. Det samme gælder FOTO-2.5D (spot, støv, vignet, korn, skygger fra én lampe). Her skal **sættet være nyt for hvert edit**: se listen og "Brugte sæt" i `references/foto-25d-collage.md`, og skriv det nye sæt ind bagefter.
 
