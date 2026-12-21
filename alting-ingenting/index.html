@@ -1,0 +1,109 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- UKENDT KUNSTNER – ALTING/INGENTING (54,5 s = 80 slag à 88 BPM, 9:16). Stil: ALL-IN – spillekort på et grønt casinobord set oppefra.
+     Bordet er én stor filt-verden: 16 zoner ligger på en ring, og kameraet kører én gang rundt (360°) i én tagning. Hver linje er en bogstavelig
+     scene med kort, jetoner og 2,5D pop-up-rekvisitter (champagne, boardingpas, pandekager, lagen, cigar, tukaner, kamera, hænder, roulette, krone).
+     Overgange: kamera-pan langs bordet med bevægelses-sløring, zoom ud over en kæmpe kortspredning, blitz-hvidt, kort der springer fra zone til zone.
+     Loop: til sidst rives alt af bordet ("ingenting"), kortene flyver tilbage i bunken, og kameraet står præcis som i frame 0. Vandmærke RAPFRADK.
+     Kontrakt: #c, renderAt(t), TOTAL, window.ready, ?scale= -->
+<style>
+@font-face{font-family:PF;font-weight:900;src:url(fonts/playfair-display-latin-900-normal.woff2)}
+@font-face{font-family:PF;font-weight:700;src:url(fonts/playfair-display-latin-700-normal.woff2)}
+@font-face{font-family:PFI;font-weight:900;src:url(fonts/playfair-display-latin-900-italic.woff2)}
+@font-face{font-family:PFI;font-weight:700;src:url(fonts/playfair-display-latin-700-italic.woff2)}
+@font-face{font-family:CZ;font-weight:900;src:url(fonts/cinzel-latin-900-normal.woff2)}
+@font-face{font-family:CZ;font-weight:700;src:url(fonts/cinzel-latin-700-normal.woff2)}
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
+html,body{margin:0;background:#000}canvas{width:540px;height:960px;display:block}
+</style></head><body><canvas id="c"></canvas>
+<script src="fin.js"></script>
+<script src="timing.js"></script>
+<script>
+const W=1080,H=1920,SC=+(new URLSearchParams(location.search).get('scale')||1);
+const c=document.getElementById('c');c.width=W*SC;c.height=H*SC;const M=c.getContext('2d');let X=M,T=0;
+const PI=Math.PI,TAU=PI*2,R=FIN.R;
+const norm=s=>s.toLowerCase().replace(/[^a-zæøåé']/g,'');
+</script>
+<script src="kort.js"></script>
+<script src="scener.js"></script>
+<script>
+// ---------- filt ----------
+const FELTT=(()=>{const s=512,cv=FIN.mk(s,s),x=cv.getContext('2d'),d=x.createImageData(s,s),r=R(17),b=hx(FELT);
+ const lo=[];for(let i=0;i<64;i++)lo.push(r());
+ for(let y=0;y<s;y++)for(let xx=0;xx<s;xx++){const i=(y*s+xx)*4,l=lo[((y>>6)*8+(xx>>6))%64]*.0+.5*Math.sin(xx/s*TAU*2+Math.sin(y/s*TAU*3)*1.3)*.5+.5*Math.sin(y/s*TAU*2+1.7)*.5;
+  const n=(r()+r()+r()-1.5)*26+l*10;d.data[i]=b[0]+n*.55;d.data[i+1]=b[1]+n;d.data[i+2]=b[2]+n*.7;d.data[i+3]=255}
+ x.putImageData(d,0,0);x.globalAlpha=.12;x.strokeStyle='#bfe8cf';x.lineWidth=.7;for(let i=0;i<900;i++){const px=r()*s,py=r()*s,a=r()*TAU,l=3+r()*7;x.beginPath();x.moveTo(px,py);x.lineTo(px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}
+ x.globalAlpha=.1;x.strokeStyle='#021a10';for(let i=0;i<700;i++){const px=r()*s,py=r()*s,a=r()*TAU,l=3+r()*6;x.beginPath();x.moveTo(px,py);x.lineTo(px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}return cv})();
+let FELTP=null;
+function feltPrints(cam){// guld-tryk mellem zonerne (kulør-symboler) – giver fornemmelse af fart under pan
+ ['s','h','c','d'].forEach((s,i)=>{for(let k=0;k<4;k++){const j=i*4+k+.5,z=zf(j);X.save();X.translate(z.x,z.y);X.rotate(z.a);pipPath(s,0,140,190);X.strokeStyle='rgba(216,176,90,.22)';X.lineWidth=5;X.stroke();pipPath(s,0,140,160);X.lineWidth=2;X.stroke();X.restore()}})}
+// ---------- verden ----------
+const WC=FIN.mk(W*SC,H*SC),WX=WC.getContext('2d');
+function reset(x){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.filter='none';x.globalCompositeOperation='source-over';x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;x.setLineDash([])}
+function camMatrix(t,withFx){const cm=camAt(t),z=zf(cm.k),ca=Math.cos(z.a),sa=Math.sin(z.a),Fx=z.x+cm.ox*ca-cm.oy*sa,Fy=z.y+cm.ox*sa+cm.oy*ca;
+ let dx=0,dy=0,rot=0,s=1;if(withFx){const b=FIN.bob(t,BEAT,KEYS,.55),sh=FIN.shake(t,SHK);dx=b.dx+sh.dx;dy=b.dy+sh.dy;rot=b.rot+sh.rot;s=b.s}
+ const m=new DOMMatrix();m.translateSelf(540+dx,1120+dy);m.rotateSelf(rot*180/PI);m.scaleSelf(cm.z*s,cm.z*s);m.rotateSelf(-z.a*180/PI);m.translateSelf(-Fx,-Fy);return{m,cm,F:[Fx,Fy]}}
+function zoneVisible(j,cm,t){if(j===0){if(!(t<4.6||t>51))return false}else{const w=ZWIN[j];if(t<w[0]||t>w[1])return false}
+ let d=((j-cm.k)%NZ+NZ)%NZ;d=Math.min(d,NZ-d);return d<=1.25/Math.min(1,cm.z)}
+function drawWorld(t){const {m,cm,F}=camMatrix(t,true);reset(WX);X=WX;
+ WX.setTransform(SC,0,0,SC,0,0);WX.transform(m.a,m.b,m.c,m.d,m.e,m.f);
+ if(!FELTP)FELTP=WX.createPattern(FELTT,'repeat');const span=2600/cm.z;WX.fillStyle=FELTP;WX.fillRect(F[0]-span/2,F[1]-span/2,span,span);
+ feltPrints(cm);
+ for(let j=0;j<NZ;j++){if(!zoneVisible(j,cm,t))continue;const z=zf(j);WX.save();WX.translate(z.x,z.y);WX.rotate(z.a);dress(j);ZONES[j](t);WX.restore()}
+ springWorld(t);X=M;return{m,cm,F}}
+// ---------- tekst ----------
+const SMALL=new Set(['jeg','for','hun','vil',"ha'",'af','to','til','i','op','med','og','os','en','som','ja','end','du','fra','min','siger','hvad','når','ikk\'','skal','nogen','kan','få','mit','eller','det',"ik'",'mig','hør','yeah']);
+const EXIT=.22;let BLOCKS=null;
+function buildBlocks(){const out=[];LINES.forEach((L,li)=>{let cur=[];const chunks=[];L.w.forEach((w,k)=>{cur.push(w);if(w[2]&2||k===L.w.length-1){chunks.push(cur);cur=[]}});
+ chunks.forEach(ch=>{const items=ch.map(([w,t,f])=>{const key=!!(f&1),acc=!!(f&4),small=!key&&SMALL.has(norm(w));return{w:w.toUpperCase(),t,key,acc,small}});out.push({li,items})})});
+ out.forEach(b=>{b.t0=b.items[0].t-.05});out.forEach((b,i)=>{const nx=out[i+1];b.t1=nx?nx.t0-.03:TOTAL-.5});
+ const ctx=M;out.forEach(b=>{const n=b.items.length;const big=b.items.findIndex(it=>it.acc);
+  const lay=f=>{const base=(n<=2?132:n<=3?120:n<=4?104:92)*f;b.items.forEach((it,k)=>{it.s=k===big?Math.min(170,base*1.38):it.small?base*.7:it.key?base*1.08:base;ctx.font=`900 ${it.s}px PF`;ctx.letterSpacing='0px';it.wd=ctx.measureText(it.w).width});
+   const rows=[];let row=null;b.items.forEach((it,k)=>{const g=it.s*.26;if(k===big&&n>3||!row||row.w+it.wd+g>950){row={items:[],w:-g};rows.push(row)}row.items.push(it);row.w+=it.wd+g});
+   rows.forEach(r=>{if(r.w>950){const q=950/r.w;r.items.forEach(it=>{it.s*=q;it.wd*=q});r.w=950}});let y=200;rows.forEach(r=>{const h=Math.max(...r.items.map(it=>it.s));y+=h*.8;r.y=y;y+=h*.2});return{rows,h:y}};
+  let L=lay(1);if(L.h>640)L=lay(Math.max(.6,(640-200)/(L.h-200)));b.rows=L.rows;b.rows.forEach(r=>{let w=0;r.items.forEach((it,k)=>{w+=it.wd+(k<r.items.length-1?it.s*.26:0)});r.w=w})});return out}
+function paintWord(it,x,y,ex){const age=T-it.t+.04;if(age<0)return;const e=eo(cl(age/.22));let a=e*(it.small?.88:1),yy=y,blur=(1-e)*8;if(ex>0){a*=1-eo(ex);yy-=36*ex;blur+=ex*9}if(a<=.003)return;
+ X.save();if(blur>.4)X.filter=`blur(${(blur*SC).toFixed(1)}px)`;X.globalAlpha=a;X.font=`900 ${it.s}px PF`;X.letterSpacing='0px';const w=it.wd,cx=x+w/2,cy=yy-it.s*.36;let sc=1+.1*(1-e);if(it.key)sc*=[1.18,1.08,1.03][Math.floor(age*15)]??1;
+ X.translate(cx,cy);X.scale(sc,sc);X.translate(-cx,-cy);X.shadowColor='rgba(0,12,6,.92)';X.shadowBlur=20*SC;X.shadowOffsetY=5*SC;X.lineJoin='round';
+ if(it.acc){X.strokeStyle=GOLD2;X.lineWidth=it.s*.05;X.strokeText(it.w,x,yy);X.shadowColor='transparent';const g=X.createLinearGradient(x,yy-it.s,x,yy);g.addColorStop(0,'#ec3a34');g.addColorStop(1,'#a50f16');X.fillStyle=g;X.fillText(it.w,x,yy);
+  X.globalCompositeOperation='lighter';X.shadowColor='rgba(255,60,50,.6)';X.shadowBlur=26*SC;X.globalAlpha=a*.3;X.fillText(it.w,x,yy)}
+ else if(it.key){const g=X.createLinearGradient(x,yy-it.s,x+w,yy),sh=((T*.45+it.t*.13)%1.8)-.4;g.addColorStop(0,'#b88a3e');g.addColorStop(cl(sh-.18),GOLD);g.addColorStop(cl(sh),'#fff6d6');g.addColorStop(cl(sh+.18),GOLD);g.addColorStop(1,'#b88a3e');X.fillStyle=g;X.fillText(it.w,x,yy)}
+ else{X.fillStyle=CREAM;X.fillText(it.w,x,yy)}
+ X.restore();if(ex===0&&age<.3&&(it.key||it.acc)){const q=age/.3;glint(x+w*.86,yy-it.s*.72,150*Math.sin(PI*q),1-q*.4)}}
+function drawText(){for(const b of BLOCKS){if(T<b.t0||T>=b.t1+EXIT)continue;const ex=T>=b.t1?(T-b.t1)/EXIT:0;for(const r of b.rows){let x=(W-r.w)/2;r.items.forEach(it=>{paintWord(it,x,r.y,ex);x+=it.wd+it.s*.26})}}}
+// ---------- outro: plader på bordet (rives væk sammen med alt andet på "ingenting") ----------
+function ctaIcon(k){X.save();X.fillStyle=CREAM;if(k===0){pipPath('h',0,4,58);X.fill()}else if(k===1){X.fillRect(-6,-24,12,48);X.fillRect(-24,-6,48,12)}else{rr(-26,-20,52,34,10);X.fill();X.beginPath();X.moveTo(-12,12);X.lineTo(-18,28);X.lineTo(2,12);X.closePath();X.fill()}X.restore()}
+function drawCTA(t){const u=t-OUTRO;if(u<0)return;const ti=Tm.ing16;
+ const ta=eo(lin(u,0,.35))*(1-lin(t,ti,ti+.28));if(ta>0){X.save();X.globalAlpha=ta;txt('ALTING / INGENTING',540,1268,'900 44px CZ',GOLD2,{ls:6,sh:'rgba(0,0,0,.85)',sb:12,sy:3});txt('Ukendt Kunstner',540,1316,'900 34px PFI',CREAM,{sh:'rgba(0,0,0,.85)',sb:10,sy:3});X.restore()}
+ [['LIKE','hvis den ramte','r'],['FØLG','for mere','k'],['SKRIV','hvad du synes','g']].forEach(([a,b,col],k)=>{const t0=.3+k*.25;if(u<t0)return;const v=eo(lin(u,t0,t0+.3)),off=ei(lin(t,ti+.04+k*.06,ti+.4+k*.06));if(off>=1)return;
+  const y=1396+k*120,x0=(1-v)*-760+off*1300;X.save();X.translate(x0,0);X.globalAlpha=cl(v*2);
+  X.save();X.translate(540,y);X.rotate((1-v)*-.12+(k-1)*.006);X.translate(-540,-y);
+  X.save();X.globalAlpha*=.5;X.filter=`blur(${10*SC}px)`;rr(160,y-44,780,104,28);fs('#000');X.restore();
+  rr(150,y-52,780,104,28);const g=X.createLinearGradient(150,y-52,930,y+52);g.addColorStop(0,'#1d1b19');g.addColorStop(1,'#050505');X.fillStyle=g;X.fill();st(GOLD,4);rr(162,y-40,756,80,20);st('rgba(247,221,146,.35)',1.5);
+  X.save();X.translate(222,y);X.drawImage(chipTop(col,''),-46,-46,92,92);ctaIcon(k);X.restore();
+  txt(a,292,y+22,'900 62px CZ',CREAM,{al:'left',ls:3});X.font='900 62px CZ';X.letterSpacing='3px';const w=X.measureText(a).width;txt(b,292+w+24,y+17,'700 44px PFI',GOLD2,{al:'left'});
+  X.restore();X.restore()});
+ if(u>1.05){const a=eo(lin(u,1.05,1.4))*(1-lin(t,ti+.1,ti+.4));if(a>0){X.save();X.globalAlpha=a;txt('og ønsk det næste nummer',540,1782,'700 44px PFI',CREAM,{sh:'rgba(0,0,0,.9)',sb:12,sy:3});X.restore()}}}
+// ---------- efterbehandling ----------
+const LAMP=(()=>{const v=FIN.mk(W*SC,H*SC),x=v.getContext('2d'),g=x.createRadialGradient(540*SC,1060*SC,260*SC,540*SC,1000*SC,1250*SC);g.addColorStop(0,'#ffffff');g.addColorStop(.55,'#c9c2b2');g.addColorStop(1,'#2e3530');x.fillStyle=g;x.fillRect(0,0,W*SC,H*SC);return v})();
+function flashAt(t){let f=0;for(const [ft,fa] of FLASH){const d=t-ft;if(d>=-.03)f=Math.max(f,fa*(d<0?1+d/.03:Math.exp(-d*6.5)))}return f}
+function renderAt(t){T=t;reset(M);
+ const {m,cm}=drawWorld(t);
+ // bevægelses-sløring under hurtige pan
+ const prev=camMatrix(t-1/30,false).m,cur=camMatrix(t,false),p=prev.transformPoint(new DOMPoint(cur.F[0],cur.F[1])),vx=540-p.x,vy=1120-p.y,sp=Math.hypot(vx,vy);
+ M.fillStyle='#04140c';M.fillRect(0,0,W*SC,H*SC);
+ if(sp>22){const n=Math.min(9,Math.ceil(sp/14));for(let i=0;i<n;i++){M.globalAlpha=1/(i+1);const k=i/(n-1)*.7;M.drawImage(WC,-vx*k*SC,-vy*k*SC)}M.globalAlpha=1}else M.drawImage(WC,0,0);
+ // lampelys over bordet
+ M.save();M.globalCompositeOperation='multiply';M.drawImage(LAMP,0,0);M.restore();
+ M.save();M.globalCompositeOperation='lighter';const lg=M.createRadialGradient(540*SC,1000*SC,0,540*SC,1000*SC,900*SC);lg.addColorStop(0,'rgba(255,214,150,.09)');lg.addColorStop(1,'rgba(255,214,150,0)');M.fillStyle=lg;M.fillRect(0,0,W*SC,H*SC);M.restore();
+ // blitz
+ const fl=flashAt(t);if(fl>.005){M.save();M.setTransform(SC,0,0,SC,0,0);M.globalCompositeOperation='lighter';const g=M.createRadialGradient(FLPOS[0],FLPOS[1],0,FLPOS[0],FLPOS[1],1400);g.addColorStop(0,`rgba(255,255,255,${Math.min(1,fl)})`);g.addColorStop(.35,`rgba(255,250,235,${Math.min(1,fl*.8)})`);g.addColorStop(1,`rgba(255,245,225,${Math.min(1,fl*.55)})`);M.fillStyle=g;M.fillRect(0,0,W,H);
+  M.globalAlpha=Math.min(1,fl);M.fillStyle='rgba(255,255,255,.9)';M.beginPath();M.ellipse(FLPOS[0],FLPOS[1],1400*fl,22*fl,-.05,0,TAU);M.fill();M.restore()}
+ // efterbilleder efter "blænder"
+ const ab=lin(t,Tm.bla+.08,Tm.bla+.2)*(1-lin(t,Tm.bla+.4,Tm.mig+.1));if(ab>0){M.save();M.setTransform(SC,0,0,SC,0,0);M.globalCompositeOperation='screen';[[380,880,'rgba(255,80,200,'],[700,1180,'rgba(80,255,180,'],[520,1460,'rgba(120,160,255,']].forEach(([x,y,c],i)=>{const g=M.createRadialGradient(x,y,0,x,y,130);g.addColorStop(0,c+(.32*ab)+')');g.addColorStop(1,c+'0)');M.fillStyle=g;M.fillRect(x-130,y-130,260,260)});M.restore()}
+ reset(M);X=M;M.setTransform(SC,0,0,SC,0,0);drawText();drawCTA(t);
+ reset(M);FIN.grain(M,t,W*SC,H*SC,.03,.12);
+ // vandmærke (brugerens: RAPFRADK, lille og gennemsigtigt i midten, hele videoen)
+ reset(M);M.save();M.setTransform(SC,0,0,SC,0,0);M.globalAlpha=.24;M.font='40px Anton';M.letterSpacing='12px';M.textAlign='center';M.shadowColor='rgba(0,0,0,.5)';M.shadowBlur=5*SC;M.fillStyle='#ffffff';M.fillText('RAPFRADK',540,978);M.restore()}
+Promise.all(['900 100px PF','700 40px PF','900 40px PFI','700 40px PFI','900 40px CZ','700 40px CZ','40px Anton'].map(f=>document.fonts.load(f))).then(()=>{buildScenes();BLOCKS=buildBlocks();
+ DECK52.forEach(f=>cardFace(f[0],f[1]));cardBack();renderAt(0);window.ready=true});
+</script></body></html>
