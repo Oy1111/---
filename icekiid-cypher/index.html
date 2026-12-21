@@ -1,0 +1,160 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- ICEKIID – CYPHER (54,2 s = 168 slag à 186 BPM / 21 takter à 93 BPM, 9:16). Stil: DUGGET RUDE.
+     Hele videoen er en dugget bilrude om natten. Alt tegnes med en finger i duggen: tekst, figurer, aftryk af håndflade, knytnæve og læber.
+     Det, fingeren tørrer af, er klart glas, så byens bokeh-lys bag ruden skinner igennem stregerne; dryp løber ned fra stregerne.
+     Udenfor (bag glasset) står ting, der kun ses, hvor duggen er tørret af: en 1000-kroneseddel og en 2-krone på ruden, drengene i refleksveste.
+     Overgange: duggen vender tilbage (time-lapse), et pust af ånde, og kameraet glider langs ruden ("tag det videre").
+     Loop: til sidst dugger alt til igen, så sidste frame er den blanke rude fra frame 0. Vandmærke RAPFRADK.
+     Kontrakt: #c, renderAt(t), TOTAL, window.ready, ?scale= -->
+<style>
+@font-face{font-family:AN;src:url(fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:FH;src:url(fonts/indie-flower-latin-400-normal.woff2)}
+html,body{margin:0;background:#000}canvas{width:540px;height:960px;display:block}
+</style></head><body><canvas id="c"></canvas>
+<script src="fin.js"></script>
+<script src="timing.js"></script>
+<script>
+const W=1080,H=1920,SC=+(new URLSearchParams(location.search).get('scale')||1);
+const c=document.getElementById('c');c.width=W*SC;c.height=H*SC;const M=c.getContext('2d');
+const PI=Math.PI,TAU=PI*2;
+function cl(x,a=0,b=1){return x<a?a:x>b?b:x}
+function lin(t,a,b){return cl((t-a)/(b-a))}
+function eo(x){x=cl(x);return 1-(1-x)**3}
+function ei(x){x=cl(x);return x*x*x}
+function eio(x){x=cl(x);return x<.5?4*x*x*x:1-(-2*x+2)**3/2}
+function eb(x,k=1.7){x=cl(x);const c=k+1;return 1+c*(x-1)**3+k*(x-1)**2}
+function lerp(a,b,u){return a+(b-a)*u}
+function hr(n){const s=Math.sin(n*12.9898+78.233)*43758.5453;return s-Math.floor(s)}
+function mk(w,h){const k=document.createElement('canvas');k.width=w;k.height=h;return k}
+function reset(x){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.filter='none';x.globalCompositeOperation='source-over';x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetX=0;x.shadowOffsetY=0;x.lineCap='round';x.lineJoin='round'}
+const OUT=mk(W*SC,H*SC),OX=OUT.getContext('2d'),SM=mk(270,480),SX=SM.getContext('2d'),MK=mk(W*SC,H*SC),KX=MK.getContext('2d'),TMP=mk(W*SC,H*SC),TX=TMP.getContext('2d'),RIM=mk(W*SC,H*SC),RX=RIM.getContext('2d'),CR=mk(W*SC,H*SC),CX_=CR.getContext('2d');
+const IMG={};
+// ---------- kamera (glasset) ----------
+const SHK=[[.88,13],[15.54,7],[15.79,8],[16.43,16],[27.25,6],[49.75,14],[14.43,5],[14.75,5],[15.07,5],[22.89,7],[36.70,9]];
+function bobAt(t){const p=(((t-PH)%BEAT)+BEAT)%BEAT;return Math.exp(-p*7)}
+function camAt(t){let x=540,y=960,z=1,r=0;
+ x+=140*eio(lin(t,3.83,4.6))-140*eio(lin(t,5.2,5.7));// følg næsen
+ x+=700*eio(lin(t,18.30,18.58))+700*eio(lin(t,18.94,19.22))-1400*eio(lin(t,53.68,54.2));// "tag det videre" to gange; til sidst et sving tilbage til start (loop)
+ z+=.1*eio(lin(t,36.62,37.25))-.1*eio(lin(t,38.9,39.3));// kannibal-push
+ z+=.06*eio(lin(t,30.9,31.6))-.06*eio(lin(t,33.3,33.8));
+ const u=t/TOTAL*TAU;x+=12*Math.sin(u*2)+6*Math.sin(u*5+1);y+=10*Math.sin(u*3+2);r+=.004*Math.sin(u*2+.5);
+ z+=.007*bobAt(t);const s=FIN.shake(t,SHK);x-=s.dx;y-=s.dy;r+=s.rot;return{x,y,z,r}}
+function camT(x,cm){x.setTransform(SC,0,0,SC,0,0);x.translate(540,960);x.rotate(cm.r);x.scale(cm.z,cm.z);x.translate(-cm.x,-cm.y)}
+function parT(x,cm){x.setTransform(SC,0,0,SC,0,0);x.translate(540,960);x.scale(1+(cm.z-1)*.35,1+(cm.z-1)*.35);x.translate(-(540+(cm.x-540)*.3),-(960+(cm.y-960)*.3))}
+// ---------- udenfor: byens lys ----------
+function bokehSprite(r,col){const k=mk(2*r+4,2*r+4),x=k.getContext('2d');const g=x.createRadialGradient(r+2,r+2,0,r+2,r+2,r);g.addColorStop(0,col.replace('A','.5'));g.addColorStop(.75,col.replace('A','.6'));g.addColorStop(.92,col.replace('A','.95'));g.addColorStop(1,col.replace('A','0'));x.fillStyle=g;x.beginPath();x.arc(r+2,r+2,r,0,TAU);x.fill();return k}
+function glowSprite(r,col){const k=mk(2*r,2*r),x=k.getContext('2d');const g=x.createRadialGradient(r,r,0,r,r,r);g.addColorStop(0,col.replace('A','1'));g.addColorStop(.25,col.replace('A','.55'));g.addColorStop(.6,col.replace('A','.15'));g.addColorStop(1,col.replace('A','0'));x.fillStyle=g;x.fillRect(0,0,2*r,2*r);return k}
+const COLS=['rgba(255,176,88,A)','rgba(255,206,140,A)','rgba(232,240,255,A)','rgba(255,60,52,A)','rgba(110,196,255,A)','rgba(255,140,52,A)','rgba(140,255,190,A)'];
+const BS=COLS.map(cn=>bokehSprite(64,cn)),GS=COLS.map(cn=>glowSprite(128,cn));
+const BK=[];{let i=0;const add=(n,y0,y1,rr,cw)=>{for(let k=0;k<n;k++,i++){const q=hr(i*3.1+.7);let ci=0,acc=0;for(let j=0;j<cw.length;j++){acc+=cw[j];if(q<acc){ci=j;break}}BK.push({x:-320+hr(i*5.3+1)*2300,y:y0+hr(i*7.7+2)*(y1-y0),r:rr[0]+Math.pow(hr(i*2.9+3),2)*(rr[1]-rr[0]),a:.3+hr(i*4.1+4)*.65,c:ci,ph:hr(i*6.6+5)*TAU,f:1+Math.floor(hr(i*8.8+6)*3)})}};
+ add(26,120,560,[10,40],[.5,.28,.2,0,.02,0,0]);add(52,560,1250,[18,95],[.38,.14,.22,.1,.06,.07,.03]);add(34,1250,1850,[24,110],[.4,.1,.12,.18,.08,.12,0])}
+const GL=[[180,260,320,0,.5],[930,180,380,1,.45],[1500,300,330,0,.45],[-150,900,300,3,.3],[700,820,260,4,.25],[1250,980,300,5,.3],[360,1180,260,3,.3],[1650,1250,280,2,.3]];
+let REDS=[];// [x,y,r,a] skærm-koordinater (rødt lys bag røde ord)
+function drawOutside(t,cm){const x=OX;reset(x);x.setTransform(SC,0,0,SC,0,0);const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#060a12');g.addColorStop(.42,'#0b1424');g.addColorStop(.72,'#121b2a');g.addColorStop(1,'#0b111b');x.fillStyle=g;x.fillRect(0,0,W,H);
+ parT(x,cm);x.globalCompositeOperation='lighter';const u=t/TOTAL*TAU;
+ for(const [gx,gy,gr,gc,ga] of GL){x.globalAlpha=ga*(.9+.1*Math.sin(u*3+gx));x.drawImage(GS[gc],gx-gr,gy-gr,2*gr,2*gr)}
+ for(const b of BK){const bx=b.x+16*Math.sin(u*b.f+b.ph),by=b.y+6*Math.sin(u*b.f*2+b.ph*2);x.globalAlpha=b.a*(.82+.18*Math.sin(u*b.f*4+b.ph));x.drawImage(BS[b.c],bx-b.r,by-b.r,2*b.r,2*b.r);
+  if(b.y>1250){x.globalAlpha*=.35;x.drawImage(BS[b.c],bx-b.r*.5,by+b.r*.6,b.r,b.r*3.2)}}
+ // forbipasserende biler (lyskegler)
+ for(const [t0,d,y,dir,s,col] of SWEEP){const q=lin(t,t0,t0+d);if(q<=0||q>=1)continue;const sx=dir>0?lerp(-500,1900,q):lerp(1900,-500,q);x.globalAlpha=s*Math.sin(PI*q);x.drawImage(GS[col],sx-420,y-420,840,840);x.drawImage(GS[col],sx-150,y-150,300,300)}
+ reset(x);x.globalCompositeOperation='lighter';x.setTransform(SC,0,0,SC,0,0);
+ for(const [rx,ry,rr,ra,rh] of REDS){if(ra<=0)continue;const hh=rh??rr;x.globalAlpha=ra;x.drawImage(GS[3],rx-rr,ry-hh,2*rr,2*hh);x.globalAlpha=ra*.8;x.drawImage(GS[3],rx-rr*.6,ry-hh*.6,1.2*rr,1.2*hh)}
+ reset(x);for(const s of SCN)if(s.out&&t>=s.a-.6&&t<=s.b+1.2){reset(x);s.out(t,s.a>=20.5?{...cm,x:cm.x-1400}:cm)}
+ // regndråber på ydersiden af ruden
+ reset(x);camT(x,cm);if(!RPAT)RPAT=x.createPattern(RAIN,'repeat');x.globalAlpha=.9;x.fillStyle=RPAT;x.fillRect(-700,-700,4200,3400);reset(x)}
+const SWEEP=[[7.6,1.3,1250,1,.55,1],[21.4,1.6,1500,-1,.5,5],[31.95,1.05,1320,1,1,2],[44.2,1.4,1150,-1,.45,1],[47.0,1.5,1450,1,.4,0]];
+// ---------- glasset: dug og dråber ----------
+const FX0=-700,FY0=-700,FW=4200,FH=3400;
+const HZ=mk(420,340);{const x=HZ.getContext('2d');const d=x.createImageData(420,340);const n=(i,j)=>{let v=0,a=1,f=1/30;for(let o=0;o<4;o++){v+=a*Math.sin(i*f*1.7+o*3.1+Math.sin(j*f*1.3+o))*Math.cos(j*f*1.1-o*2.3+Math.sin(i*f*.9));a*=.5;f*=2.1}return v};
+ for(let j=0;j<340;j++)for(let i=0;i<420;i++){const k=(j*420+i)*4,v=n(i,j);const yy=(j*10+FY0)/H;const edge=Math.max(0,yy-.86)*1.3+Math.max(0,.06-yy)*1.2;const a=.5+.08*v+edge;d.data[k]=200;d.data[k+1]=211;d.data[k+2]=224;d.data[k+3]=255*Math.min(.86,a)}x.putImageData(d,0,0)}
+const DROP=mk(512,512);{const x=DROP.getContext('2d');for(let i=0;i<9000;i++){const px=hr(i*1.37)*512,py=hr(i*2.71+.3)*512,r=.35+Math.pow(hr(i*3.97+.6),4)*2.4;x.fillStyle='rgba(16,24,36,.15)';x.beginPath();x.arc(px+r*.35,py+r*.45,r,0,TAU);x.fill();x.fillStyle='rgba(255,255,255,.2)';x.beginPath();x.arc(px-r*.2,py-r*.25,r*.72,0,TAU);x.fill()}}
+const RAIN=mk(420,420);{const x=RAIN.getContext('2d');for(let i=0;i<46;i++){const px=hr(i*9.1+.2)*420,py=hr(i*4.3+.9)*420,r=3+Math.pow(hr(i*7.3+.1),2.5)*11;x.fillStyle='rgba(0,0,0,.38)';x.beginPath();x.ellipse(px,py,r,r*1.12,0,0,TAU);x.fill();const g=x.createRadialGradient(px,py+r*.3,0,px,py,r);g.addColorStop(0,'rgba(255,230,200,.25)');g.addColorStop(1,'rgba(255,230,200,0)');x.fillStyle=g;x.fill();x.fillStyle='rgba(255,255,255,.7)';x.beginPath();x.arc(px-r*.35,py-r*.4,r*.22,0,TAU);x.fill()}}
+let DPAT=null,RPAT=null;
+const VIG=mk(W,H);{const x=VIG.getContext('2d');const g=x.createRadialGradient(540,900,330,540,960,1260);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.5)');x.fillStyle=g;x.fillRect(0,0,W,H)}
+// ---------- fingeren: streger i masken (K = maskens kontekst, verdens-koordinater) ----------
+let K=KX,END=0;
+function al(t,end=END,d=.24){return 1-eo(lin(t,end,end+d))}
+function plen(p){const L=[0];for(let i=1;i<p.length;i++)L.push(L[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));return L}
+function C(cx,cy,r,a0=-PI/2,sw=TAU,n=40,ry=r){const p=[];for(let i=0;i<=n;i++){const a=a0+sw*i/n;p.push([cx+Math.cos(a)*r,cy+Math.sin(a)*ry])}return p}
+function B(p0,p1,p2,p3,n=22){const p=[];for(let i=0;i<=n;i++){const u=i/n,v=1-u;p.push([v*v*v*p0[0]+3*v*v*u*p1[0]+3*v*u*u*p2[0]+u*u*u*p3[0],v*v*v*p0[1]+3*v*v*u*p1[1]+3*v*u*u*p2[1]+u*u*u*p3[1]])}return p}
+function cat(...a){return [].concat(...a)}
+function tr(p,dx,dy,s=1,r=0){const c=Math.cos(r),sn=Math.sin(r);return p.map(([x,y])=>[dx+(x*c-y*sn)*s,dy+(x*sn+y*c)*s])}
+// stroke: tegnes fra t0 til t1 (efter længde). o: {w,end,a,drip(antal),id}
+function S(t,t0,t1,p,o={}){if(t<t0||p.length<2)return;const a=(o.a??1)*al(t,o.end??END,o.fd??.24);if(a<=.003)return;const w=o.w??24,L=plen(p),tot=L[L.length-1],u=t1>t0?(o.lin?lin(t,t0,t1):eio(lin(t,t0,t1))):1,lim=tot*u;
+ K.globalAlpha=a;K.lineWidth=w;K.beginPath();K.moveTo(p[0][0],p[0][1]);let i=1;for(;i<p.length&&L[i]<=lim;i++)K.lineTo(p[i][0],p[i][1]);if(i<p.length&&lim>L[i-1]){const f=(lim-L[i-1])/(L[i]-L[i-1]);K.lineTo(lerp(p[i-1][0],p[i][0],f),lerp(p[i-1][1],p[i][1],f))}
+ if(p.length===2&&tot<1){K.lineTo(p[0][0]+.1,p[0][1])}K.stroke();
+ const nd=o.drip??(w>=16?1:0),id=o.id??(p[0][0]*7.13+p[0][1]*3.71);for(let k=0;k<nd;k++){const f=.15+hr(id+k*17.3)*.75;if(u<f)continue;const j=Math.max(1,L.findIndex(v=>v>=tot*f)),q=p[j],td=t0+(t1-t0)*f+.25+hr(id+k*5.1)*.5;if(t<td)continue;drip(t,td,q[0]+(hr(id+k)-.5)*w*.3,q[1]+w*.35,30+hr(id+k*3.3)*130,a)}}
+function drip(t,td,x,y,Lm,a){const l=Lm*(1-Math.exp(-(t-td)*1.4)),wd=4.6;K.globalAlpha=a;K.lineWidth=wd;K.beginPath();K.moveTo(x,y);K.quadraticCurveTo(x+2,y+l*.5,x+(hr(x)*4-2),y+l);K.stroke();K.beginPath();K.arc(x+(hr(x)*4-2),y+l,wd*.95,0,TAU);K.fill()}
+function tap(t,t0,x,y,r=13,o={}){if(t<t0)return;const a=(o.a??1)*al(t,o.end??END);if(a<=.003)return;K.globalAlpha=a;K.beginPath();K.arc(x,y,r*(.6+.4*eo(lin(t,t0,t0+.06))),0,TAU);K.fill()}
+// fyldt flade, der tørres af nedefra (dir 'up') eller fra venstre ('right')
+function fillP(t,t0,t1,p,o={}){if(t<t0)return;const a=(o.a??1)*al(t,o.end??END);if(a<=.003)return;const u=eio(lin(t,t0,t1));let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const [x,y] of p){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+ K.save();K.beginPath();if(o.dir==='right')K.rect(x0-20,y0-20,(x1-x0+40)*u,y1-y0+40);else K.rect(x0-20,y1+20-(y1-y0+40)*u,x1-x0+40,(y1-y0+40)*u);K.clip();K.globalAlpha=a;K.beginPath();K.moveTo(p[0][0],p[0][1]);for(const q of p)K.lineTo(q[0],q[1]);K.closePath();K.fill();K.restore()}
+// håndskrift i duggen
+function WT(t,t0,t1,s,x,y,sz,o={}){if(t<t0)return;const a=(o.a??1)*al(t,o.end??END);if(a<=.003)return;K.save();K.font=`${sz}px FH`;K.textAlign=o.al||'center';K.textBaseline='alphabetic';const w=K.measureText(s).width,xl=o.al==='left'?x:x-w/2;
+ if(o.rot){K.translate(x,y);K.rotate(o.rot);K.translate(-x,-y)}K.beginPath();K.rect(xl-30,y-sz*1.2,(w+60)*(t1>t0?lin(t,t0,t1):1),sz*1.8);K.clip();K.globalAlpha=a;K.lineWidth=o.lw??sz*.1;K.strokeText(s,x,y);K.fillText(s,x,y);K.restore()}
+// aftryk: håndflade, knytnæve, læber (stempler, der trykkes på glasset)
+function seg(x,y,w,h,r){K.beginPath();K.roundRect(x-w/2,y-h/2,w,h,Math.min(w,h)/2);K.fill()}
+function palm(t,t0,x,y,s=1,rot=0,o={}){if(t<t0)return;const a=(o.a??1)*al(t,o.end??END);if(a<=.003)return;const g=1.06-.06*eo(lin(t,t0,t0+.08));K.save();K.translate(x,y);K.rotate(rot);K.scale(s*g,s*g);K.globalAlpha=a*.94;
+ K.beginPath();K.moveTo(-82,-52);K.bezierCurveTo(-94,20,-80,104,-30,130);K.bezierCurveTo(20,150,74,118,84,64);K.bezierCurveTo(92,14,90,-30,84,-56);K.bezierCurveTo(44,-74,-44,-74,-82,-52);K.fill();
+ const FJ=[[-62,-66,-.13,[46,38,30]],[-22,-76,-.04,[54,42,32]],[20,-76,.04,[52,40,30]],[58,-64,.13,[40,32,26]]];FJ.forEach(([fx,fy,fr,ls])=>{K.save();K.translate(fx,fy);K.rotate(fr);const L=ls[0]+ls[1]+ls[2]+8;seg(0,-L/2+6,33,L+12,16);K.restore()});
+ K.save();K.translate(-84,18);K.rotate(-.75);seg(0,-30,40,58,18);seg(0,-86,34,46,15);K.restore();
+ K.globalCompositeOperation='destination-out';K.globalAlpha=a*.5;K.lineWidth=3.2;FJ.forEach(([fx,fy,fr,ls])=>{K.save();K.translate(fx,fy);K.rotate(fr);let yy=0;for(let i=0;i<2;i++){yy-=ls[i]+3;K.beginPath();K.moveTo(-13,yy);K.lineTo(13,yy);K.stroke()}K.restore()});K.globalAlpha=a*.45;K.lineWidth=4.5;K.beginPath();K.moveTo(-76,4);K.quadraticCurveTo(-10,-16,66,-26);K.moveTo(-78,36);K.quadraticCurveTo(-20,24,44,74);K.moveTo(-26,124);K.quadraticCurveTo(-44,60,-14,-34);K.stroke();K.restore()}
+function fist(t,t0,x,y,s=1,rot=0,o={}){if(t<t0)return;const a=(o.a??1)*al(t,o.end??END);if(a<=.003)return;const g=1.08-.08*eo(lin(t,t0,t0+.07));K.save();K.translate(x,y);K.rotate(rot);K.scale(s*g,s*g);K.globalAlpha=a*.95;
+ for(let i=0;i<4;i++){seg(-66+i*44,-30+(i==0||i==3?6:0),38,56,18);seg(-66+i*44,32,36,40,16)}seg(-100,40,40,70,18);
+ K.globalCompositeOperation='destination-out';K.globalAlpha=a*.5;K.lineWidth=4;for(let i=0;i<4;i++){K.beginPath();K.moveTo(-80+i*44,4);K.lineTo(-52+i*44,4);K.stroke()}K.restore()}
+function lips(t,t0,x,y,s=1,o={}){if(t<t0)return;const a=(o.a??1)*al(t,o.end??END);if(a<=.003)return;const g=1.06-.06*eo(lin(t,t0,t0+.08));K.save();K.translate(x,y);K.scale(s*g,s*g);K.globalAlpha=a*.92;
+ K.beginPath();K.moveTo(-120,0);K.bezierCurveTo(-90,-30,-55,-62,-25,-50);K.bezierCurveTo(-12,-45,-5,-38,0,-34);K.bezierCurveTo(5,-38,12,-45,25,-50);K.bezierCurveTo(55,-62,90,-30,120,0);K.bezierCurveTo(60,-6,-60,-6,-120,0);K.fill();
+ K.beginPath();K.moveTo(-116,8);K.bezierCurveTo(-60,10,60,10,116,8);K.bezierCurveTo(90,52,40,72,0,72);K.bezierCurveTo(-40,72,-90,52,-116,8);K.fill();
+ K.globalCompositeOperation='destination-out';K.globalAlpha=a*.5;K.lineWidth=3.5;for(let i=-5;i<=5;i++){K.beginPath();K.moveTo(i*19,-36+Math.abs(i)*2);K.lineTo(i*21,-12);K.moveTo(i*19,14);K.lineTo(i*22,56-Math.abs(i)*3);K.stroke()}K.restore()}
+// flipbog: tegning k vises i [t0+k·P, t0+(k+1)·P] og dugger væk på .12 s
+function flip(t,t0,t1,P,fn){if(t<t0)return;const n=Math.floor((t1-t0)/P);const k1=Math.min(n,Math.floor((t-t0)/P));for(let k=Math.max(0,k1-1);k<=k1;k++){const s=t0+k*P,e=k<n?s+P:1e9;const a=t<e?1:1-lin(t,e,e+.12);if(a>0)fn(k,a,s)}}
+// ---------- ånde-pust (tæt dug, der breder sig og tynder ud) ----------
+const BLOOM=[];
+function bloom(t){for(const [t0,bx,by] of BLOOM){const u=t-t0;if(u<0||u>1.1)continue;const R=380+1500*eo(u/.32),a=u<.16?u/.16*.86:.86*(1-eo((u-.16)/.8));M.setTransform(SC,0,0,SC,0,0);for(let k=0;k<3;k++){const cx=bx+(k-1)*160,cy=by-k*90,g=M.createRadialGradient(cx,cy,0,cx,cy,R*(1-k*.12));g.addColorStop(0,`rgba(200,212,224,${a})`);g.addColorStop(.7,`rgba(196,208,220,${a*.85})`);g.addColorStop(1,'rgba(196,208,220,0)');M.fillStyle=g;M.fillRect(0,0,W,H)}reset(M)}}
+// ---------- tekst: skrevet i duggen (skærm-koordinater) ----------
+let LAY=[];const LEND=[];
+function buildLay(){const x=KX;LAY=LINES.map((L,li)=>{const rows=[[]];L.w.forEach(w=>{rows[rows.length-1].push(w);if(w[2]&2)rows.push([])});const rr=rows.filter(r=>r.length);const out=[];const n=rr.length;
+  rr.forEach((row,ri)=>{let base=n>=4?94:108;const sz=w=>w[2]&1?base*1.2:base;x.font=`${base}px FH`;const sp=x.measureText(' ').width*.9;let tot=0;row.forEach((w,i)=>{x.font=`${sz(w)}px FH`;tot+=x.measureText(w[0]).width+(i?sp:0)});const f=Math.min(1,960/tot);
+   let xx=540-tot*f/2;const y=(n>=4?300:330)+ri*(n>=4?112:132);row.forEach((w,i)=>{const s=sz(w)*f;x.font=`${s}px FH`;const wd=x.measureText(w[0]).width;out.push({s:w[0],t:w[1],f:w[2],x:xx,y,sz:s,wd});xx+=wd+sp*f})});
+  out.forEach((w,i)=>{const nx=out[i+1];w.d=cl((nx?nx.t:w.t+.3)-w.t,.12,.3)});return out});
+ LINES.forEach((L,i)=>LEND.push(i+1<LINES.length?LINES[i+1].w[0][1]-.06:53.72))}
+function lineAlpha(t,i){const t0=LINES[i].w[0][1];if(t<t0-.02)return 0;return 1-eo(lin(t,LEND[i],LEND[i]+.24))}
+function drawLyrics(t){K.setTransform(SC,0,0,SC,0,0);K.textAlign='left';K.textBaseline='alphabetic';
+ LAY.forEach((ws,li)=>{const a=lineAlpha(t,li);if(a<=0)return;ws.forEach((w,wi)=>{if(t<w.t)return;const u=lin(t,w.t,w.t+w.d);K.save();K.beginPath();K.rect(w.x-12,w.y-w.sz*1.15,(w.wd+24)*u,w.sz*1.75);K.clip();K.font=`${w.sz}px FH`;K.globalAlpha=a;K.lineWidth=w.sz*.1;K.strokeText(w.s,w.x,w.y);K.fillText(w.s,w.x,w.y);K.restore();
+  const id=li*31+wi;if(hr(id)<.4){const td=w.t+w.d+.25+hr(id+1)*.6;if(t>td)drip(t,td,w.x+w.wd*(.15+.7*hr(id+2)),w.y+w.sz*.12,25+hr(id+3)*110,a)}
+  if(w.f&4)REDS.push([w.x+w.wd/2,w.y-w.sz*.28,w.wd*.5+70,a*.95*eo(lin(t,w.t,w.t+.2)),w.sz*.75])})})}
+// ---------- outro: LIKE / FØLG / SKRIV skrevet i duggen ----------
+function cta(t){if(t<OUTRO-.05)return;const E=53.72;K.setTransform(SC,0,0,SC,0,0);const rows=[['LIKE','hvis den ramte'],['FØLG','for mere'],['SKRIV','hvad du synes']];
+ rows.forEach(([b,s],i)=>{const t0=OUTRO+i*.25,y=1420+i*124;if(t<t0)return;const ic=[[200,y-34]];const o={end:E,w:13,drip:0};
+  if(i==0)S(t,t0,t0+.22,cat(B([200,y-4],[150,y-40],[175,y-86],[200,y-60]),B([200,y-60],[225,y-86],[250,y-40],[200,y-4])),o);
+  if(i==1){S(t,t0,t0+.2,C(200,y-38,34),o);S(t,t0+.12,t0+.22,[[200,y-58],[200,y-18]],o);S(t,t0+.16,t0+.26,[[180,y-38],[220,y-38]],o)}
+  if(i==2){K.globalAlpha=1;S(t,t0,t0+.24,[[170,y-68],[232,y-68],[240,y-60],[240,y-22],[232,y-14],[198,y-14],[180,y+4],[184,y-14],[170,y-14],[162,y-22],[162,y-60],[170,y-68]],o)}
+  WT(t,t0+.04,t0+.3,b,262,y,96,{al:'left',end:E,lw:9.5});K.font='96px FH';const bw=K.measureText(b).width;WT(t,t0+.18,t0+.5,s,262+bw+26,y,60,{al:'left',end:E,lw:6})});
+ WT(t,OUTRO+.75,OUTRO+1.1,'og ønsk det næste nummer',262,1420+2*124+72,54,{al:'left',end:E,lw:5.4});
+ if(t>=OUTRO)REDS.push([200,1386,150,.8*al(t,E)*eo(lin(t,OUTRO,OUTRO+.2))])}
+// ---------- render ----------
+const SCN=[];function scn(a,b,draw,out){SCN.push({a,b,draw,out})}
+function renderAt(t){T=t;REDS=[];const cm=camAt(t);
+ // maske først (røde lys afhænger af teksten)
+ reset(KX);KX.clearRect(0,0,MK.width,MK.height);K=KX;K.fillStyle='#000';K.strokeStyle='#000';
+ for(const s of SCN){if(t<s.a-.05||t>s.b+.6)continue;const cs=s.a>=20.5?{...cm,x:cm.x-1400}:cm;reset(K);K.fillStyle='#000';K.strokeStyle='#000';camT(K,cs);END=s.b;s.draw(t,cs)}
+ reset(K);K.fillStyle='#000';K.strokeStyle='#000';drawLyrics(t);reset(K);K.fillStyle='#000';K.strokeStyle='#000';cta(t);reset(K);
+ drawOutside(t,cm);
+ // dug = udsigten sløret + dis + småbitte dråber
+ reset(SX);SX.filter='blur(8px)';SX.drawImage(OUT,0,0,270,480);reset(M);M.imageSmoothingQuality='high';M.drawImage(SM,-10*SC,-10*SC,W*SC+20*SC,H*SC+20*SC);
+ camT(M,cm);M.drawImage(HZ,FX0,FY0,FW,FH);if(!DPAT)DPAT=M.createPattern(DROP,'repeat');M.globalAlpha=.7;M.fillStyle=DPAT;M.fillRect(FX0,FY0,FW,FH);reset(M);
+ // kant af større dråber rundt om stregerne
+ reset(RX);RX.globalCompositeOperation='copy';RX.drawImage(MK,0,0);RX.globalCompositeOperation='source-in';RX.fillStyle='#fff';RX.fillRect(0,0,RIM.width,RIM.height);reset(M);M.filter=`blur(${6*SC}px)`;M.globalAlpha=.38;M.drawImage(RIM,0,0);reset(M);
+ // klart glas, hvor fingeren har tørret
+ reset(TX);TX.globalCompositeOperation='copy';TX.drawImage(OUT,0,0);TX.globalCompositeOperation='destination-in';TX.filter=`blur(${1.1*SC}px)`;TX.drawImage(MK,0,0);reset(M);M.drawImage(TMP,0,0);
+ bloom(t);
+ M.setTransform(SC,0,0,SC,0,0);M.drawImage(VIG,0,0,W,H);reset(M);FIN.grain(M,t,W*SC,H*SC,.022,.07);
+ // vandmærke (brugerens: RAPFRADK, lille og gennemsigtigt i midten, hele videoen; mørk kant fordi duggen er lys)
+ reset(M);M.save();M.setTransform(SC,0,0,SC,0,0);M.globalAlpha=.3;M.font='40px AN';M.letterSpacing='12px';M.textAlign='center';M.lineJoin='round';M.lineWidth=3.5;M.strokeStyle='rgba(12,14,18,.95)';M.strokeText('RAPFRADK',540,978);M.shadowColor='rgba(0,0,0,.5)';M.shadowBlur=5*SC;M.fillStyle='#ffffff';M.fillText('RAPFRADK',540,978);M.restore()}
+let T=0;
+const loadImg=(src)=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>no(new Error('billede '+src));im.src=src});
+</script>
+<script src="scenes.js"></script>
+<script>
+Promise.all([document.fonts.load('40px FH'),document.fonts.load('40px AN'),loadImg('assets/penge/seddel-1000.png').then(i=>IMG.n1000=i),loadImg('assets/penge/moent-2kr.png').then(i=>IMG.c2=i)]).then(()=>{buildLay();renderAt(0);window.ready=true}).catch(e=>{document.title='FEJL '+e.message;console.error(e)});
+</script></body></html>
