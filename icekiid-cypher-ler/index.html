@@ -1,0 +1,163 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- ICEKIID – CYPHER (54,2 s = 168 slag à 186 BPM / 21 takter à 93 BPM, 9:16). Stil: MODELLERVOKS (claymation).
+     Alt er formet i ler og animeret stop-motion på 2'ere (15 billeder/s): en lille scene med petrol væg med trykkede prikker og et okkerfarvet bord.
+     Hver figur er en klump ler: blød kant-skygge (lys fra øverst til venstre), fingeraftryk og værktøjsspor i overfladen, slagskygge på væg/bord,
+     og "boil" (figurerne flytter sig en anelse mellem hvert billede, som når animatoren rører dem).
+     Teksten er rullede ler-bogstaver, der popper op med squash-stretch og bliver mast flade, når linjen er slut.
+     Overgange: én klump bliver mast og formet om til den næste ting, og kameraet glider langs væggen ("tag det videre").
+     Loop: frame 0 er den tomme scene med en lille lerklump; til sidst bliver alt mast, og klumpen ligger der igen. Væggen gentager sig, så kameraet ikke skal tilbage.
+     Kontrakt: #c, renderAt(t), TOTAL, window.ready, ?scale= -->
+<style>
+@font-face{font-family:AN;src:url(fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:FR;font-weight:700;src:url(fonts/fredoka-latin-700-normal.woff2)}
+@font-face{font-family:FR;font-weight:600;src:url(fonts/fredoka-latin-600-normal.woff2)}
+@font-face{font-family:PA;src:url(fonts/pacifico-latin-400-normal.woff2)}
+html,body{margin:0;background:#000}canvas{width:540px;height:960px;display:block}
+</style></head><body><canvas id="c"></canvas>
+<script src="fin.js"></script>
+<script src="timing.js"></script>
+<script>
+const W=1080,H=1920,SC=+(new URLSearchParams(location.search).get('scale')||1);
+const c=document.getElementById('c');c.width=W*SC;c.height=H*SC;const M=c.getContext('2d');
+const PI=Math.PI,TAU=PI*2;
+function cl(x,a=0,b=1){return x<a?a:x>b?b:x}
+function lin(t,a,b){return cl((t-a)/(b-a))}
+function eo(x){x=cl(x);return 1-(1-x)**3}
+function ei(x){x=cl(x);return x*x*x}
+function eio(x){x=cl(x);return x<.5?4*x*x*x:1-(-2*x+2)**3/2}
+function lerp(a,b,u){return a+(b-a)*u}
+function hr(n){const s=Math.sin(n*12.9898+78.233)*43758.5453;return s-Math.floor(s)}
+function mk(w,h){const k=document.createElement('canvas');k.width=Math.max(1,Math.round(w));k.height=Math.max(1,Math.round(h));return k}
+function reset(x){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.filter='none';x.globalCompositeOperation='source-over';x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetX=0;x.shadowOffsetY=0;x.lineCap='round';x.lineJoin='round'}
+function mixc(a,b,u){const p=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));const A=p(a),B=p(b);return 'rgb('+A.map((v,i)=>Math.round(lerp(v,B[i],u))).join(',')+')'}
+// ---------- palet (modellervoks) ----------
+const P={wall:'#2c6b7a',wallD:'#21525f',dot:'#3a8493',floor:'#d69b4c',floorD:'#b67a33',cream:'#f4e7cf',yel:'#f4c23c',red:'#d9412f',redD:'#a92b1f',grn:'#5aa94b',grnD:'#3b7e33',blue:'#3f7fd0',navy:'#273a63',pink:'#ec8fa6',brown:'#7b4a2b',choc:'#5a3420',wood:'#c8894f',skin:'#e7ae80',skin2:'#a9683f',wht:'#f7f2e8',blk:'#25211f',grey:'#9aa1a6',silver:'#c9cdd2',gold:'#e9b531',purp:'#7d5bb3',org:'#ee8a2c',tan:'#d9a777'};
+// ---------- lag ----------
+function layer(){const k=mk(W*SC,H*SC);return [k,k.getContext('2d')]}
+const [LMc,LM]=layer(),[LTc,LT]=layer(),[LXc,LX]=layer();
+const TMPS={};function tmp(w,h,i){const k=w+'x'+h+'_'+i;if(!TMPS[k])TMPS[k]=mk(w,h);return TMPS[k]}
+// ler-pas: blød kant-skygge nederst til højre, lys kant øverst til venstre, lidt glans. Returnerer alfa i halv opløsning (til slagskygge).
+function clay(L,o){const x=L.getContext('2d');const w=Math.ceil(L.width/2),h=Math.ceil(L.height/2),k=SC/2;
+ const A=tmp(w,h,0),B=tmp(w,h,1),ax=A.getContext('2d'),bx=B.getContext('2d');reset(ax);ax.globalCompositeOperation='copy';ax.drawImage(L,0,0,w,h);
+ const pass=(col,dx,dy,blur,alpha)=>{if(alpha<=0)return;reset(bx);bx.globalCompositeOperation='copy';bx.fillStyle=col;bx.fillRect(0,0,w,h);bx.globalCompositeOperation='destination-out';bx.filter=`blur(${blur*k}px)`;bx.drawImage(A,dx*k,dy*k);reset(x);x.globalCompositeOperation='source-atop';x.globalAlpha=alpha;x.drawImage(B,0,0,L.width,L.height);reset(x)};
+ pass('rgb(48,22,10)',-o.d,-o.d,o.b,o.dark);if(o.vol)pass('rgb(40,18,8)',-o.d*2.8,-o.d*2.8,o.b*2.6,o.vol);pass('rgb(255,238,210)',o.d,o.d,o.b,o.light);if(o.spec)pass('rgb(255,255,255)',o.d*.45,o.d*.45,o.b*.32,o.spec);if(o.ao)pass('rgb(40,18,8)',0,0,o.b*1.7,o.ao);return A}
+function dropShadow(A,dx,dy,blur,alpha){const w=A.width,h=A.height,k=SC/2,B=tmp(w,h,1),bx=B.getContext('2d');reset(bx);bx.globalCompositeOperation='copy';bx.filter=`blur(${blur*k}px)`;bx.drawImage(A,0,0);reset(bx);bx.globalCompositeOperation='source-in';bx.fillStyle='rgb(20,12,8)';bx.fillRect(0,0,w,h);reset(M);M.globalAlpha=alpha;M.drawImage(B,dx*SC,dy*SC,W*SC,H*SC);reset(M)}
+// ---------- ler-tekstur: fingeraftryk, værktøjsspor, små pletter (følger hver figurs transform) ----------
+const TEX=mk(320,320);{const x=TEX.getContext('2d');const R=(i)=>hr(i*1.731+.37);
+ const wrap=(f)=>{for(const ox of [-320,0,320])for(const oy of [-320,0,320]){x.save();x.translate(ox,oy);f();x.restore()}};
+ for(let i=0;i<160;i++){const px=R(i)*320,py=R(i+500)*320,r=6+R(i+900)*34,dark=R(i+1300)<.5;wrap(()=>{const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,dark?'rgba(70,35,15,.07)':'rgba(255,250,240,.08)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(px-r,py-r,2*r,2*r)})}
+ for(let i=0;i<7;i++){const px=R(i+40)*320,py=R(i+80)*320,a0=R(i+120)*TAU,rr=10+R(i+160)*16;wrap(()=>{x.lineWidth=1.3;for(let k=0;k<7;k++){const r=rr*(.3+k*.16);x.strokeStyle='rgba(60,30,12,.09)';x.beginPath();x.ellipse(px,py,r,r*.72,a0,a0+.3,a0+PI*1.5);x.stroke();x.strokeStyle='rgba(255,250,240,.08)';x.beginPath();x.ellipse(px+1,py+1.2,r,r*.72,a0,a0+.3,a0+PI*1.5);x.stroke()}})}
+ for(let i=0;i<14;i++){const px=R(i+200)*320,py=R(i+240)*320,a=R(i+280)*TAU,l=14+R(i+320)*40;wrap(()=>{x.lineWidth=1.6;x.strokeStyle='rgba(60,30,12,.08)';x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+Math.cos(a+.5)*l*.6,py+Math.sin(a+.5)*l*.6,px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()})}
+ for(let i=0;i<1400;i++){const px=R(i+2000)*320,py=R(i+4000)*320;x.fillStyle=R(i+6000)<.5?'rgba(50,25,10,.08)':'rgba(255,255,255,.08)';x.fillRect(px,py,1.4,1.4)}}
+let TP=null;
+// ---------- tegne-primitiver (ctx = lagets kontekst i verdens-koordinater) ----------
+function fl(x,p,col){x.fillStyle=col;x.fill(p);const a=x.globalAlpha;x.fillStyle=TP;x.fill(p);x.globalAlpha=a}
+function blobP(rx,ry,seed=1,amp=.035,cx=0,cy=0){const p=new Path2D();const n=56;for(let i=0;i<=n;i++){const a=i/n*TAU;let r=1;for(let k=2;k<=5;k++)r+=amp*Math.sin(k*a+hr(seed*7+k)*TAU)/k*2;const X=cx+Math.cos(a)*rx*r,Y=cy+Math.sin(a)*ry*r;i?p.lineTo(X,Y):p.moveTo(X,Y)}p.closePath();return p}
+function blob(x,cx,cy,rx,ry,col,seed=1,amp=.035){fl(x,blobP(rx,ry,seed,amp,cx,cy),col)}
+function rr(x,X,Y,w,h,r,col){const p=new Path2D();p.roundRect(X,Y,w,h,Math.min(r,w/2,h/2));fl(x,p,col)}
+function polyP(pts){const p=new Path2D();pts.forEach(([X,Y],i)=>i?p.lineTo(X,Y):p.moveTo(X,Y));p.closePath();return p}
+function poly(x,pts,col,round=10){const p=polyP(pts);x.save();x.lineWidth=round;x.strokeStyle=col;x.stroke(p);x.strokeStyle=TP;x.stroke(p);x.restore();fl(x,p,col)}
+function coil(x,pts,w,col){if(pts.length<2)return;const p=new Path2D();pts.forEach(([X,Y],i)=>i?p.lineTo(X,Y):p.moveTo(X,Y));x.save();x.lineWidth=w;x.lineCap='round';x.lineJoin='round';x.strokeStyle=col;x.stroke(p);x.strokeStyle=TP;x.stroke(p);x.restore()}
+function bez(p0,p1,p2,p3,n=20){const p=[];for(let i=0;i<=n;i++){const u=i/n,v=1-u;p.push([v*v*v*p0[0]+3*v*v*u*p1[0]+3*v*u*u*p2[0]+u*u*u*p3[0],v*v*v*p0[1]+3*v*v*u*p1[1]+3*v*u*u*p2[1]+u*u*u*p3[1]])}return p}
+function arcP(cx,cy,r,a0,a1,n=24,ry=r){const p=[];for(let i=0;i<=n;i++){const a=lerp(a0,a1,i/n);p.push([cx+Math.cos(a)*r,cy+Math.sin(a)*ry])}return p}
+function part(pts,u){if(u>=1)return pts;const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const lim=L[L.length-1]*cl(u),o=[pts[0]];for(let i=1;i<pts.length;i++){if(L[i]<=lim)o.push(pts[i]);else{const f=(lim-L[i-1])/(L[i]-L[i-1]||1);o.push([lerp(pts[i-1][0],pts[i][0],f),lerp(pts[i-1][1],pts[i][1],f)]);break}}return o}
+function ctext(x,s,X,Y,sz,col,o={}){x.save();x.font=`${o.w||700} ${sz}px ${o.f||'FR'}`;x.textAlign=o.al||'center';x.textBaseline=o.bl||'alphabetic';if(o.ls)x.letterSpacing=o.ls+'px';x.lineJoin='round';const lw=o.lw??sz*.05;
+ if(o.side){const th=o.th??sz*.07;x.lineWidth=lw;x.strokeStyle=o.side;x.fillStyle=o.side;for(const f of [1,.5]){x.strokeText(s,X,Y+th*f);x.fillText(s,X,Y+th*f)}}
+ x.lineWidth=lw;x.strokeStyle=col;x.strokeText(s,X,Y);x.fillStyle=col;x.fillText(s,X,Y);x.fillStyle=TP;x.fillText(s,X,Y);x.restore()}
+// øjne og ansigt (på det øverste lag)
+function eye(x,X,Y,r,lx=0,ly=0,bl=0){blob(x,X,Y,r,r*(1-bl*.9),P.wht,X*.13+Y,.02);if(bl>.6)return;x.save();x.beginPath();x.ellipse(X,Y,r,r*(1-bl*.9),0,0,TAU);x.clip();x.fillStyle=P.blk;x.beginPath();x.arc(X+lx*r*.42,Y+ly*r*.42,r*.52,0,TAU);x.fill();x.fillStyle='rgba(255,255,255,.95)';x.beginPath();x.arc(X+lx*r*.42-r*.2,Y+ly*r*.42-r*.22,r*.15,0,TAU);x.fill();x.restore()}
+// ---------- stop-motion: tid på 2'ere, boil, pop og mas ----------
+const FPS2=15;function q2(t){return Math.floor(t*FPS2+1e-6)/FPS2}
+let TQ=0,STEP=0;
+function boil(id,a=1){return{x:(hr(id*3.1+STEP*.917)-.5)*2.2*a,y:(hr(id*5.7+STEP*1.313)-.5)*2.2*a,r:(hr(id*7.3+STEP*.771)-.5)*.012*a,s:1+(hr(id*9.1+STEP*1.07)-.5)*.012*a}}
+// pop: skala [sx,sy] for en ting, der dukker op ved t0 (fjeder med squash-stretch)
+function pop(t,t0,k=1){const u=t-t0;if(u<0)return[0,0];const s=1-Math.exp(-u*9*k)*Math.cos(u*22*k),st=.28*Math.exp(-u*7*k)*Math.sin(u*24*k);return[Math.max(0,s*(1-st*.7)),Math.max(0,s*(1+st))]}
+// mas: tingen bliver trykket flad ved t1 (d sek.)
+function mash(t,t1,d=.16){const u=lin(t,t1-d,t1);if(u<=0)return[1,1];if(u>=1)return[0,0];return[1+.32*eo(u),Math.max(0,1-eo(u)*1.02)]}
+// fald: [dy, sx, sy] for en ting, der falder ned fra h og lander ved t0
+function drop(t,t0,h=900,d=.28){if(t<t0-d)return null;if(t<t0){const u=lin(t,t0-d,t0);return[-h*(1-u*u),.9,1.12]}const u=t-t0;const sq=.3*Math.exp(-u*10)*Math.cos(u*26);return[0,1+sq*.8,1-sq]}
+// sæt en ting: id (til boil), x,y (anker = bundpunkt), [sx,sy], rot, fm(ctx main), ft(ctx top)
+function put(id,X,Y,S,rot,fm,ft,o={}){if(!S||S[0]<=.002||S[1]<=.002){PEND=[];return}if(PEND.length){for(const p of PEND)CSH.push([p[0],p[1],p[2]*Math.min(1.25,S[0]),p[3]*Math.min(1,S[1]*1.4),p[4]]);PEND=[]}const b=boil(id,o.boil??1);for(const [x,f] of [[o.layer||LM,fm],[o.top||LT,ft]]){if(!f)continue;x.save();x.translate(X+b.x,Y+b.y);x.rotate((rot||0)+b.r);x.scale(S[0]*b.s,S[1]*b.s);f(x);x.restore()}}
+function mul(a,b){return[a[0]*b[0],a[1]*b[1]]}
+// kontaktskygger på bordet
+let CSH=[],GLW=[],CURCAM=null,PEND=[];function csh(X,Y,rx,a=1){if(a>0)PEND.push([X,Y,rx,a,CURCAM])}// skyggen følger den næste put(): krymper og forsvinder med tingen
+function glow(X,Y,rx,a,col='255,240,200',ry){if(a>0)GLW.push([X,Y,rx,ry??rx,a,col,CURCAM])}
+// ---------- kamera ----------
+const SHK=[[.88,12],[16.43,16],[15.54,6],[15.79,7],[22.89,7],[49.75,15],[8.69,8],[7.43,6],[36.70,8],[19.79,6],[43.19,8],[52.12,7],[35.51,7],[24.16,6]];
+function bobAt(t){const p=(((t-PH)%BEAT)+BEAT)%BEAT;return Math.exp(-p*7)}
+function camAt(t){let x=540,y=1085,z=1.16,r=0;
+ x+=120*eio(lin(t,3.83,4.6))-120*eio(lin(t,5.2,5.7));// følg næsen
+ x+=700*eio(lin(t,18.30,18.62))+700*eio(lin(t,18.94,19.26));// "tag det videre" to gange (væggen gentager sig hver 175 px, så kameraet bliver derovre)
+ z+=.08*eio(lin(t,36.62,37.2))-.08*eio(lin(t,38.9,39.3));
+ z+=.05*eio(lin(t,30.9,31.6))-.05*eio(lin(t,33.3,33.8));
+ const u=t/TOTAL*TAU;x+=10*Math.sin(u*2)+5*Math.sin(u*5+1);y+=8*Math.sin(u*3+2);r+=.003*Math.sin(u*2+.5);
+ z+=.006*bobAt(t);const s=FIN.shake(t,SHK);x-=s.dx/z;y-=s.dy/z;r+=s.rot;return{x,y,z,r}}
+function camT(x,cm){x.setTransform(SC,0,0,SC,0,0);x.translate(540,960);x.rotate(cm.r);x.scale(cm.z,cm.z);x.translate(-cm.x,-cm.y)}
+// ---------- scenen: petrol væg med trykkede ler-prikker + okker bord (bygges én gang) ----------
+const SX0=-220,SY0=-120,SW=2900,SH=2160,FLOOR=1338;
+let SET=null;
+function buildSet(){const k=SC;SET=mk(SW*k,SH*k);const x=SET.getContext('2d');reset(x);x.setTransform(k,0,0,k,-SX0*k,-SY0*k);
+ const g=x.createLinearGradient(0,SY0,0,FLOOR+40);g.addColorStop(0,'#24596a');g.addColorStop(.55,P.wall);g.addColorStop(1,'#25606e');x.fillStyle=g;x.fillRect(SX0,SY0,SW,FLOOR-SY0+60);x.fillStyle=TP;x.globalAlpha=.9;x.fillRect(SX0,SY0,SW,FLOOR-SY0+60);x.globalAlpha=1;
+ // prikker (gentager sig hver 175 px vandret, så kameraet kan stå 1400 px til højre uden at noget skifter)
+ const D=mk(SW*k,SH*k),dx=D.getContext('2d');reset(dx);dx.setTransform(k,0,0,k,-SX0*k,-SY0*k);
+ for(let row=0;row<10;row++){const yy=-40+row*150,off=(row%2)*87.5;for(let xx=SX0-175+off;xx<SX0+SW+175;xx+=175){if(yy>FLOOR-70)continue;const sd=((Math.round((xx-off)/175)%4+4)%4)*3+row;blob(dx,xx,yy,21,20,P.dot,sd,.05)}}
+ const A=clay(D,{b:10,d:4,dark:.5,light:.4});x.setTransform(1,0,0,1,0,0);
+ {const w=A.width,h=A.height,B=tmp(w,h,1),bx=B.getContext('2d');reset(bx);bx.globalCompositeOperation='copy';bx.filter=`blur(${4*k/2}px)`;bx.drawImage(A,0,0);reset(bx);bx.globalCompositeOperation='source-in';bx.fillStyle='rgb(10,30,36)';bx.fillRect(0,0,w,h);x.globalAlpha=.45;x.drawImage(B,6*k,6*k,SET.width,SET.height);x.globalAlpha=1}
+ x.drawImage(D,0,0);
+ // skygge på væggen lige over bordet
+ x.setTransform(k,0,0,k,-SX0*k,-SY0*k);let g2=x.createLinearGradient(0,FLOOR-160,0,FLOOR+10);g2.addColorStop(0,'rgba(10,30,36,0)');g2.addColorStop(1,'rgba(10,30,36,.45)');x.fillStyle=g2;x.fillRect(SX0,FLOOR-160,SW,170);
+ // bordet
+ const F=mk(SW*k,SH*k),fx=F.getContext('2d');reset(fx);fx.setTransform(k,0,0,k,-SX0*k,-SY0*k);const fp=new Path2D();fp.moveTo(SX0-40,FLOOR+6);for(let xx=SX0-40;xx<=SX0+SW+40;xx+=40)fp.lineTo(xx,FLOOR+4*Math.sin(xx*.011)+3*Math.sin(xx*.031+1));fp.lineTo(SX0+SW+40,SY0+SH+40);fp.lineTo(SX0-40,SY0+SH+40);fp.closePath();
+ const gf=fx.createLinearGradient(0,FLOOR,0,1960);gf.addColorStop(0,'#c98d40');gf.addColorStop(.18,P.floor);gf.addColorStop(1,'#c7883c');fx.fillStyle=gf;fx.fill(fp);fx.fillStyle=TP;fx.fill(fp);fx.save();fx.scale(1.8,1.8);fx.globalAlpha=.8;fx.fillStyle=TP;fx.fill(new Path2D('M'+(SX0/1.8)+' '+(FLOOR/1.8)+'h'+(SW/1.8)+'v'+(SH/1.8)+'h-'+(SW/1.8)+'z'));fx.restore();
+ clay(F,{b:14,d:6,dark:.2,light:.5});
+ x.setTransform(1,0,0,1,0,0);x.drawImage(F,0,0);
+ // svag dybdeskarphed: hele baggrunden en anelse blød
+ const G=mk(SET.width,SET.height),gx=G.getContext('2d');gx.filter=`blur(${1.3*k}px)`;gx.drawImage(SET,0,0);x.clearRect(0,0,SET.width,SET.height);x.drawImage(G,0,0)}
+const VIG=mk(W,H);{const x=VIG.getContext('2d');let g=x.createRadialGradient(470,760,260,540,980,1250);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.7,'rgba(10,6,4,.22)');g.addColorStop(1,'rgba(10,6,4,.6)');x.fillStyle=g;x.fillRect(0,0,W,H)}
+const WARM=mk(W,H);{const x=WARM.getContext('2d');let g=x.createRadialGradient(330,520,0,330,520,900);g.addColorStop(0,'rgba(255,214,150,.16)');g.addColorStop(1,'rgba(255,214,150,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}
+// ---------- tekst: rullede ler-bogstaver (skærm-koordinater) ----------
+let LAY=[];const LEND=[];
+function wcol(f){return f&4?P.red:f&1?P.yel:P.cream}
+function buildLay(){const x=LX;LAY=LINES.map((L,li)=>{const rows=[[]];L.w.forEach(w=>{rows[rows.length-1].push(w);if(w[2]&2)rows.push([])});const rr_=rows.filter(r=>r.length);const out=[];const n=rr_.length;
+  rr_.forEach((row,ri)=>{const base=n>=4?90:104;const sz=w=>w[2]&1?base*1.16:base;x.font=`700 ${base}px FR`;const sp=base*.34;let tot=0;row.forEach((w,i)=>{x.font=`700 ${sz(w)}px FR`;tot+=x.measureText(w[0].toUpperCase()).width+(i?sp:0)});const f=Math.min(1,960/tot);
+   let xx=540-tot*f/2;const y=(n>=4?286:322)+ri*(n>=4?108:126);row.forEach((w,i)=>{const s=sz(w)*f;x.font=`700 ${s}px FR`;const wd=x.measureText(w[0].toUpperCase()).width;out.push({s:w[0].toUpperCase(),t:w[1],f:w[2],x:xx,y,sz:s,wd,ri});xx+=wd+sp*f})});return out});
+ LINES.forEach((L,i)=>LEND.push(i+1<LINES.length?LINES[i+1].w[0][1]-.04:53.72))}
+function drawLyrics(t){const x=LX;LAY.forEach((ws,li)=>{const t0=LINES[li].w[0][1];if(t<t0-.02||t>LEND[li]+.2)return;const ms=mash(t,LEND[li]+.16,.16);
+  ws.forEach((w,wi)=>{if(t<w.t)return;const pp=pop(t,w.t,1.15);const S=[Math.min(pp[0],1.03)*ms[0],pp[1]*ms[1]];if(S[1]<=.01)return;const b=boil(li*40+wi,.8);
+   x.save();x.setTransform(SC,0,0,SC,0,0);x.translate(w.x+w.wd/2+b.x,w.y+w.sz*.06+b.y);x.rotate(b.r*.6+(hr(li*9+wi)-.5)*.05);x.scale(S[0],S[1]);
+   ctext(x,w.s,0,-w.sz*.06,w.sz,wcol(w.f),{side:w.f&4?P.redD:w.f&1?'#b9871c':'#b9a27e',th:w.sz*.09,lw:w.sz*.085});x.restore()})})}
+// ---------- outro: LIKE / FØLG / SKRIV i ler på bordet ----------
+function cta(t){if(t<OUTRO-.05)return;const E=53.74;const x=LX;const rows=[['LIKE','hvis den ramte',P.red],['FØLG','for mere',P.yel],['SKRIV','hvad du synes',P.blue]];
+ rows.forEach(([bw,sm,col],i)=>{const t0=OUTRO+i*.25,y=1540+i*118;if(t<t0)return;const S=mul(pop(t,t0),mash(t,E+i*.05,.16));if(S[1]<=.01)return;const b=boil(900+i,.8);
+  x.save();x.setTransform(SC,0,0,SC,0,0);x.translate(200+b.x,y+b.y);x.scale(S[0],S[1]);
+  // ikon
+  if(i==0){const hp=new Path2D('M0 2 C-30 -18 -48 -38 -44 -58 C-40 -78 -12 -80 0 -60 C12 -80 40 -78 44 -58 C48 -38 30 -18 0 2 Z');fl(x,hp,col)}
+  if(i==1){blob(x,0,-34,40,40,col,7,.02);x.save();x.strokeStyle='#fff7e6';x.lineWidth=9;x.beginPath();x.moveTo(0,-56);x.lineTo(0,-12);x.moveTo(-22,-34);x.lineTo(22,-34);x.stroke();x.restore()}
+  if(i==2){const p=new Path2D();p.roundRect(-44,-74,88,62,20);p.moveTo(-20,-16);p.lineTo(-30,4);p.lineTo(-2,-16);fl(x,p,col);x.fillStyle='#fff7e6';for(let k=-1;k<=1;k++){x.beginPath();x.arc(k*20,-43,6,0,TAU);x.fill()}}
+  ctext(x,bw,62,0,96,P.cream,{al:'left',side:'#6b3d1f',th:8,lw:6});x.font='700 96px FR';const ww=x.measureText(bw).width;ctext(x,sm,62+ww+24,-4,56,P.choc,{al:'left',w:600,side:'rgba(0,0,0,0)',th:0,lw:2});x.restore()});
+ const t3=OUTRO+.75;if(t>=t3){const S=mul(pop(t,t3),mash(t,E+.15,.16));if(S[1]>.01){x.save();x.setTransform(SC,0,0,SC,0,0);x.translate(262,1540+2*118+70);x.scale(S[0],S[1]);ctext(x,'og ønsk det næste nummer',0,0,50,P.choc,{al:'left',w:600,lw:2});x.restore()}}}
+// ---------- render ----------
+const SCN=[];function scn(a,b,draw){SCN.push({a,b,draw})}
+function camFor(s,cm){return s.a>=20.2?{...cm,x:cm.x-1400}:cm}
+function renderAt(t){T=t;const tq=q2(t);TQ=tq;STEP=Math.round(tq*FPS2);CSH=[];GLW=[];const cm=camAt(tq);
+ for(const x of [LM,LT,LX]){reset(x);x.clearRect(0,0,W*SC,H*SC)}
+ for(const s of SCN){if(tq<s.a-.4||tq>s.b+.4)continue;const cs=camFor(s,cm);CURCAM=cs;PEND=[];for(const x of [LM,LT]){reset(x);camT(x,cs)}s.draw(tq,cs)}
+ for(const x of [LM,LT]){reset(x)}reset(LX);drawLyrics(tq);reset(LX);cta(tq);reset(LX);
+ // sammensæt: scene -> kontaktskygger -> hovedlag -> detaljer -> tekst
+ reset(M);camT(M,cm);M.imageSmoothingQuality='high';M.drawImage(SET,SX0,SY0,SW,SH);reset(M);
+ for(const [X,Y,rx,a,cc] of CSH){camT(M,cc);const g=M.createRadialGradient(X,Y,0,X,Y,rx);g.addColorStop(0,`rgba(60,28,8,${.5*a})`);g.addColorStop(.6,`rgba(60,28,8,${.28*a})`);g.addColorStop(1,'rgba(60,28,8,0)');M.fillStyle=g;M.save();M.translate(X,Y);M.scale(1,.2);M.translate(-X,-Y);M.beginPath();M.arc(X,Y,rx,0,TAU);M.fill();M.restore()}reset(M);
+ let A=clay(LMc,{b:20,d:7,dark:.5,light:.3,spec:.2,ao:.1,vol:.3});dropShadow(A,16,13,16,.42);reset(M);M.drawImage(LMc,0,0);
+ A=clay(LTc,{b:9,d:4,dark:.5,light:.3,spec:.2,vol:.22});dropShadow(A,7,6,6,.4);reset(M);M.drawImage(LTc,0,0);
+ for(const [X,Y,rx,ry,a,col,cc] of GLW){camT(M,cc);M.globalCompositeOperation='lighter';M.translate(X,Y);M.scale(1,ry/rx);const g=M.createRadialGradient(0,0,0,0,0,rx);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(.35,`rgba(${col},${a*.45})`);g.addColorStop(1,`rgba(${col},0)`);M.fillStyle=g;M.fillRect(-rx,-rx,2*rx,2*rx);reset(M)}
+ A=clay(LXc,{b:8,d:3.6,dark:.5,light:.32,spec:.22,vol:.18});dropShadow(A,10,9,9,.5);reset(M);M.drawImage(LXc,0,0);
+ // lys: varm spot fra venstre, vignet, lille lysflimmer pr. billede (stop-motion), korn
+ reset(M);M.setTransform(SC,0,0,SC,0,0);M.globalCompositeOperation='lighter';M.drawImage(WARM,0,0,W,H);M.globalCompositeOperation='source-over';M.drawImage(VIG,0,0,W,H);
+ const fk=(hr(STEP*.37+1.1)-.5)*.035;M.fillStyle=fk>0?`rgba(255,240,220,${fk})`:`rgba(0,0,0,${-fk})`;M.fillRect(0,0,W,H);reset(M);FIN.grain(M,t,W*SC,H*SC,.018,.06);
+ // vandmærke (brugerens: RAPFRADK, lille og gennemsigtigt i midten, hele videoen; tynd mørk kant)
+ reset(M);M.save();M.setTransform(SC,0,0,SC,0,0);M.globalAlpha=.3;M.font='40px AN';M.letterSpacing='12px';M.textAlign='center';M.lineJoin='round';M.lineWidth=3.5;M.strokeStyle='rgba(12,14,18,.95)';M.strokeText('RAPFRADK',540,978);M.shadowColor='rgba(0,0,0,.5)';M.shadowBlur=5*SC;M.fillStyle='#ffffff';M.fillText('RAPFRADK',540,978);M.restore()}
+let T=0;
+</script>
+<script src="scenes.js"></script>
+<script>
+Promise.all([document.fonts.load('700 40px FR'),document.fonts.load('600 40px FR'),document.fonts.load('40px AN'),document.fonts.load('40px PA')]).then(()=>{TP=M.createPattern(TEX,'repeat');buildSet();buildLay();renderAt(0);window.ready=true}).catch(e=>{document.title='FEJL '+e.message;console.error(e)});
+</script></body></html>

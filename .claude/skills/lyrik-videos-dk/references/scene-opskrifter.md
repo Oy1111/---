@@ -599,3 +599,25 @@ Kode: `icekiid-cypher/` (`index.html` = motor: udsigt, dug, maske, tekst, CTA, f
 - **Loop:** alle tegninger, teksten og CTA dugger til ved 53,72–54,0, og kameraet svinger 1400 px tilbage (eio) til startpositionen præcis ved TOTAL. Sidste frame er den blanke rude = frame 0 (første ord "Er" skrives fra 0,07 s). Lyd: S0 = 0, så halens sidste 12 ms overblændes mod de første samples tidsvendt (`y[m:0:−1]`).
 - **Fejl at undgå:** et hvidt "pust" (tæt dug over hele skærmen) for at skjule et kamera-hop lignede en fejl-frame; brug et sving tilbage i stedet. Bokeh skal sløres meget (≥ 30 px), ellers ligner det et bokeh-foto med grå hinde i stedet for dug.
 
+## AJ. Modellervoks: claymation i stop-motion ("Icekiid – Cypher", ny stil, 2026-12-21)
+
+Kode: `icekiid-cypher-ler/` (`index.html` = motor: lag, ler-pas, tekstur, scene, tekst, CTA, finish; `scenes.js` = de 21 ler-scener + figur-hjælperen `fig()`). Timing og loop-lyd er de samme som §AI (S0 = 0, 54,2 s, 168 dobbelt-slag). Medie: "3D-agtigt" ler tegnet i canvas, ingen fotos; pengene er tegnede ler-bundter (1000 kr, rødlige, aldrig printbare).
+
+- **Lag:** tre lærreder i fuld størrelse: `LM` (hovedting), `LT` (detaljer og ting foran: øjne, munde, kasketter, arme, hænder, labels) og `LX` (tekst + CTA). Hvert lag får sit eget ler-pas og sin egen slagskygge, så detaljer, der ligger oven på en ting, får deres egen kant. Kontaktskygger på bordet (`csh`) og glød (`glow`) gemmes i lister med scenens kamera.
+- **Ler-pas (`clay`)**, kørt i halv opløsning: lagets alfa kopieres ned. Så kommer fire pas, hvor en farve fylder hele lærredet, og den slørede, forskudte alfa skæres væk med `destination-out`. Resultatet lægges på laget med `source-atop`:
+  1. *Mørk kant* nederst til højre: maske forskudt (−d, −d), blur b, alfa 0,5.
+  2. *Volumen*: samme med 2,8·d og 2,6·b, alfa 0,3. Uden den bliver midten flad.
+  3. *Lys kant* øverst til venstre: varm hvid, (+d, +d), alfa 0,3. Ved 0,44 bliver farverne mælkede.
+  4. *Glans*: (+0,45·d), blur 0,3·b, alfa 0,2.
+  - Hovedlag: b = 20, d = 7. Detaljer: b = 9, d = 4. Tekst: b = 8, d = 3,6.
+  - *Slagskygge*: den samme halv-alfa, slørret og farvet mørk, forskudt (16, 13) med alfa 0,42.
+- **Tekstur:** ét 320 × 320 fliseligt mønster med bløde pletter, fingeraftryk (koncentriske ellipse-buer, mørk + lys forskudt 1 px), værktøjsridser og prikker. Det fyldes oven på hver flade med `fill(path)` i figurens egen transform, så aftrykkene følger figuren (canvas-mønstre følger den aktuelle transform).
+- **Stop-motion:** hele scenen (kamera, tekst, figurer) bruger `tq = floor(t·15)/15`. Kun kornet skifter hver frame. *Boil*: hver `put(id,…)` får en lille tilfældig flytning (±1,1 px, ±0,006 rad, ±0,6 % skala), der skifter hvert dobbelt-billede. Lysflimmer: ±1,7 % lysstyrke pr. billede.
+- **Bevægelse:** `pop` (dæmpet fjeder med squash-stretch), `mash` (bliver trykket flad: sy → 0, sx → 1,32 på 0,16 s), `drop` (falder fra h og lander med squash). Hver scene er "ny klump popper op – gammel bliver mast". Kontaktskyggen hører til den næste `put` og krymper og forsvinder med tingen. Ellers bliver der mørke pletter liggende på bordet efter masningen.
+- **Scenen:** petrol væg med hævede ler-prikker (periode 175 px vandret, 150 lodret) og et okker bord fra y = 1338. Den bygges én gang i et stort lærred, får ler-pas og en blur på 1,3 px (dybdeskarphed) og tegnes med kamera-transformen. Kameraet står på z = 1,16 og centrerer y = 1085. Ting står på GND = 1580 (tæt på kameraet, så de bliver store, og bordet foran dem bliver mindre). Lyset er en varm spot oppe til venstre ('lighter') og en vignet.
+- **Figurer (`fig`)** i ler: sko, ben, krop i rundet rektangel, hoved, ører; arme som ruller (bezier med albue) med hånd-kugle på detaljelaget; øjne (hvid kugle + pupil + glimt), munde (smil/o/åben/flad/grin), kasket med skærm til siden, hue, hætte, refleksstriber, kæde, solbriller, briller og hår som funktion.
+- **Tekst:** Fredoka 700, store bogstaver, 104 px (90 ved ≥ 4 rækker), nøgleord 1,16× gule, røde ord røde. "Tykkelse" er en mørkere kopi 0,5–1·th lavere, og strokeText med 0,085·størrelse giver runde ruller. Ordene popper på ordtiden (x-overskud højst 3 %, ellers rammer de nabo-ordet), og linjen bliver mast flad ved slutningen. Afstanden mellem ordene er 0,34·størrelse.
+- **"Tag det videre":** kameraet glider 2 × 700 px. Væggens prikker gentager sig hver 175 px, så kameraet bliver stående derovre. Scener med a ≥ 20,2 tegnes med kameraet forskudt 1400 px. Der er intet sving tilbage, og loopet virker alligevel.
+- **Loop:** frame 0 er den tomme scene med en lille lerklump (P.tan) midt på bordet. Klumpen vokser til hovedet på "Er du dum". Til sidst bliver alt mast (53,72–53,95), og klumpen popper op igen (låst til skala 1 fra 54,0). Sidste frame er frame 0 bortset fra boil.
+- **Fejl at undgå:** `-x**2` uden parentes er en syntaksfejl. En scene, der starter lige før kamera-forskydningen (a = 20,4 mod grænsen 20,5), blev tegnet uden for billedet. Ting, der står på y = 1462 med z = 1, efterlod et tomt bord i den nederste tredjedel: ryk dem frem og zoom en anelse.
+
