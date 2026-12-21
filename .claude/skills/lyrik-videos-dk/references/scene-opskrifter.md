@@ -543,3 +543,21 @@ Kode: `alting-ingenting-postkort/` (`kort.js` = kort og postkort-tegning, `scene
 - **Blitz:** hændelser `[t, styrke, x, decay]`. Korte blitz med decay 9, "blænder" med 2,4 og decay 4,2, plus lyspletter bagefter.
 - **Outro:** en ægte blank postkort-bagside glider op nederst med et rundt stempel "ALTING · INGENTING" og LIKE / FØLG / SKRIV skrevet med tusch, én række ad gangen.
 - **Loop:** på det sidste "ingenting" blæser vinden alle kort, nåle og tegninger af (små kort flyver, store fader), ruten trækkes tilbage, og kameraet lander på København i startindstillingen. Sidste frame er det tomme kort, som er første frame. Lyd: `klip_loop.wav` fra All-in.
+
+## AG. Løsesum: udklippede fotos på en skæremåtte og løsesums-tekst ("Ukendt Kunstner – Spor 6", ny stil, 2026-12-21)
+
+Kode: `spor-6/` (`index.html` = motor: måtte, sprites, items, tekst, CTA; `scener.js` = tidslinje og props; `tools/udklip.py` = udklip; `assets/cut/` = 26 udklip + `meta.json`/`meta.js`). 96 slag (BEAT 0,566), 54,333 s, loop-lyd `klip_loop.wav`.
+
+- **Idé:** en grøn skæremåtte (1 cm-gitter, mm-streger, 45°/60°-linjer, knivridser) set ovenfra. Hver linje er et ÆGTE foto (Open Images, CC BY 2.0), klippet UD med hvid sakse-kant, der lander på måtten med skygge. Teksten er en løsesumsbesked: hvert nøgleord er bogstaver klippet ud af blade i forskellige skrifter og farver.
+- **Udklip:** se `billeder-og-brands.md` §1b. Sprites får to forberedte lag: sløret skygge (`SHD`) og en papir-bagside (`BCK`) til flip. Skyggen flyttes `7 + 34·lift` px, så et løftet udklip svæver.
+- **Items:** `I({im|draw, x, y, w, rot, t0, inn, t1, out, kf, mot, fx, z})`. Indgange `drop, l, r, up, down, pop, stab, flip`; udgange `l, r, u, d, blow, fade`. Nøglerammer `kf: [[t, x, y, w, rot]]` med eio. Landinger giver hop + shake (`sh`).
+- **Løsesums-tekst:** `makeChip` måler glyffen (`measureText` bounding box) og klipper en skæv polygon rundt om. Nøgleord/røde ord får ét chip pr. bogstav (15 skrifter, 8 papirfarver); små ord får ét chip i halv størrelse. Bogstaver lander forskudt (`min(0,024, 0,16/len)` s), og hele linjen blæser væk 0,24 s før næste linje.
+- **Tusch-doodles:** røde markerstreger skrives frem (`markerPath` med u = 0..1): cirkler, pile, hjerter, "HER!", djævlehorn, spiral. De ligger OVEN PÅ fotoene og giver bevægelse mellem landingerne.
+- **Danske sedler:** tegnet i kode (`buildNotes`: 1000/500/200 med bro, foliestribe, guilloche), regner ned i `RAIN`-vinduer (n ≈ 17, hurtigt, 190–260 px). Tæt regn dækker scenen; hold den kort og sparsom.
+- **Props tegnet i stilen:** tavle med kridt, korssting-broderi ("VERDENS BEDSTE BARNEBARN" med rød overstregning), papkasse i 2,5D med tape og fragtlabel, bardisk med tre streger og en rullet seddel, bog, EFTERLYST-plakat med dusør i løsesumsbogstaver.
+- **Lektier fra kritik-loopet:**
+  - Læg en verdens-transform på hele scenen (`translate(540,1190) scale(1.1) translate(-540,-1300)`), så udklippene fylder midten og ikke ligger lavt.
+  - Hold breden ≤ 900 verdens-px (× 1,1 = 990 på skærmen), ellers skæres de ved kanten (bardisk, tavle).
+  - En plakat med egen overskrift må ikke ligge op mod 3 rækker løsesums-tekst: flyt den ned, til der er luft.
+  - Våben og skiver må ikke dække plakatens vigtigste tekst (DUSØR-beløbet).
+- **Loop:** intro = en bladside ("Nyfødt", SIDE 6) med babyfotoet; saksen klipper langs babyens kontur, og bladsiden falder væk med hullet. Outro: en ny, hel bladside glider ind og saksen glider tilbage til startpositionen, så sidste frame = første frame. Lyd crossfades ind i lyden før klippets start. **Når klippet starter ved sangens begyndelse (S0 = 0)**, findes der ingen lyd før starten: overblænd halens sidste 12 ms mod det TIDSVENDTE hoved (`y[m:0:-1]`), så sidste sample er y[1] og næste er y[0]. Overblænding mod `y[:m]` ender på y[m−1] og giver et klik (fundet og rettet på Spor 6, `spor-6/timing-tools/loopaudio.py`).

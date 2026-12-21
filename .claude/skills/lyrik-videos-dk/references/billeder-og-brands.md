@@ -18,6 +18,17 @@
    - Octen `image_search`: kræver betalingsmetode (403). Brug den ikke, før brugeren har sat det op.
 5. **Tegnet i stedet.** Når der ikke findes et frit foto, så byg motivet i stilen (silhuet, papirklip, streg). Det er altid sikkert.
 
+## 1b. Udklip: aldrig rektangulære fotos "klasket på" (brugerens krav 2026-12-21)
+
+Brugeren så Spor 6-udkastet og 16 referencevideoer og sagde: brug ægte billeder, men klip dem selv UD, og animér dem nogle gange, så de passer til stilen. Et rektangulært foto lagt oven på scenen "ser grimt ud".
+
+- **Udklip:** `spor-6/tools/udklip.py` (rembg med ISNet, `isnet-general-use.onnx` fra github-releases af danielgatis/rembg, `U2NET_HOME` = mappen). Den fjerner baggrunden, smider små løsrevne stumper væk og lægger en hvid, lidt ujævn sakse-kant rundt om (klistermærke). Muligheder pr. job: `crop` (beskær kilden først, fx når der står flere personer på billedet), `poly` (manuel maske, når ISNet fejler: døre, hylder, butiksfacader), `border`.
+- **Tjek hvert udklip med øjnene** i et kontaktark. ISNet tager tit en ekstra person eller et bord med; beskær kilden og kør igen.
+- **Animér udklippet** i stilen: drop med skygge der vokser, flip, "stab" (kniv), vibration (motorsav), opdeling (håndjern der springer op), splintring (kage), eller saksen der klipper langs konturen (konturen gemmes i `meta.json`).
+- **Penge = udklippede danske sedler**, der regner og stables (referencerne gør præcis det). Findes der ingen frie fotos af sedlerne (Open Images havde ingen), så tegn dem stiliseret: 1000 rød, 500 blå, 200 grøn, med bro, foliestribe og guilloche. Aldrig 1:1-kopier.
+- **Rapperen:** referencerne bruger oftest rapperen selv eller frames fra musikvideoen: udklippet med kant, nogle gange med munden/ansigtet animeret på ordene. YouTube er blokeret her, så bed brugeren sende musikvideoen eller et foto, og sig det i leveringen, når det ikke var muligt.
+- **Variation:** hver edit får en ny kreativ idé og en ny stil (2D, 2,5D, 3D skiftes). Se `stile/README.md` for brugte stile.
+
 ## 2. Kreditering (altid)
 
 `assets/KREDITERING.md` er en tabel: `| fil | fotograf (kilde) | licens | link |`. CC BY og BY-SA kræver navn og licens. Skriv også én linje med "Fotos: …" i videoens beskrivelse, når brugeren lægger den op. CC0 og PDM kræver intet, men skriv dem alligevel på.

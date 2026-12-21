@@ -59,6 +59,7 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
 | **Arkade** (16-bit pixel-platformspil på CRT: rapperen som spilfigur i en sidescroller gennem nattens København; én bane-zone eller spilskærm pr. linje; RPG-dialogboks, HUD, kampskærm, VS med foto-pixelportræt, hitliste, arkadeskab, GAME OVER; mosaik-loop) | – | dette skill: `cph-platform-arkade/` + opskrift §AD |
 | **All-in** (spillekort og jetoner på grønt casino-filt under en lampe; ét kamera der kører én hel cirkel rundt om bordet, én kort-scene pr. linje; guldfolie-tekst; outro som jetonskilte og croupier-rive; loop: alt skrabes væk og kortene flyver tilbage i dækket) | – | dette skill: `alting-ingenting/` + opskrift §AE |
 | **Postkort** (rejse på et gammelt foldet verdenskort med ægte kystlinjer; hver linje er et ægte foto som postkort med frimærke og poststempel på det rigtige sted; rød stiplet rute med fly; tusch-tekst på malertape; loop: vinden blæser kortene af, kameraet lander på det tomme kort) | – | dette skill: `alting-ingenting-postkort/` + opskrift §AF |
+| **Løsesum** (ægte fotos klippet UD med sakse-kant på en grøn skæremåtte set ovenfra; løsesums-tekst af udklippede bladbogstaver; rød tusch-doodles; tegnede danske sedler regner; saksen klipper babyen ud af en bladside som loop) | – | dette skill: `spor-6/` + opskrift §AG |
 | **Y2K-web / YouTube 2012** | V4 | dette skill: s4 + stil-overgange (`stil-kit.html` page/xpDialog) |
 | **Projektor med rigtige fotos** | N10 | dette skill: s5 + `billeder-og-brands.md` |
 | Diskette/cover → sol/måne → by | V5, N07 | dette skill: s1 (3D pop-up-København) eller nat-streg-lyric-stil (streg-by) |
@@ -83,6 +84,7 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
     2. et CC-foto fra Openverse eller Wikimedia (`hent_billede.py`), krediteret i `assets/KREDITERING.md`;
     3. en tegnet silhuet med navnet på et skilt.
   - Pres-/albumfotos fra nettet må kun bruges, hvis brugeren har rettighederne eller selv sender dem.
+- **Ægte fotos skal klippes UD (brugerens krav 2026-12-21):** aldrig et rektangulært foto lagt oven på scenen. Fjern baggrunden (`spor-6/tools/udklip.py`, rembg/ISNet), giv udklippet sakse-kant og skygge, og animér det i stilen. Brug rapperens foto/musikvideo-frames, når brugeren sender dem (YouTube er blokeret her). Se `billeder-og-brands.md` §1b.
 - **Penge / kroner / "lapper"**: illustrerede danske sedler, der regner ned og stables, med et tal-skilt (`note()`, `bundle()`). Eller et CC-foto af sedler i projektoren.
   - Lav aldrig en 1:1 printbar kopi af en rigtig seddel: altid stiliseret, skæv eller i perspektiv.
 - **København / by / et sted**: byg det ALTID som en **3D-verden**, ikke et indsat foto (brugerens krav).
