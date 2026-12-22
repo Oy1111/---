@@ -103,7 +103,7 @@ function lyrics(t){
     TX.setTransform(SC,0,0,SC,0,0);TX.clearRect(0,0,W,H);const vk=l.w.find(w=>w.fx==='vaek');for(let w of l.w){if(w.fx==='vaek'||w.w)continue;if(vk&&w.y>vk.y){const k=eio(lin(t,15.50,15.98)),tr=TIT[Math.max(462,Math.round(t*30))];if(tr)w={...w,y:lerp(w.y,tr[1]+240,k)}}drawWord(TX,w,t,l,gl)}
     if(l.z&&ZM){MX.clearRect(0,0,540,960);MX.drawImage(ZM,0,0,540,960);const d=MX.getImageData(0,0,540,960),D=(Math.log2(l.z)+2)*30;for(let i=0;i<d.data.length;i+=4){const v=d.data[i];d.data[i+3]=255*cl((D-v)/5+.5)}MX.putImageData(d,0,0);TX.save();TX.globalCompositeOperation='destination-out';TX.drawImage(MK,0,0,W,H);TX.restore()}
     if(p>0&&l.out==='aske'){tiles(T,p,l.a);continue}
-    X.save();if(p>0){X.globalAlpha=1-p;X.translate(0,-46*p*p);if(!l.out)X.filter=`blur(${(14*p*SC).toFixed(1)}px)`}X.drawImage(T,0,0,W,H);X.restore();
+    X.save();if(p>0){X.globalAlpha=(1-p)**2.4;X.translate(0,-46*p*p);if(!l.out)X.filter=`blur(${(14*p*SC).toFixed(1)}px)`}X.drawImage(T,0,0,W,H);X.restore();
     // LANGT VÆK trækker sig ud i gaden og bliver til neonskiltet
     const lv=l.w.filter(w=>w.fx==='vaek');if(lv.length){const k=eio(lin(t,15.62,15.98)),tr=TIT[Math.round(t*30)]||[540,700,520],cx=540,cy=lv[0].y-lv[0].z*.38,wd=lv[1].x+lv[1].wd/2-(lv[0].x-lv[0].wd/2),dr=eio(lin(t,14.45,15.6));
       X.save();const sc=lerp(lerp(1.0,.80,dr),tr[2]/wd,k);X.translate(lerp(cx,tr[0],k),lerp(cy,tr[1],k));X.scale(sc,sc);X.translate(-cx,-cy);X.globalAlpha=1-lin(t,15.80,15.98);for(const w of lv)drawWord(X,{...w,fx:''},t,l,gl);X.restore()}

@@ -97,6 +97,13 @@ gr=lambda x:(np.clip(1-np.exp(-1.6*np.maximum(x@np.array([.3,.55,.15],np.float32
 DIS=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
 def warp(im,fl,k):
     h,w=fl.shape[:2];yy,xx=np.mgrid[0:h,0:w].astype(np.float32);return cv2.remap(im,xx+fl[...,0]*k,yy+fl[...,1]*k,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+STATIK=((25.9,27.1),(30.5,31.8),(42.5,43.1))   # hurtige ryk i en stille gade: flow regnes fra kamera + dybde
+def camflow(z,i):
+    h,w=z.shape;t=i/30;C,R,l=cam(t);f=l/36*h;yy,xx=np.mgrid[0:h,0:w].astype(np.float32);zz=np.clip(z,.05,2000)
+    q=np.stack([(xx+.5-w/2)/f*zz,-(yy+.5-h/2)/f*zz,-zz],-1).reshape(-1,3);P=C+q@R.T;o=[]
+    for d in (-.5/30,.5/30):
+        xy,_,_=proj(P,t+d);o.append(xy.reshape(h,w,2)*(w/W))
+    return np.clip(o[1]-o[0],-160,160).astype(np.float32)
 CUTS=()   # ingen klip
 def frame(i,last=1634):
     a=i
@@ -112,10 +119,12 @@ def frame(i,last=1634):
         k=(i-a)/(b-a);A,za=src(a);B,zb=src(b);ga,gb=gr(A),gr(B);f=DIS.calc(ga,gb,None);g=DIS.calc(gb,ga,None)
         wa,wb=warp(A,f,-k),warp(B,g,-(1-k));ea=np.abs(warp(gr(A).astype(np.float32),f,-k)-warp(gr(B).astype(np.float32),g,-(1-k)))
         rgb=wa*(1-k)+wb*k;z=np.minimum(warp(za,f,-k),warp(zb,g,-(1-k)));fl=f/(b-a)
+    st=any(x<=i/30<=y for x,y in STATIK)
+    if st: fl=camflow(z,i)
     if fl is not None:   # bevægelsesuskarphed, 200° lukker
         m=np.percentile(np.hypot(fl[...,0],fl[...,1]),90)
         if m>1.2:
-            fl=cv2.GaussianBlur(fl,(0,0),4);n=int(min(11,3+m//3));acc=0
+            fl=cv2.GaussianBlur(fl,(0,0),2 if st else 4);n=int(min(33 if st else 11,3+m//(1.6 if st else 3)));acc=0
             for q in np.linspace(-.28,.28,n): acc=acc+warp(rgb,fl,float(q))
             rgb=acc/n
     return rgb,z
