@@ -17,6 +17,14 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
 | Hvilken referencevideo viser hvad | `references/reference-katalog.md` |
 | Kørende kode | `template/piktogram-noir.html` (N21-grammatik) og `template/lyrik-showcase.html` (V3/V4/V5/N10-scener). Begge bruger `template/fin.js` |
 
+## 0b. Før du starter: find de NYESTE regler (brugeren 2026-12-22)
+
+Reglerne og stil-listen ligger på arbejds-grenene, og en ny session starter ofte fra en gammel gren. Brugeren måtte derfor minde om en regel, der allerede var gemt. Gør altid dette først:
+
+1. `git ls-remote --heads origin`, find grenen med det nyeste commit (`gh api repos/<ejer>/<repo>/commits/<sha> --jq .commit.committer.date`), og læs dens `CLAUDE.md`, `stile/README.md` og dette skill.
+2. Er din gren en forfader til den, så `git merge --ff-only origin/<gren>`, før du bygger noget.
+3. Faste regler: **ny stil og nyt medie til hver edit**, sømløst loop på helt antal slag, vandmærke RAPFRADK, ingen SFX, præcis ord-sync, gem stilen bagefter.
+
 ## 1. Arbejdsgang (følg den hver gang)
 
 1. **Sang og tekst.** Tag brugerens lyd og tekst. Find BPM og beat-grid, og lav ordtider.
@@ -64,6 +72,7 @@ Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægg
 | **Pitch-deck** (investorpræsentation: hvide dias på navy scene, 3D-overgange med perspektiv-strimler, overskrift bygges ord for ord med highlighter, animerede grafer/stempler, ægte udklip og brugerens egne sedler; terning tilbage til forsiden som loop) | – | dette skill: `ung-entreprenoer/` + opskrift §AH |
 | **Dugget rude** (fingertegning og håndskrift i duggen på en bilrude om natten; byens bokeh skinner gennem stregerne, røde nøgleord lyser fra et rødt lys udenfor; aftryk af hånd/knytnæve/læber, flipbog hvert slag, dryp; ting bag glasset; alt dugger til igen som loop) | – | dette skill: `icekiid-cypher/` + opskrift §AI |
 | **Modellervoks** (claymation: alt i ler, stop-motion på 2'ere, blød ler-skygge + fingeraftryk + slagskygge, boil; rullede ler-bogstaver der popper og bliver mast; ting bliver mast og nye popper op; lerklump som loop) | – | dette skill: `icekiid-cypher-ler/` + opskrift §AJ |
+| **Neonlys-film** (fotorealistisk 3D-spillefilm renderet i Blender/Cycles: én våd københavnsk natgade, rigtige figurer, lysspor, flammer, ur, badekar med guld, fest; hvert vers-afsnit har sin egen duotone-farve; teksten opfører sig som ordet; loop: vennen er tilbage på polaroiden) | – | dette skill: `langt-vaek/` + opskrift §AK |
 | **Y2K-web / YouTube 2012** | V4 | dette skill: s4 + stil-overgange (`stil-kit.html` page/xpDialog) |
 | **Projektor med rigtige fotos** | N10 | dette skill: s5 + `billeder-og-brands.md` |
 | Diskette/cover → sol/måne → by | V5, N07 | dette skill: s1 (3D pop-up-København) eller nat-streg-lyric-stil (streg-by) |

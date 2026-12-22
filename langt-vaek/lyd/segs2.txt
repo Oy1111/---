@@ -1,0 +1,5 @@
+[(1.7,8.6,"min ven siden nitten otteogfirs men hvor er du nu"),(9.4,16.4,"ville ønske jeg ku se dig igen men du så langt væk fra mig"),
+(17.4,26.2,"hele byen brænder hele byen står i flammer og når askeregnen rammer mig så brænder mine rammer mens jeg leder efter sandheden prøver ikke"),
+(24.6,34.3,"sandheden prøver ikk at falde ned gik fra deltid til halvtid fra fuldtid til altid det vanvid ja det vanvid men jeg står her stadig overfladisk mig"),
+(33.9,43.2,"nej de kan ikk se den stol jeg sad i hvis det en dag regner med guld så det det som jeg tar bad i men de regner med min vrede skriver rim med had i"),
+(42.5,52.6,"selv de fjender du kender drømmer om guld og grønne skove og hvis du gerne vil med dem så burd du begynd at sove festen den tar over jeg får lov at bar tag hjem")]

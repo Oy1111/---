@@ -621,3 +621,23 @@ Kode: `icekiid-cypher-ler/` (`index.html` = motor: lag, ler-pas, tekstur, scene,
 - **Loop:** frame 0 er den tomme scene med en lille lerklump (P.tan) midt på bordet. Klumpen vokser til hovedet på "Er du dum". Til sidst bliver alt mast (53,72–53,95), og klumpen popper op igen (låst til skala 1 fra 54,0). Sidste frame er frame 0 bortset fra boil.
 - **Fejl at undgå:** `-x**2` uden parentes er en syntaksfejl. En scene, der starter lige før kamera-forskydningen (a = 20,4 mod grænsen 20,5), blev tegnet uden for billedet. Ting, der står på y = 1462 med z = 1, efterlod et tomt bord i den nederste tredjedel: ryk dem frem og zoom en anelse.
 
+## AK. Neonlys-film: fotorealistisk 3D-kortfilm i duotone ("Ukendt Kunstner – Langt væk", ny stil, 2026-12-22)
+
+Kode: `langt-vaek/` (`figurer/` = MakeHuman → GLB, `3d/` = Blender-verdenen, `lyd/` = loop og ordtider, `flammer/` = ild-simulation). Medie: rigtig path-traced 3D (Blender som Python-modul, `pip install bpy`, CPU). Længde 54,5 s = 68 slag ved 74,86 BPM.
+
+**Pipeline:** `scene.py` renderer EXR (farve + dybde, 540×960, 5 samples + OIDN) → `comp.py` (15→30 fps med optisk flow, bevægelsesuskarphed, partikler, 1080×1920) → `post.py` (dis fra dybden, bloom, halation, duotone) → `tekst.js` (canvas: tekst, øjenlåg, outro, vandmærke, korn) → ffmpeg.
+
+- **Verden:** `world.py` bygger 5 husvarianter à 13 m med rigtige vinduesfordybninger, sprosser, gesims og kviste som én mesh hver og gentager dem som instanser. Tændte vinduer styres af en face-attribut × en view-layer-egenskab, så hele gadens lys kan dæmpes med ét tal.
+- **Alt er en funktion af t:** `action.py` har `K` (kameranøgler: tid, sted, mål, brændvidde, rul, blænde, PCHIP) og `state(t)` (figurer, lys, ild, rekvisitter). Så kan ethvert billede renderes for sig, i tilfældig rækkefølge og af flere processer.
+- **Emission pr. objekt:** ét materiale læser objektets egen egenskab `I` (`ShaderNodeAttribute`, OBJECT). Skilte, lygter, flammer og fotoets toning styres sådan uden nye materialer.
+- **Lygteglas:** glasset skal være emission + gennemsigtigt for skygge-stråler. Ellers spærrer det for lyset, og den, der står under lygten, er sort.
+- **Vandpytter:** roughness .015 og IOR 3,6 i pytten. Med vandets rigtige IOR er spejlbilledet for svagt til at kunne ses på en mobil. Area-lys skal have `visible_glossy=False`, ellers ses de som hvide felter i asfalten.
+- **Hænder om et foto:** hold fra neden, tommelfingre foran (`hold.py`: to-leds-IK til håndled, faste retninger for fingrene i fotoets plan, twist −0,8). Fingre bag fotoet stikker let igennem.
+- **Usynlig stol:** `visible_camera=False`. Skyggen og spejlbilledet bliver, stolen er væk. Den dukker op på "sad i".
+- **Duotone pr. afsnit:** ramper med 5 stop i `post.py`, 86 % duotone + 14 % rigtig farve. Fotoet fra 1988 har næsten rigtige farver (22 %), så fortiden er den eneste tid med farver.
+- **Dis fra dybden** samler lys fra scenen (stor bloom ganget ind i disen). Himlen skal have mindre dis end husene, ellers bliver den flad. Skyer = støj i verdens-shaderen.
+- **Partikler i 3D:** en boks om kameraet med modulo, projiceret med det rigtige kamera og dybdetestet. Læg dem i det lineære billede FØR duotone og bloom, så hører de til i scenen.
+- **Fart:** ca. 5,5 s pr. billede på 4 kerner, 1–2 timer i alt. Render 15 fps, og 30 fps kun hvor kameraet er hurtigt. Render i spring (hver 16., så 8., 4., 2.), så hele filmen kan ses efter 10 minutter. Lav først en prøve i 30 % størrelse med 2 samples: den fanger kollisioner og tomme billeder.
+- **Tekst der gør ordet:** BRÆNDER/FLAMMER med ild-sprites på bogstaverne, ASKEREGNEN går i fliser som aske, SANDHEDEN findes af en lyskegle, FALDE NED falder bogstav for bogstav, DELTID/HALVTID/FULDTID er fyldt ¼/½/helt, VANVID snurrer, OVERFLADISK spejles, DEN STOL er kun en skygge, SOVE lukker øjenlåg, LANGT VÆK flyver ind i gaden og BLIVER til neonskiltet (skiltets plads projiceres med kameraet og gemmes i `titel.json`).
+- **Loop:** slutbilledet er de samme hænder og det samme foto som frame 0, bare 80 m længere nede ad gaden. Kameraet ender på nøjagtig samme relative plads, og de sidste 10 billeder toner over i den samme pose ved y = 0 (`pre`-renderen). Lyden: de sidste 1,5 s er den stille optakt lige før hook-droppet, så sømmen er et åndedrag og ikke et klip.
+- **Fejl at undgå:** kamera ved y < 0,08 sad inde i heltens hoved. Neonskilt ved billedkanten blev til "nlys". Tekst over et ansigt på fotoet: sænk kameraets mål, så ansigterne ligger under tekstzonen. Slukkede titelbogstaver hang sorte foran branden: skjul dem, når de slukker.
