@@ -27,6 +27,12 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Det virker (genbrug)
 
+- **To ord med dobbelt betydning er nok til en hel verden.** *Stream* er en strøm, og en and siger *rap*: så er chatten badeænder i en å, og titlens "anden dag" passer af sig selv (Andedammen, §AO, `chat-freestyle/kode/`). Lad også ordet lyse op inde i andre ord ("alle de **AND**re").
+- **Poly Haven (CC0) er stabil og kræver ingen nøgle:** `api.polyhaven.com/files/<navn>` giver adresserne, og HDRI i 8k og modeller hentes på få sekunder. Ét 360°-skovfoto blev til 24 steder ved at dreje det og skifte himlen ud (`verden.py`). Det ligner et ægte foto, fordi det er et.
+- **Udklip fra mange vinkler i stedet for 3D-scener:** render tingen én gang fra 96 vinkler i tre lyslag (ca. 30 minutter i baggrunden). Bagefter koster 200 stk. i billedet næsten intet, og det føles ikke som en 3D-video.
+- **Læg teksten på EFTER overgangen** (`lagtekst` i `chat-freestyle/kode/lys.py`). Så er ordene skarpe midt i et pisk eller en spiral, og de kommer stadig præcist på ordet.
+- **Kontaktark af hele filmen før render, fire processer ad gangen** (`ark.sh`, 219 billeder på ca. 1½ minut). Det fandt en fejl, som ville have stoppet renderingen ved 39,5 s.
+- **Frys koden i sin egen mappe, før renderen starter.** Hver bid starter en ny proces, så rettelser undervejs ville ellers give to udgaver i samme film.
 - **Find et ord, der betyder mange ting.** "Kort" er samlekort, taletidskort, boardingkort, landkort, rødt kort og 15 andre. Så skriver scenerne sig selv, hver linje får sin egen vittighed, og alt hører stadig til samme verden (Alt er kort, §AN, `kold-sport/kode/`).
 - **Kort-motoren** (`kold-sport/kode/kort.py`): tegn et kort i skia, og læg det på en flade set oppefra med papirkant, slid, glans, folie og kontaktskygge. Ligner et foto, kræver ingen 3D og tager 1–3 s pr. billede pr. proces. Et kort, der *smækkes ned på ordet* (0,20 s fald, lille hop, støv), er en ord-hændelse, der virker til alt.
 - **Små "rigtige" tekster er halvdelen af humoren:** "TIL FOLK MED MEGET AT SIGE", "ER DU SIKKER?", "FØRER: FOR HURTIG". Skriv mindst én på hver ting.
@@ -119,6 +125,16 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Fælder (er sket – undgå)
 
+- **Skia-billeder fra numpy:** `skia.Image.fromarray` uden kopi giver lilla pletter eller nedbrud, når tallene bliver ryddet op. Brug `skia.Image.MakeRasterCopy(skia.Pixmap(...))`, og læs altid tilbage med `alphaType=kPremul`. Lys lægges sammen i F16, men klippes ved 1, så tegn alt lys delt med 8 og gang op bagefter.
+- **"Division by zero" i numba med `fastmath`** kan være et NaN: et vægtet gennemsnit af lamper, der alle er slukket. Brug `max(sum, 1e-9)`.
+- **Lys, der brænder ud:** store stråler på mange stjerner bliver til én hvid klat, og en tegning forsvinder. Små punkter (radius 0,015) og tydelige streger imellem kan læses.
+- **Lyst dagslys bag hvid tekst** kan ikke læses. Hold også "dag" mørk (sepia), eller vent med skumringen, til slutkortet er læst.
+- **Et hvidt glimt i en mørk film** sluger ordet og blinker hårdt. Løft med varmt lys til ca. 70 %, og lad det falde over 6 billeder.
+- **Slutkortet blev skåret over ved loopet:** tekst, der vaskes væk i en overgang, skal også tegnes i de første billeder af scene 0. Se altid de sidste 20 billeder enkeltvis.
+- **Tekstens spejling** bliver en gul klat ved horisonten, når kameraet kigger ned på en fuld flade. Sluk den i den scene (`L.txsp=0`).
+- **Skilte, der falder ned, rammer teksten.** Lad dem glide ind fra siden under tekstzonen. Kig også efter bobler og skilte, der er skåret af i højre kant: midten skal ligge mindst en halv bredde + 30 px inde.
+- **Kikkert:** intet kryds i midten, det ligner et geværsigte.
+- **Skærm i skærmen:** læg LIVE-mærke og tal i bunden af skærmen, for toppen kører op gennem tekstzonen, når der zoomes.
 - **To ordblokke, der deler tid, må ikke stå samme sted.** Lægger sangeren næste linje oven i den forrige (fx "stop'" og "selvom"), så sæt den nye linje under den gamle, og lad den stå tændt, når den nye blok kommer.
 - **Ting, der flyver forbi eller bag om kameraet, dækker hele billedet i 1–2 billeder** (gråt eller hvidt blink). Regn dybden ud for ALLE hjørner: ton ud under ca. 0,55 m, og tegn slet ikke under 0,3 m. At gøre dem mørke er ikke nok.
 - **Blink ses ikke på et kontaktark med 0,1–0,5 s mellem billederne.** Kør `python3 .claude/skills/lyric-video-ultimate/scripts/loop/blink.py film.mp4`: den finder 1–4 billeder, der afviger fra både før og efter. Regelmæssige mønstre i fart (sæderækker, striber) kan give falsk alarm; se de fundne steder igennem.
@@ -246,6 +262,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Lavede videoer på denne gren
 
+- 2026-12-23: Sondergaard - Chat Freestyle · Andedammen (lysmaling over en å om natten, chatten er badeænder; ægte 360°-foto + udklip, 35 scener, 54,63 s = 33 takter ved 145 BPM, looper: omkvæd 1 + verset + omkvæd 2, uden den talte intro og sidste gentagelse). Lodtrækningen gav først en gammel stil ("Skærmtid"); den blev trukket om, fordi brugeren samme dag to gange bad om en ny stil hver gang. Projekt: `chat-freestyle/`.
 - 2026-12-23: Benny Jamz - Kold Sport · Alt er kort (samlekort på sort is, tegnet i skia + covers som udklip, ingen 3D, 24 scener, 55,23 s = 26 takter ved 113 BPM, looper). Projekt: `kold-sport/`.
 - 2026-12-23: Dangho, Doller - Vender i Morgen · Vaskekælderen (ægte ting som plader fra Blender/Cycles, 29 scener, 55,23 s, sangen 1:20–2:15, looper). Projekt: `vender-i-morgen/`.
 - 2026-12-22: Ukendt Kunstner - Langt væk · Neonlys-film (3D, 54,5 s). Projekt: `langt-vaek/`.

@@ -1,0 +1,658 @@
+{
+"linjer": [
+{
+"txt": "Se hvor vi er",
+"ord": [
+"Se",
+"hvor",
+"vi",
+"er"
+],
+"t": [
+0.0647,
+0.3247,
+0.4748,
+0.6448
+]
+},
+{
+"txt": "ka' ikk' tænk bror vi har det godt (godt)",
+"ord": [
+"ka'",
+"ikk'",
+"tænk",
+"bror",
+"vi",
+"har",
+"det",
+"godt",
+"(godt)"
+],
+"t": [
+1.2049,
+1.355,
+1.435,
+1.595,
+1.7551,
+1.8751,
+2.0151,
+2.1852,
+2.5852
+]
+},
+{
+"txt": "De vil alle være her chatten",
+"ord": [
+"De",
+"vil",
+"alle",
+"være",
+"her",
+"chatten"
+],
+"t": [
+3.3054,
+3.4154,
+3.5755,
+3.7655,
+3.9856,
+4.3457
+]
+},
+{
+"txt": "jeg' live på mit Sønderthon ay",
+"ord": [
+"jeg'",
+"live",
+"på",
+"mit",
+"Sønderthon",
+"ay"
+],
+"t": [
+4.6057,
+4.7257,
+4.9258,
+5.0458,
+5.1758,
+6.046
+]
+},
+{
+"txt": "En vild karriere",
+"ord": [
+"En",
+"vild",
+"karriere"
+],
+"t": [
+6.6562,
+6.8562,
+7.0463
+]
+},
+{
+"txt": "det' mig hele Danmark de snakker om (snakker om)",
+"ord": [
+"det'",
+"mig",
+"hele",
+"Danmark",
+"de",
+"snakker",
+"om",
+"(snakker",
+"om)"
+],
+"t": [
+7.6664,
+7.7865,
+7.9065,
+8.0465,
+8.3466,
+8.4766,
+8.8167,
+9.1868,
+9.6069
+]
+},
+{
+"txt": "Lad det brist' eller bære",
+"ord": [
+"Lad",
+"det",
+"brist'",
+"eller",
+"bære"
+],
+"t": [
+9.9069,
+10.037,
+10.157,
+10.357,
+10.5771
+]
+},
+{
+"txt": "dét her det' lige hva' vi drømmer om",
+"ord": [
+"dét",
+"her",
+"det'",
+"lige",
+"hva'",
+"vi",
+"drømmer",
+"om"
+],
+"t": [
+10.9672,
+11.0872,
+11.2272,
+11.3473,
+11.4973,
+11.6473,
+11.7774,
+12.1075
+]
+},
+{
+"txt": "Gik fra et rodet værelse på Østerbro",
+"ord": [
+"Gik",
+"fra",
+"et",
+"rodet",
+"værelse",
+"på",
+"Østerbro"
+],
+"t": [
+11.9074,
+12.0374,
+12.1475,
+12.2275,
+12.4675,
+12.8576,
+13.0377
+]
+},
+{
+"txt": "Til et mansion med chatten og Wendelbo (gang gang)",
+"ord": [
+"Til",
+"et",
+"mansion",
+"med",
+"chatten",
+"og",
+"Wendelbo",
+"(gang",
+"gang)"
+],
+"t": [
+13.6478,
+13.7878,
+13.8779,
+14.1479,
+14.288,
+14.628,
+14.7281,
+15.1281,
+15.3482
+]
+},
+{
+"txt": "Pungen den er tung og de gifter nu",
+"ord": [
+"Pungen",
+"den",
+"er",
+"tung",
+"og",
+"de",
+"gifter",
+"nu"
+],
+"t": [
+15.5182,
+15.7583,
+15.8583,
+15.9383,
+16.0984,
+16.1984,
+16.3384,
+16.6985
+]
+},
+{
+"txt": "For vi slog rekorden kun på dag to",
+"ord": [
+"For",
+"vi",
+"slog",
+"rekorden",
+"kun",
+"på",
+"dag",
+"to"
+],
+"t": [
+16.8585,
+16.9886,
+17.1286,
+17.2686,
+17.7087,
+17.8588,
+18.0088,
+18.2689
+]
+},
+{
+"txt": "Bedste streamer det' til dato",
+"ord": [
+"Bedste",
+"streamer",
+"det'",
+"til",
+"dato"
+],
+"t": [
+18.789,
+19.0891,
+19.3891,
+19.5292,
+19.6892
+]
+},
+{
+"txt": "Dem der hatede de' blevet fans nu",
+"ord": [
+"Dem",
+"der",
+"hatede",
+"de'",
+"blevet",
+"fans",
+"nu"
+],
+"t": [
+20.4694,
+20.6094,
+20.7495,
+20.9895,
+21.1095,
+21.2896,
+21.6497
+]
+},
+{
+"txt": "De har set på mig hele dagen nu",
+"ord": [
+"De",
+"har",
+"set",
+"på",
+"mig",
+"hele",
+"dagen",
+"nu"
+],
+"t": [
+21.8697,
+21.9697,
+22.1398,
+22.3698,
+22.5099,
+22.7199,
+22.98,
+23.27
+]
+},
+{
+"txt": "Alle de andre streamere de' bagud let's go",
+"ord": [
+"Alle",
+"de",
+"andre",
+"streamere",
+"de'",
+"bagud",
+"let's",
+"go"
+],
+"t": [
+23.5301,
+23.6701,
+23.8102,
+24.0402,
+24.3903,
+24.6704,
+25.1705,
+25.4105
+]
+},
+{
+"txt": "Topstreamer man vil se og høre",
+"ord": [
+"Topstreamer",
+"man",
+"vil",
+"se",
+"og",
+"høre"
+],
+"t": [
+25.8906,
+26.4908,
+26.5908,
+26.7308,
+26.9509,
+27.0309
+]
+},
+{
+"txt": "Gi'r ikk' en fuck for Se og Hør",
+"ord": [
+"Gi'r",
+"ikk'",
+"en",
+"fuck",
+"for",
+"Se",
+"og",
+"Hør"
+],
+"t": [
+27.561,
+27.6711,
+27.7511,
+27.9311,
+28.1612,
+28.3312,
+28.5813,
+28.6813
+]
+},
+{
+"txt": "CEO topdirektør",
+"ord": [
+"CEO",
+"topdirektør"
+],
+"t": [
+29.1614,
+29.7215
+]
+},
+{
+"txt": "Det her niveau det ka' ingen røre",
+"ord": [
+"Det",
+"her",
+"niveau",
+"det",
+"ka'",
+"ingen",
+"røre"
+],
+"t": [
+30.8318,
+30.9318,
+31.1018,
+31.4119,
+31.552,
+31.702,
+31.932
+]
+},
+{
+"txt": "Wendel sagde hej til Lars shit",
+"ord": [
+"Wendel",
+"sagde",
+"hej",
+"til",
+"Lars",
+"shit"
+],
+"t": [
+32.4822,
+32.6722,
+32.9523,
+33.1123,
+33.3324,
+33.6724
+]
+},
+{
+"txt": "Tror ikk' at manden har set ham før",
+"ord": [
+"Tror",
+"ikk'",
+"at",
+"manden",
+"har",
+"set",
+"ham",
+"før"
+],
+"t": [
+34.1125,
+34.3126,
+34.4226,
+34.5927,
+34.8127,
+34.9327,
+35.0728,
+35.2328
+]
+},
+{
+"txt": "Han kom gående op ad den trappe",
+"ord": [
+"Han",
+"kom",
+"gående",
+"op",
+"ad",
+"den",
+"trappe"
+],
+"t": [
+35.6529,
+35.7829,
+35.973,
+36.293,
+36.4131,
+36.4931,
+36.6331
+]
+},
+{
+"txt": "Der' aldrig salat i hans spiserør (yeah)",
+"ord": [
+"Der'",
+"aldrig",
+"salat",
+"i",
+"hans",
+"spiserør",
+"(yeah)"
+],
+"t": [
+37.3333,
+37.4533,
+37.7234,
+38.0435,
+38.1135,
+38.2535,
+38.7536
+]
+},
+{
+"txt": "Se hvor vi er",
+"ord": [
+"Se",
+"hvor",
+"vi",
+"er"
+],
+"t": [
+39.798,
+40.0581,
+40.2081,
+40.3781
+]
+},
+{
+"txt": "ka' ikk' tænk bror vi har det godt (godt)",
+"ord": [
+"ka'",
+"ikk'",
+"tænk",
+"bror",
+"vi",
+"har",
+"det",
+"godt",
+"(godt)"
+],
+"t": [
+40.9383,
+41.0883,
+41.1683,
+41.3284,
+41.4884,
+41.6084,
+41.7484,
+41.9185,
+42.3186
+]
+},
+{
+"txt": "De vil alle være her chatten",
+"ord": [
+"De",
+"vil",
+"alle",
+"være",
+"her",
+"chatten"
+],
+"t": [
+43.0387,
+43.1488,
+43.3088,
+43.4989,
+43.7189,
+44.079
+]
+},
+{
+"txt": "jeg' live på mit Sønderthon ay",
+"ord": [
+"jeg'",
+"live",
+"på",
+"mit",
+"Sønderthon",
+"ay"
+],
+"t": [
+44.339,
+44.4591,
+44.6591,
+44.7791,
+44.9092,
+45.7794
+]
+},
+{
+"txt": "En vild karriere",
+"ord": [
+"En",
+"vild",
+"karriere"
+],
+"t": [
+46.3895,
+46.5896,
+46.7796
+]
+},
+{
+"txt": "det' mig hele Danmark de snakker om (snakker om)",
+"ord": [
+"det'",
+"mig",
+"hele",
+"Danmark",
+"de",
+"snakker",
+"om",
+"(snakker",
+"om)"
+],
+"t": [
+47.3998,
+47.5198,
+47.6398,
+47.7798,
+48.0799,
+48.2099,
+48.55,
+48.9201,
+49.3402
+]
+},
+{
+"txt": "Lad det brist' eller bære",
+"ord": [
+"Lad",
+"det",
+"brist'",
+"eller",
+"bære"
+],
+"t": [
+49.6403,
+49.7703,
+49.8903,
+50.0904,
+50.3104
+]
+},
+{
+"txt": "dét her det' lige hva' vi drømmer om",
+"ord": [
+"dét",
+"her",
+"det'",
+"lige",
+"hva'",
+"vi",
+"drømmer",
+"om"
+],
+"t": [
+50.7005,
+50.8205,
+50.9606,
+51.0806,
+51.2306,
+51.3807,
+51.5107,
+51.8408
+]
+}
+],
+"T": 1.6555555555555554,
+"slag": 0.41388888888888886,
+"S0": 14.27535172413793,
+"K": 1.0002314814814814,
+"N": 1639,
+"takt0": 0.6401,
+"brk": 52.7901,
+"drop": 53.6179
+}

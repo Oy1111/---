@@ -1,0 +1,11 @@
+ph/
+and/r/
+and/pak/
+and/log/
+and/__pycache__/
+kode/arbejde/
+kode/__pycache__/
+kode/*.npy
+kode/*.npz
+lyd/*.wav
+lyd/*.mp3

@@ -748,6 +748,58 @@ Kode: `kold-sport/kode/`. Ingen 3D-program, ingen AI-billeder: tegnede kort (ski
 
 **Ægte personer:** kun fotos udgivet under kunstnerens eget navn, som tryk på et kort, ikke sat ind i en virkelig situation. Tegnede genstande (boardingkort, sedler, vejrkort) er tydelige fantasikort med fantasinavne (BOC AIR, BOC BANK).
 
+## AO. Andedammen: lysmaling over en å om natten, og chatten er badeænder ("Sondergaard – Chat Freestyle", ny idé, 2026-12-23)
+
+Kode: `chat-freestyle/kode/`. Ét ægte 360°-foto af en skov, en ægte badeand som udklip fra 96 vinkler, og alt andet er lys, der tegnes i lang lukketid. Ingen AI-billeder, og scenen er ikke bygget i 3D.
+
+**Idéen i én sætning:** et *stream* er en strøm, og en and siger *rap*, så chatten er badeænder i en å om natten, og alt, streameren rapper om, bliver malet med lys over vandet.
+
+**Hvorfor den virker:** to ord i sangen betyder noget andet i forvejen (*stream*, *rap*), og "på **anden** dag" er en gave. Helten er den samme and med LED-headset i alle scener, så de 35 scener hænger sammen, selv om hver linje har sin egen ting. Vandet spejler både ord og lys, så teksten hører til i verdenen.
+
+| Linje | Lystegning | Hændelse på ordet |
+|---|---|---|
+| Se hvor vi er | kortnål over anden | lander på ER, ringe i vandet, "DU ER HER" |
+| Ka' ikk' tænk … godt | krusedulle over hovedet | kollapser til en streg; solbriller på GODT, også på flokken |
+| De vil alle være her chatten | tom å → ænder fra begge bredder | én and pr. ord, "rap"-bobler |
+| Live på mit Sønderthon | port med nedtællingsur og LIVE | 28:00:00 → "+1 AND" på AY |
+| En vild karriere | en vildand flyver op i seks stillinger | "fig. 1: VILDAND" |
+| Hele Danmark snakker om | kystlinjen tegnes, bobler fra byerne | "snakker om" fra chatten |
+| Brist' eller bære | sæbeboble med anden i | brister på BRIST', vandet bærer på BÆRE |
+| Drømmer om | drømmesky | teksten står i skyen, og kameraet flyver gennem den |
+| Rodet værelse på Østerbro | værelset i streg med roderi og "husk: ryd op" | gadeskiltet lander |
+| Mansion, Wendelbo | palæ, ét vindue tænder pr. and | dørskilt i messing |
+| Pungen er tung, de gifter | pung med SUBS synker | plask sender gaver op, hat og slør på to ænder |
+| Slog rekorden på dag to | målsnor "DANMARKSREKORD" | springer på REKORDEN, kalenderbladet rives af på TO |
+| Bedste streamer | skammel, krone, laurbær | kronen lander, blitz |
+| Hatede → fans | røde øjenbryn og HATER-skilte | skiltene vender til FAN♥ på FANS |
+| Set på mig hele dagen | flokken stirrer i kameraet | sol og måne kører over himlen, natten bliver dag |
+| De andre streamere bagud | svømmebaner | bagbølge, "VENT!" |
+| Topstreamer / se og høre | pyramide af ænder | øje på SE, øre på HØRE |
+| Fuck for Se og Hør | bladet med forsiden "AND SET I Å!" | helten vender halen til og sprøjter, trykker det under vand |
+| CEO topdirektør | fugletårnet som hovedkontor | etagerne tænder, slips og messingskilt |
+| Niveau / ingen røre | springvand og målepind | 28; hænder rækker op, "MÅ IKKE RØRES" |
+| Wendel sagde hej til Lars shit | navneskilte og vinkende hånd | "HEJ!", "?!" |
+| Har set ham før | kikkert | teksten står i det sorte |
+| Op ad den trappe | lystrappe, ét trin pr. ord | ordene står som trin |
+| Aldrig salat i spiserøret | and set i røntgen | salaten får forbud; burger, pizza og pomfritter ryger ned |
+| Omkvæd 2 | større udgave af alt | 210 ænder til horisonten, badekar, ænderegn med paraply, skærm i skærmen, grafen som rutsjebane, Danmark lavet af 188 ænder set oppefra, dæmning der brister, stjernebilledet Anden |
+| LIKE / FØLG / SKRIV | hjerte, plus og taleboble af lys | ællingerne *følger* efter helten |
+
+**Byggeklodser, der kan genbruges i andre idéer:**
+- `verden.py`: et HDRI-foto som sted. Skoven kan drejes (`foto=` i grader), så ét foto bliver til 24 steder. Himlen skiftes ud (skumring, nat, daggry, dag, stjernespor), lamper lyser på træer og jord, og vandet har krusninger, der går op i loopet.
+- `lys.py`: `Lag` samler streger i rummet (`rum`, `tegn`), ænder (`anden`), lampepunkter (`gnist`, `lampe`) og spejler dem i vandet. `fyld` lægger en mørk flade bag en tegning, så noget bagved ikke skinner igennem.
+- `txt.py`: ordene fejes frem af en LED-stang præcist på ordet, står svagt i forvejen og vaskes ned i vandet bagefter. Teksten lægges på **efter** overgangen, så den altid er skarp.
+- `fx.py`: 15 overgange (zoom, dråbe, pisk, gennem en tegning, blænde, lysstang, ståluldsring, spiral, børste, dyk, dobbelteksponering, lyslækage, blitz, våd maling, en and forbi linsen).
+- `scC.py: _droste`: skærm i skærmen i det uendelige, med zoom i takt.
+- `and/duck.py`: udklip af en model i tre lyslag fra mange vinkler (Blender, ca. 30 minutter i baggrunden). Bagefter koster en ny and næsten intet.
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- Tekstens spejling i vandet må slukkes, hvor åen starter højt i billedet (`L.txsp=0.`). Ellers ligner den en gul klat lige under ordet.
+- Et kameraglimt må ikke blive helt hvidt i en mørk film: løft med varmt lys til ca. 70 % og fald over ca. 6 billeder (`ov_blitz`). Så kan ordet læses hele vejen, og billedet blinker ikke.
+- Slutkortets ord skal også vaskes væk hen over loopet (`film.py`: `n==0 and t>40`). Ellers forsvinder de på ét billede, når scenen skifter.
+
+**Regler for stilen:** sepia nat som coveret, varmt lyspærelys og ÉN accentfarve (andegul). Rødt kun til LIVE, hjerter, hatere og forbud; grønt kun til salaten. Skrift: Lilita One til nøgleordet, Dosis til resten. Intet sigtekryds i kikkerten.
+
 ## AM. Træsnit-motor (klar, endnu ikke brugt i en video)
 
 Kode: `template/traesnit/` (`ts.py` = farver, streg og tryk på washi-papir; `fig/` = figurer og tøj fra Blender lavet om til streg). `press()` trykker flade farver (C) og sort stregblok (K) med årer, ujævn farve og forskudte plader. Brug den, når lodtrækningen giver `haandvaerk`, og sangen kan bære et gammelt japansk eller nordisk træsnit.
