@@ -24,6 +24,11 @@ def _flad(c, navn, farve=None, ens=0):
         if not farve and not ens and not isinstance(z[1], str):
             f = z[1]; pos = [q[0] for q in f['s']]; sf = [far(q[1]).toColor() for q in f['s']]; p.setShader(skia.GradientShader.MakeLinear([skia.Point(*f['l'][:2]), skia.Point(*f['l'][2:])], sf, pos) if 'l' in f else skia.GradientShader.MakeRadial(skia.Point(*f['r'][:2]), max(1, f['r'][2]), sf, pos))
         c.drawPath(svgsti(z[0], len(z) > 2), p)
+def dele_op(navn, x, y, b, farve=None, h=1.6, rolle='stjerne'):
+    """logoet som dele med y opad og midten i (x, y), til tegninger som bil.py og by.py"""
+    U = []
+    for q in dele(navn, b, 0, 0, farve): M = skia.Matrix(); M.setScale(1, -1); M.postTranslate(x - b / 2, y + b * hoejde(navn) / 2); r = skia.Path(); q.sti.transform(M, r); U.append(Del(r, q.farve, h, rolle, 0))
+    return U
 def logobillede(navn, mat=None, farve=None, px=900, bund=None):
     """logoet som billede, px bredt plus 40 px luft hele vejen rundt. bund = farven på en rund plade bagved"""
     if not farve and mat in ('guld', 'krom', 'trae', 'neon', 'kridt', 'blaatryk') and max(_lys(z[1]) for z in BIB[navn]['lag']) < .42: farve = '#ece7da'      # mørke logoer bliver til lyst metal, lyst træ og lyst lys

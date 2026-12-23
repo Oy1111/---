@@ -15,7 +15,7 @@ Svar altid på dansk, kort og konkret. Alt om videoerne ligger her: regler, huko
 4. **Find idéen i sangen** med `references/idebank.md` (§1 opskriften, §2 ord med to betydninger). Tjek den mod `stile/README.md`. Skriv idéen til brugeren i én sætning, og gå i gang.
 5. **Lyd og ordtider** (§1.1), udsnit på et helt antal slag, og loop-lyd.
 6. **Scene-plan:** én bogstavelig hændelse pr. linje, præcis på ordet (§3). Brug 4-6 greb fra `references/reference-teknik.md`.
-7. **Byg.** Se først, om tingen allerede findes i `template/ting/` (skilte, sedler, bil, maske, rude, kæde, seddeltæller, papirer) eller i en tidligere videos mappe.
+7. **Byg.** Se først i `template/ting/README.md`: ægte logoer, biler, penge, automat, telefoner, ur, skilte, papirer og overgange ligger færdige. **Alle mærker i videoen er de rigtige** (brugeren 2026-12-23 kl. 21.32). Find rapperen med `python3 stile/rapper.py "Navn" mappe --link LINK`, og find manglende logoer med `python3 stile/logo.py find "navn"`.
 8. **Se det hele på kontaktark**, ret, render, og mål loop og ordtider (§5).
 9. **Send videoen**, så snart den er klar.
 10. **Gem alt i skillet** (§0c), commit og push.
@@ -29,7 +29,7 @@ Svar altid på dansk, kort og konkret. Alt om videoerne ligger her: regler, huko
 | Alle stile, der er brugt, og lodtrækningen | `stile/README.md`, `stile/vaelg_stil.py`, `stile/historik.json` |
 | Opskrift på hver stil, scene for scene (§A til §AS) | `references/scene-opskrifter.md` |
 | Rapperen som udklip, musikvideo, maske | `references/rapper-og-musikvideo.md` |
-| Billeder fra nettet, brands, penge, kreditering | `references/billeder-og-brands.md` |
+| Ægte mærker, billeder af rapperen, penge, kreditering | `references/billeder-og-brands.md`, `stile/logo.py`, `stile/rapper.py` |
 | Færdige ting i kode (skia og numpy) | `template/ting/README.md` |
 | Finish i canvas-stile | skill **stil-overgange** (`references/finish-referencekvalitet.md`) |
 
@@ -130,21 +130,24 @@ Reglerne ligger på arbejds-grenene, og en ny session starter ofte fra en gammel
 
 ## 3. Ord → objekt (bogstaveligt, med de ægte ting)
 
-- **Se først i `template/ting/`** (færdig kode i skia, kan farves og lægges ind i alle stile): butiksskilte på pind og som neon, byskilt, gadeskilt og vejskilt, danske sedler der bøjer og flyver, seddeltæller, samme bil i ti materialer, kæde og ur, strikket maske der rulles ned, dugget rude med finger, hånd og vandstand, bon, rykker, lønseddel, papir der rives eller brænder. **Skiltet, bilen eller sedlen er helt fremme i samme billede, som ordet er sunget** (0,1-0,2 s), og det, der er landet, bliver liggende.
-- **Brand nævnt i teksten** (Capri-Sun, Cocio, Faxe Kondi, Haribo, Nike, Louis Vuitton …): tegn det ÆGTE produkt genkendeligt.
-  - Rigtig form, farver og navnetræk, men som animeret papir/vektor med skygge.
+- **Se først i `template/ting/README.md`** (færdig kode i skia, kan farves og lægges ind i alle stile): 229 ægte logoer i alle materialer og i 3D, biler med logoet på, bus 5C, butiksskilte med de rigtige logoer, danske sedler og mønter, Danske Bank-automat, hævekort, Rolex, Nokia, iPhone med sms, MobilePay og Instagram, seddeltæller, kæde, strikket maske der rulles ned, dugget rude med finger og hånd, bon, girokort, rykker, papir der rives eller brænder. **Skiltet, bilen eller sedlen er helt fremme i samme billede, som ordet er sunget** (0,1-0,2 s), og det, der er landet, bliver liggende.
+- **Brand nævnt i teksten** (Capri-Sun, Cocio, Faxe Kondi, Haribo, Nike, Louis Vuitton …): vis det ÆGTE mærke med det rigtige logo, i videoens materiale (brugeren 2026-12-23 kl. 21.32: "altid rigtige mærker/logoer … på alle ting").
+  - Logoet: `maerker.logo(c, 'nike', x, y, b, 'strik')`, drejende i 3D: `maerker.drej(...)`, en hel væg: `maerker.vaeg(...)`. Mangler det: `python3 stile/logo.py find "navn"`.
+  - Bilen har logoet på gitter, hjelm og hjul (`bil.tegn(..., maerke='bmw')`), eller er brugerens foto (`udklip.ting(c, 'mercedes', …)`).
+  - Rigtig form, farver og navnetræk, også når det er papir, træ eller strik.
   - Det falder ind med drop-shake og drejer i 3D (`cos(th)`-skalering + glans der flytter sig).
   - Brugeren har bedt om rigtige produkter. Se opskriften `pouch()` og brand-noterne i `billeder-og-brands.md`.
-- **Rapper eller sang nævnt** (fx Gilli, Kesi, Tessa, Branco): vis et foto af personen i projektoren, en billedramme eller en "avis".
-  - Foto i prioriteret rækkefølge:
-    1. et foto brugeren sender;
-    2. et CC-foto fra Openverse eller Wikimedia (`hent_billede.py`), krediteret i `assets/KREDITERING.md`;
+- **Rapper eller sang nævnt** (fx Gilli, Kesi, Tessa, Branco): vis et billede af personen i videoens stil (projektor, plakat, avis, klistermærke, halvtone, papirklip). Find det selv (brugeren 2026-12-23 kl. 21.32: "find billeder af rapperen"):
+    1. et foto eller klip, brugeren sender;
+    2. `python3 stile/rapper.py "Navn" mappe --link LINK`: pressefoto, covers og billeder fra musikvideoen, med ansigterne fundet. `--klip foto.jpg` klipper personen fri. Se kontaktarket, og tjek, at det er den rigtige;
     3. en tegnet silhuet med navnet på et skilt.
-  - Pres-/albumfotos fra nettet må kun bruges, hvis brugeren har rettighederne eller selv sender dem.
+  - Skriv kilden i `assets/KREDITERING.md`. Billederne tilhører fotografen og pladeselskabet, så sig det i én linje, når videoen bliver sendt.
+  - Ansigt, krop og handling ændres ikke realistisk. Sæt ikke personen realistisk ind på et bestemt sted, sammen med andre eller med våben eller stoffer. Brug ikke covers med nøgne personer.
 - **Ægte fotos skal klippes UD (brugerens krav 2026-12-21):** aldrig et rektangulært foto lagt oven på scenen. Fjern baggrunden (`spor-6/tools/udklip.py`, rembg/ISNet), giv udklippet sakse-kant og skygge, og animér det i stilen. Brug rapperens foto/musikvideo-frames, når brugeren sender dem (YouTube er blokeret her). Se `billeder-og-brands.md` §1b.
 - **Penge / kroner / "lapper"**: brug BRUGERENS EGNE billeder af danske sedler og mønter i `assets/penge/` (sendt 2026-12-21, se `assets/penge/README.md`): udklippede 1000/500/200/100/50-sedler og 9 mønter, der regner, stables, tælles og triller. Altid i bevægelse/perspektiv, aldrig en flad printbar 1:1-kopi.
   - Lav aldrig en 1:1 printbar kopi af en rigtig seddel: altid stiliseret, skæv eller i perspektiv.
-- **Nørrebro, København, en by, et sted**: skiltet med navnet kommer op på ordet, og stedet vises i **stilens eget medie** (tegnet, klippet, trykt, syet, projiceret …) med dybde og liv, og det gør det, linjen siger. Et foto er kun med, når det er en ting i scenen (side, postkort, polaroid, skærm, udklip), ikke som baggrund. `city()` (3D-by) bruges kun, når stilen er trukket som 3D, eller brugeren beder om det (2026-12-23).
+- **Hæve penge, automat, kort, konto**: `automat.haev(...)` (Danske Bank: kort ind, pinkode, beløb, sedler ud, eller AFVIST), `udklip.kort(...)` og `skaerme.mobilepay(...)`. Regninger: `papirer.giro(...)` og `papirer.rykker(...)`.
+- **Nørrebro, København, en by, et sted**: skiltet med navnet kommer op på ordet (til Nørrebro også bus 5C, S-togsskiltet og Nørrebrogade: `bil.tegn(..., visning='bus', linje='5C', maal='NØRREBRO')`, `skilte.station('Nørrebro')`, `skilte.gadeskilt('Nørrebrogade')`), og stedet vises i **stilens eget medie** (tegnet, klippet, trykt, syet, projiceret …) med dybde og liv, og det gør det, linjen siger. Et foto er kun med, når det er en ting i scenen (side, postkort, polaroid, skærm, udklip), ikke som baggrund. `city()` (3D-by) bruges kun, når stilen er trukket som 3D, eller brugeren beder om det (2026-12-23).
   - I 3D: `city()` i `lyrik-showcase.html`, en kanal i Nyhavn-stil, der folder sig op som en pop-up-bog, med gavle, tage, skorstene, både, lygter og spejling. Kameraet flyver ind.
   - Til noir: skylinen `kbh()`.
 - **Danmark / landet**: lon/lat-kortet `denmark()` folder ud (piktogram-noir).

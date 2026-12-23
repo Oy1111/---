@@ -5,7 +5,16 @@
 - **Brug skillet `lyrik-videos-dk` automatisk, hver gang** (brugeren 2026-12-23: "gør så jeg ikke skal bruge kommando, men så den altid bruger det skill"): når brugeren sender en sang, en sangtekst, et link, et cover eller en referencevideo, eller beder om en lyrik-video eller et edit. Brugeren skal aldrig skrive en kommando. Brug repoets udgave, `.claude/skills/lyrik-videos-dk/SKILL.md`. Kontoens plugin-udgave (`lyrik-videos-dk:lyrik-videos-dk`) kan være ældre.
 - **Alt gemmes i skillet.** Hukommelse, stil-liste, lodtrækning, idébank, greb og byggeklodser ligger i `.claude/skills/lyrik-videos-dk/`. `HUKOMMELSE.md` og `stile/` her i roden er genveje derind. Læs `HUKOMMELSE.md` før hver video, og skriv alt nyt i skillet bagefter: ønsker fra brugeren samme dag, og lærdom, stil og nye byggeklodser efter hver video (rutinen står i SKILL.md §0c).
 
-## Linket og coveret (brugeren 2026-12-23 kl. 19.23, nyeste)
+## Ægte mærker på alt (brugeren 2026-12-23 kl. 21.32, nyeste, med 16 billeder)
+
+- **Brug altid de rigtige logoer og mærker, på alle ting og i alle stile:** Mercedes-stjernen, BMW- og Audi-mærket sidder på selve bilen, Rolex på uret, Gucci, Louis Vuitton og Nike på tøjet, og Netto, Lidl, 7-Eleven, MobilePay, Instagram og Spotify ser ud som i virkeligheden. 229 logoer ligger klar i `template/ting/maerker.py`. Mangler et: `python3 stile/logo.py find "navn"`. Tegn aldrig et opdigtet mærke, når der findes et ægte.
+- **Danske penge og en dansk automat:** rigtige 1000-, 500-, 200-, 100- og 50-kr.-sedler (`seddel.py`), mønter (`udklip.moent`) og Danske Banks hæveautomat med kort ind, pinkode og sedler ud (`automat.py`). Sedler er altid i bevægelse, skrå eller buede, aldrig en flad kopi.
+- **Find billeder af rapperen:** `python3 stile/rapper.py "Navn" mappe --link YOUTUBE`. Den henter pressefoto, covers og billeder fra musikvideoen, finder ansigterne og kan klippe personen fri. Vis rapperen som et billede i videoen (plakat, klistermærke, projektor, halvtone, papirklip), og kun nogle gange.
+- **3D må gerne bruges på enkelte ting i alle stile:** et logo, der drejer, en bil, en mønt, en seddel, en telefon. Hele videoer i 3D er stadig kun nogle gange (se længere nede).
+- **Siger teksten Nørrebro, så skal det ses på ordet:** bus 5C med "5C NØRREBRO" i ruden, S-togsskiltet, gadeskiltet Nørrebrogade eller det gule byskilt (`bil.tegn(..., visning='bus')`, `skilte.station`, `gadeskilt`, `byskilt`). Det samme med andre bydele og byer.
+- De rigtige ting fra brugerens billeder (Mercedes, BMW, Rolex, Nokia 3310, iPhone, hævekort, girokort, mønter, maske) ligger klippet ud i `template/ting/maerker/foto/`. Oversigten med eksempler er skillets `template/ting/README.md`.
+
+## Linket og coveret (brugeren 2026-12-23 kl. 19.23)
 
 - **Kig altid på det YouTube-link, brugeren sender:** `python3 stile/link.py LINK mappe`. Den henter coveret og tre billeder fra selve videoen og siger, hvad det er. (YouTube selv er blokeret her, men billederne kan hentes.)
 - **Coveret styrer kun nogle få gange hele stilen** ("du skal ikke hele tiden bruge coveret til at lave en stil … det skal du kun gøre nogle få gange"). `vaelg_stil.py` trækker coverets rolle hver gang:
@@ -20,13 +29,13 @@
 
 - **Siger teksten Lidl, Netto eller Aldi, kommer skiltet op præcis på ordet.** Det samme med Mercedes (bilen tegnet i videoens egen stil), Nørrebro (gaden), penge (danske 1000-kr-sedler, der bøjer og flyver som rigtige), regninger, ure og kæder.
 - **Lad noget fysisk ske med tingen:** en hånd tørrer duggen af ruden, en maske rulles op række for række, vandet stiger i bagruden, seddeltælleren tæller op, muren bygges.
-- **Skift materiale fra video til video:** papirklip, foto, træ, glas og dug, voks, stof, skærm, tegning. Alt det nye i referencerne står i skillets `references/reference-katalog.md` (sæt R til V), og selve grebene er målt i `references/reference-teknik.md`. Skilte, sedler, bil, maske, rude, kæde, seddeltæller og papirer ligger færdige i `template/ting/`.
+- **Skift materiale fra video til video:** papirklip, foto, træ, glas og dug, voks, stof, skærm, tegning. Alt det nye i referencerne står i skillets `references/reference-katalog.md` (sæt R til V), og selve grebene er målt i `references/reference-teknik.md`. Alt det færdige står i `template/ting/README.md`.
 
 ## Ny idé til hver edit (brugeren 2026-12-21 og 2026-12-23, sagt flere gange)
 
 - **Hver edit får sin egen idé, ikke bare en ny tegnestil.** Idéen kommer fra sangen selv: én ting, ét sted eller en dobbeltbetydning fra titlen eller teksten, som bærer hele videoen. Fx "Jalousi" = persienner, "Blændet af Penge" = benzinstander, "Vender i Morgen" = vaskemaskine. "Kold Sport" = samlekort på is, hvor alt i sangen er et *kort*. De sendte referencer står i skillets `references/reference-katalog.md`, sæt R til V, med en tjekliste over det, de har til fælles. Læs tjeklisten og `references/idebank.md` (ord med to betydninger og færdige idéer), før du vælger idé.
 - **Kør `python3 stile/vaelg_stil.py` før hver edit, og brug det, den trækker.** Den bestemmer, hvad billederne laves af: rapperens musikvideo eller fotos, ægte ting, et ægte sted, håndværk/tegnet, en skærm eller 3D. Samme kilde kommer aldrig to gange i træk. Træk kun om, hvis brugeren har bedt om noget bestemt, eller hvis det trukne ikke kan bære sangen (skriv hvorfor).
-- **3D kun få gange** (brugeren 2026-12-23, sagt igen to gange samme dag: "3D kun nogen gange, men ikke mange gange"): ca. hver 20. video og mindst 8 videoer imellem. Det gælder også fotorealistiske rum bygget i 3D. Byg ellers af fotos, udklip, tryk, papir, tegning, skærme eller ting set oppefra. En gammel stil må godt komme igen, men chancen er lav (ca. 8 %).
+- **Hele videoer i 3D kun få gange** (brugeren 2026-12-23, sagt igen to gange samme dag: "3D kun nogen gange, men ikke mange gange". Enkelte ting i 3D er altid i orden): ca. hver 20. video og mindst 8 videoer imellem. Det gælder også fotorealistiske rum bygget i 3D. Byg ellers af fotos, udklip, tryk, papir, tegning, skærme eller ting set oppefra. En gammel stil må godt komme igen, men chancen er lav (ca. 8 %).
 - Tjek idéen mod `stile/README.md`, så den ikke ligner noget, der er lavet. Nyt på alle punkter: ting, sted, kamera, og måden teksten kommer på.
 - Nævner brugeren en stil ved navn, eller sender en reference, så vinder det over lodtrækningen.
 - Skriv idéen i én sætning til brugeren, og gå så i gang.

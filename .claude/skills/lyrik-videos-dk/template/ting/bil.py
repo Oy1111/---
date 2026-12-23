@@ -10,11 +10,7 @@ De rigtige biler som foto: udklip.ting(c, 'mercedes' eller 'bmw', x, y, b).
 Farven er lak='#17191d'. plade='AB 12 345' er en god plads til et ord fra sangen (7 tegn)."""
 from maerker import *
 from materialer import _NP
-def _logo(navn, x, y, b, farve=None, h=1.6):
-    """det ægte logo som dele i bilens egne mål (cm, y opad)"""
-    U = []
-    for q in dele(navn, b, 0, 0, farve): M = skia.Matrix(); M.setScale(1, -1); M.postTranslate(x - b / 2, y + b * hoejde(navn) / 2); r = skia.Path(); q.sti.transform(M, r); U.append(Del(r, q.farve, h, 'stjerne', 0))
-    return U
+def _logo(navn, x, y, b, farve=None, h=1.6): return dele_op(navn, x, y, b, farve, h)
 def _tx(s, x, y, bmaks, hmaks, n, farve, rolle='nummer', h=.4):
     tq = tekststi(s, 0, 0, n, 100); b = tq.getBounds(); k = min(bmaks / b.width(), hmaks / b.height()); M = skia.Matrix(); M.setScale(k, -k); M.postTranslate(x - (b.left() + b.width() / 2) * k, y + (b.top() + b.height() / 2) * k); r = skia.Path(); tq.transform(M, r); return Del(r, farve, h, rolle, 0)
 def _hvidt(navn): return '#e9eef2' if max(maerker_lum(navn)) < .42 else None

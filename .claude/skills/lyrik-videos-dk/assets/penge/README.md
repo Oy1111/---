@@ -15,5 +15,5 @@ Brugeren sendte disse billeder af danske sedler og mønter og bad om, at de bliv
 
 **Sådan bruges de:**
 - Altid som udklip med skygge (og gerne en tynd hvid kant i collage-stile), animeret i stilen: regn med rotation og 3D-flip (`cos`-skalering af bredden), bundter der lander med shake, vifte der foldes ud, mønter der triller.
-- 50–500 er små filer. Brug dem i højst ca. 300 px bredde (regn, bundter). Skal en seddel fylde skærmen, så brug 1000-sedlen eller zoom ind i bunke-fotoet.
+- **Bedre udgaver (2026-12-23):** `template/ting/maerker/foto/seddel-500/200/100/50.webp` er 820-1016 px brede og fra den nyeste serie. `template/ting/seddel.py` bruger dem af sig selv og giver dem de rigtige størrelser i forhold til hinanden. De små filer her i mappen er de gamle.
 - Aldrig som en flad, printbar 1:1-kopi: altid i bevægelse, skrå, i perspektiv eller delvist dækket.

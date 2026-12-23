@@ -145,9 +145,14 @@ Formen er: **navn** (af hvad) · idéen · *det der sker* · *slutning og loop*.
 
 | Ordet | Det, der sker på det |
 |---|---|
-| Lidl, Netto, Aldi, Rema, Fakta, 7-Eleven | skiltet kommer op (pind, neon, pose, tilbudsavis, bon), i videoens materiale |
-| Nørrebro, Vollsmose, Gellerup, Vesterbro, Aarhus V | byskilt eller gadeskilt + det kendteste fra stedet (Dronning Louises Bro, søerne, blokkene) |
-| Mercedes, Audi, BMW | bilen i videoens materiale, stjernen eller ringene tændes, lygterne blinker på slaget |
+| Lidl, Netto, Aldi, Rema, Føtex, Bilka, 7-Eleven, Shell | skiltet med det ægte logo kommer op (pind, neon, pose, tilbudsavis, bon), i videoens materiale: `skilte.butik` |
+| Nørrebro, Vollsmose, Gellerup, Vesterbro, Aarhus V | byskilt, gadeskilt, S-togsskilt eller bussen med navnet i ruden (5C NØRREBRO) + det kendteste fra stedet (Dronning Louises Bro, søerne, blokkene) |
+| Mercedes, Audi, BMW, Porsche | bilen med det ægte logo i videoens materiale (`bil.py`) eller brugerens foto (`udklip.ting`), stjernen eller ringene tændes, lygterne blinker på slaget, logoet drejer i 3D |
+| Gucci, Prada, Louis, Nike, Moncler, Supreme | det ægte logo på tøjet, tasken eller kassen, syet, strikket eller som en væg, der ruller: `maerker.logo`, `maerker.vaeg` |
+| Rolex, AP, ur på armen | uret med det ægte mærke, og viserne løber til klokkeslættet i linjen: `udklip.ur` |
+| hæve, kort, konto, saldo, bank | Danske Bank-automaten: kort ind, pinkode, beløb, sedler ud. Eller AFVIST: `automat.py`, `udklip.kort` |
+| skriv til mig, ringer, unknown, send penge | iPhone med sms, opkald eller MobilePay, eller Nokia 3310: `udklip.iphone`, `skaerme.py`, `udklip.nokia` |
+| regninger, husleje, rykker | girokortet med beløbet fra linjen og stemplet RYKKER: `papirer.giro` |
 | 1000 / 10.000 / lapper / rack | rigtige danske sedler tælles til præcis det tal |
 | mor | et lys i et vindue, et opkald, en seddel, aldrig bare en figur |
 | politi, 112, 5-0 | blåt lys, der fejer hen over det, der allerede er i billedet |

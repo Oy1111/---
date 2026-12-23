@@ -4,7 +4,12 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
-- **2026-12-23, kl. 19.23 dansk tid (nyeste, 16 referencer, sæt V):**
+- **2026-12-23, kl. 21.32 dansk tid (nyeste, med 16 billeder af ægte ting):** "Gør, så [du] altid bruger rigtige mærker/logoer, Mercedes og alle de der, BMW og alle de andre ting … dansk penge, dansk automat, Danske Bank … rigtige logoer … også Mercedes-logo på bilen. Det skal være branded mærker på alle ting, og find billeder af rapperen, og det må også være 3D og forskellig stil, og hvis han siger Nørrebro, så skal det være sådan."
+  - Derfor er der nu et bibliotek med 229 ægte logoer, som kan laves i alle materialer og drejes i 3D (`maerker.py`, `stile/logo.py`), logoer på selve bilerne, en Danske Bank-automat, butiksskilte med de rigtige logoer, bus 5C og S-togsskilt til Nørrebro, telefonskærme og hævekort.
+  - Brugerens billeder er klippet ud og gjort levende: Mercedes, BMW, Rolex med rigtige visere, Nokia 3310 med egen tekst, iPhone, mønter, girokort, maske, sedler. (Erstatter "tegn ikke rigtige logoer" fra de ældre skills.)
+  - `stile/rapper.py` finder selv billeder af rapperen. (Erstatter "bed brugeren sende et foto", som nu kun er nødvendigt, når intet passer.)
+  - 3D på enkelte ting er i orden i alle stile. Hele videoer i 3D er stadig kun nogle gange.
+- **2026-12-23, kl. 19.23 dansk tid (16 referencer, sæt V):**
   - "Du skal ikke hele tiden bruge coveret til at lave en stil med det … det skal du kun gøre nogle få gange." Andre gange kun farverne, eller et billede af coveret i videoen. Lodtrækningen trækker rollen (erstatter "er det et cover, skal stilen laves ud fra coveret" fra kl. 17.33).
   - "Prop alt, du lærer, i det der skill lyrik-videos-dk, og gør, så jeg ikke skal bruge kommando, men så den altid bruger det skill, så den gemmer alt i skillet." Derfor ligger hukommelse, stil-liste, idébank og byggeklodser nu i skillet, og en lille hook (`.claude/hooks/brug_skillet.py`) minder om det, når en sang bliver sendt.
   - "Behold som du gør nu, men tilføj noget mere": papirklip, realistisk, træ, glasruden med en rigtig hånd, YouTube-siden, Nørrebro når det siges, masken der rulles op, Mercedes i videoens stil, danske penge der ligner 3D, Lidl- og Netto-skilte.

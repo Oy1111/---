@@ -70,11 +70,12 @@ Hver linje: hvad der sker → tiderne → hvad det kan bruges til.
 - **Lapper der tælles (T1, 28,1-30,8):** en figur står i en svag cirkel. Tre sedler lander hver tiendedel, store, drejet ±30° og med skygge. Et skilt tæller: "1 LAP | 1.000 kr." → 4 → 10 → 24 → 41 → "42 LAPPER | 42.000 kr." Når den sidste lander, zoomes der ud på 0,1 s, så hele bunken ses. Derefter pisk ned i baglommen, hvor de vifter ud på "LOMMEN".
 - **Penge der vokser (T1):** stablen ved blokken bliver én etage højere pr. linje, mens cyklen bliver til knallert og så til Mercedes.
 - **Øjne i sedlen (R2):** personens øjne ses i felterne på 1000-sedlen.
-- Kode til det hele: `ting/seddel.py` (seddel der bøjer og flyver, regn, bunke, vifte) og `ting/seddeltaeller.py`.
+- **Automaten (vores egen, brugeren 2026-12-23):** Danske Bank, kortet ryger ind på 0,38 s, fire prikker i pinkoden, beløbet bliver gult, og sedlerne kommer ud én ad gangen med 0,11 s imellem. Kode: `ting/automat.py`.
+- Kode til det hele: `ting/seddel.py` (seddel der bøjer og flyver, regn, bunke, vifte), `ting/seddeltaeller.py` og `ting/udklip.py` (mønter og hævekort).
 
 ### Bilen
 - **Mercedes i videoens stil (T1, 24,2-25,7):** døren med skiltet JOBCENTER drejer på 0,17 s, og på bagsiden står stjernen. Bilen (sort, tre toner, hårde højlys) glider ind fra højre på 0,25 s. På "MERCEDES" lander ordet, stjernen tændes, forlygterne blinker med glimt, og der kommer lys på gulvet. 0,2 s senere er vi helt tæt på bildøren, og i ruden ses næste scene, som vi går ind i.
-- Kode: `ting/bil.py`: samme bil i ti materialer (papir, tegning, neon, plantegning, træ, voks, stof, metal, kridt, foto-gråt).
+- Kode: `ting/bil.py`: samme bil i 19 materialer med det ægte logo på gitter, hjelm og hjul (Mercedes, BMW, Audi og alle andre mærker). `udklip.ting(c, 'mercedes')` er det rigtige foto, også i 12 stile. `maerker.drej` drejer stjernen i 3D.
 
 ### Ruden, vandet og hånden
 - **Hånden tørrer (R9):** et skråt bånd tørres på 0,15 s, det skarpe foto kommer frem bag, og der sidder dråber på kanten.

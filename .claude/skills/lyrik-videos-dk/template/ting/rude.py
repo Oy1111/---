@@ -3,7 +3,7 @@
     r = Rude(bag)                                             bag = billedet bag ruden, RGB 0-1, (H, W, 3)
     a = r.tegn(t, [Skriv('HVOR ER DU', 540, 760, 200, t0, t1), Toer([(120, 1300), (900, 1180)], 330, t0, t0 + .15)])
     a = vand(a, t, y=900)     a = ringe(a, 540, 1200, t - slag)
-    haand(c, x, y, 900, rot)                                  hånden ligger i billeder/. Hun er lavet ud fra en 3D-krop (CC0), ikke et foto af nogen
+    haand(c, x, y, 900, rot)                                  hånden ligger i billeder/. Den er lavet ud fra en 3D-krop (CC0) og er ikke et foto af nogen
     x, y, rot = haandsted(Toer(...), t)                       hvor hånden skal være, så den følger den tørre stribe
 Bag ruden må gerne være en film: r.tegn(t, ting, bag=billede)."""
 from faelles import *

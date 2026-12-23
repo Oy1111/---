@@ -19,7 +19,7 @@ R=secrets.SystemRandom()
 GENBRUG=.08      # chance for en stil, der er brugt før
 # hvad billederne laves af: (vægt, beskrivelse). Vægtene følger brugerens 13 referencer fra 2026-12-23
 KILDER={
- 'rapper':(28,'rapperens egen musikvideo eller fotos: klippet ud, i en ramme, på dias, bag glas, i en avis. Find dem på YouTube-thumbnail, Deezer eller et cover, eller brug det, brugeren sender. Ansigt og krop ændres ikke. Findes der intet, så træk om'),
+ 'rapper':(28,'rapperens egen musikvideo eller fotos: klippet ud, i en ramme, på dias, bag glas, i en avis. Find dem med python3 stile/rapper.py "Navn" mappe --link LINK (pressefoto, covers, musikvideo, klipper fri), eller brug det, brugeren sender. Ansigt og krop ændres ikke. Findes der intet, så træk om'),
  'ting':(26,'ægte ting set som fotos: ÉN ting fra titlen eller teksten er hele scenen (telefon, benzinstander, nøgler, kort, kvittering). Byg dem af fotos, tryk eller tegning oppefra eller forfra, ikke som et 3D-rum'),
  'sted':(12,'et ægte sted, som alle danskere kender, med lys, der skifter (opgang, kiosk, S-tog, venteværelse). Brug frie fotos, collage eller tegning, ikke et 3D-rum'),
  'haandvaerk':(20,'håndlavet eller trykt: tegning, tryk, stof, papir, materiale'),
@@ -104,7 +104,10 @@ GREB=['skiltet skyder op på en pind lige på ordet (skilte.py)','byskiltet klik
  'seddeltælleren løber op til tallet i teksten (seddeltaeller.py)','bilen kører ind i videoens eget materiale, og stjernen tændes (bil.py)','en hånd tørrer duggen af ruden (rude.py)','ordet skrives med en finger i duggen og løber (rude.py)',
  'vandet stiger i ruden, og noget synker (rude.py)','masken strikkes og rulles ned, række for række (maske.py)','kæden falder ned om halsen og glimter gennem bogstaverne (kaede.py)','papiret rives over, og næste scene ligger bagved (papirer.py)',
  'papiret brænder langs en glødende kant (papirer.py)','bonen kører ud og fortæller linjen (papirer.py)','breve og rykkere hober sig op (papirer.py)','persiennen lukker på ordet','kalenderbladene drejer væk hurtigere og hurtigere','muren bygges sten for sten',
- 'næste scene ses lille i en rude eller en skærm og vokser til fuld størrelse','en lup finder det rigtige billede']
+ 'næste scene ses lille i en rude eller en skærm og vokser til fuld størrelse','en lup finder det rigtige billede',
+ 'et ægte logo drejer i 3D på slaget (maerker.drej)','en væg af ægte logoer ruller bag teksten (maerker.vaeg)','logoet fra teksten er strikket, skåret i træ eller bøjet i neon (maerker.logo)','Danske Bank-automaten sluger kortet og spytter sedlerne ud (automat.py)',
+ 'kortet bliver AFVIST, og skærmen ryster (automat.py)','bus 5C kører ind med bydelens navn i ruden (bil.py)','telefonen viser sms, opkald eller MobilePay på ordet (skaerme.py)','Nokia 3310 skriver linjen tast for tast (udklip.nokia)','Rolex-viserne løber til klokkeslættet i teksten (udklip.ur)',
+ 'mønterne drejer og triller (udklip.moentregn)','girokortet får stemplet RYKKER (papirer.giro)']
 def hist(): return json.load(open(H)) if os.path.exists(H) else []
 def stile():
     n=re.findall(r'^\| \*\*(.+?)\*\*',open(os.path.join(D,'README.md')).read(),re.M);return list(dict.fromkeys(n))
@@ -133,6 +136,7 @@ Find idéen i sangen, før du bygger noget (idebank.md i skillet har dobbeltbety
  2. Streg dem, der ligner noget i stile/README.md.
  3. Vælg den, man forstår på ét sekund uden lyd, og som kan bære HELE teksten på samme sted med samme ting.
  4. Hver linje skal vise sine ord med ting, der hører hjemme i den verden. Outroen (LIKE/FØLG/SKRIV) også.
+ 5. Alle mærker er de ægte (maerker.py, skilte.py, bil.py; mangler ét: python3 stile/logo.py find "navn"). Enkelte ting må være 3D i alle stile. Penge er danske.
 Eksempel: "Vender i Morgen" -> tromlen i en vaskekælder er verden, og displayet tæller ned til i morgen.'''
 if __name__=='__main__':
     a=sys.argv[1:];h=hist()
