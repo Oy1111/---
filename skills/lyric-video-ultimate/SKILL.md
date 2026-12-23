@@ -23,6 +23,7 @@ Scripts i `scripts/`:
 - `reference_sheet.sh VIDEO UD`: kontaktark, frames og klip-rytme fra en referencevideo.
 - `render.mjs`: Playwright-render af en canvas-side (`node render.mjs video side.html ud.mp4 --fps 30 --audio klip.wav --workers 4`) eller stills (`node render.mjs stills side.html mappe 1.0 2.5 …`).
 - `sheet.py MAPPE ud.jpg [kolonner]`: stills-ark til kontrol.
+- `scripts/loop/`: `tempo.py` (præcist tempo + længder der kan loope), `loopmux.py` (lyd uden AAC-hul) og `looptjek.py` (måler, om den færdige fil looper).
 - `scripts/ord/`: præcise ordtider (asr.py, scan.py, align.py, verify.py; se hukommelse.md).
 - `templates/remotion-papir/`: Remotion-startkit (papir-lag, parallax, skygger, captions-markup, papir-wipe, stills.mjs). Genbrug motoren, men opfind altid ny stil ovenpå.
 - Fonte (Anton, Playfair Display italic, Space Mono) ligger i `fonts/`. Flere fonte: `npm pack @fontsource/<navn>` og brug `files/<navn>-latin-*.woff2` (latin dækker æøå).
@@ -52,6 +53,7 @@ Er der tvivl om tilstanden, så vælg selv den mest spændende og sig det i én 
 - Brugeren sender lyd (mp3/m4a/wav), "Kunstner - Titel", tekst (ofte HappyScribe-tekst eller .srt med tidsstempler) og evt. billeder, cover eller noter om slang.
 - **Find afsnit og ordtider præcis som i `viral-lyric-edit`** ("Finding the section and timing") og `lyric-video-cinematic` §8 (Whisper turbo, scanning med korte vinduer og verifikation af nøgleord). Mangler der både tidsstempel og .srt, så bed om .srt (eller tidsstemplet), før der bygges.
 - Standardlængde 40 s (inkl. outro på ~4–6 s), medmindre brugeren siger andet. Gem timing som `words.json` `[[ord, tid], …]`, `beats.json` og `lines.json` i projektmappen, så "ny stil" kan genbruge dem.
+- **Videoen skal loope (altid).** Mål det præcise tempo med `scripts/loop/tempo.py SANG START LÆNGDE`, og vælg en længde, der er et helt antal takter, så tæt på den ønskede som muligt.
 - Find beats/downbeats og energi (librosa) → sektioner (vers/hook/drop), så kameraet og skiftene følger musikken.
 
 ## 3. Byg stilen (før der tegnes noget)
@@ -64,7 +66,8 @@ FORM: <streg/fyld/tekstur/kornet>   FIGURER: <hvem, hvordan tegnet, kunstnerens 
 KAMERA: <scener med klip / én verden med rejse / fast figur + skiftende bagtæppe>
 OVERGANGE: <match-cut på form / lyskegle / wipe / popup / side vendes …>
 TYPOGRAFI: små ord <font/farve> · store ord <font> · nøgleord <særlig behandling>
-MOTIV: <et gennemgående objekt, der ændrer sig hen over videoen>   OUTRO: <titlen inde i verdenen → LIKE/FØLG/SKRIV>
+MOTIV: <et gennemgående objekt, der ændrer sig hen over videoen>   OUTRO: <titlen inde i verdenen → LIKE/FOLLOW MUSICFRAMES/COMMENT>
+LOOP: <hvordan sidste billede bliver til det første: dyk, morph, match-cut …>
 ```
 - **Fra billede/reference:** kør `palette.py` og se billedet i fuld størrelse. Beskriv medie, stregtykkelse, fyld (fladt/gradient/tekstur), lys, skygger, hvordan figurer er bygget (proportioner, ansigter, tøj), typografi og komposition (hvor sidder teksten, hvor sidder motivet). Byg DNA'et ud fra det. Mål for "perfekt": en still fra videoen ved siden af referencen skal ligne samme kunstner og serie.
 - **Ny stil uden reference:** brug `stil-generator.md` (vælg én værdi på hver akse, tjek registret, og forkast hvis den ligner noget tidligere).
@@ -95,7 +98,11 @@ MOTIV: <et gennemgående objekt, der ændrer sig hen over videoen>   OUTRO: <tit
 ## 7. Render og efterbehandling
 - `node scripts/render.mjs video side.html "Kunstner - Titel.mp4" --fps 30 --audio klip.wav --workers 4` (render i baggrunden, og hold øje med fremdriften).
 - Film-look efter stilen (kun når det passer): bloom/halation, korn, let rgbashift, vignet og flimmer via ffmpeg som i cinematic §9 (`-crf 21 -maxrate 14M`).
-- Outro (sidste 4–6 s): titlen vises først INDE i verdenen (på et skilt, en diskette, en vinylplade, en popup, en plakat), derefter kunstner + titel og rækkerne ♥ LIKE "hvis den ramte" · ✓ FØLG "for mere" · 💬 SKRIV "hvad du synes" + "og ønsk det næste nummer" i stilens typografi. Ingen TikTok-logo eller -watermark.
+- Outro (sidste 4–6 s): titlen vises først INDE i verdenen (på et skilt, en diskette, en vinylplade, en popup, en plakat), derefter kunstner + titel og rækkerne i stilens typografi, på samme sprog som sangen. Ingen TikTok-logo eller -watermark.
+  - Engelsk sang: ♥ LIKE "if it hit different" · ✓ FOLLOW **MUSICFRAMES** "for more" · 💬 COMMENT "what you think" + "and request the next song".
+  - Dansk sang: ♥ LIKE "hvis den ramte" · ✓ FØLG **MUSICFRAMES** "for mere" · 💬 SKRIV "hvad du synes" + "og ønsk det næste nummer".
+- **Vandmærket MUSICFRAMES** (brugerens eget) er i hele videoen: lille, samme plads, læseligt på både lys og mørk bund, og synligt fra billede 0. I outroen vokser det til ordet i FOLLOW-rækken og går tilbage igen.
+- **Loop (skal virke i hver video):** sidste billede skal gå over i billede 0 med samme kamera, lys og bevægelse, og lyden skal ende med musikken lige før klippets start. Læg lyden på med `scripts/loop/loopmux.py VIDEO LYD UD`, og kontrollér med `scripts/loop/looptjek.py UD.mp4 strimmel.jpg`. Den skal sige OK to gange, før videoen leveres.
 - Lever: MP4'en (send den med SendUserFile), stil-DNA-kortet og en kort liste over 3–5 af de bedste ord-hændelser.
 
 ## 8. Efter hver video: opdatér hukommelsen og gør skillet bedre (OBLIGATORISK, uden at blive bedt om det)
@@ -110,5 +117,5 @@ Videoen er ikke færdig, før alle punkter herunder er gjort, synkroniseret og c
 ## 9. Regler (altid)
 - **Rigtige personer:** kunstneren/rapperen må med som stiliseret karakter (projektor-foto, duotone, sticker, tegnet karakter) ud fra brugerens egne fotos eller pressefotos fundet på nettet (se `karakter-pipeline.md`). Vis aldrig en rigtig person med våben, stoffer eller i noget nedværdigende eller seksuelt, og lad aldrig ansigtet blive en grim karikatur. Våben- og stof-ord vises som symboler eller dobbeltbetydninger (9'ere → trøjenumre, skud → kamerablitz, "hvæs" → røg/damp/en dampende kop).
 - **Brands og andres værker:** navne må stå som tekst. Tegn ikke rigtige logoer eller kendte figurer, og kopiér ikke andres cover-art 1:1. Sangens eget cover må vises (fx i outroen), og verdenen bygges ud fra dets palet og motiver.
-- **Referencer = niveau og grammatik, ikke kopi:** tag referencens håndværk, kamera og typografi-logik, men lav eget univers, egne motiver og egne farvevalg inden for DNA'et. Kopiér aldrig andre skaberes watermark/handle.
+- **Referencer = niveau og grammatik, ikke kopi:** tag referencens håndværk, kamera og typografi-logik, men lav eget univers, egne motiver og egne farvevalg inden for DNA'et. Kopiér aldrig andre skaberes watermark/handle. Det eneste vandmærke er brugerens eget: MUSICFRAMES.
 - Teksten skrives kun ud for sange, brugeren selv har givet teksten til eller ejer, aldrig udgivne numre, de ikke har sendt tekst til.

@@ -5,7 +5,7 @@ description: "Use with lyric-video-ultimate or lyrik-videos-dk when the user wan
 
 # Gips & Guld: ægte 3D-lyric-video uden GPU
 
-Svar altid på dansk. Første video: King Von, Lil Durk - From The Hood (55 s, 2026-12-23). Koden ligger i `template/`, og hele projektet i `videoer/king-von-from-the-hood/`.
+Svar altid på dansk. Første video: King Von, Lil Durk - From The Hood (55,5 s med loop, 2026-12-23). Koden ligger i `template/`, og hele projektet i `videoer/king-von-from-the-hood/`.
 
 ## 1. Stilen
 - **Koncept:** kvarteret er en hvid gipsmodel på et lysegråt studiebord. Menneskerne er næsten sorte lerfigurer. **Guld er den eneste farve**, og det bruges kun, når det betyder noget: revner der heles (kintsugi), kæde, tårer, krone, vinduer, en låst mund.
@@ -19,6 +19,7 @@ Svar altid på dansk. Første video: King Von, Lil Durk - From The Hood (55 s, 2
 - Normale ord: Anton i creme (på mørkt) eller blæk (på lyst) med let relief. Småord: Playball-script i guld. På guld-revner skiftes script til creme, ellers forsvinder det.
 - Nøgleord er **ægte 3D-gips** (`kw.py`): skårene samles på ordet, guldet løber ud i revnerne, og ordet splintres igen. Hvert ord har sin egen opførsel (TEARS drypper, LOST bliver til aske, TRAPPIN' klapper sammen, TOP får et O der snurrer).
 - **Delt sort/hvid tekst** (`split=True` i `pages.py`): ordet er blæk over lys og creme over mørke, pixel for pixel. Bruges, når kameraet pisker hen over en lyskant.
+- **Outro og vandmærke** (`outro.py`): `SPROG='en'` til engelske sange og `'da'` til danske. `NAVN='MUSICFRAMES'` er brugerens vandmærke. Det står småt på samme plads i hele filmen, vokser til guldordet i FOLLOW-rækken og går tilbage igen før loopet.
 - Planlæg teksten FØR kameraet: hver indstilling skal have et roligt felt i y 0,08–0,30 af billedet. Flyt kameraet, ikke teksten.
 
 ## 3. Arbejdsgang
@@ -33,9 +34,15 @@ Svar altid på dansk. Første video: King Von, Lil Durk - From The Hood (55 s, 2
    - `vaelg.py` finder de frames, der alligevel skal renderes (piskesmæld, store afdækninger, præcis på en hændelse), og `rendl.py` renderer dem.
    - Optisk flow duer ikke her: gitter, stænger og vinduer flænger.
 7. `lyd.py` klipper sangen (instrumentalspor kun i de første og sidste brøkdele, så nabolinjer ikke høres). `comp.py video` lægger ord og filmfinish på.
-8. **Sidste kontrol (sæt 30 minutter af):**
+8. **Loopet** (skal med i hver video):
+   - `tempo.py SANG START LÆNGDE` finder det præcise tempo. Vælg et helt antal takter (her 37 takter = 55,5 s).
+   - `loop.py` lader de sidste 1,1 sekunder blive et dyk fra byen ind i øjet. Kameraet blander finalens og startens bane (afstand logaritmisk, retning og linse glat), tårer og øjenlåg spoles tilbage til t=0, og uroen i kameraet er den samme som i billede 0.
+   - Byen til sidst og byen ved start ser forskellige ud. Render dem hver for sig (`fr/loopA`, `fr/loopB`), og bland dem på 4 billeder, mens ansigtet fylder skærmen (`loopmix.py`).
+   - Outroens rækker følger vejen under dykket (`med_vejen()`), så de ryger forbi kameraet i stedet for at tone ud.
+   - `lyd.py` slutter med musikken lige før klippets start, og `loopmux.py` lægger den på uden AAC-hul. `looptjek.py` skal sige OK to gange.
+9. **Sidste kontrol (sæt 30 minutter af):**
    - `blink.py` finder de mellembilleder, der stikker mest ud, og samler dem i ét ark. Er en kant eller stang knækket, så render framen rigtigt med `rendl.py`.
-   - `frisk.py` + `SPRING=1 comp.py video cf 0 1320` laver kun de billeder om, hvor kilden er ændret.
+   - `frisk.py` + `SPRING=1 comp.py video cl 0 1332` laver kun de billeder om, hvor kilden er ændret.
    - `ordtjek.py VIDEO.mp4` viser billedet før og efter hvert nøgleord i den færdige fil.
    - Se de sidste to sekunder i fuld størrelse. Når kameraet trækker sig tilbage, kan noget snige sig ind i bunden (her en parkeret bils lygter).
 

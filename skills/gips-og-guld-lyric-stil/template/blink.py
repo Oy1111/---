@@ -2,7 +2,7 @@
 r = rigtig render, w = beregnet mellembillede. Høje tal i piskesmæld og på hårde hændelser er normalt; se på arket, om kanter eller stænger er knækket."""
 import cv2,numpy as np,os,sys
 from concurrent.futures import ThreadPoolExecutor
-SC=[('block',0,868),('stage',868,1154),('final',1154,1320)]; KLIP={s for _,s,_ in SC}|{e-1 for *_,e in SC}
+SC=[('block',0,868),('stage',868,1154),('final',1154,1332)]; KLIP={s for _,s,_ in SC}|{e-1 for *_,e in SC}
 def kilde(f):
     d=next(n for n,a,b in SC if a<=f<b)
     for p in(f'fr/{d}/{f:05d}.jpg',f'fr/{d}/w{f:05d}.jpg'):

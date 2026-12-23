@@ -4,6 +4,8 @@ import cv2,numpy as np,sys,os,json,math,functools,random
 from PIL import Image,ImageDraw,ImageFont
 from words import L as LINES,beats,P0,BEAT0,DROP,LEAD
 from pages import P as PAGES
+TLOOP=55.5                          # 1332 billeder = 148 slag ved 160 bpm; billede 1332 = billede 0
+def beats(a,b,P=.375,A=.04): k=math.ceil((a-A)/P-1e-9); return [A+P*i for i in range(k,math.ceil((b-A)/P-1e-9))]
 cv2.setNumThreads(1); W,H,FPS=1080,1920,24; HERE=os.path.dirname(os.path.abspath(__file__)); f32=np.float32
 def lin(t,a,b): return min(1.,max(0.,(t-a)/(b-a)))
 def ss(x): return x*x*(3-2*x)
@@ -35,7 +37,7 @@ def shadow(a,tone):
     s=cv2.GaussianBlur(a,(0,0),13)*.36+cv2.GaussianBlur(a,(0,0),3.5)*.16; return np.clip(s,0,.6),9,17
 @functools.lru_cache(None)
 def sprite(text,kind,cap,tone,track=0.):
-    path=ANT if kind=='n' else SCR; a,x0,y0,w=alpha(text,path,cap,3,track); h,wd=a.shape; sd=sum(map(ord,text)); nt=noise_tex(); oy,ox=(sd*37)%(nt.shape[0]-h) if nt.shape[0]>h else 0,(sd*91)%max(1,nt.shape[1]-wd); n=np.resize(nt[oy:oy+h,ox:ox+wd],(h,wd)) if nt[oy:oy+h,ox:ox+wd].shape!=(h,wd) else nt[oy:oy+h,ox:ox+wd]
+    path=ANT if kind in 'ng' else SCR; a,x0,y0,w=alpha(text,path,cap,3,track); h,wd=a.shape; sd=sum(map(ord,text)); nt=noise_tex(); oy,ox=(sd*37)%(nt.shape[0]-h) if nt.shape[0]>h else 0,(sd*91)%max(1,nt.shape[1]-wd); n=np.resize(nt[oy:oy+h,ox:ox+wd],(h,wd)) if nt[oy:oy+h,ox:ox+wd].shape!=(h,wd) else nt[oy:oy+h,ox:ox+wd]
     if kind in 'nw':
         c=np.array(TONE[(tone,'n')],f32)*(1.04 if kind=='w' else 1); rl=relief(a,1.8,.55); lum=1+(.030 if tone=='cream' else .10)*n; col=c[None,None]*lum[...,None]
         col=col+np.where(rl>0,rl*(.10 if tone=='cream' else .42),rl*(.42 if tone=='cream' else .10))[...,None]*np.array((1,.97,.92),f32)
@@ -143,6 +145,9 @@ def draw_list(t):
 SHK=[(2.62,5),(4.28,7),(5.97,8),(7.89,6),(10.53,8),(11.25,9),(11.96,8),(13.45,20),(13.60,12),(14.92,14),(16.28,5),(16.55,6),(17.28,10),(17.51,8),(17.68,11),(17.93,17),(19.45,9),(20.92,11),(22.53,5),(23.25,9),(23.66,9),(23.90,14),(24.39,11),(24.76,8),(25.50,14),(26.92,11),(27.74,5),(28.80,9),(28.93,10),(29.11,10),(29.29,10),(29.55,8),(30.70,5),(31.46,6),(31.75,6),(32.52,5),(33.69,6),(34.80,6),(35.61,8),(37.37,7),(38.50,9),(38.80,9),(40.30,16),(40.61,6),(43.20,8),(44.57,9),(46.02,14),(46.41,10),(47.48,7),(47.75,8),(48.07,22),(49.52,9),(49.97,7),(50.35,7),(52.30,9),(53.62,6),(53.80,7),(53.94,15)]
 def nz1(x,s): i=math.floor(x); f=x-i; f=f*f*(3-2*f); h=lambda k: (math.sin(k*127.1+s*311.7)*43758.5453)%1*2-1; return h(i)*(1-f)+h(i+1)*f
 def wobble(t):
+    a=wob(t); u=ss(lin(t,TLOOP-.7,TLOOP))
+    return a if u<=0 else a*(1-u)+wob(t-TLOOP)*u
+def wob(t):
     drum=.35 if 36.1<t<48.04 or t<.39 else 1.; pu=max([math.exp(-7.5*(t-b)) for b in beats(t-.6,t+.001)] or [0]); dx=dy=0.
     for k,(T,A) in enumerate(SHK):
         a=t-T+.02
@@ -208,7 +213,7 @@ def load(f,still=None):
     I=cv2.imread(p).astype(f32)/255
     if I.shape[1]!=720: I=cv2.resize(I,(720,1280),interpolation=cv2.INTER_CUBIC)
     return I,p
-from outro import outro
+from outro import outro,maerke
 # lille ansigtslys i efterbehandlingen: (t0,t1,scene,verdenspunkt,radius m,styrke)
 FACE=[(36.72,39.08,'stage',(0.,-.13,1.835),.21,1.15),(29.45,34.30,'block',(7.60,-20.90,1.485),.18,1.05,.25),(29.45,32.65,'block',(7.57,-21.72,1.455),.17,.55,.12)]
 @functools.lru_cache(None)
@@ -230,7 +235,7 @@ def facelight(I,f):
     return I
 def frame(f,still=None,raw=False):
     t=f/FPS; I,p=load(f,still); I=facelight(I,f); G=wobble(t); S=np.array([[1.5,0,.25],[0,1.5,.25],[0,0,1]],float); I=cv2.warpAffine(I,(G@S)[:2],(W,H),flags=cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_REFLECT_101); b=cv2.GaussianBlur(I,(0,0),1.5); I=np.clip(I+.38*(I-b),0,1)
-    D=[(s,G@M,al,bl,gr,wi,sp,dy) for s,M,al,bl,gr,wi,sp,dy in draw_list(t)]; D+=[(s,G@M,al,bl,gr,wi,None,1.) for s,M,al,bl,gr,wi in outro(t,sprite)]
+    D=[(s,G@M,al,bl,gr,wi,sp,dy) for s,M,al,bl,gr,wi,sp,dy in draw_list(t)]; D+=[(s,G@M,al,bl,gr,wi,None,1.) for s,M,al,bl,gr,wi in outro(t,sprite)]; I=maerke(I,t,G,sprite)
     dk=ss(lin(t,22.0,22.3))*(1-ss(lin(t,23.85,24.05)))
     if dk>0: I*=(1-.60*dk*np.exp(-(((np.arange(H,dtype=f32)-330)/300)**4)))[:,None,None]
     lum=cv2.GaussianBlur(I[...,0]*.11+I[...,1]*.59+I[...,2]*.30,(0,0),4.) if any(d[6] for d in D) or 48.8<t<50.1 else None

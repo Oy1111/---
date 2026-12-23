@@ -106,7 +106,9 @@ Objekter **bouncer på beatet** (`FIN.bounce`: squash/stretch 2–4 %). Alt, der
 - [ ] Mindst ét ord er delt sort/hvidt over en lyskant (hvis scenen har lys og mørke).
 - [ ] Hver landing har shake. Hvert beat har en lille bounce. (SFX kun hvis brugeren beder om det.)
 - [ ] Ingen watermark, @-handle eller TikTok-logo fra referencerne, og ingen kopierede figurer. Egne motiver i stilens grammatik.
-- [ ] Outro: titel i verdenen → ♥ LIKE "hvis den ramte" · ⊕ FØLG "for mere" · 💬 SKRIV "hvad du synes" + "og ønsk det næste nummer". Rækkerne kommer én ad gangen (~0,25 s mellemrum). Ikoner er tegnet med paths, ikke emoji.
+- [ ] Vandmærket **MUSICFRAMES** (brugerens eget) står småt på samme plads i hele videoen og er læseligt på både lys og mørk bund.
+- [ ] Videoen **looper** i billede og lyd: sidste billede går over i det første, og længden er et helt antal takter. Metode og værktøjer (`tempo.py`, `loopmux.py`, `looptjek.py`) ligger i lyric-video-ultimate under `scripts/loop/`.
+- [ ] Outro på samme sprog som sangen: titel i verdenen → ♥ LIKE "hvis den ramte" · ⊕ FØLG **MUSICFRAMES** "for mere" · 💬 SKRIV "hvad du synes" + "og ønsk det næste nummer". På engelsk: LIKE "if it hit different" · FOLLOW **MUSICFRAMES** "for more" · COMMENT "what you think" + "and request the next song". Rækkerne kommer én ad gangen (~0,25 s mellemrum). Ikoner er tegnet med paths, ikke emoji.
 - [ ] Byer og steder er 3D-verdener med dybde, kamerabevægelse og spejling, ikke flade fotos.
 - [ ] Fotos og brands er krediteret (`assets/KREDITERING.md`).
 
