@@ -65,7 +65,9 @@ def find(navn, mappe='.', link=None, covers=24):
         if j is None: T.append(t); K.append([art, I, om, u])
         elif I.shape[0] > K[j][1].shape[0] * 1.2 and K[j][0] == art: K[j] = [art, I, om, u]
     if link:
-        import tempfile, glob; m = tempfile.mkdtemp(); subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'link.py'), link, m], stdout=subprocess.DEVNULL); K += [['video', cv2.imread(f), 'musikvideoen ' + link, link] for f in sorted(glob.glob(m + '/v[123].jpg'))]
+        import tempfile, glob; m = tempfile.mkdtemp(); o = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'link.py'), link, m], capture_output=True, text=True).stdout; F = sorted(glob.glob(m + '/v[123].jpg'))
+        if o.startswith('COVER') or '\nCOVER' in o: print('Linket viser kun coveret, ikke en musikvideo'); f = m + '/cover_uden_kant.jpg'; K += [['linkcover', cv2.imread(f), 'coveret fra ' + link, link]] if os.path.exists(f) else []
+        else: K += [['video', cv2.imread(f), 'musikvideoen ' + link, link] for f in F]
     R = []
     for art, I, om, u in K: A = ansigter(I); a = A[0] if A else None; R.append((art, I, om, u, len(A), a, 0 if a is None else a[2] / I.shape[1]))
     R.sort(key=lambda r: (r[0] != 'foto', -(r[4] > 0), -r[6])); B = []; tal = {}; L = open(mappe + '/kilder.txt', 'w')

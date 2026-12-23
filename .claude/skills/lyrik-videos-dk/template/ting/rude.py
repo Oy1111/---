@@ -55,8 +55,8 @@ class Rude:
         for q in ting:
             k = del_(t, q.t0, q.t1)
             if k <= 0: continue
-            if isinstance(q, Skriv):
-                streg.skriv(c, q.tekst_, q.x, q.y, q.st, k, P((1, 1, 1), streg=q.st * q.tyk), seed=q.seed)
+            if isinstance(q, Skriv):                                                                       # rød = skrevet med fingeren, hvid = tørret
+                streg.skriv(c, q.tekst_, q.x, q.y, q.st, k, P((1, 0, 0), streg=q.st * q.tyk), seed=q.seed)
                 for x, y, vent, L, br, f in s._dryp(q):
                     u = (t - (q.t0 + (q.t1 - q.t0) * f) - vent) / 1.5
                     if u > 0: l = L * (1 - math.exp(-1.6 * u)); pp = skia.Path(); pp.moveTo(x, y - 6); pp.cubicTo(x + 3, y + l * .33, x - 4, y + l * .66, x + 2, y + l); c.drawPath(pp, P((1, 1, 1), .92, streg=br * 1.7)); loeb.append((x + 2, y + l, br * 1.9))
@@ -67,11 +67,12 @@ class Rude:
                     o = (j - 2.5) / 5.2 * q.b; pp = skia.Path(); [(pp.moveTo if i == 0 else pp.lineTo)(a.x() - v.y() * o + 7 * math.sin(i * .5 + j * 2), a.y() + v.x() * o + 7 * math.cos(i * .4 + j)) for i, (a, v) in enumerate(pos)]
                     if len(pos) > 1: c.drawPath(pp, P((1, 1, 1), .86, streg=q.b * (.205 if j % 2 else .19)))
                 if len(pos) > 1: pp = skia.Path(); [(pp.moveTo if i == 0 else pp.lineTo)(a.x(), a.y()) for i, (a, v) in enumerate(pos)]; pn = P((1, 1, 1), .62, streg=q.b * .92); c.drawPath(pp, pn)
-        return cv2.resize(cv2.GaussianBlur(til_np(S)[..., 3], (0, 0), 1.5), (s.w, s.h), interpolation=cv2.INTER_LINEAR), loeb
-    def tegn(s, t, ting=(), bag=None, draaber=1.):
+        q = til_np(S); s.skrift = cv2.resize(cv2.GaussianBlur(q[..., 3] * (1 - q[..., 1]), (0, 0), 1.5), (s.w, s.h), interpolation=cv2.INTER_LINEAR); return cv2.resize(cv2.GaussianBlur(q[..., 3], (0, 0), 1.5), (s.w, s.h), interpolation=cv2.INTER_LINEAR), loeb
+    def tegn(s, t, ting=(), bag=None, draaber=1., mork=.55):
+        """mork = hvor meget mørkere der er inde i skriften, så ordene kan læses, også når der er lys bag ruden"""
         if bag is not None: s.saet(bag)
-        k, loeb = s.klar(t, ting); m = np.clip((k - .5 + (s.n1 - .5) * .34) * 3.4 + .5, 0, 1); a = s.taage * (1 - m[..., None]) + s.bag * m[..., None]
-        f = cv2.resize(cv2.GaussianBlur(cv2.resize(m, (s.w // 6, s.h // 6), interpolation=cv2.INTER_AREA), (0, 0), 4.0), (s.w, s.h)); kant = np.clip(f * (1 - f) * 4.6 - .25, 0, 1) * (1 - m * .35); v = np.clip(kant * .62 + .24 * m * (s.n2 > .56) + .12 * (1 - m) * (s.n2 > .60), 0, 1) * draaber; al = (s.drA * (v > s.n1 * .9))[..., None]; a = a * (1 - al) + s.spejl * al; a *= (1 - .35 * s.drS * (v > .3))[..., None]
+        k, loeb = s.klar(t, ting); m = np.clip((k - .5 + (s.n1 - .5) * .34) * 3.4 + .5, 0, 1); sk = np.clip(s.skrift, 0, 1); a = s.taage * (1 - m[..., None]) + s.bag * (1 - mork * sk)[..., None] * m[..., None]
+        f = cv2.resize(cv2.GaussianBlur(cv2.resize(m, (s.w // 6, s.h // 6), interpolation=cv2.INTER_AREA), (0, 0), 4.0), (s.w, s.h)); kant = np.clip(f * (1 - f) * 4.6 - .25, 0, 1) * (1 - m * .35) * (1 - .6 * sk); v = np.clip(kant * .62 + .24 * m * (s.n2 > .56) + .12 * (1 - m) * (s.n2 > .60), 0, 1) * draaber; al = (s.drA * (v > s.n1 * .9))[..., None]; a = a * (1 - al) + s.spejl * al; a *= (1 - .35 * s.drS * (v > .3))[..., None]
         if loeb:
             S = skia.Image.fromarray(np.ascontiguousarray((np.dstack([np.clip(a, 0, 1), np.ones(a.shape[:2], np.float32)]) * 255).astype(np.uint8)), colorType=skia.kRGBA_8888_ColorType); F = skia.Surface(s.w, s.h); c = F.getCanvas(); c.drawImage(S, 0, 0)
             for x, y, R in loeb: c.drawOval(rekt(x - R * .8, y - R * 1.3, R * 1.6, R * 2.5), forloeb((x, y - R), (x, y + R * 1.2), [(.05, .07, .10, .55), (.85, .92, 1., .55)])); c.drawCircle(x - R * .28, y - R * .5, R * .26, P((1, 1, 1), .9))

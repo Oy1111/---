@@ -134,7 +134,7 @@ def iphone(c, x, y, h, skaerm=None, rot=0., a=1., grader=0., lod=0., skygge=(14,
         c.save(); c.translate(x, y); c.rotate(rot)
         if skygge: c.drawPath(rund(-b / 2 + skygge[0], -h / 2 + skygge[1], b, h, b * .165), P('#000000', skygge[3] * a, slor=skygge[2]))
         c.saveLayerAlpha(None, int(255 * a)) if a < 1 else c.save(); c.scale(b / 602., b / 602.); c.translate(-301, -622); g(c); c.restore(); c.restore(); return
-    drej_billede(c, flade(602, 1244, g, 1 if h < 1300 else 1.5), x, y, b, grader, .11, a, rot, lod, bag=_iphbag())
+    drej_billede(c, flade(602, 1244, g, 1 if h < 1300 else 1.5), x, y, b, grader, .11, a, rot, lod, bag=_iphbag(), kant='#c79aa6')
 
 # ---------- hævekort ----------
 BANK = {'danske-bank': (['#0a2f57', '#002346', '#0b4a7c'], '#ffffff'), 'nordea': (['#0a0acd', '#00005e', '#2f35ff'], None), 'jyske-bank': (['#0f5a38', '#0a3a26', '#1c7a4e'], '#ffffff'), 'laan-spar': (['#c9cfe6', '#b9c0dc', '#8b958f'], None), 'mobilepay': (['#5a78ff', '#3f5be0', '#8ea2ff'], None), 'guld': (['#8a5d14', '#e8c565', '#a8741c'], '#2a1c05'), 'sort': (['#26282c', '#0b0c0e', '#33363b'], '#d9dde1')}

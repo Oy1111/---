@@ -56,10 +56,15 @@ def logo(c, navn, x, y, b, mat=None, rot=0., a=1., farve=None, sx=1., skygge=(8,
     im = logobillede(navn, mat, farve, 900 if b > 300 else 450, bund); n = im.width() - 80; laeg(c, im, x, y, b * im.width() / n, rot, sx, a, skygge=skygge if mat not in ('neon', 'kridt', 'blaatryk') else None)
 @functools.lru_cache(64)
 def _side(im, m): p = skia.Paint(AntiAlias=True); S = skia.Surface(im.width(), im.height()); c = S.getCanvas(); c.clear(0); p.setColorFilter(skia.ColorFilters.Matrix([m, 0, 0, 0, 0, 0, m, 0, 0, 0, 0, 0, m, 0, 0, 0, 0, 0, 1, 0])); c.drawImage(im, 0, 0, skia.SamplingOptions(), p); return S.makeImageSnapshot()
-def drej_billede(c, im, x, y, b, grader, tyk=.10, a=1., rot=0., lod=0., bag=None):
+@functools.lru_cache(24)
+def _ensfarvet(im, f):
+    """billedets omrids i én farve"""
+    S = skia.Surface(im.width(), im.height()); q = S.getCanvas(); q.clear(0); p = P((1, 1, 1)); p.setColorFilter(skia.ColorFilters.Blend(far(f).toColor(), BM.kSrcIn)); q.drawImage(im, 0, 0, LIN, p); return S.makeImageSnapshot()
+def drej_billede(c, im, x, y, b, grader, tyk=.10, a=1., rot=0., lod=0., bag=None, kant=None):
     """drejer et udklip om den lodrette akse med tykkelse, så det ligner en rigtig genstand. lod = vip frem (grader).
-    Bagsiden vises altid retvendt, aldrig i spejlskrift; bag = et andet billede til bagsiden (mønt, kort, mobil)"""
-    v = math.radians(grader); cs, sn = math.cos(v), math.sin(v); h = b * im.height() / im.width(); T = min(b, 1.25 * h) * tyk; n = max(2, int(abs(sn) * T / 1.6) + 2); c.save(); c.translate(x, y); c.rotate(rot); c.scale(1, math.cos(math.radians(lod))); c.saveLayerAlpha(None, int(255 * a)) if a < 1 else c.save(); k = max(abs(cs), .02); im = bag if bag is not None and cs < 0 else im; r = rekt(-b / 2, -h / 2, b, h); s = _side(im, .46 + .20 * abs(sn))
+    Bagsiden vises altid retvendt, aldrig i spejlskrift; bag = et andet billede til bagsiden (mønt, kort, mobil).
+    kant = sidens farve. Uden den er siden en mørkere udgave af billedets egen kant"""
+    v = math.radians(grader); cs, sn = math.cos(v), math.sin(v); h = b * im.height() / im.width(); T = min(b, 1.25 * h) * tyk; n = max(2, int(abs(sn) * T / 1.6) + 2); c.save(); c.translate(x, y); c.rotate(rot); c.scale(1, math.cos(math.radians(lod))); c.saveLayerAlpha(None, int(255 * a)) if a < 1 else c.save(); k = max(abs(cs), .02); im = bag if bag is not None and cs < 0 else im; r = rekt(-b / 2, -h / 2, b, h); s = _side(im, .46 + .20 * abs(sn)) if kant is None else _ensfarvet(im, tuple(rgb(kant) * (.62 + .38 * abs(sn))))
     for i in range(n): z = (i / (n - 1) - .5) * T * (-1 if cs >= 0 else 1); c.save(); c.translate(z * -sn, 0); c.scale(k, 1); c.drawImageRect(s if i < n - 1 else im, r, LIN); c.restore()
     c.save(); c.translate(-.5 * T * sn * (-1 if cs >= 0 else 1), 0); c.scale(k, 1); g = (grader % 180) / 180.; p = P((1, 1, 1), .55 * abs(cs), bm=BM.kSrcATop); q = lin(-b, b, g); p.setShader(skia.GradientShader.MakeLinear([skia.Point(q - b * .22, -h / 2), skia.Point(q + b * .22, h / 2)], [far((1, 1, 1), 0).toColor(), far((1, 1, 1), .5 * abs(cs)).toColor(), far((1, 1, 1), 0).toColor()])); c.saveLayer(r, None); c.drawImageRect(im, r, LIN); c.drawRect(r, p); c.restore(); c.restore(); c.restore(); c.restore()
 def drej(c, navn, x, y, b, grader, mat=None, tyk=.10, a=1., rot=0., farve=None, lod=0., bund=None): im = logobillede(navn, mat, farve, 900 if b > 300 else 450, bund); drej_billede(c, im, x, y, b * im.width() / (im.width() - 80), grader, tyk, a, rot, lod)
