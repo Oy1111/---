@@ -68,7 +68,7 @@ def hjulet(kr='#cfd6dc'):
     A(q, kr, 2, 'eger'); A(skia.Op(cirkel(0, 0, 26), cirkel(0, 0, 23.4), skia.PathOp.kDifference_PathOp), kr, 1.4, 'fælg'); A(cirkel(0, 0, 7), '#1a1d21', 2, 'nav'); A(_stjerne(0, 0, 5.6, .18), kr, 1, 'stjerne'); return D
 NEON = {'karosseri': (.15, .75, 1), 'rude': (.15, .75, 1), 'hjelm': (.15, .75, 1), 'stjerne': (1, .95, .80), 'gitter': (.2, .8, 1), 'lygte': (1, .30, .45), 'kørelys': (1, .85, .55), 'pære': (1, .85, .55), 'dæk': (.15, .75, 1), 'fælg': (1, .30, .45), 'eger': (1, .30, .45), 'baglygte': (1, .15, .2), 'spejl': (.15, .75, 1), 'nummer': (1, .95, .8), 'plade': (1, .30, .45), 'indtag': (.15, .75, 1), 'krom': (.15, .75, 1)}
 def _maal(visning): return dict(forfra=(222, 154, -111, 4), side=(506, 158, -6, 4), hjul=(76, 76, -38, 38))[visning]
-@functools.lru_cache(96)
+@gemt
 def billede(mat='papir', visning='forfra', lak='#17191d', plade='AB 12 345', px=1080, k=1.):
     d = forfra(lak, plade) if visning == 'forfra' else fra_siden(lak) if visning == 'side' else hjulet(); br, ho, x0, bund = _maal(visning); s = px / br; w, h = px, int(ho * s)
     if mat in ('neon', 'blaatryk', 'kridt'): d = [q for q in d if q.rolle not in ('glans', 'visker', 'fuge', 'lys kant', 'pladekant', 'lamel', 'hjulkasse') and (q.rolle or mat != 'neon')]
@@ -104,7 +104,7 @@ def koer_ind(c, mat, t, t0, x, y, b, visning='forfra', fra=1, hv=.25, **k):
     if u <= 0: return
     q = ud(u); xx = x + fra * (W + b) * .62 * (1 - q); fart = fra * (W + b) * .62 * 3 * (1 - u) ** 2 / hv / 30; n = 1 if u >= 1 or abs(fart) < 8 else 7; nik = sving(t - t0, 7, 3.2, 6) if t > t0 else 0
     for j in range(n): tegn(c, mat, xx + fart * .55 * (j / n - .5), y + nik * .8, b, visning, lys=blink(t - t0), a=1. if n == 1 else 1. / (j + 1), gulv=j == 0, **k)
-@functools.lru_cache(32)
+@gemt
 def _stj(mat, px): f = '#e9eef2' if mat != 'papir' else '#d9dee2'; return lav(flyt([Del(_stjerne(0, 0, 100, .11), f, 11, 'stjerne', 0)], px / 230, -px / 230, px / 2, px / 2), mat, px, px, farve=(1, .95, .8) if mat == 'neon' else None)
 def stjerne(c, mat, x, y, b, rot=0., sx=1., a=1., px=700): laeg(c, _stj(mat, px), x, y, b * 1.15, rot, sx, a)
 if __name__ == '__main__':
@@ -112,4 +112,4 @@ if __name__ == '__main__':
     S = skia.Surface(2400, 5 * 660); c = S.getCanvas(); a = time.time()
     for i, m in enumerate(M):
         X_, Y_ = (i % 4) * 600, (i // 4) * 660; c.drawRect(rekt(X_, Y_, 600, 660), P(B.get(m, '#c9c1b0'))); tegn(c, m, X_ + 300, Y_ + 385, 500, lys=.9 if m in ('papir', 'neon') and i < 12 else 0, lak='#17191d' if m not in ('gele', 'voks') else '#8f1d2c'); tegn(c, m, X_ + 300, Y_ + 610, 540, 'side', lak='#17191d' if m not in ('gele', 'voks') else '#8f1d2c')
-    print('%.1f s' % (time.time() - a)); S.makeImageSnapshot().save('/tmp/claude-0/s/126999458996/scratchpad/tg2/bil.png')
+    print('%.1f s' % (time.time() - a)); S.makeImageSnapshot().save(sys.argv[1] if len(sys.argv) > 1 else 'bil.png')

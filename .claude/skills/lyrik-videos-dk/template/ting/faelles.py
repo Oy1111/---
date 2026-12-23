@@ -163,6 +163,20 @@ def buet(c, im, x=0., y=0., b=100., bag=None, a=1., spor=None, ss=None, **k):
         _mal(B, (px - x0) * ss, (py - y0) * ss, li, tx / iw, ty / ih, np.argsort(-((Z[:-1, :-1] + Z[1:, 1:]) / 2).mean(0)), fr, T0, T1, 1.)
         if len(L) > 1: S_ += B / len(L)
     p = skia.Paint(AntiAlias=True, Alphaf=float(kl(a))); g = skia.Image.fromarray(np.ascontiguousarray((np.clip(S_, 0, 1) * 255 + .5).astype(np.uint8)), colorType=skia.kRGBA_8888_ColorType, copy=True); c.drawImageRect(g, rekt(x0, y0, x1 - x0, y1 - y0), LIN if ss > 1 else skia.SamplingOptions(skia.FilterMode.kLinear), p); return L[0][:2]
+def gemt(f):
+    """husker billedet, både i hukommelsen og på disken (TING_GEM, ellers /tmp/ting-gem), så flere render-processer deler det. Ændres koden, laves det igen"""
+    import hashlib, tempfile, glob
+    kode = hashlib.md5(b''.join(open(q, 'rb').read() for q in sorted(glob.glob(D + '/*.py')))).hexdigest()[:8]; mappe = os.environ.get('TING_GEM', os.path.join(tempfile.gettempdir(), 'ting-gem')); husk = {}
+    @functools.wraps(f)
+    def g(*a, **k):
+        n = (a, tuple(sorted(k.items())))
+        if n not in husk:
+            fil = os.path.join(mappe, '%s-%s-%s.npy' % (f.__name__, kode, hashlib.md5(repr(n).encode()).hexdigest()[:12]))
+            if os.path.exists(fil): husk[n] = fra_np(np.load(fil))
+            else:
+                husk[n] = im = f(*a, **k); os.makedirs(mappe, exist_ok=True); t = '%s.%d.npy' % (fil[:-4], os.getpid()); np.save(t, (np.clip(til_np(im), 0, 1) * 255 + .5).astype(np.uint8)); os.replace(t, fil)
+        return husk[n]
+    return g
 def kontaktskygge(c, px, py, dx, dy, slor, a):
     """skygge af et buet ark: samme omrids, forskudt og sløret"""
     k = [(px[0, i], py[0, i]) for i in range(px.shape[1])] + [(px[j, -1], py[j, -1]) for j in range(1, px.shape[0])] + [(px[-1, i], py[-1, i]) for i in range(px.shape[1] - 2, -1, -1)] + [(px[j, 0], py[j, 0]) for j in range(px.shape[0] - 2, 0, -1)]

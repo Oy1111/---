@@ -25,7 +25,7 @@ def huse(seed=1, L=2160., palet='dag', lys=None, butik=True):
             for j in range(ns): sx = x0 + 20 + j * sw; A(sti((sx, 172), (sx + sw, 172), (sx + sw, 128), (sx + sw, 112, sx, 112, sx, 128)), q if j % 2 == 0 else '#f2ead8', 4, 'markise')
         X = x1
     return D
-@functools.lru_cache(12)
+@gemt
 def raekke(mat='papir', seed=1, palet='dag', px=2160, py=1500, butik=True):
     """hele rækken som billede (gennemsigtig over tagene). Tager 2-6 s og gemmes"""
     s = px / 2160.; D = huse(seed, 2160., palet, None, butik); f = mat if mat in _NP2 or mat in ('neon', 'kridt', 'blaatryk') else 'papir'; G_ = []
@@ -41,12 +41,12 @@ def koer(c, im, x, bund, h, a=1.):
     s = h / im.height(); w = im.width() * s; x0 = -(x % w)
     while x0 < W: c.save(); c.translate(x0, bund - h); c.scale(s, s); c.drawImage(im, 0, 0, skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear), P((1, 1, 1), a)); c.restore(); x0 += w
 HIMMEL = {'papir': ['#f3e6cb', '#f7d9a8'], 'trae': ['#d9b98a', '#c69a66'], 'ler': ['#8fc4d8', '#d6ebea'], 'filt': ['#9cc3d2', '#e6e2cf'], 'voks': ['#f2b8a2', '#fbe6cf'], 'gele': ['#f5d6e4', '#dff0f4'], 'krom': ['#20262e', '#8b98a5'], 'guld': ['#140f08', '#5a3d12'], 'broderi': ['#f0e6d6', '#e6d9c2'], 'linoleum': ['#ece2cc', '#ece2cc'], 'tegneserie': ['#ffd447', '#ff9a3c'], 'kridt': ['#2b2f2d', '#252927'], 'blaatryk': ['#1d4e8f', '#1a4682'], 'neon': ['#07060f', '#150b2a'], 'strik': ['#7fb0c9', '#dbe7e6'], 'mosaik': ['#bcd8de', '#f0e7d2'], 'perler': ['#d8e8ee', '#d8e8ee'], 'pixel': ['#5c94fc', '#9cc0ff'], 'halvtone': ['#f2efe6', '#f2efe6']}
-@functools.lru_cache(16)
-def _himmel(mat, sol):
-    S = skia.Surface(W, H); c = S.getCanvas(); a, b = HIMMEL[mat]; c.drawRect(rekt(0, 0, W, H), forloeb((0, 0), (0, H * .75), [a, b])); f = til_np(S)[..., :3]
+@gemt
+def _himmel(mat, sol, nat=False):
+    S = skia.Surface(W, H); c = S.getCanvas(); a, b = HIMMEL[mat] if not nat else ('#141d38', '#24345c'); c.drawRect(rekt(0, 0, W, H), forloeb((0, 0), (0, H * .75), [a, b])); f = til_np(S)[..., :3]
     if mat in _NP2 and mat not in ('krom', 'guld', 'linoleum'):
-        r = R_(3); D = [Del(sti((-40, -40), (-40, H + 40), (W + 40, H + 40), (W + 40, -40)), b, 4, '', 1)] + ([Del(cirkel(790, 380, 150), '#f4c542' if mat != 'trae' else '#f3dcae', 16, 'sol')] if sol else [])
-        for i in range(4): x, y, s = r.uniform(80, W - 80), 210 + i * 170 + r.uniform(-40, 40), r.uniform(.8, 1.5); q = cirkel(x, y, 60 * s); [q.addPath(cirkel(x + dx * s, y + dy * s, rr * s)) for dx, dy, rr in ((-70, 22, 42), (74, 20, 46), (0, 34, 50), (-120, 40, 24), (124, 40, 26))]; D.append(Del(skia.Simplify(q) or q, '#ffffff' if mat != 'trae' else '#ead0a2', 14, 'sky'))
+        r = R_(3); D = [Del(sti((-40, -40), (-40, H + 40), (W + 40, H + 40), (W + 40, -40)), b, 4, '', 1)] + ([Del(cirkel(790, 380, 150 if not nat else 118), '#f6ecc6' if nat else '#f4c542' if mat != 'trae' else '#f3dcae', 16, 'sol')] if sol else []) + ([Del(cirkel(r.uniform(30, W - 30), r.uniform(60, 900), r.uniform(4, 9)), '#f6ecc6', 3, 'stjerne') for _ in range(26)] if nat else [])
+        for i in range(4): x, y, s = r.uniform(80, W - 80), 210 + i * 170 + r.uniform(-40, 40), r.uniform(.8, 1.5); q = cirkel(x, y, 60 * s); [q.addPath(cirkel(x + dx * s, y + dy * s, rr * s)) for dx, dy, rr in ((-70, 22, 42), (74, 20, 46), (0, 34, 50), (-120, 40, 24), (124, 40, 26))]; D.append(Del(skia.Simplify(q) or q, '#3d5080' if nat else '#ffffff' if mat != 'trae' else '#ead0a2', 14, 'sky'))
         return lav(D, mat, W, H)
     if mat == 'blaatryk': c.drawRect(rekt(0, 0, W, H), P(a)); [c.drawLine(x, 0, x, H, P((1, 1, 1), .16 if x % 200 else .30, streg=1.5)) for x in range(0, W + 1, 40)]; [c.drawLine(0, y, W, y, P((1, 1, 1), .16 if y % 200 else .30, streg=1.5)) for y in range(0, H + 1, 40)]
     if mat in ('neon', 'krom', 'guld'): r = R_(5); [c.drawCircle(r.uniform(0, W), r.uniform(0, 900), r.uniform(.8, 2.4), P((1, 1, 1), r.uniform(.2, .8))) for _ in range(150)]
@@ -56,13 +56,13 @@ def _himmel(mat, sol):
     if mat in ('linoleum', 'halvtone'): f = f * (1 + (stoej(W, H, 9, 2.4, 2) - .5) * .06)[..., None]
     if mat in ('strik', 'mosaik', 'perler', 'pixel'): f = dict(strik=lambda q: strik(q, 21, 15), mosaik=lambda q: mosaik(q, 22), perler=lambda q: perler(q, 18), pixel=lambda q: pixel(q, 9))[mat](f)
     return fra_np(np.dstack([np.clip(f, 0, 1), np.ones(f.shape[:2])]).astype(np.float32))
-def himmel(c, mat='papir', sol=True): c.drawImage(_himmel(mat, sol), 0, 0)
+def himmel(c, mat='papir', sol=True, nat=False): c.drawImage(_himmel(mat, sol, nat), 0, 0)
 VEJ = {'papir': '#5d5a57', 'trae': '#6d4526', 'ler': '#6b6e76', 'filt': '#4d5058', 'voks': '#7a4a52', 'gele': '#7a6a9a', 'broderi': '#5a5d63', 'tegneserie': '#3c4a8c', 'strik': '#5b5f69', 'mosaik': '#6b6d72', 'perler': '#4b5058', 'pixel': '#555a66', 'krom': '#39424b', 'guld': '#4a3414', 'linoleum': '#15120f'}
-@functools.lru_cache(16)
-def _vej(mat, px=2160, py=560):
-    s = 1.; f = VEJ.get(mat, '#55585e'); D = [Del(sti((-90, 84), (-90, py + 60), (px + 90, py + 60), (px + 90, 84)), f, 4, 'vej', 0), Del(sti((-90, -2), (-90, 92), (px + 90, 92), (px + 90, -2)), np.clip(rgb(f) * .55 + .40, 0, 1), 6, 'fortov', 0)]; N = 6; w = px / N; D += [Del(rund(i * w + w * .2, 300, w * .6, 26, 4), '#f2ead8', 4, 'stribe', 0) for i in range(N)]
+@gemt
+def _vej(mat, px=2160, py=560, nat=False):
+    f = VEJ.get(mat, '#55585e') if not nat else '#262b3a'; D = [Del(sti((-90, 84), (-90, py + 60), (px + 90, py + 60), (px + 90, 84)), f, 4, 'vej', 0), Del(sti((-90, -2), (-90, 92), (px + 90, 92), (px + 90, -2)), np.clip(rgb(f) * .55 + (.40 if not nat else .17), 0, 1), 6, 'fortov', 0)]; N = 6; w = px / N; D += [Del(rund(i * w + w * .2, 300, w * .6, 26, 4), '#f2ead8', 4, 'stribe', 0) for i in range(N)]
     if mat in ('neon', 'kridt', 'blaatryk'): D = [Del(q.sti, {'vej': (.18, .45, 1.), 'fortov': (.55, .25, 1.), 'stribe': (1, .8, .35)}[q.rolle] if mat == 'neon' else '#e8e8e2', q.h, q.rolle) for q in D]; D = [q for q in D if q.rolle != 'fortov'] if mat != 'kridt' else [Del(rund(-90, 80, px + 180, 7, 2), '#e8e8e2', 2, 'kant')] + [q for q in D if q.rolle == 'stribe']
     g = mat if mat in _NP2 or mat in ('neon', 'kridt', 'blaatryk') else 'papir'; im = lav(D, g, px, py, vaegt=4.)
     if g != mat: a = til_np(im); z = dict(strik=lambda q: strik(q, 21, 15), mosaik=lambda q: mosaik(q, 22), perler=lambda q: perler(q, 18), pixel=lambda q: pixel(q, 9), halvtone=halvtone)[mat]; im = fra_np(np.dstack([z(a[..., :3]), a[..., 3]]).astype(np.float32))
     return im
-def bund(c, mat, x, y): im = _vej(mat); koer(c, im, x, y + im.height(), im.height())
+def bund(c, mat, x, y, nat=False): im = _vej(mat, nat=nat); koer(c, im, x, y + im.height(), im.height())

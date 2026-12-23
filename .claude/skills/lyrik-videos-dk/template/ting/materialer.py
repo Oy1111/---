@@ -127,6 +127,17 @@ def lav(dele, mat='papir', w=1080, h=900, farve=None, vaegt=6., k=1., skygge=Tru
         O[u] = O[u] * (1 - al[..., None]) + np.clip(o, 0, 1) * al[..., None]; A[u] = A[u] * (1 - al) + al
     _V[:] = [0] * 6; return fra_np(np.dstack([np.clip(O / np.maximum(A, 1e-4)[..., None], 0, 1), np.clip(A, 0, 1)]).astype(np.float32))
 
+@gemt
+def ord_(s, mat='papir', farve='#c8242c', st=220, skrift='blok', maks=980, kant=None, sp=0.):
+    """et ord lavet af materialet. kant = farven på et lag bagved, så ordet kan læses på alt. Billedet er 80 px større end ordet hele vejen rundt"""
+    st = pas(s, skrift, maks, st); p = tekststi(s, 0, 0, skrift, st); b = p.getBounds(); w, h = int(b.width() + 160), int(b.height() + 160); M = skia.Matrix(); M.setTranslate(80 - b.left(), 80 - b.top()); q = skia.Path(); p.transform(M, q); q = skia.Simplify(q) or q; D_ = []
+    if kant: S = skia.Surface(w, h); c = S.getCanvas(); c.clear(0); c.drawPath(q, P((1, 1, 1), streg=st * .17)); c.drawPath(q, P((1, 1, 1))); K = cv2.findContours((til_np(S)[..., 3] > .5).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_TC89_L1)[0]; r = skia.Path(); [(r.moveTo(*map(float, k[0, 0])), [r.lineTo(*map(float, z[0])) for z in k[1:]], r.close()) for k in K if len(k) > 4]; D_ = [Del(r, kant, 10)]
+    D_ += [Del(q, farve, st * .10, 'ord')]; f = mat if mat in _NP or mat in ('neon', 'kridt', 'blaatryk') else 'papir'; im = lav(D_ if f == mat or f == 'papir' else D_[-1:], f, w, h, vaegt=max(4., st * .034))
+    if f != mat: a = til_np(im); g = dict(strik=lambda q: strik(q, 17, 12), mosaik=lambda q: mosaik(q, 17), perler=lambda q: perler(q, 14), pixel=lambda q: pixel(q, 8), halvtone=halvtone)[mat]; im = fra_np(np.dstack([g(np.where(a[..., 3:] > .4, a[..., :3], rgb(kant or farve))), a[..., 3]]).astype(np.float32))
+    return im
+def saet_ord(c, s, x, y, k=1., rot=0., a=1., **kw):
+    """lægger ordet med midten i (x, y). k = størrelse"""
+    im = ord_(s, **kw); laeg(c, im, x, y, im.width() * k, rot, a=a)
 # ---------- virker på ethvert billede (RGB 0-1) ----------
 def _celler(a, ix, iy, s1, s2):
     h, w = a.shape[:2]; k = cv2.blur(a, (max(1, int(s1)), max(1, int(s2)))); return k[np.clip(iy, 0, h - 1).astype(int), np.clip(ix, 0, w - 1).astype(int)]

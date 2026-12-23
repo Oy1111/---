@@ -20,7 +20,7 @@ def dele(hud='#a06a45', haar='#17120e', jakke='#20242d', haette='#2d333f', skaeg
     for s in (-1, 1):
         A(sti((s * 10, 3), (s * 16, 9, s * 28, 9.5, s * 33, 3), (s * 27, -2, s * 16, -2.6, s * 10, 3)), '#f2ece0', 2, 'øje'); A(cirkel(s * 21.5, 3.2, 5.2), '#1d130d', 1.5, 'iris'); A(sti((s * 8.5, 3.4), (s * 15, 11.5, s * 29, 12, s * 35, 3.4), (s * 28, 8, s * 16, 7.6, s * 8.5, 3.4)), mork * .8, 1, 'låg'); A(sti((s * 8, 15), (s * 16, 21, s * 30, 21, s * 38, 13), (s * 30, 17, s * 18, 15.6, s * 9, 11)), haar, 2, 'bryn')
     return D
-@functools.lru_cache(24)
+@gemt
 def _fig(mat, kv, px): return lav(flyt(dele(**dict(kv)), px / 400, -px / 400, px / 2, px * .30), mat, px, int(px * 1.10), vaegt=5.)
 def figur(c, x, y, b, mat='papir', rot=0., a=1., px=1300, **farver):
     """x, y = midt i ansigtet, b = hovedets bredde (100 enheder)"""

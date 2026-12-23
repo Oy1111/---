@@ -31,7 +31,7 @@ def skak(a, b, k, nx=6):
             if q <= 0: continue
             x0, y0, x1, y1 = int(i * s), int(j * s), int((i + 1) * s), min(h, int((j + 1) * s))
             if q >= 1: o[y0:y1, x0:x1] = b[y0:y1, x0:x1]; continue
-            f = abs(math.cos(math.pi * q)); bw = max(1, int((x1 - x0) * f)); src = (a if q < .5 else b)[y0:y1, x0:x1]; o[y0:y1, x0:x1] = o[y0:y1, x0:x1] // 6; xx = x0 + (x1 - x0 - bw) // 2; o[y0:y1, xx:xx + bw] = U8(cv2.resize(src, (bw, y1 - y0), interpolation=cv2.INTER_AREA) * (.45 + .55 * f))
+            f = abs(math.cos(math.pi * q)); bw = max(1, int((x1 - x0) * f)); src = (a if q < .5 else b)[y0:y1, x0:x1]; o[y0:y1, x0:x1] = U8(b[y0:y1, x0:x1] * .5); xx = x0 + (x1 - x0 - bw) // 2; o[y0:y1, xx:xx + bw] = U8(cv2.resize(src, (bw, y1 - y0), interpolation=cv2.INTER_AREA) * (.45 + .55 * f))
     return o
 def rul(a, b, k):
     """rullegardin: a rulles op, og rullen kører med"""
