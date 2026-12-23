@@ -1,6 +1,7 @@
 import bpy,math,numpy as np,os
 from mathutils import Vector as V,Quaternion as Q,Matrix as M,Euler
-S='/tmp/claude-0/s/126999458996/scratchpad/'
+import os
+S=(os.environ.get('ARBEJDE') or os.path.dirname(os.path.abspath(__file__)))+'/';GLB=os.environ.get('FIGURGLB') or S+'bl/out'   # kroppene fra mk.py (mappen out/)
 def V3(x,y,z): return V((x,y,z))
 def lerp(a,b,k): return a+(b-a)*k
 def lin(t,a,b): return 0. if t<=a else 1. if t>=b else (t-a)/(b-a)
@@ -9,7 +10,7 @@ def eo(k): return 1-(1-k)**3
 class Char:
     """MakeHuman-figur med mixamo-rig. Poser gives som retninger i figurens eget rum: +x=dens venstre, -y=frem, +z=op"""
     def __init__(s,key,coll=None,name=None):
-        b=set(bpy.data.objects);bpy.ops.import_scene.gltf(filepath=S+f'bl/out/{key}.glb');n=[o for o in bpy.data.objects if o not in b]
+        b=set(bpy.data.objects);bpy.ops.import_scene.gltf(filepath=GLB+f'/{key}.glb');n=[o for o in bpy.data.objects if o not in b]
         s.rig=[o for o in n if o.type=='ARMATURE'][0];s.mesh=[o for o in n if o.type=='MESH' and o.parent==s.rig];
         for o in n:
             if o.type=='MESH' and o not in s.mesh: bpy.data.objects.remove(o,do_unlink=True)

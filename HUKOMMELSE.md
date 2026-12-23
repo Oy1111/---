@@ -26,6 +26,11 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Det virker (genbrug)
 
+- **Ægte ting som plader pr. lysgruppe** (Vaskekælderen, §AL, `vender-i-morgen/kode/`): render hver indstilling som ÉT stillbillede pr. lyskilde i hvidt lys, og læg dem sammen med valgfri farve pr. billede. Så koster nat → morgen, blink i takt og alle tekstrettelser ingen ny render. Hele 55 sekunder færdiggøres på ca. 7 minutter. Klart den hurtigste vej til noget, der ligner fotos. Tekst sættes på tingene med homografi og på stof med et UV-pas.
+- **Se hele filmen på kontaktark, FØR den rigtige render** (`samlet.py ark`), og se derefter 3 billeder på hver side af hvert klip (`klip.py`). Næsten alle fejl sad i klippene: dobbelte kanter, hop, og den samme overgang to gange i træk.
+- **Én idé, der betyder to ting:** ordet "verden" var en tromle med en jordklode, så hvert omkvæd kunne vise det samme på en ny måde (kloden, en væg af maskiner, et øje, ordene på lågens ring). Led efter den ting, der kan være titlen på flere måder.
+- **Sæbeskum, tårer og dråber** ser først ægte ud, når de er små kupler med lys kant, glans og brydning, i mange størrelser. Flade pletter ligner puds, og tynde streger ligner ridser.
+- **Slør uden striber:** læg zoom- og drejeslør på i to omgange (grovt, så fint) med helt jævne prøver uden dobbelte endepunkter.
 - **Ægte 3D uden GPU:** `bpy` + Cycles på 4 kerner klarer 720×1280 ved 5 samples med OIDN på ca. 12 s pr. frame i alt (tre renders samtidig). 55 s video tog ca. 3,5 times render. Hele pipelinen (figurer med stof, aske, røg, 3D-nøgleord, kamera, finish) ligger i `gips-og-guld-lyric-stil/template/`.
 - **Render kun hver anden frame:** resten beregnes præcist fra dybde + kamera (`warp.py`, ca. 1 s pr. frame). Figurerne står på toere og kameraet på enere, så det ligner stop-motion. Kun piskesmæld og hårde hændelser renderes rigtigt (`vaelg.py`).
 - **Sømløst loop** (målt på King Von v2: springet sidste→første er lige så lille som mellem to almindelige naboer):
@@ -107,6 +112,12 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Fælder (er sket – undgå)
 
+- **`while pgrep -f "script.py"`** finder sin egen kommandolinje og venter for evigt. Vent på en linje i en logfil i stedet.
+- **Blender løber tør for hukommelse** med flere stofting med SUBSURF + SOLIDIFY (11 GB for seks trøjer). Bag modifierne ned i nettet først (`bag_fast()`), så fylder de 1,2 GB.
+- **Bøjler stikker gennem skuldrene:** læg bøjlens arme bag om trøjen, og vis kun midterstykket i halsen.
+- **Krydsfade mellem få render-billeder giver spøgelser:** lav mellembillederne med optisk flow, og sluk rumlyset i det område, der åbner sig.
+- **Kommer ting op én ad gangen, skal deres skygge følge med** (maske med både ting og skygge), ellers hænger skyggerne der før tingen.
+- **Kameraet og pladen hører sammen:** ændres udsnittet i 3D, skal pladen renderes om, før 2D-kameraet bedømmes.
 - Bevægelse på toere + motion blur giver halvgennemsigtige figurer, hvis springet ligger inde i lukkertiden: læg nøglen en halv frame før.
 - Guld-script oven på guldrevner forsvinder: skift småordene til creme, og mørkn bunden bag teksten.
 - Pytter og blanke flader spejler studielyset som hvide krimskrams under teksten: gør fladen mat dér, hvor teksten står.
@@ -116,6 +127,8 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Sæt 30 minutter af til sidste kontrol, når du giver et klokkeslæt.** King Von-videoen blev lovet til kl. 3.15 og kom 3.36, fordi kontrollen fandt knækkede gitterstænger i mellembillederne, takkede kanter lige før droppet og en hvid stribe i sidste sekund.
 - **Et filter, der fjerner støv, fjerner også tynde ting** (stænger, ledninger, tråde). Fjern kun små, løse pletter, og se altid på en scene med gitter eller ledninger bagefter.
 - Test altid med friske stills. Gamle stills i samme mappe fik mig næsten til at rette et kamera, der allerede var rettet.
+- **Mp3-filer kan være ødelagt indeni** (sket 2026-12-23): 10–60 ms støj med toppe op til fem gange fuldt udslag. Kør `scripts/loop/lydtjek.py SANG start slut` på udsnittet, FØR lyden bruges. Den viser stederne, og `vender-i-morgen/lyd/reparer.py` har de tre måder at reparere på: dæmp kun det ødelagte sidesignal, brug den raske kanal, eller genskab hullet ud fra lyden før og efter.
+- **Filmkorn gør filen stor:** crf 17 gav 166 MB for 55 s, og GitHub tager højst 100 MB pr. fil. Styr bitraten i stedet (11,6 Mbit/s = 80 MB), og kod i baggrunden.
 - **AAC giver et klik ved loopet:** pakkerne fyldes op med stilhed i kanterne (her 19 ms). Brug `loopmux.py` i stedet for en almindelig `-c:a aac`.
 - Lange engelske rækker rammer let det lyse fortov eller kanten. Mål rækkens bredde, og hold hele linjen på den mørke flade.
 - Whisper-scan afkortes uden `max_tokens_per_second=25`.
@@ -214,6 +227,11 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - Brand-logoer på kunstnerens tøj tegnes ikke (kun form/farver). På et foto: inpaint logoet væk (cv2.inpaint) før brug.
 - Rigtig person + stof-linje ("Kokain … Carties"): vis IKKE kunstneren i den scene – vis genstanden alene (brillerne i et smykkeskrin).
 - Scene i et lille vindue/en ramme = afvist af brugeren. Altid fuldskærm.
+
+## Lavede videoer på denne gren
+
+- 2026-12-23: Dangho, Doller - Vender i Morgen · Vaskekælderen (ægte ting som plader fra Blender/Cycles, 29 scener, 55,23 s, sangen 1:20–2:15, looper). Projekt: `vender-i-morgen/`.
+- 2026-12-22: Ukendt Kunstner - Langt væk · Neonlys-film (3D, 54,5 s). Projekt: `langt-vaek/`.
 
 ## Lavede videoer på andre grene
 

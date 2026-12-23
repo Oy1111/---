@@ -648,3 +648,57 @@ Kode: `langt-vaek/` (`figurer/` = MakeHuman → GLB, `3d/` = Blender-verdenen, `
 - **Dis på kanter:** regn disen ud i dybdens egen opløsning og skalér disen op, ikke dybden. Ellers går dybden gennem 100–600 m mellem hus og himmel, og der kommer en lys streg langs alle tage.
 - **Bevægelsesuskarphed i hurtige ryk:** optisk flow gætter forkert på gentagne mønstre (tre linjer "rim med had" blev til rod). Hvor verden står stille, regnes flowet ud af kamera + dybde (`camflow` i `comp.py`), og de ulige billeder skal renderes rigtigt.
 - **Sig tiden rigtigt:** mål s/billede, efter at 20 billeder er færdige, og læg samling og tjek oveni (2 timer i alt her, ikke 1½). Render de lige billeder først, saml en hel video, og send den. Kør de sidste ulige billeder bagefter.
+
+## AL. Vaskekælderen: ægte ting i ét ægte rum ("Dangho, Doller – Vender i Morgen", ny idé, 2026-12-23)
+
+**Idéen:** hele sangen foregår i en vaskekælder om natten. Tromlen er *verden* (jordkloden drejer inde i vaskemaskinen), displayet tæller ned til *i morgen*, og når tromlen vender på omkvædet, skifter rummet fra kold nat til varm morgensol. Alt ligner fotos, men intet er klippet ind.
+
+Kode: `vender-i-morgen/kode/`. Kilde i lodtrækningen: `ting`. Længde 55,23 s = 1657 billeder.
+
+**Teknikken: plader pr. lysgruppe (hurtig og meget genbrugelig).** Det er ikke en 3D-film. Hver indstilling er ét stillbillede, der renderes én gang i Blender og derefter filmes i 2D:
+
+1. `plader.py <navn> 12 1.0` renderer opstillingen én gang **pr. lysgruppe i hvidt lys** (R loftsrør, S sol, M tromleskær, V kældervindue, N nabomaskiner, D display). 1–2 minutter pr. gruppe på 4 kerner.
+2. `film.py`/`scener*.py` lægger grupperne sammen med **valgfri farve og styrke pr. billede**. Nat, morgen, politiblink, rødt tromleskær og blink i takt koster derfor ingen ny render.
+3. Fladernes hjørner projiceres med kameraet og gemmes i `<navn>.json`. Tekst tegnes i Skia og lægges på med homografi (`paa()`): display, mobil, dørskilte, vaskemærke, kasse. Mode `blaek` ganger med lyset, så trykket følger skygger. Mode `lys` lyser selv.
+4. Stof får et UV-pas og et nummer pr. trøje (`uvpas`). Så kan `farv()` give hver trøje sin farve og `tryk()` lægge tal og bogstaver på, som følger folderne.
+5. Kameraet er 2D (zoom, panorering, rul, rystelse på slaget) på plader, der er større end skærmen. Uroen må aldrig stå stille.
+6. Render: ca. 0,8 s pr. billede pr. proces, 4 processer ad gangen, så hele filmen tager 6–7 minutter. Alle rettelser i tekst, lys og klip kan altså ses med det samme.
+
+**Scener og ord-hændelser:**
+
+| Linje | Ting | Hændelse på ordet |
+|---|---|---|
+| Helt ung, jagter store drømme | rød nummer 10-trøje på snoren | DRØMME trykkes bogstav for bogstav på ryggen |
+| Skulder tung, siden barndom | mørk voksentrøje på bøjle | snoren giver efter på TUNG, og kameraet kører tilbage til barnetrøjen |
+| Hvor vi ikke vidste, hvad vi skulle lave | programvælgeren (SKOLE, JOB, BOLD …) | knappen hopper til et nyt program på hvert ord, displayet spørger "BOLD?" |
+| Endte for tit ude i ballade | maskinen | politiblink i rummet, displayet viser FEJL 112 |
+| Vil gerne være nu | mobil på maskinen | "47 nye beskeder" fra folk, der pludselig altid har troet på dig |
+| Startede uden et navn | vaskemærket | feltet NAVN er tomt, og stregen blinker |
+| For meget på gaden | trøjen | dækspor hen over ryggen |
+| Tager den med i graven | set inde fra tromlen | lågen lukker, og GRAVEN slukker |
+| Verden vender i morgen | jordkloden i tromlen | dag og nat drejer hen over kloden; en hel væg af maskiner staver I MORGEN |
+| Græd de sidste tårer | lågen er et øje, kloden er iris | øjenlåg åbner, og tårerne løber ned ad glasset |
+| Inden verden vender sig om | ordene sidder på lågens ring | ringen drejer hvert ord op, og billedet vender 180° på OM |
+| Inden verden vender sig om (anden gang) | displayet | står på 23:59 og holder vejret; på droppet vender tromlen fire gange, og hvert hop gør rummet varmere, til det er morgen |
+| Imoooorgen | displayet | O'erne løber ind et for et, drejeknappen lander på I MORGEN |
+| Så det klart man kom ind | elevatordøre, dørtelefon, gruppechat, holdet i modlys | en ny ting hver gang linjen gentages |
+| En ny stil | trøjer på stang, vaskepulver "NY STIL" | trøjen skifter tryk på hvert ord |
+| Med holdet, det stabilt | seks trøjer på snore, vaterpas, foldet stak | trøjerne kommer op en ad gangen; boblen lægger sig i midten på STABILT |
+| LIKE / FØLG / SKRIV | vaskemærket | rækkerne trykkes på mærket i takt |
+
+**Byggeklodser, der kan genbruges i andre idéer:**
+- `kerne.jord()`: jordklode med dag, nat, bylys, skyer og blank sol i en cirkel, hurtig (numba).
+- `film.trommel()`: tromme med vand, skum, dråber på glasset, tøj (simuleret) og klode.
+- `film.skumwipe()`: overgang, hvor rigtigt sæbeskum vælter op og synker igen.
+- `film.vaadt()`: gør en maske til vand med brydning og glans.
+- `film.zblur()` / `kerne.rotblur()`: zoom- og drejeslør i to omgange med helt jævne prøver.
+- `tekst.display()`: LED-prikdisplay med glød. `tekst.Blok()`: lille linje + kæmpe nøgleord, hvor det kommende ord står svagt.
+- `toej.troeje()`: syet trøje med stofsimulering (klemmer eller bøjle). `tumlesim.py`: tøj i en tromle, der kører.
+- `doer.py`: døre, der åbner, og figurer, der går ind i modlys.
+- `samlet.py ark`: kontaktark af hele filmen på et minut. `klip.py`: nabobilleder ved hvert klip. `sek.py`: enkelte tider i ønsket størrelse.
+
+**Regler for stilen:** AgX-tone, ét orange (1,00 / 0,355 / 0,115) og creme som eneste stærke farver, nat = grøn-blå, morgen = varm sand. Anton til tekst. Aldrig hvidt lys uden en kilde i billedet.
+
+## AM. Træsnit-motor (klar, endnu ikke brugt i en video)
+
+Kode: `template/traesnit/` (`ts.py` = farver, streg og tryk på washi-papir; `fig/` = figurer og tøj fra Blender lavet om til streg). `press()` trykker flade farver (C) og sort stregblok (K) med årer, ujævn farve og forskudte plader. Brug den, når lodtrækningen giver `haandvaerk`, og sangen kan bære et gammelt japansk eller nordisk træsnit.
