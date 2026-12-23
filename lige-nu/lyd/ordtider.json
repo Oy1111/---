@@ -1,0 +1,532 @@
+{
+"T": 2.7583356895839226,
+"slag": 0.3447919611979903,
+"S0": 0.0195,
+"K": 0.9998966874741718,
+"N": 1655,
+"linjer": [
+{
+"txt": "Jeg sværger, jeg' så blæst lige nu",
+"ord": [
+"Jeg",
+"sværger,",
+"jeg'",
+"så",
+"blæst",
+"lige",
+"nu"
+],
+"t": [
+0.11,
+0.31,
+0.7,
+0.84,
+1.06,
+1.46,
+1.74
+]
+},
+{
+"txt": "Ta' et sip, ta' et hvæs lige nu, ja, ja",
+"ord": [
+"Ta'",
+"et",
+"sip,",
+"ta'",
+"et",
+"hvæs",
+"lige",
+"nu,",
+"ja,",
+"ja"
+],
+"t": [
+2.08,
+2.23,
+2.35,
+2.81,
+2.99,
+3.14,
+3.51,
+3.78,
+4.17,
+4.85
+]
+},
+{
+"txt": "Jeg sværger, jeg' så blæst lige nu",
+"ord": [
+"Jeg",
+"sværger,",
+"jeg'",
+"så",
+"blæst",
+"lige",
+"nu"
+],
+"t": [
+5.627,
+5.827,
+6.217,
+6.357,
+6.577,
+6.977,
+7.257
+]
+},
+{
+"txt": "Ta' et sip, ta' et hvæs lige nu",
+"ord": [
+"Ta'",
+"et",
+"sip,",
+"ta'",
+"et",
+"hvæs",
+"lige",
+"nu"
+],
+"t": [
+7.597,
+7.747,
+7.867,
+8.326,
+8.506,
+8.656,
+9.026,
+9.296
+]
+},
+{
+"txt": "Lige nu, lige nu",
+"ord": [
+"Lige",
+"nu,",
+"lige",
+"nu"
+],
+"t": [
+9.669,
+9.909,
+10.329,
+10.579
+]
+},
+{
+"txt": "Så vi bestiller bare en Uber",
+"ord": [
+"Så",
+"vi",
+"bestiller",
+"bare",
+"en",
+"Uber"
+],
+"t": [
+10.881,
+11.061,
+11.221,
+11.771,
+12.031,
+12.191
+]
+},
+{
+"txt": "Der' jo ingen, der ka' køre, når vi boozer",
+"ord": [
+"Der'",
+"jo",
+"ingen,",
+"der",
+"ka'",
+"køre,",
+"når",
+"vi",
+"boozer"
+],
+"t": [
+13.111,
+13.331,
+13.531,
+13.831,
+14.001,
+14.161,
+14.501,
+14.7,
+14.88
+]
+},
+{
+"txt": "Jeg tror, jeg har fået for meget, sku' vi ikk' ha' været drejet?",
+"ord": [
+"Jeg",
+"tror,",
+"jeg",
+"har",
+"fået",
+"for",
+"meget,",
+"sku'",
+"vi",
+"ikk'",
+"ha'",
+"været",
+"drejet?"
+],
+"t": [
+15.89,
+16.05,
+16.27,
+16.41,
+16.59,
+16.75,
+16.93,
+17.22,
+17.44,
+17.54,
+17.79,
+17.97,
+18.29
+]
+},
+{
+"txt": "Fuck det, det' lige meget, jeg har det super (Jaja)",
+"ord": [
+"Fuck",
+"det,",
+"det'",
+"lige",
+"meget,",
+"jeg",
+"har",
+"det",
+"super",
+"(Jaja)"
+],
+"t": [
+18.65,
+18.97,
+19.19,
+19.37,
+19.67,
+19.89,
+20.01,
+20.17,
+20.35,
+20.89
+]
+},
+{
+"txt": "De siger livet er en kamp, men i nat er det krig",
+"ord": [
+"De",
+"siger",
+"livet",
+"er",
+"en",
+"kamp,",
+"men",
+"i",
+"nat",
+"er",
+"det",
+"krig"
+],
+"t": [
+21.27,
+21.38,
+21.62,
+22.14,
+22.29,
+22.43,
+22.79,
+23.01,
+23.13,
+23.33,
+23.47,
+23.63
+]
+},
+{
+"txt": "De lukker ikke alle ind, neger, hva' ska' jeg sige?",
+"ord": [
+"De",
+"lukker",
+"ikke",
+"alle",
+"ind,",
+"neger,",
+"hva'",
+"ska'",
+"jeg",
+"sige?"
+],
+"t": [
+24.02,
+24.19,
+24.589,
+24.939,
+25.269,
+25.519,
+25.839,
+25.979,
+26.209,
+26.409
+]
+},
+{
+"txt": "Ikke minister for ligestilling, et barn uden en skilling",
+"ord": [
+"Ikke",
+"minister",
+"for",
+"ligestilling,",
+"et",
+"barn",
+"uden",
+"en",
+"skilling"
+],
+"t": [
+26.789,
+26.949,
+27.409,
+27.649,
+28.309,
+28.489,
+28.919,
+29.169,
+29.329
+]
+},
+{
+"txt": "Laver endnu en bestilling, tror jeg er Manu Sareen, jaer",
+"ord": [
+"Laver",
+"endnu",
+"en",
+"bestilling,",
+"tror",
+"jeg",
+"er",
+"Manu",
+"Sareen,",
+"jaer"
+],
+"t": [
+29.689,
+30.019,
+30.419,
+30.539,
+31.049,
+31.229,
+31.329,
+31.409,
+31.719,
+32.459
+]
+},
+{
+"txt": "Tiden flyver fra mig, jeg må holde om mit ur",
+"ord": [
+"Tiden",
+"flyver",
+"fra",
+"mig,",
+"jeg",
+"må",
+"holde",
+"om",
+"mit",
+"ur"
+],
+"t": [
+32.769,
+33.109,
+33.409,
+33.659,
+33.839,
+34.018,
+34.198,
+34.458,
+34.548,
+34.748
+]
+},
+{
+"txt": "Alle blev sløve af de skarpe, nu det også min tur",
+"ord": [
+"Alle",
+"blev",
+"sløve",
+"af",
+"de",
+"skarpe,",
+"nu",
+"det",
+"også",
+"min",
+"tur"
+],
+"t": [
+35.228,
+35.368,
+35.518,
+35.968,
+36.068,
+36.198,
+36.598,
+36.738,
+36.978,
+37.218,
+37.438
+]
+},
+{
+"txt": "De kendte de popper piller, de rige de popper 'pagne",
+"ord": [
+"De",
+"kendte",
+"de",
+"popper",
+"piller,",
+"de",
+"rige",
+"de",
+"popper",
+"'pagne"
+],
+"t": [
+38.068,
+38.288,
+38.478,
+38.628,
+38.978,
+39.348,
+39.578,
+39.878,
+40.058,
+40.378
+]
+},
+{
+"txt": "Det må være det, de unge kalder popkultur",
+"ord": [
+"Det",
+"må",
+"være",
+"det,",
+"de",
+"unge",
+"kalder",
+"popkultur"
+],
+"t": [
+40.768,
+40.888,
+41.118,
+41.418,
+41.598,
+41.808,
+42.098,
+42.438
+]
+},
+{
+"txt": "På toppen og vi deler vande, ligesom Skagen gør",
+"ord": [
+"På",
+"toppen",
+"og",
+"vi",
+"deler",
+"vande,",
+"ligesom",
+"Skagen",
+"gør"
+],
+"t": [
+43.947,
+44.157,
+44.537,
+44.677,
+44.867,
+45.227,
+45.587,
+45.887,
+46.327
+]
+},
+{
+"txt": "Men vi var her også dagen før",
+"ord": [
+"Men",
+"vi",
+"var",
+"her",
+"også",
+"dagen",
+"før"
+],
+"t": [
+47.597,
+47.787,
+47.967,
+48.157,
+48.317,
+48.657,
+49.057
+]
+},
+{
+"txt": "De ældre siger, at man ikk' ka' være evigt ung",
+"ord": [
+"De",
+"ældre",
+"siger,",
+"at",
+"man",
+"ikk'",
+"ka'",
+"være",
+"evigt",
+"ung"
+],
+"t": [
+49.537,
+49.697,
+50.037,
+50.427,
+50.587,
+50.747,
+50.907,
+51.087,
+51.437,
+51.887
+]
+},
+{
+"txt": "Så jeg flyver højt som Peter Pan gør",
+"ord": [
+"Så",
+"jeg",
+"flyver",
+"højt",
+"som",
+"Peter",
+"Pan",
+"gør"
+],
+"t": [
+52.747,
+52.927,
+53.097,
+53.376,
+53.626,
+53.806,
+54.156,
+54.506
+]
+}
+]
+}

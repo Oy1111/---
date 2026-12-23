@@ -800,6 +800,55 @@ Kode: `chat-freestyle/kode/`. Ét ægte 360°-foto af en skov, en ægte badeand 
 
 **Regler for stilen:** sepia nat som coveret, varmt lyspærelys og ÉN accentfarve (andegul). Rødt kun til LIVE, hjerter, hatere og forbud; grønt kun til salaten. Skrift: Lilita One til nøgleordet, Dosis til resten. Intet sigtekryds i kikkerten.
 
+## AP. Løvblæseren: alt ligger under bladene, og ordene blæses frem ("Ukendt Kunstner – Lige nu", ny idé, 2026-12-23)
+
+Kode: `lige-nu/kode/`. Ægte fotos af blade og belægning, ting som udklip set lige oppefra, og en blad-motor i ren numba. Ingen 3D-verden og ingen AI-billeder.
+
+**Idéen i én sætning:** *blæst* betyder både skæv og vind, så en løvblæser blæser efterårsbladene væk, og under dem ligger alt det, de rapper om.
+
+**Hvorfor den virker:** sangens vigtigste ord ER handlingen. Hvert ord bliver blæst fri præcis, når det synges, så teksten er selve hændelsen og ikke noget, der er lagt ovenpå. Kameraet kigger altid lige ned, kun jorden skifter, og derfor hænger 20 forskellige steder sammen.
+
+| Linje | Jord og ting | Hændelse på ordet |
+|---|---|---|
+| Jeg' så blæst lige nu | asfalt under et tykt løvtæppe | hele tæppet eksploderer væk på BLÆST |
+| Ta' et sip, ta' et hvæs | fliser, glas med sugerør, smøg | glasset tømmes, gløden vokser, blæseren tager røgen |
+| Samme linje igen | have i storm: trampolin, havestole, avis, paraply | paraplyen danser og flyver op i linsen på "nu" |
+| Tredje gang, og lige nu, lige nu | mørke fliser | bladene samler SIG SELV til et krus, en smøg og ordene |
+| Bestiller bare en Uber | vej om natten, telefon med kort | bilen triller ind, forlygterne tænder UBER |
+| Der ka' køre, når vi boozer | rist i fortovet | bilnøglen ryger i risten, flaskerne triller ind |
+| Ha' været drejet? | vej med tekst som vejstriber | bilen kører ligeud, kameraet tager svinget |
+| Jeg har det super | brosten i forbandt | en pose fra supermarkedet "SUPER" flyver ind og op i linsen |
+| Livet er en kamp / krig | fodboldbane | bolden sparkes på KAMP; det bliver nat, naboens blå løvblæser kommer ind fra højre, og bladkuglen imellem dem sprænger på KRIG |
+| De lukker ikke alle ind | brosten og måtte "VELKOMMEN (ikke alle)" | dørens lys smækker i på IND, dørmandens skygge |
+| Ikke minister for ligestilling | nedblæst valgplakat med "DIT ANSIGT HER" | IKKE sprayes over plakaten |
+| Et barn uden en skilling | små gule gummistøvler | mønten rejser sig og triller sin vej |
+| Endnu en bestilling / Manu Sareen | bonprinter, bonen kører ud | navneskilt klistres på bonen (kun navnet) |
+| Tiden flyver / holde om mit ur | grus med vægur og armbåndsur | tal, visere og ordet FLYVER blæser væk; en handske griber uret |
+| Sløve af de skarpe, min tur | picnictæppe med shots og flaske | billedet bliver uskarpt på SLØVE og skarpt på SKARPE; flasken peger på dig |
+| De kendte / de rige | to stjernefliser | pillerne popper ud af pakken, proppen ud af flasken |
+| Popkultur | rød løber | popcorn i stedet for blade; POP er lavet af popcorn |
+| Skagen | Grenen fra luften, tekst gravet i sand | to have mødes, byskiltet lander |
+| Også dagen før | terrassen fra scene 2 | Skagen er et kalenderblad, der rives af; dagen før er magen til |
+| Evigt ung | hinkerude med aldre i kridt | den gamle mands skygge begynder at hoppe på UNG |
+| Flyver højt som Peter Pan | park set højt oppefra | Peter Pans skygge flyver over; slutkortet er malet på plænen; dyk ned i bladbunken = billede 0 |
+
+**Byggeklodser, der kan genbruges i andre idéer:**
+- `motor.py`: `Blade` holder styr på 1.000–2.700 blade i en scene med vind, stød, hvirvler, tumlen, skygge og bevægelsessløring. En hel film tager ca. 5,5 minut på 4 kerner. `s.dæk(B, ord)` lægger dem præcis hen over ordene. `stoed(ord)` blæser hvert ord fri på tiden. `gu` er vinden, der fører løse blade ud af billedet.
+- `grund.py`: `jord(navn, …)` laver en belægning af et Poly Haven-foto med sollys og skygge fra trækroner. `Ord` har fem materialer (`stil=`): `maling` (slidt vejmaling), `spray`, `kridt`, `tryk` og `grav` (gravet ned i sand).
+- `scene.py`: `Mund` er løvblæserens mundstykke. Det peger af sig selv på det næste ord og rykker i takt.
+- `hjaelp.py`: `Samling` får blade eller popcorn til at flyve sammen til et ord eller en figur. `Ark` er papir med folder (bon, plakat, kalender), og `roeg` er røg i vind.
+- `overgang.py`: 20 forskellige skift, alle med ting fra scenen: røg, paraply, bladeksplosion, bil hen over linsen, ned i en rist, bunke, pose, tæpper af blade, plakat, bonpapir, popcorn, bølge, skygge, højdezoom og dyk.
+- `blade.py`: klipper fotos af mange blade i enkelte, frie blade med højdeskygge.
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Løse blade skal ud af billedet på 0,2 s.** Med blød vind (ca. 1.300 px/s²) hang de over ordet i et halvt sekund. Med ca. 3.700 px/s² opad og lidt til siden er ordet frit med det samme, og det ser mere ud som en rigtig løvblæser.
+- Ting i luften (avis, paraply, mærkat) skal holdes væk fra ordet, indtil det er sunget. Tegn dem sidst, så blade og mønter ikke ligger ovenpå.
+- Kommaer og ringen over Å rammer let næste linje. Regn med dem, når linjerne sættes.
+- Når ældre linjer bliver stående, skal de dæmpes, så den nyeste er tydeligst.
+- Slå ugedagen op, når der står en dato på noget. Den 23. december 2026 er en onsdag.
+
+**Regler for stilen:** alt set lige oppefra. Solen kommer altid fra øverst til venstre, så alle skygger falder mod nederst til højre. Hvid vejmaling til teksten, og orange, der hører til løvblæseren, til de vigtigste ord. Løvblæseren ligger altid i nederste tredjedel. Skrift: Barlow Condensed og Saira Extra Condensed.
+
 ## AM. Træsnit-motor (klar, endnu ikke brugt i en video)
 
 Kode: `template/traesnit/` (`ts.py` = farver, streg og tryk på washi-papir; `fig/` = figurer og tøj fra Blender lavet om til streg). `press()` trykker flade farver (C) og sort stregblok (K) med årer, ujævn farve og forskudte plader. Brug den, når lodtrækningen giver `haandvaerk`, og sangen kan bære et gammelt japansk eller nordisk træsnit.

@@ -27,6 +27,11 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Det virker (genbrug)
 
+- **Lad titlens ord være selve handlingen.** *Blæst* er også vind: en løvblæser blæser ordene fri af efterårsblade, præcis når de synges (Løvblæseren, §AP, `lige-nu/kode/`). Så er teksten hændelsen og ikke noget, der er lagt ovenpå, og den samme bevægelse kan bære 20 forskellige steder.
+- **Små ting i tusindvis uden 3D:** blad-motoren (`lige-nu/kode/motor.py`) flytter 1.000–2.700 fotograferede blade med vind, skygge og sløring. Skift bladene ud med popcorn, sne, sedler eller konfetti. `Samling` får dem til at flyve sammen til ord og figurer.
+- **Jord og blade som ægte fotos, begge CC0:** belægninger fra Poly Haven (`jord()`) og bladark fra ambientCG (`ambientcg.com/get?file=LeafSet030_2K-JPG.zip`). Set lige oppefra ligner det et foto med det samme.
+- **Når hele filmen renderer på 5–6 minutter, så render den hele om** i stedet for at holde styr på lapper. Brug tiden imens på repoet.
+- **Prøv `opsaet.sh` i en tom mappe, og sammenlign 4 billeder med arbejdsmappen** (forskellen skal være 0). Så ved vi, at en anden konto kan bygge videre.
 - **To ord med dobbelt betydning er nok til en hel verden.** *Stream* er en strøm, og en and siger *rap*: så er chatten badeænder i en å, og titlens "anden dag" passer af sig selv (Andedammen, §AO, `chat-freestyle/kode/`). Lad også ordet lyse op inde i andre ord ("alle de **AND**re").
 - **Poly Haven (CC0) er stabil og kræver ingen nøgle:** `api.polyhaven.com/files/<navn>` giver adresserne, og HDRI i 8k og modeller hentes på få sekunder. Ét 360°-skovfoto blev til 24 steder ved at dreje det og skifte himlen ud (`verden.py`). Det ligner et ægte foto, fordi det er et.
 - **Udklip fra mange vinkler i stedet for 3D-scener:** render tingen én gang fra 96 vinkler i tre lyslag (ca. 30 minutter i baggrunden). Bagefter koster 200 stk. i billedet næsten intet, og det føles ikke som en 3D-video.
@@ -125,6 +130,10 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Fælder (er sket – undgå)
 
+- **Løse ting, der hænger over ordet** (blade, popcorn, konfetti), gør teksten ulæselig, selv om den kommer på tiden. De skal ud af billedet på ca. 0,2 s: brug kraftig vind opad (3.500–4.200 px/s²), og se 3–4 billeder lige efter HVERT ord, ikke kun ét billede pr. scene.
+- **Ting i luften foran nøgleordet** (paraply, avis) må først komme, når ordet er sunget.
+- **Ringen over Å og prikker bliver skåret af**, når tekstfladen kun er lige så høj som bogstaverne. Regn med 1,7 × højden.
+- **Datoer på ting:** slå ugedagen op (`python3 -c "import datetime;print(datetime.date(2026,12,23).strftime('%A'))"`). Kalenderen sagde først torsdag på en onsdag.
 - **Skia-billeder fra numpy:** `skia.Image.fromarray` uden kopi giver lilla pletter eller nedbrud, når tallene bliver ryddet op. Brug `skia.Image.MakeRasterCopy(skia.Pixmap(...))`, og læs altid tilbage med `alphaType=kPremul`. Lys lægges sammen i F16, men klippes ved 1, så tegn alt lys delt med 8 og gang op bagefter.
 - **"Division by zero" i numba med `fastmath`** kan være et NaN: et vægtet gennemsnit af lamper, der alle er slukket. Brug `max(sum, 1e-9)`.
 - **Lys, der brænder ud:** store stråler på mange stjerner bliver til én hvid klat, og en tegning forsvinder. Små punkter (radius 0,015) og tydelige streger imellem kan læses.
@@ -262,6 +271,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Lavede videoer på denne gren
 
+- 2026-12-23: Ukendt Kunstner - Lige nu · Løvblæseren (efterårsblade på ægte belægning set lige oppefra, ordene blæses fri; 2D med fotos og udklip, 20 scener, 55,17 s = 20 takter ved 87 BPM, looper: omkvædets fire første takter + vers 1 uden de fire første linjer). Projekt: `lige-nu/`.
 - 2026-12-23: Sondergaard - Chat Freestyle · Andedammen (lysmaling over en å om natten, chatten er badeænder; ægte 360°-foto + udklip, 35 scener, 54,63 s = 33 takter ved 145 BPM, looper: omkvæd 1 + verset + omkvæd 2, uden den talte intro og sidste gentagelse). Lodtrækningen gav først en gammel stil ("Skærmtid"); den blev trukket om, fordi brugeren samme dag to gange bad om en ny stil hver gang. Projekt: `chat-freestyle/`.
 - 2026-12-23: Benny Jamz - Kold Sport · Alt er kort (samlekort på sort is, tegnet i skia + covers som udklip, ingen 3D, 24 scener, 55,23 s = 26 takter ved 113 BPM, looper). Projekt: `kold-sport/`.
 - 2026-12-23: Dangho, Doller - Vender i Morgen · Vaskekælderen (ægte ting som plader fra Blender/Cycles, 29 scener, 55,23 s, sangen 1:20–2:15, looper). Projekt: `vender-i-morgen/`.

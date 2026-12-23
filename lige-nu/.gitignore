@@ -1,0 +1,9 @@
+hent/
+ud/
+log/
+st/
+kode/__pycache__/
+kode/blender/__pycache__/
+kode/*.npz
+lyd/*.wav
+lyd/*.mp3
