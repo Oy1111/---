@@ -12,7 +12,7 @@ skilte.paa_pind(c, skilte.butik('LIDL'), 700, 1750, 420, t, 14.10)          # sk
 automat.haev(c, 540, 960, 900, t - 16.0, beloeb=5000)                       # kort ind, pinkode, beløb, fem tusindlapper ud
 ```
 
-Se alt i bevægelse: `python3 eksempel/proeve.py ark ark.jpg 1 4 7 10 13 16 19 22`. Resultater gemmes i `/tmp/ting-gem` (`TING_GEM` bestemmer hvor), så flere processer deler dem.
+Se det hele på ét ark: `eksempel/proeve.jpg` (30 s, to billeder i sekundet). Koden er `eksempel/proeve.py`, og `python3 eksempel/proeve.py ark ark.jpg 1 4 7 10 13 16 19 22` tegner udvalgte tider igen. Resultater gemmes i `/tmp/ting-gem` (`TING_GEM` bestemmer hvor), så flere processer deler dem.
 
 ## Mærker og ægte ting
 
