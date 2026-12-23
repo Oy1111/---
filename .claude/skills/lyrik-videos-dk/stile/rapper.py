@@ -80,7 +80,7 @@ def find(navn, mappe='.', link=None, covers=24):
     return R
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if not a: sys.exit(__doc__)
+    if not a or a[0] in ('-h', '--help'): sys.exit(__doc__)
     if a[0] == '--klip':
         for f in a[1:]: o = fri(cv2.imread(f)); y, x = np.where(o[..., 3] > 8); g = os.path.splitext(f)[0] + '_fri.png'; cv2.imwrite(g, o[y.min():y.max() + 1, x.min():x.max() + 1]); print(g, '%dx%d' % (x.max() - x.min() + 1, y.max() - y.min() + 1))
         sys.exit()

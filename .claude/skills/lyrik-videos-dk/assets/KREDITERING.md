@@ -7,6 +7,7 @@
 | `assets/penge/` | danske sedler og mønter, brugeren sendte 2026-12-21 | brugerens billeder. Aldrig som flad kopi | sendt af brugeren |
 | `template/ting/billeder/haand-*.png` | hånden, der tørrer ruden: en 3D-krop, ikke et foto af nogen | CC0 | MakeHuman, lavet med `template/ting/billeder/haand.py` |
 | `template/ting/billeder/gade-nat.jpg` | gade om natten (Hansaplatz i Hamborg, ikke en dansk gade, så skriv ikke et dansk navn hen over den) | CC0 | Poly Haven |
+| `template/ting/oppefra/*.webp` | 46 ting fotograferet oppefra: skeer, glas, flasker, nøgle, sko, myg, kalender m.m. Bygget i Blender. Kompas, lommeur, lighter, lysestage, redningskrans, spand, clipboard og lampe er modeller fra Poly Haven, og hænderne er fra MakeHuman | CC0 (modellerne). Logoerne på flasker, dåser, sko og nøgle tilhører firmaerne | Poly Haven, MakeHuman, og `mand-over-bord/st/` |
 | `template/ting/ttf/` | skrifter | OFL | Fontsource |
 
 **Rapperens billeder** (pressefoto, cover, musikvideo) tilhører fotografen og pladeselskabet. `stile/rapper.py` skriver kilderne i `kilder.txt`. Læg dem ikke i repoet, men i videoens arbejdsmappe, og skriv i leveringen, hvor de kommer fra.

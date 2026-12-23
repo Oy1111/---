@@ -19,6 +19,8 @@ Skrevet 2026-12-23 ud fra de 59 referencevideoer og alt det, der allerede er lav
 
 | Ord | Betyder både … | Billede |
 |---|---|---|
+| **bord** | møbel · skibssiden ("over bord") | brugt: Bordet sejler (Ukendt Kunstner – Mand over bord) |
+| **matador** | brætspil · rigmand | hver linje er et felt, og terningen lander på slaget |
 | **kvarter** | bydel · 15 minutter | et ur, hvor skiven er kvarteret, og viseren går gennem gaderne |
 | **blok** | boligblok · kladdeblok · blokeret | hvert ark på blokken er en etage |
 | **krone** | penge · konge · trækrone · tandkrone | mønten vendes: plat eller krone |
@@ -115,6 +117,8 @@ Formen er: **navn** (af hvad) · idéen · *det der sker* · *slutning og loop*.
 31. **Diskokuglen** (spejle) · Hver flise viser sit eget øjeblik. *Kuglen stopper på slaget.* · lyset tændes, og kuglen er grim.
 32. **Tømmermændene** (tegnet) · Små tømrere bygger inde i hans hoved, og de er med på beatet. · de holder fyraften og møder ind igen.
 
+53. **Brættet** (Matador set oppefra) · Hver linje er et felt: Rødovrevej, Rådhuspladsen, Prøv lykken, De fængsles. *Terningen lander på slaget, og huset sættes på ordet.* · forbi START igen: modtag 4000.
+
 ### Alene, ro, tvivl
 33. **Venteværelset** (sted) · Nummeret på tavlen tæller, og de andre i stolene er hans tanker. *Bladene på bordet har overskrifterne.* · hans nummer er lige kaldt.
 34. **Vejrudsigten** (skærm, kort) · "Lavtryk over Vestegnen". Kortet over Danmark er hans humør. *Skyerne flyttes med hånden.* · "Og det var vejret".
@@ -130,6 +134,8 @@ Formen er: **navn** (af hvad) · idéen · *det der sker* · *slutning og loop*.
 42. **Løbende nyheder** (skærm) · "BREAKING: mor behøver ikke arbejde mere". *Bjælken i bunden er teksten.* · "Vi stiller om igen".
 43. **Auktionen** (ting) · "Første, anden …" *Hammeren falder på slaget, og det, der sælges, er minder.* · han køber sit eget tilbage.
 44. **Den røde løber** er lagt ud over Danmark: kortet, broerne, landevejene. · løberen rulles op igen.
+
+54. **Bagagebåndet** (sted, én tagning) · Lufthavnens bånd kører rundt, og hver kuffert er en linje. *Den bliver gennemlyst på ordet, så man ser, hvad han slæber rundt på.* · den samme kuffert kommer forbi igen.
 
 ### Materialer, der bærer det hele
 45. **Laserskåret krydsfiner** · Nørrebro i ti lag træ med lys bag. *Lagene glider til siden som skydedøre.*
@@ -152,6 +158,8 @@ Formen er: **navn** (af hvad) · idéen · *det der sker* · *slutning og loop*.
 | Rolex, AP, ur på armen | uret med det ægte mærke, og viserne løber til klokkeslættet i linjen: `udklip.ur` |
 | hæve, kort, konto, saldo, bank | Danske Bank-automaten: kort ind, pinkode, beløb, sedler ud. Eller AFVIST: `automat.py`, `udklip.kort` |
 | skriv til mig, ringer, unknown, send penge | iPhone med sms, opkald eller MobilePay, eller Nokia 3310: `udklip.iphone`, `skaerme.py`, `udklip.nokia` |
+| gin, juice, sjus, vin, whiskey, øl, juu | flasken, dåsen eller kruset med det ægte mærke, fotograferet oppefra og klar til brug: `oppefra.py` (Tanqueray, Jack Daniel's, Coca-Cola, Capri-Sun, Tuborg) |
+| din bil | Mercedes-nøglen glider hen over bordet, og låsen blinker: `oppefra.py` (`noegle`) |
 | regninger, husleje, rykker | girokortet med beløbet fra linjen og stemplet RYKKER: `papirer.giro` |
 | 1000 / 10.000 / lapper / rack | rigtige danske sedler tælles til præcis det tal |
 | mor | et lys i et vindue, et opkald, en seddel, aldrig bare en figur |

@@ -988,6 +988,74 @@ Kode: `moonlight-cover/kode/`. Hvid blyant på sort papir, som på sangens cover
 - Blyantsstreger, der er for lange og hårde, ligner træ. Korte, bløde streger og en lys kant ligner coveret.
 - Hold teksten over y ≈ 1590, og flyt hellere scenen op end at lade teksten dække det, vittigheden handler om (sneglen, bladet).
 
+## AT. Bordet sejler: værtshusbordet er skibet, og ordene er skåret i det ("Ukendt Kunstner – Mand over bord", ny idé, 2026-12-23)
+
+Kode: `mand-over-bord/kode/`, og fotostudiet med 46 ting set lige oppefra i `mand-over-bord/st/` (også som `template/ting/oppefra.py`). Billedet er 2D i numpy og skia: ægte træ, ægte hav regnet ud som bølger, og ting, der er fotograferet én gang i seks slags lys.
+
+**Idéen i én sætning:** et værtshusbord er et skib på havet om natten, set lige oppefra. Lampen svinger, bordet gynger i takt, og alt det, de rapper om, glider hen over pladen, indtil han selv ryger ud over bordkanten.
+
+**Hvorfor den virker:** *bord* er både skibssiden og et bord, og *det sejler* er både havet, kaos og at være fuld. Hele sangen handler om noget, der bliver stukket: et bord kan vise det hele uden at blive forladt. Ordene ligger der på forhånd (skåret i træet, som på et rigtigt værtshusbord) og bliver fyldt med øl, vin, gin, juice eller sne, præcis når de bliver sunget.
+
+| Linje | Sted | Hændelse på ordet |
+|---|---|---|
+| Jeg prøver' stik' i de hoes | bordet på havet, tre hjerter skåret i pladen | tre dartpile med dannebrog rammer et hjerte hver |
+| De prøver at ligge i ske med de hoes | bordet | skeerne lægger sig helt tæt, én efter én, og den ternede serviet bliver trukket over dem som en dyne |
+| De prøver stjæle min stil | kopimaskinens lys kører hen over pladen | pressefotoet bliver kopieret, dårligere og dårligere, med stemplet KOPI |
+| Ligesom stik mig din flous | en åben hånd | 1000-, 500- og 200-kr.-sedler regner ned i hånden |
+| stik mig din bil | bordet | Mercedes-nøglen glider ind, og låsen blinker |
+| og dit hus | bordet | det grønne hus fra Matador lander |
+| Mand over bord ×3 | bordet krænger på havet | alt skrider mod kanten; han og sedlerne ryger ud; redningskransen lander om ham |
+| Jeg prøver' stik' i de hoes (2. gang) | mørkt bord | Tuborg-tændstikken bliver strøget på *stik'*, og flammen lyser ordene op |
+| De prøver' ligge i ske (2. gang) | tændstikæsken | tændstikkerne ligger i ske, og æsken lukker som en dyne |
+| De prøver stjæle min stil (2. gang) | en skolestil med håndskrift | hånden stjæler papiret, og det bliver revet over |
+| stik mig din juu | Tuborg-askebægeret | røgen samler sig til JUU |
+| stik mig din vin og din booze | bordet | rødvinen vælter og løber op i bogstaverne; Jack Daniel's lander |
+| Bartender, stik mig et krus | bardisken i kobber | klokken ringer med ringe i lyset, og kruset glider ind |
+| stik mig en sjus | bardisken | Coca-Cola, is og citron |
+| stik mig lidt gin og lidt juice | bardisken | Tanqueray, og så Capri-Sun |
+| Jeg ved, de piller slet ikke kan bruges | bordet | pilleglasset "VIRKER IKKE" vælter, og låget triller |
+| Giv mig lidt sne, jeg kan snus' | det sner ned på bordet | SNE rejser sig i sne; en snemand, en bane og en rullet seddel |
+| Jeg stikker fingeren i posen | bordet | en hånd stikker fingeren i lynlåsposen |
+| Jeg tænker, "sikke et sus" | bordet på havet | vinden blæser alt af bordet og tager bogstaverne med |
+| Som myggen, jeg klar til at stikke i de hoes | en hånd på bordet | myggen lander og stikker på *stikke* |
+| Stik, stik, stik i de hoes | helt tæt på huden | tre myggestik hæver sig til STIK, STIK, STIK |
+| Jeg beder doktoren stil' diagnose | journalen | kuglepennen skriver ordene |
+| Han siger, "du har nok en mindre psykose" | udtalelsen | *mindre* står bittelille, og PSYKOSE bliver stemplet kæmpestort hen over hele arket |
+| Jeg siger, mit sind er en stikkende rus | havet, dybt og mørkt | en brandmand gløder, og alle trådene skyder ud på *stikkende* |
+| så han siger, han forstår, men er ikke i min' sko | havet | to Nike-sko sejler forbi som både |
+| Befinder mig midt i en rus | bordet midt i en malstrøm | det snurrer hurtigere på *rus* |
+| Til den dag jeg ligger i grus | kalenderen | bladene ryger af hurtigere og hurtigere; så ligger bordet som vraggods på en strand, og GRUS er lagt i lyse sten |
+| Jeg prøver' drukne mine sorger | nede i øllet | en finger trykker SORGER under, og de popper op igen på ordet |
+| Så de råber "Mand over bord" | koøjet, så havet | tre ølbrikker lander på *mand*, *over* og *bord*: LIKE, FØLG, SKRIV |
+| Men jeg' ikke en matros | havet | matroshuen ryger af på *ikke* og får et kryds på *matros*; bølgen skyller bordet frem igen (loopet) |
+
+**Motoren (genbrug den til alt, der ligger på et bord):**
+- **Fotostudiet** (`st/studio.py`): hver ting bygges eller hentes i Blender og fotograferes én gang lige oppefra i seks lys (over, øst, nord, vest, syd og himmel) med alfa og højde. Bagefter er tingen 2D, men får rigtigt lys, glans og skygge fra lampen, uanset hvor den ligger, og hvordan den drejer. 5-240 sekunder pr. ting, og 0,02 sekunder pr. billede bagefter.
+- **`Skrift`** skærer ord ned i en flade med højde, skrå kanter og ujævn bund, og fylder dem fra venstre med en væske (`FYLD`: emalje, guld, øl, vin, gin, juice, sne …). `Hoejt` gør det modsatte (sne, myggestik, sten).
+- **`hav()`** er rigtige bølger (FFT), der går op i filmens længde, med måneglimt, lampens varme glimt og skum. `Skum` skriver ord på vandet, `ringe` laver plask, og `vid()` lægger bordet på havet og krænger det.
+- **`Lampe`** svinger én tur på to slag. Lyset, skyggerne og glansen følger med, så alt er i takt uden klip.
+- **`Blaek`** skriver håndskrift på papir ord for ord. **`Pyt`** lader væske brede sig. **`Roegskrift`** samler røg til bogstaver.
+
+**Overgange, alle fra scenen selv:** bølge, svirp, serviet, blitz fra kopimaskinen, ind i Mercedes-stjernen, zoom ud, tændstikkens lys, tændstikæsken, papir der rives, røg, vin, bardisken, lampen, snefog, ind i snemanden, vindstød, ind i myggestikket, et ark der lægges ned, et ark der blades om, bordet vendes, skumsprøjt, malstrøm, øl og koøje.
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Skum skal være tæt, når det er bogstaver.** Skum med huller i kan ikke læses. Gør bogstaverne næsten massive med boblet kant, og gør vandet lige omkring dem 55 % mørkere.
+- **Hold teksten fri, når noget dækker fladen** (sne, røg, øl): `snelag(…, fri=[(y0, y1)])`.
+- **Mål ordets bredde, før det skrives på papir.** DIAGNOSE var 1139 bredt på et ark på 940, så de sidste bogstaver faldt af.
+- **Øl i et glas skal røre glasset** (væskens radius lidt større end glassets inderside). Ellers bliver der totalrefleksion, og øllet kan ikke ses.
+- **Færdige 3D-modeller står op.** Set lige oppefra skal ur, lighter og flasker lægges ned (drej -90°), ellers ser man kun kanten. Tag altid en lille prøve først (`SP=2 LILLE=.4`, ca. 20 sekunder).
+- **Det, der dækker klippet, skal dække hele billedet.** `klip.py` tegner fire billeder hen over hvert klip, og `klip.py liste` siger til, når samme overgang kommer to gange i træk.
+- **Slutkortet skal ligge til venstre for x 950 og over y 1600**, ellers ligger det under TikToks knapper.
+- Hånden skal stikke lige ind i tingen. En hånd, der peger ved siden af, ser forkert ud med det samme.
+- **Gå de færdige bidder igennem billede for billede hen over hvert klip** (`kode/kig.py ud.jpg 12 190 17.37-17.73:1 …`), ikke kun stills midt i scenerne. Det fandt fire fejl, som ingen stills viste: ordet *stil* nåede aldrig at blive set (hånden lå over det, og papiret var revet, før det var skrevet), papiret hoppede op ud af billedet i starten af rive-overgangen, stemplet dækkede *mindre*, før det var sunget, og to tekster lå oven i hinanden i skummet.
+- **Hvert sunget ord skal stå frit i mindst 0,3 sekunder.** Er der kort tid til næste linje, så lad ordet stå på forhånd (skåret, prikket som i et skrivehæfte, som omrids) og fyld det på ordet.
+- **Leder du efter sorte hjørner, så lad maskinen gøre det:** `kode/sort.py` tæller rent sorte pixels i hvert billede. Den fandt tre skrå piskeslag, hvor to-tre billeder havde et sort hjørne. Flytter en overgang billedet skråt, så spejl kanten (`BORDER_REFLECT`), og del kun billedet langs den ene akse.
+- **Drejning om et fast punkt:** `Kam(x, y, z, r)` flytter punktet ind midt i billedet. Skal det blive, hvor det er, så læg afstanden til midten til igen, ellers hopper billedet i det første billede.
+- **Skyggen fra det, der dækker klippet, må ikke blive helt sort** (`.30 + .70 * skygge`), og når bordet vender, skal man se havet bagved, ikke sort.
+- Papir og træ i samme farve flyder sammen: tændstikkerne kunne først ses, da bunden af æsken blev gjort mørkere.
+
+**Regler for stilen:** ét varmt lys (lampen) og ellers kold nat. Alt ses lige oppefra, og kameraet kigger aldrig op. Rapperen er et papirklip med hvid saksekant og ligger aldrig i samme billede som alkohol, piller eller sne. Skrift: Alfa Slab One. Coveret er med som et revet hjørne under askebægeret.
+
 ## AM. Træsnit-motor (klar, endnu ikke brugt i en video)
 
 Kode: `template/traesnit/` (`ts.py` = farver, streg og tryk på washi-papir; `fig/` = figurer og tøj fra Blender lavet om til streg). `press()` trykker flade farver (C) og sort stregblok (K) med årer, ujævn farve og forskudte plader. Brug den, når lodtrækningen giver `haandvaerk`, og sangen kan bære et gammelt japansk eller nordisk træsnit.

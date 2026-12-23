@@ -1,0 +1,1 @@
+import sys; from film import *; hent(); L=[float(q) for q in sys.argv[2].split(',')]; import time; t0=time.time(); R=tider(L); print('%.1f s for %d'%(time.time()-t0,len(R))); gem(sys.argv[1],R,int(sys.argv[3]) if len(sys.argv)>3 else 6,int(sys.argv[4]) if len(sys.argv)>4 else 300)

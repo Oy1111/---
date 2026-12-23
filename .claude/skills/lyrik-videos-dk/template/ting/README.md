@@ -5,7 +5,7 @@ Alt her er tegnet i skia og numpy, kan bruges i enhver scene, og er rene funktio
 ```python
 import sys; sys.path.insert(0, '.claude/skills/lyrik-videos-dk/template/ting')
 from faelles import *                      # W, H, P, rekt, sti, tekst, laeg, fjeder, blod, ud ...
-import maerker, udklip, skaerme, bil, automat, seddel, skilte, papirer
+import maerker, udklip, oppefra, skaerme, bil, automat, seddel, skilte, papirer
 S = skia.Surface(W, H); c = S.getCanvas()
 bil.koer_ind(c, 'papir', t, 12.40, 540, 1500, 900, maerke='mercedes')      # helt fremme og lygterne blinker præcis på 12,40
 skilte.paa_pind(c, skilte.butik('LIDL'), 700, 1750, 420, t, 14.10)          # skyder op på 0,17 s på ordet "Lidl"
@@ -20,6 +20,7 @@ Se det hele på ét ark: `eksempel/proeve.jpg` (30 s, to billeder i sekundet). K
 |---|---|---|
 | `maerker.py` | 229 ægte logoer i mærkets farver eller i alle materialer, drejende i 3D, eller som en væg, der ruller | `logo(c, 'gucci', x, y, b, 'broderi')` · `drej(c, 'bmw', x, y, b, 90 * t, 'krom')` · `vaeg(c, ['prada', 'dior'], t, T=4)` · `ark_over('ark.png')` |
 | `udklip.py` | brugerens egne ting klippet ud: Mercedes, BMW, Rolex med rigtige visere, Nokia 3310 med egen tekst, iPhone, hævekort, mønter, maske, seddelbundt. 12 stile til fotos | `ting(c, 'mercedes', x, y, b, mat='halvtone')` · `ur(c, x, y, b, (23, 45), sek=t)` · `nokia(c, x, y, h, ['HVOR ER DU'])` · `kort(c, x, y, b, grader, 'danske-bank')` · `moentregn(c, t)` |
+| `oppefra.py` | **46 ting fotograferet lige oppefra i seks lys**: Mercedes-nøgle, Tuborg (askebæger, kapsel, tændstikker), Jack Daniel's, Tanqueray, Coca-Cola, Capri-Sun, ølkrus, vinglas i fire vinkler, Nike-sko, myg, snemand, redningskrans, ror, kompas, lommeur, lighter, pilleglas, stetoskop, en hånd der peger … De får rigtig glans og skygge fra den lampe, du giver dem | `tegn(c, 'krus', x, y, b, rot=12, lampe=(700, 600, 900))` · `lager('noegle')` til en numpy-motor · se `oppefra/ark.jpg` |
 | `skaerme.py` | telefonens skærm: låseskærm, sms, opkald, MobilePay, Danske Bank, Instagram, Spotify | `udklip.iphone(c, x, y, h, lambda c, w, h: skaerme.sms(c, w, h, 'Bror', [(0, 'dem', 'hvor er du?'), (.8, 'mig', 'nørrebro')], t))` |
 | `bil.py` | bilen tegnet forfra og fra siden med logoet på gitter, hjelm og hjul (Mercedes, BMW og Audi har eget gitter, alle andre mærker virker også), og bybussen med linje og mål i ruden | `tegn(c, 'ler', x, y, b, maerke='bmw')` · `tegn(c, 'papir', x, y, b, visning='bus', linje='5C', maal='NØRREBRO')` |
 | `skilte.py` | butikker med ægte logo (28 klar, alle navne i biblioteket virker), byskilt, gadeskilt, S-togsskilt, vejskilt, byzone, neonrør | `butik('NETTO')` · `station('Nørrebro')` · `gadeskilt('Nørrebrogade')` · `byskilt('NØRREBRO')` · `paa_pind(...)` · `klik_paa(...)` |

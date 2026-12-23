@@ -38,6 +38,15 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Det virker (genbrug)
 
+- **Fotografér tingen én gang i seks lys, så er den 2D bagefter.** Hver ting bliver taget lige oppefra med lys fra oven, fra fire sider og fra himlen. Så kan den ligge hvor som helst på et bord, dreje, svæve og få rigtig glans og skygge fra en lampe, der svinger, for 0,02 sekunder pr. billede (`template/ting/oppefra.py`, 46 ting klar, §AT). Det ligner et foto, og det føles ikke som en 3D-video.
+- **Lad ordene ligge der på forhånd.** I Bordet sejler er teksten skåret i træet, før den bliver sunget, og bliver så fyldt med øl, vin eller sne. Man kan se, at der kommer noget, og det rammer præcist.
+- **Lad farten komme fra det, der sker:** lampen svinger i takt, bordet krænger, og tingene skrider. Så lever billedet hele tiden, også når kameraet er roligt.
+- **Bogstaver på vand skal være næsten massive** (kun kanten bobler), og vandet omkring dem skal være mørkere. Skum med huller kan ikke læses.
+- **Mål ordets bredde, før det bliver skrevet på papir eller sat i en række** (`bred()`), ellers falder de sidste bogstaver af.
+- **Lav en lille fil, der tegner fire billeder hen over hvert klip** (`klip.py`), og se dem alle før renderen. Den fandt to klip, hvor det dækkende ikke dækkede hele billedet, og to steder med samme overgang i træk.
+- **Se også de færdige bidder billede for billede hen over hvert klip, mens resten renderer** (`mand-over-bord/kode/kig.py`). Det fandt ord, der aldrig nåede at stå frit, og en overgang, der hoppede. Ret, og render kun de berørte bidder om.
+- **Kør `mand-over-bord/kode/sort.py` på de færdige bidder:** den finder sorte hjørner i overgange, som er så korte, at de ikke ses på et kontaktark.
+- **Hvert sunget ord skal stå frit i mindst 0,3 s.** Tjek det i bevægelse: en hånd, et stempel eller en overgang dækker det let.
 - **Rigtig gammel film kan hentes i sekunder.** Internet Archive (Prelinger) er offentlig ejendom, kræver ingen nøgle, og `ffmpeg -ss … -i https://archive.org/download/ID/FIL -t 3` henter kun de sekunder, der skal bruges. Søg efter det, ordet betyder, og giv alle klip samme farver (`duo()` i `moonlight/kode/grund.py`). Det er det nærmeste, vi kommer en rigtig musikvideo, når rapperens egen ikke kan hentes.
 - **Lad titlens ting læse teksten op.** Månen er karaoke-bolden og hopper fra ord til ord (`bold.py`, §AR). Så er synkroniseringen selve idéen.
 - **Prøv altid hentningen i en tom mappe, og sammenlign med originalen billede for billede.** I Moonlight var fire klip forskudt 1–3 billeder, fordi de var klippet ud med `-c copy`.
@@ -299,6 +308,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Lavede videoer på denne gren
 
+- 2026-12-23: Ukendt Kunstner - Mand over bord · Bordet sejler (et værtshusbord er et skib på havet, set lige oppefra; ægte træ, hav og 46 ting fotograferet i seks lys, ordene skåret i træet og fyldt med øl og vin, rapperen som papirklip, 29 scener, 29 overgange, 56,73 s = 26 takter ved 110 BPM, looper: omkvæd 1 fra "Jeg prøver' stik' i de hoes" til "Ja" + sangen fra 3. omkvæd til "matros"). Projekt: `mand-over-bord/`, opskrift §AT.
 - 2026-12-23: D1ma - Moonlight, coverversionen · Knoglefolket (coverets knoglemand og kæreste i hvid blyant på sort papir, coverets halvmåner er parenteser om ordene, 32 scener, 31 overgange, 54,47 s = 27 takter ved 119 BPM, looper). Samme lyd og ordtider som Karaokemånen. Projekt: `moonlight-cover/`.
 - 2026-12-23: D1ma - Moonlight · Karaokemånen (rigtige farvefilm fra 1937–1961 + NASA's måne som hoppende bold, 35 skud, 34 overgange, 54,47 s = 27 takter ved 119 BPM, looper). Bagefter bad brugeren om, at stilen bygges ud fra coveret, når linket er et cover; det gælder fra og med Jesu Blod. Projekt: `moonlight/`.
 - 2026-12-23: Ukendt Kunstner - Jesu Blod · Den røde tråd (stilen er bygget ud fra coveret, som brugeren bad om; 2D-streg i mørkeblå, hvid og vin, 25 scener, 22 overgange, 56,00 s = 28 takter ved 120 BPM, looper: vers 1 fra "Hvis harddisken" til "på hovedet"). 56 og ikke 55 s, fordi 27½ takt giver et skævt loop. Projekt: `jesu-blod/`.

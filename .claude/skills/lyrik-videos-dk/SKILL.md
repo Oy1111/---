@@ -27,7 +27,7 @@ Svar altid på dansk, kort og konkret. Alt om videoerne ligger her: regler, huko
 | Grebene i referencerne med tider, tekst, overgange, rapperen, coverets fire roller | `references/reference-teknik.md` |
 | Hvilken referencevideo viser hvad, og tjeklisten for en ny idé | `references/reference-katalog.md` |
 | Alle stile, der er brugt, og lodtrækningen | `stile/README.md`, `stile/vaelg_stil.py`, `stile/historik.json` |
-| Opskrift på hver stil, scene for scene (§A til §AS) | `references/scene-opskrifter.md` |
+| Opskrift på hver stil, scene for scene (§A til §AT) | `references/scene-opskrifter.md` |
 | Rapperen som udklip, musikvideo, maske | `references/rapper-og-musikvideo.md` |
 | Ægte mærker, billeder af rapperen, penge, kreditering | `references/billeder-og-brands.md`, `stile/logo.py`, `stile/rapper.py` |
 | Færdige ting i kode (skia og numpy) | `template/ting/README.md` |
@@ -115,6 +115,7 @@ Reglerne ligger på arbejds-grenene, og en ny session starter ofte fra en gammel
 | **Den røde tråd** (coveret levende i mørkeblå og hvid streg, vinen er den eneste farve) | – | dette skill: `jesu-blod/` + opskrift §AQ |
 | **Karaokemånen** (gamle farvefilm, månen er den hoppende bold) | – | dette skill: `moonlight/` + opskrift §AR |
 | **Knoglefolket** (hvid blyant på sort papir, halvmåner som parenteser om ordene) | – | dette skill: `moonlight-cover/` + opskrift §AS |
+| **Bordet sejler** (værtshusbord som skib på natligt hav, set lige oppefra; ord skåret i træet og fyldt med øl og vin, skumskrift på vandet) | – | dette skill: `mand-over-bord/` + opskrift §AT |
 | **Træsnit-motor** (klar, ikke brugt endnu) | – | opskrift §AM |
 | **Y2K-web / YouTube 2012** | V4 | dette skill: s4 + stil-overgange (`stil-kit.html` page/xpDialog) |
 | **Projektor med rigtige fotos** | N10 | dette skill: s5 + `billeder-og-brands.md` |
@@ -203,11 +204,11 @@ Objekter **bouncer på beatet** (`FIN.bounce`: squash/stretch 2–4 %). Alt, der
 
 ## 5c. Motorerne i Python (skia og numpy), der er bedst lige nu
 
-De seneste syv videoer er bygget sådan, og hele filmen renderer på 5-20 minutter:
+De seneste otte videoer er bygget sådan, og hele filmen renderer på 5-20 minutter:
 - **Én fil pr. scene, en fælles motor**, og `samlet.py` med tidslinjen. Kør med `python3 samlet.py ark|video|stills`.
 - **Fire processer ad gangen, 12 bidder i kø** (`xargs -P4`). Frys koden i en egen mappe, før renderen starter.
 - **Kontaktark af hele filmen før render**, og bagefter 3 billeder på hver side af hvert klip.
-- Eksempler at kopiere fra: `jesu-blod/kode/` (streg og udklip), `lige-nu/kode/` (blad-motor, ting i tusindvis), `kold-sport/kode/` (kort og papir oppefra), `moonlight/kode/` (gamle film), `moonlight-cover/kode/` (blyant).
+- Eksempler at kopiere fra: `jesu-blod/kode/` (streg og udklip), `lige-nu/kode/` (blad-motor, ting i tusindvis), `mand-over-bord/kode/` (ting på et bord med rigtigt lys, hav, skåret skrift), `kold-sport/kode/` (kort og papir oppefra), `moonlight/kode/` (gamle film), `moonlight-cover/kode/` (blyant).
 
 ## 6. Værktøjer og plugins (undersøgt 2026-12-10)
 

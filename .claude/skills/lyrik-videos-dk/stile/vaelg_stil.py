@@ -71,6 +71,7 @@ MEDIER={
  'kassette':('ting','kassettebånd og mixtape-cover, båndet bliver til streger og steder'),
  'tarot':('ting','tarotkort, der vendes ét for ét'),
  'arkivmappe':('ting','en sagsmappe med bilag, stempler og clips'),
+ 'bord':('ting','et bord set lige oppefra i lampelys: tingene fra sangen glider hen over pladen, og ordene er skåret i træet og bliver fyldt'),
  'noegleknippe':('ting','ting fra en lomme tømt ud på et bord, hver ting har en linje'),
  'finer':('trae','indlagt træ: billeder lagt af tynde stykker i mange træsorter, og årerne løber igennem dem'),
  'marionet':('trae','trædukker i snore på en lille scene, hænderne ses foroven'),
