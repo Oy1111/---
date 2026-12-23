@@ -1,6 +1,6 @@
 # Stil-bibliotek
 
-Alle stile, der er lavet til lyrik-videoerne, med navn, mappe og opskrift. Hver video får en **ny** stil (brugerens ønske 2026-12-19). Vil du genbruge en stil, så skriv bare fx **"brug stilen Telefonen på den her sang"**.
+Alle stile, der er lavet til lyrik-videoerne, med navn, mappe og opskrift. Hver video får en **helt ny idé** (brugerens ønske 2026-12-19 og 2026-12-23). **Ikke 3D hele tiden:** 3D kun, når brugeren selv beder om det. Vil du genbruge en stil, så skriv bare fx **"brug stilen Telefonen på den her sang"**.
 
 Sådan genbruges en stil:
 1. Kopiér stilens mappe til en ny mappe (uden mp4-filen).
@@ -53,3 +53,33 @@ Videoerne ligger ikke i repoet, men koden gør. De bygges med `npx remotion rend
 | **Ægte 3D-gade** | Ægte 3D med egen karakter, 3D-gade og sæt-stykker | Branco – 4x4 (3D) | `branco-3d/` |
 
 Flere grundstile (piktogram, papirklip, filt-collage, 404-nat, grøn ild, navy streg, VHS, graffiti, chat, månegade m.fl.) står i stil-kortet i `.claude/skills/lyrik-videos-dk/SKILL.md` §2.
+
+## Brugt på andre grene (må heller ikke gentages)
+
+Lavet i andre sessioner og fra brugerens anden konto. Samlet fra commits 2026-12-23.
+
+| Stil | Medie | Sang | Gren |
+|---|---|---|---|
+| **Gips & Guld** | 3D (Blender): hvid gipsby, sorte lerfigurer, guld | King Von – From The Hood | `gracious-babbage-r0its7` |
+| **Dugget rude (vinterstue)** | fotos gennem duggen | Gilli, Amina – Winter Season | `eloquent-babbage-mnpwax` |
+| **Ægte-3D historie** | 3D (three.js) | Fuld Tank (eksempel) | `magical-ride-at3g2o` |
+| **FOTO-2.5D collage-historie** | fotocollage på opslagstavle | Hele historien (eksempel) | `magical-ride-at3g2o` |
+| **Voksprintet** | tekstil/voksprint | Ndotz – Embrace It | `zen-tesla-f4j2ii` |
+| **Det gyldne regnmaleri** | maleri | Dave & Tems – Raindance | `zen-tesla-f4j2ii` |
+| **Poolen** | badebogstaver og badedyr i en pool | Nik & Jay | `cool-allen-vh9yns` |
+| **Engangskameraet** | engangskamera | Nik & Jay | `cool-allen-vh9yns` |
+| **Forruden** | bilens forrude | S1 – Bin Laden | `cool-allen-vh9yns` |
+| **Skakbrættet** | skakspil | S1 – Bin Laden | `cool-allen-vh9yns` |
+| **Skærmtid** | telefonskærm | Noah Carter – winwin | `cool-allen-vh9yns` |
+| **Neongaden** | våd natgade med neonskilte | Noah Carter – winwin | `cool-allen-vh9yns` |
+| **404-nat-gradient** | gradient-nat | Carmon – Præsident | `cool-allen-vh9yns` |
+| **Filt-collage** | filt | Jakob Theander – Sommer | `cool-allen-vh9yns` |
+| **Kridt på coverets væg** | kridt | Ukendt Kunstner – Begyndelsen | `cool-allen-vh9yns` |
+| **Levende oliemaleri** | maleri med mund-sync | Gilli – Baiana | `cool-allen-vh9yns` |
+| **3D-gården** | 3D | ZK, Sivas – Drama | `cool-allen-vh9yns` |
+| **Papirteatret** | papirklip | D1ma – Vågn op | se `stil-register.md` |
+
+## Seneste medier (nyeste først)
+
+3D · 3D · ler (stop-motion) · fingertegning i dug · fotos gennem dug · slides · fotocollage · fotos på kort · kort og jetoner. **Næste video: ikke 3D og ikke ler.**
+
