@@ -51,4 +51,4 @@ def ark(ud, kol=8, f=190):
 
 
 if __name__ == '__main__':
-    import sys; ark(sys.argv[2] if len(sys.argv) > 2 else 'ark.jpg')
+    import sys; ark(sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'oppefra', 'ark.jpg'))
