@@ -5,15 +5,15 @@
 - **Læs `HUKOMMELSE.md` før hver video** (hvad der virker, og fælder), og skriv nyt i den bagefter.
 - **Brug skillet `lyrik-videos-dk` automatisk**, når brugeren sender en sang, en sangtekst, et link, et cover eller en referencevideo, eller beder om en lyrik-video eller et edit.
 
-## Stilen trækkes tilfældigt (brugeren 2026-12-23)
+## Ny idé til hver edit (brugeren 2026-12-21 og 2026-12-23, sagt flere gange)
 
-- **Kør `python3 stile/vaelg_stil.py` før hver edit, og brug det, den trækker.** Så er det ikke dig, der vælger det samme igen. Træk kun om, hvis brugeren har bedt om noget bestemt, eller hvis det trukne ikke kan bære sangen (skriv hvorfor).
-- **Næsten altid en helt ny stil** (ca. 92 %). En gammel stil må godt komme igen, men chancen er lav (ca. 8 %).
-- **3D er tilladt, men kun som én af mulighederne** (målt: ca. hver 12. video), og aldrig to gange i træk. Vælg aldrig 3D bare fordi et skill eller en opskrift foreslår det.
-- **Ny stil betyder nyt på alle punkter:** medie, sted/ramme, kamera, måden teksten kommer på, og den røde tråd i historien. Ikke bare nye farver. Tjek den trukne idé mod `stile/README.md`, og gør den til din egen ud fra sangens tekst.
+- **Hver edit får sin egen idé, ikke bare en ny tegnestil.** Idéen kommer fra sangen selv: én ting, ét sted eller en dobbeltbetydning fra titlen eller teksten, som bærer hele videoen. Fx "Jalousi" = persienner, "Blændet af Penge" = benzinstander, "Vender i Morgen" = vaskemaskine. De 13 referencer står i `references/reference-katalog.md`, sæt R.
+- **Kør `python3 stile/vaelg_stil.py` før hver edit, og brug det, den trækker.** Den bestemmer, hvad billederne laves af: rapperens musikvideo eller fotos, ægte ting, et ægte sted, håndværk/tegnet, en skærm eller 3D. Samme kilde kommer aldrig to gange i træk. Træk kun om, hvis brugeren har bedt om noget bestemt, eller hvis det trukne ikke kan bære sangen (skriv hvorfor).
+- **3D er tilladt, men sjældent** (ca. hver 14. video) og aldrig to gange i træk. En gammel stil må godt komme igen, men chancen er lav (ca. 8 %).
+- Tjek idéen mod `stile/README.md`, så den ikke ligner noget, der er lavet. Nyt på alle punkter: ting, sted, kamera, og måden teksten kommer på.
 - Nævner brugeren en stil ved navn, eller sender en reference, så vinder det over lodtrækningen.
 - Skriv idéen i én sætning til brugeren, og gå så i gang.
-- Bagefter: `python3 stile/vaelg_stil.py --gem "Sang" "Stilnavn" medie-id`, og tilføj stilen i `stile/README.md`. Er puljen af medier ved at være tom, så skriv nye ind i scriptet.
+- Bagefter: `python3 stile/vaelg_stil.py --gem "Sang" "Stilnavn" medie-id kilde`, og tilføj stilen i `stile/README.md`. Er puljen af medier ved at være tom, så skriv nye ind i scriptet.
 
 ## Faste ønsker i hver video
 

@@ -1,18 +1,28 @@
 #!/usr/bin/env python3
-"""Trækker stilen til næste edit ved lodtrækning (brugerens regel 2026-12-23).
+"""Trækker, hvad næste edit skal bygges af (brugerens regel 2026-12-23).
 
-  python3 stile/vaelg_stil.py                      træk en stil
-  python3 stile/vaelg_stil.py --gem "Sang" "Stilnavn" medie-id   skriv den færdige video i historikken
+  python3 stile/vaelg_stil.py                      træk
+  python3 stile/vaelg_stil.py --gem "Sang" "Stilnavn" medie-id kilde   skriv den færdige video i historikken
   python3 stile/vaelg_stil.py --test 20000         mål chancerne
 
-Chancer: ca. 92 % helt ny stil, ca. 8 % en gammel stil igen.
-3D er ét af medierne og har ca. 10 % chance, men aldrig lige efter en anden 3D-video.
+IDÉEN kommer altid fra sangen selv (titel, hovedord, dobbeltbetydning). Lodtrækningen bestemmer kun, hvad
+billederne laves af: rapperens musikvideo/fotos, ægte ting, et ægte sted, håndværk/tegnet, en skærm eller 3D.
+Ca. 92 % helt nyt, ca. 8 % en gammel stil igen. Samme kilde kommer aldrig to gange i træk, heller ikke 3D.
 """
 import json,os,re,secrets,sys,datetime
 D=os.path.dirname(os.path.abspath(__file__));H=os.path.join(D,'historik.json')
 R=secrets.SystemRandom()
 GENBRUG=.08      # chance for en stil, der er brugt før
-TRE_D=.10        # chance for 3D, når der trækkes en ny stil
+# hvad billederne laves af: (vægt, beskrivelse). Vægtene følger brugerens 13 referencer fra 2026-12-23
+KILDER={
+ 'rapper':(28,'rapperens egen musikvideo eller fotos: klippet ud, i en ramme, på dias, bag glas, i en avis. Find dem på YouTube-thumbnail, Deezer eller et cover, eller brug det, brugeren sender. Ansigt og krop ændres ikke. Findes der intet, så træk om'),
+ 'ting':(26,'fotorealistiske ting: ÉN ægte ting fra titlen eller teksten er hele scenen (telefon, vaskemaskine, benzinstander, nøgler, kvittering)'),
+ 'sted':(12,'et ægte sted, som alle danskere kender, fotorealistisk og med lys, der skifter (opgang, kiosk, S-tog, vaskekælder, venteværelse)'),
+ 'haandvaerk':(20,'håndlavet eller trykt: tegning, tryk, stof, papir, materiale'),
+ 'skaerm':(8,'en skærm eller et stykke papir fra hverdagen: app, hjemmeside, spil, tv, dokument'),
+ '3d':(6,'3D, men en helt anden verden og et andet materiale end de tidligere 3D-videoer'),
+}
+SKAERM={'skaerm'}                       # medie-familier, der hører til kilden 'skaerm'
 PAUSE_FAM=2      # samme slags medie må ikke komme igen i de næste 2 videoer
 PAUSE_STIL=8     # en gammel stil skal have ligget stille i mindst 8 videoer
 # id: (familie, beskrivelse)
@@ -61,25 +71,34 @@ def hist(): return json.load(open(H)) if os.path.exists(H) else []
 def stile():
     n=re.findall(r'^\| \*\*(.+?)\*\*',open(os.path.join(D,'README.md')).read(),re.M);return list(dict.fromkeys(n))
 def traek(h):
-    gamle=[s for s in stile() if s not in {x['stil'] for x in h[-PAUSE_STIL:]}];ny_fam={x['familie'] for x in h[-PAUSE_FAM:]}
-    if '3d' in ny_fam: gamle=[g for g in gamle if not er3d(g)]   # aldrig 3D to gange i træk
+    sidst=h[-1].get('kilde') if h else None;tred=bool(h) and h[-1]['familie']=='3d'
+    gamle=[s for s in stile() if s not in {x['stil'] for x in h[-PAUSE_STIL:]}]
+    if tred: gamle=[g for g in gamle if not er3d(g)]             # aldrig 3D to gange i træk
     if gamle and R.random()<GENBRUG:
-        g=R.choice(gamle);return dict(type='gammel stil igen',stil=g,familie='3d' if er3d(g) else 'gammel')
-    brugt={x.get('medie') for x in h}
-    if '3d' not in ny_fam and R.random()<TRE_D: m,(fam,txt)='3d',('3d','3D, men en helt anden verden og et andet materiale end de tidligere 3D-videoer')
-    else:
-        k=[i for i,(f,_) in MEDIER.items() if f not in ny_fam and i not in brugt] or list(MEDIER);m=R.choice(k);fam,txt=MEDIER[m]
-    return dict(type='ny stil',medie=m,familie=fam,beskrivelse=txt,ramme=R.choice(RAMMER),kamera=R.choice(KAMERA),tekst=R.choice(TEKST),farver=R.choice(FARVER))
+        g=R.choice(gamle);return dict(type='gammel stil igen',stil=g,familie='3d' if er3d(g) else 'gammel',kilde='3d' if er3d(g) else 'gammel')
+    ks=[k for k in KILDER if k!=sidst and not (k=='3d' and tred)];kilde=R.choices(ks,[KILDER[k][0] for k in ks])[0];x=dict(type='ny idé',kilde=kilde,billeder=KILDER[kilde][1])
+    if kilde in('haandvaerk','skaerm'):
+        ny_fam={q['familie'] for q in h[-PAUSE_FAM:]};brugt={q.get('medie') for q in h};ok=[m for m,(f,_) in MEDIER.items() if (f in SKAERM)==(kilde=='skaerm')]
+        m=R.choice([m for m in ok if m not in brugt and MEDIER[m][0] not in ny_fam] or [m for m in ok if m not in brugt] or ok);x.update(medie=m,familie=MEDIER[m][0],medie_beskrivelse=MEDIER[m][1])
+    else: x.update(medie=kilde,familie=kilde)
+    x.update(ramme=R.choice(RAMMER),kamera=R.choice(KAMERA),tekst=R.choice(TEKST),farver=R.choice(FARVER));return x
+IDE='''
+Find idéen i sangen, før du bygger noget:
+ 1. Skriv 5 idéer ud fra titlen og hovedordet: en ting, et sted, en dobbeltbetydning, en situation alle kender, og rapperen selv.
+ 2. Streg dem, der ligner noget i stile/README.md.
+ 3. Vælg den, man forstår på ét sekund uden lyd, og som kan bære HELE teksten på samme sted med samme ting.
+ 4. Hver linje skal vise sine ord med ting, der hører hjemme i den verden. Outroen (LIKE/FØLG/SKRIV) også.
+Eksempel: "Vender i Morgen" -> tromlen i en vaskekælder er verden, og displayet tæller ned til i morgen.'''
 if __name__=='__main__':
     a=sys.argv[1:];h=hist()
     if a[:1]==['--gem']:
-        sang,stil,m=a[1:4];fam='3d' if m=='3d' else MEDIER[m][0] if m in MEDIER else m
-        h.append(dict(dato=str(datetime.date.today()),sang=sang,stil=stil,medie=m,familie=fam));json.dump(h,open(H,'w'),ensure_ascii=False,indent=1);print('gemt:',h[-1])
+        sang,stil,m=a[1:4];fam='3d' if m=='3d' else MEDIER[m][0] if m in MEDIER else m;kil=a[4] if len(a)>4 else '3d' if fam=='3d' else 'skaerm' if fam in SKAERM else 'haandvaerk' if m in MEDIER else m;assert kil in KILDER,'kilde skal være en af: '+', '.join(KILDER)
+        h.append(dict(dato=str(datetime.date.today()),sang=sang,stil=stil,medie=m,familie=fam,kilde=kil));json.dump(h,open(H,'w'),ensure_ascii=False,indent=1);print('gemt:',h[-1])
     elif a[:1]==['--test']:
-        n=int(a[1]);g=t=ens=0;hh=list(h)
+        n=int(a[1]);hh=list(h);T={};ens=0;gl=0
         for _ in range(n):
-            x=traek(hh);g+=x['type']!='ny stil';t+=x.get('familie')=='3d';f=x.get('familie','gammel');ens+=bool(hh) and f==hh[-1]['familie'] and f!='gammel'
-            hh.append(dict(stil=x.get('stil','ny'),medie=None,familie=f))
-        print(f'{n} træk: gammel stil {100*g/n:.1f} %, 3D {100*t/n:.1f} %, samme slags medie to gange i træk {100*ens/n:.1f} %')
+            x=traek(hh);k=x['kilde'];gl+=x['type']!='ny idé';T[k]=T.get(k,0)+1;ens+=bool(hh) and k==hh[-1].get('kilde') and k!='gammel';hh.append(dict(stil=x.get('stil','ny'),medie=x.get('medie') if n<9 else None,familie=x['familie'],kilde=k))
+        print(f'{n} træk: gammel stil igen {100*gl/n:.1f} %, samme kilde to gange i træk {100*ens/n:.1f} %');print(', '.join(f'{k} {100*v/n:.1f} %' for k,v in sorted(T.items(),key=lambda q:-q[1])))
     else:
         for k,v in traek(h).items(): print(f'{k}: {v}')
+        print(IDE)

@@ -4,6 +4,12 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
+- **2026-12-23 (vigtigst, sagt tredje gang med de samme referencer):** "Lav en ny idé for hver edit … nogle gange bruger den musikvideoer fra rapperen eller billeder eller realistiske billeder af ting og så helt nye idéer." Det er IDÉEN, der skal være ny, ikke kun tegnestilen. Referencernes opskrift:
+  1. Én fysisk ting eller ét sted fra titlen bærer hele videoen (persienner, projektor, benzinstander, dugget spejl, lysbord, to telefoner på et bord, en mur).
+  2. Rapperens foto eller musikvideo er med i ca. 8 af 13, realistiske ting i ca. 5 af 13, og tegnet i ca. 4 af 13. Aldrig det samme to gange i træk.
+  3. Lille linje og ét kæmpe nøgleord i smal, fed skrift i øverste tredjedel. Sort eller creme og ÉN accentfarve. Ordene kommer ét ad gangen, og det kommende ord står svagt.
+  4. Teksten bliver også skrevet på tingene i scenen (display, mærkat, dug, skilt).
+  5. Outroen foregår i samme verden (skilte på pinde, lysbordet, bonen).
 - **2026-12-23:** Stilen trækkes tilfældigt: næsten altid ny, lav chance for en gammel. 3D er tilladt, men kun som én af mulighederne. (Erstatter "2,5D/3D altid" fra 12-09 og "3D kun når brugeren beder om det".)
 - **2026-12-23:** Vandmærke: RAPFRADK til danske sange, MUSICFRAMES til engelske. (Erstatter "RAPFRADK altid" og "MUSICFRAMES altid".)
 - **2026-12-23:** Altid loop i billede og lyd ("AND REMEMBER MAKING IT LOOP"). Outro på engelsk, når sangen er engelsk.

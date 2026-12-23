@@ -1,6 +1,6 @@
 # Stil-bibliotek
 
-Alle stile, der er lavet til lyrik-videoerne, med navn, mappe og opskrift. Hver video får en **helt ny idé** (brugerens ønske 2026-12-19 og 2026-12-23). Stilen trækkes med **`python3 stile/vaelg_stil.py`**: ca. 92 % ny stil, ca. 8 % en gammel igen. 3D er én af mulighederne (ca. 10 %) og aldrig to gange i træk. Vil du genbruge en stil, så skriv bare fx **"brug stilen Telefonen på den her sang"**.
+Alle stile, der er lavet til lyrik-videoerne, med navn, mappe og opskrift. Hver video får en **helt ny idé** (brugerens ønske 2026-12-19 og 2026-12-23). Idéen kommer fra sangens titel og tekst, og **`python3 stile/vaelg_stil.py`** trækker, hvad billederne laves af (rapperens video/fotos, ægte ting, ægte sted, håndværk, skærm eller 3D): ca. 92 % nyt, ca. 8 % en gammel stil igen, 3D ca. 7 % og aldrig samme kilde to gange i træk. Vil du genbruge en stil, så skriv bare fx **"brug stilen Telefonen på den her sang"**.
 
 Sådan genbruges en stil:
 1. Kopiér stilens mappe til en ny mappe (uden mp4-filen).

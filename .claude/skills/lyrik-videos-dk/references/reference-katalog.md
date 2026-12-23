@@ -31,7 +31,7 @@ Brugerens 34 referencer: V1–V5 og N01–N29 (N28 = N15). Fulde noter og kontak
 - Tekst i den øverste zone (y 8–35 %). Småord i italic serif, nøgleord i Anton (rødt eller stilens accent).
 - Finish-tal pr. video: `traening/referencer/finish_scan.txt` (sort-niveau, korn, vignet, kant-skarphed).
 
-## Sæt R: 12 referencer om variation (sendt 2026-12-21, to gange)
+## Sæt R: 13 referencer om variation (sendt 2026-12-21, to gange, og igen 2026-12-23)
 
 Brugerens pointe: hver edit har sin EGEN idé og sit eget medie. Nogle bruger ægte fotos eller rapperen fra musikvideoen, andre er helt tegnede, og penge kan være én seddel i 3D tegnet i stilens udtryk. Kopiér ikke en reference; lav en ny idé i samme ånd. (Referencerne har kontoens eget vandmærke og TikTok-slutkort; de kopieres aldrig.)
 
@@ -49,5 +49,8 @@ Brugerens pointe: hver edit har sin EGEN idé og sit eget medie. Nogle bruger æ
 | R10 | DC ft. Jamsika – Hele blokken | Musikvideo-frames klippet ud foran en murstensmur | Udklippede video-frames (bevægelse) | Ja, filmet | ALDI/LIDL-skilte, våben-udklip |
 | R11 | J-Mix ft. Hakeem – Holy Moly | Hvid bund med filmstrimmel og rund linse/lup, der viser musikvideoen; ting i linsen | Video-frames i linse + udklip | Ja, filmet | Kobe-trøje, basketball, Eiffeltårn |
 | R12 | Jamaika – Blandet af penge | Tankstander, hvor kr/liter-displayet tæller op; rapperens s/h-foto som skilt | Realistisk 3D + foto | Ja, foto | Sedler flyver, kvitteringer, Guy Fawkes-maske |
+| R13 | ICEKIID – Jalousi (sendt 2026-12-23) | Persienner: lys og skygge på en væg og en vindueskarm, en iPhone hvor klokken går fra 18.47 til 18.49; ordspil på "jalousi" | Fotorealistisk rum og ting | Nej | iPhone |
 
 Fællestræk: én stærk verden pr. sang, kondenseret fed tekst (eller en stil-egen skrift: håndskrift, løsesum), ord-slam på beatet, CTA LIKE/FØLG/SKRIV i stilens eget udtryk.
+
+**Målt 2026-12-23:** note-label de første 3-4 s (evt. med kunstner og titel i lille skrift under), tekst i smal fed grotesk, creme på mørkt eller sort på lyst, hele linjen kommer ord for ord med det næste ord svagt synligt, én accentfarve til nøgleordet, langsomt kamera i samme rum og hårde skift på slaget. Outro: LIKE "hvis den ramte", FØLG "for mere", SKRIV "hvad du synes" og "ønsk det næste nummer", altid som ting i samme verden.
