@@ -1,0 +1,9 @@
+ud/
+log/
+st/
+dele/cover.jpg
+lyd/*.wav
+lyd/*.mp3
+__pycache__/
+*.nbi
+*.nbc

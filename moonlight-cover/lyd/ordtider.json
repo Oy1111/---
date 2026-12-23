@@ -1,0 +1,888 @@
+[
+{
+"k": "moon",
+"t": "Vi danser kun i moonlight",
+"ord": [
+[
+"Vi",
+0.28
+],
+[
+"danser",
+0.56
+],
+[
+"kun",
+1.1
+],
+[
+"i",
+1.38
+],
+[
+"moonlight",
+1.61
+]
+],
+"slut": 2.611
+},
+{
+"k": "ringer",
+"t": "Baby, jeg ringer først, når du er derhjemm'",
+"ord": [
+[
+"Baby,",
+2.671
+],
+[
+"jeg",
+3.151
+],
+[
+"ringer",
+3.411
+],
+[
+"først,",
+3.871
+],
+[
+"når",
+4.151
+],
+[
+"du",
+4.411
+],
+[
+"er",
+4.691
+],
+[
+"derhjemm'",
+4.931
+]
+],
+"slut": 6.241
+},
+{
+"k": "lover",
+"t": "Uh-na, baby, jeg lover den måde, du bærer dig selv",
+"ord": [
+[
+"Uh-na,",
+6.181
+],
+[
+"baby,",
+6.662
+],
+[
+"jeg",
+7.162
+],
+[
+"lover",
+7.422
+],
+[
+"den",
+7.902
+],
+[
+"måde,",
+8.142
+],
+[
+"du",
+8.402
+],
+[
+"bærer",
+8.622
+],
+[
+"dig",
+8.922
+],
+[
+"selv",
+9.172
+]
+],
+"slut": 9.402
+},
+{
+"k": "sol",
+"t": "Jeg' udenfor, flyvende fra natten til solen kalder om morgen'",
+"ord": [
+[
+"Jeg'",
+9.422
+],
+[
+"udenfor,",
+9.732
+],
+[
+"flyvende",
+10.693
+],
+[
+"fra",
+11.193
+],
+[
+"natten",
+11.433
+],
+[
+"til",
+11.913
+],
+[
+"solen",
+12.173
+],
+[
+"kalder",
+12.673
+],
+[
+"om",
+13.213
+],
+[
+"morgen'",
+13.453
+]
+],
+"slut": 14.343
+},
+{
+"k": "morgen",
+"t": "Om morgen'",
+"ord": [
+[
+"Om",
+15.164
+],
+[
+"morgen'",
+15.344
+]
+],
+"slut": 15.844
+},
+{
+"k": "haand",
+"t": "Har ikk' noget rundt om håndleddet",
+"ord": [
+[
+"Har",
+15.918
+],
+[
+"ikk'",
+16.068
+],
+[
+"noget",
+16.248
+],
+[
+"rundt",
+16.408
+],
+[
+"om",
+16.588
+],
+[
+"håndleddet",
+16.748
+]
+],
+"slut": 17.298
+},
+{
+"k": "lomme",
+"t": "For jeg drømmer om, øjne har fat i min lomm'",
+"ord": [
+[
+"For",
+17.408
+],
+[
+"jeg",
+17.528
+],
+[
+"drømmer",
+17.708
+],
+[
+"om,",
+18.028
+],
+[
+"øjne",
+18.228
+],
+[
+"har",
+18.488
+],
+[
+"fat",
+18.708
+],
+[
+"i",
+18.948
+],
+[
+"min",
+19.028
+],
+[
+"lomm'",
+19.248
+]
+],
+"slut": 19.698
+},
+{
+"k": "hist",
+"t": "Det' historier, de godt ved, al' de ting vi har oplevet",
+"ord": [
+[
+"Det'",
+19.989
+],
+[
+"historier,",
+20.169
+],
+[
+"de",
+20.599
+],
+[
+"godt",
+20.799
+],
+[
+"ved,",
+21.099
+],
+[
+"al'",
+21.379
+],
+[
+"de",
+21.539
+],
+[
+"ting",
+21.719
+],
+[
+"vi",
+21.959
+],
+[
+"har",
+22.059
+],
+[
+"oplevet",
+22.249
+]
+],
+"slut": 22.849
+},
+{
+"k": "lang",
+"t": "Jeg siger: \"Khouya, kør langsommer'",
+"ord": [
+[
+"Jeg",
+22.909
+],
+[
+"siger:",
+23.029
+],
+[
+"\"Khouya,",
+23.249
+],
+[
+"kør",
+23.569
+],
+[
+"langsommer'",
+23.809
+]
+],
+"slut": 24.43
+},
+{
+"k": "klok",
+"t": "Lige nu' klokken for mange for mig, ved ikk' hva' du har tænkt dig\"",
+"ord": [
+[
+"Lige",
+24.51
+],
+[
+"nu'",
+24.61
+],
+[
+"klokken",
+24.77
+],
+[
+"for",
+25.13
+],
+[
+"mange",
+25.31
+],
+[
+"for",
+25.65
+],
+[
+"mig,",
+25.81
+],
+[
+"ved",
+26.01
+],
+[
+"ikk'",
+26.15
+],
+[
+"hva'",
+26.29
+],
+[
+"du",
+26.49
+],
+[
+"har",
+26.59
+],
+[
+"tænkt",
+26.77
+],
+[
+"dig\"",
+27.05
+]
+],
+"slut": 27.22
+},
+{
+"k": "sang",
+"t": "Tænd op en sang for mig, tanker kræver balance for mig",
+"ord": [
+[
+"Tænd",
+27.27
+],
+[
+"op",
+27.47
+],
+[
+"en",
+27.65
+],
+[
+"sang",
+27.81
+],
+[
+"for",
+28.19
+],
+[
+"mig,",
+28.33
+],
+[
+"tanker",
+28.501
+],
+[
+"kræver",
+28.881
+],
+[
+"balance",
+29.181
+],
+[
+"for",
+29.701
+],
+[
+"mig",
+29.821
+]
+],
+"slut": 29.981
+},
+{
+"k": "vaelt",
+"t": "Men jeg åbner og vælter",
+"ord": [
+[
+"Men",
+30.001
+],
+[
+"jeg",
+30.201
+],
+[
+"åbner",
+30.401
+],
+[
+"og",
+30.681
+],
+[
+"vælter",
+30.841
+]
+],
+"slut": 31.201
+},
+{
+"k": "samm",
+"t": "Er jeg ikk' den samm' for dig?",
+"ord": [
+[
+"Er",
+31.251
+],
+[
+"jeg",
+31.331
+],
+[
+"ikk'",
+31.551
+],
+[
+"den",
+31.711
+],
+[
+"samm'",
+31.871
+],
+[
+"for",
+32.211
+],
+[
+"dig?",
+32.411
+]
+],
+"slut": 32.521
+},
+{
+"k": "bange",
+"t": "Pludselig, hun er blevet bange for mig, hun siger: \"Alting er ændret\"",
+"ord": [
+[
+"Pludselig,",
+32.551
+],
+[
+"hun",
+32.912
+],
+[
+"er",
+33.032
+],
+[
+"blevet",
+33.152
+],
+[
+"bange",
+33.392
+],
+[
+"for",
+33.732
+],
+[
+"mig,",
+33.912
+],
+[
+"hun",
+34.032
+],
+[
+"siger:",
+34.192
+],
+[
+"\"Alting",
+34.432
+],
+[
+"er",
+34.752
+],
+[
+"ændret\"",
+34.892
+]
+],
+"slut": 35.282
+},
+{
+"k": "smut",
+"t": "Smutter jeg nu, bae, så ved jeg, du' med mig",
+"ord": [
+[
+"Smutter",
+35.312
+],
+[
+"jeg",
+35.652
+],
+[
+"nu,",
+35.852
+],
+[
+"bae,",
+36.012
+],
+[
+"så",
+36.152
+],
+[
+"ved",
+36.352
+],
+[
+"jeg,",
+36.512
+],
+[
+"du'",
+36.692
+],
+[
+"med",
+36.903
+],
+[
+"mig",
+37.013
+]
+],
+"slut": 37.303
+},
+{
+"k": "ender",
+"t": "Du ka' spil' dum, men jeg ved, hvor du ender, og hun siger:",
+"ord": [
+[
+"Du",
+37.363
+],
+[
+"ka'",
+37.483
+],
+[
+"spil'",
+37.603
+],
+[
+"dum,",
+37.903
+],
+[
+"men",
+38.063
+],
+[
+"jeg",
+38.223
+],
+[
+"ved,",
+38.403
+],
+[
+"hvor",
+38.563
+],
+[
+"du",
+38.763
+],
+[
+"ender,",
+39.003
+],
+[
+"og",
+39.403
+],
+[
+"hun",
+39.483
+],
+[
+"siger:",
+39.693
+]
+],
+"slut": 40.103
+},
+{
+"k": "vide",
+"t": "\"Jeg' ikk', hva' du får at vide\"",
+"ord": [
+[
+"\"Jeg'",
+40.273
+],
+[
+"ikk',",
+40.413
+],
+[
+"hva'",
+40.573
+],
+[
+"du",
+40.733
+],
+[
+"får",
+40.953
+],
+[
+"at",
+41.274
+],
+[
+"vide\"",
+41.474
+]
+],
+"slut": 41.604
+},
+{
+"k": "fort",
+"t": "Hun har haft sin' minder, det' fortiden, mmh",
+"ord": [
+[
+"Hun",
+41.654
+],
+[
+"har",
+41.814
+],
+[
+"haft",
+41.974
+],
+[
+"sin'",
+42.194
+],
+[
+"minder,",
+42.454
+],
+[
+"det'",
+42.634
+],
+[
+"fortiden,",
+42.934
+],
+[
+"mmh",
+43.604
+]
+],
+"slut": 44.304
+},
+{
+"k": "liv",
+"t": "Kender ikk' vores liv",
+"ord": [
+[
+"Kender",
+44.454
+],
+[
+"ikk'",
+44.804
+],
+[
+"vores",
+44.984
+],
+[
+"liv",
+45.505
+]
+],
+"slut": 45.725
+},
+{
+"k": "fors",
+"t": "For hun ved ikk', den her mand er på forsiden, mmh",
+"ord": [
+[
+"For",
+45.745
+],
+[
+"hun",
+45.865
+],
+[
+"ved",
+46.005
+],
+[
+"ikk',",
+46.105
+],
+[
+"den",
+46.265
+],
+[
+"her",
+46.365
+],
+[
+"mand",
+46.525
+],
+[
+"er",
+46.645
+],
+[
+"på",
+46.745
+],
+[
+"forsiden,",
+47.005
+],
+[
+"mmh",
+47.605
+]
+],
+"slut": 48.305
+},
+{
+"k": "aar",
+"t": "Prøver ikk' overdriv', man er væk afhængigt af årstiden, mmh",
+"ord": [
+[
+"Prøver",
+48.485
+],
+[
+"ikk'",
+48.815
+],
+[
+"overdriv',",
+49.055
+],
+[
+"man",
+49.756
+],
+[
+"er",
+49.916
+],
+[
+"væk",
+50.056
+],
+[
+"afhængigt",
+50.256
+],
+[
+"af",
+50.816
+],
+[
+"årstiden,",
+51.056
+],
+[
+"mmh",
+51.706
+]
+],
+"slut": 52.406
+},
+{
+"k": "nat",
+"t": "Natten, det' vores tid",
+"ord": [
+[
+"Natten,",
+52.516
+],
+[
+"det'",
+52.876
+],
+[
+"vores",
+53.056
+],
+[
+"tid",
+53.386
+]
+],
+"slut": 54.107
+}
+]

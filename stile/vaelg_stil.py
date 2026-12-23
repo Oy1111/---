@@ -50,6 +50,7 @@ MEDIER={
  'magneter':('materiale','køleskabsdøren: magnetbogstaver, sedler og magneter flytter sig'),
  'vandfarve':('tegnet','vandfarve på groft papir, farven løber ud og tørrer foran dig'),
  'kuglepen':('tegnet','kuglepenstegninger i et ternet kladdehæfte, der blader sig selv'),
+ 'hvidblyant':('tegnet','hvid blyant på sort papir, tætte streger der følger formen, lys fra én lampe'),
  'arkitekt':('tegnet','arkitekttegning: plan, snit og mål i hvid streg på blåt'),
  'boernebog':('tegnet','gammel børnebog med varme illustrationer, men mørk tekst'),
  'ascii':('skaerm','terminal: alt er bygget af tegn og bogstaver'),

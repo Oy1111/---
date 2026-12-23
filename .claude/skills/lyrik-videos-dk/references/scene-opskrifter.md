@@ -936,6 +936,58 @@ Kode: `moonlight/kode/`. Rigtige filmstykker fra 1937–1961, NASA's månekort p
 
 **Rettet under kontrollen:** brug absolutte sekunder i den hele film, ikke i et udklip (udklip med `-c copy` starter 1–3 billeder forkert). Film med ansigter skal beskæres efter ansigtet, ikke midten. Teksten skal have mørk kant og blød skygge, for bunden skifter hele tiden.
 
+## AS. Knoglefolket: coveret bliver levende, og titlens parenteser åbner sig om hvert ord ("D1ma – Moonlight", stil ud fra coveret, 2026-12-23)
+
+Kode: `moonlight-cover/kode/`. Hvid blyant på sort papir, som på sangens cover: en knoglemand med tunge øjenlåg, to halvmåner om titlen og gotisk skrift. Alt er tegnet i 2D med numpy og numba. Ingen 3D-verden, ingen fotos af mennesker og ingen AI-billeder.
+
+**Idéen i én sætning:** coverets knoglemand og hans kæreste spiller hver linje bogstaveligt i måneskin, og coverets to halvmåner er parenteser, der åbner sig om ordene, når de synges, og lukker til en måne, når der er stille.
+
+**Hvorfor den virker:** et skelet kan skilles ad. Derfor kan næsten alle linjer vises helt bogstaveligt: hovedet under armen, brystet der åbnes, hånden der bliver hos hende, når han går. Det er sjovt og lidt trist på samme tid, præcis som coveret. Seeren kan genkende coveret i hvert billede.
+
+| Linje | Scene | Hændelse på ordet |
+|---|---|---|
+| Vi danser kun i moonlight | de danser på en kirkegård foran månen | på "moonlight" lægger hun sig bagover i hans arm, og teksten står som på coveret |
+| Jeg ringer først | månen er drejeskiven, og røret er en knogle | fingeren drejer på "ringer", røret hopper |
+| når du er derhjemm' | et hus formet som et kranie, lys i øjnene | hendes silhuet i det ene øje |
+| jeg lover | to hænder foran månen | lillefingrene griber fat |
+| den måde, du bærer dig selv | catwalk | hun bærer sit eget hoved under armen |
+| Jeg' udenfor | et maleri på væggen | han kravler ud over rammen |
+| flyvende fra natten til solen kalder | ribbenene er vinger over København, så hvidt papir | solen er et kranie med knoglestråler, og solbrillerne kommer på |
+| Har ikk' noget rundt om håndleddet | en hånd rækker op mod månen | uret falder af, for der er ikke noget at holde på |
+| For jeg drømmer om / øjne har fat i min lomm' | månen er hængekøje, drømmebobler | øjne på stilke kigger op af lommen og holder fast i kanten |
+| Det' historier, de godt ved | skeletterne i skabet | lågerne går op, og alle kigger |
+| "Khouya, kør langsommer'" | bil af ribben | farten falder, og en snegl med et ur på ryggen overhaler |
+| klokken for mange for mig | et ur | der kommer flere og flere arme på uret |
+| hva' du har tænkt dig | hendes kranie har låg | låget løftes, og et spørgsmålstegn hopper op på en fjeder |
+| Tænd op en sang | brystkassen er en xylofon | ribbenene lyser, når der slås på dem |
+| tanker kræver balance | han står på månen med hovedet på en finger | |
+| Men jeg åbner og vælter | brystet åbner sig som to låger | hjertet lyser, og så falder han i en dynge |
+| Er jeg ikk' den samm' | samlet forkert | hofterne er hovedet, og hænderne er fødderne |
+| bange for mig | Skriget | håret rejser sig, og streger på himlen bølger |
+| Alting er ændret | coverets hjerte i to hænder | det revner, og hele billedet knækker langs revnen |
+| Smutter jeg nu … du' med mig | han går | armen bliver i hendes hånd og trækker hende med |
+| spil' dum | dummehat foran en tavle med 1+1=3 | hatten lander på "dum" |
+| hvor du ender | dobbelt ligkiste set oppefra | hun falder ned på den tomme pude |
+| ikk', hva' du får at vide | hun tager ansigtet af | bag det er fuldmånen, og den smiler |
+| Hun har haft sin' minder, fortiden | ned gennem jorden | forstenede kærester, en ammonit, T-rex, og nederst en måne |
+| Kender ikk' vores liv | vi kigger ind ad vinduet | de ser os og trækker gardinet for: PRIVAT |
+| den her mand er på forsiden | "Måneposten" med det rigtige cover | på "mmh" sænker han bladet, og han er manden på forsiden |
+| Prøver ikk' overdriv' | "så stor var fisken" | armene får flere og flere led: 27 cm, 197 cm, 9 meter |
+| man er væk, afhængigt af årstiden | en bænk under et træ, der er en hånd | et viskelæder visker ham ud, og han kommer og går med årstiderne |
+| Natten, det' vores tid | tilbage på kirkegården | LIKE, FØLG og SKRIV er tre gravsten, der skyder op på slagene |
+
+**Motoren (genbrug den):**
+- `blyant.py`: hver form er en højdeprofil (knogle, kæde, kugle, flade med rund kant), som får lys fra en lampe og derefter blyantsstreger på langs af formen. Lampen flyttes pr. scene (`Lys(x,y,z)`), så månen altid er den, der lyser. Al dis ligger i et lille lag for sig (1/6 størrelse) og koster næsten intet.
+- `figur.py`: `Fig(x,y,s,…)` tager hænder og fødder som punkter og finder selv albue og knæ. Alle led kan slippes, så et hoved, en arm eller en hånd kan tages af.
+- `tekst.py`: alle sider står samlet nederst i filen. Halvmånernes afstand regnes ud fra de ord, der er fremme, og fjedrer på plads. Er en side for bred, bliver den selv mindre.
+- `overgang.py`: 31 overgange i samme streg: måne til drejeskive, telefonsnor, øjenlåg, rift, hendes hoved triller forbi, dagen skraveres ind, rullegardin, drømmeboble, billygter, hjul til ur, urviser, låg, tangenter, brikker, kridtkrads, skrig, revnen i hjertet, set oppefra, kistelåg, ammonit-spiral, bladre, blænde, viskelæder, sne.
+
+**Rettet under kontrollen:**
+- Sidste ord på en linje blev vist i under 0,1 s, fordi parenteserne lukkede med det samme. Nu slås korte linjer sammen, og ved korte pauser glider den gamle linje op og toner ud, mens den nye skrives. Tjek med `tekst.synlig()`: intet ord under 0,3 s.
+- Scenen gøres mørkere lige bag ordene (`_daemp`), ellers forsvinder grå tekst i ribben og hår.
+- Blyantsstreger, der er for lange og hårde, ligner træ. Korte, bløde streger og en lys kant ligner coveret.
+- Hold teksten over y ≈ 1590, og flyt hellere scenen op end at lade teksten dække det, vittigheden handler om (sneglen, bladet).
+
 ## AM. Træsnit-motor (klar, endnu ikke brugt i en video)
 
 Kode: `template/traesnit/` (`ts.py` = farver, streg og tryk på washi-papir; `fig/` = figurer og tøj fra Blender lavet om til streg). `press()` trykker flade farver (C) og sort stregblok (K) med årer, ujævn farve og forskudte plader. Brug den, når lodtrækningen giver `haandvaerk`, og sangen kan bære et gammelt japansk eller nordisk træsnit.
