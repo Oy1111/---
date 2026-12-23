@@ -37,7 +37,7 @@ Bruges sammen med `lyric-video-cinematic` (ord-sync, regler om våben/stoffer/br
 ## VIGTIG RETTELSE fra brugeren (efter første Branco-version)
 - **Kopiér ikke referencens farver/neon 1:1.** Brugeren ville have referencens *realistiske 3D-look* (blødt lys, materialer, dybde, en avatar-figur), ikke en neon-kopi.
 - **Lav din HELT EGEN karakter**, ikke kunstnerens foto indsat. Kunstnerens foto må kun give små hints (fx rosa briller, guldkæde, dynevest).
-- **Mere avanceret, flere detaljer, ikke kedeligt.** Bevis kvalitet med detaljer, lys og materiale. (Det gjaldt Branco-videoen. 3D er ikke standard: kun når brugeren beder om det, 2026-12-23.)
+- **Mere avanceret, flere detaljer, ikke kedeligt.** Bevis kvalitet med detaljer, lys og materiale. (Det gjaldt Branco-videoen. 3D er ikke standard: kun når det trækkes tilfældigt, eller brugeren beder om det, 2026-12-23.)
 
 ## Ægte 3D i Remotion (projekt `branco-3d`)
 - `npm i @remotion/three three @react-three/fiber@9 @react-three/drei@10`; `Config.setChromiumOpenGlRenderer("angle")` og `chromiumOptions: { gl: "angle" }` i renderStill/selectComposition; render med `--gl=angle`. ~2–5 s/frame.

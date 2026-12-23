@@ -23,7 +23,7 @@ Reglerne og stil-listen ligger på arbejds-grenene, og en ny session starter oft
 
 1. `git ls-remote --heads origin`, find grenen med det nyeste commit (`gh api repos/<ejer>/<repo>/commits/<sha> --jq .commit.committer.date`), og læs dens `CLAUDE.md`, `stile/README.md` og dette skill.
 2. Er din gren en forfader til den, så `git merge --ff-only origin/<gren>`, før du bygger noget.
-3. Faste regler: **helt ny idé og nyt medie til hver edit, og ikke 3D, medmindre brugeren selv beder om det** (2026-12-23), sømløst loop på helt antal slag, vandmærke RAPFRADK, ingen SFX, præcis ord-sync, gem stilen bagefter.
+3. Faste regler: **træk stilen med `python3 stile/vaelg_stil.py`** (næsten altid ny, sjældent en gammel, 3D er kun én af mulighederne; 2026-12-23), sømløst loop på helt antal slag, vandmærke RAPFRADK (danske sange) / MUSICFRAMES (engelske sange), ingen SFX, præcis ord-sync, gem stilen bagefter.
 
 ## 1. Arbejdsgang (følg den hver gang)
 
@@ -32,7 +32,7 @@ Reglerne og stil-listen ligger på arbejds-grenene, og en ny session starter oft
    - Eller brug `template/timing/`. **Bedst: `ctc_align.py`** (forced alignment af den kendte tekst med omnilingual 1B CTC, på både vokal og mix). Whisper turbo (`fine.py`/`ver.py`) bruges kun til at afgøre usikre ord. Resultatet skrives i markup-filen `tekst.txt` → `gen.py` → `timing.js`. Se README'en og lyric-video-cinematic §8.
    - BPM: autokorrelation af onset-envelopen, ikke `librosa.beat.beat_track` (gav 125 i stedet for 94 BPM på drill).
    - Uden lyd: lav et beat med `template/beat6.py` som skabelon (kun numpy, 90 BPM, SFX på hver hændelse).
-2. **Vælg stil – en NY hver gang** (brugerens ønske 2026-12-19: "lav ny stil hver edit og gem alle styles"). Se `stile/README.md` for alle stile, der allerede er brugt, og vælg en, der ikke står der, medmindre brugeren beder om en bestemt stil ved navn. Når videoen er færdig: tilføj stilen i `stile/README.md` (navn, udseende, sang, mappe, opskrift) og et preview (`stile/preview/<navn>.jpg`, 8 frames side om side), og skriv en opskrift i `scene-opskrifter.md`.
+2. **Træk stilen: `python3 stile/vaelg_stil.py`** (brugeren 2026-12-23: tilfældigt, næsten altid ny, lav chance for en gammel). **En NY næsten hver gang** (brugerens ønske 2026-12-19: "lav ny stil hver edit og gem alle styles"). Se `stile/README.md` for alle stile, der allerede er brugt, og vælg en, der ikke står der, medmindre brugeren beder om en bestemt stil ved navn. Når videoen er færdig: tilføj stilen i `stile/README.md` (navn, udseende, sang, mappe, opskrift) og et preview (`stile/preview/<navn>.jpg`, 8 frames side om side), og skriv en opskrift i `scene-opskrifter.md`.
    **Skift også medie (brugerens rettelse 2026-12-21):** ikke ægte fotos hver gang. Vælg mellem fx helt tegnet/illustreret, glød/partikler, tekstil, tryk, spil, fotocollage, rapperens foto eller musikvideo-frames, og brug ikke samme medie to videoer i træk. Penge kan være én seddel i 3D, tegnet i stilens udtryk. Rapperen (foto/musikvideo) kun i nogle edits. Se sæt R i `references/reference-katalog.md`.
    **Tidligere:** Brug tabellen i §2: ud fra coveret, stemningen eller brugerens ønske. Én stil pr. video, eller én pr. del i en lang sang. Er der et cover, så byg verdenen i coverets farver og motiver (V5 og N07 starter med coveret).
 3. **Scene-plan: én bogstavelig scene pr. linje.**
@@ -100,7 +100,7 @@ Reglerne og stil-listen ligger på arbejds-grenene, og en ny session starter oft
 - **Ægte fotos skal klippes UD (brugerens krav 2026-12-21):** aldrig et rektangulært foto lagt oven på scenen. Fjern baggrunden (`spor-6/tools/udklip.py`, rembg/ISNet), giv udklippet sakse-kant og skygge, og animér det i stilen. Brug rapperens foto/musikvideo-frames, når brugeren sender dem (YouTube er blokeret her). Se `billeder-og-brands.md` §1b.
 - **Penge / kroner / "lapper"**: brug BRUGERENS EGNE billeder af danske sedler og mønter i `assets/penge/` (sendt 2026-12-21, se `assets/penge/README.md`): udklippede 1000/500/200/100/50-sedler og 9 mønter, der regner, stables, tælles og triller. Altid i bevægelse/perspektiv, aldrig en flad printbar 1:1-kopi.
   - Lav aldrig en 1:1 printbar kopi af en rigtig seddel: altid stiliseret, skæv eller i perspektiv.
-- **København / by / et sted**: vis stedet i **stilens eget medie** (tegnet, klippet, trykt, syet, projiceret …) med dybde og liv, og lad det gøre det, linjen siger. Ikke et foto sat ind som baggrund. **Ikke 3D-by som standard** (brugeren 2026-12-23); `city()` bruges kun, når brugeren beder om 3D.
+- **København / by / et sted**: vis stedet i **stilens eget medie** (tegnet, klippet, trykt, syet, projiceret …) med dybde og liv, og lad det gøre det, linjen siger. Ikke et foto sat ind som baggrund. `city()` (3D-by) bruges kun, når stilen er trukket som 3D, eller brugeren beder om det (2026-12-23).
   - Brug `city()` i `lyrik-showcase.html`: en kanal i Nyhavn-stil, der folder sig op som en pop-up-bog, med gavle, tage, skorstene, både, lygter og spejling. Kameraet flyver ind.
   - Til noir: skylinen `kbh()`.
   - Fotos bruges KUN som "billede i billedet" (projektor, ramme, avis).
@@ -139,9 +139,9 @@ Objekter **bouncer på beatet** (`FIN.bounce`: squash/stretch 2–4 %). Alt, der
 - [ ] Mindst ét ord er delt sort/hvidt over en lyskant (hvis scenen har lys og mørke).
 - [ ] Hver landing har shake. Hvert beat har en lille bounce. (SFX kun hvis brugeren beder om det.)
 - [ ] Ingen watermark, @-handle eller TikTok-logo fra referencerne, og ingen kopierede figurer. Egne motiver i stilens grammatik.
-- [ ] Brugerens EGET vandmærke **RAPFRADK** på hele videoen (brugerens krav 2026-12-18): lille og gennemsigtigt midt i billedet, tegnet til sidst i `renderAt` efter tekst og outro: `X.save();X.globalAlpha=.24;txt('RAPFRADK',540,978,40,'#ffffff',{ls:12});X.restore();` Ét og samme sted hele vejen, så loopet ikke hopper. På lyse baggrunde (papir, kort) forsvinder hvid tekst: tilføj en tynd mørk kant før fyldet (`strokeText` med `rgba(28,20,12,.95)`, lineWidth 3,5, alpha .3), og tjek et udsnit i fuld opløsning (Postkort, 2026-12-21).
+- [ ] Brugerens EGET vandmærke, **RAPFRADK på danske sange og MUSICFRAMES på engelske** (2026-12-23), på hele videoen (brugerens krav 2026-12-18): lille og gennemsigtigt midt i billedet, tegnet til sidst i `renderAt` efter tekst og outro: `X.save();X.globalAlpha=.24;txt('RAPFRADK',540,978,40,'#ffffff',{ls:12});X.restore();` Ét og samme sted hele vejen, så loopet ikke hopper. På lyse baggrunde (papir, kort) forsvinder hvid tekst: tilføj en tynd mørk kant før fyldet (`strokeText` med `rgba(28,20,12,.95)`, lineWidth 3,5, alpha .3), og tjek et udsnit i fuld opløsning (Postkort, 2026-12-21).
 - [ ] Outro: titel i verdenen → ♥ LIKE "hvis den ramte" · ⊕ FØLG "for mere" · 💬 SKRIV "hvad du synes" + "og ønsk det næste nummer". Rækkerne kommer én ad gangen (~0,25 s mellemrum). Ikoner er tegnet med paths, ikke emoji.
-- [ ] Byer og steder er lavet i stilens eget medie med dybde og kamerabevægelse, ikke flade fotos. Ingen 3D, medmindre brugeren bad om det.
+- [ ] Byer og steder er lavet i stilens eget medie med dybde og kamerabevægelse, ikke flade fotos. 3D kun, når lodtrækningen gav 3D, eller brugeren bad om det.
 - [ ] Fotos og brands er krediteret (`assets/KREDITERING.md`).
 - [ ] **Loop (brugerens krav, altid):** sidste frame glider sømløst over i første frame. Ingen fade til sort, lyset/scenen er tændt fra frame 0, og kameraet er tilbage i startindstillingen. Lyden er et helt antal slag (helst delelig med 8), og slutningen crossfader ind i lyden lige før klippets start. Opskrift: `references/scene-opskrifter.md` §O (én tagning: §Q, gaden som en ring). Ønsker brugeren en bestemt længde, så vælg det nærmeste hele antal slag, der ikke skærer en linje over, og sig hvorfor.
 

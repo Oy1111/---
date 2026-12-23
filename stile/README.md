@@ -1,12 +1,12 @@
 # Stil-bibliotek
 
-Alle stile, der er lavet til lyrik-videoerne, med navn, mappe og opskrift. Hver video får en **helt ny idé** (brugerens ønske 2026-12-19 og 2026-12-23). **Ikke 3D hele tiden:** 3D kun, når brugeren selv beder om det. Vil du genbruge en stil, så skriv bare fx **"brug stilen Telefonen på den her sang"**.
+Alle stile, der er lavet til lyrik-videoerne, med navn, mappe og opskrift. Hver video får en **helt ny idé** (brugerens ønske 2026-12-19 og 2026-12-23). Stilen trækkes med **`python3 stile/vaelg_stil.py`**: ca. 92 % ny stil, ca. 8 % en gammel igen. 3D er én af mulighederne (ca. 10 %) og aldrig to gange i træk. Vil du genbruge en stil, så skriv bare fx **"brug stilen Telefonen på den her sang"**.
 
 Sådan genbruges en stil:
 1. Kopiér stilens mappe til en ny mappe (uden mp4-filen).
 2. Lav nye ordtider til den nye sang (`timing-tools/` → `timing.js`, se `.claude/skills/lyrik-videos-dk/template/timing/README.md`).
 3. Behold motoren (`index.html`, `fin.js`), rekvisitterne (`props.js` m.fl.) og stilens regler; skriv kun scenerne om, så de passer til den nye tekst (én bogstavelig scene pr. linje).
-4. Regler, der altid gælder: sømløst loop, vandmærke RAPFRADK i midten, kun sangens egen lyd, LIKE / FØLG / SKRIV-outro.
+4. Regler, der altid gælder: sømløst loop, vandmærke i midten (RAPFRADK på danske sange, MUSICFRAMES på engelske), kun sangens egen lyd, LIKE / FØLG / SKRIV-outro.
 
 ## Canvas-stile (december 2026)
 
@@ -54,7 +54,7 @@ Videoerne ligger ikke i repoet, men koden gør. De bygges med `npx remotion rend
 
 Flere grundstile (piktogram, papirklip, filt-collage, 404-nat, grøn ild, navy streg, VHS, graffiti, chat, månegade m.fl.) står i stil-kortet i `.claude/skills/lyrik-videos-dk/SKILL.md` §2.
 
-## Brugt på andre grene (må heller ikke gentages)
+## Brugt på andre grene (tælles med som gamle stile)
 
 Lavet i andre sessioner og fra brugerens anden konto. Samlet fra commits 2026-12-23.
 
@@ -79,7 +79,6 @@ Lavet i andre sessioner og fra brugerens anden konto. Samlet fra commits 2026-12
 | **3D-gården** | 3D | ZK, Sivas – Drama | `cool-allen-vh9yns` |
 | **Papirteatret** | papirklip | D1ma – Vågn op | se `stil-register.md` |
 
-## Seneste medier (nyeste først)
+## Seneste medier
 
-3D · 3D · ler (stop-motion) · fingertegning i dug · fotos gennem dug · slides · fotocollage · fotos på kort · kort og jetoner. **Næste video: ikke 3D og ikke ler.**
-
+Står i `historik.json`. Lodtrækningen bruger den til at undgå gentagelser.

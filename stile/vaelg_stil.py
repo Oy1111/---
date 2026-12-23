@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Trækker stilen til næste edit ved lodtrækning (brugerens regel 2026-12-23).
+
+  python3 stile/vaelg_stil.py                      træk en stil
+  python3 stile/vaelg_stil.py --gem "Sang" "Stilnavn" medie-id   skriv den færdige video i historikken
+  python3 stile/vaelg_stil.py --test 20000         mål chancerne
+
+Chancer: ca. 92 % helt ny stil, ca. 8 % en gammel stil igen.
+3D er ét af medierne og har ca. 10 % chance, men aldrig lige efter en anden 3D-video.
+"""
+import json,os,re,secrets,sys,datetime
+D=os.path.dirname(os.path.abspath(__file__));H=os.path.join(D,'historik.json')
+R=secrets.SystemRandom()
+GENBRUG=.08      # chance for en stil, der er brugt før
+TRE_D=.10        # chance for 3D, når der trækkes en ny stil
+PAUSE_FAM=2      # samme slags medie må ikke komme igen i de næste 2 videoer
+PAUSE_STIL=8     # en gammel stil skal have ligget stille i mindst 8 videoer
+# id: (familie, beskrivelse)
+MEDIER={
+ 'broderi':('tekstil','broderi på stof: sting for sting, trådender og knuder, stramt i en broderramme'),
+ 'strik':('tekstil','strikket mønster, hvor maskerne skifter farve og bliver til billeder'),
+ 'linoleum':('tryk','linoleumstryk: sort farve rulles på, papiret trækkes af, små skærespor'),
+ 'risograph':('tryk','risograph i 2-3 stærke farver med forskudte lag og korn'),
+ 'avis':('tryk','forsiden af en avis, hvor fotos og overskrifter lever'),
+ 'cyanotypi':('tryk','cyanotypi: blåt solprint, hvor motiverne fremkaldes i vand'),
+ 'frimaerker':('tryk','frimærker i et album, hvert ord får sit eget mærke og stempel'),
+ 'origami':('papir','ét ark papir, der foldes om og om igen til det næste motiv'),
+ 'popup':('papir','pop-up-bog, hvor hver side folder en scene ud'),
+ 'skyggeteater':('lys','skyggeteater med hænder og figurer bag et lagen'),
+ 'glasmosaik':('lys','kirkevindue i blyindfattet glas, lyset vandrer gennem ruderne'),
+ 'lysmaling':('lys','lysmaling i mørke: lang lukkertid og én lygte, der tegner'),
+ 'overhead':('lys','overheadprojektor: transparenter lægges oven på hinanden med hånden'),
+ 'sandlys':('materiale','sand på et lysbord, hvor fingre tegner og visker ud'),
+ 'blaek-vand':('materiale','blæk og farve, der falder i vand og danner billeder'),
+ 'madbord':('materiale','mad på et bord set oppefra: sukker, sauce og brødkrummer bliver til motiver'),
+ 'magneter':('materiale','køleskabsdøren: magnetbogstaver, sedler og magneter flytter sig'),
+ 'vandfarve':('tegnet','vandfarve på groft papir, farven løber ud og tørrer foran dig'),
+ 'kuglepen':('tegnet','kuglepenstegninger i et ternet kladdehæfte, der blader sig selv'),
+ 'arkitekt':('tegnet','arkitekttegning: plan, snit og mål i hvid streg på blåt'),
+ 'boernebog':('tegnet','gammel børnebog med varme illustrationer, men mørk tekst'),
+ 'ascii':('skaerm','terminal: alt er bygget af tegn og bogstaver'),
+ 'pixelkalender':('skaerm','LED-tavle og digitalskilte som på en station'),
+ 'karaoke':('skaerm','karaoke-bar med dårlig 90er-video og tekst, der farves'),
+ 'tv-zapping':('skaerm','gammelt tv, hvor hver linje er en ny kanal'),
+ 'kvittering':('ting','en kvittering, der printes hele vejen gennem sangen'),
+ 'kassette':('ting','kassettebånd og mixtape-cover, båndet bliver til streger og steder'),
+ 'tarot':('ting','tarotkort, der vendes ét for ét'),
+ 'arkivmappe':('ting','en sagsmappe med bilag, stempler og clips'),
+ 'noegleknippe':('ting','ting fra en lomme tømt ud på et bord, hver ting har en linje'),
+ 'typografi':('typo','kun bogstaver: ordene selv er bygninger, folk og vejr'),
+ 'skilte':('typo','vejskilte, butiksskilte og gadenavne danner sætningerne'),
+}
+TRE_D_STILE=('Gips & Guld','Neonlys-film','Neon-avatar','3D-gården','3d')   # navne der er 3D
+er3d=lambda n:'3d' in n.lower() or n in TRE_D_STILE
+RAMMER=['ét sted, der ændrer sig med døgnet','en rejse fra A til B','én ting, der bliver større og større','en samling, der bliver fyldt op','et rum, der bliver tømt','noget, der går i stykker og samles igen','en hånd, der laver det hele foran dig','et spor, vi følger']
+KAMERA=['fast oppefra','langsomt fremad i én tagning','sidelæns kørsel','ind gennem ét motiv til det næste','roterende om midten','håndholdt og tæt på','trækker sig ud hele videoen, så helheden først ses til sidst']
+TEKST=['ordene laves af selve materialet','ordene ligger der på forhånd og bliver afsløret','ordene falder på plads på slaget','ordene skubber til tingene i scenen','ordene bliver til det, de betyder','ordene slides, brænder eller vaskes væk']
+FARVER=['to farver og papir','én farve pr. del af sangen','sort-hvid med én farve','varme støvede farver','kolde farver med ét varmt lys','klare primærfarver','farverne fra coveret']
+def hist(): return json.load(open(H)) if os.path.exists(H) else []
+def stile():
+    n=re.findall(r'^\| \*\*(.+?)\*\*',open(os.path.join(D,'README.md')).read(),re.M);return list(dict.fromkeys(n))
+def traek(h):
+    gamle=[s for s in stile() if s not in {x['stil'] for x in h[-PAUSE_STIL:]}];ny_fam={x['familie'] for x in h[-PAUSE_FAM:]}
+    if '3d' in ny_fam: gamle=[g for g in gamle if not er3d(g)]   # aldrig 3D to gange i træk
+    if gamle and R.random()<GENBRUG:
+        g=R.choice(gamle);return dict(type='gammel stil igen',stil=g,familie='3d' if er3d(g) else 'gammel')
+    brugt={x.get('medie') for x in h}
+    if '3d' not in ny_fam and R.random()<TRE_D: m,(fam,txt)='3d',('3d','3D, men en helt anden verden og et andet materiale end de tidligere 3D-videoer')
+    else:
+        k=[i for i,(f,_) in MEDIER.items() if f not in ny_fam and i not in brugt] or list(MEDIER);m=R.choice(k);fam,txt=MEDIER[m]
+    return dict(type='ny stil',medie=m,familie=fam,beskrivelse=txt,ramme=R.choice(RAMMER),kamera=R.choice(KAMERA),tekst=R.choice(TEKST),farver=R.choice(FARVER))
+if __name__=='__main__':
+    a=sys.argv[1:];h=hist()
+    if a[:1]==['--gem']:
+        sang,stil,m=a[1:4];fam='3d' if m=='3d' else MEDIER[m][0] if m in MEDIER else m
+        h.append(dict(dato=str(datetime.date.today()),sang=sang,stil=stil,medie=m,familie=fam));json.dump(h,open(H,'w'),ensure_ascii=False,indent=1);print('gemt:',h[-1])
+    elif a[:1]==['--test']:
+        n=int(a[1]);g=t=ens=0;hh=list(h)
+        for _ in range(n):
+            x=traek(hh);g+=x['type']!='ny stil';t+=x.get('familie')=='3d';f=x.get('familie','gammel');ens+=bool(hh) and f==hh[-1]['familie'] and f!='gammel'
+            hh.append(dict(stil=x.get('stil','ny'),medie=None,familie=f))
+        print(f'{n} træk: gammel stil {100*g/n:.1f} %, 3D {100*t/n:.1f} %, samme slags medie to gange i træk {100*ens/n:.1f} %')
+    else:
+        for k,v in traek(h).items(): print(f'{k}: {v}')

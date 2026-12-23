@@ -113,7 +113,7 @@ Kamera i `s2`:
 
 ## G. Diskette → sol → 3D-København (V5/N07)
 
-**Byen er ikke et indsat foto** (brugeren afviste det). 3D-byen herunder hører kun til stilen V5/N07 og bruges kun, når brugeren beder om 3D (2026-12-23).
+**Byen er ikke et indsat foto** (brugeren afviste det). 3D-byen herunder hører kun til stilen V5/N07 og bruges kun, når stilen er trukket som 3D, eller brugeren beder om det (2026-12-23).
 
 `floppy()`: metal-skodde med gradient glider til side (,6–1,2 s), etiket "lyrik dk" på et grønt bånd, skrivebeskyttelse.
 
@@ -623,7 +623,7 @@ Kode: `icekiid-cypher-ler/` (`index.html` = motor: lag, ler-pas, tekstur, scene,
 
 ## AK. Neonlys-film: fotorealistisk 3D-kortfilm i duotone ("Ukendt Kunstner – Langt væk", ny stil, 2026-12-22)
 
-**Kun når brugeren selv beder om 3D eller nævner stilen.** Brugeren skrev bagefter: ikke 3D hele tiden, men helt nye idéer til hver edit (2026-12-23). Stilen lå også for tæt på "Neongaden" (Noah Carter – winwin, 2026-12-17).
+**Brug den ikke som standard.** Brugeren skrev bagefter: ikke 3D hele tiden. Stilen trækkes tilfældigt, og 3D er kun én af mulighederne (2026-12-23). Stilen lå også for tæt på "Neongaden" (Noah Carter – winwin, 2026-12-17).
 
 Kode: `langt-vaek/` (`figurer/` = MakeHuman → GLB, `3d/` = Blender-verdenen, `lyd/` = loop og ordtider, `flammer/` = ild-simulation). Medie: rigtig path-traced 3D (Blender som Python-modul, `pip install bpy`, CPU). Længde 54,5 s = 68 slag ved 74,86 BPM.
 
