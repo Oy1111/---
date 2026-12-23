@@ -849,6 +849,55 @@ Kode: `lige-nu/kode/`. Ægte fotos af blade og belægning, ting som udklip set l
 
 **Regler for stilen:** alt set lige oppefra. Solen kommer altid fra øverst til venstre, så alle skygger falder mod nederst til højre. Hvid vejmaling til teksten, og orange, der hører til løvblæseren, til de vigtigste ord. Løvblæseren ligger altid i nederste tredjedel. Skrift: Barlow Condensed og Saira Extra Condensed.
 
+## AQ. Den røde tråd: coveret bliver levende, og vinen løber gennem hele filmen ("Ukendt Kunstner – Jesu Blod", stil ud fra coveret, 2026-12-23)
+
+Kode: `jesu-blod/kode/`. Ren 2D i skia og numpy: dele klippet ud af coveret plus ca. 30 ting tegnet i samme streg. Ingen 3D og ingen AI-billeder.
+
+**Idéen i én sætning:** hele filmen er tegnet i coverets mørkeblå og hvide streg, og den eneste farve er vinen, som løber fra scene til scene og fylder alt det, sangen nævner.
+
+**Hvorfor den virker:** man kender coveret igen på første billede (værelset, manden bagfra, planten, lampen), og så begynder det at leve. Én farve med én betydning gør, at man altid ved, hvor man skal kigge. Hver linje har sin egen lille vittighed, som er tegnet på tingene og ikke skrevet i undertitlen.
+
+| Linje | Sted | Hændelse på ordet |
+|---|---|---|
+| Hvis harddisken brænder sammen | coverets værelse, så ind i den bærbare | "FEJL 3:16: Harddisken er fuld." med knapperne "Glem det" og "Skål!"; skærmen revner, og flammerne slår op |
+| dyp dit hoved i vigvand | døbefont med skiltet "IKKE DRIKKEVAND" | hovedet ryger i vandet på HOVED, og dampen står op |
+| Hvis rødvin er Kristi blod | ned i koppen, set lige oppefra | vinen breder sig på RØDVIN, og vinduets fire ruder spejler sig i den på KRISTI, så der står et kors |
+| er Guds søn min ligemand | politiets højdemåler | to glorier og et lighedstegn; de skåler |
+| Den er svær at sluge / hård pille | vinduet, så pilleglasset "SANDHEDEN 500 mg. Må ikke tages med rødvin" | munden åbner sig; pillen lander, så bordet revner |
+| Hvis du ikke kan få det ned | røntgen af halsen | "Fremmedlegeme: SANDHEDEN, sidder fast", og pillen hopper ét hak pr. ord |
+| så tag en tår til, jaer | samme mand, flasken kommer ind | vinen skyller pillen ned, og hele manden bliver fyldt på JAER |
+| Men pludselig sagde de noget, som jeg ikke forstod | inde i vinen, ring af hoveder | taleboblerne siger HOC EST CORPUS MEUM og bliver til HOKUS POKUS ??? (det er der, ordet kommer fra) |
+| Så jeg åbnede en flaske til | proptrækkeren er en præst | armene går op, mens spiralen går ned; proppen flyver i kameraet |
+| med Jesu blod | en række flasker fra MANDAG til FREDAG, så helt tæt på etiketten | "ÅRGANG 33 · Appellation Nazaret Contrôlée"; bogstaverne fyldes med vin |
+| Åh Gud | kirken med lys i tomme flasker | vinen løber ned over ruden, og coverets lampe bliver en glorie |
+| vende min sjæl på vrangen | foran tæppet | han bliver krænget ud som en trøje, og indeni sidder vaskemærket: "100 % sjæl. Tåler ikke rødvin" |
+| De si'r, scenen den er din / synger sange | scenen, publikum er flasker | skiltet DIN tænder; der kommer nodelinjer af vin ud af mikrofonen, og noderne er glas |
+| Håber, de kaster roser for mine fødder / på min kiste | scenen, fødderne (én sko, én sok), kisten | roserne regner; pladen på kisten siger "HAN PRØVEDE BARE" |
+| For jeg prøver bare la' vær' | tavlen "DAGE UDEN RØDVIN" | tæller op til 003 og klapper tilbage til 000, da hånden tager glasset |
+| la' vær' med at drikke mere | coverets plante får hans vin | planten bliver rød og siger "HIK! EN TIL?"; VAND på potten bliver rettet til VIN |
+| Jeg prøver bare la' vær', jaer | salmetavlen i kirken | LIKE, FØLG og SKRIV sættes op som salmenumre |
+| Og min hjerne er forskruet | kælderhvælvinger | proptrækkeren går ned i hjernen, folderne bliver til en skrue, og hele billedet vrides |
+| for min verden er på hovedet | coverets værelse igen | rummet og ordet HOVEDET vender sig, og alt løst falder mod loftet; drejningen rundt er loopet |
+
+**22 overgange, hver kun én gang, alle lavet af noget fra scenen:** ind i skærmen, flammer, dyk i vandet, dråbe, revne ned gennem billedet, ind i munden, pilleglas der ruller forbi, røgpuf, proppen, ind i etiketten, papir der rives, glorie der bliver til hul, tæppe, flasker der rejser sig, nodelinjer, fald, rose, kistepladen, pisk, blade, salmekort og vridning.
+
+**Motoren (genbrug den, når coveret er en tegning):**
+- **Farvekode først, farver til sidst.** Alt tegnes med rent rødt (streg), grønt (vin) og sort (grund). `blaek()` gør det til coverets farver, flytter kanterne en anelse, så de ligner tryk, og lægger papirkorn på. Udklip fra coveret og nye tegninger smelter helt sammen, og negativ er gratis.
+- `dele.py`: coveret i 3000 px fra iTunes skæres i dele med omrids i hånden. Rummet males rent bagved, så manden kan gå, dreje hovedet og drikke.
+- `penst()` er et strøg, der spidser til i enderne. `flade()` er mørk flade med hvid kant. Med de to og `K()` (blød kurve med valgfrie skarpe hjørner) kan næsten alt tegnes på 5–10 linjer.
+- `ord_(…, 'vin', vin=0-1)` fylder bogstaverne med vin med en bølget overflade. `SIDER` er teksten: rækker, størrelser og hvilke ord der fyldes.
+- Skriften skifter selv mellem hvid og mørkeblå: `AUTO` måler lysstyrken bag tekstfeltet.
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Mål, hvor længe hvert ord står farvet, før siden skifter.** "NED" blev aldrig farvet, fordi næste linje begynder 0,14 s senere. Læg de to linjer på samme side.
+- En åben mund på et hoved uden ansigt ligner et næb, hvis den er en kile. Brug et hak i silhuetten mod lys bund, og en rund mund med tænder mod mørk bund.
+- Hjernen skal have korte, krumme folder i to halvdele. Én lang slynge lignede et overskæg.
+- Ringen over Å går op i linjen ovenover: læg 0,19 × højden til, når en versallinje med Å ikke er den øverste.
+- LIKE/FØLG/SKRIV skal ligge over y ≈ 1590, ellers dækker TikToks egen tekst det nederste.
+- Når to scener er samme mand, skal kamera, pille og ting have samme værdi på begge sider af klippet.
+
+**Regler for stilen:** mørkeblå (3, 20, 43), hvid (252, 251, 246) og vin (203, 18, 45), aldrig andre farver. Kun det, der er vin eller hjerte, er rødt. Skrift: Londrina Solid. Personen på coverets seng er nøgen og er aldrig med; sengen er tom.
+
 ## AM. Træsnit-motor (klar, endnu ikke brugt i en video)
 
 Kode: `template/traesnit/` (`ts.py` = farver, streg og tryk på washi-papir; `fig/` = figurer og tøj fra Blender lavet om til streg). `press()` trykker flade farver (C) og sort stregblok (K) med årer, ujævn farve og forskudte plader. Brug den, når lodtrækningen giver `haandvaerk`, og sangen kan bære et gammelt japansk eller nordisk træsnit.

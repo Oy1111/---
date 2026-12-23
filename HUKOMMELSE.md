@@ -29,6 +29,11 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Det virker (genbrug)
 
+- **Er linket et cover, så skær coveret i levende dele.** iTunes giver det i 3000 px (`https://itunes.apple.com/search?term=…&country=dk&entity=song`, og skift `100x100bb` i `artworkUrl100` ud med `3000x3000bb`). Klip personen, armen og planten ud, mal rummet rent bagved, og tegn resten i samme streg. Så kender man coveret igen på første billede, og alt nyt hører til (Den røde tråd, §AQ, `jesu-blod/kode/`).
+- **Tegn i farvekode, og giv farver til sidst.** Rød kanal = streg, grøn = accentfarve, sort = grund. Ét filter til sidst laver coverets farver, trykkant og papirkorn. Udklip og nye tegninger smelter sammen, og en scene kan vendes til negativ med ét tal.
+- **Én farve med én betydning** (kun vin er rød) gør 25 forskellige scener til én film. Lad farven løbe fra scene til scene, også op i bogstaverne.
+- **Læg vittigheden på tingene, ikke i undertitlen:** fejlbesked på skærmen, skilt på døbefonten, vaskemærke i sjælen, tavlen "Dage uden rødvin". Man kan se videoen igen og finde nyt.
+- **Vælg udsnittets start, så slaget falder på et helt antal billeder** (120 BPM = hvert 15. billede). Så rammer alle landinger præcist, og loopet passer på sekundet.
 - **Lad titlens ord være selve handlingen.** *Blæst* er også vind: en løvblæser blæser ordene fri af efterårsblade, præcis når de synges (Løvblæseren, §AP, `lige-nu/kode/`). Så er teksten hændelsen og ikke noget, der er lagt ovenpå, og den samme bevægelse kan bære 20 forskellige steder.
 - **Små ting i tusindvis uden 3D:** blad-motoren (`lige-nu/kode/motor.py`) flytter 1.000–2.700 fotograferede blade med vind, skygge og sløring. Skift bladene ud med popcorn, sne, sedler eller konfetti. `Samling` får dem til at flyve sammen til ord og figurer.
 - **Jord og blade som ægte fotos, begge CC0:** belægninger fra Poly Haven (`jord()`) og bladark fra ambientCG (`ambientcg.com/get?file=LeafSet030_2K-JPG.zip`). Set lige oppefra ligner det et foto med det samme.
@@ -132,6 +137,11 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Fælder (er sket – undgå)
 
+- **Ord, der aldrig når at blive farvet.** Når næste linje begynder under 0,3 s efter det sidste ord, skifter siden for tidligt ("NED" i Jesu Blod). Mål det for alle ord før render (sidens slut minus ordets start), og læg de to linjer på samme side.
+- **TikToks egen tekst dækker bunden.** LIKE/FØLG/SKRIV og alt vigtigt skal ligge over y ≈ 1590 (af 1920), og helst til venstre for x ≈ 940 mellem y 850 og 1550, hvor knapperne sidder.
+- **Mund på et hoved uden ansigt:** en kile ligner et næb. Lav et hak i silhuetten mod lys bund, og en rund mund med tænder mod mørk bund.
+- **Et cover kan vise en nøgen person.** Så vises coveret aldrig råt: klip det rent, og kontrollér delene på et ark, før de lægges i repoet.
+- **To scener med samme figur:** kamera, stilling og løse ting skal have samme værdi på begge sider af klippet, ellers hopper det.
 - **Løse ting, der hænger over ordet** (blade, popcorn, konfetti), gør teksten ulæselig, selv om den kommer på tiden. De skal ud af billedet på ca. 0,2 s: brug kraftig vind opad (3.500–4.200 px/s²), og se 3–4 billeder lige efter HVERT ord, ikke kun ét billede pr. scene.
 - **Ting i luften foran nøgleordet** (paraply, avis) må først komme, når ordet er sunget.
 - **Ringen over Å og prikker bliver skåret af**, når tekstfladen kun er lige så høj som bogstaverne. Regn med 1,7 × højden.
@@ -273,6 +283,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Lavede videoer på denne gren
 
+- 2026-12-23: Ukendt Kunstner - Jesu Blod · Den røde tråd (stilen er bygget ud fra coveret, som brugeren bad om; 2D-streg i mørkeblå, hvid og vin, 25 scener, 22 overgange, 56,00 s = 28 takter ved 120 BPM, looper: vers 1 fra "Hvis harddisken" til "på hovedet"). 56 og ikke 55 s, fordi 27½ takt giver et skævt loop. Projekt: `jesu-blod/`.
 - 2026-12-23: Ukendt Kunstner - Lige nu · Løvblæseren (efterårsblade på ægte belægning set lige oppefra, ordene blæses fri; 2D med fotos og udklip, 20 scener, 55,17 s = 20 takter ved 87 BPM, looper: omkvædets fire første takter + vers 1 uden de fire første linjer). Projekt: `lige-nu/`.
 - 2026-12-23: Sondergaard - Chat Freestyle · Andedammen (lysmaling over en å om natten, chatten er badeænder; ægte 360°-foto + udklip, 35 scener, 54,63 s = 33 takter ved 145 BPM, looper: omkvæd 1 + verset + omkvæd 2, uden den talte intro og sidste gentagelse). Lodtrækningen gav først en gammel stil ("Skærmtid"); den blev trukket om, fordi brugeren samme dag to gange bad om en ny stil hver gang. Projekt: `chat-freestyle/`.
 - 2026-12-23: Benny Jamz - Kold Sport · Alt er kort (samlekort på sort is, tegnet i skia + covers som udklip, ingen 3D, 24 scener, 55,23 s = 26 takter ved 113 BPM, looper). Projekt: `kold-sport/`.
