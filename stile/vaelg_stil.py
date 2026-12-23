@@ -7,7 +7,8 @@
 
 IDÉEN kommer altid fra sangen selv (titel, hovedord, dobbeltbetydning). Lodtrækningen bestemmer kun, hvad
 billederne laves af: rapperens musikvideo/fotos, ægte ting, et ægte sted, håndværk/tegnet, en skærm eller 3D.
-Ca. 92 % helt nyt, ca. 8 % en gammel stil igen. Samme kilde kommer aldrig to gange i træk, heller ikke 3D.
+Ca. 92 % helt nyt, ca. 8 % en gammel stil igen. Samme kilde kommer aldrig to gange i træk. 3D kommer kun ca. hver 20. gang
+og aldrig, hvis en af de sidste 8 videoer var 3D.
 """
 import json,os,re,secrets,sys,datetime
 D=os.path.dirname(os.path.abspath(__file__));H=os.path.join(D,'historik.json')
@@ -16,15 +17,16 @@ GENBRUG=.08      # chance for en stil, der er brugt før
 # hvad billederne laves af: (vægt, beskrivelse). Vægtene følger brugerens 13 referencer fra 2026-12-23
 KILDER={
  'rapper':(28,'rapperens egen musikvideo eller fotos: klippet ud, i en ramme, på dias, bag glas, i en avis. Find dem på YouTube-thumbnail, Deezer eller et cover, eller brug det, brugeren sender. Ansigt og krop ændres ikke. Findes der intet, så træk om'),
- 'ting':(26,'fotorealistiske ting: ÉN ægte ting fra titlen eller teksten er hele scenen (telefon, vaskemaskine, benzinstander, nøgler, kvittering)'),
- 'sted':(12,'et ægte sted, som alle danskere kender, fotorealistisk og med lys, der skifter (opgang, kiosk, S-tog, vaskekælder, venteværelse)'),
+ 'ting':(26,'ægte ting set som fotos: ÉN ting fra titlen eller teksten er hele scenen (telefon, benzinstander, nøgler, kort, kvittering). Byg dem af fotos, tryk eller tegning oppefra eller forfra, ikke som et 3D-rum'),
+ 'sted':(12,'et ægte sted, som alle danskere kender, med lys, der skifter (opgang, kiosk, S-tog, venteværelse). Brug frie fotos, collage eller tegning, ikke et 3D-rum'),
  'haandvaerk':(20,'håndlavet eller trykt: tegning, tryk, stof, papir, materiale'),
  'skaerm':(8,'en skærm eller et stykke papir fra hverdagen: app, hjemmeside, spil, tv, dokument'),
- '3d':(6,'3D, men en helt anden verden og et andet materiale end de tidligere 3D-videoer'),
+ '3d':(8,'3D, men en helt anden verden og et andet materiale end de tidligere 3D-videoer'),
 }
 SKAERM={'skaerm'}                       # medie-familier, der hører til kilden 'skaerm'
 PAUSE_FAM=2      # samme slags medie må ikke komme igen i de næste 2 videoer
 PAUSE_STIL=8     # en gammel stil skal have ligget stille i mindst 8 videoer
+PAUSE_3D=8       # brugeren 2026-12-23 (to gange): 3D kun få gange. Mindst 8 videoer imellem
 # id: (familie, beskrivelse)
 MEDIER={
  'broderi':('tekstil','broderi på stof: sting for sting, trådender og knuder, stramt i en broderramme'),
@@ -71,9 +73,9 @@ def hist(): return json.load(open(H)) if os.path.exists(H) else []
 def stile():
     n=re.findall(r'^\| \*\*(.+?)\*\*',open(os.path.join(D,'README.md')).read(),re.M);return list(dict.fromkeys(n))
 def traek(h):
-    sidst=h[-1].get('kilde') if h else None;tred=bool(h) and h[-1]['familie']=='3d'
+    sidst=h[-1].get('kilde') if h else None;tred=any(q['familie']=='3d' for q in h[-PAUSE_3D:])
     gamle=[s for s in stile() if s not in {x['stil'] for x in h[-PAUSE_STIL:]}]
-    if tred: gamle=[g for g in gamle if not er3d(g)]             # aldrig 3D to gange i træk
+    if tred: gamle=[g for g in gamle if not er3d(g)]             # 3D kun efter en lang pause
     if gamle and R.random()<GENBRUG:
         g=R.choice(gamle);return dict(type='gammel stil igen',stil=g,familie='3d' if er3d(g) else 'gammel',kilde='3d' if er3d(g) else 'gammel')
     ks=[k for k in KILDER if k!=sidst and not (k=='3d' and tred)];kilde=R.choices(ks,[KILDER[k][0] for k in ks])[0];x=dict(type='ny idé',kilde=kilde,billeder=KILDER[kilde][1])

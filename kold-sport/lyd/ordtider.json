@@ -1,0 +1,543 @@
+{
+"linjer": [
+{
+"txt": "Nej de ka' ikk' stop' os som en stopklods",
+"ord": [
+"Nej",
+"de",
+"ka'",
+"ikk'",
+"stop'",
+"os",
+"som",
+"en",
+"stopklods"
+],
+"t": [
+0.13,
+0.2601,
+0.3701,
+0.5001,
+0.6701,
+0.9602,
+1.2003,
+1.3403,
+1.4603
+]
+},
+{
+"txt": "De' ikk' som os nej de ku' aldrig bli' det",
+"ord": [
+"De'",
+"ikk'",
+"som",
+"os",
+"nej",
+"de",
+"ku'",
+"aldrig",
+"bli'",
+"det"
+],
+"t": [
+1.9704,
+2.0605,
+2.2005,
+2.5606,
+2.8206,
+3.0607,
+3.1907,
+3.3607,
+3.5908,
+3.7508
+]
+},
+{
+"txt": "For vi' op som helikopter",
+"ord": [
+"For",
+"vi'",
+"op",
+"som",
+"helikopter"
+],
+"t": [
+4.641,
+4.791,
+5.0211,
+5.2011,
+5.4312
+]
+},
+{
+"txt": "Derfor folk tomsnak om musikken",
+"ord": [
+"Derfor",
+"folk",
+"tomsnak",
+"om",
+"musikken"
+],
+"t": [
+6.2614,
+6.7915,
+7.0415,
+7.6317,
+7.7017
+]
+},
+{
+"txt": "Og man har kontrol sidder comfort",
+"ord": [
+"Og",
+"man",
+"har",
+"kontrol",
+"sidder",
+"comfort"
+],
+"t": [
+8.7819,
+8.9019,
+9.022,
+9.182,
+9.6621,
+9.9822
+]
+},
+{
+"txt": "Ja jeg ka' godt se at de ikk' ka' li' det",
+"ord": [
+"Ja",
+"jeg",
+"ka'",
+"godt",
+"se",
+"at",
+"de",
+"ikk'",
+"ka'",
+"li'",
+"det"
+],
+"t": [
+10.4823,
+10.6023,
+10.7824,
+11.0424,
+11.3025,
+11.5825,
+11.7426,
+11.8426,
+11.9626,
+12.1227,
+12.3427
+]
+},
+{
+"txt": "Og det' en holdsport det' en kold sport",
+"ord": [
+"Og",
+"det'",
+"en",
+"holdsport",
+"det'",
+"en",
+"kold",
+"sport"
+],
+"t": [
+13.0028,
+13.1229,
+13.3129,
+13.4329,
+13.9331,
+14.1131,
+14.2131,
+14.4132
+]
+},
+{
+"txt": "Ja vi' topform og vi' i vores egen liga",
+"ord": [
+"Ja",
+"vi'",
+"topform",
+"og",
+"vi'",
+"i",
+"vores",
+"egen",
+"liga"
+],
+"t": [
+14.7532,
+14.8733,
+15.0533,
+15.5734,
+15.6934,
+15.7935,
+15.8735,
+16.0935,
+16.3536
+]
+},
+{
+"txt": "De kan ikk' stop' os nu ka' ikk' stop' ka' ikk stop' ka' ikk' stop'",
+"ord": [
+"De",
+"kan",
+"ikk'",
+"stop'",
+"os",
+"nu",
+"ka'",
+"ikk'",
+"stop'",
+"ka'",
+"ikk",
+"stop'",
+"ka'",
+"ikk'",
+"stop'"
+],
+"t": [
+16.8637,
+17.1037,
+17.4238,
+17.6739,
+17.9739,
+18.254,
+19.4743,
+19.6143,
+19.8944,
+20.0244,
+20.1544,
+20.4245,
+20.5545,
+20.6845,
+20.9546
+]
+},
+{
+"txt": "Selvom at de ønsk' de ku' yeah ah ah ah ah",
+"ord": [
+"Selvom",
+"at",
+"de",
+"ønsk'",
+"de",
+"ku'",
+"yeah",
+"ah",
+"ah",
+"ah",
+"ah"
+],
+"t": [
+20.8746,
+21.3847,
+21.6347,
+21.8948,
+22.1849,
+22.4349,
+23.3751,
+23.6152,
+23.8752,
+24.1453,
+24.4053
+]
+},
+{
+"txt": "De kan ikk' stop' os nu ka' ikk' stop' ka' ikk stop' ka' ikk' stop'",
+"ord": [
+"De",
+"kan",
+"ikk'",
+"stop'",
+"os",
+"nu",
+"ka'",
+"ikk'",
+"stop'",
+"ka'",
+"ikk",
+"stop'",
+"ka'",
+"ikk'",
+"stop'"
+],
+"t": [
+25.3611,
+25.6012,
+25.9213,
+26.1713,
+26.4714,
+26.7514,
+27.9717,
+28.1117,
+28.3918,
+28.5218,
+28.6518,
+28.9219,
+29.0519,
+29.182,
+29.452
+]
+},
+{
+"txt": "Selvom at de ønsk' de ku' yeah ah ah ah ah",
+"ord": [
+"Selvom",
+"at",
+"de",
+"ønsk'",
+"de",
+"ku'",
+"yeah",
+"ah",
+"ah",
+"ah",
+"ah"
+],
+"t": [
+29.372,
+29.8821,
+30.1322,
+30.3922,
+30.6823,
+30.9323,
+31.8726,
+32.1126,
+32.3727,
+32.6427,
+32.9028
+]
+},
+{
+"txt": "Yeah det' rart at sid' forrest",
+"ord": [
+"Yeah",
+"det'",
+"rart",
+"at",
+"sid'",
+"forrest"
+],
+"t": [
+33.3173,
+34.1675,
+34.3875,
+34.6076,
+34.7076,
+34.9377
+]
+},
+{
+"txt": "Helt ramt inde i first class",
+"ord": [
+"Helt",
+"ramt",
+"inde",
+"i",
+"first",
+"class"
+],
+"t": [
+36.0179,
+36.2979,
+36.558,
+36.698,
+36.7981,
+37.0381
+]
+},
+{
+"txt": "De' ikk' varm' nej de fryser",
+"ord": [
+"De'",
+"ikk'",
+"varm'",
+"nej",
+"de",
+"fryser"
+],
+"t": [
+38.1183,
+38.2584,
+38.3984,
+38.6385,
+38.7985,
+38.9385
+]
+},
+{
+"txt": "Hvorfor så køb' shorts",
+"ord": [
+"Hvorfor",
+"så",
+"køb'",
+"shorts"
+],
+"t": [
+40.5489,
+40.909,
+41.069,
+41.309
+]
+},
+{
+"txt": "Fuck hva' de ønsk' for os",
+"ord": [
+"Fuck",
+"hva'",
+"de",
+"ønsk'",
+"for",
+"os"
+],
+"t": [
+42.6293,
+42.8694,
+43.0294,
+43.1895,
+43.4295,
+43.6095
+]
+},
+{
+"txt": "De ka' hop' ligesom frøsport",
+"ord": [
+"De",
+"ka'",
+"hop'",
+"ligesom",
+"frøsport"
+],
+"t": [
+43.9896,
+44.0897,
+44.2697,
+44.5097,
+44.7698
+]
+},
+{
+"txt": "Fler' skejs ja vi ønsk' os",
+"ord": [
+"Fler'",
+"skejs",
+"ja",
+"vi",
+"ønsk'",
+"os"
+],
+"t": [
+45.59,
+45.79,
+46.0901,
+46.2501,
+46.4702,
+46.7502
+]
+},
+{
+"txt": "Mig ka' de ikk' tackle det' rødt kort",
+"ord": [
+"Mig",
+"ka'",
+"de",
+"ikk'",
+"tackle",
+"det'",
+"rødt",
+"kort"
+],
+"t": [
+46.9103,
+47.1103,
+47.2704,
+47.4704,
+47.5904,
+47.7905,
+47.9905,
+48.2106
+]
+},
+{
+"txt": "Panser' de kom ind i grøn Ford",
+"ord": [
+"Panser'",
+"de",
+"kom",
+"ind",
+"i",
+"grøn",
+"Ford"
+],
+"t": [
+49.0307,
+49.4508,
+49.6109,
+49.8709,
+50.011,
+50.111,
+50.351
+]
+},
+{
+"txt": "Se min bror køre fra jer",
+"ord": [
+"Se",
+"min",
+"bror",
+"køre",
+"fra",
+"jer"
+],
+"t": [
+50.5911,
+50.7511,
+50.8711,
+51.1312,
+51.3512,
+51.4913
+]
+},
+{
+"txt": "Grænser vi drøn' over",
+"ord": [
+"Grænser",
+"vi",
+"drøn'",
+"over"
+],
+"t": [
+52.2214,
+52.6015,
+52.7616,
+53.0616
+]
+},
+{
+"txt": "Fra Hamborg til Hannover",
+"ord": [
+"Fra",
+"Hamborg",
+"til",
+"Hannover"
+],
+"t": [
+53.6618,
+53.8418,
+54.2119,
+54.3519
+]
+}
+],
+"T": 2.1243589743589744,
+"S0": 8.25,
+"K": 1.000219017094017,
+"N": 1657,
+"takt0": 0.2456
+}

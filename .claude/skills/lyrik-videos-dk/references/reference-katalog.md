@@ -54,3 +54,45 @@ Brugerens pointe: hver edit har sin EGEN idé og sit eget medie. Nogle bruger æ
 Fællestræk: én stærk verden pr. sang, kondenseret fed tekst (eller en stil-egen skrift: håndskrift, løsesum), ord-slam på beatet, CTA LIKE/FØLG/SKRIV i stilens eget udtryk.
 
 **Målt 2026-12-23:** note-label de første 3-4 s (evt. med kunstner og titel i lille skrift under), tekst i smal fed grotesk, creme på mørkt eller sort på lyst, hele linjen kommer ord for ord med det næste ord svagt synligt, én accentfarve til nøgleordet, langsomt kamera i samme rum og hårde skift på slaget. Outro: LIKE "hvis den ramte", FØLG "for mere", SKRIV "hvad du synes" og "ønsk det næste nummer", altid som ting i samme verden.
+
+## Sæt S: 16 referencer (sendt 2026-12-23 kl. 09:29 UTC)
+
+Brugerens ord: "Du skulle ikke lave 3D hele tiden, du skal lave en ny og god og kreativ idé for hver gang". Fem er gengangere fra sæt R (R5, R8, R10, R12, R13). De nye:
+
+| # | Sang (fra videoen) | Idéen i én sætning | Billederne er lavet af | Små "rigtige" tekster og vittigheder |
+|---|---|---|---|---|
+| S1 | BigX (nat) | En kæde af ting, hvor hver ting åbner til den næste | illustreret, kornet nat | Louis Vuitton → Eiffeltårnet → roulette → dør med tre silhuetter → håndjern → "11 ÅR" → polaroid → vifte af 1000-kr. "PARA" |
+| S2 | MAS – U-Vending | Rapperen står stille i midten, og verden vender omkring ham | ét halvtone-udklip af rapperen på sort + hvide streger | seddeltæller, bonprinter "BESTILLING #16", dækspor der laver en U-vending |
+| S3 | Baby (seng) | En seng set oppefra deles i to og driver fra hinanden | navy streg | – |
+| S4 | BigX (højhus) | Et højhus om natten, hvor vinduerne fortæller | illustration | tællestreger, "Ingen signal", BINDEGAL skåret i skiver |
+| S5 | Certi – MHMM | Skilte og piktogrammer | creme, sort og ét rødt | – |
+| S6 | D1MA – Never Sober | Samme figur, byen bag ham skifter | tegnet avatar + neonby | – |
+| S7 | 5ifty5ive – Paris | Alt sker på et cafébord | fotoagtige ting set oppefra | regningen er teksten, kranie af Smarties, Benzema 9 |
+| S8 | Ukendt Kunstner – Hele Dagen | En dags ting på række | navy streg + udklip | diskette, Cillit Bang, lagkage af sedler, kort Lolland → Skagen |
+| S9 | BigX – 60's | 1960'erne som papirklip | gamle fotos og papir | Lincoln, barberblad, stempel "1957" |
+| S10 | (rødt hjerte) | Alt er mørkt papir undtagen ét hjerte | mørkt papirklip | – |
+| S11 | Ukendt Kunstner – Mand over bord | Kameraet går under bordet og ned i havet | navy streg | – |
+
+## Sæt T: 14 referencer (sendt 2026-12-23 kl. 09:43 UTC)
+
+Brugerens ord: "Kun nogen få gange at 3D skal være der … så der 3D kun nogen gange, men ikke mange gange." Gengangere: R1 (For Livet), R2 (Gadepenge), R3 (Frk. Escobar), R4, R5, R6 (2 Stepper Company), R7 (Top Boy), R9 (Gilli – Knokler Hårdt), R10 (Jer). De nye:
+
+| # | Sang (fra videoen) | Idéen i én sætning | Billederne er lavet af | Små "rigtige" tekster og vittigheder |
+|---|---|---|---|---|
+| T1 | Branco – Cypher #3.5 | Et rødt hjerte med nøglehul er døren til alt | graphic novel, ét rødt | S-tog, "42 lapper" |
+| T2 | Danjoo x Lil Hawaii | En spraydåse maler hele teksten på en betonvæg | foto af væg + spray | – |
+| T3 | Ukendt Kunstner – Feelings | En gade i blæk under en kæmpe fuldmåne | sort-hvid blæk | – |
+| T4 | Madeline Jade – Alright | Sommer klippet i papir og filt | papir og filt | hvid Mercedes |
+| T5 | (natkørsel) | Vi kører bag en sort bil hele vejen, og teksten står på vejen | navy streg | – |
+| T6 | Dahaa – Klik | Skilte og piktogrammer | creme, sort og ét rødt | – |
+
+## Det, de 43 referencer har til fælles (brug det som tjekliste for hver ny idé)
+
+1. **Kun ganske få er 3D.** Resten er foto-udklip, tryk, streg, papir, blæk, spray, skærme eller ægte ting fotograferet oppefra.
+2. **Idéen kan siges i én sætning**, og den kommer fra titlen eller hovedordet.
+3. **Ét fast element går igennem hele videoen**: en ting, et sted, et materiale eller et udklip af rapperen.
+4. **Hver linje får sit eget konkrete billede**, tit en lille vittighed, og næsten altid en ting med en lille "rigtig" tekst på (regning, bon, mærkat, skilt, display, kort).
+5. **Fladt eller fotografisk med korn og lys**, sort/hvid eller creme og én accentfarve.
+6. **Teksten står i de øverste 8–30 %**: lille linje og ét kæmpe nøgleord.
+7. **Skift er match-cuts eller fysiske hændelser** (noget lander, rives, vendes, foldes), ikke bløde overblændinger.
+8. **Slutkortet er en ting i samme verden:** LIKE "hvis den ramte" · FØLG "for mere" · SKRIV "hvad du synes" + "og ønsk det næste nummer".

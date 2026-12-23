@@ -4,13 +4,14 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
+- **2026-12-23, kl. 10.29 og 10.43 dansk tid (nyeste, sagt to gange med 30 referencevideoer):** "Du skulle ikke lave 3D hele tiden, du skal lave en ny og god og kreativ idé for hver gang" og "Kun nogen få gange at 3D skal være der". To videoer i træk (Neonlys-film og Vaskekælderen) blev opfattet som 3D, selv om den ene var "ægte ting". Derfor: 3D ca. hver 20. video og mindst 8 imellem, og "ting" og "sted" bygges af fotos, tryk, udklip eller tegning. Tjeklisten over det, referencerne har til fælles, står sidst i `reference-katalog.md`.
 - **2026-12-23 (vigtigst, sagt tredje gang med de samme referencer):** "Lav en ny idé for hver edit … nogle gange bruger den musikvideoer fra rapperen eller billeder eller realistiske billeder af ting og så helt nye idéer." Det er IDÉEN, der skal være ny, ikke kun tegnestilen. Referencernes opskrift:
   1. Én fysisk ting eller ét sted fra titlen bærer hele videoen (persienner, projektor, benzinstander, dugget spejl, lysbord, to telefoner på et bord, en mur).
   2. Rapperens foto eller musikvideo er med i ca. 8 af 13, realistiske ting i ca. 5 af 13, og tegnet i ca. 4 af 13. Aldrig det samme to gange i træk.
   3. Lille linje og ét kæmpe nøgleord i smal, fed skrift i øverste tredjedel. Sort eller creme og ÉN accentfarve. Ordene kommer ét ad gangen, og det kommende ord står svagt.
   4. Teksten bliver også skrevet på tingene i scenen (display, mærkat, dug, skilt).
   5. Outroen foregår i samme verden (skilte på pinde, lysbordet, bonen).
-- **2026-12-23:** Stilen trækkes tilfældigt: næsten altid ny, lav chance for en gammel. 3D er tilladt, men kun som én af mulighederne. (Erstatter "2,5D/3D altid" fra 12-09 og "3D kun når brugeren beder om det".)
+- **2026-12-23:** Stilen trækkes tilfældigt: næsten altid ny, lav chance for en gammel. 3D er tilladt, men kun få gange (se øverst). (Erstatter "2,5D/3D altid" fra 12-09 og "3D kun når brugeren beder om det".)
 - **2026-12-23:** Vandmærke: RAPFRADK til danske sange, MUSICFRAMES til engelske. (Erstatter "RAPFRADK altid" og "MUSICFRAMES altid".)
 - **2026-12-23:** Altid loop i billede og lyd ("AND REMEMBER MAKING IT LOOP"). Outro på engelsk, når sangen er engelsk.
 - **2026-12-21:** Gambling-ord censureres på skærmen (L*TTO), fordi TikTok fjerner dem. Rapperen (foto/musikvideo) kun i nogle edits. Ikke samme medie to gange i træk.
@@ -26,6 +27,12 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Det virker (genbrug)
 
+- **Find et ord, der betyder mange ting.** "Kort" er samlekort, taletidskort, boardingkort, landkort, rødt kort og 15 andre. Så skriver scenerne sig selv, hver linje får sin egen vittighed, og alt hører stadig til samme verden (Alt er kort, §AN, `kold-sport/kode/`).
+- **Kort-motoren** (`kold-sport/kode/kort.py`): tegn et kort i skia, og læg det på en flade set oppefra med papirkant, slid, glans, folie og kontaktskygge. Ligner et foto, kræver ingen 3D og tager 1–3 s pr. billede pr. proces. Et kort, der *smækkes ned på ordet* (0,20 s fald, lille hop, støv), er en ord-hændelse, der virker til alt.
+- **Små "rigtige" tekster er halvdelen af humoren:** "TIL FOLK MED MEGET AT SIGE", "ER DU SIKKER?", "FØRER: FOR HURTIG". Skriv mindst én på hver ting.
+- **Rapperens covers i høj opløsning:** Deezers åbne API har alle covers (op til 1200 px, stabilt). iTunes giver op til 3000 px, når `100x100bb` i billedadressen skiftes til `3000x3000bb`, men svarer nogle gange 403. Se `kold-sport/kode/hent.py`. Klip ud med BiRefNet, gør det sort-hvidt, og fjern coverets påtrykte tekst (`kold-sport/kode/rens.py`), ellers står der titel og label på trøjen.
+- **Hvid tekst over noget hvidt:** læg et mørkt felt, der hører til scenen, bag teksten (et motorvejsskilt, en kortbagside), i stedet for en skygge.
+- **Render i 12 bidder med en kø på 4** (`xargs -P4`) i stedet for 4 faste dele: tunge scener holder ikke resten op, og en rettelse koster kun en bid.
 - **Ægte ting som plader pr. lysgruppe** (Vaskekælderen, §AL, `vender-i-morgen/kode/`): render hver indstilling som ÉT stillbillede pr. lyskilde i hvidt lys, og læg dem sammen med valgfri farve pr. billede. Så koster nat → morgen, blink i takt og alle tekstrettelser ingen ny render. Hele 55 sekunder færdiggøres på ca. 7 minutter. Klart den hurtigste vej til noget, der ligner fotos. Tekst sættes på tingene med homografi og på stof med et UV-pas.
 - **Se hele filmen på kontaktark, FØR den rigtige render** (`samlet.py ark`), og se derefter 3 billeder på hver side af hvert klip (`klip.py`). Næsten alle fejl sad i klippene: dobbelte kanter, hop, og den samme overgang to gange i træk.
 - **Én idé, der betyder to ting:** ordet "verden" var en tromle med en jordklode, så hvert omkvæd kunne vise det samme på en ny måde (kloden, en væg af maskiner, et øje, ordene på lågens ring). Led efter den ting, der kan være titlen på flere måder.
@@ -38,7 +45,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
   2. Vælg en længde, der er et helt antal takter (55,5 s = 148 slag), så lilletrommen fortsætter i takt.
   3. Slut lyden med det stykke musik, der ligger lige FØR klippets start i sangen (skift på et trommeslag). Så er overgangen en ægte del af sangen.
   4. Lad kameraet rejse tilbage til billede 0 på ca. 1 s, med samme lys, blænde og kamera-uro som i starten, og brems ned, så farten passer. Ting, der er sket (tårer, revner), spoles baglæns i dykket.
-  5. `scripts/loop/loopmux.py` lægger lyden på uden AAC-hul. `looptjek.py` måler resultatet.
+  5. `scripts/loop/loopmux.py` lægger lyden på uden AAC-hul. `looptjek.py` måler resultatet. `blink.py` finder korte blink i billedet.
 - **Vandmærke på både lys og mørk bund:** creme på mørkt og blæk på lyst, valgt pixel for pixel ud fra sløret lysstyrke, 66 % synligt, blød skygge og tynde billedramme-hjørner (`maerke()` i `gips-og-guld-lyric-stil/template/outro.py`). Det må ikke tone ind i billede 0, for så ses loopet.
 - **Læg teksten på stills, før der renderes** (`STILL=1 comp.py stills …`). Så opdages det i tide, når et ord dækker et ansigt.
 - **Planlæg et tomt tekstfelt i hver indstilling** (y 0,08–0,30), og flyt kameraet i stedet for teksten.
@@ -112,6 +119,15 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Fælder (er sket – undgå)
 
+- **To ordblokke, der deler tid, må ikke stå samme sted.** Lægger sangeren næste linje oven i den forrige (fx "stop'" og "selvom"), så sæt den nye linje under den gamle, og lad den stå tændt, når den nye blok kommer.
+- **Ting, der flyver forbi eller bag om kameraet, dækker hele billedet i 1–2 billeder** (gråt eller hvidt blink). Regn dybden ud for ALLE hjørner: ton ud under ca. 0,55 m, og tegn slet ikke under 0,3 m. At gøre dem mørke er ikke nok.
+- **Blink ses ikke på et kontaktark med 0,1–0,5 s mellem billederne.** Kør `python3 .claude/skills/lyric-video-ultimate/scripts/loop/blink.py film.mp4`: den finder 1–4 billeder, der afviger fra både før og efter. Regelmæssige mønstre i fart (sæderækker, striber) kan give falsk alarm; se de fundne steder igennem.
+- **Hurtige støvkorn bliver til prikkede striber**, når slør laves med et fast antal prøver. Lad antallet følge farten: afstand / (0,8 × radius).
+- **Bogstaver står dobbelt i hurtig bevægelse**, når sløret er få kopier oven i hinanden. Regn bevægelsen i forhold til KAMERAET (følger det med, er der intet slør), og fyld mellemrummet mellem kopierne ud med et kort stregslør i bevægelsens retning (`_linje` i `kold-sport/kode/kort.py`).
+- **Se hver bid i stor størrelse, mens resten renderer.** Småting ses ikke på arket: skilte, der dækker hinanden på et kort, tekst, der stikker ud af sin ramme, når tallet får to cifre, ting på hovedet, noget skåret af i kanten. Ret dem som små lapper (`kold-sport/kode/lap.sh` renderer et stykke, `scripts/loop/lapper.py` samler billednøjagtigt) i stedet for at rendere hele bidder om.
+- **`from modul import *` tager ikke navne med `_` med.** Importér dem ved navn.
+- **Stopper du et script, kører dets ffmpeg videre** og skriver i den samme fil som den næste. Tjek med `ps -eo pid,etimes,args | grep ffmpeg`, stop dem ved id, og skriv altid til en midlertidig fil, der omdøbes til sidst (`lapper.py` gør det).
+- **Ting, der vender hurtigere end ca. 3 billeder pr. gang** (sider i en bladrebog, splitflap), flimrer. Regn 10-14 tidspunkter pr. billede og tag gennemsnittet, og lad de vendte sider blive liggende, så baggrunden er rolig.
 - **`while pgrep -f "script.py"`** finder sin egen kommandolinje og venter for evigt. Vent på en linje i en logfil i stedet.
 - **Blender løber tør for hukommelse** med flere stofting med SUBSURF + SOLIDIFY (11 GB for seks trøjer). Bag modifierne ned i nettet først (`bag_fast()`), så fylder de 1,2 GB.
 - **Bøjler stikker gennem skuldrene:** læg bøjlens arme bag om trøjen, og vis kun midterstykket i halsen.
@@ -230,6 +246,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Lavede videoer på denne gren
 
+- 2026-12-23: Benny Jamz - Kold Sport · Alt er kort (samlekort på sort is, tegnet i skia + covers som udklip, ingen 3D, 24 scener, 55,23 s = 26 takter ved 113 BPM, looper). Projekt: `kold-sport/`.
 - 2026-12-23: Dangho, Doller - Vender i Morgen · Vaskekælderen (ægte ting som plader fra Blender/Cycles, 29 scener, 55,23 s, sangen 1:20–2:15, looper). Projekt: `vender-i-morgen/`.
 - 2026-12-22: Ukendt Kunstner - Langt væk · Neonlys-film (3D, 54,5 s). Projekt: `langt-vaek/`.
 

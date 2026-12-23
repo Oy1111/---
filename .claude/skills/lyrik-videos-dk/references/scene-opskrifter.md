@@ -699,6 +699,55 @@ Kode: `vender-i-morgen/kode/`. Kilde i lodtrækningen: `ting`. Længde 55,23 s =
 
 **Regler for stilen:** AgX-tone, ét orange (1,00 / 0,355 / 0,115) og creme som eneste stærke farver, nat = grøn-blå, morgen = varm sand. Anton til tekst. Aldrig hvidt lys uden en kilde i billedet.
 
+## AN. Alt er kort: samlekort på sort is ("Benny Jamz – Kold Sport", ny idé, 2026-12-23)
+
+Kode: `kold-sport/kode/`. Ingen 3D-program, ingen AI-billeder: tegnede kort (skia) og rapperens egne covers som sort-hvide udklip, lagt på is og fotograferet oppefra.
+
+**Idéen i én sætning:** kold sport = ishockey, ishockey = samlekort, så alt i sangen er et *kort*, der smækkes ned i isen på slaget. Benny er "1/1"-kortet i cracked ice-folie, og de andre er grå, almindelige kort uden ansigt.
+
+**Hvorfor den virker:** ordet *kort* er 20 forskellige ting på dansk. Led efter den slags ord i titlen eller teksten først; så skriver scenerne sig selv, og hver linje får sin egen vittighed uden at forlade verdenen.
+
+| Linje | Kort | Hændelse på ordet |
+|---|---|---|
+| Nej de ka' ikk' stop' os | pakken med samlekort | pakken rives op; en klods lægges foran og ryger væk |
+| De' ikk' som os … bli' det | 3×3 grå spillerkort | kopier med tegnede solbriller; ét 1/1-kort falder i midten |
+| Op som helikopter | kvartetkort (4C) | rotoren drejer og letter fra kortet |
+| Tomsnak om musikken | taletidskort | bobler vælter ud, noder på MUSIKKEN |
+| Kontrol / sidder comfort | klippekort | der klippes på slaget |
+| Ja jeg ka' godt se … ikk' ka' li' det | synskort | linjerne står i rækker som hos optikeren, uskarpt → skarpt på SE, tommel ned-klistermærke |
+| Holdsport / kold sport | holdkort | HOLDSPORT fryser til KOLD SPORT, bogstav for bogstav |
+| Topform / egen liga | skjoldkort med tal, bagsiden er ligatabellen | tallet tæller op til 99; kun ét hold i ligaen |
+| De kan ikk' stop' os nu | brætspil med PRØV LYKKEN | bilen kører forbi FÆNGSEL uden at stoppe; "De kan ikke stoppe os" |
+| Ka' ikk' stop' ×3 | STOP-kort | rives, skæres, splintres (tre forskellige måder) |
+| Selvom at de ønsk' de ku' | ønskekort med musik | stjerneskud; kortet åbnes, og højttaleren spiller "ah ah ah ah" |
+| (gentagelsen) | 400 dominokort | væggen vælter og bliver til Bennys portræt; den vender til et nyt portræt tre gange |
+| Selvom at de ønsk' de ku' (2) | korthus af grå kort | bygges på hvert ord og skæres over af 1/1-kortet på YEAH |
+| Rart at sid' forrest | flykabine set oppefra | kameraet kører fra sæde 23 til 1A, kortet lander i sædet |
+| First class | boardingkort | CPH → TOP, tuschring om FIRST, stubben rives af |
+| Ikk' varm', de fryser | vejrkort over Danmark | sol → sne, 24° → −30°, frosten gror ind over kortet |
+| Hvorfor så køb' shorts | betalingskort og terminal | "ER DU SIKKER?" → GODKENDT; shorts med istapper lander |
+| Fuck hva' de ønsk' for os | postkort "Vi ønsker dig alt det dårligste" | rives i to og i fire |
+| Hop' ligesom frøsport | frø-kort | frøen hopper fra kort til kort, kameraet kører med |
+| Fler' skejs | hævekort | automaten skyder fantasisedler ud |
+| Ikk' tackle, rødt kort | taktikkort | X'erne tackler og ryger væk; dommeren viser rødt, og kortet fylder skærmen |
+| Panser' i grøn Ford | kvartetkort (2B) | bilen kører ind over kortets kant på IND, bremser på FORD |
+| Min bror køre fra jer | bladrebog af 16 kort | bilen bliver mindre side for side (14 tidspunkter pr. billede, og de vendte sider bliver liggende, ellers flimrer det); blitz → fartkontrol-foto på JER |
+| Grænser, Hamborg, Hannover | landkort | foldes ud; bommen vælter på slaget; motorvejsskiltet, som teksten står på, skiftes på hver by |
+| LIKE / FØLG / SKRIV | hjerter es, medlemskort, postkort | lander på tre slag |
+| (loop) | pakken | alt suges ned i pakken, som lukker sig → billede 0 |
+
+**Byggeklodser, der kan genbruges i andre idéer** (`kold-sport/kode/`):
+- `kort.py`: `kort(tegn, b, h, radius, …)` gør en tegning til et rigtigt trykt kort (papirkant, slid, glans, folie). `laeg(I, kam, kort, Pose, højde, …)` lægger det i scenen med kontaktskygge, bøjning, bevægelsesslør og folie, der skifter farve med vinklen. `riv()` river et vilkårligt kort i to langs en linje. `knus()` splintrer det.
+- `fl.py`: `smaek()` = et kort falder og lander præcist på ordet (0,20 s fald, hop på 1,8 cm, isstøv). `paa()` tegner noget fast oven på et liggende kort. 13 overgange, fx `ov_fold` (landkort foldes ud), `ov_strim` (makulator), `ov_blad` (bladring), `ov_riv`, `ov_ring`.
+- `ism.py`: sort is med ridser, luftbobler, sne og spejling. Kan bruges som bund til alt set oppefra.
+- `scB.py: v11`: dominobølge, der danner et billede af et vilkårligt foto (`mosaikbillede`).
+- `scC.py: v23`: rute på rigtigt landkort (Natural Earth) med bil, skilte og grænsebom.
+- `film.py`: tabellen `OV` styrer scener og overgange, `txt.py: TX` al tekst. Et ord flyttes ved at rette ét tal.
+
+**Regler for stilen:** sort, hvid, isblå og kongeblå. Kun tre ting må have en anden farve: rødt kort, hjertet og den grønne Ford. Skrift: Sofia Sans Extra Condensed til tekst, samme skrift på kortene. Hvid tekst må ikke ligge på hvide kort; brug et mørkt felt, der hører til scenen (motorvejsskiltet, kortbagsiden).
+
+**Ægte personer:** kun fotos udgivet under kunstnerens eget navn, som tryk på et kort, ikke sat ind i en virkelig situation. Tegnede genstande (boardingkort, sedler, vejrkort) er tydelige fantasikort med fantasinavne (BOC AIR, BOC BANK).
+
 ## AM. Træsnit-motor (klar, endnu ikke brugt i en video)
 
 Kode: `template/traesnit/` (`ts.py` = farver, streg og tryk på washi-papir; `fig/` = figurer og tøj fra Blender lavet om til streg). `press()` trykker flade farver (C) og sort stregblok (K) med årer, ujævn farve og forskudte plader. Brug den, når lodtrækningen giver `haandvaerk`, og sangen kan bære et gammelt japansk eller nordisk træsnit.

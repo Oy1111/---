@@ -7,9 +7,9 @@
 
 ## Ny idé til hver edit (brugeren 2026-12-21 og 2026-12-23, sagt flere gange)
 
-- **Hver edit får sin egen idé, ikke bare en ny tegnestil.** Idéen kommer fra sangen selv: én ting, ét sted eller en dobbeltbetydning fra titlen eller teksten, som bærer hele videoen. Fx "Jalousi" = persienner, "Blændet af Penge" = benzinstander, "Vender i Morgen" = vaskemaskine. De 13 referencer står i `references/reference-katalog.md`, sæt R.
+- **Hver edit får sin egen idé, ikke bare en ny tegnestil.** Idéen kommer fra sangen selv: én ting, ét sted eller en dobbeltbetydning fra titlen eller teksten, som bærer hele videoen. Fx "Jalousi" = persienner, "Blændet af Penge" = benzinstander, "Vender i Morgen" = vaskemaskine. "Kold Sport" = samlekort på is, hvor alt i sangen er et *kort*. De 43 sendte referencer står i `references/reference-katalog.md`, sæt R, S og T, med en tjekliste over det, de har til fælles. Læs tjeklisten, før du vælger idé.
 - **Kør `python3 stile/vaelg_stil.py` før hver edit, og brug det, den trækker.** Den bestemmer, hvad billederne laves af: rapperens musikvideo eller fotos, ægte ting, et ægte sted, håndværk/tegnet, en skærm eller 3D. Samme kilde kommer aldrig to gange i træk. Træk kun om, hvis brugeren har bedt om noget bestemt, eller hvis det trukne ikke kan bære sangen (skriv hvorfor).
-- **3D er tilladt, men sjældent** (ca. hver 14. video) og aldrig to gange i træk. En gammel stil må godt komme igen, men chancen er lav (ca. 8 %).
+- **3D kun få gange** (brugeren 2026-12-23, sagt igen to gange samme dag: "3D kun nogen gange, men ikke mange gange"): ca. hver 20. video og mindst 8 videoer imellem. Det gælder også fotorealistiske rum bygget i 3D. Byg ellers af fotos, udklip, tryk, papir, tegning, skærme eller ting set oppefra. En gammel stil må godt komme igen, men chancen er lav (ca. 8 %).
 - Tjek idéen mod `stile/README.md`, så den ikke ligner noget, der er lavet. Nyt på alle punkter: ting, sted, kamera, og måden teksten kommer på.
 - Nævner brugeren en stil ved navn, eller sender en reference, så vinder det over lodtrækningen.
 - Skriv idéen i én sætning til brugeren, og gå så i gang.
