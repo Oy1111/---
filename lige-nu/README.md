@@ -16,7 +16,7 @@ Blade og belægning er ægte fotos. Tingene er scannede eller modellerede ting, 
 6. `kode/saml.sh film.mp4`, derefter `python3 kode/kontrol.py film.mp4`.
 7. Lyd og loop: `lapper.py`, `loopmux.py`, `looptjek.py`, `lydtjek.py` og `blink.py` i `.claude/skills/lyric-video-ultimate/scripts/loop/`.
 
-Tingene laves om med `kode/blender/alle.sh` (kræver `bpy` og `python3 kode/hent.py ting`; ca. 20 minutter), men de færdige udklip ligger allerede i `ting/`. Skyggerne og handsken bruger kroppene fra `langt-vaek/figurer/mk.py`.
+Tingene laves om med `kode/blender/alle.sh` (kræver `bpy` og `python3 kode/hent.py ting`; ca. 20 minutter), men de færdige udklip ligger allerede i `ting/`. Prøvet forfra i lille størrelse 2026-12-23: alle 63 udklip bliver lavet. Skyggerne og handsken bruger kroppene fra `langt-vaek/figurer/mk.py`.
 
 Python-pakker: `numpy`, `numba`, `opencv-python-headless`, `skia-python`, `soundfile` og `scipy`.
 
