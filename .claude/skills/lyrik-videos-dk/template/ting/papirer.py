@@ -3,6 +3,7 @@
     im = papirer.bon('NETTO', [('KOLD SODAVAND', 12.0), ('CHIPS', 19.95)])        summen regnes selv
     papirer.print_ud(c, im, 540, 300, 460, k)                                 kommer ud af sprækken i ryk
     papirer.rykker(4999)   papirer.loenseddel([('Timer', '37'), ('Udbetalt', '18.204,00')])
+    papirer.giro(6500, ('UDLEJEREN A/S', 'Nørrebrogade 100', '2200 København N'), ('Husleje', 'januar'), stempel='RYKKER')     det rigtige indbetalingskort med kvittering
     papirer.riv(c, im, 540, 900, 700, k)                                      rives over og falder fra hinanden
     a = papirer.braend(a, b, k, t)                                            hele billedet a brænder væk, og b er bagved (RGB 0-1)"""
 from faelles import *
@@ -34,6 +35,27 @@ def rykker(beloeb, nr=3, fra='INKASSO', b=760, h=1000, emne='Sidste betalingsfri
         for i, w in enumerate((.70, .76, .30)): c.drawRoundRect(rekt(48, 788 + i * 34, b * w, 14), 5, 5, P('#bdb9ae'))
         c.save(); c.translate(b * .70, h * .90); c.rotate(-11); c.drawRoundRect(rekt(-150, -48, 300, 96), 10, 10, P('#c4202b', .85, streg=8)); tekst(c, 'FORFALDEN', 0, 20, 'halvsmal', 56, P('#c4202b', .85)); c.restore()
     return flade(b, h, g, 1)
+def giro(beloeb, modtager=('UDLEJEREN A/S', 'Nørrebrogade 100', '2200 København N'), besked=('Husleje', 'januar'), dato='02-01-27', navn=('MAX HANSEN', 'Jagtvej 1', '2200 København N'), stempel=None, s=1.):
+    """indbetalingskort og kvittering, som de ser ud i Danmark. Numrene er opdigtede"""
+    B, L, T = '#0f4f94', '#1c8fd8', '#17181c'; kr, oere = _kr(beloeb).split(','); OCR = '012345678901234'
+    def g(c):
+        c.drawRect(rekt(0, 0, 1400, 660), P('#fcfdff')); c.drawRect(rekt(0, 0, 575, 80), P('#e6eefa')); lille = lambda q, x, y, st=17, f=L, j='v': tekst(c, q, x, y, 'let', st, P(f), just=j)
+        for x0, n in ((74, 4), (228, 10)): [c.drawRect(rekt(x0 + i * 34, 19, 32, 56), P('#ffffff')) for i in range(n)]; lille('Reg.nr.' if n == 4 else 'Kontonr.', x0, 15, 15)
+        for q in ((35, 12, 3.4, 29), (35, 38, 26, 3.4), (929, 417, 26, 3.4), (951.6, 392, 3.4, 27)): c.drawRect(rekt(*q), P(T))
+        c.drawRect(rekt(582, 14, 386, 44), P(B)); tekst(c, 'INDBETALINGSKORT', 775, 46, 'sans', 29, P('#ffffff')); lille('Kan betales i pengeinstitut og på posthus', 582, 76, 18.5); tekst(c, 'KVITTERING', 1384, 33, 'sans', 28, P(B), just='h'); [lille(q, 1003, 49 + i * 14, 12) for i, q in enumerate(('Kvittering for indbetaling. Gem den, til beløbet er trukket.', 'Ved betaling i netbank tastes kortart, betalings-id og', 'kreditornummer. Modtageren får besked om betalingen.'))]
+        for q in ((8, 82, 966, 1.6), (994, 82, 400, 1.6), (573, 82, 1.6, 350), (575, 265, 399, 1.6), (994, 265, 400, 1.6)): c.drawRect(rekt(*q), P('#8fa3bd'))
+        lille('Meddelelser vedr. betalingen kan kun anføres i dette felt', 14, 98, 14.5); lille('Kreditornummer og beløbsmodtager', 582, 98, 14.5); lille('Kreditornummer og beløbsmodtager', 1003, 98, 14.5); lille('Underskrift ved overførsel fra egen konto', 582, 283, 14.5); lille('Kvittering', 1003, 283, 14.5); tekst(c, OCR, 46, 128, 'bon', 23, P(T), just='v')
+        for x in (602, 1016): tekst(c, '12 34 56 78', x, 126, 'bon', 23, P(T), just='v'); [tekst(c, q, x, 162 + i * 29, 'sans' if i == 0 else 'let', pas(q, 'sans' if i == 0 else 'let', 356, 25), P(T), just='v') for i, q in enumerate(modtager)]
+        for i, q in enumerate(besked): tekst(c, q, 46, 196 + i * 62, 'sans', pas(q, 'sans', 480, 54), P(T), just='v')
+        for i, q in enumerate(navn): tekst(c, q, 46, 356 + i * 27, 'let', 23, P(T), just='v')
+        for x0, x1 in ((8, 981), (994, 1394)):
+            [c.drawRect(rekt(x0, y, x1 - x0, 3.6), P(B)) for y in (432, 517)]; q = x0 + 59
+            for x, n in ((q, 'Kroner'), (q + 200, 'Øre')): [c.drawRect(rekt(x, y, 3, 10), P(B)) for y in (433, 511)]; c.drawRect(rekt(x + 4, 428, 60 if n == 'Kroner' else 36, 12), P('#fcfdff')); lille(n, x + 6, 440, 16)
+            tekst(c, kr, q + 186, 499, 'bon', pas(kr, 'bon', 176, 58), P(T), just='h'); tekst(c, oere, q + 214, 499, 'bon', 58, P(T), just='v')
+        c.drawRect(rekt(370, 440, 70, 75), P('#e6eefa')); c.drawRect(rekt(757, 440, 224, 75), P('#e6eefa')); c.drawRect(rekt(576, 428, 124, 12), P('#fcfdff')); lille('Betalingsdato', 582, 440, 16); tekst(c, dato, 586, 497, 'bon', 38, P(T), just='v')
+        lille('Til maskinel aflæsning - Undgå venligst at skrive i nedenstående felt', 14, 540, 15); lille('4030S', 800, 536, 14); lille('NETS', 940, 536, 14); tekst(c, '+71<' + OCR + '+12345678<', 58, 604, 'bon', 31, P(T), just='v'); tekst(c, OCR, 1010, 556, 'bon', 23, P(T), just='v'); [c.drawCircle(987, y, 1.7, P('#8793a4')) for y in range(6, 660, 9)]
+        if stempel: c.save(); c.translate(330, 300); c.rotate(-12); b = bredde(stempel, 'halvsmal', 92); f = '#c4202b' if stempel != 'BETALT' else '#1c8f4e'; c.drawRoundRect(rekt(-b / 2 - 26, -56, b + 52, 112), 12, 12, P(f, .88, streg=9)); tekst(c, stempel, 0, 33, 'halvsmal', 92, P(f, .88)); c.restore()
+    return flade(1400, 660, g, s)
 def loenseddel(linjer, navn='LØNSEDDEL', b=760, firma='LAGERET A/S'):
     h = 330 + 78 * len(linjer) + 60
     def g(c):
@@ -62,5 +84,5 @@ def _braendfelt(w, h, seed, fra):
     X, Y = np.meshgrid(np.linspace(0, 1, w, dtype=np.float32), np.linspace(0, 1, h, dtype=np.float32) * h / w); q = np.min([np.hypot(X - a, Y - b) for a, b in fra], 0) if fra else np.minimum(np.minimum(X, 1 - X), np.minimum(Y, h / w - Y)); q = q / q.max(); n = stoej(w, h, seed, 190, 4) - .5; m = stoej(w, h, seed + 1, 26, 3) - .5; f = q + n * .55 + m * .13; f = (f - f.min()) / (f.max() - f.min()); return f.astype(np.float32), stoej(w, h, seed + 2, 5, 2)
 def braend(a, b, k, t=0., seed=3, fra=((.2, .1), (.85, 1.2))):
     """a brænder væk fra punkterne i fra (0-1 af bredden), glød i kanten, og b kommer frem. b = None giver sort"""
-    h, w = a.shape[:2]; f, n = _braendfelt(w, h, seed, fra); g = -.30 + 1.42 * k; d = f - g; b = np.zeros_like(a) if b is None else b; kul = np.clip(d / .17, 0, 1) ** .8; o = a * (kul[..., None] * np.float32([1, .97, .92]) + (1 - kul[..., None]) * np.float32([.10, .05, .03])); hul = np.clip(-d / .006 + .5, 0, 1)[..., None]
+    h, w = a.shape[:2]; f, n = _braendfelt(w, h, seed, fra); g = -.30 + 1.42 * k; d = f - g; b = np.zeros_like(a) if b is None else b; kul = np.clip(d / .17, 0, 1) ** .8; v = np.clip((d - .17) / .12, 0, 1)[..., None]; o = a * (kul[..., None] * (np.float32([1, .97, .92]) * (1 - v) + v) + (1 - kul[..., None]) * np.float32([.10, .05, .03])); hul = np.clip(-d / .006 + .5, 0, 1)[..., None]
     fl = .72 + .5 * n * (.8 + .4 * math.sin(t * 31)) ; gl = np.exp(-((d - .010) / .011) ** 2) * fl; g2 = np.exp(-((d + .012) / .045) ** 2) * .55; o = o * (1 - hul) + b * hul; return np.clip(o + gl[..., None] * np.float32([1.9, .85, .20]) + g2[..., None] * np.float32([.85, .26, .04]) * (.7 + .5 * n)[..., None], 0, 1).astype(np.float32)

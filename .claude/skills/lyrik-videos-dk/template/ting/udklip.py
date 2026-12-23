@@ -13,7 +13,7 @@ import maerker
 from maerker import *
 from maerker import _flad, _fl, _lys
 FO = D + '/maerker/foto/'
-TING = sorted(f[:-5] for f in os.listdir(FO) if f.endswith('.webp')) if os.path.isdir(FO) else []
+TING = sorted(f[:-5] for f in os.listdir(FO) if f.endswith('.webp') and not f.startswith('seddel')) if os.path.isdir(FO) else []
 @functools.lru_cache(None)
 def foto(navn): a = cv2.imread(FO + navn + '.webp', cv2.IMREAD_UNCHANGED); assert a is not None, '%s findes ikke. Der er: %s' % (navn, ', '.join(TING)); return fra_np(cv2.cvtColor(a, cv2.COLOR_BGRA2RGBA))
 TONER = dict(guld=['#1d0f02', '#6b430c', '#b9801f', '#f0c454', '#fff3c4'], krom=['#07090c', '#3a424b', '#87929c', '#dfe6ec', '#ffffff'], is_=['#041225', '#0f3f6e', '#3c8fc4', '#a9dcf2', '#ffffff'], roed=['#120204', '#4d060c', '#a80f1a', '#ec4040', '#ffe1d2'])

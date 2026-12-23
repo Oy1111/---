@@ -92,23 +92,23 @@ def _stregform(dele, mat, w, h, farve, vaegt, k):
     """materialer af streger: neon, kridt, blåtryk. k = hvor meget af stregen der er tegnet (0-1)"""
     S = skia.Surface(w, h); c = S.getCanvas(); c.clear(0); alle = skia.Path()
     for d in reversed(dele):                                                                             # skjul det, der ligger bag en højere del
-        synlig = d.sti if alle.isEmpty() else d.sti; f = farve or d.farve; c.save()
+        f = farve or d.farve; q_ = d.sti.getBounds(); vg = vaegt * min(1., max(.24, min(q_.width(), q_.height()) / (vaegt * 14.))); c.save()   # små dele får tynde streger
         if not alle.isEmpty(): c.clipPath(alle, skia.ClipOp.kDifference, True)
         def pen(bredde_, a=1., slor=0, ff=None, bm=None):
             p = P(ff if ff is not None else f, a, streg=bredde_, slor=slor, bm=bm)
             if k < 1: q = skia.PathMeasure(d.sti, False); L = q.getLength(); p.setPathEffect(skia.DashPathEffect.Make([max(.01, L * k), L * 2], 0))
             return p
         if mat == 'neon':
-            q = np.array(rgb(f)); q = q / max(.35, q.max()); q = q if q.max() - q.min() > .2 else np.array([.35, .85, 1.]); [c.drawPath(d.sti, pen(vaegt * b, a, sl, q, BM.kPlus)) for b, a, sl in ((6.5, .16, 22), (3.2, .42, 7), (1.25, 1, 1.0))]; c.drawPath(d.sti, pen(vaegt * .5, 1, .6, np.clip(q * .25 + .8, 0, 1)))
+            q = np.array(rgb(f)); q = q / max(.35, q.max()); q = q if q.max() - q.min() > .2 else np.array([.35, .85, 1.]); [c.drawPath(d.sti, pen(vg * b, a, sl * max(.3, vg / vaegt), q, BM.kPlus)) for b, a, sl in ((6.5, .16, 22), (3.2, .42, 7), (1.25, 1, 1.0))]; c.drawPath(d.sti, pen(vg * .5, 1, .6, np.clip(q * .25 + .8, 0, 1)))
         elif mat == 'blaatryk':
             b = d.sti.getBounds(); c.save(); c.clipPath(d.sti, doAntiAlias=True)
             if lum(d.farve) < .22 and k > .9: [c.drawLine(x, b.top(), x + b.height(), b.bottom(), P((1, 1, 1), .30, streg=1.4)) for x in np.arange(b.left() - b.height(), b.right(), 13.)]
-            c.restore(); c.drawPath(d.sti, pen(vaegt * .55, .95, 0, (1, 1, 1)))
+            c.restore(); c.drawPath(d.sti, pen(vg * .55, .95, 0, (1, 1, 1)))
         else:
             b = d.sti.getBounds(); c.save(); c.clipPath(d.sti, doAntiAlias=True); r = R_(int(b.width() * 7 + b.top())); q = np.clip(rgb(f) * .72 + .34, 0, 1)
             if k > .9:
                 for x in np.arange(b.left() - b.height(), b.right(), 15.): c.drawLine(x + r.uniform(-4, 4), b.bottom() + 4, x + b.height() + r.uniform(-4, 4), b.top() - 4, P(q, r.uniform(.62, .92), streg=r.uniform(8, 14)))
-            c.restore(); c.drawPath(d.sti, pen(vaegt * 1.5, .95, 0, np.clip(rgb(f) * .38 + .64, 0, 1)))
+            c.restore(); c.drawPath(d.sti, pen(vg * 1.5, .95, 0, np.clip(rgb(f) * .38 + .64, 0, 1)))
         c.restore(); alle = skia.Op(alle, d.sti, skia.PathOp.kUnion_PathOp) if not alle.isEmpty() else skia.Path(d.sti)
     a = til_np(S)
     if mat == 'kridt': n = _st(w, h, 500, 2.6, 2) * .6 + _st(w, h, 501, 9, 2) * .4; a[..., 3] *= np.clip((n - .30) * 5., 0, 1)

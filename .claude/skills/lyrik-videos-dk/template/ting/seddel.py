@@ -9,11 +9,16 @@ Billederne er brugerens egne (assets/penge). Aldrig som en flad 1:1-kopi: altid 
     seddel.skilt(c, 540, 420, 'LAPPER', n)                          "42 LAPPER | 42.000 kr." """
 from faelles import *
 
+FOTO = os.path.join(D, 'maerker', 'foto')
 @functools.lru_cache(None)
 def billede(v=1000):
+    """forsiden: 1000 fra 2009-serien, 500, 200 og 100 med den brede farvestribe (de nyeste), 50 den ældre"""
+    f = os.path.join(FOTO, 'seddel-%d.webp' % v)
+    if os.path.exists(f): return fra_np(cv2.cvtColor(cv2.imread(f), cv2.COLOR_BGR2RGBA))
     a = cv2.imread(PENGE + 'seddel-%d.png' % v, cv2.IMREAD_UNCHANGED); assert a is not None, PENGE; a = cv2.cvtColor(a, cv2.COLOR_BGRA2RGBA)
     if a.shape[1] < 500: a = cv2.resize(a, None, fx=2.5, fy=2.5, interpolation=cv2.INTER_CUBIC)
     return fra_np(a)
+BR = {1000: 1., 500: .939, 200: .879, 100: .818, 50: .758}                                              # bredden i forhold til tusindlappen
 FARVE = {1000: '#c8242c', 500: '#1f55a8', 200: '#3f9b45', 100: '#e08a1e', 50: '#7b5aa6'}
 @functools.lru_cache(None)
 def bagside(v=1000):
@@ -29,9 +34,10 @@ def bagside(v=1000):
         tekst(c, str(v), 54, 158, 'halvsmal', 150, P(f * .8), just='v'); tekst(c, 'KRONER', 60, 214, 'halvsmal', 52, P(f * .8), just='v'); c.drawRect(rekt(0, 0, 44, h), P(f)); c.drawRect(rekt(300, 0, 26, h), P(f * .7, .35))
     return flade(w, h, g, 1)
 def en(c, x, y, b, v=1000, skygge=None, **k):
-    """én seddel. skygge = (dx, dy, slør, alfa) på fladen bagved. Resten går til faelles.buet (rx, ry, rz, boej, fase, vrid, lys, a)"""
+    """én seddel. b = tusindlappens bredde, de andre bliver smallere som i virkeligheden. skygge = (dx, dy, slør, alfa) på fladen bagved. Resten går til faelles.buet (rx, ry, rz, boej, fase, vrid, lys, a)"""
+    b = b * BR.get(v, 1.)
     if skygge:                                                                                       # skyggen skal ligge under
-        px, py = ark(1082, 460, x, y, b, **{**k, 'n': (10, 2)})[:2]; kontaktskygge(c, px, py, *skygge)
+        px, py = ark(int(1082 * BR.get(v, 1.)), 460, x, y, b, **{**k, 'n': (10, 2)})[:2]; kontaktskygge(c, px, py, *skygge)
     return buet(c, billede(v), x, y, b, bag=bagside(v), **k)
 def _flyv(i, seed):
     r = R_(seed * 1000 + i); return dict(x=r.uniform(0, 1), z=r.uniform(0, 1), f=r.uniform(0, 1), ry=r.integers(1, 4) * r.choice([-1, 1]), rx=r.integers(0, 3) * r.choice([-1, 1]), a0=r.uniform(0, 360), b0=r.uniform(0, 360), rz=r.uniform(-50, 50), sv=r.uniform(30, 120), fs=r.uniform(0, 6.28), bo=r.uniform(.03, .085), v=r.uniform(0, 1), vr=r.uniform(-.25, .25))
