@@ -24,7 +24,7 @@ def R_(s): return np.random.default_rng(s)
 
 # ---------- farve og pensel ----------
 def far(f, a=1.):
-    if isinstance(f, str): f = f.lstrip('#'); f = tuple(int(f[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    if isinstance(f, str): f = f.lstrip('#'); f = ''.join(q * 2 for q in f) if len(f) == 3 else f; f = tuple(int(f[i:i + 2], 16) / 255 for i in (0, 2, 4))
     return skia.Color4f(*[float(v) for v in f[:3]], float(f[3] if len(f) > 3 else a))
 def rgb(f): q = far(f); return np.array([q.fR, q.fG, q.fB], np.float32)
 def lum(f): q = far(f); return .299 * q.fR + .587 * q.fG + .114 * q.fB
@@ -47,6 +47,20 @@ def sti(*pkt, luk=True):
     for q in pkt[1:]: p.lineTo(*q) if len(q) == 2 else p.quadTo(*q) if len(q) == 4 else p.cubicTo(*q)
     if luk: p.close()
     return p
+@functools.lru_cache(8192)
+def svgsti(d, eo=False):
+    """svg-sti med store bogstaver (M L C Q Z) til skia. eo = huller efter lige/ulige-reglen"""
+    import re
+    q = skia.Path()
+    for k, z in re.findall('([MLCQZ])([^MLCQZ]*)', d):
+        v = [float(n) for n in re.findall(r'-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?', z)]
+        if k == 'M': q.moveTo(*v[:2]); [q.lineTo(*v[i:i + 2]) for i in range(2, len(v), 2)]
+        elif k == 'L': [q.lineTo(*v[i:i + 2]) for i in range(0, len(v), 2)]
+        elif k == 'C': [q.cubicTo(*v[i:i + 6]) for i in range(0, len(v), 6)]
+        elif k == 'Q': [q.quadTo(*v[i:i + 4]) for i in range(0, len(v), 4)]
+        else: q.close()
+    if eo: q.setFillType(skia.PathFillType.kEvenOdd)
+    return q
 def rund(x, y, w, h, r): p = skia.Path(); p.addRoundRect(rekt(x, y, w, h), r, r); return p
 def cirkel(x, y, r): p = skia.Path(); p.addCircle(x, y, r); return p
 
