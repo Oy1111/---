@@ -1,7 +1,8 @@
 # Repo: danske lyrik-videoer (TikTok 9:16)
 
 - Svar altid på dansk.
-- **Brugeren bruger repoet fra flere konti.** Find de nyeste regler først: arbejdet ligger på mange `claude/*`-grene. Find grenene med de nyeste commits, og læs deres `CLAUDE.md`, `stile/README.md`, skillet `lyrik-videos-dk` og `lyric-video-ultimate/references/hukommelse.md`, før du går i gang. Den nyeste besked fra brugeren vinder.
+- **Brugeren bruger repoet fra flere konti.** Find de nyeste regler først: arbejdet ligger på mange `claude/*`-grene. Find grenene med de nyeste commits, og læs deres `CLAUDE.md`, `HUKOMMELSE.md` og `stile/README.md`, før du går i gang. Er noget nyere end det, der står her, så flet det ind. Den nyeste besked fra brugeren vinder.
+- **Læs `HUKOMMELSE.md` før hver video** (hvad der virker, og fælder), og skriv nyt i den bagefter.
 - **Brug skillet `lyrik-videos-dk` automatisk**, når brugeren sender en sang, en sangtekst, et link, et cover eller en referencevideo, eller beder om en lyrik-video eller et edit.
 
 ## Stilen trækkes tilfældigt (brugeren 2026-12-23)
@@ -19,8 +20,13 @@
 - vandmærket, lille og gennemsigtigt, samme sted hele vejen: **RAPFRADK til danske sange, MUSICFRAMES til engelske sange** (brugeren 2026-12-23);
 - sømløst loop på et helt antal slag, i både billede og lyd;
 - kun brugerens sang, ingen SFX;
+- en kort note de første ca. 4 sekunder (sort, afrundet label med hvid tekst, fx "POV: …"), på sangens sprog;
+- scenen fylder hele skærmen, mange forskellige overgange, kamera og hændelser i takt med musikken;
+- brands, produkter og steder i teksten vises, så de kan genkendes. Våben og stoffer må vises, når teksten siger det (stiliseret, intet blod på mennesker). Gambling-ord censureres (L*TTO);
 - teksten vises bogstaveligt og præcist på ordet;
 - LIKE / FØLG / SKRIV til sidst (på engelsk, når sangen er engelsk);
 - ny stil, opskrift og preview gemmes bagefter.
+
+Kør hele vejen uden at spørge undervejs. "Co", "Continue" og "Continental" betyder fortsæt. Er et skill uenigt med denne fil, gælder denne fil.
 
 Commit og push til arbejds-branchen. Ingen pull request, medmindre brugeren beder om det.

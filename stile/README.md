@@ -77,6 +77,21 @@ Lavet i andre sessioner og fra brugerens anden konto. Samlet fra commits 2026-12
 | **Kridt på coverets væg** | kridt | Ukendt Kunstner – Begyndelsen | `cool-allen-vh9yns` |
 | **Levende oliemaleri** | maleri med mund-sync | Gilli – Baiana | `cool-allen-vh9yns` |
 | **3D-gården** | 3D | ZK, Sivas – Drama | `cool-allen-vh9yns` |
+| **Den levende seddel** | gravering af pengeseddel | NorthSideBenji – Left Hollywood | `zen-tesla-f4j2ii` |
+| **Natkridt** | kridt på våd asfalt | King Von – Don't Want to Be Me | `zen-tesla-f4j2ii` |
+| **Rosevinduet** | farvet glas | Pop Smoke – Got It On Me | `zen-tesla-f4j2ii` |
+| **Solkopien** | cyanotypi | Ukendt Kunstner – Uden Dig | `zen-tesla-f4j2ii` |
+| **Blik-jackpotten** | trykt blik | Ndotz – Embrace It | `zen-tesla-f4j2ii` |
+| **Natsejlads** | 2,5D-vektor på havet | D1ma – Offline | `brave-thompson-xc76ci` |
+| **Kirkevinduet** | glasmosaik | Gilli, Atypisk, Kesi – Kærlighed | `wonderful-einstein-u49yw4` |
+| **Lang lukketid** | natfoto med lysstriber | Mas – Småting | `hej-5fvhcl` |
+| **Skomagerens Nat** | malet 2,5D | Chrome!, Skomager – Timberlands | `hej-c3ai47` |
+| **Vandmærket** | kobberstik | Gilli, Kimbo – Bagmand | `elegant-newton-m22s50` |
+| **Airbrush-trøjen** | airbrush på stof | Lamin – Enzym | `clever-dijkstra-ton5xm` |
+| **Impasto-hjørnet** | oliemaleri | Benny Jamz, Noah Carter – Outside | `focused-galileo-0psnqc` |
+| **Graveret Seddel** | gravering | Benny Jamz, Gilli – Chicagenhagen | `inspiring-clarke-rmbrr6` |
+| **Seddel-gravure** | gravering | Larry – 16 | `hej-9e7wjn` |
+| **Jackpot-casino (Monaco-guld)** | fløjl og guldfolie | Jimilian, Fouli – Monte Carlo | `hej-2hxtmo` |
 | **Papirteatret** | papirklip | D1ma – Vågn op | se `stil-register.md` |
 
 ## Seneste medier
