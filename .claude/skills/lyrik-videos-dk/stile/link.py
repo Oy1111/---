@@ -1,6 +1,7 @@
 """python3 stile/link.py LINK [mappe] : kigger paa et YouTube-link foer en edit (brugeren 2026-12-23: "kig altid paa det link, jeg sender").
 Henter coveret og tre billeder fra selve videoen (i.ytimg.com virker, ogsaa naar YouTube selv er blokeret), og siger, om det er et COVER eller en MUSIKVIDEO.
-COVER      -> videoens stil bygges ud fra coveret (teknik, farver, motiv, skrift), saa det ligner, at coveret er blevet levende
+COVER      -> coveret styrer KUN NOGLE FAA GANGE hele stilen (brugeren 2026-12-23, kl. 19.23). vaelg_stil.py traekker rollen:
+              slet ikke / kun farverne / som en ting i videoen (plade, plakat, mobil) / hele stilen
 MUSIKVIDEO -> billederne af rapperen maa bruges i editten, men kun nogle gange
 Skriver cover.jpg, v1-v3.jpg og ark.jpg i mappen og viser coverets farver"""
 import sys,re,os,subprocess,numpy as np,cv2
@@ -30,6 +31,6 @@ if __name__=='__main__':
     V=[x for x in V if x is not None]
     if C is None and not V: sys.exit('ingen billeder (er linket rigtigt, og er i.ytimg.com aabent?)')
     s=[cv2.resize(x,(160,90),interpolation=cv2.INTER_AREA).astype(np.float32) for x in V];f=max([np.abs(a-b).mean() for i,a in enumerate(s) for b in s[i+1:]] or [0])
-    print('%s  (forskel mellem de tre billeder: %.1f)'%('MUSIKVIDEO: rigtige billeder, rapperen kan maaske bruges' if f>7 else 'COVER: byg stilen ud fra coveret',f))
+    print('%s  (forskel mellem de tre billeder: %.1f)'%('MUSIKVIDEO: rigtige billeder, rapperen kan maaske bruges' if f>7 else 'COVER: vaelg_stil.py traekker, om du bruger farverne, et billede af det, hele stilen eller slet intet',f))
     K=uden_kant(V[0] if f<=7 and V else C);cv2.imwrite(d+'/cover_uden_kant.jpg',K,[1,95]);print('cover uden kant %dx%d  farver: %s'%(K.shape[1],K.shape[0],'  '.join('%s %d%%'%(h,round(100*p)) for h,p in farver(K))))
     A=[cv2.resize(x,(640,360),interpolation=cv2.INTER_AREA) for x in ([C] if C is not None else [])+V];A+=[np.zeros_like(A[0])]*(-len(A)%2);cv2.imwrite(d+'/ark.jpg',np.vstack([np.hstack(A[i:i+2]) for i in range(0,len(A),2)]),[1,90]);print('se',d+'/ark.jpg')

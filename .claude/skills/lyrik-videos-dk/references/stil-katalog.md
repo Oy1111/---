@@ -324,4 +324,4 @@ Fælles regler for alle familier står i bunden (§ Fælles grammatik).
    - fingerskrift (N30);
    - grønne knapper (N20);
    - spray (N09).
-8. **Aldrig:** watermark/handles/TikTok-logo eller slutskærm fra referencerne, kopierede figurer eller rigtige fotos uden kilde i `KREDITERING.md` (se `rapper-og-musikvideo.md` §2). Våben og stoffer tegnes ikke (brug symboler).
+8. **Aldrig:** watermark/handles/TikTok-logo eller slutskærm fra referencerne, kopierede figurer eller rigtige fotos uden kilde i `KREDITERING.md` (se `rapper-og-musikvideo.md` §2). Våben og stoffer vises kun, når teksten siger det: stiliseret, uden blod på mennesker og aldrig hos en rigtig person (brugeren 2026-12-18).

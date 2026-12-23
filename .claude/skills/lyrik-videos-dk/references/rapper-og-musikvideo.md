@@ -20,7 +20,7 @@ Kørende kode:
 - **Rapperen i titlen eller hook'en:**
   - åbn med rapperen som zine-udklip (§3);
   - eller vis rapperen bag muren i R2-looket (§4).
-- **Ellers er tegnet det normale.** Rigtige fotos er krydderi, ikke hele videoen. Byer bygges stadig altid som 3D-verden.
+- **Ellers er tegnet det normale.** Rigtige fotos er krydderi, ikke hele videoen, medmindre lodtrækningen gav "rapper". Byer laves i stilens eget medie eller vises som foto på en ting (side, postkort, polaroid, skærm). 3D kun, når det er trukket (2026-12-23).
 
 ## 2. Hvor fotoet kommer fra (prioriteret)
 
@@ -49,7 +49,9 @@ Regler:
   - kør Python med `-I`;
   - se billedet med Read-værktøjet, før du bruger det.
 - Kreditér altid i `assets/KREDITERING.md`.
-- Kun sangens egen kunstner (og featuring) får masken eller crew-behandlingen. Brug den aldrig på tilfældige, private personer. Kombinér aldrig et rigtigt menneske med våben eller kriminalitet. Våben og stoffer tegnes aldrig.
+- Kun sangens egen kunstner (og featuring) får masken eller crew-behandlingen. Brug den aldrig på tilfældige, private personer. Kombinér aldrig et rigtigt menneske med våben, stoffer eller kriminalitet. Nævner teksten våben eller stoffer, vises tingen alene, stiliseret (brugeren 2026-12-18).
+- Rapperen er tydeligt et billede i sin egen pose (udklip, tryk, skærm, projektion). Klip ham ikke realistisk ind på et kendt sted eller sammen med folk, han ikke var sammen med, og ret ikke i ansigt, krop eller handling.
+- Masken er tydelig strik eller papir. Brug den helst på en tegnet figur, og kun på et foto af kunstneren, når sangen selv handler om det.
 
 ## 3. Elefanthuen over ansigtet (N31, "HUEN NED" / "VIS ANSIGTET")
 

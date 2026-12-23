@@ -2,13 +2,17 @@
 
 - Svar altid på dansk.
 - **Brugeren bruger repoet fra flere konti.** Find de nyeste regler først: arbejdet ligger på mange `claude/*`-grene. Find grenene med de nyeste commits, og læs deres `CLAUDE.md`, `HUKOMMELSE.md` og `stile/README.md`, før du går i gang. Er noget nyere end det, der står her, så flet det ind. Den nyeste besked fra brugeren vinder.
-- **Læs `HUKOMMELSE.md` før hver video** (hvad der virker, og fælder), og skriv nyt i den bagefter.
-- **Brug skillet `lyrik-videos-dk` automatisk**, når brugeren sender en sang, en sangtekst, et link, et cover eller en referencevideo, eller beder om en lyrik-video eller et edit.
+- **Brug skillet `lyrik-videos-dk` automatisk, hver gang** (brugeren 2026-12-23: "gør så jeg ikke skal bruge kommando, men så den altid bruger det skill"): når brugeren sender en sang, en sangtekst, et link, et cover eller en referencevideo, eller beder om en lyrik-video eller et edit. Brugeren skal aldrig skrive en kommando. Brug repoets udgave, `.claude/skills/lyrik-videos-dk/SKILL.md`. Kontoens plugin-udgave (`lyrik-videos-dk:lyrik-videos-dk`) kan være ældre.
+- **Alt gemmes i skillet.** Hukommelse, stil-liste, lodtrækning, idébank, greb og byggeklodser ligger i `.claude/skills/lyrik-videos-dk/`. `HUKOMMELSE.md` og `stile/` her i roden er genveje derind. Læs `HUKOMMELSE.md` før hver video, og skriv alt nyt i skillet bagefter: ønsker fra brugeren samme dag, og lærdom, stil og nye byggeklodser efter hver video (rutinen står i SKILL.md §0c).
 
-## Linket og coveret (brugeren 2026-12-23, nyeste)
+## Linket og coveret (brugeren 2026-12-23 kl. 19.23, nyeste)
 
 - **Kig altid på det YouTube-link, brugeren sender:** `python3 stile/link.py LINK mappe`. Den henter coveret og tre billeder fra selve videoen og siger, hvad det er. (YouTube selv er blokeret her, men billederne kan hentes.)
-- **Er linket et cover, så byg stilen ud fra coveret:** samme teknik, farver, motiv og skrift, så videoen ligner, at coveret er blevet levende. Det vinder over lodtrækningen. Idéen og historien skal stadig være ny.
+- **Coveret styrer kun nogle få gange hele stilen** ("du skal ikke hele tiden bruge coveret til at lave en stil … det skal du kun gøre nogle få gange"). `vaelg_stil.py` trækker coverets rolle hver gang:
+  - **slet ikke:** videoen har sin egen verden;
+  - **farverne:** 2-3 farver fra coveret og en helt anden idé;
+  - **som en ting:** et billede af coveret er med i videoen, fx som plade, plakat, mobil, klistermærke eller første og sidste billede;
+  - **hele stilen:** coveret bliver levende. Ca. hver 11. video, og aldrig hvis en af de sidste 5 var det.
 - **Er linket en rigtig musikvideo, må billeder af rapperen fra den bruges, men kun nogle gange**, ikke i hver edit. Er tre billeder ikke nok, så bed brugeren sende et klip eller 2-3 fotos sammen med sangen.
 - Ansigt, krop og handling på rigtige mennesker ændres ikke realistisk. Masker, kroner og lignende tegnes tydeligt som tegning, strik eller papir ovenpå. Våben og stoffer aldrig i hånden på en rigtig person.
 
@@ -16,17 +20,17 @@
 
 - **Siger teksten Lidl, Netto eller Aldi, kommer skiltet op præcis på ordet.** Det samme med Mercedes (bilen tegnet i videoens egen stil), Nørrebro (gaden), penge (danske 1000-kr-sedler, der bøjer og flyver som rigtige), regninger, ure og kæder.
 - **Lad noget fysisk ske med tingen:** en hånd tørrer duggen af ruden, en maske rulles op række for række, vandet stiger i bagruden, seddeltælleren tæller op, muren bygges.
-- **Skift materiale fra video til video:** papirklip, foto, træ, glas og dug, voks, stof, skærm, tegning. Alt det nye i de 59 sendte referencer står i `references/reference-katalog.md`, sæt R, S, T og U.
+- **Skift materiale fra video til video:** papirklip, foto, træ, glas og dug, voks, stof, skærm, tegning. Alt det nye i referencerne står i skillets `references/reference-katalog.md` (sæt R til V), og selve grebene er målt i `references/reference-teknik.md`. Skilte, sedler, bil, maske, rude, kæde, seddeltæller og papirer ligger færdige i `template/ting/`.
 
 ## Ny idé til hver edit (brugeren 2026-12-21 og 2026-12-23, sagt flere gange)
 
-- **Hver edit får sin egen idé, ikke bare en ny tegnestil.** Idéen kommer fra sangen selv: én ting, ét sted eller en dobbeltbetydning fra titlen eller teksten, som bærer hele videoen. Fx "Jalousi" = persienner, "Blændet af Penge" = benzinstander, "Vender i Morgen" = vaskemaskine. "Kold Sport" = samlekort på is, hvor alt i sangen er et *kort*. De sendte referencer står i `references/reference-katalog.md`, sæt R, S, T og U, med en tjekliste over det, de har til fælles. Læs tjeklisten, før du vælger idé.
+- **Hver edit får sin egen idé, ikke bare en ny tegnestil.** Idéen kommer fra sangen selv: én ting, ét sted eller en dobbeltbetydning fra titlen eller teksten, som bærer hele videoen. Fx "Jalousi" = persienner, "Blændet af Penge" = benzinstander, "Vender i Morgen" = vaskemaskine. "Kold Sport" = samlekort på is, hvor alt i sangen er et *kort*. De sendte referencer står i skillets `references/reference-katalog.md`, sæt R til V, med en tjekliste over det, de har til fælles. Læs tjeklisten og `references/idebank.md` (ord med to betydninger og færdige idéer), før du vælger idé.
 - **Kør `python3 stile/vaelg_stil.py` før hver edit, og brug det, den trækker.** Den bestemmer, hvad billederne laves af: rapperens musikvideo eller fotos, ægte ting, et ægte sted, håndværk/tegnet, en skærm eller 3D. Samme kilde kommer aldrig to gange i træk. Træk kun om, hvis brugeren har bedt om noget bestemt, eller hvis det trukne ikke kan bære sangen (skriv hvorfor).
 - **3D kun få gange** (brugeren 2026-12-23, sagt igen to gange samme dag: "3D kun nogen gange, men ikke mange gange"): ca. hver 20. video og mindst 8 videoer imellem. Det gælder også fotorealistiske rum bygget i 3D. Byg ellers af fotos, udklip, tryk, papir, tegning, skærme eller ting set oppefra. En gammel stil må godt komme igen, men chancen er lav (ca. 8 %).
 - Tjek idéen mod `stile/README.md`, så den ikke ligner noget, der er lavet. Nyt på alle punkter: ting, sted, kamera, og måden teksten kommer på.
 - Nævner brugeren en stil ved navn, eller sender en reference, så vinder det over lodtrækningen.
 - Skriv idéen i én sætning til brugeren, og gå så i gang.
-- Bagefter: `python3 stile/vaelg_stil.py --gem "Sang" "Stilnavn" medie-id kilde`, og tilføj stilen i `stile/README.md`. Er puljen af medier ved at være tom, så skriv nye ind i scriptet.
+- Bagefter: `python3 stile/vaelg_stil.py --gem "Sang" "Stilnavn" medie-id kilde cover-rolle`, og tilføj stilen i `stile/README.md`. Er puljen af medier ved at være tom, så skriv nye ind i scriptet.
 
 ## Faste ønsker i hver video
 

@@ -102,6 +102,25 @@ Brugerens ord: "Kan du se, han bruger f.eks. musikvideoer eller billeder af rapp
 4. **Materialerne er vidt forskellige:** papirklip, xerox med tape, dugget glas, lysbord, persienne-skygge, streg, neonild, hjemmeside. Aldrig samme to gange.
 5. **Kvitteringer, breve og skærme** bærer små rigtige tekster (rykker, lønseddel, "Ingen signal", "4 ubesvarede opkald").
 
+## Sæt V: 16 referencer (sendt 2026-12-23 kl. 19:23 dansk tid), set billede for billede
+
+Alle 16 er gengangere, og derfor blev de denne gang målt i stedet for bare set: U1, R13, R1, R2, R3, T1 (= R4), R5, R6, R7, R8, R9, R10, R11, R12, S4 og S6. **Tallene og grebene med tider står i `reference-teknik.md`.** Når brugeren sender de samme videoer igen, er det, fordi videoerne skal ligne dem mere, ikke fordi de skal beskrives igen.
+
+Brugerens ord: "… der er f.eks. paper cut, der er f.eks. sådan realistisk stil, noget der er sådan lidt træ-agtigt … det der med glasruden … en rigtig hånd … YouTube-video … hvis han siger Nørrebro, så kommer der Nørrebro … den der ruller sådan en maske op på ham, det ser bare godt ud … Mercedes … i den stil, men hele tiden nye stile og nye idéer … du skal ikke hele tiden bruge coveret … men jo, du må godt bruge coveret i videoen, du må godt sætte et billede af coveret."
+
+| Det, brugeren peger på | Reference | Greb i `reference-teknik.md` | Kode |
+|---|---|---|---|
+| Lidl- og Netto-skilte på ordet | R10 | skilt på pind | `template/ting/skilte.py` |
+| Nørrebro, når det siges | R5 | byskilt som klistermærke | `template/ting/skilte.py` |
+| danske penge, der ligner rigtige i 3D | U1, R10, R12, T1 | regn, stive sedler, buer, lapper der tælles | `template/ting/seddel.py`, `seddeltaeller.py` |
+| Mercedes i videoens stil | T1 | bilen glider ind, stjernen tændes | `template/ting/bil.py` |
+| glasruden og den rigtige hånd | R9 | hånden tørrer, fingerskrift, ringe ved slag | `template/ting/rude.py` |
+| masken, der rulles | R7 | rulles ned, øjnene åbner, lysstrøg i strikken | `template/ting/maske.py` |
+| papirklip, træ, realistisk | T1, R6, R10 | overgange, der gemmer klippet | `template/ting/bil.py` har materialerne |
+| YouTube-siden | R5 | skilte der klikkes, rul, kommentarer | `lyrik-showcase.html` s4 |
+| rapperen fra musikvideoen | R2, R5, R7, R9, R10, R11, R12, U1 | §5 "Rapperen: sådan er han med" | `rapper-og-musikvideo.md` |
+| coveret kun nogle gange | S6 | §6 "Coveret: fire roller" | `stile/vaelg_stil.py` |
+
 ## Det, referencerne har til fælles (brug det som tjekliste for hver ny idé)
 
 1. **Kun ganske få er 3D.** Resten er foto-udklip, tryk, streg, papir, blæk, spray, skærme eller ægte ting fotograferet oppefra.

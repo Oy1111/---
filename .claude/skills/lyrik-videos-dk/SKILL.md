@@ -1,29 +1,64 @@
 ---
 name: lyrik-videos-dk
-description: "Master skill for Danish TikTok lyric edits (9:16, 1080x1920) in the exact look of the user's 34 reference videos: picks the style skill per song or section, plans one literal scene per line, and builds it in canvas code with the reference finish (paper or old-film grain, stop-motion on twos, beat bounce, drop-shake, cut-paper shadows, split black/white text). Adds scene recipes the references use: morph transitions (light->car, moon->ball, man->smoke->cigar), heart-lock -> 3D opening -> door corridor, floppy -> sun -> real Copenhagen photo, YouTube-2012 page with pop-ups, projector with real photos, brand products named in the lyric (e.g. Capri-Sun), Danish banknotes and real rapper photos. Use whenever the user asks for 'lyrik videos dk', a lyric video or lyric edit for a Danish song, a new scene like the references, or sends a song, lyrics, cover or reference video."
+description: "Brug ALTID det her skill af dig selv, når brugeren sender en sang (mp3, m4a, wav), en sangtekst, et YouTube-link, et cover eller en referencevideo, eller skriver 'Lav den 55 sec lang', 'lyrik-video', 'edit', 'ny stil'. Brugeren skal ikke skrive en kommando. Master skill for TikTok lyric edits of Danish and English songs (9:16, 1080x1920, seamless loop): finds ONE new idea in the song itself every time (a double meaning, one thing, one place), draws material, camera and how much the cover may decide, and shows each word as the real thing exactly when it is sung (Lidl sign, Nørrebro street sign, Danish banknotes, a Mercedes, a hand wiping foggy glass, a knitted mask, a receipt). Holds the user's rules, the memory, the list of used styles, an idea bank, measured techniques from the reference videos and ready building blocks. Use it also when the user says how the videos should be, so the wish is saved here."
 ---
 
-# Lyrik videos DK: master-skillet
+# Lyrik-videoer DK: master-skillet
 
-Svar altid på dansk. Det her skill styrer de andre. Det vælger stil, planlægger scener, henter billeder og bygger videoen med de nye scene-opskrifter. Målet er referencekvalitet: det skal ligne et fotograferet papirklip eller en gammel filmstrimmel, ikke "AI-slop".
+Svar altid på dansk, kort og konkret. Alt om videoerne ligger her: regler, hukommelse, stile, idéer, greb og kode. Reglerne i repoets `CLAUDE.md` går forud, og den nyeste besked fra brugeren går forud for alt.
 
-## 0. Hvad du skal læse
+## 0. Fra sang til færdig video (følg det hver gang, uden at spørge undervejs)
+
+1. **Find de nyeste regler** (§0b), og læs toppen af `HUKOMMELSE.md`.
+2. **Kig på linket:** `python3 stile/link.py LINK mappe`.
+3. **Træk:** `python3 stile/vaelg_stil.py`. Den giver kilde, kamera, klipperytme, coverets rolle og tre greb.
+4. **Find idéen i sangen** med `references/idebank.md` (§1 opskriften, §2 ord med to betydninger). Tjek den mod `stile/README.md`. Skriv idéen til brugeren i én sætning, og gå i gang.
+5. **Lyd og ordtider** (§1.1), udsnit på et helt antal slag, og loop-lyd.
+6. **Scene-plan:** én bogstavelig hændelse pr. linje, præcis på ordet (§3). Brug 4-6 greb fra `references/reference-teknik.md`.
+7. **Byg.** Se først, om tingen allerede findes i `template/ting/` (skilte, sedler, bil, maske, rude, kæde, seddeltæller, papirer) eller i en tidligere videos mappe.
+8. **Se det hele på kontaktark**, ret, render, og mål loop og ordtider (§5).
+9. **Send videoen**, så snart den er klar.
+10. **Gem alt i skillet** (§0c), commit og push.
 
 | Behov | Læs |
 |---|---|
-| Bevægelse, finish og overgange (ALTID) | skill **stil-overgange** (SKILL.md + `references/finish-referencekvalitet.md`) |
-| Den nye værktøjskasse: morph, delt tekst, gammel film, skygger, røg, 3D-hjerte, døre, YouTube, projektor, brands, sedler | `references/scene-opskrifter.md` |
-| Billeder fra nettet, rappere, brands, penge, kreditering | `references/billeder-og-brands.md` |
-| Hvilken referencevideo viser hvad | `references/reference-katalog.md` |
-| Kørende kode | `template/piktogram-noir.html` (N21-grammatik) og `template/lyrik-showcase.html` (V3/V4/V5/N10-scener). Begge bruger `template/fin.js` |
+| Hvad der virker, fælder, og alt brugeren har ønsket (med dato) | `HUKOMMELSE.md` |
+| Nye idéer, ord med to betydninger, "når sangen siger …" | `references/idebank.md` |
+| Grebene i referencerne med tider, tekst, overgange, rapperen, coverets fire roller | `references/reference-teknik.md` |
+| Hvilken referencevideo viser hvad, og tjeklisten for en ny idé | `references/reference-katalog.md` |
+| Alle stile, der er brugt, og lodtrækningen | `stile/README.md`, `stile/vaelg_stil.py`, `stile/historik.json` |
+| Opskrift på hver stil, scene for scene (§A til §AS) | `references/scene-opskrifter.md` |
+| Rapperen som udklip, musikvideo, maske | `references/rapper-og-musikvideo.md` |
+| Billeder fra nettet, brands, penge, kreditering | `references/billeder-og-brands.md` |
+| Færdige ting i kode (skia og numpy) | `template/ting/README.md` |
+| Finish i canvas-stile | skill **stil-overgange** (`references/finish-referencekvalitet.md`) |
 
-## 0b. Før du starter: find de NYESTE regler (brugeren 2026-12-22)
+Kommandoerne kører fra repoets rod, hvor `stile/` og `HUKOMMELSE.md` er genveje ind i skillet. Er skillet hentet som plugin uden repoet, så brug skillets egen mappe foran stien.
 
-Reglerne og stil-listen ligger på arbejds-grenene, og en ny session starter ofte fra en gammel gren. Brugeren måtte derfor minde om en regel, der allerede var gemt. Gør altid dette først:
+## 0b. Find de NYESTE regler (brugeren 2026-12-22)
 
-1. `git ls-remote --heads origin`, find grenen med det nyeste commit (`gh api repos/<ejer>/<repo>/commits/<sha> --jq .commit.committer.date`), og læs dens `CLAUDE.md`, `stile/README.md` og dette skill.
-2. Er din gren en forfader til den, så `git merge --ff-only origin/<gren>`, før du bygger noget.
-3. Faste regler: **træk stilen med `python3 stile/vaelg_stil.py`** (næsten altid ny, sjældent en gammel, 3D er kun én af mulighederne; 2026-12-23), sømløst loop på helt antal slag, vandmærke RAPFRADK (danske sange) / MUSICFRAMES (engelske sange), ingen SFX, præcis ord-sync, gem stilen bagefter.
+Reglerne ligger på arbejds-grenene, og en ny session starter ofte fra en gammel gren. Brugeren har måttet minde om regler, der allerede var gemt. Gør derfor altid dette først:
+
+1. `git fetch origin`, og find grenen med det nyeste commit: `git for-each-ref --sort=-committerdate --format='%(committerdate:iso) %(refname:short)' refs/remotes/origin | head`.
+2. Læs dens `CLAUDE.md` og dette skill (`git show origin/<gren>:CLAUDE.md`). Er din gren en forfader til den, så `git merge --ff-only origin/<gren>`, før du bygger noget. Ellers flet det nyeste ind.
+3. Kontoens plugin-udgave af skillet kan være ældre end repoets. Er de uenige, gælder repoets nyeste.
+4. Har en anden gren ændret `HUKOMMELSE.md` eller `stile/` på den gamle plads (almindelige filer i roden), så flet indholdet ind i skillets filer, og behold genvejene.
+
+## 0c. Gem alt i skillet (brugeren 2026-12-23: "så den gemmer alt i skillet")
+
+**Når brugeren siger, hvordan videoerne skal være, eller sender referencer** (samme dag, også uden en sang):
+- ønsket med dato og klokkeslæt øverst i `HUKOMMELSE.md`; ret det gamle punkt, hvis det nye siger noget andet;
+- gælder det hver video, så også i `CLAUDE.md`;
+- nye referencer i `references/reference-katalog.md` (idéen i én sætning, materialet, vittighederne) og nye greb med tider i `references/reference-teknik.md`.
+
+**Efter hver video:**
+- `python3 stile/vaelg_stil.py --gem "Sang" "Stilnavn" medie-id kilde cover-rolle`;
+- en række i `stile/README.md` og et preview (`stile/preview/<navn>.jpg`, 8 billeder side om side);
+- en opskrift i `references/scene-opskrifter.md` (idéen, linje → scene, motoren, hvad der blev rettet);
+- det, der virkede, og fælderne, i `HUKOMMELSE.md`, og videoen på listen nederst;
+- ting, der kan bruges igen (et skilt, en bil, en overgang), som et modul i `template/ting/`;
+- to nye idéer i `references/idebank.md`, og streg den brugte;
+- commit og push til arbejds-grenen.
 
 ## 1. Arbejdsgang (følg den hver gang)
 
@@ -32,10 +67,9 @@ Reglerne og stil-listen ligger på arbejds-grenene, og en ny session starter oft
    - Eller brug `template/timing/`. **Bedst: `ctc_align.py`** (forced alignment af den kendte tekst med omnilingual 1B CTC, på både vokal og mix). Whisper turbo (`fine.py`/`ver.py`) bruges kun til at afgøre usikre ord. Resultatet skrives i markup-filen `tekst.txt` → `gen.py` → `timing.js`. Se README'en og lyric-video-cinematic §8.
    - BPM: autokorrelation af onset-envelopen, ikke `librosa.beat.beat_track` (gav 125 i stedet for 94 BPM på drill).
    - Uden lyd: lav et beat med `template/beat6.py` som skabelon (kun numpy, 90 BPM, SFX på hver hændelse).
-2. **Kig på YouTube-linket først: `python3 stile/link.py LINK mappe`** (brugeren 2026-12-23: "kig altid på det link, jeg sender"). COVER = byg stilen ud fra coveret (teknik, farver, motiv, skrift), og spring lodtrækningen over. MUSIKVIDEO = billeder af rapperen må bruges, men kun nogle gange.
-   **Træk ellers stilen: `python3 stile/vaelg_stil.py`** (brugeren 2026-12-23: tilfældigt, næsten altid ny, lav chance for en gammel). **En NY næsten hver gang** (brugerens ønske 2026-12-19: "lav ny stil hver edit og gem alle styles"). Se `stile/README.md` for alle stile, der allerede er brugt, og vælg en, der ikke står der, medmindre brugeren beder om en bestemt stil ved navn. Når videoen er færdig: tilføj stilen i `stile/README.md` (navn, udseende, sang, mappe, opskrift) og et preview (`stile/preview/<navn>.jpg`, 8 frames side om side), og skriv en opskrift i `scene-opskrifter.md`.
+2. **Kig på YouTube-linket først: `python3 stile/link.py LINK mappe`** (brugeren 2026-12-23: "kig altid på det link, jeg sender"). MUSIKVIDEO = billeder af rapperen må bruges, men kun nogle gange. COVER = coveret styrer **kun nogle få gange** hele stilen (brugeren 2026-12-23 kl. 19.23); ellers bruges kun farverne, eller et billede af coveret er med som en ting. Lodtrækningen siger hvilken.
+   **Træk stilen: `python3 stile/vaelg_stil.py`** (brugeren 2026-12-23: tilfældigt, næsten altid ny, lav chance for en gammel). **En NY næsten hver gang** (brugerens ønske 2026-12-19: "lav ny stil hver edit og gem alle styles"). Se `stile/README.md` for alle stile, der allerede er brugt, og vælg en, der ikke står der, medmindre brugeren beder om en bestemt stil ved navn. Når videoen er færdig: tilføj stilen i `stile/README.md` (navn, udseende, sang, mappe, opskrift) og et preview (`stile/preview/<navn>.jpg`, 8 frames side om side), og skriv en opskrift i `scene-opskrifter.md`.
    **Skift også medie (brugerens rettelse 2026-12-21):** ikke ægte fotos hver gang. Vælg mellem fx helt tegnet/illustreret, glød/partikler, tekstil, tryk, spil, fotocollage, rapperens foto eller musikvideo-frames, og brug ikke samme medie to videoer i træk. Penge kan være én seddel i 3D, tegnet i stilens udtryk. Rapperen (foto/musikvideo) kun i nogle edits. Se sæt R i `references/reference-katalog.md`.
-   **Tidligere:** Brug tabellen i §2: ud fra coveret, stemningen eller brugerens ønske. Én stil pr. video, eller én pr. del i en lang sang. Er der et cover, så byg verdenen i coverets farver og motiver (V5 og N07 starter med coveret).
 3. **Scene-plan: én bogstavelig scene pr. linje.**
    - Overgangene skal være *morph eller match-cut*, ikke bare klip. Det, der slutter en scene, bliver til det, der starter den næste.
    - Skriv planen som en tabel: tid, tekst, motiv, overgang ind, hvad lander på beatet.
@@ -74,6 +108,14 @@ Reglerne og stil-listen ligger på arbejds-grenene, og en ny session starter oft
 | **Dugget rude** (fingertegning og håndskrift i duggen på en bilrude om natten; byens bokeh skinner gennem stregerne, røde nøgleord lyser fra et rødt lys udenfor; aftryk af hånd/knytnæve/læber, flipbog hvert slag, dryp; ting bag glasset; alt dugger til igen som loop) | – | dette skill: `icekiid-cypher/` + opskrift §AI |
 | **Modellervoks** (claymation: alt i ler, stop-motion på 2'ere, blød ler-skygge + fingeraftryk + slagskygge, boil; rullede ler-bogstaver der popper og bliver mast; ting bliver mast og nye popper op; lerklump som loop) | – | dette skill: `icekiid-cypher-ler/` + opskrift §AJ |
 | **Neonlys-film** (fotorealistisk 3D-spillefilm renderet i Blender/Cycles: én våd københavnsk natgade, rigtige figurer, lysspor, flammer, ur, badekar med guld, fest; hvert vers-afsnit har sin egen duotone-farve; teksten opfører sig som ordet; loop: vennen er tilbage på polaroiden) | – | dette skill: `langt-vaek/` + opskrift §AK |
+| **Vaskekælderen** (ægte ting som plader pr. lysgruppe: tromlen er verden, displayet tæller ned) | – | dette skill: `vender-i-morgen/` + opskrift §AL |
+| **Alt er kort** (samlekort på sort is oppefra, rapperen som sort-hvidt udklip på 1/1-kortet) | – | dette skill: `kold-sport/` + opskrift §AN |
+| **Andedammen** (lysmaling over en å om natten, chatten er lysende badeænder) | – | dette skill: `chat-freestyle/` + opskrift §AO |
+| **Løvblæseren** (efterårsblade på ægte belægning oppefra, ordene blæses fri) | – | dette skill: `lige-nu/` + opskrift §AP |
+| **Den røde tråd** (coveret levende i mørkeblå og hvid streg, vinen er den eneste farve) | – | dette skill: `jesu-blod/` + opskrift §AQ |
+| **Karaokemånen** (gamle farvefilm, månen er den hoppende bold) | – | dette skill: `moonlight/` + opskrift §AR |
+| **Knoglefolket** (hvid blyant på sort papir, halvmåner som parenteser om ordene) | – | dette skill: `moonlight-cover/` + opskrift §AS |
+| **Træsnit-motor** (klar, ikke brugt endnu) | – | opskrift §AM |
 | **Y2K-web / YouTube 2012** | V4 | dette skill: s4 + stil-overgange (`stil-kit.html` page/xpDialog) |
 | **Projektor med rigtige fotos** | N10 | dette skill: s5 + `billeder-og-brands.md` |
 | Diskette/cover → sol/måne → by | V5, N07 | dette skill: s1 (3D pop-up-København) eller nat-streg-lyric-stil (streg-by) |
@@ -88,6 +130,7 @@ Reglerne og stil-listen ligger på arbejds-grenene, og en ny session starter oft
 
 ## 3. Ord → objekt (bogstaveligt, med de ægte ting)
 
+- **Se først i `template/ting/`** (færdig kode i skia, kan farves og lægges ind i alle stile): butiksskilte på pind og som neon, byskilt, gadeskilt og vejskilt, danske sedler der bøjer og flyver, seddeltæller, samme bil i ti materialer, kæde og ur, strikket maske der rulles ned, dugget rude med finger, hånd og vandstand, bon, rykker, lønseddel, papir der rives eller brænder. **Skiltet, bilen eller sedlen er helt fremme i samme billede, som ordet er sunget** (0,1-0,2 s), og det, der er landet, bliver liggende.
 - **Brand nævnt i teksten** (Capri-Sun, Cocio, Faxe Kondi, Haribo, Nike, Louis Vuitton …): tegn det ÆGTE produkt genkendeligt.
   - Rigtig form, farver og navnetræk, men som animeret papir/vektor med skygge.
   - Det falder ind med drop-shake og drejer i 3D (`cos(th)`-skalering + glans der flytter sig).
@@ -101,16 +144,15 @@ Reglerne og stil-listen ligger på arbejds-grenene, og en ny session starter oft
 - **Ægte fotos skal klippes UD (brugerens krav 2026-12-21):** aldrig et rektangulært foto lagt oven på scenen. Fjern baggrunden (`spor-6/tools/udklip.py`, rembg/ISNet), giv udklippet sakse-kant og skygge, og animér det i stilen. Brug rapperens foto/musikvideo-frames, når brugeren sender dem (YouTube er blokeret her). Se `billeder-og-brands.md` §1b.
 - **Penge / kroner / "lapper"**: brug BRUGERENS EGNE billeder af danske sedler og mønter i `assets/penge/` (sendt 2026-12-21, se `assets/penge/README.md`): udklippede 1000/500/200/100/50-sedler og 9 mønter, der regner, stables, tælles og triller. Altid i bevægelse/perspektiv, aldrig en flad printbar 1:1-kopi.
   - Lav aldrig en 1:1 printbar kopi af en rigtig seddel: altid stiliseret, skæv eller i perspektiv.
-- **København / by / et sted**: vis stedet i **stilens eget medie** (tegnet, klippet, trykt, syet, projiceret …) med dybde og liv, og lad det gøre det, linjen siger. Ikke et foto sat ind som baggrund. `city()` (3D-by) bruges kun, når stilen er trukket som 3D, eller brugeren beder om det (2026-12-23).
-  - Brug `city()` i `lyrik-showcase.html`: en kanal i Nyhavn-stil, der folder sig op som en pop-up-bog, med gavle, tage, skorstene, både, lygter og spejling. Kameraet flyver ind.
+- **Nørrebro, København, en by, et sted**: skiltet med navnet kommer op på ordet, og stedet vises i **stilens eget medie** (tegnet, klippet, trykt, syet, projiceret …) med dybde og liv, og det gør det, linjen siger. Et foto er kun med, når det er en ting i scenen (side, postkort, polaroid, skærm, udklip), ikke som baggrund. `city()` (3D-by) bruges kun, når stilen er trukket som 3D, eller brugeren beder om det (2026-12-23).
+  - I 3D: `city()` i `lyrik-showcase.html`, en kanal i Nyhavn-stil, der folder sig op som en pop-up-bog, med gavle, tage, skorstene, både, lygter og spejling. Kameraet flyver ind.
   - Til noir: skylinen `kbh()`.
-  - Fotos bruges KUN som "billede i billedet" (projektor, ramme, avis).
 - **Danmark / landet**: lon/lat-kortet `denmark()` folder ud (piktogram-noir).
 - **Fart / bil / "250"**: cabrio fra lyskeglen, speedometer med fartstriber (`speedo()`).
 - **Røg / "røg" / cigar**: plume-røg med kornet stipple (`FIN.plume` + mønster), aldrig glat grå.
 - **Hjerte / følelser**: hjerte-lås med øje → åbner → døre (V3).
 - **Internet / "kan du huske"**: YouTube 2012-siden med pop-up-skilte og note-pillen "Kan du huske, da man så lyrics sådan her?".
-- **Gambling-ord censureres på skærmen (brugerens krav 2026-12-21, TikTok tillader ikke gambling):** "lotto" skrives "L*TTO" (en stjerne i stedet for en vokal), og det samme gælder casino, bet/odds, poker, jackpot og lignende. Sæt stjernen allerede i markup-filen (`!*l*tto`; `mk.py` fjerner kun `*` og `!` foran ordet). Lyden røres ikke. Spørg brugeren, før gambling-billeder (lottokugler, spillemaskiner) tegnes.
+- **Gambling-ord censureres på skærmen (brugerens krav 2026-12-21, TikTok tillader ikke gambling):** "lotto" skrives "L*TTO" (en stjerne i stedet for en vokal), og det samme gælder casino, bet/odds, poker, jackpot og lignende. Sæt stjernen allerede i markup-filen (`!*l*tto`; `mk.py` fjerner kun `*` og `!` foran ordet). Lyden røres ikke. Undgå lottokugler, spillemaskiner og roulette i billedet, og find noget andet, der siger det samme.
 - **Gangster-/rapsange vises bogstaveligt (brugerens ønske 2026-12-18):** står der kniv, piller, pistol, machete eller "shooters", så tegnes det: en realistisk kniv i hjertet med smerte (blod løber, hjertet banker, rødt i kanten), piller der vælter ud, folk fra blokken med machetes/pistoler, banden der skyder i alle retninger. Ingen pæne omskrivninger (istap for kniv, snebolde for skud). Hold det stiliseret: skud rammer ting (gnister, kuglehuller, sne der sprøjter), aldrig mennesker, og ingen blod på mennesker. Rigtige kunstnere tegnes ikke med våben. Kode: `december-tagning/weapons.js` (`knifeReal`, `pistolReal`, `pistolSil`, `macheteDraw`, `muzzle`, `tracer`, `pillBottle`). Slå gadesprog op ("gøb"/"bøs" = pistol, "tchicka" = pige, "trammer" = tremmer).
 
 ## 4. Finish-passet (skal med i hver video)
@@ -155,6 +197,14 @@ Objekter **bouncer på beatet** (`FIN.bounce`: squash/stretch 2–4 %). Alt, der
 - `render-chunks.sh`: render i bidder på ~420 frames (én lang Remotion-render med tung SVG dør med Chrome-OOM).
 - **Glatte 2,5D-stile** (én verden, kamera-rejse): ingen 2'ere. Brug i stedet bob + weave + drift, så "moving" når ~0,7 i `finish_scan.py` (uden dem: 0,51).
 - **Ord-slam på lange ord:** skalér slam ned (0,35× for ord over 8 bogstaver), ellers klippes de ved kanten.
+
+## 5c. Motorerne i Python (skia og numpy), der er bedst lige nu
+
+De seneste syv videoer er bygget sådan, og hele filmen renderer på 5-20 minutter:
+- **Én fil pr. scene, en fælles motor**, og `samlet.py` med tidslinjen. Kør med `python3 samlet.py ark|video|stills`.
+- **Fire processer ad gangen, 12 bidder i kø** (`xargs -P4`). Frys koden i en egen mappe, før renderen starter.
+- **Kontaktark af hele filmen før render**, og bagefter 3 billeder på hver side af hvert klip.
+- Eksempler at kopiere fra: `jesu-blod/kode/` (streg og udklip), `lige-nu/kode/` (blad-motor, ting i tusindvis), `kold-sport/kode/` (kort og papir oppefra), `moonlight/kode/` (gamle film), `moonlight-cover/kode/` (blyant).
 
 ## 6. Værktøjer og plugins (undersøgt 2026-12-10)
 

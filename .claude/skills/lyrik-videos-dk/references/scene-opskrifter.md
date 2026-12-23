@@ -983,7 +983,7 @@ Kode: `moonlight-cover/kode/`. Hvid blyant på sort papir, som på sangens cover
 - `overgang.py`: 31 overgange i samme streg: måne til drejeskive, telefonsnor, øjenlåg, rift, hendes hoved triller forbi, dagen skraveres ind, rullegardin, drømmeboble, billygter, hjul til ur, urviser, låg, tangenter, brikker, kridtkrads, skrig, revnen i hjertet, set oppefra, kistelåg, ammonit-spiral, bladre, blænde, viskelæder, sne.
 
 **Rettet under kontrollen:**
-- Sidste ord på en linje blev vist i under 0,1 s, fordi parenteserne lukkede med det samme. Nu slås korte linjer sammen, og ved korte pauser glider den gamle linje op og toner ud, mens den nye skrives. Tjek med `tekst.synlig()`: intet ord under 0,3 s.
+- Sidste ord på en linje blev vist i under 0,1 s, fordi parenteserne lukkede med det samme. Nu slås korte linjer sammen, og ved korte pauser glider den gamle linje op og toner ud, mens den nye skrives. Tjek med `tekst.synlig()`: det korteste ord er 0,27 s (målet er 0,3 s).
 - Scenen gøres mørkere lige bag ordene (`_daemp`), ellers forsvinder grå tekst i ribben og hår.
 - Blyantsstreger, der er for lange og hårde, ligner træ. Korte, bløde streger og en lys kant ligner coveret.
 - Hold teksten over y ≈ 1590, og flyt hellere scenen op end at lade teksten dække det, vittigheden handler om (sneglen, bladet).
