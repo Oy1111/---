@@ -898,6 +898,44 @@ Kode: `jesu-blod/kode/`. Ren 2D i skia og numpy: dele klippet ud af coveret plus
 
 **Regler for stilen:** mørkeblå (3, 20, 43), hvid (252, 251, 246) og vin (203, 18, 45), aldrig andre farver. Kun det, der er vin eller hjerte, er rødt. Skrift: Londrina Solid. Personen på coverets seng er nøgen og er aldrig med; sengen er tom.
 
+## AR. Karaokemånen: månen er den hoppende bold, og gamle farvefilm spiller teksten ("D1ma – Moonlight", ny idé, 2026-12-23)
+
+Kode: `moonlight/kode/`. Rigtige filmstykker fra 1937–1961, NASA's månekort på en kugle og karaoke-ord, der farves fra venstre. Ingen 3D-verden og ingen AI-billeder.
+
+**Idéen i én sætning:** en karaokevideo fra 90'erne, hvor månen er bolden, der hopper fra ord til ord, præcis når det bliver sunget.
+
+**Hvorfor den virker:** titlens ting (månen) er det, der læser teksten op. Bolden binder 35 meget forskellige filmklip sammen, og fordi klippene er rigtig film, ligner det ikke noget, der er lavet i kode. Klippene er valgt, så de spiller ordet, tit med en vittighed.
+
+| Linje | Film | Hændelse på ordet |
+|---|---|---|
+| Vi danser kun i moonlight | kvinde i hvidt slør, så dans i hvid kjole | månen kommer frem bag sløret, og de to O'er i m-oo-nlight bliver til måner |
+| Jeg ringer først, når du er derhjemm' | sort telefon, kvinde i telefonen | et tag lægger sig over "derhjemm'" |
+| den måde, du bærer dig selv | skelet i profil fra en film om holdning | |
+| flyvende fra natten til solen kalder | kvinde springer, by om natten, så solopgang fra rumstationen | "INDGÅENDE OPKALD: SOLEN KL. 06.00", svar eller udsæt; månen trykker |
+| ikk' noget rundt om håndleddet | armbåndsur | månen kredser om uret |
+| øjne har fat i min lomm' | øje helt tæt på | en jeanslomme kommer op, og månen falder i |
+| historier, vi har oplevet | biografsal, så seks felter | hvert ord får sit eget minde fra videoen indtil nu |
+| kør langsommer' | natkørsel | filmen går i slowmotion |
+| klokken for mange for mig | urskive | månen er selve urskiven |
+| tænd op en sang | plade, der sættes på | |
+| balance for mig / vælter | linedanser, så bowling | månen er bowlingkuglen |
+| ikk' den samm' for dig? | kvinde i spejl | spejlbilledet vender på hovedet |
+| bange for mig | kranie, så skrig | |
+| hvor du ender | par i bil, så vej | |
+| fortiden | filmstrimmel, der spoler tilbage i sepia | |
+| Kender ikk' vores liv | nøglehul | filmen ses gennem nøglehullet |
+| den her mand er på forsiden | presse, så avisen "Måneposten" | sangens cover er forsidebilledet |
+| afhængigt af årstiden | fire årstider i et hjul | hjulet drejer på ordet |
+| Natten, det' vores tid | by om natten under NASA's måne | LIKE, FØLG og SKRIV som karaoke-menu, "KARAOKE-SCORE" tæller op |
+
+**Motoren (genbrug den):**
+- `bold.py`: banen er regnet ud på forhånd gennem alle ordtider. Bolden lander på midten af ordet, trykker det ned og farver det, mens den ruller hen over det. Skift kuglen ud med en bold, en dråbe eller en mønt.
+- `hent.py`: Internet Archive kan hentes stykvis (`ffmpeg -ss … -i https://archive.org/download/ID/FIL -t …`), så en film på 1 GB koster 3 sekunder. Søg i Prelinger-samlingen. `10mbps`-udgaverne er 1440×1080 og kan fylde hele skærmen.
+- `grund.py`: `klip()` beskærer 4:3 til 9:16 med eget midtpunkt, `duo()` og `blaa()` giver alle klip samme måneskins-farver, så film fra 14 kilder passer sammen.
+- `overgang.py`: 34 overgange med noget fra klippet: hjerte, persienne, øjenlåg, ned i lommen, rift, pladen drejer, nøglehul, avisside, vinduesvisker, hjulnav.
+
+**Rettet under kontrollen:** brug absolutte sekunder i den hele film, ikke i et udklip (udklip med `-c copy` starter 1–3 billeder forkert). Film med ansigter skal beskæres efter ansigtet, ikke midten. Teksten skal have mørk kant og blød skygge, for bunden skifter hele tiden.
+
 ## AM. Træsnit-motor (klar, endnu ikke brugt i en video)
 
 Kode: `template/traesnit/` (`ts.py` = farver, streg og tryk på washi-papir; `fig/` = figurer og tøj fra Blender lavet om til streg). `press()` trykker flade farver (C) og sort stregblok (K) med årer, ujævn farve og forskudte plader. Brug den, når lodtrækningen giver `haandvaerk`, og sangen kan bære et gammelt japansk eller nordisk træsnit.

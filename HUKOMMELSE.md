@@ -29,6 +29,9 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Det virker (genbrug)
 
+- **Rigtig gammel film kan hentes i sekunder.** Internet Archive (Prelinger) er offentlig ejendom, kræver ingen nøgle, og `ffmpeg -ss … -i https://archive.org/download/ID/FIL -t 3` henter kun de sekunder, der skal bruges. Søg efter det, ordet betyder, og giv alle klip samme farver (`duo()` i `moonlight/kode/grund.py`). Det er det nærmeste, vi kommer en rigtig musikvideo, når rapperens egen ikke kan hentes.
+- **Lad titlens ting læse teksten op.** Månen er karaoke-bolden og hopper fra ord til ord (`bold.py`, §AR). Så er synkroniseringen selve idéen.
+- **Prøv altid hentningen i en tom mappe, og sammenlign med originalen billede for billede.** I Moonlight var fire klip forskudt 1–3 billeder, fordi de var klippet ud med `-c copy`.
 - **Er linket et cover, så skær coveret i levende dele.** iTunes giver det i 3000 px (`https://itunes.apple.com/search?term=…&country=dk&entity=song`, og skift `100x100bb` i `artworkUrl100` ud med `3000x3000bb`). Klip personen, armen og planten ud, mal rummet rent bagved, og tegn resten i samme streg. Så kender man coveret igen på første billede, og alt nyt hører til (Den røde tråd, §AQ, `jesu-blod/kode/`).
 - **Tegn i farvekode, og giv farver til sidst.** Rød kanal = streg, grøn = accentfarve, sort = grund. Ét filter til sidst laver coverets farver, trykkant og papirkorn. Udklip og nye tegninger smelter sammen, og en scene kan vendes til negativ med ét tal.
 - **Én farve med én betydning** (kun vin er rød) gør 25 forskellige scener til én film. Lad farven løbe fra scene til scene, også op i bogstaverne.
@@ -283,6 +286,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Lavede videoer på denne gren
 
+- 2026-12-23: D1ma - Moonlight · Karaokemånen (rigtige farvefilm fra 1937–1961 + NASA's måne som hoppende bold, 35 skud, 34 overgange, 54,47 s = 27 takter ved 119 BPM, looper). Bagefter bad brugeren om, at stilen bygges ud fra coveret, når linket er et cover; det gælder fra og med Jesu Blod. Projekt: `moonlight/`.
 - 2026-12-23: Ukendt Kunstner - Jesu Blod · Den røde tråd (stilen er bygget ud fra coveret, som brugeren bad om; 2D-streg i mørkeblå, hvid og vin, 25 scener, 22 overgange, 56,00 s = 28 takter ved 120 BPM, looper: vers 1 fra "Hvis harddisken" til "på hovedet"). 56 og ikke 55 s, fordi 27½ takt giver et skævt loop. Projekt: `jesu-blod/`.
 - 2026-12-23: Ukendt Kunstner - Lige nu · Løvblæseren (efterårsblade på ægte belægning set lige oppefra, ordene blæses fri; 2D med fotos og udklip, 20 scener, 55,17 s = 20 takter ved 87 BPM, looper: omkvædets fire første takter + vers 1 uden de fire første linjer). Projekt: `lige-nu/`.
 - 2026-12-23: Sondergaard - Chat Freestyle · Andedammen (lysmaling over en å om natten, chatten er badeænder; ægte 360°-foto + udklip, 35 scener, 54,63 s = 33 takter ved 145 BPM, looper: omkvæd 1 + verset + omkvæd 2, uden den talte intro og sidste gentagelse). Lodtrækningen gav først en gammel stil ("Skærmtid"); den blev trukket om, fordi brugeren samme dag to gange bad om en ny stil hver gang. Projekt: `chat-freestyle/`.
