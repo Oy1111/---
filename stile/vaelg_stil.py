@@ -5,6 +5,7 @@
   python3 stile/vaelg_stil.py --gem "Sang" "Stilnavn" medie-id kilde   skriv den færdige video i historikken
   python3 stile/vaelg_stil.py --test 20000         mål chancerne
 
+FØRST: python3 stile/link.py LINK. Er linket et cover, bygges stilen ud fra coveret, og det vinder over lodtrækningen (brugeren 2026-12-23).
 IDÉEN kommer altid fra sangen selv (titel, hovedord, dobbeltbetydning). Lodtrækningen bestemmer kun, hvad
 billederne laves af: rapperens musikvideo/fotos, ægte ting, et ægte sted, håndværk/tegnet, en skærm eller 3D.
 Ca. 92 % helt nyt, ca. 8 % en gammel stil igen. Samme kilde kommer aldrig to gange i træk. 3D kommer kun ca. hver 20. gang

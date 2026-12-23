@@ -86,7 +86,23 @@ Brugerens ord: "Kun nogen få gange at 3D skal være der … så der 3D kun noge
 | T5 | (natkørsel) | Vi kører bag en sort bil hele vejen, og teksten står på vejen | navy streg | – |
 | T6 | Dahaa – Klik | Skilte og piktogrammer | creme, sort og ét rødt | – |
 
-## Det, de 43 referencer har til fælles (brug det som tjekliste for hver ny idé)
+## Sæt U: 16 referencer (sendt 2026-12-23 kl. 17:29 dansk tid)
+
+Brugerens ord: "Kan du se, han bruger f.eks. musikvideoer eller billeder af rapperen, det er også sådan, du skal gøre … du gør det fint nok godt nu … hvis han sagde Lidl, så kommer der et Lidl-skilt op, eller Netto … hele tiden nye stile og nye idéer … behold som du gør nu, men tilføj noget mere." Femten er gengangere: R1 (For Livet), R2 (Gadepenge), R3 (Frk. Escobar), R5 (YouTube 2012), R6 (2 Steppers), R7 (Top Boy), R8 (2 telefoner), R9 (Gilli bag glasset), R10 (DC: muren), R11 (lup på lysbord), R12 (benzinstander), R13 (Jalousi), S4 (højhuset), S7 (Paris), T1 (Branco: hjertet og dørene). Den nye:
+
+| # | Sang (fra videoen) | Idéen i én sætning | Billederne er lavet af | Små "rigtige" tekster og vittigheder |
+|---|---|---|---|---|
+| U1 | Carmon – 47 ("Den her er til dig RemonGhide") | Rapperen sidder stille på bagsædet, og alt i teksten sker i bagruden bag ham | udklippet foto af rapperen + tegnet, levende bagrude | vejskilt "47", guldkæde og Rolex dingler ned foran ruden, ruden løber fuld af vand på "drukner", bilen kører ned i p-kælderen på "bunden", lilla 500-sedler blæser gennem kabinen, seddeltælleren tæller til 47, banner på broen |
+
+**Det, brugeren selv peger på:**
+
+1. **Rapperen er med**, som foto, udklip eller filmet (R2, R5, R7, R9, R10, R11, R12, U1). Kun ansigtet eller øjnene er nok: en stribe gennem duggen, en firkant i lommen, et portræt over benzinstanderen.
+2. **Ordet kommer op som tingen selv, på ordet:** ALDI- og Lidl-skilt på pinde bag muren (R10), 1000-kr-sedler der regner (R2, R9, R10), gult gadeskilt NØRREBRO, GALGEBAKKEN og AARHUS V over et gadefoto (R5), sort Mercedes tegnet i stilens egne farver (T1), Maybach (R7), tommy gun på muren (R10).
+3. **En fysisk hændelse er selve effekten:** hånden tørrer duggen af, og ansigtet kommer frem (R9), masken strikkes op over ansigtet række for række (R7), muren bygges sten for sten (R10), kæden på cyklen driver rundt om hovedet (R5).
+4. **Materialerne er vidt forskellige:** papirklip, xerox med tape, dugget glas, lysbord, persienne-skygge, streg, neonild, hjemmeside. Aldrig samme to gange.
+5. **Kvitteringer, breve og skærme** bærer små rigtige tekster (rykker, lønseddel, "Ingen signal", "4 ubesvarede opkald").
+
+## Det, referencerne har til fælles (brug det som tjekliste for hver ny idé)
 
 1. **Kun ganske få er 3D.** Resten er foto-udklip, tryk, streg, papir, blæk, spray, skærme eller ægte ting fotograferet oppefra.
 2. **Idéen kan siges i én sætning**, og den kommer fra titlen eller hovedordet.
