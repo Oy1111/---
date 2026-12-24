@@ -35,6 +35,8 @@
 
 - Brugeren om klippet med nummer 7-12: **"NEJ LAV PRÆCIS SÅEN I DEN STIL SOM VIDEOERNE OGSÅ LAV IGEN"** og **"Gem alt ned"**.
 - **Sender brugeren videoer og siger "lav sådan nogen", så byg udseendet direkte efter en bestemt af dem:** samme slags billede, lys, farver, skrift, placering, tempo og overgange. Læg et prøvebillede ved siden af referencens eget billede, og ret, til de to ligner hinanden. En ny idé "i samme ånd" er ikke nok. Det går forud for "ny stil til hver edit", når brugeren selv peger på videoerne.
+- **Tre af referencerne er bygget efter mål og lavet som hele videoer** (sendt 2026-12-24 om aftenen): **Projektoren** (som Gadepenge, Lamin – 100 %), **Revet fotokopi** (som Top Boy, Node – Pull Up) og **Lysbordet** (som Holy Moly, Branco – Ingen introduktion). Motorerne ligger i skillets `template/lys/projektor/`, `fotokopi/` og `lysbord/`, hver med mål i px og en hel video som eksempel. Siger brugeren "som Top Boy" eller navnet: `python3 stile/vaelg_stil.py --brug "top boy"`. Brugeren har ikke svaret på dem endnu.
+- Skal en ny reference rammes: mål den, læg ét prøvebillede lige under referencens, og byg først resten, når de to ligner hinanden (`references/reference-teknik.md` §2b3).
 - Sangen, billederne af rapperen og vandmærket er brugerens egne. Navn og logo fra den, der lavede referencen, kommer aldrig med.
 - Gem og push undervejs, ikke først til sidst.
 

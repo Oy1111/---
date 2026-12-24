@@ -1279,6 +1279,22 @@ Kode: `template/lys/opslag/` (motoren `papir.py` og `README.md`) og `template/ly
 
 Kode: `template/traesnit/` (`ts.py` = farver, streg og tryk på washi-papir; `fig/` = figurer og tøj fra Blender lavet om til streg). `press()` trykker flade farver (C) og sort stregblok (K) med årer, ujævn farve og forskudte plader. Brug den, når lodtrækningen giver `haandvaerk`, og sangen kan bære et gammelt japansk eller nordisk træsnit.
 
+## AZ. Tre hele videoer bygget direkte efter tre referencer (Lamin, Node og Branco, 2026-12-24 aften)
+
+Lavet, da brugeren om nummer 7-12 skrev: "NEJ LAV PRÆCIS SÅEN I DEN STIL SOM VIDEOERNE OGSÅ LAV IGEN". Udseendet er referencens, og sangen, billederne af rapperen, idéen pr. linje og vandmærket er vores egne.
+
+| Video | Efter | Kode | Længde |
+|---|---|---|---|
+| **Lamin – 100 %** (Projektoren) | R2 Gadepenge | `template/lys/projektor/eksempel/lamin.py` | 30,0 s, 64 slag, 22 billeder |
+| **Node – Pull Up** (Revet fotokopi) | R7 Top Boy | `template/lys/fotokopi/eksempel/node.py` | 28,8 s, 64 slag, 16 sider |
+| **Branco – Ingen introduktion** (Lysbordet) | R11 Holy Moly | `template/lys/lysbord/eksempel/branco.py` | 34,3 s, 80 slag ved 140 BPM, 24 stop |
+
+**Node, linje for linje:** PULL UP = hans bil kører ind foran ham · DEN PÅ SIG = gul ring om lommen · TO OP = hænder med to fingre, én pr. gang · PULL-PULL UP = forlygten blænder · DESIGNER = poser med Gucci, Louis Vuitton, Balenciaga og Prada · SKRUG OP = volumenknappen fra 3 til 11, og så tape med "NABOEN KLAGER" · STEN FRA DOLCE GABBANA = diamant med mærkeseddel · FRI MARIJUANA = protestskilt · DOMINICANA = fly, palmer og boardingpas SDQ → CPH · FLOUS = 1000-kr.-sedler · CHRISTIAN DIOR = mærket bliver syet på · SLÅR = kæmpe hånd på siden · JEG GI'R HVA' JEG FÅR = to pile i ring, og bagefter en chat. Loop: bilen kører ud, og første billede er det samme uden bil.
+
+**Branco, linje for linje (verset synges to gange, og der er nye billeder anden gang):** HOPPER UD = han hænger ud ad bilruden / en åben bildør · FIRE GANG' FIRE'N = en grøn Defender · FIRE BRØDRE = vennerne fra hans egne videoer · 9'ERE = patroner · 15 LANGE ÅR = 15 røde streger hen over cellen, fem ad gangen / et timeglas · 15 HURTIG' SKUD = luppen suser hen over filmstrimlen (skud = fotos) · STILLE OG ROLIGT = skak / ham ved vandet · FAMILIEN = hånd i hånd / gamle familiefotos · GLEMMER = forglemmigej / billedet på diaset brænder ud og bliver hvidt · FRYGTEN I DERES ØJNE = pupillen vokser · HVA' DE SI'R = han peger / en leopard brøler og bliver streget ud · HJØRNET, INGEN BØRN = et tomt kryds med rød ring · FIND' SIN SØN = zoom ud over hele bordet, og luppen leder, mens LIKE, FØLG og SKRIV kommer · FINDE MIG SELV = luppen lander på ham i det første billede, og dér er loopet.
+
+**Rettet undervejs:** pupillens og fingrenes form, ansigter bag laps, sort kant under et afskåret foto, grå huller i filmen (skygge nedenunder), luppen skudt lidt ved siden af motivet, "dag" og "nat" byttet om. **Takt:** sporingen gav 0,437 s pr. slag, men sangen er 140 BPM (0,4286). Mål altid med autokorrelation over 13, 27 og 34 s, før loopet vælges.
+
 ## AY. Seks stile til med rigtigt lys, nummer 7-12 (seks korte scener på brugerens egne sange, 2026-12-24 aften)
 
 Lavet, da brugeren sendte de 16 referencer igen med ordene "kan du lave sådan nogen her som alle de her videoer" og uden en sang. Seks sange, der ikke var med i §AV, i ét klip på 35,8 s. **Koden er `template/lys/eksempel2/`**, billeder: `stile/seks-stile-7-12.jpg`.

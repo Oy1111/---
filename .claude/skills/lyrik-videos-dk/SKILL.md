@@ -28,12 +28,14 @@ Svar altid på dansk, kort og konkret. Alt om videoerne ligger her: regler, huko
 | Grebene i referencerne med tider, tekst, overgange, rapperen, coverets fire roller | `references/reference-teknik.md` |
 | Hvilken referencevideo viser hvad, og tjeklisten for en ny idé | `references/reference-katalog.md` |
 | Idéer til 62 rigtige sange (12 med billede, kode og nummer) | `stile/ideer.json` (`--ideer`), `stile/12-nye-ideer.jpg`, `template/ide/README.md` |
-| Lodtrækning, look-tjek og alle 87 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
+| Lodtrækning, look-tjek og alle 90 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
 | 3D, når brugeren siger det | skillet **3d-lyric-stil** |
 | Koden til stile fra andre grene | `stile/arkiv/<navn>/` (`HERFRA.md` siger, hvor film og sang ligger) |
-| Opskrift på hver stil, scene for scene (§A til §AV) | `references/scene-opskrifter.md` |
+| Opskrift på hver stil, scene for scene (§A til §AZ) | `references/scene-opskrifter.md` |
 | Rapperen som udklip, musikvideo, maske | `references/rapper-og-musikvideo.md` |
 | Ægte mærker, billeder af rapperen, penge, kreditering | `references/billeder-og-brands.md`, `stile/logo.py`, `stile/rapper.py` |
+| **Præcis som brugerens referencer:** tre motorer, der er målt og lagt side om side: `projektor/` (Gadepenge), `fotokopi/` (Top Boy), `lysbord/` (Holy Moly), hver med en hel video som eksempel. Værktøjerne til prøvebilleder, render og levering er `vaerktoej/` | `template/lys/projektor/README.md`, `template/lys/fotokopi/README.md`, `template/lys/lysbord/README.md` |
+| Mange billeder af rapperen, og rigtige fotos af ting | `stile/soeg_video.py` (find hans egne videoer), `stile/hent_yt.py navn=ID` (cover og tre billeder i 1280x720 fra hver), `stile/soeg_foto.py ark.jpg "navn=engelsk ord"` (frie fotos) |
 | **Motoren til den rigtige stil** (rigtige billeder og rigtigt lys) og de tolv stile med nummer: 1 Mørkekammeret, 2 Køleskabet, 3 TV-muren, 4 Vandpytten, 5 Sandet, 6 Søgelyset, 7 Fotoautomaten, 8 Overheaden, 9 Vaskemærket, 10 Forstærkeren, 11 Skrivemaskinen, 12 Dråbebrevet | `template/lys/README.md`, `stile/seks-nye-stile.jpg`, `stile/seks-stile-7-12.jpg`, `stile/klar.json` |
 | Otte flade udseender med færdig kode ("flad stil 3" eller navnet) | `template/look/README.md`, `stile/klar.json` |
 | Færdige ting i kode (skia og numpy) | `template/ting/README.md` |

@@ -1,6 +1,6 @@
 # Stil-bibliotek
 
-Alle stile, der er lavet til lyrik-videoerne: 86 i alt. **Brugeren kan sige navnet på en af dem, så bliver den brugt** (brugeren 2026-12-24). Kilden er `kartotek.json`; tabellerne her er til at kigge i.
+Alle stile, der er lavet til lyrik-videoerne: 90 i alt. **Brugeren kan sige navnet på en af dem, så bliver den brugt** (brugeren 2026-12-24). Kilden er `kartotek.json`; tabellerne her er til at kigge i.
 
 | Vil du … | så kør (fra repoets rod) |
 |---|---|
@@ -24,6 +24,16 @@ Sådan genbruges en stil:
 2. Lav nye ordtider til den nye sang (`timing-tools/` → `timing.js`, se `.claude/skills/lyrik-videos-dk/template/timing/README.md`).
 3. Behold motoren, rekvisitterne og stilens regler. Skriv scenerne om ud fra en **ny idé fra den nye sang** (én bogstavelig scene pr. linje). Samme stil er ikke samme video.
 4. Regler, der altid gælder: sømløst loop, vandmærke i midten (RAPFRADK på danske sange, MUSICFRAMES på engelske), kun sangens egen lyd, ægte mærker, LIKE / FØLG / SKRIV-outro.
+
+## Tre stile bygget præcis efter brugerens egne referencer (nyeste, begynd her)
+
+Lavet 2026-12-24 om aftenen, efter "NEJ LAV PRÆCIS SÅEN I DEN STIL SOM VIDEOERNE". Hele videoer, sendt til brugeren. Siger de "den som Top Boy" eller "brug lysbordet": `python3 stile/vaelg_stil.py --brug "lysbordet"`. Opskrift: §AZ. Mål og fælder: README i hver mappe.
+
+| Navn | Efter | Udseende | Kode | Preview |
+|---|---|---|---|---|
+| **Projektoren** (Lamin – 100 %) | Gadepenge (R2) | rapperens ansigt kæmpestort på en sort væg, nyt billede pr. linje, stråler ned under ordene | `template/lys/projektor/` | ![](preview/projektoren.jpg) |
+| **Revet fotokopi** (Node – Pull Up) | Top Boy (R7) | saks og raster på revet papir, neongule laps | `template/lys/fotokopi/` | ![](preview/revet-fotokopi.jpg) |
+| **Lysbordet** (Branco – Ingen introduktion) | Holy Moly (R11) | en lup kører hen over filmstrimler og dias, og en rød fedtstift markerer ordet | `template/lys/lysbord/` | ![](preview/lysbordet.jpg) |
 
 ## Tolv stile med rigtige billeder og rigtigt lys (den rigtige stil)
 

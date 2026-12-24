@@ -76,6 +76,18 @@ Fire af de flade slap altså igennem. Tallet fanger det værste, men øjnene afg
 - **Kornet er fint og svagt.** Vores første forsøg havde halvanden gang så meget som referencerne.
 - **Teksten er med i scenen:** den har en blød skygge på det, den står foran, og en smule struktur. Den er ellers helt ren.
 
+## 2b3. Tre af dem genskabt side om side (2026-12-24 aften, efter "lav PRÆCIS sådan i den stil som videoerne")
+
+Målt i 576x1024 og ganget op til 1080x1920. Hele listen med mål og fælder står i motorernes egne README-filer.
+
+| Reference | Motor | Det, der skal ramme for at ligne |
+|---|---|---|
+| R2 Gadepenge | `template/lys/projektor/` | kæmpe varm sort-hvidt ansigt på sort, nyt billede og hårdt klip pr. linje, Saira 800 strakt til samme bredde, stråler ned under ordene, linse med lys |
+| R7 Top Boy | `template/lys/fotokopi/` | varmt gråt papir med revet sort kant, 45-graders raster på 8,6 px, hvid saksekant, lampevæg, laps i hvid, sort og neongul, lysbånd og revne som overgang |
+| R11 Holy Moly | `template/lys/lysbord/` | hvid lysplade, 35 mm-strimler og dias, lup med sort ring der forstørrer 1,5 gange, rød fedtstift, sort Anton med ét rødt ord, zoom ud over hele bordet til sidst |
+
+**Sådan blev de ramt på få forsøg:** (1) fire fulde billeder fra referencen og et tæt ark på 48 billeder af én overgang, (2) mål på kanter, afstande og farver i px, (3) ét prøvebillede lagt *lige under* referencens i samme størrelse, (4) først derefter resten af scenerne.
+
 ## 2c. Hvordan de er bygget (talt op 2026-12-24)
 
 Tabellen står i `reference-katalog.md`, sæt X. Kort sagt: 16 referencer bruger ti forskellige former, og ingen af dem er "ét sted, hvor hvert ord bliver til en ting", som 9 af vores 14 seneste var. Lodtrækningen trækker derfor en form, og formen bliver bestemt **før** materialet: en tæller, en søgning og et portræt bliver tre forskellige videoer, også hvis alle tre er papirklip.

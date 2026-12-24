@@ -868,5 +868,35 @@
   "opskrift": ".claude/skills/lyrik-videos-dk/references/foto-25d-collage.md",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/fotocollage-opslagstavle.jpg",
   "ogsaa": "opslagstavle collage foto snor politi"
+ },
+ {
+  "navn": "Projektoren",
+  "ud": "rapper-foto",
+  "kort": "Rapperens ansigt kastet kæmpestort op på en sort væg i varm sort-hvid, nyt billede pr. linje, stråler ned under ordene",
+  "sang": "Lamin – 100 %",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/projektor",
+  "opskrift": "§AZ",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/projektoren.jpg",
+  "ogsaa": "gadepenge projektor lys væg solskin lamin sort-hvid stråler R2"
+ },
+ {
+  "navn": "Revet fotokopi",
+  "ud": "rapper-foto",
+  "kort": "Rapperen klippet ud med saks fra en slidt fotokopi, revet papir, raster og neongule laps",
+  "sang": "Node – Pull Up",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/fotokopi",
+  "opskrift": "§AZ",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/revet-fotokopi.jpg",
+  "ogsaa": "top boy xerox kopimaskine raster gul laps node R7 klip papir"
+ },
+ {
+  "navn": "Lysbordet",
+  "ud": "rapper-foto",
+  "kort": "En lup kører hen over filmstrimler og dias på en hvid lysplade, og en rød fedtstift markerer ordet",
+  "sang": "Branco – Ingen introduktion (4x4)",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/lysbord",
+  "opskrift": "§AZ",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/lysbordet.jpg",
+  "ogsaa": "holy moly lup film dias strimmel negativ lysbord branco R11 fedtstift"
  }
 ]

@@ -17,4 +17,8 @@
 | samme, nummer 10 | logoerne Dior, Gucci, Dolce & Gabbana og Prada | tilhører firmaerne | `logoer.json` |
 | samme | materialerne Metal009, Fabric061, Paper001 (ambientCG) og white_plaster_02 (Poly Haven) | CC0 | `template/lys/eksempel2/materiale.py` |
 
+| previews `projektoren.jpg`, `revet-fotokopi.jpg`, `lysbordet.jpg` og de tre videoer i §AZ | billeder fra kunstnernes egne musikvideoer (LaminVEVO, NODEVEVO, BrancoVEVO på YouTube) og pressefotos og covers (Deezer, iTunes) | tilhører fotograferne, filmholdene og pladeselskaberne: kun små stills i repoet. Hentes med `stile/hent_yt.py` og `stile/rapper.py` |
+| `template/lys/lysbord/` | 15 fotos til dias: StockSnap (Defender, patroner, celle, hånd i hånd, øjne, skak, bildør, leopard, babyhånd, fotoalbum, gadehjørne), Burst (timeglas), iNaturalist 386217484 (forglemmigej) | CC0, og Burst er fri til brug | `eksempel/hent_dias.py` |
+| `template/lys/projektor/` | skriften Saira | OFL | Google Fonts. Kloden er NASA Blue Marble (fri) |
+
 **Rapperens billeder** (pressefoto, cover, musikvideo) tilhører fotografen og pladeselskabet. `stile/rapper.py` skriver kilderne i `kilder.txt`. Læg dem ikke i repoet, men i videoens arbejdsmappe, og skriv i leveringen, hvor de kommer fra.

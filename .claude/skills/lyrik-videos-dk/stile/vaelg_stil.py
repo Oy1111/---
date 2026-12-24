@@ -100,6 +100,7 @@ MEDIER={
  'frimaerker':('tryk-papir','frimærker i et album, hvert ord får sit eget mærke og stempel'),
  'passtempler':('tryk-papir','stempler i et pas: hvert ord slår ned med blæk på guillocheret papir'),
  'stempel':('tryk-papir','gummistempler og stempelpude på et gammelt skema'),
+ 'lysbord':('rapper-foto','lysplade set oppefra med filmstrimler og dias: en lup kører fra billede til billede, og en rød fedtstift markerer ordet'),
  'xerox':('tryk-papir','sort-hvid fotokopi med hvid saksekant, tape og én neonfarve'),
  'tapet':('tryk-papir','tapetet i stuen: mønstret lever, og hjørnerne skaller af'),
  'dymo':('tryk-papir','ord på prægede plaststrimler og mærkater, der sættes på fotos'),

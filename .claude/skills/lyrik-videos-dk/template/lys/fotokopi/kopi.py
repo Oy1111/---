@@ -1,4 +1,4 @@
-"""FOTOKOPIEN: rigtige billeder kørt gennem en slidt kopimaskine, klippet ud med saks og klistret på papir (efter brugerens reference R14, Top Boy-videoen).
+"""FOTOKOPIEN: rigtige billeder kørt gennem en slidt kopimaskine, klippet ud med saks og klistret på papir (efter brugerens reference R7, Top Boy-videoen).
 Et billede laves i to lag:
     K = Side()                       K.c er et skia-lærred i GRÅT. Alt på det bliver til raster (prikker), hvidt bliver til papir
     K.o                              lærredet ovenpå i FARVE: laps med ord, gul tape, tusch. Bliver ikke til raster

@@ -8,6 +8,8 @@ Lavet 2026-12-24, fordi brugeren skrev om de flade idéer: "det er ikke den rigt
 
 Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 og 7-12 (`eksempel2/`) om aftenen. Siger de "brug nummer 3", "stil 9" eller "brug TV-muren": `python3 stile/vaelg_stil.py --brug "nummer 3"`.
 
+**Nyest: tre hele videoer, der er bygget præcis efter brugerens referencer** (2026-12-24 aften): `projektor/` (Gadepenge → Lamin), `fotokopi/` (Top Boy → Node) og `lysbord/` (Holy Moly → Branco). Peger brugeren på en af deres egne videoer, så begynd dér. Hver har en README med målene i px. Prøvebilleder, render og levering: `vaerktoej/ark.sh`, `stor.sh`, `byg.sh`, `lever.sh`.
+
 | Nr. | Navn | Sang | Idéen | Det rigtige i billedet | Blender |
 |---|---|---|---|---|---|
 | 1 | **Mørkekammeret** | Ukendt Kunstner – Jesu Blod | "Vende min sjæl på vrangen": fotoet ligger i fremkalderen som negativ, og på *vrangen* bliver det vendt. På *scenen* tændes det hvide lys som et spot | pressefotoet, en bakke, metalbord, væske med bølger | nej |

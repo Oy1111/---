@@ -7,6 +7,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **2026-12-24, kl. 23.01 dansk tid (nyeste, svar på klippet med nummer 7-12):** "NEJ LAV PRÆCIS SÅEN I DEN STIL SOM VIDEOERNE OGSÅ LAV IGEN", og lige efter: "Gem alt ned".
   - **Nummer 7-12 ramte ikke.** Brugeren vil have videoer, der ligner de 16 referencer *selv*, og ikke nye idéer "i samme ånd". Når brugeren siger "som de her videoer", så tag udseendet direkte fra en bestemt reference (samme slags billede, lys, farver, skrift, placering, tempo og overgange), og læg de to ved siden af hinanden, før resten bygges.
   - Sangen, teksten, billederne af rapperen og vandmærket er stadig brugerens egne. Afsenderens navn og logo fra referencen kommer aldrig med.
+  - **Svaret, sendt samme aften: tre hele videoer, hver bygget direkte efter én af de 16:** Lamin – 100 % efter Gadepenge (projektoren), Node – Pull Up efter Top Boy (revet fotokopi) og Branco – Ingen introduktion efter Holy Moly (lysbordet med lup). Koden ligger i `template/lys/projektor/`, `fotokopi/` og `lysbord/`, opskriften er §AZ. **Mangler: brugerens svar.**
   - **Gem alt med det samme**: ønsker, kode, ark og færdige ting bliver skrevet ned og pushet undervejs og ikke først til sidst.
 - **2026-12-24, kl. 18.46 dansk tid (de samme 16 videoer igen, uden en sang):** "Kan du lave sådan nogen her som alle de her videoer."
   - Alle 16 er de samme som sæt X og Y (set igennem igen, 24 billeder pr. video). Brugeren vil altså stadig have flere stile af den slags: rigtige ting, rigtigt lys og én idé fra sangen.
@@ -67,6 +68,12 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Klokkeslæt:** giv dansk tid, regn 30 minutter til sidste kontrol, og send en hel video, så snart den findes.
 
 ## Det virker (genbrug)
+
+- **Skal det ligne en reference, så mål den og læg dem oven på hinanden.** Fire fulde billeder, et tæt ark af én overgang, mål i px, og så ét prøvebillede *lige under* referencens. Alle tre motorer ramte i første eller andet forsøg på den måde (§AZ). De 12 stile "i samme ånd" ramte ikke.
+- **Mange rigtige billeder af rapperen er halvdelen af stilen.** `stile/soeg_video.py` finder hans egne videoer, og `stile/hent_yt.py` henter cover og tre billeder i 1280x720 fra hver. 8-10 videoer giver 25-40 billeder. Tjek på et ark, at det er ham, og drop billeder med våben, stoffer og fremmede.
+- **Et stillbillede kan leve som film:** klip personen fri, og lad ham vokse lidt mere end baggrunden (`Foto` i `template/lys/lysbord/lysbord.py`).
+- **Rigtige fotos af ting på fire sekunder:** `stile/soeg_foto.py` (StockSnap og Burst, frie). Openverse svarer tit 429 herfra.
+- **Ord med to betydninger bærer hele scener:** "skud" er fotos på en filmstrimmel, "glemmer" er en forglemmigej, og "ku' ikk' finde mig selv" er luppen, der leder og lander på ham i det første billede.
 
 - **Lad tingen i scenen reagere på sangens rigtige lyd.** Viserne i Forstærkeren (§AY) er sangens egen styrke, målt billede for billede (`kurve()` i `template/lys/eksempel2/faelles2.py`). Det føles levende uden en eneste ekstra animation, og det kan bruges til lys, flammer, vand og højttalere.
 - **Find apparatet, der gør det, linjen siger:** skrug op = volumenknap, sætter sig fast = typearme i en klump, 02 bliver til 10 = lærerens tusch, skud = blitz, 100 % = vaskemærket, græde en sø = dråber på et brev. Et apparat har sine egne bevægelser, så scenen animerer næsten sig selv.
