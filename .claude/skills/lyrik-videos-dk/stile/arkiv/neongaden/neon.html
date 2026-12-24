@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- WINWIN · NEONGADEN (Noah Carter): tynd indpakning om neon-scene.js (samme scene som Remotion-kompositionen "WinwinNeon" i remotion/).
+     54,0 s loop (36 takter, 160 BPM): én lang våd Nørrebro-gade om natten, hver linje tænder et neonskilt. Ordtider i winwin-tekst.js. Plan: PLAN.md.
+     Kontrakt: #c, renderAt(t), TOTAL, window.ready, ?scale=  (render med render.mjs) -->
+<style>html,body{margin:0;background:#000}canvas{width:540px;height:960px;display:block}</style></head>
+<body><canvas id="c"></canvas><script src="fin.js"></script><script src="winwin-tekst.js"></script><script src="assets/winwin-foto.js"></script><script src="neon-scene.js"></script><script>
+const SC=+(new URLSearchParams(location.search).get('scale')||1);
+const scene=NeonScene(document.getElementById('c'),{scale:SC});
+window.renderAt=scene.renderAt;window.TOTAL=scene.TOTAL;scene.ready.then(()=>{window.ready=true}).catch(e=>{window.loadError=String(e)});
+</script></body></html>

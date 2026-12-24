@@ -5,7 +5,7 @@ const url='file://'+path.resolve(page_)+'?scale='+(opt('--scale')||1);
 const b=await chromium.launch({args:['--disable-web-security','--allow-file-access-from-files']});
 async function mkPage(){const p=await b.newPage({viewport:{width:540,height:960}});p.on('pageerror',e=>console.error('ERR',e.message));await p.goto(url);await p.waitForFunction(()=>window.ready===true,null,{timeout:30000});return p}
 const grab=async(p,t,q)=>{const d=await p.evaluate(([t,q])=>{renderAt(t);return document.getElementById('c').toDataURL('image/jpeg',q)},[t,q]);return Buffer.from(d.split(',')[1],'base64')};
-if(mode==='stills'){fs.mkdirSync(out,{recursive:true});const p=await mkPage();const ts=rest.filter(x=>!x.startsWith('--')&&!isNaN(+x));for(const t of ts){fs.writeFileSync(`${out}/s_${(+t).toFixed(2).padStart(6,'0')}.jpg`,await grab(p,+t,.85))}}
+if(mode==='stills'){fs.mkdirSync(out,{recursive:true});const p=await mkPage();const ts=rest.filter((x,i)=>!x.startsWith('--')&&!(i>0&&rest[i-1].startsWith('--'))&&!isNaN(+x));for(const t of ts){fs.writeFileSync(`${out}/s_${(+t).toFixed(2).padStart(6,'0')}.jpg`,await grab(p,+t,.85))}}
 else{const fps=+(opt('--fps')||30),TOTAL=await (await mkPage()).evaluate(()=>TOTAL),N=Math.round(TOTAL*fps),dir=out+'_frames';fs.mkdirSync(dir,{recursive:true});
  const nw=+(opt('--workers')||3);let next=0,done=0;const t0=Date.now();
  await Promise.all([...Array(nw)].map(async()=>{const p=await mkPage();while(true){const i=next++;if(i>=N)break;const f=`${dir}/f${String(i).padStart(5,'0')}.jpg`;if(!fs.existsSync(f))fs.writeFileSync(f,await grab(p,i/fps,.92));if(++done%60==0)console.log(done,'/',N,((Date.now()-t0)/1000).toFixed(0)+'s')}}));

@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Tekstur-ark</title>
+<style>@font-face{font-family:Anton;src:url(../fonts/anton-latin-400-normal.woff2)}body{margin:0;background:#222}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import * as T from './tex.js';
+await document.fonts.load('900 40px Inter');
+window.TOTAL=1;const c=document.getElementById('c'),x=c.getContext('2d');
+const items=[[T.banknote(1000,'front',1),0,0,1080,486],[T.banknote(1000,'back',2),0,490,540,243],[T.banknote(500,'front',3),540,490,540,248],[T.banknote(200,'front',4),0,740,520,245],
+ [T.indbetalingskort(),540,740,540,270],[T.rykker({n:1}),0,1000,360,510],[T.loenseddel(),370,1020,330,293],[T.nettoSign(),710,1020,370,123],[T.lidlSign(),710,1150,180,180],
+ [T.portraet(null),900,1150,180,220],[T.prisSkilt(),0,1520,200,352],[T.butik(),210,1520,400,200],[T.trae(),620,1380,240,240],[T.urskive(),870,1380,200,200],[T.stempel(),620,1630,300,128],[T.beton(),210,1730,180,180],[T.asfalt(),400,1730,180,180]];
+const disp=T.mk(512,512);T.pumpDisplay(disp,50,3.71,13.49);items.push([disp,900,1600,180,180]);
+window.renderAt=()=>{x.fillStyle='#333';x.fillRect(0,0,1080,1920);for(const [cv,a,b,w,h] of items)x.drawImage(cv,a,b,w,h)};window.ready=true;
+</script></body></html>

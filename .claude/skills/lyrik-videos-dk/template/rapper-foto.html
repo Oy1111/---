@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- RAPPER-FOTO: tynd indpakning om rapper-foto-scene.js (samme scene som Remotion-projektet i remotion/).
+     R1 grime-zine med realistisk elefanthue der trækkes ned/op · R2 filmisk musikvideo bag en realistisk mur · outro på muren.
+     Demoen bruger en marmorbuste (CC BY 2.0, se assets/KREDITERING.md). Skift CFG til rapperens foto:
+       python3 -I hent_billede.py ... -> python3 -I ansigt.py foto.jpg foto.json --udklip foto.png -> cfg nedenfor
+     Kontrakt: #c, renderAt(t), TOTAL, window.ready, ?scale=  (render med render.mjs) -->
+<style>html,body{margin:0;background:#000}canvas{width:540px;height:960px;display:block}</style></head>
+<body><canvas id="c"></canvas><script src="fin.js"></script><script src="foto.js"></script><script src="rapper-foto-scene.js"></script><script>
+const SC=+(new URLSearchParams(location.search).get('scale')||1);
+const scene=RapperFotoScene(document.getElementById('c'),{scale:SC,cfg:{udklip:'assets/buste_udklip.png',ansigt:'assets/buste.json'}});
+window.renderAt=scene.renderAt;window.TOTAL=scene.TOTAL;scene.ready.then(()=>{window.ready=true});
+</script></body></html>

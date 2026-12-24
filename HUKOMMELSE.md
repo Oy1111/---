@@ -1,0 +1,1 @@
+.claude/skills/lyrik-videos-dk/HUKOMMELSE.md

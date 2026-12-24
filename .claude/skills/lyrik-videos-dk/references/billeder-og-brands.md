@@ -1,5 +1,21 @@
 # Billeder fra nettet, rappere, brands og penge
 
+**Nyeste regel (brugeren 2026-12-23 kl. 21.32):** altid de rigtige mærker og logoer på alle ting, danske penge og dansk automat, find selv billeder af rapperen, og 3D må gerne bruges på enkelte ting. Er noget længere nede uenigt med det, gælder det her.
+
+## 0. De to værktøjer
+
+```bash
+python3 stile/logo.py find "moncler"        # viser, hvor logoet findes (Simple Icons, Iconify, World Vector Logo, mærkets egen side ...)
+python3 stile/logo.py hent moncler c:moncler   # lægger det i template/ting/maerker/logoer.json som vektor med mærkets farver
+python3 stile/logo.py ark ark.png moncler      # se det, før det bruges
+python3 stile/rapper.py "Gilli" billeder/gilli --link https://youtu.be/...   # pressefoto, covers, musikvideo, ansigter fundet, kontaktark og kilder
+python3 stile/rapper.py --klip foto.jpg        # klipper personen fri af baggrunden (ca. 2 s)
+```
+
+- **Sådan må rapperens billede bruges:** som et billede i videoen (plakat, avis, klistermærke, projektor, mobil, halvtone, strik, papirklip) og kun nogle gange. Ansigt, krop og handling ændres ikke realistisk. Personen sættes ikke realistisk ind på et bestemt sted, sammen med andre eller med våben eller stoffer. Spring covers med nøgne personer over.
+- **Tjek, at det er den rigtige.** Der er tit flere kunstnere med samme navn (Tessa, D1MA). Scriptet skriver det, og kontaktarket viser ansigterne.
+- **Rettigheder:** pressefotos og covers tilhører fotografen og pladeselskabet, og logoerne tilhører firmaerne. Skriv kilden i `assets/KREDITERING.md`, og sig det i én linje, når videoen bliver sendt. Det er brugeren, der lægger op.
+
 ## 1. Hvor billederne kommer fra (prioriteret)
 
 1. **Brugerens egne filer.** Bedst til rapper-fotos, albumcover og private billeder. Læg dem i `assets/` og skriv dem i `KREDITERING.md` som "brugerens egen".
@@ -18,6 +34,17 @@
    - Octen `image_search`: kræver betalingsmetode (403). Brug den ikke, før brugeren har sat det op.
 5. **Tegnet i stedet.** Når der ikke findes et frit foto, så byg motivet i stilen (silhuet, papirklip, streg). Det er altid sikkert.
 
+## 1b. Udklip: aldrig rektangulære fotos "klasket på" (brugerens krav 2026-12-21)
+
+Brugeren så Spor 6-udkastet og 16 referencevideoer og sagde: brug ægte billeder, men klip dem selv UD, og animér dem nogle gange, så de passer til stilen. Et rektangulært foto lagt oven på scenen "ser grimt ud".
+
+- **Udklip:** `spor-6/tools/udklip.py` (rembg med ISNet, `isnet-general-use.onnx` fra github-releases af danielgatis/rembg, `U2NET_HOME` = mappen). Den fjerner baggrunden, smider små løsrevne stumper væk og lægger en hvid, lidt ujævn sakse-kant rundt om (klistermærke). Muligheder pr. job: `crop` (beskær kilden først, fx når der står flere personer på billedet), `poly` (manuel maske, når ISNet fejler: døre, hylder, butiksfacader), `border`.
+- **Tjek hvert udklip med øjnene** i et kontaktark. ISNet tager tit en ekstra person eller et bord med; beskær kilden og kør igen.
+- **Animér udklippet** i stilen: drop med skygge der vokser, flip, "stab" (kniv), vibration (motorsav), opdeling (håndjern der springer op), splintring (kage), eller saksen der klipper langs konturen (konturen gemmes i `meta.json`).
+- **Penge = udklippede danske sedler og mønter**, der regner og stables (referencerne gør præcis det). Brug brugerens egne billeder i `../assets/penge/udklip/` (1000/500/200/100/50 + 9 mønter, sendt 2026-12-21). Aldrig 1:1-kopier: altid i bevægelse, skrå eller i perspektiv.
+- **Rapperen:** referencerne bruger oftest rapperen selv eller frames fra musikvideoen: udklippet med kant, nogle gange med munden/ansigtet animeret på ordene. YouTube er blokeret her, så bed brugeren sende musikvideoen eller et foto, og sig det i leveringen, når det ikke var muligt.
+- **Variation:** hver edit får en ny kreativ idé og en ny stil (2D, 2,5D, 3D skiftes). Se `stile/README.md` for brugte stile.
+
 ## 2. Kreditering (altid)
 
 `assets/KREDITERING.md` er en tabel: `| fil | fotograf (kilde) | licens | link |`. CC BY og BY-SA kræver navn og licens. Skriv også én linje med "Fotos: …" i videoens beskrivelse, når brugeren lægger den op. CC0 og PDM kræver intet, men skriv dem alligevel på.
@@ -27,7 +54,7 @@
 - **Når teksten nævner en rapper** (fx "Gilli", "Kesi", "Branco", "Tessa"), så vis personen som foto i projektoren (`s5`), i en billedramme på væggen eller som et udklip med papirkant og skygge.
 - **Foto:**
   - Brug brugerens eget, eller et CC-foto (Openverse eller Wikimedia har ofte koncertfotos med CC BY-SA).
-  - Pressefotos og albumcovers fra nettet bruges kun, hvis brugeren har rettighederne (fx kunstnerens egen sang og eget cover).
+  - Findes der ikke noget fra brugeren, så brug `stile/rapper.py` (brugeren bad 2026-12-23 om, at vi selv finder billederne).
 - **Behandling:** sepia/kontrast i projektoren, halftone eller duotone i piktogram-stil, papirklip-kant (`FIN.rp`) + `cut()`-skygge i collage-stil.
 - Gør aldrig en rigtig person til en karikatur, der kan krænke. Placér ingen rigtig person i en scene med kriminalitet. Brug en anonym silhuet til den slags linjer.
 
@@ -46,13 +73,14 @@ Når teksten nævner et produkt, kommer det ÆGTE produkt ind: genkendelig form,
 | Nike / Air Force | sneaker i profil | swoosh som path |
 | Louis Vuitton / Gucci | taske / bælte | monogram-mønster som tile-pattern |
 | Rolex | ur | grøn skive, krone |
-| Mercedes / BMW / Audi | bil i profil | logo-ring på fronten |
+| Mercedes / BMW / Audi | bil i profil eller 2,5D (se scene-opskrifter §S) | Mercedes: ring + tretakket stjerne på gitteret og stående stjerne på motorhjelmen |
 
 Regler:
 - Lav produktet i flere lag (krop, tryk, glans, skygge), så det kan dreje: `scale(cos(th),1)` og highlight-stopperne flytter sig med `th`.
-- Logoet tegnes med tekst og paths, ikke ved at kopiere en fil fra nettet. Det skal se ud som produktet, men være vores egen tegning.
+- Logoet er det ægte, som vektor (`maerker.py`), i mærkets farver eller i videoens materiale. (Erstatter "tegn vores egen udgave", brugeren 2026-12-23.)
+- Bilmærket må sidde på bilen, når brugeren beder om det eller teksten nævner det (brugeren bad 2026-12-18 om "en Mercedes med Mercedes logoet"): emblemet sidder på bilen som på en rigtig bil, aldrig som et svævende logo eller en reklame.
 - Produktet må aldrig fremstå som sponsoreret ("i samarbejde med", "ad"), og det må ikke vises i en nedsættende sammenhæng, der ligner en påstand om firmaet.
-- Alkohol og tobak: vis dem kun, når teksten siger det, og uden at glorificere. Stoffer og våben tegnes aldrig: brug symboler.
+- Alkohol og tobak: vis dem kun, når teksten siger det, og uden at glorificere. Våben og stoffer tegnes bogstaveligt, når teksten siger det (brugerens ønske 2026-12-18, se SKILL.md §3), men stiliseret og uden at skud rammer mennesker.
 
 ## 5. Penge
 
@@ -63,7 +91,7 @@ Regler:
 
 ## 6. Steder (København og Danmark)
 
-- **Byen selv er altid en 3D-verden** (`city()` i `lyrik-showcase.html`), aldrig et foto sat ind som baggrund. Det har brugeren bedt om.
+- **Byen selv er aldrig et foto sat ind som baggrund** (brugeren). Byg den i stilens eget medie. 3D (`city()`) kun, når stilen er trukket som 3D, eller brugeren beder om det (2026-12-23).
 - **Fotos af steder** (Nyhavn, Christiansborg, Rundetårn …) bruges kun som billede i billedet: i projektoren, i en ramme eller som postkort. Ton dem navy eller sepia, og læg korn på.
 - **Tegnet:** skyline-silhuetten `kbh()` (Christiansborgs tårn, Marmorkirken, Børsens drage-spir) i noir, og Danmarkskortet `denmark()` (lon/lat).
 - Allerede i `assets/`: `nyhavn1.jpg` (CC0) og `nyhavn2.jpg` (CC BY 2.0, ^Joe).

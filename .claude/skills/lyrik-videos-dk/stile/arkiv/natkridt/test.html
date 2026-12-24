@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{width:540px;height:960px;display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="engine.js"></script><script src="chalk.js"></script>
+<script>
+const TOTAL = 4;
+function renderAt(t){
+  const cam={x:0,y:0,z:1+t*.25,r:t*.1};
+  gctx.setTransform(1,0,0,1,0,0); gctx.globalCompositeOperation='source-over'; gctx.globalAlpha=1; gctx.fillStyle=P.asph; gctx.fillRect(0,0,RW,RH);
+  drawAsphalt(gctx,cam);
+  cctx.setTransform(1,0,0,1,0,0); cctx.clearRect(0,0,RW,RH); camT(cctx,cam); TIPS.length=0;
+  // hinkerude
+  for(let i=0;i<6;i++){ crect(cctx,-90,400-i*150,180,150,{seed:i+1,w:10}); chand(cctx,String(i+1),0,475-i*150,70,{font:'LG'}); }
+  kid(cctx,-260,300,{s:1.3,crown:true,pose:'up',prog:clamp(t/2)});
+  cbubble(cctx,"DON'T WANNA",80,-640,120,{fill:P.purple,col:P.chalk,prog:clamp(t)});
+  cbubble(cctx,"BE ME",60,-470,170,{fill:P.gold,col:P.chalk,rot:-.05});
+  house(cctx,260,250,{s:.6,light:1});
+  chalkPass(cam,{});
+  gctx.setTransform(1,0,0,1,0,0); gctx.drawImage(chalkOut,0,0);
+  lightBegin(); lampPool(cam,150,-200,900,1); lampPool(cam,-400,700,500,.5);
+  gctx.save(); gctx.setTransform(1,0,0,1,0,0); gctx.globalCompositeOperation='multiply'; gctx.drawImage(lightC,0,0,RW,RH); gctx.restore();
+  specBegin(); wetSheen(cam,150,-150,420,.3);
+  gctx.save(); gctx.setTransform(1,0,0,1,0,0); gctx.globalCompositeOperation='lighter'; gctx.drawImage(specC,0,0,RW,RH); gctx.restore();
+  glints(gctx,cam,t,[[150,-200,700,.9]]);
+  ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(groundC,0,0);
+}
+(async()=>{
+  for (const [n,u] of [['LG','fonts/luckiest-guy-latin-400-normal.woff2'],['GH','fonts/gochi-hand-latin-400-normal.woff2']]) { const f=new FontFace(n,`url(${u})`); await f.load(); document.fonts.add(f); }
+  const t0=performance.now(); buildAsphalt(); buildPowder(); buildVignette(); console.log('build',performance.now()-t0);
+  window.TOTAL=TOTAL; window.ready=true;
+})();
+</script></body></html>

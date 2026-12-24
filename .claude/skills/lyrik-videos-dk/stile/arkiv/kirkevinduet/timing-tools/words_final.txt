@@ -1,0 +1,21 @@
+# Sangtid (sek). Linjer: ord tid | ... ; '/' = nyt tekst-chunk ; '*' = nøgleord ; '_' = lille kursiv ord ; {stil} først
+{drama}_Jeg 10.6 | ser 10.74 | *drama 11.08 | rundt 11.44 | _om 11.6 | hjørnet, 11.84 | / | brormand, 12.2 | _vi 12.45 | _må 12.58 | *speed' 12.74 | op 12.96
+{broedre}Mistet 13.15 | *brødre 13.68 | _til 14.04 | _den 14.2 | jungle, 14.52 | / | brormand, 15.04 | _vi 15.36 | _har 15.46 | *set 15.56 | *nok 15.8
+{stum}Folk 16.12 | _er 16.3 | *stumme 16.52 | heromkring, 17.0 | / | _de 17.5 | lad' 17.68 | deres 17.88 | *magasin 18.14 | snakke 18.76
+{loeve}Har 19.3 | _du 19.42 | ikk' 19.52 | _et 19.62 | *løvehjerte, 19.78 | / | brormand, 20.64 | _du 21.04 | bli'r 21.14 | *spist 21.26 | op 21.48
+{kaer1}Så 21.7 | fortæl 22.04 | _mig, 22.42 | bror, 22.8 | _hvad' 23.02 | *kærlighed? 23.22
+{kaer2}Her 24.9 | omkring, 25.06 | _der 25.56 | ikk' 25.7 | noget 25.88 | *kærlighed 26.12
+{kaer3}Så 27.8 | fortæl 27.98 | _mig, 28.46 | bror, 28.66 | _hvad' 28.84 | *kærlighed? 29.04
+{kaer4}Her 30.6 | omkring, 30.76 | _der 31.08 | ikk' 31.2 | noget 31.32 | *kærlighed 31.84
+{unge}*Unge 34.1 | *bror, 34.3 | _lad 34.46 | _mig 34.56 | tale 34.64 | _til 34.82 | _dig 34.94
+{insta}Designer 35.06 | virker 35.6 | kun 35.8 | _på 35.96 | *Instagram 36.08
+{ramme}Handler 36.72 | _om 36.9 | _at 36.98 | lægge 37.04 | _en 37.38 | plan 37.52 | _og 37.74 | *ramme 37.88
+{sedler}Stable 38.1 | *sedler 38.4 | indtil 38.6 | dagen 38.88 | _er 39.12 | omme 39.26
+{nana}*Na-na-na, 40.06 | _nin, 40.42 | _na, 40.66 | _na 40.86
+{sagt}Hvad 41.2 | _er 41.3 | _der 41.38 | _at 41.46 | sige 41.6 | _når 41.84 | _man 41.92 | _har 41.98 | *sagt 42.04 | _for 42.18 | meget? 42.3
+{givet}Hvad 42.64 | _er 42.74 | _der 42.82 | _at 42.9 | give 43.0 | _når 43.2 | _man 43.28 | _har 43.36 | *givet 43.44 | _for 43.56 | meget? 43.7
+{plejede}Når 43.92 | alting 44.08 | ikk' 44.42 | _er 44.56 | _som 44.72 | _det 44.92 | *plejede 45.28
+{ligetil}_Oui, 46.12 | _oui, 46.24 | det' 46.36 | ik' 46.92 | _så 47.2 | *ligetil 47.46
+{ni}Ruller 48.48 | _med 48.68 | _en 48.8 | *9-9 48.92 | _i 49.92 | _hans 50.06 | DG 50.3
+{familie}Er 50.56 | _der 50.68 | noget, 51.16 | bare 51.48 | *sig 51.62 | *til, 51.96 | / | _vi' 52.54 | _som 52.68 | *familie 52.9
+{soevn}*Søvnløs 53.94 | _som 54.3 | KESI, 54.58 | KESI 55.63

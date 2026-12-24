@@ -113,7 +113,7 @@ Kamera i `s2`:
 
 ## G. Diskette → sol → 3D-København (V5/N07)
 
-**Byen er en 3D-verden, ikke et foto.** Brugeren afviste det indsatte foto.
+**Byen er ikke et indsat foto** (brugeren afviste det). 3D-byen herunder hører kun til stilen V5/N07 og bruges kun, når stilen er trukket som 3D, eller brugeren beder om det (2026-12-23).
 
 `floppy()`: metal-skodde med gradient glider til side (,6–1,2 s), etiket "lyrik dk" på et grønt bånd, skrivebeskyttelse.
 
@@ -229,3 +229,899 @@ Titel i verdenen (piktogram-noir: små gående mænd i lyset; showcase: hjerte-l
 - **SFX:** `thud` (landing), `slap` (papir), `whoosh`, `sweep` (op/ned), `slide` (metal-skodde), `creak` (dør), `chime`, `pop`, `click`, `whir` (projektor), `squelch` (pose), `flutter` (sedler), `hiss` (røg), `engine`, `flap` (kort).
 
 Læg SFX på præcis samme tider som `SHK`-listen og nøgleordene i HTML'en.
+
+## N. Lyskeglen som rød tråd (piktogram-noir, "For Livet", 2026-12-18)
+
+Mørk baggrund (#141414), creme papir kun inde i en lyskegle (5-punkts polygon, `destination-out` + halftone-penumbra), sorte papirsilhuetter og ÉN rød accent (#d4392b). Keglerne ligger i en tabel (`spot`, `diag`, `low`, `band`, `wide`, `right`, `full`, `rays`, `none`) og lerpes over 0,32 s ved hvert sceneskift. Kode: `for-livet/index.html` + `scenes.js` + `figs.js`.
+
+- **Overgang = arvet form.** Det, der slutter en scene, starter den næste: rosens blade → sløjfen på en gaveæske, æsker → sandsække til en dæmning, vand → spiral, spiralens skår → fartstriber, striber → lampen over to stole, taleboble → grå sky, røg fra askebægeret → hovedprofil (`FIN.resample` + `alignOff` + `morph`), telefonens lys → månen på vandet, flaske-tal → 16-tæller, kalenderblad → kort, kort → pop-up-skov, handske → hjerte.
+- **Grå dag:** en lille grå sky (cirkler med `HTDK`-halftone) over en figur med hængende hoved, og småregn under skyen fra scenens start. På "grå" bliver hele keglen grå halftone med regn. Lad aldrig scenen stå tom, mens man venter på nøgleordet.
+- **Telefon om natten:** ingen kegle (`none`), kun radial glød fra skærmen. Hånd med tommel, fingre og håndflade, vindue med måne. Chatbobler popper med `backO`, skrive-prikker, klokken 03:12. Rødt hjerte på "op'".
+- **Under vand:** overfladen tipper ned til "dybt". Læg en mørk gradient bag tekstzonen (0–780 px), ellers bliver split-teksten mellemgrå og ulæselig. Figuren flyder med armene ud til siden (armene lige op ligner kaninører).
+- **Boksehandske (tegnes, så den læses som handske og ikke som en rød pille):** mørkerød manchet med cremefarvede kryds-snørebånd, en creme kant mellem manchet og næve, en stor næve der er højere end manchetten, og tommelfingeren som en lap langs OVERSIDEN med en mørk søm på undersiden og en stiplet søm. Tommelfingeren midt på næven ligner en mund. Boksering bag figuren (2 hjørnestolper, reb sort/rød/sort) fortæller "Tyson" uden at tegne en rigtig person.
+- **Tekst-layout:** det sidste nøgleord starter sin egen store række. Er det et kort ord med flere ord efter (fx "Seksten *år* går så hurtigt"), hænger det alene ude til venstre, indtil resten kommer. Gør i stedet det lange ord til nøgleord. Rækker med et stort Å/Æ/Ø skal have lidt mere luft (0,95 × højden), ellers rammer ringen rækken ovenover.
+- **Lyd:** klip sangen med `afade` ind 0,04 s og ud de sidste 0,65 s, så outroen ikke stopper brat midt i vokalen.
+
+## O. Sømløst loop (brugerens krav: "Husk altid og lave loop", 2026-12-18)
+
+TikTok afspiller videoen igen og igen. Slutningen skal derfor glide direkte over i starten.
+
+- **Billedet:** de sidste ~0,75 s er en overgang tilbage til første scenes startbillede. Outro-teksten glider ud (grå, blur, op over 0,2 s), og outroens hovedmotiv bliver til det, første scene starter med. I "For Livet" falder hjertet ned i jorden, og rosen vokser op af den samme jord i starten. Lampen glider ned igen, keglen er den samme (`spot`), og kameraets zoom/pan lerpes tilbage til 1/0 i de sidste 0,6 s. Første scene må IKKE starte i sort (ingen "lyset tænder"-intro): frame 0 skal ligne sidste frame. Brug også samme seed til lyskeglens kanter.
+- **Lyden:** vælg længden som et helt antal slag, helst delelig med 8 (For Livet: 120 slag à 0,4648 s ≈ 55,77 s, afrundet til hele frames: 1673/30). Så rammer slutningen samme sted i takten som starten. De sidste 0,45 s crossfades (equal-power, cos/sin) med lyden LIGE FØR klippets start (`x[S0-0,45 : S0]`). Når videoen starter forfra, fortsætter lyden derfor naturligt. Lav det i numpy (soundfile), ikke med ffmpeg `acrossfade`, som gav en tom fil, når 2. input var præcis lige så langt som fade-tiden. Ingen fade ind i starten.
+- **Tjek:** render stills af [TOTAL−0,13, TOTAL−1/30, 0, 1/30, 0,1, 0,2] side om side. De skal ligne hinanden.
+- **Sne og loop:** sne, der falder hele videoen, skal også loope. Giv hvert fnug et helt antal omgange over TOTAL (3–7) og en svajning med `sin(TAU*k*t/TOTAL+j)`. Så er frame 0 og sidste frame ens.
+- **Kalender som outro-loop ("December"):** kalenderen bladrer et år tilbage (DECEMBER → … → NOVEMBER) på "husker tilbage". I outroen rives november-bladet af, og DECEMBER (rødt) står bag det. I de sidste 0,7 s falder kalenderen ud af billedet, så kun lyskeglen og lampen er tilbage, ligesom i frame 0.
+
+## P. Vinter-noir: våben og stoffer som is og sne ("5ifty5ive x S1 – December", 2026-12-18)
+
+Mørkeblå nat (`#0c1017`), koldt papir (`#e7eae8`) i lyskeglen, sne over alt, ÉN rød accent. Rød tråd: "hjertet fryser til" (fra "kniv i mit hjerte" til "koldere end december"). Kode: `december/index.html` + `props.js` + `scenes.js`.
+
+- **Våben-ord bliver vinter:** "kniv" = en istap, der flyver ind i hjertet (revne + røde dryp). "Trammer" = fængselstremmer, der lukker sig, med en hængelås på nøgleordet. "Shooters"/"sigter" = drenge, der kaster snebolde mod en skydeskive og rammer forbi. Til sidst er der en bullseye på "sigter". "Piller" tegnes ikke. Rammer "shooter" kameraet, får linsen en snebold (`lensSplat`: blød blå gradient mod kanten, svage klumper, sprøjt rundt om, papirskygge; skarpe blå halvmåner ligner måner) og glider af.
+- **Frosset hjerte** (`iceHeart`): rødt → is-blå `#8fc0da` med dybde mod `#3f6f8a`, krystaller, istapper og radial glød. Grå/lyserød mellemfarve ser syg ud; gå direkte mod blå.
+- **Tæppe ved bålet:** tegn det som stof og ikke som en kasse. En top-kurve med en dyk mellem de to skuldre, siderne hænger ned, ternet mønster (mørkerøde striber + tynde lyse linjer), foldelinjer og frynser langs underkanten. En lige firkant ligner en sofa.
+- **Lommelygte i mørke:** figuren skal være mørkeblå (`#34445a`) med en lys linse. En sort figur forsvinder i den mørke baggrund. Keglen fejer og låser på nøgleordet ("find").
+- **Instrumental pause = snekugle:** hele den forrige scene (rundkørslen set oppefra) zoomer ud og ligger inde i en snekugle med kunstnernavnene på soklen. Kuglen ryster på beatet. Tegn ingen hænder på kuglen (de lignede kasser).
+- **Kuvert, der rives over:** to halvdele klippet med en takket kant, ingen sort udfyldning bag. Ellers ser halvdelene ud som sorte blokke.
+- **Ordbilleder:** "gaden knækket mig" = gadeskilt, der knækker, og en revne i isen. "Tankerne kør" = rundkørsel inde i en hovedprofil. "Forvæksler" = to ens figurer, der bytter plads, med "?" over. "Remember" = blitz + polaroid.
+
+## Q. Én tagning der looper: gaden er en ring ("December (én tagning)", 2026-12-18)
+
+Brugeren bad om "ny style … full længde … 1:20". Det blev én tagning gennem én snegade, 82,37 s = 129 slag. 1:20 ville have skåret "mener" over, og 130 slag ville tage starten af gentagelsen med. Sig det til brugeren, når længden ikke er præcis den ønskede. Kode: `december-tagning/` (`index.html` motor, `world.js` bygninger/figurer, `spots.js` steder A–Q + CAMKEYS).
+
+- **Ringverden:** verdenen er WD=18600 bred, og kameraet slutter i `[TOTAL, startX+WD, …]` med samme zoom og y som frame 0. `world()` tegner hvert sted ved `x+k*WD` for k=-1,0,1, så slutningen ER starten. Den sidste strækning (Q) er bare to huse og lygter, der fører tilbage til bar-skiltet.
+- **Alt, der bevæger sig, skal have hele perioder over TOTAL:** håndholdt drift (`sin(TAU*n*t/TOTAL)`), sne (parallax `p=1260*k/WD`, så en hel ring giver et helt antal skærmbredder), skyline med periode WD/8, en ting der blinker. Ting, der ændrer sig undervejs (revnet hjerte, tremmer, istap), nulstilles på et ord før slutningen ("tændt") og står som i frame 0. Nulstil ALLE afledte værdier, ikke kun flaget: istappen havde `stuck=false` efter "tændt", men `fall=1`, så den blev tegnet nede i hjertet i de sidste frames. Tjek altid sømmen i den FÆRDIGE fil (frames TOTAL·30−5, −1, 0, 1 side om side).
+- **Tekst ved loopet:** første blok starter ≥0,12 s, så frame 0 er uden tekst. Sangen slutter lige før loopet, så CTA (LIKE/FØLG/SKRIV) kommer nederst, mens sidste lyrik-linje står øverst. Alt fader ud i TOTAL−0,78…−0,56, og kameraet når startbilledet præcis ved TOTAL.
+- **(Første version, afvist af brugeren: se §R.) Våbensymboler i én verden:** kniv = istap fra en afsats, der falder ind i neon-hjertet. Trammer = kældervindue med tremmer. Shooters/sigter = basketbane (lysene klunker på, bolden misser på hvert "sigter"), dart i pubbens skive, bullseye på andet "sigter". Gøb/bøs/knep = en handsket knytnæve om en iskugle, der knuses (tæt beskåret, helten skjult imens). Dæmper = lysdæmper: hele gaden dæmpes på "dæmper/dæmpe", og lyset tænder i en kæde på "tændt".
+- **Danske juleting virker:** flettet julehjerte i apotekets vindue (fryser til is på "koldere"), LED-tavle med "24 DEC"/temperatur der falder, julemarked med GLØGG/ÆBLESKIVER og karrusel, kalenderlys "24" i mors vindue, fotoautomat "FOTO" med strimmel.
+- **Rød tråd gennem en lang tagning:** et rødt halstørklæde blæser fra hegnet, flyver over banen og sætter sig på antennen ved taget med kunstnernavnene i neon. Én rød ting, der bevæger sig gennem hele verdenen, binder stederne sammen.
+- **Fejl, der skulle rettes:** kameranøgler for tæt på hinanden giver ryk. Hold mindst ~0,5 s mellem keys, og sæt dem i tidsorden efter ordtiderne. Biler/bus ude af billedet: sænk kameraets fy, så vejen er med. Figurer ved zoom > 2 ser grove ud, hold telefon-nærbilleder på 1,75–1,9. Ting foran (både, figurer) må ikke dække nøgle-propper (bladet i isen, fotostrimlen).
+
+## R. Bogstavelige våben og piller ("December (én tagning)" v2, 2026-12-18)
+
+Brugeren: "det er en gangstersang … lyt og gør, hvad han siger". Symbolerne blev skiftet ud med det, teksten siger. Kode: `december-tagning/weapons.js` + `spots.js`.
+
+- **Kniv i hjertet:** `knifeReal` = stålklinge med gradient, slibefase, hulkehl, lys æg, glimt der glider, sort skaft med nitter. Kniven flyver ind fra skærmkanten på 0,22 s med 3 svage spøgelseskopier og klippes ved indgangen (`cut` = hvor dybt den er inde), så den sidder I hjertet. Sår = mørk ellipse + rød glød + røde stænk. "Smerte": blodspor løber ned ad hjertet, dryp falder ned på skiltet, hjertet slår hårdt (puls 1,16), tre røde hjerte-chokbølger og en rød vignet over hele skærmen. Alt nulstilles på et sent ord, så loopet passer.
+- **Piller:** orange pilleglas med hvid etiket vælter, låget springer af, og 18 rød/hvide kapsler og hvide tabletter flyver i buer ud i sneen foran tremmerne. Tegn dem i stedets FORGRUND (`A_front`): fortovet tegnes efter baggrunden og dækkede dem.
+- **"Tekster til murders":** fire maskerede silhuetter (hætte/kasket, lys øjenspalte = elefanthue) træder frem i koldt kantlys med machete ned langs siden, machete over skulderen, pistol lavt ved hoften og pistol op mod himlen. Forskellig skala og benstilling, ellers ligner de en række robotter. Våben må ikke pege på helten.
+- **Våben i hånden:** `handOf(x,y,s,dir,a,el)` giver håndens position og underarmens vinkel for `fig()` (skulder (-2,-452), overarm 108, underarm 104). `aimA` giver armvinklen, der sigter på et punkt. `atHand(h,skala,fn)` tegner våbnet langs underarmen, `gunPt` giver mundingen i verden.
+- **Banden skyder i alle retninger:** en liste `SHOTS()` med tid, skytte og mål (kurv, lysmast, resultattavle, hegn, sne, himmel). Armene drejer mod næste mål 0,2 s før skuddet og får rekyl 0,14 s. Hvert skud: mundingsglimt 2 frames, sporlys 0,12 s, nedslag efter type (gnister + kuglehul i metal, sne der sprøjter, lysmasten går ud med glasskår), plus et kort varmt lysglimt over hele skærmen. En rival løber forbi, og alle skud rammer ved siden af. Gør hegnet foran mere gennemsigtigt, mens der skydes, og zoom ind (0,92), så figurerne er store.
+- **Pistol-nærbillede ("min gøb den er bøs … knep dig"):** `pistolReal` = slæde med riller, udkasterport, sigtemidler, løb, ramme, aftrækkerbøjle, ru greb, handske og ærme. Den løftes ind på "gøb", ladegrebet trækkes på "bøs" (slæden tilbage + glimt), skud på "knep" (stort glimt, rekyl, messinghylster der flyver, røg). Nærbilledet er et kæmpe objekt i verden, der fades ind/ud, mens kameraet zoomer, og helten skjules imens. Giv det et koldt baglys, ellers forsvinder det i en mørk mur.
+- **"Læg dig, den har dæmper på, den kan dæmpe dig":** medium-billede på "læg": helten sigter på bilen, og de seks maskerede dukker sig. Så nærbillede igen: lyddæmperen skrues på (spalten lukkes, gevindstriber løber) og et dæmpet skud (lille glimt + røgring), mens gadelyset dæmpes.
+- **Faldgrube:** `T(22,'dæmpe')` finder "dæmper" først (præfiks-søgning). Brug `T(22,'dæmpe',2)`.
+
+## S. Bil i 2,5D: Mercedes med 6 maskerede ("December (én tagning)" v3, 2026-12-18)
+
+Brugeren: "6 mand pressede op i en bil" skal være "en Mercedes med Mercedes logoet … 3D og 2D … 2,5D, og så zoomer man ind på bilen, og så er der 6 mand, der sidder i bilen med pistoler og våben". Kode: `december-tagning/merc.js` (`mercedes(o)`) + `mercPose` og `L_front` i `spots.js`.
+
+- **Model:** en loft-mesh ud fra to profiltabeller: underkrop `MBL` (x, bund, skulder, top, bredde) med stationer hver 28. enhed og kabine `MBC` (x, tag-højde, tag-bredde) hver 22. Flader: siderne, top, under, for- og bagende, sideruder, forrude, bagrude og tag. View = yaw + pitch + perspektiv (`MBP=1700`); fladerne sorteres bagfra og frem efter view-z (painter's), flad skygge ud fra normalen.
+- **Farver som tal:** bland farver som `[r,g,b]`-arrays (`mbM`) og lav først strengen til sidst (`mbC`). `mix()` i index.html giver en `'rgb(..)'`-streng; lægges den i `mix()` igen, bliver farven ugyldig, `fillStyle` ignorerer den, og hele bilen blev HVID.
+- **Hjul:** fjerne hjul tegnes før karrosseriet, nære efter. Afgør nær/fjern med `Math.sign(w.z)` mod bilens nære side (view-z af to sidepunkter), ikke hjulets midt-z, ellers lægger det fjerne forhjul sig ovenpå. Fælge: 5 dobbelte eger, der drejer med `roll = -x/64`.
+- **Mercedes-tegn:** stort gitter med kromramme og lodrette lameller, stjernen (ring + tre takker ved 90/210/330°, hver takke i en lys og en mørk halvdel) midt på gitteret og en lille stående stjerne på motorhjelmen. Stjernen glimter på "bil" (glød + lyskryds). LED-forlygter som lyse kiler, hvid nummerplade med rød kant.
+- **De seks mænd:** billboards (hoved + skuldre) på sæderne, sorteret ind mellem fladerne. Elefanthue med hvid øjenspalte, koldt kantlys. Pistoler (skala .6) og macheter (.3, næsten vandrette, ellers stikker de op gennem taget). De kan KUN læses, når kabinen er lys: den bagerste rude set indefra fyldes med en kold lys farve (`interior` 0→1 fra "bil"), og ruderne gøres mere gennemsigtige. Så står mændene som mørke silhuetter mod lyset.
+- **Bevægelse:** kører ind fra venstre med yaw -1,05 → -0,78 (front skråt mod kameraet), holder på "bil", på "jagt" kommer en arm med pistol frem ad sideruden og peger fremad, bilen drejer til næsten profil (yaw -0,12) og bremser på "stop" (næsen dykker, baglygter brænder, sne sprøjter). På "kæft" kører ruden op. På "læg" dukker alle seks hoveder.
+- **Kamera:** 1,0 → 1,35 på "bil" → 1,6–1,68 på "jagt/efter", centreret så både stjernen og kabinen er med (for tæt zoom skar enten fronten eller mændene væk). Stop/læg: hæv kameraets y, så bilen ikke ligger i bunden af billedet.
+
+
+## T. Dukkehuset: tværsnit af et hus i én tagning ("Ukendt Kunstner – Hun sagde", 2026-12-19)
+
+En kærlighedssang om et brud, 55,0 s = 132 slag ved 144 BPM. Kode: `hun-sagde/` (`index.html` motor, `world.js` huset, `spots.js` scenerne A–N + CAMKEYS).
+
+- **Verden:** tre bygninger sat sammen til en ring (WD=14000), set som et dukkehus uden facade. Etager `FL=[0,-640,-1280,-1920]`, betondæk (`SLAB`), vægge med lys/mørk dybde-kant langs loft og gulv, egne tapetmønstre pr. værelse (`WALLP`), loftsetage med bjælker under tegltag med skorstene og kviste, en tagterrasse på den midterste bygning og en trappeopgang med grøn sokkel og reposer. Regn i vinduerne og bag tagene. Hvert værelse er ét sted; kameraet glider mellem etagerne, ingen klip.
+- **Lys fortæller historien:** et værelse kan dæmpes (`roomLight`), hele huset dæmpes på "famler i blinde" med lyn på "blinde", trappelyset går ud på "ikke". Mørke værelser får blå kantlys på figuren, ellers forsvinder den.
+- **Bogstaveligt, men ikke selvskade:** "skar mit hjerte ud" = en saks klipper en stiplet hjerte-linje på brystet, hjertet springer ud, og hullet fyldes med tapetet bagved (roteret med kroppen om fødderne, ellers flyder hullet væk, når han bøjer sig). "Ville ønske jeg var død" = pæren springer (hvidt glimt, stråler, knækket glødetråd), uret stopper, TV'et viser "INGEN SIGNAL", telefonen går fra 1 % til 0 %. Ingen figur kommer til skade.
+- **Ord → ting i et hjem:** "tørt" = planten visner, "kørt op" = komfur-knap på MAX med flammer og kedel der hopper, "dørklokke"/"dørmåtte" = rød dør med VELKOMMEN-måtte, "løse skruer" = skruer der flyver ud af hovedet og hopper ned ad trappen, "sorte katte og hvide duer" = sort kat med gule øjne + duer der letter fra gården, "tanker forsvinde" = tankesky af prikker der opløses, "faklerne blafrer i vinden" = fakler på tagterrassen, "mindre mandig" = hans skygge på væggen krymper, "mangler min kvinde" = hun fader ud af fotorammen til en stiplet kontur, "Barbie og Ken" = dukker i en lyserød æske med kalender FREDAG–SØNDAG (intet Barbie-logo), "bare en veninde" = stempel, "startede med hende" = brætspil med START-felt og brikker, "noget jeg aldrig vil glemme" = hendes taleboble flyver op og bliver en guldramme på væggen.
+- **Loop i teksten:** vælg udsnittet, så sidste linje leder ind i første: "For hun sagde" → "Er du min mand?" → "Da hun sagde det var ovre". Start og slutning ligger på samme takt-fase.
+- **Fejl, der skulle rettes:** figurer krydser hinanden, når én går ud af en dør (byt dem om), en siddende figur mod et mørkt vindue forsvinder (fjern vinduet, sæt en stol under), damp på kakler skal være hvid med grå forskydning, skygger på væg kræver alpha ≥ .6, tankeskyer må ikke gå op i etagen ovenover, store tegnede hænder ser klodsede ud (brug en ting i stedet).
+- **Indhold:** vers 1 var seksuelt eksplicit, så udsnittet blev hook-halen + vers 2. Sig det til brugeren, og tilbyd en ikke-eksplicit version af det andet vers.
+
+## U. Rød dør: graphic novel scene for scene med match-cuts ("Ukendt Kunstner – Hun sagde", ny stil, 2026-12-19)
+
+Brugeren skrev "Ny stil" efter dukkehus-versionen. Samme udsnit (55,0 s = 132 slag), men V3-grammatikken i en hel video: grå/sort/creme + ét rødt, hjerte-låsen med øje, døre, ternet jakke. Kode: `hun-sagde-roed-doer/` (`index.html` = For Livet-motoren, `props.js` rekvisitter, `scenes.js` s0–s17).
+
+- **Motor:** For Livet-motoren (scene pr. linje, `SCN[i]` = linjens første ord −0,1 s, `PUSHES` til lodrette skub med smear, delt sort/hvid tekst via `lumMask`). Ændret: kamera-drift er nu hele perioder over TOTAL (ingen ryk ved scene-skift), sidste tekstblok lever til `TOTAL-.33`, så sidste ord når at slå igennem, og outroen har kun CTA (ingen titel), fordi teksten kører videre øverst.
+- **Hver overgang er et match-cut:** hjerte-låsen (s0) → kameraet zoomer ud, og den sidder på hans bryst (samme skærmposition og størrelse ved skiftet: `camK` med nøgle `[SCN, brystX, brystY, HS/CHW, HCx, HCy]`) → zoom ind i nøglehullets lukkede øje → hans lukkede øje i et stort profil-hoved → manometer → skub → saks klipper hjertet ud → hurtig sidepanorering (blur) til hendes røde dør → kameraet tipper ned til dørmåtten → hjertet knækker → skruerne flyver ud og lander i gaden → duerne fylder skærmen hvidt → EKG-skærm → skærmen slukker til en vandret streg → stregen morpher til hans hoved (`FIN.morph` med 160 punkter) → hovedets silhuet zoomer ud til ham på tagkanten → skub → fotorammen zoomes ind i korridoren af døre → døren i enden åbner til en creme kalender-scene → skub → opslagstavlen → zoom ind i hendes polaroid (fotoets billedflade har præcis 9:16, så den ER skærmen ved fuld zoom) → taleboblen morpher til hjerte-låsen = frame 0.
+- **Loop:** den sidste scene tegner `s0draw(T-TOTAL)` i de sidste ~0,1 s. Alt i s0 er periodisk over TOTAL (øjets bevægelse `sin(TAU*22*T/TOTAL)`, bounce på beatet), så frame 1649 ≈ frame 0.
+- **Rekvisitter, der virker i stilen:** `heartLock` med `crack`/`dry` (tørre revner på "tørt"), `blink` (låget lukket på "ovre"), `noScrews` (hullerne, når skruerne er ude). `splitHeart` = to halvdele klippet af en zigzag-linje, der glider fra hinanden med røde splinter. `frontMan` (mand forfra med ternet jakke, kasket og solbriller, hjerte-lås eller hul på brystet). `armIn` (ternet ærme + hånd ind fra kanten, med pegefinger). `redDoor` (fyldninger, dørspion, ringeklokke med navneskilt). `gauge` (manometer med rød zone, der revner). `monitor` (EKG der går fladt, støj, "INGEN SIGNAL", CRT der slukker). Papirdukker, rivekalender, gummistempel "BARE EN VENINDE", opslagstavle med rød snor og markør-cirkel.
+- **Faldgruber:** `sil()` (farvelagt silhuet via SHX) skal bruge X's aktuelle transform, ellers står skyggen forkert, når kameraet zoomer. Skævvrid en skygge om fødderne (translate til fødderne → `transform(1,0,sk,1,0,0)` → tilbage), ikke om origo, ellers forskydes den hundredvis af pixels. Rødt neon på røde dørkarme forsvinder: lav det creme med rød glød og rød kant. Profil-figurer kan ikke bære et hjerte på brystet (armen dækker): brug en figur forfra.
+- **Indhold:** "ville ønske jeg var død" = EKG der går fladt (ingen figur kommer til skade).
+- **Filstørrelse:** kraftig korn + støv (grain 1,95 i `finish_scan`) gjorde crf 25 til 152 MB, over GitHubs 100 MB. Brug to-pas med fast bitrate: `-b:v 12M -maxrate 15M -bufsize 24M` (pass 1 uden lyd til /dev/null, pass 2 med `-c:a aac -b:a 160k`) = 84 MB for 55 s, uden synligt tab.
+- **Fejl fundet i dukkehus-motoren:** sidste tekstblok sluttede ved `TOTAL-.78`, så det sidst sungne ord ('sagde' ved 54,59 s) aldrig slog igennem (kun spøgelsesordet). Lad sidste blok leve til `TOTAL-.33`.
+
+## V. Telefonen: hele historien foregår på hans telefon ("Ukendt Kunstner – Hun sagde", tredje stil, 2026-12-19)
+
+Brugeren skrev "Ny stil" igen. Samme udsnit (55,0 s = 132 slag). Hans hånd holder telefonen i et mørkt værelse med regn og uskarpt bylys; hver linje er én app-skærm. Kode: `hun-sagde-telefon/` (`index.html` = For Livet-motoren, `phone.js` telefon/hånd/værelse/UI-byggeklodser, `screens.js` skærmene, kamera, glas, overgange, `SHAKES`). Fonte: Inter (OFL, npm `@fontsource/inter`) til UI'en, Anton/Playfair til lyrikken som altid.
+
+- **Opbygning:** `drawScene` kalder én `phoneScene(t)` for alle linjer (glat 2,5D, ikke 2'ere). Lag: værelse med parallakse (`zoom^0.3`) → skærmglød i appens farve → håndflade → telefonkrop (`ext` med 3D-kant) → skærm klippet til `rrect(0,0,SW,SH,84)` (`screenAt` + `glass` + `taps`) → glas-refleks + ø → fingre (krummer om højre kant, tommel langs venstre) → ting der falder ud af skærmen (`flyers`, uden for klip = 2,5D).
+- **Kamera i skærmkoordinater:** nøgler `[t, ux, uy, zoom, sy]` = skærmpunktet (ux,uy) står i billedets (540, sy). Total = `[320,695,1,1345]`. Telefonen er 640×1390 og kun ~0,46 bred/høj, så zoomet ind ser man kun den nederste halvdel: hold vigtigt indhold i uy 350–1250, og lad status/header gå ind under lyrikken øverst. Lyrikken står i det mørke værelse over telefonen.
+- **Skærme pr. linje:** chat ("Er du min mand?", skrive-prikker, "Det er ovre." tørrer ud til sand med revner på "tørt", tårer som vanddråber på glasset der løber på "trillede", hans beskeder hober sig op på "kørt op") → klistermærke (saks følger hjertets kontur, "ud" = hjertet løftes ud med hvid kant, "Send til Hun") → kamera ved hendes røde dør (finger på ringeklokken, ringe på "dørklokke", lampen går ud + banner "Hun er ikke hjemme" på "ikke", kameraet tipper ned, en hånd lægger hjertet på måtten, blitz på "dørmåtte") → chat med fotoet ("Læst" på "går", glasset revner fra hjertet på "itu", glitch-bånd) → hjemmeskærm (ikoner vrikker på "løse", falder ud af telefonen sammen med skruer på "skruer") → selfie-video (hætte, ansigt forfra → profil med kantlys på "skulderen", sort kat, hvide duer) → låseskærm (lavt batteri 1 %, CRT slukker på "død", tomt batteri blinker på "ingenting"/"duer") → genstart → Noter "Tanker" (linjer skrives, markeres, bogstaverne flyver væk på "forsvinde") → bagkamera fra tagkanten (sko set oppefra, svimmelheds-zoom på "kanten", fakler tændes, vind) → Favoritter (hans avatar krymper, hendes bliver til stiplet "?" og "Ukendt") → søgning "mening" = "Ingen resultater", lysstyrken skrues ned, berøringsbølger i mørket → kalender uge 51 (fre–søn "Hun ♥", Barbie- og Ken-klistermærker, grå blokke resten af ugen, stempel VENINDE) → galleri spoler tilbage til "Juni 2024", første billede af hende i solnedgang, dobbelttryk-hjerte → chatten scroller op til "Er du min mand?", der fastgøres på "glemme".
+- **Overgange:** app-skift glider ind fra højre (0,3 s, den gamle skærm skubbes 30 % og mørknes), ark glider op, glitch = vandrette bånd fra to skærme med RGB-tone, låseskærm/genstart via sort skærm.
+- **CTA som ark i telefonen** (`ctaSheet`): mørkt ark glider op fra bunden af skærmen med LIKE/FØLG/SKRIV i Anton + Playfair, rækkerne én ad gangen; kameraet zoomer, så teksten er stor nok. Den almindelige outro (`outroText`/`outroIcons`) er slået fra.
+- **Loop:** chatten tegnes ud fra en "virtuel tid" `V`: i sidste linje ("For hun sagde") spoles `V` fra 20 tilbage til 0 (`eio`), så beskederne fortrydes i omvendt rækkefølge, "Er du min mand?" bliver til skrive-prikker igen, og scroll/kamera vender tilbage til total. Alt periodisk er hele perioder over TOTAL (regn, bylys, telefonens vippen, skrive-prikkerne `sin(TAU*79*T/TOTAL)`), så sidste frame = frame 0.
+- **Faldgruber:** tommelen må ikke dække venstre side af chatten (hendes bobler står der): spidsen ved uy ~1170, smal. Hånden skal være mørk (værelset er mørkt), kun kanten mod skærmen lyser. En arm, der lægger noget på gulvet, skal komme nedefra (`handPoint(..., PI/2, ..., hold=1)`). Tårer: lyse kanter og højlys, ikke mørk rand, ellers ligner de sorte kugler. Ingen rigtige brands/logoer på telefonen eller i UI'en, og ingen system-emoji: hjerter, ikoner og nål er tegnet.
+
+## W. Blå time: papirklip i blåt og guld ("Kesi, Hans Philip – Blå himmel", 2026-12-19)
+
+Lys, drømmende rap (102 BPM) om at flyve højt: limousine, drinks, København → Bellevue. Kode: `blaa-himmel/` (`index.html` = For Livet-motoren, `props.js` rekvisitter, `scenes.js` s0–s19, `timing-tools/mk.py` → `timing.js`).
+
+- **Palet og tekst:** navy/kobolt/himmelblå + guld og creme. Motorens `RED` er sat til guld (`#ffc94d`), så `!`-ord i markup (accent) bliver guld; `INK`/`CREAM` er navy/creme, og outro-ikonerne plus/boble er creme med navy tegn (ellers forsvinder de på mørkt). Spøgelses- og exit-farver er blågrå i stedet for brune.
+- **Tekst-split på blåt:** standard `lumMask(c)` (88–132) gør teksten grå/blandet over mellemblå himmel. Brug `FIN.lumMask(c,150,172)`: creme tekst på alt blåt, navy kun på den lyseste himmel og sand.
+- **Papirtekstur:** `PAPER` lægges ovenpå scenen med `soft-light` alpha .4 (før tekst og outro), så de rene vektorflader får papirets mottling uden at blive gule.
+- **Rekvisitter (`props.js`):** `cloudLayer` (skyer der driver et helt antal gange over TOTAL = loop-sikre), `limo` (hvid stretch fra siden med nummerplade og lys dør), `manHead`/`herHead` (profiler fra `HEADP` med guld-/is-kant, vind i håret), `planet` (ring foran/bagved), `diamond`, `sparkle`, `coupe` (glas med væske-niveau og passionsfrugt), `cardBack`, `shades`, `kbh` (skyline med kobberspir), `roadSign` (blåt dansk vejskilt), `tower` (Bellevue-livreddertårn), `bolt`.
+- **Ord → ting:** "hundred på" = et fly skriver 100 i kondensstriber; "kort tæt" = kortvifte der lukker; "puster røg" = `FIN.plume` fra bagruden; "blå planeter/diamanter" = planeter i kredsløb om hende + diamantørering; "mission" = mission-mærke der vendes og lander; "drinks med passion" = to coupe-glas skåler, passionsfrugt-halvdele popper; "blændet af solen" = solen stiger, hvid flare, guld-solbriller klikker på på "ja"; "Indre By" = byskilt der streges over; "frisk klippet" = trimmer kører hen over hovedet, prismærket klippes af på "splinternyt"; "syn/lyn" = paparazzi-blitz + lyn, limoen strækkes ud; "Bellevue" = vejskilt + livreddertårn; "en til" = et glas mere glider ind; "ingen planer" = gul seddel med INGEN-stempel; "sene nætter" = ur der drejer til 03; "for evigt" = stjerneskud der tegner ∞; "3-retters / byer" = tre tallerkner der glider ud og bliver til et kort med rute og mini-limo; "enzymer" = molekyle-sekskanter i glasset; "dyner" = urørt seng med spindelvæv og støv; "syner" = øje → kalejdoskop af alle videoens ting; "hold mig nede / flyver" = hun holder ham i hånden, han slipper og flyver op.
+- **Loop:** udsnittet er hook 1 + hele Kesis vers = 96 slag (56,47 s), så sangen selv starter hooket igen lige efter sømmen. Sidste scene tilter kameraet op (verden flyttes ned 1920 px med `eio`) ind i præcis den samme `daySky(T)`, som s0 tegner; han flyver ud af toppen før `TOTAL-.32`. Lyden: de første 0,45 s af klippet er erstattet af lyden fra lige efter slutningen (hook-2's optakt) med cos²-crossfade tilbage, så sample-overgangen er kontinuerlig.
+- **CTA over handlingen:** i sidste scene ligger horisonten på y = 1250, så hele handlingen (hun holder ham, han flyver) står i det tomme felt mellem teksten (236–700) og CTA'en (1260–1770), og CTA'en står rent på sandet.
+- **Faldgruber:** en arm, der skal holde en anden, forsvinder mellem den andens ben i samme navy farve: løft ham ~150 px over jorden, og læg mødepunktet mellem skuldrene. En genstand, der kommer ind ved et pan, skal ligge helt uden for billedet før pannet (sengen lå 400 px inde i kanten). Figurer med arme på 220 px når ned til knæene: 190 px.
+
+## X. Blitz: engangskamera til en fest ("Artigeardit, Lamin – Hvor fuck er min drink", 2026-12-19)
+
+Fest-rap (104 BPM) om en drink, der hele tiden er væk. Hver linje er ét billede taget med et engangskamera. Kode: `min-drink/` (`index.html` = For Livet-motoren, `props.js` rekvisitter, `scenes.js` s0–s23, `timing-tools/mk.py` → `timing.js`).
+
+- **Udseende:** mørk baggrund, der falder af til sort (`flashBG` = radial gradient), hård blitzskygge forskudt ned/højre (`fsh` = `cut` med `x:24,y:20,b:9`, alpha .62), uskarpe fest-lys (`partyBokeh`, periodisk over TOTAL), røde øjne i 0,4 s efter hver blitz (`redEye(T)`), orange datostempel `'26 12 19` nederst til højre med glød, lyslæk i højre kant (screen, periodisk). Ingen papirtekstur. Accent (`RED`) = orange `#ff8a2a`.
+- **Overgange:** hvert linjeskift er enten et blitz-skud (hvid `.92` der dør ud med `hit(t,f,13)`, tegnet i scene-laget, så teksten ikke blitzes) eller filmen, der spoles frem (`FILM`-sættet: forrige billede skubbes ud til venstre, nyt ind fra højre på 0,2 s med en sort perforeringsstrimmel imellem, blitz bagefter). Ekstra blitz på slag-ord ("fuck", "Bayern", "bragt'").
+- **Figurer (generiske, ikke rapperne):** `guy` (kasket bagfrem, hvid langærmet tee, guldkæde) og `girl` (langt hår, rød top, guldringe) i halvfigur med `face` (røde øjne, munde: smile/open/o/grit/flat, bryn). Arme er `limb` med mørk kant (ellers flyder hvide ærmer ud i kroppen). Korslagte arme: overarme ned langs siden, to vandrette underarme oven på hinanden – ikke et X over kroppen.
+- **Den røde tråd:** drinken (`drink`: highball med is, lime og pink sugerør) – på hvert "drink" står kun et stiplet omrids (`ghost`) og et "?" (`qmark`), eller en våd ring på bordet (`wetRing`).
+- **Ord → ting (rent, ikke seksuelt):** "anspændt" = skuldre op, rystelser og en fjeder (`spring`) / en ballon pustet til bristepunktet; "fylder hendes huller ligesom tandlægen" = en tand, hvor boret fylder hullerne, og tandlægelampen tænder (`tooth`, `drill`, `dentLamp`); "halvtændt" = pæren og hele billedet halvt mørkt (multiply-gradient); "vent'" = nummer-automat + ur; "plads" = fyldt sofa + RESERVERET; "lige haft den" = drinken forsvinder ud af hånden, omrids + "lige her!"; "kom en mas' ind" = døren sprænges op, mængden vælter ind; "resten" = tre store prikker; "bragt' den" = champagne løftes og sprøjter; "booze en masse" = indkøbsvogn fyldes; "Bri saften" = saftkarton med BRI-mærke; "mønt / skylder" = mønter og gælds-seddel med GÆLD-stempel; "Bayern ligesom Müller" = ølkrus der fyldes foran det bayerske rombe-flag og en rød trøje MÜLLER 25 (ingen klub-logo, ingen person); "øverste hylder" = kameraet tilter op ad bar-hylderne; "sidde on top" = hun sidder oven på højttalertårnet; "når vi er alen'" = PRIVAT-døren lukker; "buk dig ned" = han bukker sig ned og leder efter drinken under bordet med lommelygte; "dig-daggerin'" = dansetrin-diagram med fodspor + discokugle; "timer bli'r sene" = uret drejer til morgen, solen står op i vinduet.
+- **Udsnit og loop:** hook 1 + hele verset = 96 slag (55,37 s): videoen slutter lige før hook 2 starter, så sangen selv looper ("Men eow, hvor min fucking drink hen', mand?" → "Pige, la' nu vær'…"). Billedet: de sidste 0,15 s brænder ud i hvidt (blitzen går af, tegnet øverst, også over teksten), og første billede kommer frem af samme hvide blitz; sidste tekstblok får lov at stå til slutningen (`t1 = TOTAL+1`), så den forsvinder i blitzen. Lyden: første 0,45 s erstattet af lyden lige efter slutningen med cos²-crossfade.
+- **Faldgruber:** figurer i sort tøj forsvinder på mørk baggrund – blitz-stil kræver lyst tøj eller kant. Et ur eller skilt i tekstzonen (y 236–700) dækker ordene: hold rekvisitter under y 760. Bayersk rombe-ternet: farv efter række (`j%2`), ellers bliver det zigzag.
+
+## Y. Overvågning: alt er politiets kameraer ("Cezar, Jamaika – HerEllerHabez", 2026-12-19)
+
+Kode: `her-eller-habez/` (`look.js` = kamera-looket, `props.js` = figurer og rekvisitter i gråtoner, `scenes.js` = én scene pr. linje).
+- **Look:** hver scene tegnes i gråtoner i et lag og farves bagefter pixel for pixel med en LUT (`LOOK.post`): CCTV = knuste sorte, grønlige mellemtoner, næsten hvide højlys; termisk = "ironbow" (sort → lilla → rød → orange → gul → hvid) efter 2 px blur. Til termisk tegnes kroppe/hænder/motor lyse (varme) og alt andet mørkt. Oven på: scanlines (mønster), rullende lys bjælke (periode TOTAL/11), mørk gradient bag teksten, søger-hjørner, skærmtekst i VT323 (● REC blinker på slagene, kamera-navn nederst, dato + tidskode der tæller med feedet; termisk får temperaturskala), kraftig grain, let blur (CCTV er blødt), 15 fps-scener.
+- **To pas pr. scene:** `PASS 0` = feedet (farves), `PASS 1` = rødt accent oven på farvningen (sporingsrammer `track()`, stempler `stamp()`, politilys, hjertevinduer). I scenerne: `B(()=>…)` kun feed, `A(()=>…)` kun accent. Positioner, som accent-passet skal bruge (hænder, poser), gemmes i pas 0 (fx `DEALP[i]`).
+- **Den røde tråd:** sporingsrammen. Den kommer stor ind og strammer til på nøgleordet (`k = pk(gt, ordtid)`), med mærkat ("COCA", "EFTERLYST", "INGEN FUND", "9MM #2") og blinkende LÅST.
+- **Overgange (`tin` i `SCENES`):** `zoom` = digital zoom ind i rammens punkt (`zc`) med voksende pixelering (`LOOK.pixelate`), ny scene starter pixeleret og skarpstilles; `feed` = 3 frames støj + vandret flænge; `therm` = lys scanningslinje, der tegner det termiske billede ned over det gamle; `pan` = kameraet drejer (sidelæns skub med slør); `rew` = de sidste 0,42 s kører feedet baglæns ×3,5 med sporingslinjer og "◀◀ SPOLER", næste feed får "▶ AFSPIL" og +7 dage i datoen; `none` = samme kamera fortsætter (blokken med hjertet → nedrivningskuglen). Skærmvæggen (3×3 fliser, hver flise = en tidligere scene tegnet i 1/3) zoomer ud fra midterflisen, som er den forrige scene: midterflisen ×3 om (540,960) = hele billedet, så skiftet er sømløst.
+- **Ord → ting (bogstaveligt, stiliseret):** "her eller habez" = delt skærm: gadehjørnet | arresten, hvor tremmerne smækker ned; "finde mig" = rammen låser på ham (MÅL FUNDET); "servicerer dem den coca" = hånd-til-hånd ved opgangen, posen og pengene bytter hænder, PiP-forstørrelse ×4 af posen; "ramme mill'n" = pengetæller der ruller til 1.000.000; "drugga" = tapede pakker, der falder ned på bordet; "shorta kommer" = politibil (POLITI + ternet bånd) med blink, hænderne op; "ikk' noget" = lommerne vendt ud, lommelygte, INGEN FUND; "efterlyst" = termisk helikopter, der følger ham, mens han løber; "mødes inde i byen" = kontakten under gadeuret, chat på telefonen, AFLYST-stempel; "lacag" = pengeregn i gården; "mushteri" = kø af kunder (KUNDE 1–4); "forsynes" = termisk bagagerum med taske og pakker; "blander coca og noget andet i forsøgsstuen" = to skåle (hvid og grå), handsker, vægt, FORSØGSSTUEN-skilt; "forelskede i den ghetto" = blokkens vinduer lyser op som et rødt hjerte; "ka' ikk' rives ud" = nedrivningskuglen rammer og preller af, NEDRIVNING-skiltet vælter; "anholdt" = bodycam, håndjern klikker; "det samme næste uge" = samme opgang spoles frem 7 dage, kalender 51 → 52; "gadedreng … del af det" = dreng på cykel slutter sig til gruppen; "ligger ladte" = magasin skubbes i pistolen; "hvad der ligger bag det" = el-tavlen glider til side og afslører pakker og penge; "en 9'er på sig, en anden i skabet" = pistol i bukselinningen + skabet åbner med pistol nr. 2.
+- **Udsnit og loop:** hook 1 + vers 1 + hook 2 = 64 slag à 70 BPM (54,87 s). Hook 2 er en kopi af hook 1 i sangen (præcis 48 slag senere), så hook 2's ordtider = hook 1 + 41,143 s. Hook 2's sidste "nah" ligger over loop-sømmen og er klippet fra (de sidste 0,18 s crossfader ind i lyden lige før klippets start, −64 slag). Billedet: støj i de sidste 2 frames og første 3 frames, ligesom ved alle andre feed-skift.
+- **Faldgruber:** 3-cifrede farvekoder (`'#444'`) giver NaN i `mixH` → forkert farve (hætten blev hvid); `hx6()` normaliserer nu. Mørke bukser forsvinder mod mørk asfalt i CCTV: brug `#383838` eller lysere. Hele LUT-farvningen kræver `getContext('2d',{willReadFrequently:true})` på lagene, ellers er `getImageData` langsom. På skærmvæggen tegnes fliserne kun i pas 0 (ellers dobbelte røde rammer).
+
+## Z. Napoli-plakat: hver linje er en gammel italiensk plakat på en mur ("Cizzo – Turbo S", 2026-12-20)
+
+Kode: `turbo-s/` (`index.html` = motor, overgange, tekst og outro; `props.js` = serigrafi-værktøjer, mur, figurer, biler; `scenes.js` = én plakat pr. linje).
+- **Look:** flade serigrafi-farver (creme papir `#f3e6c9`, middelhavsblå, italiensk rød, citrongul, navy) i få trin (`bands()` i stedet for glatte gradienter), sol-stråler (`rays()`), halvtone-prikker som skygge (`ht()`/`htPoly()`: mønster i 45°-gitter). Hver plakat tegnes i sit eget lag og får så papir-fibre (multiply), klister-rynker (soft-light, `wrinkles()`) og solblegning (screen 7 %). Oven på alt: varm vignet, papirkorn og lidt støv. Plakatens indhold går på 2'ere; kameraet (slag-bob + rystelser) er glat.
+- **Plakaten:** tekst-zone 200–660 (holdes rolig: himmel, nat, flad farve), motiv 660–1700, bundtitel 1700–1920 med et italiensk ord i Abril Fatface (`caption()`: NAPOLI, IL BOMBER, LUSSO, LA FUGA …) og en lille Oswald-linje. `ink:'D'` giver navy tekst på lyse plakater, ellers creme.
+- **Teksten er trykt PÅ plakaten** (`drawText(t,li)` inde i plakat-laget): den rives af og kører med langs muren sammen med plakaten. Serigrafi-ord: mørk skygge-plade forskudt, en skæv rød registrerings-plade på nøgleord, let tilfældig rotation pr. ord, stempel-slam (1,36 → 1).
+- **2,5D:** `L(dybde, fn)` lægger lag med dybde 0..1: de glider med plakatens drift (`drift:[dx,dy,ds]` i `SCENES`) og med kameraets slag-bob × dybde, så forgrunden bevæger sig mest.
+- **Overgange (`tin`):** `rip` = den gamle plakat rives af langs en takket diagonal fra øverste højre hjørne (toppen = teksten afsløres først), med hvid papirkant, skygge og en creme flap (spejlet stykke) der folder tilbage; `pan` = kameraet zoomer ud til muren (afskallet puds, mursten, rester af gamle plakater) og kører 1240 px til næste plakat; `paste` = ny plakat rulles ned over den gamle med rulle-kant og våd klister-glans; `zoom` = zoom-match ind i et rundt punkt (`zc`) og ud af det næste motivs punkt (`zi`): bold → bæltespænde, mønt-bakke → lommer, bilrude → vejen, baghjul → spilleren; `cut` = hårdt klip med 2 frames creme blitz.
+- **Ord → ting:** "Lady … Italia Napoli city Europa" = terrassen over bugten: hun vinker, trikoloren hejses, Vesuv ryger, byens vinduer tændes, 12 gule stjerner om solen; "striker … Osimhen" = angriberen bagfra i lyseblå nr. 9 med maske-remme, bolden i nettet, GOL!; "Ferragamo" = sort bælte med guld-spænde og glimt; "steak og hummer" = trattoria-dug, tallerken, hummerens klør; "youngin … aldrig ka' bevæge dig igen" = youngin med pistol skyder en flaske i stykker, kridtstreg og NON OLTREPASSARE-tape; "La Rue La Vraie" = blåt emalje-gadeskilt der bygges ord for ord + crewet der lander ét pr. ord; "linker Phones" = to hænder med telefoner og en stiplet forbindelse, LINK; "brormand sendt" = frimærke med brormand følger en rute på Italien-kortet, SPEDITO-stempel, rødt kryds på "nemt"; "coinmaster" = spilleautomaten COIN MASTER, hjulene stopper på ingenting, VINCITA: 0, en mønt triller væk; "ik' noget at hent'" = lommerne vendt ud, møl, NIENTE; "dø for mig" = hjerte med båndet FINO ALLA MORTE; "Audi" = de fire ringe + bilen der triller ind; "Sportmode S" = speedometer og gearvælger, S lyser rødt, nålen til 300; "romance … ryster" = roser og hjerter, bilen hopper på slagene, hun danser; "Ny Balance" = skoene med N slår ned; "fanger bram" = fartkameraet blitzer, BRAM!; "Turbo S" = 911-silhuet (lav front, faldende bagende, bagvinge, TURBO S); "Cole Palmer" = spiller nr. 20 der fryser (arme over kors, rysten, frost-ånde, iskrystaller), POP!, dap på "link up"; "afsoner fem et halvt … Lincoln" = tremmer smækker ned, streger på væggen, 5½ ÅR, blueprint med rød flugtrute; "vi så dem … youngin" = kikkert, hånd tager fat om pistolen, youngin skyder lygten og skiltet (ikke folk); "Mbappe" = rød racer med nr. 10 og MBAPPÉ, brormand hopper ind, bilen drøner; "en i min Parajumpers jakke" = dunjakken med det runde mærke og et pistolgreb, der stikker op af lommen.
+- **Udsnit og loop:** "Lady kom med mig" + vers 1 + hook + vers 2 = 88 slag à 96 BPM = præcis 55,0 s (mp3 19,30–74,30). Hook 2's optakt "jeg" ligger lige efter "jakke", så de sidste 0,13 s crossfader ind i lyden lige før klippets start (−88 slag). Billedet: den sidste plakat (med klistermærkerne) rives af og afslører den første plakat; den nederste plakat tegnes med tid `t − TOTAL`, så alt (røg, både, drift) er identisk med frame 0.
+- **Outro:** LIKE / FØLG / SKRIV som runde klistermærker på navy papirstrimler, der klasker på muren én ad gangen; de pilles af og flyver væk under det sidste riv.
+- **Faldgruber:** `wt()` skal finde det eksakte ord først ("S" i "Sportmode S" og "sir"); scroll inde i en plakat (to motiver på én linje) skal være en hel skærmhøjde (1920), ellers ligger det gamle motiv bag teksten; mørke motiver på mørk bund forsvinder (dunjakken fik lys vinter-bund); en gul 911 med hvide vejstriber læses som en taxa: brug sølv.
+
+## Æ. Asfalt-kridt: farvet gadekridt på asfalt, set lige oppefra ("Ukendt Kunstner – Overleve", 2026-12-20)
+
+Kode: `overleve/` (`index.html` = motor: asfalt, kridt-tænder, tekst, vådt/regn, overgange, outro; `chalk.js` = kridt-værktøjer, figurer, motiver og rigtige ting; `scenes.js` = én tegning pr. linje).
+- **Asfalt:** én lang stribe på 4 skærmhøjder (+170 px kant i hver side), der gentager sig lodret (`mkAsphalt()`): tonede pletter, ~30.000 små sten, olie-pletter, revner, finkornet støj, en slidt hvid kantlinje, et kloakdæksel og løse kridtstykker (rigtige, med skygge) i kanterne. Hvert felt (`POS[i]` = antal `pan` indtil scenen) bruger sin egen fjerdedel; antallet af pans skal være et multiplum af 4, så sidste felt er samme asfalt som frame 0 (loopet).
+- **Kridt:** alt er polylinjer. `ln()` = streg med støvet halo + krop + lys kerne og kan tegnes frem (`part()` efter længde). `fl()` = tyndt lag + skraveringsstreger, der skribles ind. `seq()` tegner flere dele i rækkefølge (figurer, huse). `jt()` får kridtet til at "koge" på 2'ere. Bagefter river `TOOTH` (3 varianter, skifter på 2'ere) huller i kridtet med `destination-out`, så det ligner kridt på ru asfalt.
+- **Rigtige ting i 2,5D:** kridtet, der tegner (`chalkStick` følger stregens spids og skriver hvert ord i teksten), en sten der hopper i hinkeruden, 5-kroner med hul, perler på snoren, svampen, efterårsblade i vinden, gult bevismærke "1", lommelygte, knappenåle og en spire. Skyggen vokser med højden over jorden (`h`).
+- **Tekst:** skrevet med kridt i toppen (Caveat Brush, versaler; Permanent Marker tegner Æ som "AE" og må ikke bruges). Hvert ord skrives frem fra venstre i takt med ordtiden, og kridtet følger med. Nøgleord får scenens farve (`kc`), og det vigtigste ord bliver størst. Teksten ligger i feltet, så den kører med i pans og bliver skyllet væk.
+- **Overgange (`tin`):** `pan` = kameraet zoomer lidt ud og kører en skærmhøjde op ad gaden. `erase` = en stor gul svamp tørrer tegningen af fra venstre (resterne smøres med). `wash` = regnvand skyller ned over asfalten med skum-kant, rindende kridtrester, våd glans og regnringe, og asfalten tørrer igen over 1,4 s. `zoom` = match på runde former (sol → solansigt, pære → kortnål). `match` = samme billede (omridset fortsætter).
+- **Ord → ting:** "kæmper for at overleve" = to figurer skubber en kampesten op ad bakken, armene op, spire i en revne; "få det bedre" = søjlediagram, figur klatrer, pil skyder op; "hver dag er en ny dag" = hinkerude MAN–SØN + NY DAG og senere sol → måne og stjerner → ny sol over et hus; "kæmper" = boksehandsker og EKG med hjerte; "solen står op i morgen" = solen op bag byens tage, vinduer tændes, fugle; "får du det bedre" = solansigtet går fra surt til smil, blomster; "ja" = crewet med knytnæverne i vejret; "træer … pengene gror" = pengetræ med 1000-sedler og 5-kroner; "befjender din bror" = brødre vender ryggen til, revne og knust hjerte; "forretning … mord" = håndtryk og mappe → kridt-omridset af en krop, POLITI-tape og bevismærke; "borte med blæsten … jorden" = omridset blæser væk, grav og R.I.P.; "lys og lygte … verden er stor" = mørke, lommelygte og verdenskort; "penge ikk' … hjertet det bor" = penge streget ud, hus i et hjerte; "se dig smile" = svampen tørrer smilet af smileyen; "perler på snor" = rigtige perler falder ned på en snor; "det' okay" = paraply i regnen og en hånd på skulderen, flueben; "læg dine våben" = pistol og kniv lægges, hvidt flag, rødt kryds; "forstå" = ? bliver til en pære; "samme sted" = pile og figurer mod én kortnål.
+- **Vådt og regn:** `wetBase(t)` (efter wash/erase og under broens støvregn) mørkner med multiply og lægger himmel-glans på. `rainAmt(t)` giver regnringe og regnstreger, der peger ud fra midten (dybde). Begge regnes med `t+TOTAL` for de første 1,6 s, så de fortsætter hen over loop-sømmen.
+- **Udsnit og loop:** hook 1 + vers 1 + første halvdel af broen = 80 slag à 87 BPM = 55,17 s (mp3 21,10–76,27). Til sidst skyller regnen alt væk (også LIKE/FØLG/SKRIV), og den nye scene 0 tegnes med `t − TOTAL`: våd, tom asfalt, der er identisk med frame 0, hvor kridtet begynder at tegne bakken.
+- **Faldgruber:** `BOIL` skal holdes positiv ved negativ tid (`((n%4)+4)%4`), ellers giver `TOOTH[-1]` en fejl i sidste frame. `s.index()` på en scene-start finder den første forekomst: to scener kan starte ens (`{tin:'wash',kc:K.g` er både scene 8 og 16). TIP (kridtets spids) skal transformeres, hvis en motiv-funktion tegnes i `X.scale()`. Mørke scener (lommelygten) skal holde tekst-zonen lys med en gradient (`destination-out`).
+
+## Ø. Stjernebillede: et gammelt stjerneatlas om natten ("Ukendt Kunstner – Stjernekigger", 2026-12-20)
+Kode: `stjernekigger/` (`astro.js` = himmel, sprites, stjernebilleder, gravering og forgrund; `scenes.js` = 12 scener; `index.html` = overgange, tekst, outro og finish).
+- **Ide:** vi ligger på ryggen i græsset og kigger op. Hver linje bliver et stjernebillede: stjernerne popper frem én ad gangen (på 2'ere), forbindes med tynde linjer med luft ved stjernerne (atlas-stil), og en guld-gravering af den bogstavelige ting tegner sig over dem. Under hvert billede står et latinsk atlas-navn i kursiv (HOROLOGIUM, VIRGO, CLAVIS MUNDI, GEMINI, COR, LIBRA, SOL, LUNA, TELESCOPIUM, GALAXIA, STELLA CADENS).
+- **Himlen:** gradient + ~22.500 felt-stjerner og en Mælkevej (bløde sprites + mørke støvbånd) i polarkoordinater om en pol under billedet (`POLE=[540,2750]`). `theta(t)` = jævn drift (`DR=.3` af en omgang) + trappe-trin ved hver `sweep`; i alt præcis én omgang på hele videoen, så himlen loop'er af sig selv. Under drejningen tegnes stjernerne som korte stjernespor (`om/34` rad lange). `skyLight(t)` lyser himlen op ("lyse himlen op", "stjernerne"), `skyDim(t)` dæmper stjernerne, mens telefonen lyser.
+- **Gravering (kobberstik):** `eng(P)` = kraftig guld-streg + tynd parallel streg (`off(P,6)`); `hatch(P,vinkel,afstand)` skraverer inde i en form; alle former er polylinjer (`spl` = Catmull-Rom, `circ`, `heartPts`), så de kan tegnes frem med `sub(P,p)`. Rigtige ting i 2,5D med metal-gradient og skygge: nøgle, ring med diamant, telefon i hånd, månen (forud-renderet: `destination-out` for halvmånen kræver `fillStyle='#000'`, ellers bliver kun 25 % fjernet).
+- **Stjernebilleder:** `con(C,{t0,dt,from,mk,flare})`: `C={p:[[x,y,mag]],e:[[i,j]]}`. Med `from` + `mk` morpher stjernerne fra et andet billede (ur → hendes profil, hjerte → "?" → vægt, to figurer → én stjerne). Stjernerne bouncer på beatet (`beatPulse`) og blinker med hele perioder over TOTAL.
+- **Overgange (`tin`):** `sweep` = himlen drejer om polen, det gamle billede kører ud til venstre og det nye ind fra højre, med stjernespor. `morph` = stjernerne flyver til det næste billede. `zoom` = zoom ind i en stjerne med et blink, og det nye billede vokser ud af den. `shoot` = et stjerneskud visker diagonalt over (halvplan-klip bag hovedet). Hver scene zoomer langsomt 4,5 % ind (Ken Burns i `layer()`).
+- **Ord → ting:** "ventet hele natten" = lommeur hvis visere snurrer; "hende" = uret morpher til hendes profil; "lyse himlen op" = hun stråler og himlen lyser; "gi'/luk' hendes verden op" = en arm rækker en guldnøgle, den drejes i globussens nøglehul, og globussen åbner med lys; "kigger på min telefon" = telefon i hånden (låseskærm), lyset skjuler stjernerne; "læg din telefon ned" = taleboble med pil ned, telefonen falder ud af billedet; "læg dig ned på ryggen" = to figurer vælter fra stående til liggende, prikkede blikke op, stjerneregn på "stjerner", hænderne mødes med et rødt hjerte på "mig"; "et og alt" = alle stjerner samles til én, der skyder stråler ud til hele himlen; "flytte ind hvor dit hjerte banker" = et lille hus hopper ind i et rødt hjerte, der slår; "er det virkelig sandt" = "?" der vipper og morpher til en vægt (Libra), der falder i balance på "ja"; "gas, der brænder" = zoom ind i en stjerne, der bliver en brændende sol; "min i nat" = halvmåne med hende i hulningen, en guldring falder ned om hende; "dele dig med alle andre" = hendes portræt brækker i stykker, og en flok silhuetter med teleskoper og telefoner rejser sig; "besat" = en spiralgalakse i hans øje; "falder langsomt ned" = han er et stjerneskud, der falder langsomt bag græsset.
+- **Forgrund (2,5D):** græs nederst og bløde blade i siderne, med parallakse (×1,7–2,1 af kameraet) og vind med hele perioder.
+- **Tekst:** Cinzel 700 (klassiske versaler med rigtigt Æ/Ø/Å), nøgleord i guld med en lysstribe der glider hen over og en 4-takket gnist, når ordet tænder; labels og CTA-undertekster i IM Fell English kursiv. Outro: titlen STJERNEKIGGER i guld + LIKE/FØLG/SKRIV med ikoner som små stjernebilleder.
+- **Udsnit og loop:** hook + omkvæd = 72 slag à 77 BPM = 56,1 s (mp3 37,40–93,50). 55 s ville skære "ned" over eller bryde takten. Til sidst toner stjernebilleder, tekst og CTA ud (`LR0=TOTAL-.72`), og tilbage står den tomme himmel, som er frame 0; himlen har drejet præcis én omgang. Lyden crossfader de sidste 0,36 s ind i lyden før klippets start.
+- **Faldgruber:** `timing.js` definerer `S0` (sang-offset), så scenerne må ikke hedde `S0..S11` (brug `Z0..`). En `do{…}while` med hash af en fast værdi looper for evigt (giv den en tæller). Tick-løkker med `if(k/60>p)break` tegner tick 0 ved `p=0`; brug `>=`. `finish_scan` giver kun "moving" ≈ 0,3 på en mørk nattehimmel, selvom stjernerne driver, blinker og kameraet bob'er; det er forventet for mørke stile.
+
+## AA. Tegneserie: et pop-art tegneseriehæfte på gulnet avispapir ("Sleiman, Gilli – Alt Eller Intet", 2026-12-20)
+Kode: `alt-eller-intet/` (`ink.js` = blæk, prikker, figurer og rekvisitter; `scenes.js` + `scenes2.js` = én rude pr. linje; `index.html` = motor, fortællebokse, outro).
+- **Look:** flade farver med forskudt farveplade (fyldet tegnes +4/+3 px forskudt fra blækstregen), tyk sort tusch der "koger" ±1,2 px på 2'ere (`jit()` hasher punkt + step), rasterprikker som `CanvasPattern` (`dotPat()`, roteret med `setTransform`) og prikfelter med voksende prikker til himle og glød (`htField()`, caches i `cached()`/`blit()`). Til sidst multiply med avispapir (`FIN.paper` creme, 0,6) + svagt korn. Figurer er sorte silhuetter i hættetrøje med kantlys (figuren tegnes først forskudt i lysfarven, så sort ovenpå), hvide sneakers og hvide øjne-sprækker (forfra) eller hættesøm (bagfra). Poser er led-objekter (`PS.stand/reach/aim/wide/sit/hug/machete/gun/shield`), `mixPose()` blander dem.
+- **Lydord:** `sfx()` i Luckiest Guy med sort kant, hvid inderkant, gradient-fyld og burst bag (BRRR!, KRAK!, BANG!, RIIIP!, BA-DUM!, KLIK). Actionlinjer (`focusLines`) og fartstriber (`speedLines`) bærer bevægelsen.
+- **Ruder og overgange:** hver scene tegnes i en rude med 24 px papirkant og 11 px sort ramme. Overgange: side-glid (`up/down/left/right`: begge ruder med zoom-ud til 0,86 i midten, så rendestenen ses, + smear-spøgelser), `zoom` gennem et vindue (zc) med actionlinjer, `burst` (næste rude sprænger ind i et takket burst med sort/gul kant) og `flip` (bladet foldes fra nederste højre hjørne; flappen er spejlingen af det afskallede stykke i foldelinjen, tegnet som bagside med svag gennemskinnelig spejl-tryk, `flipDraw()`).
+- **Tekst:** gule fortællebokse (Bangers, versaler, hård sort skygge, let skæve) øverst; én boks pr. `|`-del, stablet. Boksen **vokser med ordene** (venstrestillet, bredden følger de sungne ord), så der aldrig står en tom gul kasse. Nøgleord røde, accentord 1,3× røde med hvid+sort kant og slam. Balanceret ombrydning: `n=ceil(bredde/900)` rækker, mål-bredde `tot/n·1,12`.
+- **Ord → ting (gangster bogstaveligt, stiliseret):** "bunden" = ormeperspektiv op ad en boligblok, drengen nederst; "jagtede en drøm" = tankeboble med guldkrone stiger op, han hopper efter den; "sigtede mod månen" = slangebøsse + rødt sigtekorn der låser på månen; "ghettobørn" = fire silhuetter dukker op på taget + graffiti-tag; "kold/varm" = kold blå by med BRRR! og frost, så glider en varm diagonal-rude ind (blokken med lys og folk i vinduerne); "cuttede og solgt' kilogram" = bord set oppefra med tapede 1 KG-pakker, kniv der skærer, pulversky, sedler smækkes, digital vægt tæller til 1.000 KG; "don Corleone" = ung don i jakkesæt, hat, rose og cigar i rød lænestol, guld-navneskilt DON; "vinger" = englevinger foldes ud; "drama det ramt" = uvejr, lyn + KRAK!, revne i ruden; "skudt ned med ni-millimeter" = indsat rød rude med pistol i handske, BANG!, et 9MM-hylster flyver, kuglen rammer vingen (fjer eksploderer), og han falder (ingen ramt krop, intet blod); "venner ændre ved krig" = polaroid "BRØDRE" rives over, halvdelene bliver "KRIG" med machetes og pistoler mod hinanden; "flere para, flere problemer" = sedler regner + blå/rødt sirenelys og "!"-bursts; "vender/skinner" = vennerne drejer ryggen til (scaleX→0), sunburst bag ham; "se hvor vi nået til / husk hvor langt nede" = toppen af et tårn med krone → kameraet farer hele vejen ned til den lille gamle blok med en "HER"-pil; "fuck verden" = langfinger mod en globus; "føl i hjertet" = hånd på brystet, hjertet lyser igennem, løftes op i skålede hænder; "ser ikk' tilbage / glemmer ikk' hvor vi fra" = bakspejlet klikkes op, et guldvedhæng formet som blokken svinger; "alt eller intet" = mønt med ALT/INTET der snurrer, kastes og gribes af en knytnæve; instrumental pause = hæftets forside (ALT ELLER INTET med 3D-bogstaver, SLEIMAN × GILLI, NR.1, 25 KR., stregkode, NYT NUMMER!-burst); omkvæd = tilbage på taget, noder stiger op, drømmeboblen flyver ind i månen.
+- **Udsnit og loop:** vers 1 + hook + omkvædets første linje = 112 slag à 120 BPM = 56,0 s (mp3 29,18–85,18). Omkvædet ("vores drømme er det eneste vi har") er samme linje som introen præcis 112 slag før, så lyden crossfader `vi har` ind i intro-linjens `vi har` (54,85–55,25), helt uden hop. Billedet: sidste side (med tekst og outro) vendes som et blad fra 55,35 s og afslører side 1 i præcis frame-0-tilstand (`layer(0)` tvinges til t=0 de sidste 2 s).
+- **Faldgruber:** indsætter man en scene i `SCENES` med `splice`, flytter alle senere indeks (scener der læser `SCENES[n].ts` peger forkert) – skriv listen i rækkefølge. En tom gul boks med ét ord ser forkert ud – lad boksen vokse. Små vinger der står opad ligner fluevinger: brug lange svingfjer der vifter fra håndleddet ned mod kroppen. En handske der dækker hele pistolen bliver en sort klump – lad slæde og løb være lyse og synlige.
+
+## AB. Tatovering: sort-grå tatoveringer på brun hud, tegnet frem af en maskine ("Sleiman, Gilli – Alt Eller Intet (Tatovering)", 2026-12-20)
+Kode: `alt-eller-intet-tatovering/` (`tat.js` = stier, blæk-tilstande, hud, maskine, køkkenrulle; `body.js` = ryg og forside som verdener; `art.js` + `art2.js` = motiverne; `scenes.js` = kamera, tidsplan, hænder; `index.html` = motor, tekst, outro).
+- **Idé:** kameraet kører tæt hen over én krop. Vers 1 op ad ryggen (lænden = "bunden" med buksekanten → flanker → skulderblade → nakken), kroppen **vender** på "vender", og hook + omkvæd ned over bryst og mave. Hver linje er én tatovering, der laves mens man ser på.
+- **Blæk-motoren:** motiverne skrives som SVG-sti-tekst (`PL`, `CR` catmull-rom, `OV`, `ARC`) og tegnes i 6 tilstande: `m` (mål længden med `getTotalLength` på en skjult `<svg>`), `s` (lilla stencil), `f` (fyld/skygge), `l` (streger med længde-budget → `setLineDash([budget, L])`, og nålens spids findes med `getPointAtLength` × `getTransform()`), `r` (rødme rundt om frisk blæk, sløret 10 px), `h`/`u` (hvidt blæk over/under stregerne – bånd skal have `u`, ellers dækker det hvide bogstaverne). Stregerne skal være de samme hver frame (de måles én gang); bevægelse sker kun med transformationer. Levende dele (`S`, `SF`) tegnes først når stregerne er færdige.
+- **Rækkefølge pr. motiv:** stencil (fra `st`) → maskinen trækker stregerne i `li` med konstant fart → skyggen afsløres radialt fra `rc` i `sh` → rødmen falder over 3,2 s → stencilen tørres væk på 0,45 s. Blæk-laget lægges på huden med `multiply` (+0,5 px blur), og porerne lægges ovenpå igen med `soft-light`, så blækket sidder *i* huden. `SMOKE()` giver sort-grå røg-baggrund (radiale klatter).
+- **Hud og krop:** formen og lyset bages én gang i et halvt-opløst billede pr. verden (rygsøjle-rende, lændegruber, skulderblade, kraveben, bryst, mavemuskler, kant-skygge, linning); porerne er en `CanvasPattern` i verdens-koordinater, klippet til silhuetten. Lav også en udgave uden arme til vendingen.
+- **Maskinen:** pen-maskine (patron, rillet greb, krop, ledning) i sort nitril-handske med ærme, ryster ±0,9 px, blød skygge på huden; den flytter sig mellem job (løftes), og går ind/ud af billedet ved start og slut. Hold den lille (k ≈ 0,64), ellers dækker armen motivet.
+- **Vending (ryg → forside):** hver skærm-søjle (270 strimler) slås op på en **elliptisk** cylinder (dybde 0,58 × bredde): `R'=hypot(a cosθ, b sinθ)`, `δ=atan2(b sinθ, a cosθ)`, `φ=asin(x/R')−δ`; ryggen hvis |φ|<π/2, ellers forsiden. Læg en hudfarvet søjle bag (ellers ses huller ved siden), mørkn kanterne og smør vandret.
+- **Tekst:** Pirata One øverst; ordene står som lilla stencil-omrids og "tatoveres" (venstre→højre-klip på 0,14 s, rød glød) når de synges; nøgleord røde med sort kant. En blød lys glød bag bogstaverne (skygge tegnet 4000 px forskudt med `screen`) gør dem læsbare på huden.
+- **Ord → ting (gangster bogstaveligt, stiliseret):** lænd = højhus + dreng på taget + drømmeboble med krone; sigtekorn låser på månen; GHETTOBØRN-bånd; kold klode med istapper / blok med røde vinduer og hjerte-røg; vægt med 1 KG-pakke, kniv der skærer, sedler; don med hat, cigar og rose (ikke en rigtig skuespiller); vinger der vokser ud fra skuldrene; rødt lyn der slår ned i vingen; 9 mm der skyder (mundingsglimt, sporlinje, hul i vingen, fjer der daler); BRØDRE-bånd der rives over, krydsede macheter + pistol + KRIG; sedler; sirene. Forside: sol på solar plexus, skyline langs kravebenene med krone, "HER" ved navlen, hånd med klode-tatovering der rækker fuck, flammende hjerte der slår, øje der kigger tilbage, BLOKKEN, knoer ★ALT / INTE+T på tommelen, "Alt eller Intet" i bue over maven, SLEIMAN × GILLI-bånd, noder på "lalala", måne med krone på halsen. Skud rammer tatoveringer, aldrig mennesker; rapperne tegnes ikke.
+- **Udsnit og loop:** samme udsnit som §AA (112 slag, 56,0 s, `vi har` → `vi har`). Til sidst tørrer en køkkenrulle i handske huden af fra venstre mod højre; under den ligger frame 0 (lænden med stencilen og den lilla tekst). Begge billeder laves med hele `compose()` (tekst og CTA med), så intet popper ved sømmen.
+- **Faldgruber:** clip før translate i et revet bånd giver dobbelte bogstaver – flyt først, klip så. Unifraktur-"A" og "I" læses som "U" og "J" – brug Pirata One til ord der skal læses. Mange tynde fjer i et foldet stadie ligner kruseduller med rødme: lad vingerne vokse (skala 0,3→1) i stedet, og skru rødmen ned (`rm`).
+
+## AC. Røntgen: levende røntgenbilleder med radiologens røde tusch ("Mowgli – CPH Platform Freestyle", 2026-12-20)
+Kode: `cph-platform/` (`xr.js` = objekt-lag + materialer + kranie forfra/profil, hånd, underarm, skelet i profil; `obj.js` = ting; `mark.js` = rød tusch, blod, Dropbox-logo, patientkort; `scenes.js` = én scene pr. linje; `index.html` = motor, overgange, tekst, HUD, outro, loop).
+- **Idé:** hele videoen er gennemlysning (levende røntgen) på mørk blå film. Knogler, metal og glas lyser; blødt væv er en sløret tåge. En radiolog skriver noter med rød tusch (cirkler, pile, X, håndskrift i Permanent Marker). Det eneste røde ud over tuschen er blod, når teksten siger det.
+- **Røntgen-motoren:** hvert objekt tegnes i gråtoner med `source-over` på et tomt objekt-lag (`xo(fn)`), og laget lægges oven på røntgen-laget med `lighter`. Så bliver overlap lysere (som på en rigtig film), men det enkelte objekt kan stadig have mørke huller (`destination-out`: øjenhuler, næsehule, revner, pupiller). Materialer: knogle = mellemgrå fyld + lys kant (`boneD`/`boneS`: bred lys streg + smal mørkere streg ovenpå = cortex), metal = næsten hvidt, glas/plast = svag fyld + lys kant, pap = næsten usynligt (kun hæfteklammer lyser), blødt væv = `softT` med blur 14–26 px. Lang knogle = én lukket sti med knudrede ender (`lbP`), så der ingen sømme er.
+- **Finish pr. scene:** blå radial baggrund (lyskassen) + røntgen-laget med `lighter` + halation (røntgen-laget i halv opløsning, blur 9 px, `screen` 0,62) + tuschen ovenpå. Til sidst vignet, kraftigt korn (0,045/0,13) og vandmærke.
+- **HUD (DICOM):** små mono-tekster i hjørnerne (`CPH PLATFORM · RØNTGEN`, `PT: MOWGLI`, `SE 1 · IM 07/25`, `kV 102 · mAs 24` = BPM), bly-markør "R" og en lineal i højre kant.
+- **Skift (4 slags, skiftes):** scannerlinje (ny scene over/under en lys vandret bjælke), film-skift (filmen glider ud til siden med en hvid lyskasse-spalte og bevægelses-sløring), blitz (overeksponeret hvid) og signal-glitch (forskudte vandrette skiver + støj). `cut`, når to linjer deler kranie (scene 22→23).
+- **Tekst:** Barlow Condensed 800 versaler øverst; kommende ord står svagt (0,2), og ord tændes på ordtiden med en let glød; røde ord får en håndtegnet tusch-ellipse (padding 12 px; mere giver overlap med naboordene). Slam højst 1,14, ellers klistrer ordene sammen.
+- **Ord → ting:** tæller (klikker) der kører op til 9999 + "REKORD"; blodpose der revner og drypper rødt ned på kirurgbakken + skalpel der falder; skelet på briks (fjedre lyser) + psykologens clipboard; sovende skelet i jernseng + vækkeur der ringer + patientkort med rapperens eget foto på "Mowgli"; krone der lander på kraniet, revner + "FRAKTUR"; vægur med tandhjul, viserne snurrer, "85:00", tandhjul og skruer flyver ud på "ballade"; reagensglas der bobler og hældes ud → drink med is, pillen falder i og bruser; to kranier, det ene vender sig væk, en fod tramper ned ("talefod"); to mikrofoner + gave der viser en mikrofon indeni ("gavebod"); lille skelet på papkasser rækker efter kronen; timeglas; boksehandsker (lys læderskal + knytnæve indeni), slaget sender tænder ud + "K.O."; den slåede får en sut i munden ("sut" = ren læsning); skelet sætter sig, og "trip" farver hele billedet i regnbue (`color`-blend med konisk gradient, lagt på hele billedet så det også farver skiftet); "DISS"-seddel skylles ud i toilettet (vandlåsen ses som en hul kanal); armlægning + slikkepind ("sucker"); telefon der opdaterer + Dropbox-kasse (blåt logo) med mikrofon og notesbog indeni; hitliste med MOWGLI øverst + LABEL-plade der streges ud; scene med spotlights og publikum der blitzer → hvidt; pigen går fra kæresten til rapperen (øreringe, halskæde); controller med tandhjul ("fungerer"); hukommelseskort ind i kraniet + REC; batteri der fyldes til "LAGER FULDT", kraniet svulmer og revner; øjnene snurrer, X over øjnene på "fucked".
+- **Patientkort:** papirkort med rød top, rapperens foto (brugerens eget), navn, stregkode og metal-clips; flyver ind med `bk`-ease. Rigtige kunstnere tegnes ikke som skelet med våben.
+- **Udsnit og loop:** 102 BPM (båndvis autokorrelation gav takt 2,356 s; 136 BPM-toppen var punkterede hihats). 96 slag = 24 takter = 56,47 s fra nedslaget lige før første ord. Lyd: crossfade på kun 0,12 s mellem slutordet ("fucked", slut 65,57) og næste linjes første ord (65,61), resten er lyden 96 slag tidligere. Billede: sidste scene er kraniet forfra på samme sted som scene 0; de sidste 0,3 s glitcher det over i scene 0's start-tilstand (scene 0 tegnes med `t0 = TOTAL`, så lt er negativ og alt er nulstillet). Scene 0 må kun bruge lokal tid.
+- **Faldgruber:** en hånd der "holder" noget, dækker det i røntgen (det lyser igennem) – læg tingen ved fingerspidserne og krum fingrene. Handsker oven i kæben forsvinder: læg dem i gard foran og under hagen. Arme med negativ skulder-vinkel peger bagud i `skelP` (positiv = fremad).
+
+## AD. Arkade: 16-bit pixel-platformspil på en CRT-skærm ("Mowgli – CPH Platform Freestyle", ny stil, 2026-12-20)
+Kode: `cph-platform-arkade/` (`px.js` = pixel-primitiver; `spr.js` = figur-rig + ting som tekst-kort; `world.js` = himmel, skyline, Nyhavn-huse, gade, metro, rum i snit; `scenes.js` = bane-zoner, helten pr. linje, spilskærme, scene-tabel; `index.html` = motor, overgange, dialogboks, HUD, menu-outro, CRT, loop).
+- **Idé:** titlen "CPH Platform" bliver et platformspil. Rapperen er spilfiguren (tegnet efter brugerens foto: skaldet, stort sort skæg, solbriller, hvid denimjakke). Første halvdel er en sidescroller gennem København om natten (én zone pr. linje, kameraet panorerer, helten løber). Anden halvdel er spilskærme: kamp med livsbjælker og K.O., VS-skærm, opdatering, hitliste, arkadeskab, gem spil, inventar, GAME OVER.
+- **Pixel-motoren:** alt tegnes på et 180×320-lærred (`LO`), og hver pixel bliver 6×6 i videoen (`drawImage` med `imageSmoothingEnabled=false`). Kun hele pixels: `fillRect`, egne linjer (Bresenham), cirkler og polygoner i rækker. Aldrig `arc()`/`stroke()`, de giver antialiasing.
+- **Skrift:** Press Start 2P er skarp i 8/16/24/32 px direkte på `LO` (HUD, skilte, "K.O.", "GAME OVER"). Teksten står i høj opløsning i Pixelify Sans 700 (72 px). Sæt `letterSpacing='2px'` og `textRendering='optimizeSpeed'`, ellers laver fontens fi/fl-ligaturer "flere fisser" om til "Aere Asser".
+- **Figurer:** et rig med led-vinkler (`POSE`: idle, run i 4 billeder, jump, punch, upper, guard, sit, mic, cheer, hold, throw, lie, ko …). Hovederne er 10 pixel brede tekst-kort pr. type. Hele figuren tegnes i et midlertidigt lærred og får et 1-px mørkt omrids (`PX.outlined`: silhuetten forskudt 4 retninger). `rot` = kvarte omgange. `pv:20` drejer om kroppens midte (salto); uden den drejer figuren om fødderne og ryger ned i gaden.
+- **Ting:** tekst-kort med fælles palet (`SPR.MAPS`: krone, øje, hjerte, vækkeur, reagensglas, drink, pille, mikrofon, gave, timeglas, toilet, slikkepind, sut, hukommelseskort, mønt, kranie …). Skærmen bliver levende af små pixel-hop: `pop()` giver -3, -1, 0 px over to billeder, `dropY()` giver fald med et lille hop og `sparkle()` blink.
+- **Verden:** himlen er dither-bånd. Bag den ligger en fjern skyline (parallakse 0,2) med snoet spir, rådhustårn, kuppel, dragespir, kraner og møller, og Nyhavn-huse (0,5) med trappegavle og tændte vinduer. Forrest er gaden, og under den ligger metroen med "CPH PLATFORM"-skilte og et tog, der kører forbi. Rum ses i snit (`WORLD.room`: væg, vindue, gulv, skilt) og butiksfacader (`shop()`). Facaderne vælges efter teksten: KIOSK ved snakken, PLADER ved mikrofonerne, URMAGER ved "timer nok", WC ved "pis" og en graffiti-mur med hegn som kamp-arena.
+- **Tekst = RPG-dialogboks** øverst med navne-fane. Ordene skrives ind på ordtiden med et pixel-hop. Nøgleord er gule og røde ord røde, og de popper 8 px større, centreret om ordet. Når linjen er færdig, blinker en ▼. Linjebrud er balancerede (`splitRows`: '|' er foretrukne brud, et langt stykke deles i 2–4 rækker med mindst mulig bredeste række). Over 4 rækker slås de korteste naborækker sammen.
+- **HUD:** hjerter (falder ved "skadet", fyldes ved potion og gave), point (+100 pr. nøgleord, +500 pr. rødt ord, med flydende "+100") og et ur. Uret hopper til 85:00 på "Klokken den er 85:00" og løber ned til 00:00 og "TIME UP!" på "timer nok". I kampen er HUD'en skiftet ud med livsbjælker.
+- **Overgange** (scene-tabel i `buildScenes`):
+  - `pan`: kamera og løbende helt.
+  - `flash`: hvid i tre trin.
+  - `wipe`: diagonal trappekant med gul kant.
+  - `dis`: 4×4 bayer i 3×3-blokke.
+  - `mosaic`: pixelerer op og ned.
+  - `glitch`: rækker byttes.
+  - Arkadeskabet: zoom ud fra 2,5× til 1×. Skabet tegnes skaleret, og banen tegnes ind i skabets skærm.
+- **CRT til sidst:** bloom (1/6-opløsning, blur 2, screen 0,32), scanlinjer på hver 6. række, en lys bånd der ruller 3 gange pr. video, vignet og let korn. Vandmærket lægges oven på CRT'en.
+- **Outro:** spilmenu "FORTSÆT?" nederst med pixel-ikoner (hjerte ×2, plus i ring, taleboble) og en blinkende ▶ på den nyeste række. Rækkerne kommer én ad gangen. Teksten LIKE / FØLG / SKRIV står i Pixelify i høj opløsning.
+- **Ord → spil:**
+  - "set" → et øje-tæller der kører til 9999.
+  - "blod" → en blodpose sprænger og pøler på gulvet, ikke på folk.
+  - "skøre historier" → en tankeboble med skiftende ikoner.
+  - "sover over sig" → et vækkeur der viser 14:37 og ringer.
+  - "Top G" → en krone på en platform.
+  - "ballade" → en slagsmålssky med POW og BAM.
+  - "drinks" → en pille der falder i glasset.
+  - "talefod" → en kæmpefod der tramper på et dialogvalg.
+  - "gavebod" → en gave med "+1 MIC".
+  - "én mod én" og "fuck dig op" → ROUND 1, FIGHT, combo, uppercut og K.O.
+  - "sut" → en sut.
+  - "trip" → en regnbuepille med bølge og hue-rotate på hele billedet.
+  - "diss" → bogstaver der preller af et skjold og skylles ud.
+  - "1v1" → en VS-skærm med fotoet som pixel-portræt.
+  - "suck'r this" → en slikkepind og "SUCKER!".
+  - "opdaterings rapper" → en statuslinje til 99 % og Dropbox-logo.
+  - "charten" → en hitliste, hvor han klatrer til nr. 1.
+  - "label shit" → en kontrakt der rives over.
+  - "blitz" → telefoner der blitzer hvidt.
+  - "gamet fungerer" → zoom ud til arkadeskabet.
+  - "memorise" → gem spil på et hukommelseskort.
+  - "kapaciteten er bollet" → INVENTAR fuldt, og vinduet revner.
+  - "øjnene … registrerer" → store pixeløjne og FEJL.
+  - "fucked" → sprite-korruption og GAME OVER.
+- **Pixel-portræt af et foto:** beskær hoved og skuldre, skalér ned i to trin til 50×60 med `imageSmoothingQuality='high'`, og kvantisér til 17 farver med ordnet 4×4-dither. Lys, grå baggrund i toppen og kanterne bliver lys lavendel.
+- **Loop:** mosaikken pixelerer GAME OVER op i 0,18 s og derefter ned i startbilledet i de sidste 0,18 s, så sidste billede glider over i første. Alt efter `LOOPM` renderes med `te = t − TOTAL`, så tekst, HUD, point og kamera er i starttilstanden. Mosaikken ligger på hele det færdige billede før CRT'en, så også teksten pixeleres. HUD'en skal også tegnes for `te < 0`, ellers dukker den op i ét hop i første billede.
+- **Faldgruber:** "én" normaliseres til "n" af `norm()` (é fjernes), så slå ordet op som `'n'`. Panorering skal starte senest 0,2 s før linjen, ellers glider sidste linjes pointe (fx "skadet") ud af billedet.
+
+## AE. All-in: spillekort og jetoner på et casino-filtbord ("Ukendt Kunstner – Alting/ingenting", 2026-12-21)
+Kode: `alting-ingenting/` (`kort.js` = kort, jetoner og rekvisitter; `scener.js` = de 16 zoner, kamera-nøgler, rive og loop-slut; `index.html` = verden, kamera, tekst, outro og efterbehandling; `timing-tools/` = markup, `mk.py`, `loopaudio.py`).
+- **Idé:** "Du kan få alting eller ingenting" er et all-in ved et spillebord. Hele videoen er ét kamera over et grønt filtbord under en varm lampe, og hver linje er en kort-scene.
+- **Verden som en cirkel:** 16 zoner ligger på en cirkel med radius `RW=3565` (zone 0 i origo, `θ0=-π/2`). `zf(k)` giver {x, y, a} med `a = θ + π/2`, og brøkdele af k er tilladt, så kameraet kører langs buen. Kameraet drejer 360° i løbet af videoen og ender præcis ved start. Hver zone tegnes i lokale koordinater med fokus på skærmens (540, 1120). Kamera-nøgler `CK` er [t, k, zoom, ox, oy] med eio, og panoreringer dykker zoomen med 0,13·sin. Hurtige panoreringer får smear (op til 9 kopier, når skærmfarten er over 22 px/frame).
+- **Filt:** støjtekstur som pattern (`FELTT`) og svage guld-kulørkonturer mellem zonerne (`feltPrints`), plus en tekstbue "ALTING · ELLER · INGENTING" ved dækket. Buetekst i bunden skal have `ro=-PI/2` i `arcText`, ellers står den på hovedet.
+- **Kort:** `cardFace(r,s)` caches som sprite (pips, spejlede bonkort K/Q/J med diagonal deling). Bagsiden er rød med guldgitter, krone-medaljon og "ALT · INTET". `card(o)` tager flip (`fu`), løft og skygge, så kortet kaster skygge på filtet, når det løftes.
+- **Jetoner:** `chipStack(x,y,n,farve,værdi)` med lidt tilfældig forskydning pr. jeton, så stablerne ser håndstablede ud. Kantstabler (`DRESS`) står fast i de fleste zoner, så bordet aldrig er tomt.
+- **Ord → kort-scene:** "hey" → Q♥ flipper ud af dækket med fire HEY-bobler; "vent" → korthus med VENT-håndflader, der vælter; "champagne" → flaske og coupe; "billetter til Rio" → billetter med RIO-stempel; "pandekager med sirup" → jetonstabler morpher til pandekager, og sirup løber; "lagner" → K♥ og Q♥ under et lagen, cigar med røg; "tukaner" → tukaner flyver over en spredt kortrække med vendebølge; "blitzen … blænder" → instant-kamera med blitz, polaroid og efterbilleder; "hånd … denne vej" → hendes hånd tager hans royal flush, pil; "steder" → riffle, vifte og kort der springer; "blive her" → Q popper op af dækket med BLIV HER-skilt; roulette på pre-hooket; "halvdelen af mit kongerige" → K♥ rives over; "alting eller ingenting" → stablerne skubbes all-in, mønt, og krone kløvet af en kastet J♠.
+- **Croupierens rive (`rakeX`):** riven kommer ind bag bunken (−760 → −260) og fejer så over på 0,72 s med eio. Den skal komme ind bagfra og have tid til at blive set. En for hurtig fejning kan man ikke læse. Jetoner skubbes kun, når `t > ti`.
+- **Størrelser:** rekvisitter skal være store (flaske ×1,32, pandekager ×1,4, tukaner ×1,75, kamera ×1,22). I første udkast var de for små til en telefonskærm.
+- **Tekst:** Playfair Display 900. Nøgleord har guldfolie med en glans, der løber hen over; røde ord har rød gradient med guldkant.
+- **Outro:** titlen ALTING / INGENTING på filtet, og LIKE / FØLG / SKRIV som jetonskilte (plaques), der glider ind fra venstre én ad gangen og skrabes væk mod højre på det sidste "ingenting".
+- **Loop:** på "ingenting" skrabes alt af bordet, kortene flyver tilbage i dækket, og kameraet har kørt én hel omgang. Sidste billede er dækket alene med buen, som er det første billede. Kort-regnen og slut-stablerne (`ENDST`) tegnes kun i zone 0's slut-vindue.
+- **Lyd-loop, fejl og rettelse:** `loopaudio.py` brugte `sh = round(NB·P·sr)` som forskydning, men klippet er afrundet til hele frames og var 10,7 ms kortere, så der kom et klik i sømmen (0,30). Brug altid `sh = n` (klippets præcise længde i samples). Efter rettelsen var sømmen 0,0175.
+- **AAC-polstring:** `seam.py` på den færdige mp4 viser stadig ~0,28 i lyd-sømmen, fordi AAC lægger 768 nul-samples (16 ms) til sidst ved afkodning. Det er codec-niveau og findes i alle videoerne. Tjek lyd-sømmen i wav-filen før kodning, ikke i mp4'en.
+- **Ord-sync:** vokal-CTC fejlede på pre-hooket og hooket (vokalen var for bløde melismer), så linje 9–16 tages fra mix-CTC. Tjek med gentagelser 4 takter fra hinanden (fx "pige" 66,48 = 77,388 − 10,909). Lange holdte "for" (70,6–77,4 og 81,5–86,3) blev fundet med et energiprofil af vokalen.
+
+## AF. Postkort: ægte fotos som postkort på et gammelt verdenskort ("Ukendt Kunstner – Alting/ingenting", ny stil, 2026-12-21)
+
+Kode: `alting-ingenting-postkort/` (`kort.js` = kort og postkort-tegning, `scener.js` = kamera og scener, `index.html` = motor, tekst, CTA). Samme udsnit og ordtider som All-in (80 slag, 54,533 s, `S0 = 42,9574`).
+
+- **Idé:** sangen er en rejse ("turen starter her", Chicago, cubaner, tukaner, "nogen steder"). Hver linje bliver et ÆGTE foto, der lander som et postkort på det rigtige sted på kortet. Brugerens note siger "brug altid ægte billeder", så fotos er hovedsagen her, ikke kun billede-i-billedet.
+- **Fotos uden Openverse:** api.openverse.org gav 403 fra proxyen. Open Images (Google, CC BY 2.0) virker:
+  - Metadata fra `storage.googleapis.com/openimages/v7/` (`oidv7-class-descriptions.csv`, `oidv7-val-annotations-human-imagelabels.csv`, `oidv7-test-…`) og `…/2018_04/{validation,test}/…-images-with-rotation.csv` (titel, fotograf, Flickr-URL, licens).
+  - Billeder fra `https://open-images-dataset.s3.amazonaws.com/{validation|test}/{id}.jpg` (maks. 1024 px).
+  - Søg på label-ID (Toucan, Pancake, Champagne, Alarm clock …) OG på stednavne i titlen (Nyhavn, Havana, Chicago, Rio). Byg kontaktark af ~40 kandidater pr. motiv og vælg med øjnene.
+  - Krediter hvert foto i `assets/KREDITERING.md` (fil, titel, fotograf, Flickr-URL, CC BY 2.0).
+  - **Persondata:** et ægte boardingkort havde navn og billetnummer. Slør dem (GaussianBlur 14 på boksene) før brug, og skriv det i krediteringen.
+- **Kortet:** npm `world-atlas@2` + `topojson-client@3`, forarbejdet af `tools/geo-prep.js` til `data/geo.js` (923 KB):
+  - Mercator, `S = 40` verdens-enheder pr. grad, koordinater gemt ×10 som heltal.
+  - `land`/`bord` i 50m til hele verden; `dk`/`dkb` i 10m klippet (Sutherland–Hodgman) til boksen lon −2..26, lat 48,5..63,5; `dkland` = kun Danmark (10m) til guld-markeringen.
+  - Tegnes i to pas: pas A klippet til ALT UDEN FOR Danmark-boksen (evenodd) med 50m; pas B klippet til boksen med 10m. Så er København skarp på zoom 3, uden at hele verden skal være 10m.
+  - Hvert pas: kystlinje-ringe (3 forskudte streger, som gamle kort), land med et verdensforankret støjmønster (`createPattern` + `setTransform`, så det ikke "svømmer"), kyst-blæk, stiplede grænser. Dertil gradnet, rød stiplet ækvator, landenavne i Playfair kursiv, kompasrose og foldelinjer for hver 1500 enheder.
+- **Kamera:** nøgler `[t, lon, lat, zoom, rot]`. Zoom interpoleres i log, med et dyk midt i lange flyvninger (`z /= 1 + dip·0,85`, `dip = sin(πu)·min(5, afstand·z/1500)`), så kameraet zoomer ud, flyver og zoomer ind. Drift i hele cyklusser over `TOTAL`, så loopet passer.
+- **Placering i skærm-koordinater:** `s2w(t, sx, sy)` regner et skærmpunkt om til verdens-koordinater ved kameraet på tidspunkt t. Kort og tusch-tegninger skrives som "her på skærmen, når de lander", og ligger så fast på kortet, når kameraet flytter sig. Bredde i verden = `ws / z`.
+- **Postkortet:** hvid kant 4,5 %, foto, glans, billedtekst i Special Elite. Perforeret frimærke med mini-foto og landenavn, poststempel med dobbeltring, bynavn på buen og dato, der stemples 0,08 s efter landing. Indgang fra top, venstre/højre eller "flyv"; landing med bounce og shake; skygge efter løft. Rive (to halvdele med hvid flosset kant), vende (`scaleX = cos`) til en ægte blank postkort-bagside, vippe på beatet (`wob`).
+- **Tekst:** Permanent Marker på malertape, der rulles ud, og ordet skrives frem med en klippe-afsløring. Nøgleord rødt med tusch-understregning, resten navy.
+- **Rute og fly:** rød stiplet bue med hvid kant mellem byerne, et fly (path) følger buen under flyvningen.
+- **"Nogen steder"-montage:** kameraet zoomer helt ud (z 0,235). 8 kort på slag med hver sin rute og nål.
+  - **Lektie:** kort og nåle, der er placeret ved lav zoom, er KÆMPESTORE i verdens-enheder (et kort på ~1600 enheder). Når kameraet senere er zoomet ind på København, dukker deres kanter op som store grå flader, og vinden blæser dem gennem billedet. Giv dem `until` (fade ud lige efter montagen) og lad store kort kun fade i vinden, ikke flyve.
+- **Tusch-tegninger over kortene** (HER-cirkel, pil "DENNE VEJ!", HEY-bobler): giv dem en slut-tid, så de ikke ligger oven på de næste kort. Danmarks guld-markering tegnes i et `under`-pas, under kortene.
+- **Blitz:** hændelser `[t, styrke, x, decay]`. Korte blitz med decay 9, "blænder" med 2,4 og decay 4,2, plus lyspletter bagefter.
+- **Outro:** en ægte blank postkort-bagside glider op nederst med et rundt stempel "ALTING · INGENTING" og LIKE / FØLG / SKRIV skrevet med tusch, én række ad gangen.
+- **Loop:** på det sidste "ingenting" blæser vinden alle kort, nåle og tegninger af (små kort flyver, store fader), ruten trækkes tilbage, og kameraet lander på København i startindstillingen. Sidste frame er det tomme kort, som er første frame. Lyd: `klip_loop.wav` fra All-in.
+
+## AG. Løsesum: udklippede fotos på en skæremåtte og løsesums-tekst ("Ukendt Kunstner – Spor 6", ny stil, 2026-12-21)
+
+Kode: `spor-6/` (`index.html` = motor: måtte, sprites, items, tekst, CTA; `scener.js` = tidslinje og props; `tools/udklip.py` = udklip; `assets/cut/` = 26 udklip + `meta.json`/`meta.js`). 96 slag (BEAT 0,566), 54,333 s, loop-lyd `klip_loop.wav`.
+
+- **Idé:** en grøn skæremåtte (1 cm-gitter, mm-streger, 45°/60°-linjer, knivridser) set ovenfra. Hver linje er et ÆGTE foto (Open Images, CC BY 2.0), klippet UD med hvid sakse-kant, der lander på måtten med skygge. Teksten er en løsesumsbesked: hvert nøgleord er bogstaver klippet ud af blade i forskellige skrifter og farver.
+- **Udklip:** se `billeder-og-brands.md` §1b. Sprites får to forberedte lag: sløret skygge (`SHD`) og en papir-bagside (`BCK`) til flip. Skyggen flyttes `7 + 34·lift` px, så et løftet udklip svæver.
+- **Items:** `I({im|draw, x, y, w, rot, t0, inn, t1, out, kf, mot, fx, z})`. Indgange `drop, l, r, up, down, pop, stab, flip`; udgange `l, r, u, d, blow, fade`. Nøglerammer `kf: [[t, x, y, w, rot]]` med eio. Landinger giver hop + shake (`sh`).
+- **Løsesums-tekst:** `makeChip` måler glyffen (`measureText` bounding box) og klipper en skæv polygon rundt om. Nøgleord/røde ord får ét chip pr. bogstav (15 skrifter, 8 papirfarver); små ord får ét chip i halv størrelse. Bogstaver lander forskudt (`min(0,024, 0,16/len)` s), og hele linjen blæser væk 0,24 s før næste linje.
+- **Tusch-doodles:** røde markerstreger skrives frem (`markerPath` med u = 0..1): cirkler, pile, hjerter, "HER!", djævlehorn, spiral. De ligger OVEN PÅ fotoene og giver bevægelse mellem landingerne.
+- **Danske sedler:** tegnet i kode (`buildNotes`: 1000/500/200 med bro, foliestribe, guilloche), regner ned i `RAIN`-vinduer (n ≈ 17, hurtigt, 190–260 px). Tæt regn dækker scenen; hold den kort og sparsom.
+- **Props tegnet i stilen:** tavle med kridt, korssting-broderi ("VERDENS BEDSTE BARNEBARN" med rød overstregning), papkasse i 2,5D med tape og fragtlabel, bardisk med tre streger og en rullet seddel, bog, EFTERLYST-plakat med dusør i løsesumsbogstaver.
+- **Lektier fra kritik-loopet:**
+  - Læg en verdens-transform på hele scenen (`translate(540,1190) scale(1.1) translate(-540,-1300)`), så udklippene fylder midten og ikke ligger lavt.
+  - Hold breden ≤ 900 verdens-px (× 1,1 = 990 på skærmen), ellers skæres de ved kanten (bardisk, tavle).
+  - En plakat med egen overskrift må ikke ligge op mod 3 rækker løsesums-tekst: flyt den ned, til der er luft.
+  - Våben og skiver må ikke dække plakatens vigtigste tekst (DUSØR-beløbet).
+- **Loop:** intro = en bladside ("Nyfødt", SIDE 6) med babyfotoet; saksen klipper langs babyens kontur, og bladsiden falder væk med hullet. Outro: en ny, hel bladside glider ind og saksen glider tilbage til startpositionen, så sidste frame = første frame. Lyd crossfades ind i lyden før klippets start. **Når klippet starter ved sangens begyndelse (S0 = 0)**, findes der ingen lyd før starten: overblænd halens sidste 12 ms mod det TIDSVENDTE hoved (`y[m:0:-1]`), så sidste sample er y[1] og næste er y[0]. Overblænding mod `y[:m]` ender på y[m−1] og giver et klik (fundet og rettet på Spor 6, `spor-6/timing-tools/loopaudio.py`).
+
+## AH. Pitch-deck: hele videoen er en investorpræsentation ("Gilli – Ung Entreprenør", ny stil, 2026-12-21)
+
+Kode: `ung-entreprenoer/` (`index.html` = motor: dias-lærred, 3D-overgange, overskrift, scene, finish; `slides.js` = de 15 dias; `tools/udklip.py` = udklip; `assets/cut/` = 11 udklip; `assets/penge/` = brugerens sedler og mønter). 112 slag à 0,5 s (120 BPM), 56,0 s, S0 = 61,52 s i mp3'en.
+
+- **Idé:** "ung entreprenør" taget bogstaveligt. Hver tekstlinje er overskriften på et dias i et investor-deck, og diasets indhold viser linjen bogstaveligt som forretnings-grafik: regnskab, omsætning (DIG = DEM), vækst-søjler med "IKK' NOGET"-stempler, formler (penge + klog = dum), roadmap, risikoanalyse, lager (magasinet fyldes), exit (jet + boardingkort), trusler (BMW X6 + maskerede personer), likviditet (magasin 15 → 0), mål (6-cifret tæller), tempo (speedometer), næste skridt (tjekliste = CTA).
+- **Dias som lærred:** hvert dias tegnes hver frame i sit eget lærred (940 × 1360, `renderSlide`), med etiket ("02 — REGNSKAB"), sidefod og sidetal. Indholdet får et langsomt push-in (1 → 1,035 over diasets levetid), men overskriften gør ikke.
+- **3D-overgange uden WebGL:** diaset tegnes som lodrette (110) eller vandrette (140) strimler med perspektiv `F/(F+Z)`, F = 2600.
+  - Terning: `X = x·cos θ − d·sin θ`, `Z = d − d·cos θ − x·sin θ` med d = bredde/2; det indkommende dias bruger θ − 90°. Tegn den fjerneste flade først. Skygge pr. flade lægges på dias-lærredet med `source-atop`, ikke på scenen.
+  - Vend: `Y = y·cos a`, `Z = ±y·sin a`, først det gamle dias 0 → 90°, så det nye 90 → 0°.
+  - Skub og magic-move-zoom er flade (skala + alfa).
+  - Brug den eased værdi e (ikke u) i alle skala-dyk (`1 − 0,1·sin(π·e)`): med u snapper diaset den sidste procent på plads, og loop-sømmen springer (11 → 4,3 i sømmåling).
+- **Overskrift:** Inter 800, −2 % tracking, auto-størrelse 100 → 76 px (derefter ombrydning). Hele linjen står som svag forhåndsvisning (alfa 0,13), og ordene bliver mørke på ordtiden: løft 22 px, nøgleord slammes 1,25 → 1 og får en highlighter, der fejer frem (grøn; rød for !-ord). Den forrige linje på samme dias glider op og ud. Forhåndsvisningen gør, at frame 0 aldrig er tom.
+- **Udklip i deck-stil:** ren alfa uden hvid kant (`border=0` i `udklip.py`) og en blød, sløret skygge under (`SHD`). Mørk tone på et udklip (fx bil nr. 2) skal laves på en kopi af udklippet (`darkImg`), ikke med `source-atop` på scenen, ellers får man en grå firkant.
+- **Personer med våben** tegnes som flade, anonyme, maskerede ikoner med hvid kant (`persona(s,{mask,gun,aim})`); uden kanten forsvinder den mørke arm mod bilens dæk. Skud rammer bilen (huller, sporlys), aldrig mennesker. Rapperen vises kun som et navn på et ikon.
+- **Penge:** brugerens sedler regner inde i diaset (klippet til dias-formen) med `scaleY = |cos|` som 3D-flip, stables i bunker (`scaleY 0,42` = liggende), og mønter springer ud med tyngdekraft og `scaleX = |cos|` som spin.
+- **Glas der ikke kan klippes:** en klar glaspære kan ISNet ikke skille fra baggrunden (kun glødetråden blev tilbage). Vælg en pære på sort baggrund, eller tegn den.
+- **Loop:** sidste overgang (55,56–56,0 s) er en terning fra dias 15 til forsiden, der tegnes med `t − TOTAL` (= frame 0-tilstand). Grafens linje starter allerede ved −1,6 s, så den vokser under den sidste overgang og fortsætter i frame 0. Bokeh og kamera-drift er periodiske over TOTAL. Lyd: halens sidste 12 ms overblændes ind i `y[S0−m:S0]`; springet ved sømmen er da præcis sangens eget sample-skridt (0,22 her, fordi der ligger et bas-slag på S0).
+
+## AI. Dugget rude: alt tegnes med en finger i duggen på en bilrude om natten ("Icekiid – Cypher", ny stil, 2026-12-21)
+
+Kode: `icekiid-cypher/` (`index.html` = motor: udsigt, dug, maske, tekst, CTA, finish; `scenes.js` = de 21 fingertegninger; `timing-tools/` = ctc-ordtider, `mk.py`, `loopaudio.py`). 168 dobbelt-slag à 186 BPM (= 21 takter à 93 BPM), 54,2 s, S0 = 0. Medie: tegnet + glød (ingen fotos, undtagen brugerens 1000-krone og 2-krone bag glasset).
+
+- **Idé:** inde i en bil om natten er ruden dugget til. Fingeren skriver hver linje i duggen og tegner linjen bogstaveligt ved siden af (Pinocchio med næse der vokser, Cocio-flaske med vinger, knytnæve-aftryk på "en to for en højre", tandmonster med kniv og gaffel på "kannibaler", sampler-pads der trykkes på beatet). Det klare glas viser byens lys bagved, så stregerne er mørke med farvede lysprikker i.
+- **Tre lag pr. frame:**
+  1. *Udsigt* (`OUT`): mørk navy gradient, bokeh-sprites (blød skive med lys kant) i parallakse 0,3 til kameraet, store gadelys-glød, forbipasserende billygter (`SWEEP`), regndråber på ydersiden (mønster i glas-koordinater) og ting, der står udenfor (seddel, mønt, drengene).
+  2. *Dug* = udsigten skaleret ned til 270 × 480, `blur(8px)` (≈ 32 px i fuld størrelse) og strakt op igen + dis (lav-frekvent støj, blå-grå, alfa ≈ 0,5, tættere mod kanterne) + et fliset mønster af bittesmå dråber (lys prik + mørk skygge). Dis og dråber følger glasset (kamera-transform).
+  3. *Maske* (`MK`): alt, fingeren har tørret af, tegnes sort i et maske-lærred; udsigten klippes med `destination-in` og lægges oven på duggen. En hvid, sløret kopi af masken (alfa 0,38) under det klare giver kanten af større dråber rundt om hver streg.
+- **Fingerstreg** `S(t,t0,t1,punkter,{w,drip,end})`: tegnes efter længde (eio), bredde ≈ 22 px; streger ≥ 16 px får 1–4 dryp, der løber ned med `L·(1−e^(−1,4·t))` og en dråbe for enden. Alt dugger til igen (alfa 1 → 0 på 0,24 s), når scenens tid er slut: time-lapse af, at duggen kommer tilbage.
+- **Aftryk:** håndflade (håndfladen + 4 hele fingre + tommel, led og linjer skåret ud med `destination-out`), knytnæve (4 knoer + 4 fingerled), læber (to buer med lodrette rynker). De "trykkes" på med 1,06 → 1 på 0,08 s og et drop-shake.
+- **Flipbog i duggen:** noget, der bevæger sig (vinger, stopurets viser, dansere, publikum, flammer, kvasten på studenterhuen), tegnes på ny hvert dobbelt-slag, og den forrige tegning dugger væk på 0,12 s (`flip`). Det giver stop-motion uden at flytte stregerne.
+- **Tekst skrevet i duggen:** Indie Flower 108 px (nøgleord 1,2×), `strokeText` med linjebredde 0,1·størrelse oven i `fillText`, så bogstaverne får fingerens runde bredde. Ordene afsløres venstre → højre på ordtiden. Teksten ligger i skærm-koordinater (ikke på glasset), så den står stille, når kameraet glider langs ruden. Røde ord: et rødt, elliptisk lys UDENFOR lige bag ordet, så bogstaverne lyser røde og duggen omkring gløder. Fjern røde bokeh fra tekst-zonen, ellers bliver tilfældige ord røde.
+- **Ting bag glasset:** seddel/mønt tegnes i glas-koordinater (de sidder på ydersiden af ruden og er skarpe), og fingeren tørrer et felt af med en zigzag-streg (bredde 118–152) eller en spiral. Drengene udenfor tegnes i et eget lærred og sløres 16 → 2 px (fokus trækkes ud gennem ruden); refleksstriberne lyser op, når billygten passerer (`exp(−((sx−x)/190)²)`).
+- **Varme:** "varme" = bilens blæser tørrer ruden nedefra med en bølget front (tre lag med alfa 1 / 0,55 / 0,25) og orange lys udenfor.
+- **Kamera:** drift og bob er periodiske over TOTAL; "tag det videre" = kameraet glider 2 × 700 px langs ruden, mens en pil tegnes med (spidsen følger kameraet). Scenerne efter er tegnet i gamle koordinater og får kameraet forskudt 1400 px.
+- **Loop:** alle tegninger, teksten og CTA dugger til ved 53,72–54,0, og kameraet svinger 1400 px tilbage (eio) til startpositionen præcis ved TOTAL. Sidste frame er den blanke rude = frame 0 (første ord "Er" skrives fra 0,07 s). Lyd: S0 = 0, så halens sidste 12 ms overblændes mod de første samples tidsvendt (`y[m:0:−1]`).
+- **Fejl at undgå:** et hvidt "pust" (tæt dug over hele skærmen) for at skjule et kamera-hop lignede en fejl-frame; brug et sving tilbage i stedet. Bokeh skal sløres meget (≥ 30 px), ellers ligner det et bokeh-foto med grå hinde i stedet for dug.
+
+## AJ. Modellervoks: claymation i stop-motion ("Icekiid – Cypher", ny stil, 2026-12-21)
+
+Kode: `icekiid-cypher-ler/` (`index.html` = motor: lag, ler-pas, tekstur, scene, tekst, CTA, finish; `scenes.js` = de 21 ler-scener + figur-hjælperen `fig()`). Timing og loop-lyd er de samme som §AI (S0 = 0, 54,2 s, 168 dobbelt-slag). Medie: "3D-agtigt" ler tegnet i canvas, ingen fotos; pengene er tegnede ler-bundter (1000 kr, rødlige, aldrig printbare).
+
+- **Lag:** tre lærreder i fuld størrelse: `LM` (hovedting), `LT` (detaljer og ting foran: øjne, munde, kasketter, arme, hænder, labels) og `LX` (tekst + CTA). Hvert lag får sit eget ler-pas og sin egen slagskygge, så detaljer, der ligger oven på en ting, får deres egen kant. Kontaktskygger på bordet (`csh`) og glød (`glow`) gemmes i lister med scenens kamera.
+- **Ler-pas (`clay`)**, kørt i halv opløsning: lagets alfa kopieres ned. Så kommer fire pas, hvor en farve fylder hele lærredet, og den slørede, forskudte alfa skæres væk med `destination-out`. Resultatet lægges på laget med `source-atop`:
+  1. *Mørk kant* nederst til højre: maske forskudt (−d, −d), blur b, alfa 0,5.
+  2. *Volumen*: samme med 2,8·d og 2,6·b, alfa 0,3. Uden den bliver midten flad.
+  3. *Lys kant* øverst til venstre: varm hvid, (+d, +d), alfa 0,3. Ved 0,44 bliver farverne mælkede.
+  4. *Glans*: (+0,45·d), blur 0,3·b, alfa 0,2.
+  - Hovedlag: b = 20, d = 7. Detaljer: b = 9, d = 4. Tekst: b = 8, d = 3,6.
+  - *Slagskygge*: den samme halv-alfa, slørret og farvet mørk, forskudt (16, 13) med alfa 0,42.
+- **Tekstur:** ét 320 × 320 fliseligt mønster med bløde pletter, fingeraftryk (koncentriske ellipse-buer, mørk + lys forskudt 1 px), værktøjsridser og prikker. Det fyldes oven på hver flade med `fill(path)` i figurens egen transform, så aftrykkene følger figuren (canvas-mønstre følger den aktuelle transform).
+- **Stop-motion:** hele scenen (kamera, tekst, figurer) bruger `tq = floor(t·15)/15`. Kun kornet skifter hver frame. *Boil*: hver `put(id,…)` får en lille tilfældig flytning (±1,1 px, ±0,006 rad, ±0,6 % skala), der skifter hvert dobbelt-billede. Lysflimmer: ±1,7 % lysstyrke pr. billede.
+- **Bevægelse:** `pop` (dæmpet fjeder med squash-stretch), `mash` (bliver trykket flad: sy → 0, sx → 1,32 på 0,16 s), `drop` (falder fra h og lander med squash). Hver scene er "ny klump popper op – gammel bliver mast". Kontaktskyggen hører til den næste `put` og krymper og forsvinder med tingen. Ellers bliver der mørke pletter liggende på bordet efter masningen.
+- **Scenen:** petrol væg med hævede ler-prikker (periode 175 px vandret, 150 lodret) og et okker bord fra y = 1338. Den bygges én gang i et stort lærred, får ler-pas og en blur på 1,3 px (dybdeskarphed) og tegnes med kamera-transformen. Kameraet står på z = 1,16 og centrerer y = 1085. Ting står på GND = 1580 (tæt på kameraet, så de bliver store, og bordet foran dem bliver mindre). Lyset er en varm spot oppe til venstre ('lighter') og en vignet.
+- **Figurer (`fig`)** i ler: sko, ben, krop i rundet rektangel, hoved, ører; arme som ruller (bezier med albue) med hånd-kugle på detaljelaget; øjne (hvid kugle + pupil + glimt), munde (smil/o/åben/flad/grin), kasket med skærm til siden, hue, hætte, refleksstriber, kæde, solbriller, briller og hår som funktion.
+- **Tekst:** Fredoka 700, store bogstaver, 104 px (90 ved ≥ 4 rækker), nøgleord 1,16× gule, røde ord røde. "Tykkelse" er en mørkere kopi 0,5–1·th lavere, og strokeText med 0,085·størrelse giver runde ruller. Ordene popper på ordtiden (x-overskud højst 3 %, ellers rammer de nabo-ordet), og linjen bliver mast flad ved slutningen. Afstanden mellem ordene er 0,34·størrelse.
+- **"Tag det videre":** kameraet glider 2 × 700 px. Væggens prikker gentager sig hver 175 px, så kameraet bliver stående derovre. Scener med a ≥ 20,2 tegnes med kameraet forskudt 1400 px. Der er intet sving tilbage, og loopet virker alligevel.
+- **Loop:** frame 0 er den tomme scene med en lille lerklump (P.tan) midt på bordet. Klumpen vokser til hovedet på "Er du dum". Til sidst bliver alt mast (53,72–53,95), og klumpen popper op igen (låst til skala 1 fra 54,0). Sidste frame er frame 0 bortset fra boil.
+- **Fejl at undgå:** `-x**2` uden parentes er en syntaksfejl. En scene, der starter lige før kamera-forskydningen (a = 20,4 mod grænsen 20,5), blev tegnet uden for billedet. Ting, der står på y = 1462 med z = 1, efterlod et tomt bord i den nederste tredjedel: ryk dem frem og zoom en anelse.
+
+## AK. Neonlys-film: fotorealistisk 3D-kortfilm i duotone ("Ukendt Kunstner – Langt væk", ny stil, 2026-12-22)
+
+**Brug den ikke som standard.** Brugeren skrev bagefter: ikke 3D hele tiden. Stilen trækkes tilfældigt, og 3D er kun én af mulighederne (2026-12-23). Stilen lå også for tæt på "Neongaden" (Noah Carter – winwin, 2026-12-17).
+
+Kode: `langt-vaek/` (`figurer/` = MakeHuman → GLB, `3d/` = Blender-verdenen, `lyd/` = loop og ordtider, `flammer/` = ild-simulation). Medie: rigtig path-traced 3D (Blender som Python-modul, `pip install bpy`, CPU). Længde 54,5 s = 68 slag ved 74,86 BPM.
+
+**Pipeline:** `scene.py` renderer EXR (farve + dybde, 540×960, 5 samples + OIDN) → `comp.py` (15→30 fps med optisk flow, bevægelsesuskarphed, partikler, 1080×1920) → `post.py` (dis fra dybden, bloom, halation, duotone) → `tekst.js` (canvas: tekst, øjenlåg, outro, vandmærke, korn) → ffmpeg.
+
+- **Verden:** `world.py` bygger 5 husvarianter à 13 m med rigtige vinduesfordybninger, sprosser, gesims og kviste som én mesh hver og gentager dem som instanser. Tændte vinduer styres af en face-attribut × en view-layer-egenskab, så hele gadens lys kan dæmpes med ét tal.
+- **Alt er en funktion af t:** `action.py` har `K` (kameranøgler: tid, sted, mål, brændvidde, rul, blænde, PCHIP) og `state(t)` (figurer, lys, ild, rekvisitter). Så kan ethvert billede renderes for sig, i tilfældig rækkefølge og af flere processer.
+- **Emission pr. objekt:** ét materiale læser objektets egen egenskab `I` (`ShaderNodeAttribute`, OBJECT). Skilte, lygter, flammer og fotoets toning styres sådan uden nye materialer.
+- **Lygteglas:** glasset skal være emission + gennemsigtigt for skygge-stråler. Ellers spærrer det for lyset, og den, der står under lygten, er sort.
+- **Vandpytter:** roughness .015 og IOR 3,6 i pytten. Med vandets rigtige IOR er spejlbilledet for svagt til at kunne ses på en mobil. Area-lys skal have `visible_glossy=False`, ellers ses de som hvide felter i asfalten.
+- **Hænder om et foto:** hold fra neden, tommelfingre foran (`hold.py`: to-leds-IK til håndled, faste retninger for fingrene i fotoets plan, twist −0,8). Fingre bag fotoet stikker let igennem.
+- **Usynlig stol:** `visible_camera=False`. Skyggen og spejlbilledet bliver, stolen er væk. Den dukker op på "sad i".
+- **Duotone pr. afsnit:** ramper med 5 stop i `post.py`, 86 % duotone + 14 % rigtig farve. Fotoet fra 1988 har næsten rigtige farver (22 %), så fortiden er den eneste tid med farver.
+- **Dis fra dybden** samler lys fra scenen (stor bloom ganget ind i disen). Himlen skal have mindre dis end husene, ellers bliver den flad. Skyer = støj i verdens-shaderen.
+- **Partikler i 3D:** en boks om kameraet med modulo, projiceret med det rigtige kamera og dybdetestet. Læg dem i det lineære billede FØR duotone og bloom, så hører de til i scenen.
+- **Fart:** ca. 5,5 s pr. billede på 4 kerner, 1–2 timer i alt. Render 15 fps, og 30 fps kun hvor kameraet er hurtigt. Render i spring (hver 16., så 8., 4., 2.), så hele filmen kan ses efter 10 minutter. Lav først en prøve i 30 % størrelse med 2 samples: den fanger kollisioner og tomme billeder.
+- **Tekst der gør ordet:** BRÆNDER/FLAMMER med ild-sprites på bogstaverne, ASKEREGNEN går i fliser som aske, SANDHEDEN findes af en lyskegle, FALDE NED falder bogstav for bogstav, DELTID/HALVTID/FULDTID er fyldt ¼/½/helt, VANVID snurrer, OVERFLADISK spejles, DEN STOL er kun en skygge, SOVE lukker øjenlåg, LANGT VÆK flyver ind i gaden og BLIVER til neonskiltet (skiltets plads projiceres med kameraet og gemmes i `titel.json`).
+- **Loop:** slutbilledet er de samme hænder og det samme foto som frame 0, bare 80 m længere nede ad gaden. Kameraet ender på nøjagtig samme relative plads, og de sidste 10 billeder toner over i den samme pose ved y = 0 (`pre`-renderen). Lyden: de sidste 1,5 s er den stille optakt lige før hook-droppet, så sømmen er et åndedrag og ikke et klip.
+- **Fejl at undgå:** kamera ved y < 0,08 sad inde i heltens hoved. Neonskilt ved billedkanten blev til "nlys". Tekst over et ansigt på fotoet: sænk kameraets mål, så ansigterne ligger under tekstzonen. Slukkede titelbogstaver hang sorte foran branden: skjul dem, når de slukker.
+- **Skygge bag teksten i afsnittets farve:** et sort slør oven på ild bliver gråt. Brug `multiply` med en lys tone af afsnittets farve (`skyg(t)` i `tekst.js`), også til vignetten.
+- **Flamme-sprites** farves om til filmens egen ild-rampe (`flammer/ramp.py`). De rå sprites var gule og lilla og lignede et klistermærke.
+- **Dis på kanter:** regn disen ud i dybdens egen opløsning og skalér disen op, ikke dybden. Ellers går dybden gennem 100–600 m mellem hus og himmel, og der kommer en lys streg langs alle tage.
+- **Bevægelsesuskarphed i hurtige ryk:** optisk flow gætter forkert på gentagne mønstre (tre linjer "rim med had" blev til rod). Hvor verden står stille, regnes flowet ud af kamera + dybde (`camflow` i `comp.py`), og de ulige billeder skal renderes rigtigt.
+- **Sig tiden rigtigt:** mål s/billede, efter at 20 billeder er færdige, og læg samling og tjek oveni (2 timer i alt her, ikke 1½). Render de lige billeder først, saml en hel video, og send den. Kør de sidste ulige billeder bagefter.
+
+## AL. Vaskekælderen: ægte ting i ét ægte rum ("Dangho, Doller – Vender i Morgen", ny idé, 2026-12-23)
+
+**Idéen:** hele sangen foregår i en vaskekælder om natten. Tromlen er *verden* (jordkloden drejer inde i vaskemaskinen), displayet tæller ned til *i morgen*, og når tromlen vender på omkvædet, skifter rummet fra kold nat til varm morgensol. Alt ligner fotos, men intet er klippet ind.
+
+Kode: `vender-i-morgen/kode/`. Kilde i lodtrækningen: `ting`. Længde 55,23 s = 1657 billeder.
+
+**Teknikken: plader pr. lysgruppe (hurtig og meget genbrugelig).** Det er ikke en 3D-film. Hver indstilling er ét stillbillede, der renderes én gang i Blender og derefter filmes i 2D:
+
+1. `plader.py <navn> 12 1.0` renderer opstillingen én gang **pr. lysgruppe i hvidt lys** (R loftsrør, S sol, M tromleskær, V kældervindue, N nabomaskiner, D display). 1–2 minutter pr. gruppe på 4 kerner.
+2. `film.py`/`scener*.py` lægger grupperne sammen med **valgfri farve og styrke pr. billede**. Nat, morgen, politiblink, rødt tromleskær og blink i takt koster derfor ingen ny render.
+3. Fladernes hjørner projiceres med kameraet og gemmes i `<navn>.json`. Tekst tegnes i Skia og lægges på med homografi (`paa()`): display, mobil, dørskilte, vaskemærke, kasse. Mode `blaek` ganger med lyset, så trykket følger skygger. Mode `lys` lyser selv.
+4. Stof får et UV-pas og et nummer pr. trøje (`uvpas`). Så kan `farv()` give hver trøje sin farve og `tryk()` lægge tal og bogstaver på, som følger folderne.
+5. Kameraet er 2D (zoom, panorering, rul, rystelse på slaget) på plader, der er større end skærmen. Uroen må aldrig stå stille.
+6. Render: ca. 0,8 s pr. billede pr. proces, 4 processer ad gangen, så hele filmen tager 6–7 minutter. Alle rettelser i tekst, lys og klip kan altså ses med det samme.
+
+**Scener og ord-hændelser:**
+
+| Linje | Ting | Hændelse på ordet |
+|---|---|---|
+| Helt ung, jagter store drømme | rød nummer 10-trøje på snoren | DRØMME trykkes bogstav for bogstav på ryggen |
+| Skulder tung, siden barndom | mørk voksentrøje på bøjle | snoren giver efter på TUNG, og kameraet kører tilbage til barnetrøjen |
+| Hvor vi ikke vidste, hvad vi skulle lave | programvælgeren (SKOLE, JOB, BOLD …) | knappen hopper til et nyt program på hvert ord, displayet spørger "BOLD?" |
+| Endte for tit ude i ballade | maskinen | politiblink i rummet, displayet viser FEJL 112 |
+| Vil gerne være nu | mobil på maskinen | "47 nye beskeder" fra folk, der pludselig altid har troet på dig |
+| Startede uden et navn | vaskemærket | feltet NAVN er tomt, og stregen blinker |
+| For meget på gaden | trøjen | dækspor hen over ryggen |
+| Tager den med i graven | set inde fra tromlen | lågen lukker, og GRAVEN slukker |
+| Verden vender i morgen | jordkloden i tromlen | dag og nat drejer hen over kloden; en hel væg af maskiner staver I MORGEN |
+| Græd de sidste tårer | lågen er et øje, kloden er iris | øjenlåg åbner, og tårerne løber ned ad glasset |
+| Inden verden vender sig om | ordene sidder på lågens ring | ringen drejer hvert ord op, og billedet vender 180° på OM |
+| Inden verden vender sig om (anden gang) | displayet | står på 23:59 og holder vejret; på droppet vender tromlen fire gange, og hvert hop gør rummet varmere, til det er morgen |
+| Imoooorgen | displayet | O'erne løber ind et for et, drejeknappen lander på I MORGEN |
+| Så det klart man kom ind | elevatordøre, dørtelefon, gruppechat, holdet i modlys | en ny ting hver gang linjen gentages |
+| En ny stil | trøjer på stang, vaskepulver "NY STIL" | trøjen skifter tryk på hvert ord |
+| Med holdet, det stabilt | seks trøjer på snore, vaterpas, foldet stak | trøjerne kommer op en ad gangen; boblen lægger sig i midten på STABILT |
+| LIKE / FØLG / SKRIV | vaskemærket | rækkerne trykkes på mærket i takt |
+
+**Byggeklodser, der kan genbruges i andre idéer:**
+- `kerne.jord()`: jordklode med dag, nat, bylys, skyer og blank sol i en cirkel, hurtig (numba).
+- `film.trommel()`: tromme med vand, skum, dråber på glasset, tøj (simuleret) og klode.
+- `film.skumwipe()`: overgang, hvor rigtigt sæbeskum vælter op og synker igen.
+- `film.vaadt()`: gør en maske til vand med brydning og glans.
+- `film.zblur()` / `kerne.rotblur()`: zoom- og drejeslør i to omgange med helt jævne prøver.
+- `tekst.display()`: LED-prikdisplay med glød. `tekst.Blok()`: lille linje + kæmpe nøgleord, hvor det kommende ord står svagt.
+- `toej.troeje()`: syet trøje med stofsimulering (klemmer eller bøjle). `tumlesim.py`: tøj i en tromle, der kører.
+- `doer.py`: døre, der åbner, og figurer, der går ind i modlys.
+- `samlet.py ark`: kontaktark af hele filmen på et minut. `klip.py`: nabobilleder ved hvert klip. `sek.py`: enkelte tider i ønsket størrelse.
+
+**Regler for stilen:** AgX-tone, ét orange (1,00 / 0,355 / 0,115) og creme som eneste stærke farver, nat = grøn-blå, morgen = varm sand. Anton til tekst. Aldrig hvidt lys uden en kilde i billedet.
+
+## AN. Alt er kort: samlekort på sort is ("Benny Jamz – Kold Sport", ny idé, 2026-12-23)
+
+Kode: `kold-sport/kode/`. Ingen 3D-program, ingen AI-billeder: tegnede kort (skia) og rapperens egne covers som sort-hvide udklip, lagt på is og fotograferet oppefra.
+
+**Idéen i én sætning:** kold sport = ishockey, ishockey = samlekort, så alt i sangen er et *kort*, der smækkes ned i isen på slaget. Benny er "1/1"-kortet i cracked ice-folie, og de andre er grå, almindelige kort uden ansigt.
+
+**Hvorfor den virker:** ordet *kort* er 20 forskellige ting på dansk. Led efter den slags ord i titlen eller teksten først; så skriver scenerne sig selv, og hver linje får sin egen vittighed uden at forlade verdenen.
+
+| Linje | Kort | Hændelse på ordet |
+|---|---|---|
+| Nej de ka' ikk' stop' os | pakken med samlekort | pakken rives op; en klods lægges foran og ryger væk |
+| De' ikk' som os … bli' det | 3×3 grå spillerkort | kopier med tegnede solbriller; ét 1/1-kort falder i midten |
+| Op som helikopter | kvartetkort (4C) | rotoren drejer og letter fra kortet |
+| Tomsnak om musikken | taletidskort | bobler vælter ud, noder på MUSIKKEN |
+| Kontrol / sidder comfort | klippekort | der klippes på slaget |
+| Ja jeg ka' godt se … ikk' ka' li' det | synskort | linjerne står i rækker som hos optikeren, uskarpt → skarpt på SE, tommel ned-klistermærke |
+| Holdsport / kold sport | holdkort | HOLDSPORT fryser til KOLD SPORT, bogstav for bogstav |
+| Topform / egen liga | skjoldkort med tal, bagsiden er ligatabellen | tallet tæller op til 99; kun ét hold i ligaen |
+| De kan ikk' stop' os nu | brætspil med PRØV LYKKEN | bilen kører forbi FÆNGSEL uden at stoppe; "De kan ikke stoppe os" |
+| Ka' ikk' stop' ×3 | STOP-kort | rives, skæres, splintres (tre forskellige måder) |
+| Selvom at de ønsk' de ku' | ønskekort med musik | stjerneskud; kortet åbnes, og højttaleren spiller "ah ah ah ah" |
+| (gentagelsen) | 400 dominokort | væggen vælter og bliver til Bennys portræt; den vender til et nyt portræt tre gange |
+| Selvom at de ønsk' de ku' (2) | korthus af grå kort | bygges på hvert ord og skæres over af 1/1-kortet på YEAH |
+| Rart at sid' forrest | flykabine set oppefra | kameraet kører fra sæde 23 til 1A, kortet lander i sædet |
+| First class | boardingkort | CPH → TOP, tuschring om FIRST, stubben rives af |
+| Ikk' varm', de fryser | vejrkort over Danmark | sol → sne, 24° → −30°, frosten gror ind over kortet |
+| Hvorfor så køb' shorts | betalingskort og terminal | "ER DU SIKKER?" → GODKENDT; shorts med istapper lander |
+| Fuck hva' de ønsk' for os | postkort "Vi ønsker dig alt det dårligste" | rives i to og i fire |
+| Hop' ligesom frøsport | frø-kort | frøen hopper fra kort til kort, kameraet kører med |
+| Fler' skejs | hævekort | automaten skyder fantasisedler ud |
+| Ikk' tackle, rødt kort | taktikkort | X'erne tackler og ryger væk; dommeren viser rødt, og kortet fylder skærmen |
+| Panser' i grøn Ford | kvartetkort (2B) | bilen kører ind over kortets kant på IND, bremser på FORD |
+| Min bror køre fra jer | bladrebog af 16 kort | bilen bliver mindre side for side (14 tidspunkter pr. billede, og de vendte sider bliver liggende, ellers flimrer det); blitz → fartkontrol-foto på JER |
+| Grænser, Hamborg, Hannover | landkort | foldes ud; bommen vælter på slaget; motorvejsskiltet, som teksten står på, skiftes på hver by |
+| LIKE / FØLG / SKRIV | hjerter es, medlemskort, postkort | lander på tre slag |
+| (loop) | pakken | alt suges ned i pakken, som lukker sig → billede 0 |
+
+**Byggeklodser, der kan genbruges i andre idéer** (`kold-sport/kode/`):
+- `kort.py`: `kort(tegn, b, h, radius, …)` gør en tegning til et rigtigt trykt kort (papirkant, slid, glans, folie). `laeg(I, kam, kort, Pose, højde, …)` lægger det i scenen med kontaktskygge, bøjning, bevægelsesslør og folie, der skifter farve med vinklen. `riv()` river et vilkårligt kort i to langs en linje. `knus()` splintrer det.
+- `fl.py`: `smaek()` = et kort falder og lander præcist på ordet (0,20 s fald, hop på 1,8 cm, isstøv). `paa()` tegner noget fast oven på et liggende kort. 13 overgange, fx `ov_fold` (landkort foldes ud), `ov_strim` (makulator), `ov_blad` (bladring), `ov_riv`, `ov_ring`.
+- `ism.py`: sort is med ridser, luftbobler, sne og spejling. Kan bruges som bund til alt set oppefra.
+- `scB.py: v11`: dominobølge, der danner et billede af et vilkårligt foto (`mosaikbillede`).
+- `scC.py: v23`: rute på rigtigt landkort (Natural Earth) med bil, skilte og grænsebom.
+- `film.py`: tabellen `OV` styrer scener og overgange, `txt.py: TX` al tekst. Et ord flyttes ved at rette ét tal.
+
+**Regler for stilen:** sort, hvid, isblå og kongeblå. Kun tre ting må have en anden farve: rødt kort, hjertet og den grønne Ford. Skrift: Sofia Sans Extra Condensed til tekst, samme skrift på kortene. Hvid tekst må ikke ligge på hvide kort; brug et mørkt felt, der hører til scenen (motorvejsskiltet, kortbagsiden).
+
+**Ægte personer:** kun fotos udgivet under kunstnerens eget navn, som tryk på et kort, ikke sat ind i en virkelig situation. Tegnede genstande (boardingkort, sedler, vejrkort) er tydelige fantasikort med fantasinavne (BOC AIR, BOC BANK).
+
+## AO. Andedammen: lysmaling over en å om natten, og chatten er badeænder ("Sondergaard – Chat Freestyle", ny idé, 2026-12-23)
+
+Kode: `chat-freestyle/kode/`. Ét ægte 360°-foto af en skov, en ægte badeand som udklip fra 96 vinkler, og alt andet er lys, der tegnes i lang lukketid. Ingen AI-billeder, og scenen er ikke bygget i 3D.
+
+**Idéen i én sætning:** et *stream* er en strøm, og en and siger *rap*, så chatten er badeænder i en å om natten, og alt, streameren rapper om, bliver malet med lys over vandet.
+
+**Hvorfor den virker:** to ord i sangen betyder noget andet i forvejen (*stream*, *rap*), og "på **anden** dag" er en gave. Helten er den samme and med LED-headset i alle scener, så de 35 scener hænger sammen, selv om hver linje har sin egen ting. Vandet spejler både ord og lys, så teksten hører til i verdenen.
+
+| Linje | Lystegning | Hændelse på ordet |
+|---|---|---|
+| Se hvor vi er | kortnål over anden | lander på ER, ringe i vandet, "DU ER HER" |
+| Ka' ikk' tænk … godt | krusedulle over hovedet | kollapser til en streg; solbriller på GODT, også på flokken |
+| De vil alle være her chatten | tom å → ænder fra begge bredder | én and pr. ord, "rap"-bobler |
+| Live på mit Sønderthon | port med nedtællingsur og LIVE | 28:00:00 → "+1 AND" på AY |
+| En vild karriere | en vildand flyver op i seks stillinger | "fig. 1: VILDAND" |
+| Hele Danmark snakker om | kystlinjen tegnes, bobler fra byerne | "snakker om" fra chatten |
+| Brist' eller bære | sæbeboble med anden i | brister på BRIST', vandet bærer på BÆRE |
+| Drømmer om | drømmesky | teksten står i skyen, og kameraet flyver gennem den |
+| Rodet værelse på Østerbro | værelset i streg med roderi og "husk: ryd op" | gadeskiltet lander |
+| Mansion, Wendelbo | palæ, ét vindue tænder pr. and | dørskilt i messing |
+| Pungen er tung, de gifter | pung med SUBS synker | plask sender gaver op, hat og slør på to ænder |
+| Slog rekorden på dag to | målsnor "DANMARKSREKORD" | springer på REKORDEN, kalenderbladet rives af på TO |
+| Bedste streamer | skammel, krone, laurbær | kronen lander, blitz |
+| Hatede → fans | røde øjenbryn og HATER-skilte | skiltene vender til FAN♥ på FANS |
+| Set på mig hele dagen | flokken stirrer i kameraet | sol og måne kører over himlen, natten bliver dag |
+| De andre streamere bagud | svømmebaner | bagbølge, "VENT!" |
+| Topstreamer / se og høre | pyramide af ænder | øje på SE, øre på HØRE |
+| Fuck for Se og Hør | bladet med forsiden "AND SET I Å!" | helten vender halen til og sprøjter, trykker det under vand |
+| CEO topdirektør | fugletårnet som hovedkontor | etagerne tænder, slips og messingskilt |
+| Niveau / ingen røre | springvand og målepind | 28; hænder rækker op, "MÅ IKKE RØRES" |
+| Wendel sagde hej til Lars shit | navneskilte og vinkende hånd | "HEJ!", "?!" |
+| Har set ham før | kikkert | teksten står i det sorte |
+| Op ad den trappe | lystrappe, ét trin pr. ord | ordene står som trin |
+| Aldrig salat i spiserøret | and set i røntgen | salaten får forbud; burger, pizza og pomfritter ryger ned |
+| Omkvæd 2 | større udgave af alt | 210 ænder til horisonten, badekar, ænderegn med paraply, skærm i skærmen, grafen som rutsjebane, Danmark lavet af 188 ænder set oppefra, dæmning der brister, stjernebilledet Anden |
+| LIKE / FØLG / SKRIV | hjerte, plus og taleboble af lys | ællingerne *følger* efter helten |
+
+**Byggeklodser, der kan genbruges i andre idéer:**
+- `verden.py`: et HDRI-foto som sted. Skoven kan drejes (`foto=` i grader), så ét foto bliver til 24 steder. Himlen skiftes ud (skumring, nat, daggry, dag, stjernespor), lamper lyser på træer og jord, og vandet har krusninger, der går op i loopet.
+- `lys.py`: `Lag` samler streger i rummet (`rum`, `tegn`), ænder (`anden`), lampepunkter (`gnist`, `lampe`) og spejler dem i vandet. `fyld` lægger en mørk flade bag en tegning, så noget bagved ikke skinner igennem.
+- `txt.py`: ordene fejes frem af en LED-stang præcist på ordet, står svagt i forvejen og vaskes ned i vandet bagefter. Teksten lægges på **efter** overgangen, så den altid er skarp.
+- `fx.py`: 15 overgange (zoom, dråbe, pisk, gennem en tegning, blænde, lysstang, ståluldsring, spiral, børste, dyk, dobbelteksponering, lyslækage, blitz, våd maling, en and forbi linsen).
+- `scC.py: _droste`: skærm i skærmen i det uendelige, med zoom i takt.
+- `and/duck.py`: udklip af en model i tre lyslag fra mange vinkler (Blender, ca. 30 minutter i baggrunden). Bagefter koster en ny and næsten intet.
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- Tekstens spejling i vandet må slukkes, hvor åen starter højt i billedet (`L.txsp=0.`). Ellers ligner den en gul klat lige under ordet.
+- Et kameraglimt må ikke blive helt hvidt i en mørk film: løft med varmt lys til ca. 70 % og fald over ca. 6 billeder (`ov_blitz`). Så kan ordet læses hele vejen, og billedet blinker ikke.
+- Slutkortets ord skal også vaskes væk hen over loopet (`film.py`: `n==0 and t>40`). Ellers forsvinder de på ét billede, når scenen skifter.
+
+**Regler for stilen:** sepia nat som coveret, varmt lyspærelys og ÉN accentfarve (andegul). Rødt kun til LIVE, hjerter, hatere og forbud; grønt kun til salaten. Skrift: Lilita One til nøgleordet, Dosis til resten. Intet sigtekryds i kikkerten.
+
+## AP. Løvblæseren: alt ligger under bladene, og ordene blæses frem ("Ukendt Kunstner – Lige nu", ny idé, 2026-12-23)
+
+Kode: `lige-nu/kode/`. Ægte fotos af blade og belægning, ting som udklip set lige oppefra, og en blad-motor i ren numba. Ingen 3D-verden og ingen AI-billeder.
+
+**Idéen i én sætning:** *blæst* betyder både skæv og vind, så en løvblæser blæser efterårsbladene væk, og under dem ligger alt det, de rapper om.
+
+**Hvorfor den virker:** sangens vigtigste ord ER handlingen. Hvert ord bliver blæst fri præcis, når det synges, så teksten er selve hændelsen og ikke noget, der er lagt ovenpå. Kameraet kigger altid lige ned, kun jorden skifter, og derfor hænger 20 forskellige steder sammen.
+
+| Linje | Jord og ting | Hændelse på ordet |
+|---|---|---|
+| Jeg' så blæst lige nu | asfalt under et tykt løvtæppe | hele tæppet eksploderer væk på BLÆST |
+| Ta' et sip, ta' et hvæs | fliser, glas med sugerør, smøg | glasset tømmes, gløden vokser, blæseren tager røgen |
+| Samme linje igen | have i storm: trampolin, havestole, avis, paraply | paraplyen danser og flyver op i linsen på "nu" |
+| Tredje gang, og lige nu, lige nu | mørke fliser | bladene samler SIG SELV til et krus, en smøg og ordene |
+| Bestiller bare en Uber | vej om natten, telefon med kort | bilen triller ind, forlygterne tænder UBER |
+| Der ka' køre, når vi boozer | rist i fortovet | bilnøglen ryger i risten, flaskerne triller ind |
+| Ha' været drejet? | vej med tekst som vejstriber | bilen kører ligeud, kameraet tager svinget |
+| Jeg har det super | brosten i forbandt | en pose fra supermarkedet "SUPER" flyver ind og op i linsen |
+| Livet er en kamp / krig | fodboldbane | bolden sparkes på KAMP; det bliver nat, naboens blå løvblæser kommer ind fra højre, og bladkuglen imellem dem sprænger på KRIG |
+| De lukker ikke alle ind | brosten og måtte "VELKOMMEN (ikke alle)" | dørens lys smækker i på IND, dørmandens skygge |
+| Ikke minister for ligestilling | nedblæst valgplakat med "DIT ANSIGT HER" | IKKE sprayes over plakaten |
+| Et barn uden en skilling | små gule gummistøvler | mønten rejser sig og triller sin vej |
+| Endnu en bestilling / Manu Sareen | bonprinter, bonen kører ud | navneskilt klistres på bonen (kun navnet) |
+| Tiden flyver / holde om mit ur | grus med vægur og armbåndsur | tal, visere og ordet FLYVER blæser væk; en handske griber uret |
+| Sløve af de skarpe, min tur | picnictæppe med shots og flaske | billedet bliver uskarpt på SLØVE og skarpt på SKARPE; flasken peger på dig |
+| De kendte / de rige | to stjernefliser | pillerne popper ud af pakken, proppen ud af flasken |
+| Popkultur | rød løber | popcorn i stedet for blade; POP er lavet af popcorn |
+| Skagen | Grenen fra luften, tekst gravet i sand | to have mødes, byskiltet lander |
+| Også dagen før | terrassen fra scene 2 | Skagen er et kalenderblad, der rives af; dagen før er magen til |
+| Evigt ung | hinkerude med aldre i kridt | den gamle mands skygge begynder at hoppe på UNG |
+| Flyver højt som Peter Pan | park set højt oppefra | Peter Pans skygge flyver over; slutkortet er malet på plænen; dyk ned i bladbunken = billede 0 |
+
+**Byggeklodser, der kan genbruges i andre idéer:**
+- `motor.py`: `Blade` holder styr på 1.000–2.700 blade i en scene med vind, stød, hvirvler, tumlen, skygge og bevægelsessløring. En hel film tager ca. 5,5 minut på 4 kerner. `s.dæk(B, ord)` lægger dem præcis hen over ordene. `stoed(ord)` blæser hvert ord fri på tiden. `gu` er vinden, der fører løse blade ud af billedet.
+- `grund.py`: `jord(navn, …)` laver en belægning af et Poly Haven-foto med sollys og skygge fra trækroner. `Ord` har fem materialer (`stil=`): `maling` (slidt vejmaling), `spray`, `kridt`, `tryk` og `grav` (gravet ned i sand).
+- `scene.py`: `Mund` er løvblæserens mundstykke. Det peger af sig selv på det næste ord og rykker i takt.
+- `hjaelp.py`: `Samling` får blade eller popcorn til at flyve sammen til et ord eller en figur. `Ark` er papir med folder (bon, plakat, kalender), og `roeg` er røg i vind.
+- `overgang.py`: 20 forskellige skift, alle med ting fra scenen: røg, paraply, bladeksplosion, bil hen over linsen, ned i en rist, bunke, pose, tæpper af blade, plakat, bonpapir, popcorn, bølge, skygge, højdezoom og dyk.
+- `blade.py`: klipper fotos af mange blade i enkelte, frie blade med højdeskygge.
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Løse blade skal ud af billedet på 0,2 s.** Med blød vind (ca. 1.300 px/s²) hang de over ordet i et halvt sekund. Med ca. 3.700 px/s² opad og lidt til siden er ordet frit med det samme, og det ser mere ud som en rigtig løvblæser.
+- Ting i luften (avis, paraply, mærkat) skal holdes væk fra ordet, indtil det er sunget. Tegn dem sidst, så blade og mønter ikke ligger ovenpå.
+- Kommaer og ringen over Å rammer let næste linje. Regn med dem, når linjerne sættes.
+- Når ældre linjer bliver stående, skal de dæmpes, så den nyeste er tydeligst.
+- Slå ugedagen op, når der står en dato på noget. Den 23. december 2026 er en onsdag.
+
+**Regler for stilen:** alt set lige oppefra. Solen kommer altid fra øverst til venstre, så alle skygger falder mod nederst til højre. Hvid vejmaling til teksten, og orange, der hører til løvblæseren, til de vigtigste ord. Løvblæseren ligger altid i nederste tredjedel. Skrift: Barlow Condensed og Saira Extra Condensed.
+
+## AQ. Den røde tråd: coveret bliver levende, og vinen løber gennem hele filmen ("Ukendt Kunstner – Jesu Blod", stil ud fra coveret, 2026-12-23)
+
+Kode: `jesu-blod/kode/`. Ren 2D i skia og numpy: dele klippet ud af coveret plus ca. 30 ting tegnet i samme streg. Ingen 3D og ingen AI-billeder.
+
+**Idéen i én sætning:** hele filmen er tegnet i coverets mørkeblå og hvide streg, og den eneste farve er vinen, som løber fra scene til scene og fylder alt det, sangen nævner.
+
+**Hvorfor den virker:** man kender coveret igen på første billede (værelset, manden bagfra, planten, lampen), og så begynder det at leve. Én farve med én betydning gør, at man altid ved, hvor man skal kigge. Hver linje har sin egen lille vittighed, som er tegnet på tingene og ikke skrevet i undertitlen.
+
+| Linje | Sted | Hændelse på ordet |
+|---|---|---|
+| Hvis harddisken brænder sammen | coverets værelse, så ind i den bærbare | "FEJL 3:16: Harddisken er fuld." med knapperne "Glem det" og "Skål!"; skærmen revner, og flammerne slår op |
+| dyp dit hoved i vigvand | døbefont med skiltet "IKKE DRIKKEVAND" | hovedet ryger i vandet på HOVED, og dampen står op |
+| Hvis rødvin er Kristi blod | ned i koppen, set lige oppefra | vinen breder sig på RØDVIN, og vinduets fire ruder spejler sig i den på KRISTI, så der står et kors |
+| er Guds søn min ligemand | politiets højdemåler | to glorier og et lighedstegn; de skåler |
+| Den er svær at sluge / hård pille | vinduet, så pilleglasset "SANDHEDEN 500 mg. Må ikke tages med rødvin" | munden åbner sig; pillen lander, så bordet revner |
+| Hvis du ikke kan få det ned | røntgen af halsen | "Fremmedlegeme: SANDHEDEN, sidder fast", og pillen hopper ét hak pr. ord |
+| så tag en tår til, jaer | samme mand, flasken kommer ind | vinen skyller pillen ned, og hele manden bliver fyldt på JAER |
+| Men pludselig sagde de noget, som jeg ikke forstod | inde i vinen, ring af hoveder | taleboblerne siger HOC EST CORPUS MEUM og bliver til HOKUS POKUS ??? (det er der, ordet kommer fra) |
+| Så jeg åbnede en flaske til | proptrækkeren er en præst | armene går op, mens spiralen går ned; proppen flyver i kameraet |
+| med Jesu blod | en række flasker fra MANDAG til FREDAG, så helt tæt på etiketten | "ÅRGANG 33 · Appellation Nazaret Contrôlée"; bogstaverne fyldes med vin |
+| Åh Gud | kirken med lys i tomme flasker | vinen løber ned over ruden, og coverets lampe bliver en glorie |
+| vende min sjæl på vrangen | foran tæppet | han bliver krænget ud som en trøje, og indeni sidder vaskemærket: "100 % sjæl. Tåler ikke rødvin" |
+| De si'r, scenen den er din / synger sange | scenen, publikum er flasker | skiltet DIN tænder; der kommer nodelinjer af vin ud af mikrofonen, og noderne er glas |
+| Håber, de kaster roser for mine fødder / på min kiste | scenen, fødderne (én sko, én sok), kisten | roserne regner; pladen på kisten siger "HAN PRØVEDE BARE" |
+| For jeg prøver bare la' vær' | tavlen "DAGE UDEN RØDVIN" | tæller op til 003 og klapper tilbage til 000, da hånden tager glasset |
+| la' vær' med at drikke mere | coverets plante får hans vin | planten bliver rød og siger "HIK! EN TIL?"; VAND på potten bliver rettet til VIN |
+| Jeg prøver bare la' vær', jaer | salmetavlen i kirken | LIKE, FØLG og SKRIV sættes op som salmenumre |
+| Og min hjerne er forskruet | kælderhvælvinger | proptrækkeren går ned i hjernen, folderne bliver til en skrue, og hele billedet vrides |
+| for min verden er på hovedet | coverets værelse igen | rummet og ordet HOVEDET vender sig, og alt løst falder mod loftet; drejningen rundt er loopet |
+
+**22 overgange, hver kun én gang, alle lavet af noget fra scenen:** ind i skærmen, flammer, dyk i vandet, dråbe, revne ned gennem billedet, ind i munden, pilleglas der ruller forbi, røgpuf, proppen, ind i etiketten, papir der rives, glorie der bliver til hul, tæppe, flasker der rejser sig, nodelinjer, fald, rose, kistepladen, pisk, blade, salmekort og vridning.
+
+**Motoren (genbrug den, når coveret er en tegning):**
+- **Farvekode først, farver til sidst.** Alt tegnes med rent rødt (streg), grønt (vin) og sort (grund). `blaek()` gør det til coverets farver, flytter kanterne en anelse, så de ligner tryk, og lægger papirkorn på. Udklip fra coveret og nye tegninger smelter helt sammen, og negativ er gratis.
+- `dele.py`: coveret i 3000 px fra iTunes skæres i dele med omrids i hånden. Rummet males rent bagved, så manden kan gå, dreje hovedet og drikke.
+- `penst()` er et strøg, der spidser til i enderne. `flade()` er mørk flade med hvid kant. Med de to og `K()` (blød kurve med valgfrie skarpe hjørner) kan næsten alt tegnes på 5–10 linjer.
+- `ord_(…, 'vin', vin=0-1)` fylder bogstaverne med vin med en bølget overflade. `SIDER` er teksten: rækker, størrelser og hvilke ord der fyldes.
+- Skriften skifter selv mellem hvid og mørkeblå: `AUTO` måler lysstyrken bag tekstfeltet.
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Mål, hvor længe hvert ord står farvet, før siden skifter.** "NED" blev aldrig farvet, fordi næste linje begynder 0,14 s senere. Læg de to linjer på samme side.
+- En åben mund på et hoved uden ansigt ligner et næb, hvis den er en kile. Brug et hak i silhuetten mod lys bund, og en rund mund med tænder mod mørk bund.
+- Hjernen skal have korte, krumme folder i to halvdele. Én lang slynge lignede et overskæg.
+- Ringen over Å går op i linjen ovenover: læg 0,19 × højden til, når en versallinje med Å ikke er den øverste.
+- LIKE/FØLG/SKRIV skal ligge over y ≈ 1590, ellers dækker TikToks egen tekst det nederste.
+- Når to scener er samme mand, skal kamera, pille og ting have samme værdi på begge sider af klippet.
+
+**Regler for stilen:** mørkeblå (3, 20, 43), hvid (252, 251, 246) og vin (203, 18, 45), aldrig andre farver. Kun det, der er vin eller hjerte, er rødt. Skrift: Londrina Solid. Personen på coverets seng er nøgen og er aldrig med; sengen er tom.
+
+## AR. Karaokemånen: månen er den hoppende bold, og gamle farvefilm spiller teksten ("D1ma – Moonlight", ny idé, 2026-12-23)
+
+Kode: `moonlight/kode/`. Rigtige filmstykker fra 1937–1961, NASA's månekort på en kugle og karaoke-ord, der farves fra venstre. Ingen 3D-verden og ingen AI-billeder.
+
+**Idéen i én sætning:** en karaokevideo fra 90'erne, hvor månen er bolden, der hopper fra ord til ord, præcis når det bliver sunget.
+
+**Hvorfor den virker:** titlens ting (månen) er det, der læser teksten op. Bolden binder 35 meget forskellige filmklip sammen, og fordi klippene er rigtig film, ligner det ikke noget, der er lavet i kode. Klippene er valgt, så de spiller ordet, tit med en vittighed.
+
+| Linje | Film | Hændelse på ordet |
+|---|---|---|
+| Vi danser kun i moonlight | kvinde i hvidt slør, så dans i hvid kjole | månen kommer frem bag sløret, og de to O'er i m-oo-nlight bliver til måner |
+| Jeg ringer først, når du er derhjemm' | sort telefon, kvinde i telefonen | et tag lægger sig over "derhjemm'" |
+| den måde, du bærer dig selv | skelet i profil fra en film om holdning | |
+| flyvende fra natten til solen kalder | kvinde springer, by om natten, så solopgang fra rumstationen | "INDGÅENDE OPKALD: SOLEN KL. 06.00", svar eller udsæt; månen trykker |
+| ikk' noget rundt om håndleddet | armbåndsur | månen kredser om uret |
+| øjne har fat i min lomm' | øje helt tæt på | en jeanslomme kommer op, og månen falder i |
+| historier, vi har oplevet | biografsal, så seks felter | hvert ord får sit eget minde fra videoen indtil nu |
+| kør langsommer' | natkørsel | filmen går i slowmotion |
+| klokken for mange for mig | urskive | månen er selve urskiven |
+| tænd op en sang | plade, der sættes på | |
+| balance for mig / vælter | linedanser, så bowling | månen er bowlingkuglen |
+| ikk' den samm' for dig? | kvinde i spejl | spejlbilledet vender på hovedet |
+| bange for mig | kranie, så skrig | |
+| hvor du ender | par i bil, så vej | |
+| fortiden | filmstrimmel, der spoler tilbage i sepia | |
+| Kender ikk' vores liv | nøglehul | filmen ses gennem nøglehullet |
+| den her mand er på forsiden | presse, så avisen "Måneposten" | sangens cover er forsidebilledet |
+| afhængigt af årstiden | fire årstider i et hjul | hjulet drejer på ordet |
+| Natten, det' vores tid | by om natten under NASA's måne | LIKE, FØLG og SKRIV som karaoke-menu, "KARAOKE-SCORE" tæller op |
+
+**Motoren (genbrug den):**
+- `bold.py`: banen er regnet ud på forhånd gennem alle ordtider. Bolden lander på midten af ordet, trykker det ned og farver det, mens den ruller hen over det. Skift kuglen ud med en bold, en dråbe eller en mønt.
+- `hent.py`: Internet Archive kan hentes stykvis (`ffmpeg -ss … -i https://archive.org/download/ID/FIL -t …`), så en film på 1 GB koster 3 sekunder. Søg i Prelinger-samlingen. `10mbps`-udgaverne er 1440×1080 og kan fylde hele skærmen.
+- `grund.py`: `klip()` beskærer 4:3 til 9:16 med eget midtpunkt, `duo()` og `blaa()` giver alle klip samme måneskins-farver, så film fra 14 kilder passer sammen.
+- `overgang.py`: 34 overgange med noget fra klippet: hjerte, persienne, øjenlåg, ned i lommen, rift, pladen drejer, nøglehul, avisside, vinduesvisker, hjulnav.
+
+**Rettet under kontrollen:** brug absolutte sekunder i den hele film, ikke i et udklip (udklip med `-c copy` starter 1–3 billeder forkert). Film med ansigter skal beskæres efter ansigtet, ikke midten. Teksten skal have mørk kant og blød skygge, for bunden skifter hele tiden.
+
+## AS. Knoglefolket: coveret bliver levende, og titlens parenteser åbner sig om hvert ord ("D1ma – Moonlight", stil ud fra coveret, 2026-12-23)
+
+Kode: `moonlight-cover/kode/`. Hvid blyant på sort papir, som på sangens cover: en knoglemand med tunge øjenlåg, to halvmåner om titlen og gotisk skrift. Alt er tegnet i 2D med numpy og numba. Ingen 3D-verden, ingen fotos af mennesker og ingen AI-billeder.
+
+**Idéen i én sætning:** coverets knoglemand og hans kæreste spiller hver linje bogstaveligt i måneskin, og coverets to halvmåner er parenteser, der åbner sig om ordene, når de synges, og lukker til en måne, når der er stille.
+
+**Hvorfor den virker:** et skelet kan skilles ad. Derfor kan næsten alle linjer vises helt bogstaveligt: hovedet under armen, brystet der åbnes, hånden der bliver hos hende, når han går. Det er sjovt og lidt trist på samme tid, præcis som coveret. Seeren kan genkende coveret i hvert billede.
+
+| Linje | Scene | Hændelse på ordet |
+|---|---|---|
+| Vi danser kun i moonlight | de danser på en kirkegård foran månen | på "moonlight" lægger hun sig bagover i hans arm, og teksten står som på coveret |
+| Jeg ringer først | månen er drejeskiven, og røret er en knogle | fingeren drejer på "ringer", røret hopper |
+| når du er derhjemm' | et hus formet som et kranie, lys i øjnene | hendes silhuet i det ene øje |
+| jeg lover | to hænder foran månen | lillefingrene griber fat |
+| den måde, du bærer dig selv | catwalk | hun bærer sit eget hoved under armen |
+| Jeg' udenfor | et maleri på væggen | han kravler ud over rammen |
+| flyvende fra natten til solen kalder | ribbenene er vinger over København, så hvidt papir | solen er et kranie med knoglestråler, og solbrillerne kommer på |
+| Har ikk' noget rundt om håndleddet | en hånd rækker op mod månen | uret falder af, for der er ikke noget at holde på |
+| For jeg drømmer om / øjne har fat i min lomm' | månen er hængekøje, drømmebobler | øjne på stilke kigger op af lommen og holder fast i kanten |
+| Det' historier, de godt ved | skeletterne i skabet | lågerne går op, og alle kigger |
+| "Khouya, kør langsommer'" | bil af ribben | farten falder, og en snegl med et ur på ryggen overhaler |
+| klokken for mange for mig | et ur | der kommer flere og flere arme på uret |
+| hva' du har tænkt dig | hendes kranie har låg | låget løftes, og et spørgsmålstegn hopper op på en fjeder |
+| Tænd op en sang | brystkassen er en xylofon | ribbenene lyser, når der slås på dem |
+| tanker kræver balance | han står på månen med hovedet på en finger | |
+| Men jeg åbner og vælter | brystet åbner sig som to låger | hjertet lyser, og så falder han i en dynge |
+| Er jeg ikk' den samm' | samlet forkert | hofterne er hovedet, og hænderne er fødderne |
+| bange for mig | Skriget | håret rejser sig, og streger på himlen bølger |
+| Alting er ændret | coverets hjerte i to hænder | det revner, og hele billedet knækker langs revnen |
+| Smutter jeg nu … du' med mig | han går | armen bliver i hendes hånd og trækker hende med |
+| spil' dum | dummehat foran en tavle med 1+1=3 | hatten lander på "dum" |
+| hvor du ender | dobbelt ligkiste set oppefra | hun falder ned på den tomme pude |
+| ikk', hva' du får at vide | hun tager ansigtet af | bag det er fuldmånen, og den smiler |
+| Hun har haft sin' minder, fortiden | ned gennem jorden | forstenede kærester, en ammonit, T-rex, og nederst en måne |
+| Kender ikk' vores liv | vi kigger ind ad vinduet | de ser os og trækker gardinet for: PRIVAT |
+| den her mand er på forsiden | "Måneposten" med det rigtige cover | på "mmh" sænker han bladet, og han er manden på forsiden |
+| Prøver ikk' overdriv' | "så stor var fisken" | armene får flere og flere led: 27 cm, 197 cm, 9 meter |
+| man er væk, afhængigt af årstiden | en bænk under et træ, der er en hånd | et viskelæder visker ham ud, og han kommer og går med årstiderne |
+| Natten, det' vores tid | tilbage på kirkegården | LIKE, FØLG og SKRIV er tre gravsten, der skyder op på slagene |
+
+**Motoren (genbrug den):**
+- `blyant.py`: hver form er en højdeprofil (knogle, kæde, kugle, flade med rund kant), som får lys fra en lampe og derefter blyantsstreger på langs af formen. Lampen flyttes pr. scene (`Lys(x,y,z)`), så månen altid er den, der lyser. Al dis ligger i et lille lag for sig (1/6 størrelse) og koster næsten intet.
+- `figur.py`: `Fig(x,y,s,…)` tager hænder og fødder som punkter og finder selv albue og knæ. Alle led kan slippes, så et hoved, en arm eller en hånd kan tages af.
+- `tekst.py`: alle sider står samlet nederst i filen. Halvmånernes afstand regnes ud fra de ord, der er fremme, og fjedrer på plads. Er en side for bred, bliver den selv mindre.
+- `overgang.py`: 31 overgange i samme streg: måne til drejeskive, telefonsnor, øjenlåg, rift, hendes hoved triller forbi, dagen skraveres ind, rullegardin, drømmeboble, billygter, hjul til ur, urviser, låg, tangenter, brikker, kridtkrads, skrig, revnen i hjertet, set oppefra, kistelåg, ammonit-spiral, bladre, blænde, viskelæder, sne.
+
+**Rettet under kontrollen:**
+- Sidste ord på en linje blev vist i under 0,1 s, fordi parenteserne lukkede med det samme. Nu slås korte linjer sammen, og ved korte pauser glider den gamle linje op og toner ud, mens den nye skrives. Tjek med `tekst.synlig()`: det korteste ord er 0,27 s (målet er 0,3 s).
+- Scenen gøres mørkere lige bag ordene (`_daemp`), ellers forsvinder grå tekst i ribben og hår.
+- Blyantsstreger, der er for lange og hårde, ligner træ. Korte, bløde streger og en lys kant ligner coveret.
+- Hold teksten over y ≈ 1590, og flyt hellere scenen op end at lade teksten dække det, vittigheden handler om (sneglen, bladet).
+
+## AT. Bordet sejler: værtshusbordet er skibet, og ordene er skåret i det ("Ukendt Kunstner – Mand over bord", ny idé, 2026-12-23)
+
+Kode: `mand-over-bord/kode/`, og fotostudiet med 46 ting set lige oppefra i `mand-over-bord/st/` (også som `template/ting/oppefra.py`). Billedet er 2D i numpy og skia: ægte træ, ægte hav regnet ud som bølger, og ting, der er fotograferet én gang i seks slags lys.
+
+**Idéen i én sætning:** et værtshusbord er et skib på havet om natten, set lige oppefra. Lampen svinger, bordet gynger i takt, og alt det, de rapper om, glider hen over pladen, indtil han selv ryger ud over bordkanten.
+
+**Hvorfor den virker:** *bord* er både skibssiden og et bord, og *det sejler* er både havet, kaos og at være fuld. Hele sangen handler om noget, der bliver stukket: et bord kan vise det hele uden at blive forladt. Ordene ligger der på forhånd (skåret i træet, som på et rigtigt værtshusbord) og bliver fyldt med øl, vin, gin, juice eller sne, præcis når de bliver sunget.
+
+| Linje | Sted | Hændelse på ordet |
+|---|---|---|
+| Jeg prøver' stik' i de hoes | bordet på havet, tre hjerter skåret i pladen | tre dartpile med dannebrog rammer et hjerte hver |
+| De prøver at ligge i ske med de hoes | bordet | skeerne lægger sig helt tæt, én efter én, og den ternede serviet bliver trukket over dem som en dyne |
+| De prøver stjæle min stil | kopimaskinens lys kører hen over pladen | pressefotoet bliver kopieret, dårligere og dårligere, med stemplet KOPI |
+| Ligesom stik mig din flous | en åben hånd | 1000-, 500- og 200-kr.-sedler regner ned i hånden |
+| stik mig din bil | bordet | Mercedes-nøglen glider ind, og låsen blinker |
+| og dit hus | bordet | det grønne hus fra Matador lander |
+| Mand over bord ×3 | bordet krænger på havet | alt skrider mod kanten; han og sedlerne ryger ud; redningskransen lander om ham |
+| Jeg prøver' stik' i de hoes (2. gang) | mørkt bord | Tuborg-tændstikken bliver strøget på *stik'*, og flammen lyser ordene op |
+| De prøver' ligge i ske (2. gang) | tændstikæsken | tændstikkerne ligger i ske, og æsken lukker som en dyne |
+| De prøver stjæle min stil (2. gang) | en skolestil med håndskrift | hånden stjæler papiret, og det bliver revet over |
+| stik mig din juu | Tuborg-askebægeret | røgen samler sig til JUU |
+| stik mig din vin og din booze | bordet | rødvinen vælter og løber op i bogstaverne; Jack Daniel's lander |
+| Bartender, stik mig et krus | bardisken i kobber | klokken ringer med ringe i lyset, og kruset glider ind |
+| stik mig en sjus | bardisken | Coca-Cola, is og citron |
+| stik mig lidt gin og lidt juice | bardisken | Tanqueray, og så Capri-Sun |
+| Jeg ved, de piller slet ikke kan bruges | bordet | pilleglasset "VIRKER IKKE" vælter, og låget triller |
+| Giv mig lidt sne, jeg kan snus' | det sner ned på bordet | SNE rejser sig i sne; en snemand, en bane og en rullet seddel |
+| Jeg stikker fingeren i posen | bordet | en hånd stikker fingeren i lynlåsposen |
+| Jeg tænker, "sikke et sus" | bordet på havet | vinden blæser alt af bordet og tager bogstaverne med |
+| Som myggen, jeg klar til at stikke i de hoes | en hånd på bordet | myggen lander og stikker på *stikke* |
+| Stik, stik, stik i de hoes | helt tæt på huden | tre myggestik hæver sig til STIK, STIK, STIK |
+| Jeg beder doktoren stil' diagnose | journalen | kuglepennen skriver ordene |
+| Han siger, "du har nok en mindre psykose" | udtalelsen | *mindre* står bittelille, og PSYKOSE bliver stemplet kæmpestort hen over hele arket |
+| Jeg siger, mit sind er en stikkende rus | havet, dybt og mørkt | en brandmand gløder, og alle trådene skyder ud på *stikkende* |
+| så han siger, han forstår, men er ikke i min' sko | havet | to Nike-sko sejler forbi som både |
+| Befinder mig midt i en rus | bordet midt i en malstrøm | det snurrer hurtigere på *rus* |
+| Til den dag jeg ligger i grus | kalenderen | bladene ryger af hurtigere og hurtigere; så ligger bordet som vraggods på en strand, og GRUS er lagt i lyse sten |
+| Jeg prøver' drukne mine sorger | nede i øllet | en finger trykker SORGER under, og de popper op igen på ordet |
+| Så de råber "Mand over bord" | koøjet, så havet | tre ølbrikker lander på *mand*, *over* og *bord*: LIKE, FØLG, SKRIV |
+| Men jeg' ikke en matros | havet | matroshuen ryger af på *ikke* og får et kryds på *matros*; bølgen skyller bordet frem igen (loopet) |
+
+**Motoren (genbrug den til alt, der ligger på et bord):**
+- **Fotostudiet** (`st/studio.py`): hver ting bygges eller hentes i Blender og fotograferes én gang lige oppefra i seks lys (over, øst, nord, vest, syd og himmel) med alfa og højde. Bagefter er tingen 2D, men får rigtigt lys, glans og skygge fra lampen, uanset hvor den ligger, og hvordan den drejer. 5-240 sekunder pr. ting, og 0,02 sekunder pr. billede bagefter.
+- **`Skrift`** skærer ord ned i en flade med højde, skrå kanter og ujævn bund, og fylder dem fra venstre med en væske (`FYLD`: emalje, guld, øl, vin, gin, juice, sne …). `Hoejt` gør det modsatte (sne, myggestik, sten).
+- **`hav()`** er rigtige bølger (FFT), der går op i filmens længde, med måneglimt, lampens varme glimt og skum. `Skum` skriver ord på vandet, `ringe` laver plask, og `vid()` lægger bordet på havet og krænger det.
+- **`Lampe`** svinger én tur på to slag. Lyset, skyggerne og glansen følger med, så alt er i takt uden klip.
+- **`Blaek`** skriver håndskrift på papir ord for ord. **`Pyt`** lader væske brede sig. **`Roegskrift`** samler røg til bogstaver.
+
+**Overgange, alle fra scenen selv:** bølge, svirp, serviet, blitz fra kopimaskinen, ind i Mercedes-stjernen, zoom ud, tændstikkens lys, tændstikæsken, papir der rives, røg, vin, bardisken, lampen, snefog, ind i snemanden, vindstød, ind i myggestikket, et ark der lægges ned, et ark der blades om, bordet vendes, skumsprøjt, malstrøm, øl og koøje.
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Skum skal være tæt, når det er bogstaver.** Skum med huller i kan ikke læses. Gør bogstaverne næsten massive med boblet kant, og gør vandet lige omkring dem 55 % mørkere.
+- **Hold teksten fri, når noget dækker fladen** (sne, røg, øl): `snelag(…, fri=[(y0, y1)])`.
+- **Mål ordets bredde, før det skrives på papir.** DIAGNOSE var 1139 bredt på et ark på 940, så de sidste bogstaver faldt af.
+- **Øl i et glas skal røre glasset** (væskens radius lidt større end glassets inderside). Ellers bliver der totalrefleksion, og øllet kan ikke ses.
+- **Færdige 3D-modeller står op.** Set lige oppefra skal ur, lighter og flasker lægges ned (drej -90°), ellers ser man kun kanten. Tag altid en lille prøve først (`SP=2 LILLE=.4`, ca. 20 sekunder).
+- **Det, der dækker klippet, skal dække hele billedet.** `klip.py` tegner fire billeder hen over hvert klip, og `klip.py liste` siger til, når samme overgang kommer to gange i træk.
+- **Slutkortet skal ligge til venstre for x 950 og over y 1600**, ellers ligger det under TikToks knapper.
+- Hånden skal stikke lige ind i tingen. En hånd, der peger ved siden af, ser forkert ud med det samme.
+- **Gå de færdige bidder igennem billede for billede hen over hvert klip** (`kode/kig.py ud.jpg 12 190 17.37-17.73:1 …`), ikke kun stills midt i scenerne. Det fandt fire fejl, som ingen stills viste: ordet *stil* nåede aldrig at blive set (hånden lå over det, og papiret var revet, før det var skrevet), papiret hoppede op ud af billedet i starten af rive-overgangen, stemplet dækkede *mindre*, før det var sunget, og to tekster lå oven i hinanden i skummet.
+- **Hvert sunget ord skal stå frit i mindst 0,3 sekunder.** Er der kort tid til næste linje, så lad ordet stå på forhånd (skåret, prikket som i et skrivehæfte, som omrids) og fyld det på ordet.
+- **Leder du efter sorte hjørner, så lad maskinen gøre det:** `kode/sort.py` tæller rent sorte pixels i hvert billede. Den fandt tre skrå piskeslag, hvor to-tre billeder havde et sort hjørne. Flytter en overgang billedet skråt, så spejl kanten (`BORDER_REFLECT`), og del kun billedet langs den ene akse.
+- **Drejning om et fast punkt:** `Kam(x, y, z, r)` flytter punktet ind midt i billedet. Skal det blive, hvor det er, så læg afstanden til midten til igen, ellers hopper billedet i det første billede.
+- **Skyggen fra det, der dækker klippet, må ikke blive helt sort** (`.30 + .70 * skygge`), og når bordet vender, skal man se havet bagved, ikke sort.
+- Papir og træ i samme farve flyder sammen: tændstikkerne kunne først ses, da bunden af æsken blev gjort mørkere.
+
+**Regler for stilen:** ét varmt lys (lampen) og ellers kold nat. Alt ses lige oppefra, og kameraet kigger aldrig op. Rapperen er et papirklip med hvid saksekant og ligger aldrig i samme billede som alkohol, piller eller sne. Skrift: Alfa Slab One. Coveret er med som et revet hjørne under askebægeret.
+
+## AU. Piñataen: alt, sangen nævner, hænger i en snor og bliver slået i stykker på slaget ("Gilli, Kesi, Sivas – Rica", ny idé, 2026-12-24)
+
+Kode: `rica/kode/`, gårdspladsen i `rica/gaard/`. Piñataer, flag og konfetti kan bruges i andre videoer med pakken `template/ting/pinata/` (eksempel: `template/ting/eksempel/pinata_proeve.py`).
+
+**Idéen i én sætning:** alt, sangen nævner, er en piñata, der hænger i en snor og bliver slået i stykker i takt med beatet, og ordene er skåret i farvede papirflag hen over gården.
+
+**Hvorfor den virker:** sangen er halvt spansk (papi, mami, rica, bonita, me gusta) og handler om en, der er helt skør med ham. En piñata er både festen og slagene. Så snart man har set den første gå i stykker, venter man på den næste, og slaget ligger altid på trommen. Filmen begynder *inde* i piñataen (mørkt, avispapir, sprækker af sol), og den slutter med at køre ind i hullet i et hjerte. Det er loopet.
+
+| Linje | Hvad hænger der | Hændelse på ordet |
+|---|---|---|
+| Hun er skør, skør, skør | vi sidder inde i piñataen | ordene slår huller i papmacheen, og solen vælter ind; på det sidste sprænger den |
+| helt ligesom Griselda Blanco | enke-edderkoppen med krone | konfetti og slik fra sprængningen, sort flag til GRISELDA |
+| Giver mig adressen | Google Maps-nålen | den falder ned på *adressen* |
+| jeg skal komme og banke på | en blå dør | pinden banker to gange på *banke på*, og døren går i stykker |
+| Papi, papi, hun ringer til min Tango | en telefon med det ægte Tango-logo | den ryster og ringer |
+| Bombarderer min WhatsApp | WhatsApp-boblen | "hvor er du", "SVAR!!" og "HALLO??" klasker på den, og tælleren går mod 999 |
+| der skal fart på | en Mercedes på en wire | gården bliver til striber på *fart*, og flagene står vandret |
+| Bogotá, Mexico, Fiji, Parikia | kameraet kigger op i himlen | fire flag med de rigtige landes flag klikker ind, og SAS-flyet krydser imellem |
+| ¿como te llamas? | en papegøje | næbbet siger det |
+| si, Kiko Harerra | HOLA mi nombre es-skilte | navnene bliver skrevet med tusch |
+| hun vil være min Shakira | et skørt med guldmønter | hofterne slår på trommen |
+| Hadida, Gerica? | et spørgsmålstegn | det bliver slået, og ti forkerte navneskilte vælter ud |
+| Åh mami, hvor skal du hen lige nu? | en kuffert med SAS-mærkat CPH → ??? | ordene er flagenes farvede solskygge på brostenene |
+| Vi kan bare blive herhjemme | kufferten, så et hus | kufferten bliver slået væk på *blive*, og huset lander på *herhjemme* |
+| Mami rica, aj-ja-ja-ja | bogstaverne R I C A under Gillis papirklip | ét bogstav pr. "ja", og ud kommer danske sedler |
+| Bo-bonita, aj-ja-ja-ja | BO, NI, TA og et hjerte ved Kesis papirklip | samme, oppefra og ned |
+| Mami nita, aj-ja-ja-ja | N, I, T og A i hvert sit hjørne om Sivas' papirklip | samme, rundt i hjørnerne |
+| (me gusta) | Facebook-tommelen | tre slag, og den sprænger |
+| Jeg ka' se, hun kigger hen | to øjne | de ruller hen mod flagene på *hen* |
+| fordi at mand er varm | en chili med solbriller i papirflammer | på *varm* går der ild i flagene, og de brænder over i næste scene |
+| hvor du har din salsa fra | et salsaglas fra Santa Maria, der danser | Netto-skiltet "SALSA, GANG 4 →" skyder op på *fra* |
+| Rykker tættere … danse med mig | en lama og et æsel | de rykker et hop tættere på hvert ord og danser |
+| smage lidt af Zanzibar | en ø med en palme | der bliver taget en bid af øen på *smage*, *lidt* og *af* |
+| Helt lam ind på Balthazar | et lam, der er helt væk (*lam* er både dyret og følelsen) | BALTHAZAR tænder i pærer |
+| Hælder ned, til vi ikke flere sanser har | en Moët-flaske hælder konfetti over fem sanser | øje, øre, næse, mund og hånd går ud én ad gangen |
+| mig og dig, vi burde tage herfra | lamaen og æslet under et UDGANG-skilt | snorene bliver klippet på *herfra*, og de stikker af |
+| Mami, tag min hånd, for du burde tage med mig | en hånd, så LIKE, FØLG og SKRIV | hjertet bliver slået, og vi kører ind i hullet: der er mørkt, og filmen begynder forfra |
+
+**Motoren (genbrug den):**
+- **`frynse.py`: enhver form bliver en piñata.** Giv den en tegning, et logo, et ikon eller et ord. Den laver en puklet krop med dybde og klistrer op til 8.000 crepestrimler på i rækker, med farven fra tegningen. Den kan dreje om sig selv (`th`), svinge (`rul`), blive ramt (`slag=[(tid siden slaget, x, y, styrke)]`, strimlerne flagrer) og gå i stykker (`brud`). 0,05-0,15 s pr. billede.
+- **`flag.py`: `Raekke([(ord, tid), …], y, farver).tegn(I, t, lys)`** er en snor med papirflag. Ordet er præget i papiret på forhånd, og bogstaverne falder ud, præcis når de bliver sunget. Skriften skal være en stencil (her Big Shoulders Stencil), så midten i O og A bliver siddende. `braend` lader dem brænde nedefra.
+- **`dele.portraet(navn)`** laver et foto om til et papirklip i tre toner med navnet under. Det er et udklip på en plakat, ikke en ændret person.
+- **`fest.py`:** `Haeng` (piñata i snor, der svinger og går i stykker på et bestemt slag), `pind`, `slagglimt`, `knald` (konfetti, ægte slik og sedler).
+- **`verden.py`: gårdspladsen er ét panorama** i tre lys (dag, gylden, aften), renderet én gang i Blender (10-15 min pr. styk) og slået op pr. billede. Kameraet kan dreje og kigge op og ned for 0,1 s, og lyset kan glide fra dag til aften. Piñataer og flag får farve og lys fra samme sol.
+- **`paa_jorden`** lægger flagene som farvet solskygge på brostenene, rettet lidt ud, så rækkerne langt væk kan læses.
+
+**Overgange (10 slags, aldrig samme to gange i træk):** piñataen sprænger, svirp, papirflag hen over linsen, ind i tingen, pinden slår billedet væk, ud fra himlen, blitz i solen, papir der rives, konfettistorm, ild i papiret.
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Bogstav-piñataer skal have én farve hver.** Med striber på tværs kan man ikke se, hvad der er bogstav, og hvad der er frynser.
+- **Snore tegnes før flag og skilte.** En snor hen over et ansigt eller et ord ses med det samme.
+- **Lad ikke det udskårne stykke af et ansigt falde ned foran ansigtet.** Det ser dobbelt ud. Kun baggrunden og navnet falder; de lyse toner bliver skåret frem oppefra.
+- **Et mørkt pressefoto (hætte, skygge) skal lysnes** (gamma 0,6) og have faste grænser, ellers bliver ansigtet én klat.
+- **Flag, der svinger skråt, skal have ekstra plads i billedet**, ellers bliver hjørnerne skåret af.
+- **Papir om natten skal være næsten tæt** (alfa 0,99), ellers skinner lyspærerne igennem teksten.
+- **Lysskilte med pærer: én række pærer langs stregen** (`paereskilt`). To rækker eller fyldte bogstaver flyder sammen, især H og A.
+- **Emoji-ikoner har ofte en skåret kant.** Øjnene blev tegnet selv som to ellipser.
+- **Tegnet → findes ikke i alle skrifter.** Tegn pilen som en streg.
+- **Et panorama har et hul lige under kameraet.** Kig ikke længere ned end panoramaet dækker (her −65°).
+- **Se ord med Å i fuld størrelse.** Store bogstaver fyldte hele flaget, så bollen blev skåret af, og "ÅH" og "PÅ" lignede AH og PA. `_bolle` i `flag.py` gør kun de bogstaver lavere, så bollen kan være der.
+- **Ligger en scene i to render-bidder, skal begge laves om**, ellers hopper teksten midt i scenen.
+- **Teksten nederst skal slutte ved y ca. 1640**, ellers ligger den under TikToks egen tekst.
+- **Mål, hvor længe hvert ord står frit** (`rica/kode/ordtjek.py`: tid fra ordet til næste overgang). 18 af 100 ord havde under 0,3 s. De fleste blev løst ved at flytte klippet 0,05-0,1 s og lægge det meste af overgangen efter klippet (`m=.4`).
+
+**Regler for stilen:** stærke, klare papirfarver mod en malet gård; dag i vers 1, solnedgang i omkvædet, aften i vers 2. Rapperne er altid papirklip på deres eget flag. De er aldrig selv en piñata, og pinden rammer aldrig portrættet. Alkohol er ikke i samme billede som dem. Skrift: stencil på flagene, tusch på navneskiltene. Coveret (et strandfoto) er ikke brugt.
+
+## AM. Træsnit-motor (klar, endnu ikke brugt i en video)
+
+Kode: `template/traesnit/` (`ts.py` = farver, streg og tryk på washi-papir; `fig/` = figurer og tøj fra Blender lavet om til streg). `press()` trykker flade farver (C) og sort stregblok (K) med årer, ujævn farve og forskudte plader. Brug den, når lodtrækningen giver `haandvaerk`, og sangen kan bære et gammelt japansk eller nordisk træsnit.

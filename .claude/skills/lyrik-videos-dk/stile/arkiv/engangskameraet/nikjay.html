@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- TOPGUNN ft. BENJAMIN HAV · NIK & JAY som ENGANGSKAMERAET: tynd indpakning om nikjay-scene.js (samme scene som Remotion-kompositionen "NikJay" i remotion/).
+     55,57 s loop (22 takter, 95 BPM): Sankt Hans skudt på et engangskamera, billederne lander i en bunke på et strandhåndklæde. Ordtider i nj-tekst.js,
+     fotomotiver i nj-fotos.js. Plan: PLAN.md. Kontrakt: #c, renderAt(t), TOTAL, window.ready, ?scale=  (render med render.mjs) -->
+<style>html,body{margin:0;background:#000}canvas{width:540px;height:960px;display:block}</style></head>
+<body><canvas id="c"></canvas><script src="fin.js"></script><script src="nj-tekst.js"></script><script src="nj-fotos.js"></script><script src="nikjay-scene.js"></script><script>
+const SC=+(new URLSearchParams(location.search).get('scale')||1);
+const scene=NikJayScene(document.getElementById('c'),{scale:SC});
+window.renderAt=scene.renderAt;window.TOTAL=scene.TOTAL;scene.ready.then(()=>{window.ready=true}).catch(e=>{window.loadError=String(e)});
+</script></body></html>

@@ -1,0 +1,293 @@
+#!/usr/bin/env python3
+"""Trækker, hvordan næste edit skal SE UD, og finder gemte stile frem (brugerens regler 2026-12-23 og 2026-12-24).
+
+  python3 stile/vaelg_stil.py "Kunstner - Titel"   træk til en ny video. Ligger der en færdig idé til sangen (ideer.json), så kommer den med
+  python3 stile/vaelg_stil.py --ideer              alle idéer til rigtige titler. De 12 med nummer har brugeren set som billeder (12-nye-ideer.jpg)
+  python3 stile/vaelg_stil.py --brug "Piñataen"    brugeren har nævnt en stil: opskrift, kode, preview og regler for den. Også "3d", "xerox", "tatovering" ...
+  python3 stile/vaelg_stil.py --liste              alle gemte stile, sorteret efter udseende (3D-stilene for sig)
+  python3 stile/vaelg_stil.py --ide "persienne vindue lys"   ligner idéen noget, der er lavet før? Skriv ting, sted og greb
+  python3 stile/vaelg_stil.py --gem "Sang" "Stilnavn" medie-id udseende cover-rolle form   skriv den færdige video i historikken
+  python3 stile/vaelg_stil.py --test 20000         mål chancerne
+
+FØRST: python3 stile/link.py LINK (kig altid på linket).
+STILEN ER RIGTIGE BILLEDER OG RIGTIGT LYS (brugeren 2026-12-24 kl. 09.48 om de flade idéer: "det er ikke den rigtige stil … nogle gange er det lidt 3D-agtigt … men ikke hele videoen, kun én ting").
+Rapperens foto eller klip er med i 9 af de 16 referencer, og lys, skygger og korn er med i alle. Flade tegninger uden lys bliver kun trukket sjældent.
+HELE 3D-film bliver ALDRIG trukket, kun brugt på ordre (--brug "3d" eller stilens navn). Én ting lavet i Blender i en ellers fotografisk video er i orden.
+IDÉEN kommer altid fra sangen selv. Lodtrækningen bestemmer, hvordan den ser ud, og hvordan den er bygget. Samme udseende kommer aldrig igen i de næste to videoer.
+FORM (brugeren 2026-12-24 kl. 09: "for hver ny edit laver du en ny stil og ny idé ligesom de her videoer"): de 16 referencer er bygget på ti forskellige måder. 9 af vores
+14 sidste var bygget ens (ét sted, hvor hvert ord bliver til en ting), og så føles de ens, også når farver og materiale er nye. Samme form kommer aldrig igen i de næste fem videoer.
+COVERET (brugeren 2026-12-23): slet ikke / kun farverne / som en ting / hele stilen. "Hele stilen" kun ca. hver 11. gang og aldrig, hvis en af de sidste 5 var det.
+"""
+import json,os,re,secrets,signal,sys,datetime,unicodedata
+signal.signal(signal.SIGPIPE,signal.SIG_DFL)
+D=os.path.dirname(os.path.realpath(__file__));H=os.path.join(D,'historik.json');SK=os.path.dirname(D);ROD=os.path.abspath(os.path.join(SK,'..','..','..'))
+R=secrets.SystemRandom()
+GENBRUG=.08      # chance for en stil, der er brugt før (aldrig en 3D-stil)
+PAUSE_UD=2       # samme udseende må ikke komme igen i de næste 2 videoer
+PAUSE_STIL=8     # en gammel stil skal have ligget stille i mindst 8 videoer
+PAUSE_COVER=5    # "hele stilen fra coveret" kun nogle få gange
+PAUSE_FORM=5     # samme opbygning må ikke komme igen i de næste 5 videoer
+PAUSE_STED=10    # "sted-med-ting" har vi brugt for meget: højst hver 11. video
+# HVORDAN DET SER UD: (vægt, beskrivelse, referencer). Vægtene er rettet 2026-12-24 kl. 09.48: rigtige billeder og rigtigt lys først, flade tegninger næsten aldrig
+UD={
+ 'rapper-foto':(34,'RAPPERENS RIGTIGE FOTO eller klip bærer videoen: stort udklip i midten, print, skærm, plakat, projektor, spejlbillede, halvtone. Han er altid et BILLEDE i scenen, og scenen har lys, skygger og korn. Billederne: python3 stile/rapper.py "Navn" mappe --link LINK','Carmon 47, Gadepenge, Top Boy, Knokler hårdt, Muren, Holy Moly'),
+ 'foto-ting':(28,'RIGTIGE TING I RIGTIGT LYS: ægte materialer (asfalt, beton, sand, vand, metal, stof) og 1-3 rigtige ting under én lampe, med lange skygger, dybdesløring og korn. Rapperen er gerne med som print eller på en skærm. Højst ÉN ting er lavet i Blender. Motoren: template/lys/','Jalousi, To telefoner, Blændet af Penge, Højhuset'),
+ 'lys':(9,'ÉT LYS I MØRKET bærer det hele: flamme, lygte, projektor, skærm, neon. Kun det, lyset rammer, kan ses. Flammen eller lampen må være Blender-tingen','Frk. Escobar, Gadepenge'),
+ 'film':(9,'RIGTIGE FILMKLIP i videoens egne farver: Internet Archive (Prelinger), brugerens klip eller musikvideoen. Klippet efter ordets betydning, med korn, undertekster, masker og delt skærm','Holy Moly, Muren'),
+ 'tryk-papir':(8,'RIGTIGT PAPIR I RIGTIGT LYS: fotokopi, revet papir, plakat, avis, stof. Fotos er trykt på det, kanterne kaster skygge, og lyset falder skævt hen over','Top Boy, 60\'s, Alright'),
+ 'skaerm':(6,'EN SKÆRM ELLER ET DOKUMENT fra hverdagen: app, hjemmeside, spil, tekst-tv, formular. Ligner et rigtigt skærmbillede, gerne filmet af med genskin og støv på glasset','YouTube 2012'),
+ 'streg':(4,'TEGNET STREG oven på rigtige fotos eller rigtig film (rotoskop, duotone, navy-by). Aldrig kun streg på en tom flade','For Livet, Hele Dagen, Feelings'),
+ 'flad-grafik':(2,'SILHUETTER OG PLAKAT, men aldrig helt fladt: papirkorn, en lyskegle, lange skygger, slitage og en gammel films flimren. Brugeren sagde nej til den flade udgave 2026-12-24 kl. 09.48','Branco, 2 Steppers'),
+}
+FLADE=('flad-grafik','streg','tryk-papir')   # idéer i ideer.json med de udseender blev tegnet fladt på arket, og den udgave sagde brugeren nej til
+# er rapperen med som rigtigt foto? 9 af de 16 referencer. Altid som et billede i scenen, aldrig sat realistisk ind i et sted eller en handling
+RAPPER={'ja, som hovedbilledet (stort udklip, print eller skærm, der er med det meste af tiden)':30,'ja, som en ting i scenen (print, plakat, mobil, klistermærke, id-kort, spejlbillede)':28,'nej, kun rigtige ting og lys':42}
+BLENDER=.18      # chance for "én ting må være lavet i Blender" (som tændstikken i Frk. Escobar)
+ARBEJDSGREN='claude/wizardly-keller-wr68uf'   # her ligger alle videoernes mapper. Standardgrenen har kun regler, hukommelse og skills
+TRE_D='3d'       # hele videoen i 3D: kun når brugeren siger det
+# hvad coveret må bestemme: (vægt, beskrivelse)
+COVER={
+ 'slet ikke':(36,'coveret bruges ikke, videoen får sin helt egen verden'),
+ 'farverne':(28,'tag 2-3 farver fra coveret (link.py skriver dem). Idé, ting og sted er noget helt andet'),
+ 'som en ting':(20,'et billede af coveret er med ét eller to steder: plade, plakat, mobil, klistermærke, avis, dias, eller kun som første og sidste billede. Resten er sin egen verden'),
+ 'hele stilen':(16,'coveret er blevet levende: samme teknik, farver, motiv og skrift, men en ny historie. Kun når linket er et cover (er det en musikvideo, så brug "farverne")'),
+}
+# id: (udseende, beskrivelse). Puljen af materialer. Er den ved at være tom for et udseende, så skriv nye ind
+MEDIER={
+ 'moerkekammer':('rapper-foto','mørkekammeret i rødt lys: fotoet kommer langsomt frem i væsken, og negativ bliver til positiv på ordet'),
+ 'tv-mur':('rapper-foto','en mur af gamle fjernsyn: hver skærm sit klip, og på nøgleordet er de ét stort billede'),
+ 'busskur':('rapper-foto','reklamen i et busskur om natten: plakaten skifter bag glasset, og folk går forbi som skygger'),
+ 'vaeg-projektor':('rapper-foto','projektoren rammer en rigtig mur, og billedet bøjer over sten, dør og gardin'),
+ 'tag-plakat':('rapper-foto','kæmpe plakat på en gavl i lav sol, skyggerne kører hen over, og plakaten skifter i strimler'),
+ 'polaroid':('rapper-foto','polaroids, der kommer frem, tages af bunken og får en tusch-tekst'),
+ 'halvtone-kaempe':('rapper-foto','ansigtet i kæmpe rasterprikker, der bliver store og små på slaget'),
+ 'dias-karrusel':('rapper-foto','diasprojektor i et mørkt rum: klik, nyt billede, og ordet er skrevet på diasrammen'),
+ 'pladecover-vaeg':('rapper-foto','en væg af pladecovers i en pladebutik, og fingeren bladrer til den rigtige'),
+ 'doerspion':('rapper-foto','næsten alt er sort, og rapperen ses gennem en dørspion, et nøglehul eller en kikkert'),
+ 'kontaktark':('rapper-foto','fotografens kontaktark: små sort-hvide billeder i rækker, og en rød fedtstift vælger, streger ud og skriver'),
+ 'fotoautomat':('rapper-foto','strimler fra en fotoautomat: fire billeder ad gangen, og posen skifter på slaget'),
+ 'plakatlag':('rapper-foto','lag på lag af plakater med rapperen, der bliver revet af og viser den forrige'),
+ 'foto-tusch':('rapper-foto','sort-hvidt foto med hvid og farvet tusch tegnet ovenpå: streger, kroner, pile og ord, der koger'),
+ 'pas-foto':('rapper-foto','kort, pas, medlemskort og nøglekort med rapperens foto, stemplet og hullet'),
+ 'foto-strimler':('rapper-foto','fotoet er skåret i strimler, der forskydes og bliver til et nyt foto på slaget'),
+ 'jumbotron':('rapper-foto','storskærmen på et stadion eller en station: fotoet er bygget af lysende prikker'),
+ 'schweizerplakat':('flad-grafik','schweizisk plakat: kæmpe ord, cirkler og diagonaler i to farver, der skubber til hinanden'),
+ 'en-farve':('flad-grafik','hele skærmen har mærkets eller tingens egen farve, og der er kun ét kæmpe logo eller ét ord ad gangen'),
+ 'nattog':('flad-grafik','flade silhuetter i vinduerne på et tog, en opgang eller et højhus. Kun lys og mørke'),
+ 'skilteverden':('flad-grafik','hele historien fortalt med piktogrammer og advarselsskilte, som ændrer sig'),
+ 'tegneserie-noir':('flad-grafik','sort, creme og én farve med hårde skygger, som et stillbillede fra en graphic novel'),
+ 'papirsilhuet':('flad-grafik','sorte silhuetter i profil mod store rolige farveflader, i takt med dansen'),
+ 'billedbog':('flad-grafik','gammel billedbog i tre farver: enkle figurer, store former, lidt forskudt tryk'),
+ 'spillekort-flad':('flad-grafik','spillekort og lotterikort tegnet fladt, hver linje er et kort med navn og nummer'),
+ 'landkort-app':('flad-grafik','kortet på telefonen set fladt: vejene staver ordene, og ruten bliver tegnet'),
+ 'rotoskop':('streg','rigtig film tegnet om til blyant billede for billede, tolv i sekundet'),
+ 'kuglepen':('streg','kuglepenstegninger i et ternet kladdehæfte, der blader sig selv'),
+ 'en-linje':('streg','én ubrudt linje, der tegner det hele og aldrig løfter pennen'),
+ 'arkitekt':('streg','arkitekttegning: plan, snit og mål i hvid streg på blåt'),
+ 'retstegning':('streg','tegninger fra retssalen: hurtig fedtstift og kul, og tegneren følger med'),
+ 'tavlekridt':('streg','kridttavlen i klasselokalet: skrives, viskes ud og efterlader spor'),
+ 'flipbog':('streg','en flipbog: siderne slippes på slaget, og figuren løber'),
+ 'stumfilm':('film','stumfilm med mellemtekster, blændeåbning, der lukker sig, og ujævn fart'),
+ 'telenovela':('film','gammel tv-serie med dramatisk zoom og gule undertekster, der ikke passer til det, de siger'),
+ 'delt-skaerm':('film','to til seks rigtige klip på skærmen ad gangen, og de spiller sammen på slaget'),
+ 'undervisningsfilm':('film','undervisningsfilm fra 1950\'erne, der forklarer sangens ord helt alvorligt'),
+ 'super8':('film','familiens smalfilm: varm, rystende, med lyslæk og datoer'),
+ 'risograph':('tryk-papir','risograph i 2-3 stærke farver med forskudte lag og korn'),
+ 'avis':('tryk-papir','forsiden af en avis, hvor fotos og overskrifter lever'),
+ 'traesnit':('tryk-papir','japansk træsnit: flade farver, bølger og regn i streger, ét tryk pr. farve'),
+ 'cinemaplakat':('tryk-papir','håndmalede biografplakater, der skiftes på facaden'),
+ 'frimaerker':('tryk-papir','frimærker i et album, hvert ord får sit eget mærke og stempel'),
+ 'passtempler':('tryk-papir','stempler i et pas: hvert ord slår ned med blæk på guillocheret papir'),
+ 'stempel':('tryk-papir','gummistempler og stempelpude på et gammelt skema'),
+ 'xerox':('tryk-papir','sort-hvid fotokopi med hvid saksekant, tape og én neonfarve'),
+ 'tapet':('tryk-papir','tapetet i stuen: mønstret lever, og hjørnerne skaller af'),
+ 'dymo':('tryk-papir','ord på prægede plaststrimler og mærkater, der sættes på fotos'),
+ 'broderi':('tryk-papir','broderi på stof set lige på: sting for sting'),
+ 'vandfarve':('tryk-papir','vandfarve på groft papir, farven løber ud og tørrer foran dig'),
+ 'ascii':('skaerm','terminal: alt er bygget af tegn og bogstaver'),
+ 'afgangstavle':('skaerm','afgangstavlen i lufthavnen: bogstaverne klapper om til ordene'),
+ 'tekst-tv':('skaerm','Tekst-TV: sidetal, klodset grafik og otte farver'),
+ 'gammel-iphone':('skaerm','den første iPhone: opkald, sms, kort og alarm i det gamle design'),
+ 'censureret-sag':('skaerm','et maskinskrevet dokument, hvor de sorte bjælker bliver fjernet, når ordet synges'),
+ 'karaoke':('skaerm','karaoke-bar med dårlig 90er-video og tekst, der farves'),
+ 'soegefelt':('skaerm','en søgning, hvor forslagene og "Mente du" fortæller historien'),
+ 'flamme':('lys','én lighter eller tændstik (Blender-tingen) lyser et foto op, og flammen læner sig med musikken'),
+ 'lommelygte':('lys','en lygte leder hen over en mørk væg, og ordene står kun i lyskeglen'),
+ 'soegelys':('lys','søgelyset over sort vand eller en gård om natten finder tingene én ad gangen'),
+ 'fyrvaerkeri':('lys','kun glimtene fra fyrværkeri eller blitz viser rummet, et nyt billede pr. glimt'),
+ 'neonroer':('lys','bøjede neonrør på sort væg, der tændes led for led'),
+ 'skyggeteater':('lys','skyggeteater med hænder og figurer bag et lagen'),
+ 'lysmaling':('lys','lysmaling i mørke: lang lukkertid og én lygte, der tegner'),
+ 'overhead':('lys','overheadprojektor: transparenter lægges oven på hinanden med hånden'),
+ 'vandpyt':('foto-ting','våd asfalt om natten: alt ses som spejling i en vandpyt, og hver dråbe laver ringe på slaget'),
+ 'koeleskab':('foto-ting','køleskabet er det eneste lys i et mørkt køkken, og hver linje har noget nyt på hylderne'),
+ 'kassebaand':('foto-ting','kassebåndet i supermarkedet eller bagagebåndet i lufthavnen: tingene fra teksten kører forbi'),
+ 'bagrude':('foto-ting','bagruden på en bil set tæt på: regn, by og ting bag glasset, og et foto foran'),
+ 'vaerksted':('foto-ting','et værktøjsbord under én lampe, set lige oppefra, hvor hænder og værktøj skiller tingen ad'),
+ 'terning-sand':('foto-ting','ting halvt begravet i sand eller sne med lav sol og meget lange skygger'),
+ 'viskerblad':('foto-ting','forruden i regn: viskeren stryger billedet rent på hvert slag'),
+ 'spejlskaar':('foto-ting','et knust spejl på gulvet, hvor hvert skår viser sit eget billede'),
+ 'koebmandsdisk':('foto-ting','montre med glas og pristavler, lyset tændes hylde for hylde'),
+ 'vindue-regn':('foto-ting','ægte dråber på en rude med lysene fra byen sløret bagved'),
+ 'scanner':('foto-ting','ting lagt direkte på en scanner: helt flade, helt skarpe, sort bund, og lyset kører hen over dem'),
+ 'bevismateriale':('foto-ting','rigtige fotos af ting med nummerskilt og lineal, som i en politirapport'),
+}
+# HVORDAN IDÉEN ER BYGGET: (vægt, hvad videoen er, hvad der sker på hver linje, referencer, udseender der passer). Vægtene følger de 16 referencer
+FORM={
+ 'portraet':(3,'Rapperen (foto eller tegnet figur) står stille midt i billedet HELE vejen','verden bag dem skifter, eller noget kommer ind foran dem','Carmon 47, Muren, Never Sober',('rapper-foto','flad-grafik','streg','tryk-papir')),
+ 'billedserie':(3,'Hver linje er et helt nyt, stort billede i samme tryk. Der er intet sted og ingen gennemgående ting','billedet skifter lige på slaget, og det nye er større, tættere på eller vendt om','Gadepenge, 2 Steppers, Top Boy',('rapper-foto','flad-grafik','tryk-papir','film')),
+ 'fortaelling':(3,'Én person, vi følger gennem hele historien fra scene til scene','personen gør det, linjen siger, og slutningen af én scene er starten på den næste','Branco Cypher, For Livet, Højhuset',('flad-grafik','streg','film')),
+ 'skaermbrug':(1.5,'Nogen bruger en skærm, en side eller en app, og vi ser kun skærmen','der bliver klikket, rullet, skrevet og slettet, og svarene er teksten','Ukronede Konger',('skaerm',)),
+ 'naesten-ingenting':(1.5,'Et tomt billede med ét lys, én skygge eller én lille ting. Teksten er alene','kun lyset, skyggen eller den ene ting flytter sig','Jalousi',('foto-ting','lys','flad-grafik','rapper-foto')),
+ 'forvandling':(1.5,'Én form midt i billedet bliver til det næste ord uden klip','samme streg eller form bøjer sig om til det nye','Frk. Escobar',('streg','lys','flad-grafik','tryk-papir')),
+ 'afsloering':(1.5,'Billedet er der fra starten, men er dækket til','hver linje åbner et nyt stykke (tørrer, river, trækker lynlåsen, tænder)','Knokler hårdt',('rapper-foto','tryk-papir','foto-ting','skaerm')),
+ 'soegning':(1.5,'En lup, en lygte eller et kamera leder hen over ét kæmpestort billede','der bliver fundet en ny detalje, og den bliver ringet ind','Holy Moly',('rapper-foto','foto-ting','tryk-papir','lys','skaerm')),
+ 'taeller':(1.5,'Ét tal, én måler eller én stak vokser eller falder hele vejen og styrer det hele','tallet løber videre til det, linjen siger','Blændet af Penge',('skaerm','flad-grafik','tryk-papir','foto-ting')),
+ 'taet-paa-tingen':(1.5,'Én eller to ting fylder hele billedet, og alt foregår PÅ dem (i glasset, på skærmen, på mærkaten)','tingen svarer på linjen: ringer, lyser, drejer, går i stykker','To telefoner',('foto-ting','flad-grafik','skaerm','rapper-foto','tryk-papir')),
+ 'rejse':(1,'Ét spor i én tagning: ned, op eller hen ad noget, der aldrig stopper','det, linjen siger, kommer forbi på vejen','Natkørsel, Én tagning',('streg','flad-grafik','film','skaerm')),
+ 'sted-med-ting':(.8,'Ét sted eller én flade, hvor hvert ord bliver til en ting. BRUGT FOR MEGET: 9 af vores 14 seneste var sådan','tingen lander, flytter sig eller går i stykker','ingen af de 16 er kun det',('rapper-foto','flad-grafik','streg','film','tryk-papir','skaerm','lys','foto-ting')),
+}
+KAMERA=['stille: kun det, der er i billedet, bevæger sig','langsomt fremad i én tagning','sidelæns kørsel','ind gennem ét motiv til det næste','håndholdt og tæt på','trækker sig ud hele videoen, så helheden først ses til sidst','hårde klip lige på slaget']
+# skriften: ren skrift i 13 af de 16 referencer, men kun i 6 af vores 14 seneste. Teksten skal kunne læses først, og materialet er krydderi
+TEKST={'REN, stor skrift alene i øverste tredjedel (smal, fed, versaler), sort eller hvid, og ét ord i accentfarven. Ingen materiale i bogstaverne':10,'ren skrift, som bliver skåret af lyset, skyggen eller personen (halvt sort, halvt hvidt)':2,'ordene står på noget, der hører til i verdenen: mærkat, skilt, skærm, seddel, tape':2,
+ 'ordene ligger der på forhånd og bliver afsløret':1,'ordene er lavet af selve materialet (kun når det er hele idéen)':1}
+FARVER=['sort-hvid med én farve','creme, sort og én farve','to farver og papir','kolde farver med ét varmt lys','næsten hvidt med sort tekst og én farve','mørk navy med to små farver','støvede farver som en gammel plakat']
+EN_TAGNING=('langsomt fremad i én tagning','trækker sig ud hele videoen, så helheden først ses til sidst','sidelæns kørsel')
+KAM={'rejse':(KAMERA[1],KAMERA[2]),'billedserie':(KAMERA[0],KAMERA[6]),'naesten-ingenting':(KAMERA[0],KAMERA[1]),'portraet':(KAMERA[0],KAMERA[1],KAMERA[5]),'skaermbrug':(KAMERA[0],KAMERA[4]),'forvandling':(KAMERA[0],KAMERA[1])}   # kameraer, der passer til formen
+KLIP={'ingen klip: én tagning, og alt skifter inde i samme verden':3,'roligt: 20-30 skift i minuttet':5,'hurtigt: 60-90 skift i minuttet, lige på slagene':3}   # maalt paa de 16 referencer
+# greb fra referencerne med færdig kode i skillets template/ting/ (se references/reference-teknik.md). Tre trækkes som forslag
+GREB=['skiltet skyder op på en pind lige på ordet (skilte.py)','byskiltet klikkes på plads og bliver liggende (skilte.py)','sedler, der bøjer og flyver forbi (seddel.py)','sedler, der lander i en bunke og bliver talt (seddel.py)',
+ 'seddeltælleren løber op til tallet i teksten (seddeltaeller.py)','bilen kører ind i videoens egen streg eller tryk, og stjernen tændes (bil.py)','en hånd tørrer duggen af ruden, og fotoet kommer frem (rude.py)','ordet skrives med en finger i duggen og løber (rude.py)',
+ 'masken strikkes og rulles ned, række for række (maske.py)','kæden falder ned om halsen og glimter gennem bogstaverne (kaede.py)','papiret rives over, og næste scene ligger bagved (papirer.py)','papiret brænder langs en glødende kant (papirer.py)',
+ 'bonen kører ud og fortæller linjen (papirer.py)','breve og rykkere hober sig op (papirer.py)','persiennen lukker på ordet','kalenderbladene drejer væk hurtigere og hurtigere','muren bygges sten for sten','næste scene ses lille i en rude eller en skærm og vokser til fuld størrelse',
+ 'en lup finder det rigtige billede','en væg af ægte logoer ruller bag teksten (maerker.vaeg)','logoet fra teksten er trykt, tegnet eller bøjet i neon (maerker.logo)','kortet bliver AFVIST, og skærmen ryster (automat.py)','bus 5C kører ind med bydelens navn i ruden (bil.py)',
+ 'telefonen viser sms, opkald eller MobilePay på ordet (skaerme.py)','Nokia 3310 skriver linjen tast for tast (udklip.nokia)','girokortet får stemplet RYKKER (papirer.giro)']
+def hist(): return json.load(open(H)) if os.path.exists(H) else []
+def norm(s): return re.sub(r'[^a-z0-9]+',' ',unicodedata.normalize('NFKD',s.lower().replace('æ','ae').replace('ø','oe').replace('å','aa')).encode('ascii','ignore').decode()).strip()
+# ---------- kartoteket: alle gemte stile
+def kartotek(): return json.load(open(os.path.join(D,'kartotek.json')))
+def klar(): return json.load(open(os.path.join(D,'klar.json')))      # materialer med faerdig kode i template/look/ (proevet i klippet "Otte flade stilarter")
+def kodetekst(q): return f"FÆRDIG KODE (prøvet): template/look/look.py -> {q['kode']}\n   Eksempel at kopiere: funktionen {q['scene']} i template/look/eksempel/otte.py. Billede: template/look/eksempel/otte.jpg (nr. {q['nr']}, {q['navn']}). Brug den til en ny idé, ikke som en kopi af eksemplet"
+def ideer(): return json.load(open(os.path.join(D,'ideer.json')))      # idéer til rigtige titler. Dem med nr har kode i template/ide/
+def ideer_til(tekst_):
+    """idéer, hvor titlen (og helst kunstneren) står i teksten. Den længste titel først"""
+    n=' '+norm(tekst_)+' ';L=[]
+    for q in ideer():
+        t=norm(q['titel']);ku=[norm(k) for k in q['kunstner'].split(',')];med=[k for k in ku if ' '+k+' ' in n];rest=n
+        for k in ku: rest=rest.replace(' '+k+' ',' ')
+        if ' '+t+' ' in n and (len(t)>4 or (med and rest.strip()==t)): L.append((len(t)+50*bool(med),q))
+    return [q for _,q in sorted(L,key=lambda z:-z[0])][:3]
+def ideblok(q): return f"IDÉ{' %d'%q['nr'] if 'nr' in q else ''}: {q['titel']} ({q['kunstner']})\n   {q['ide']}\n   form: {q['form']} ({FORM[q['form']][1]}), "+(f"udseende: byg den af RIGTIGE BILLEDER OG RIGTIGT LYS i det udseende, der er trukket (på arket var den {q['ud']}, og den flade udgave sagde brugeren nej til 2026-12-24)" if q['ud'] in FLADE else f"udseende: {q['ud']}")+(f"\n   Den flade prøve: {q['kode']}, billedet står på stile/12-nye-ideer.jpg. Brug idéen, ikke udseendet" if 'kode' in q else '')
+def gamle_navne(): return [q['navn'] for q in kartotek() if q['ud']!=TRE_D]
+def rolle(h):
+    nylig=any(q.get('cover')=='hele stilen' for q in h[-PAUSE_COVER:]);k=[c for c in COVER if not (nylig and c=='hele stilen')];return R.choices(k,[COVER[c][0] for c in k])[0]
+def form(h,ud):
+    """opbygningen: aldrig en af de sidste fem, og "sted-med-ting" højst hver 11. gang"""
+    ok=[f for f in FORM if ud in FORM[f][4]];sidst=[q.get('form') for q in h];k=[f for f in ok if f not in sidst[-(PAUSE_STED if f=='sted-med-ting' else PAUSE_FORM):]]
+    if not k: k=[min((f for f in ok if f!='sted-med-ting'),key=lambda f:max([i for i,q in enumerate(sidst) if q==f] or [-1]))]      # alle er brugt lige for nylig: tag den, der er længst siden
+    return R.choices(k,[FORM[f][0] for f in k])[0]
+def traek(h):
+    x=_traek(h);x['cover']=rolle(h);x['form']=form(h,x['ud'])
+    if x['cover']=='hele stilen': x.update(type='coveret bliver levende',ud=x['ud'],medie='cover');[x.pop(k,0) for k in('stil','medie_beskrivelse','farver')]
+    x.update(kamera=R.choice(KAM.get(x['form'],KAMERA)),tekst=R.choices(list(TEKST),list(TEKST.values()))[0])
+    x['rapperen']=R.choices(list(RAPPER),list(RAPPER.values()))[0] if x['ud']!='rapper-foto' else list(RAPPER)[0]
+    if R.random()<BLENDER: x['blender']='én ting i videoen må gerne være lavet i Blender (flammen, bilen, kæden …). Resten er fotos, rigtige materialer og lys'
+    x['klip']=list(KLIP)[0] if x['kamera'] in EN_TAGNING else list(KLIP)[2] if x['kamera'].startswith('hårde') else R.choices(list(KLIP),list(KLIP.values()))[0];x['greb']=R.sample(GREB,3);return x
+def _traek(h):
+    sidst={q.get('ud') for q in h[-PAUSE_UD:]};nye={q['stil'] for q in h[-PAUSE_STIL:]}
+    k=[q for q in kartotek() if q['ud']!=TRE_D and q['ud'] not in sidst and q['navn'] not in nye]
+    if k and R.random()<GENBRUG: q=R.choices(k,[UD[q['ud']][0] for q in k])[0];return dict(type='gammel stil igen',stil=q['navn'],ud=q['ud'],medie='gammel')
+    u=[a for a in UD if a not in sidst];ud=R.choices(u,[UD[a][0] for a in u])[0];brugt={q.get('medie') for q in h};ok=[m for m,(f,_) in MEDIER.items() if f==ud];m=R.choice([m for m in ok if m not in brugt] or ok)
+    return dict(type='ny idé',ud=ud,medie=m,medie_beskrivelse=MEDIER[m][1],farver=R.choice(FARVER))
+IDE='''
+Find idéen i sangen, før du bygger noget (idebank.md i skillet har dobbeltbetydninger og færdige idéer til inspiration):
+ 1. Ligger der en færdig idé til sangen, så står den øverst her (62 titler, se dem med --ideer). Ret den til, når teksten er læst. Skriv ellers 5 idéer ud fra titlen og hovedordet: en ting, en dobbeltbetydning, en situation alle danskere kender, en person og noget helt simpelt.
+    Byg dem i den FORM, der er trukket. "Hvert ord bliver til en ting på samme sted" er ikke en idé, det er vores dårlige vane.
+ 2. Streg dem, der ligner noget, vi har lavet: python3 stile/vaelg_stil.py --ide "tingen stedet grebet"
+ 3. Vælg den, man forstår på ét sekund uden lyd, og som kan bære HELE teksten. Materialet ovenfor er et forslag. Passer et andet bedre til idéen, så tag det, men behold udseendet.
+ 4. Hver linje viser sine ord med ting, der hører hjemme i den verden. Outroen (LIKE/FØLG/SKRIV) også.
+ 5. Alle mærker er de ægte (maerker.py, skilte.py, bil.py; mangler ét: python3 stile/logo.py find "navn"). Penge er danske.
+LOOK-TJEK, før resten bygges: lav 3 færdige prøvebilleder, og kør  python3 stile/look_tjek.py a.png b.png c.png . Ligner det flade tegninger, en hel 3D-film eller en af de sidste seks videoer, så lav stilen om, ikke detaljerne.'''
+SMAA=set('jeg vil gerne bruge brug kan du lave lav den det de en et i paa og eller er som med der ikke noget nogen til fra for af at stil stilen stile skill skills igen video videoen edit ligesom find findes saa men har min din'.split())
+def brug(navn):
+    n0=norm(navn);tal=re.search(r'\b(?:stil|stilart|stilarten) ?(?:nr|nummer)? ?([1-8])\b',n0);idenr=re.search(r'\bide(?:en)? ?(?:nr|nummer)? ?(\d{1,2})\b',n0);nr=re.search(r'\b(?:nr|nummer) ?(\d{1,2})\b',n0) or re.fullmatch(r'(\d{1,2})',n0)
+    # et rent nummer er de 12 idéer (det nyeste ark, brugeren har fået, 2026-12-24 kl. 09). "stil 3" er de otte flade stilarter
+    v=[q for q in ideer() if 'nr' in q and ((idenr or (nr and not tal)) and int((idenr or nr).group(1))==q['nr'])] or ([] if tal else [q for q in ideer_til(navn) if 'nr' in q and not any(norm(k['navn'])==norm(q['titel']) for k in kartotek())])
+    if v:
+        print(ideblok(v[0])+'\nEr sangen en anden, så tag udseendet og måden at bygge på, og find en ny idé fra den nye sang. Reglerne i CLAUDE.md gælder stadig (loop, vandmærke, note, slutkort).')
+        for q in klar():
+            if nr and not idenr and int(nr.group(1))==q['nr']: print(f"(Samme nummer på det ældre ark med otte flade stilarter: {q['navn']}. Den hentes med --brug \"stil {q['nr']}\". Er det uklart, hvilken brugeren mener, så er det den nyeste.)")
+        return 0
+    for q in klar():
+        if any(norm(k['navn'])==norm(q['navn']) for k in kartotek()): continue      # er den blevet til en hel video, så er det den, der gælder
+        if (tal and int(tal.group(1))==q['nr']) or re.search(r'\b'+norm(q['navn'])+r'(en|n|et|r|s)?\b',n0): print(f"STILART {q['nr']}: {q['navn']}   (ser ud som: {q['ud']}, materiale: {q['medie']})\n{q['kort']}\n{kodetekst(q)}\nNy sang = ny idé fra sangen. Reglerne i CLAUDE.md gælder stadig (loop, vandmærke, note, slutkort).");return 0
+    K=kartotek();n=' '.join(w for w in norm(navn).split() if w not in SMAA) or norm(navn);ord3d=n in('3d','3 d','tre d','i 3d','3d stil','3d stilen','3d stile','3d skill','3d skills','3d agtig','aegte 3d','rigtig 3d')
+    if ord3d:
+        print('3D-STILENE (skillet .claude/skills/3d-lyric-stil/SKILL.md har opskriften). Har brugeren ikke nævnt en bestemt, så vælg den, der passer til sangen, og giv den en ny idé:\n')
+        for q in K:
+            if q['ud']==TRE_D: print(f"- {q['navn']}: {q['kort']}\n    kode: {q['mappe']}   opskrift: {q['opskrift']}")
+        return 0
+    ens=lambda w,S:any(w==x or (len(w)>3 and (x.startswith(w) or (len(x)>3 and w.startswith(x)))) for x in S)   # "skelet" finder "skeletter"
+    def point(q):
+        a=norm(q['navn']);o=set(n.split());navne=set(a.split())-SMAA;ogsaa=set(norm(q.get('ogsaa','')+' '+q.get('sang','')).split())-SMAA;kort=set(norm(q['kort']).split())-SMAA
+        return (100 if a==n else 60 if len(n)>3 and (n in a or a in n) else 0)+sum(14 if ens(w,navne) else 8 if ens(w,ogsaa) else 3 if ens(w,kort) else 0 for w in o)
+    L=[q for q in sorted(K,key=lambda q:-point(q)) if point(q)>=3]
+    M_=[(m,u,t) for m,(u,t) in MEDIER.items() if any(w not in SMAA and ens(w,set(norm(m+' '+t).split())) for w in n.split())]   # materialer, der ligger klar, men ikke er lavet endnu
+    if M_ and (not L or point(L[0])<8): print('MATERIALE i puljen (ikke lavet som hel video endnu):',*[f'{m} ({u}): {t}'+''.join('\n    '+kodetekst(q) for q in klar() if q['medie']==m) for m,u,t in M_[:4]],sep='\n  - ')
+    if M_ and not L: return 0
+    if not L: print(f'Ingen gemt stil hedder "{navn}". Se dem alle: python3 stile/vaelg_stil.py --liste');return 1
+    q=L[0];P=lambda p:os.path.join(ROD,p)
+    print(f"STIL: {q['navn']}   (ser ud som: {q['ud']})\n{q['kort']}\nSang, den er lavet til: {q.get('sang') or '-'}\nMappe med koden: {q['mappe']} {'(findes)' if os.path.exists(P(q['mappe'])) else '(MANGLER)'}\nOpskrift: {q['opskrift']}\nPreview: {q.get('preview') or '-'}")
+    if not os.path.exists(P(q['mappe'])): print(f"Hent mappen (videoernes egne mapper ligger på arbejdsgrenen): git fetch origin {ARBEJDSGREN} && git checkout FETCH_HEAD -- {q['mappe'].rstrip('/')}")
+    m=re.match(r'§(\S+)',q['opskrift'])
+    if m:
+        s=open(os.path.join(SK,'references','scene-opskrifter.md')).read();i=re.search(r'^## '+re.escape(m.group(1))+r'\. .*$',s,re.M)
+        if i: l=s[:i.start()].count('\n')+1;print(f"Læs opskriften: references/scene-opskrifter.md fra linje {l}: {i.group(0)[3:140]}")
+    print('Sådan bruges den igen: ny sang, ny idé fra sangen og nye scener, men samme materiale, lys, skrift og overgange. Reglerne i CLAUDE.md gælder stadig (loop, vandmærke, note, slutkort).')
+    if len(L)>1: print('Ligner også:',', '.join(x['navn'] for x in L[1:5]))
+    return 0
+def ide(tekst_):
+    """er tingen, stedet eller grebet brugt før?"""
+    o=[w for w in norm(tekst_).split() if w not in SMAA and len(w)>2];L=[]
+    for q in [*kartotek(),*klar()]:
+        t=set(norm(' '.join((q['navn'],q.get('ogsaa',''),q['kort']))).split());ram=[w for w in o if any(w==x or (min(len(w),len(x))>3 and (x.startswith(w) or w.startswith(x))) for x in t)]
+        if ram: L.append((len(ram),q['navn'],q['ud'],ram,q['kort']))
+    L.sort(key=lambda q:-q[0]);bank=open(os.path.join(SK,'references','idebank.md')).read();n=max([q[0] for q in L] or [0])
+    print('LIGNER NOGET, VI HAR LAVET. Vend idéen, eller find en ny:' if n>=2 else 'Kun små ligheder. Kig dem igennem:' if L else 'Ny: intet i kartoteket ligner.')
+    for k,navn,ud,ram,kort in L[:6]: print(f"  - {navn} ({ud}): {', '.join(ram)}  |  {kort[:120]}")
+    b=[l.strip()[:170] for l in [*bank.split('\n'),*[f"{q['titel']} ({q['kunstner']}): {q['ide']}" for q in ideer()]] if len(l)>30 and sum(w in norm(l).split() for w in o)>=max(1,min(2,len(o)))]
+    if b: print('Står allerede i idebanken (må gerne bruges, streg den bagefter):',*b[:4],sep='\n  - ')
+def liste():
+    K=kartotek()
+    for u in [*UD,TRE_D]:
+        r=[q for q in K if q['ud']==u]
+        if r: print(f"\n{'3D (kun når brugeren siger det)' if u==TRE_D else u}: {len(r)}");[print(f"  - {q['navn']}: {q['kort'][:110]}") for q in r]
+    print('\nKLAR TIL BRUG, ikke lavet som hel video endnu (template/look/, sig navnet eller nummeret):');[print(f"  {q['nr']}. {q['navn']} ({q['ud']}): {q['kort']}") for q in klar()]
+    print(f'\n{len(K)} gemte stile. Find én frem: python3 stile/vaelg_stil.py --brug "NAVN"')
+if __name__=='__main__':
+    a=sys.argv[1:];h=hist()
+    if a[:1]==['--gem']:
+        sang,stil,m,ud=(a[1:5]+['']*4)[:4];fo=a[6] if len(a)>6 else '';assert ud in UD or ud==TRE_D,'udseende skal være en af: '+', '.join([*UD,TRE_D])+'. Vælg det, en fremmed ville sige, at videoen ligner';cov=a[5] if len(a)>5 else 'slet ikke';assert cov in COVER,'cover-rolle skal være en af: '+', '.join(COVER);assert fo in FORM,'form (sidst) skal være en af: '+', '.join(FORM)+'. Hvordan er videoen bygget?'
+        h.append(dict(dato=str(datetime.date.today()),sang=sang,stil=stil,medie=m,ud=ud,cover=cov,form=fo));json.dump(h,open(H,'w'),ensure_ascii=False,indent=1);print('gemt:',h[-1]);K=kartotek()
+        if not any(q['navn']==stil for q in K): print('HUSK: skriv også stilen i stile/kartotek.json (navn, ud, kort, sang, mappe, opskrift, preview), ellers kan brugeren ikke kalde den frem')
+    elif a[:1]==['--brug']: sys.exit(brug(' '.join(a[1:]) or '3d'))
+    elif a[:1]==['--liste']: liste()
+    elif a[:1]==['--ide']: ide(' '.join(a[1:]))
+    elif a[:1]==['--ideer']: [print(ideblok(q)) for q in ideer()]
+    elif a[:1] and a[0].startswith('--') and a[0]!='--test': sys.exit('Kender ikke '+a[0]+'. Se toppen af filen: '+', '.join(re.findall(r'vaelg_stil\.py (--\w+)',__doc__)))
+    elif a[:1]==['--test']:
+        n=int(a[1]);hh=list(h);T={};C={};F={};X={};ens=0;gl=0;taet=0;ensf=0;sted=0
+        for _ in range(n):
+            x=traek(hh);k=x['ud'];gl+=x['type']=='gammel stil igen';C[x['cover']]=C.get(x['cover'],0)+1;taet+=x['cover']=='hele stilen' and any(q.get('cover')=='hele stilen' for q in hh[-PAUSE_COVER:]);T[k]=T.get(k,0)+1;ens+=k in {q.get('ud') for q in hh[-PAUSE_UD:]};f=x['form'];F[f]=F.get(f,0)+1;X[x['tekst'][:12]]=X.get(x['tekst'][:12],0)+1;ensf+=f in {q.get('form') for q in hh[-PAUSE_FORM:]};sted+=f=='sted-med-ting' and any(q.get('form')==f for q in hh[-PAUSE_STED:]);hh.append(dict(stil=x.get('stil','ny'),medie=None,ud=k,cover=x['cover'],form=f));hh=hh[-60:]
+        print(f'{n} træk: gammel stil igen {100*gl/n:.1f} %, samme udseende inden for {PAUSE_UD} videoer {100*ens/n:.1f} %, 3D {100*T.get(TRE_D,0)/n:.1f} %');print(', '.join(f'{k} {100*v/n:.1f} %' for k,v in sorted(T.items(),key=lambda q:-q[1])));print('coveret: '+', '.join(f'{k} {100*v/n:.1f} %' for k,v in C.items())+f'; to hele cover-videoer inden for {PAUSE_COVER}: {taet}');print(f'form: '+', '.join(f'{k} {100*v/n:.1f} %' for k,v in sorted(F.items(),key=lambda q:-q[1]))+f'; samme form inden for {PAUSE_FORM} videoer: {100*ensf/n:.1f} %; to gange sted-med-ting inden for {PAUSE_STED}: {sted}');print('skrift: '+', '.join(f'{k}... {100*v/n:.1f} %' for k,v in sorted(X.items(),key=lambda q:-q[1])))
+    else:
+        fund=ideer_til(' '.join(a)) if a else [];sidst={q.get('ud') for q in h[-PAUSE_UD:]}
+        for q in fund: print(ideblok(q)+('\n   OBS: det udseende er brugt i en af de to seneste videoer. Lav idéen i det udseende, der er trukket nedenfor.' if q['ud'] in sidst else '')+'\n')
+        if fund: print('Idéen er fundet ud fra titlen. Brug dens form. Udseendet er det, der er trukket nedenfor, medmindre idéen selv står som rigtige billeder, og ret den til, når teksten er læst.\n')
+        x=traek(h);print('Sidste videoer:',', '.join(f"{q['stil']} ({q.get('ud')}, {q.get('form')})" for q in h[-5:]))
+        for k,v in x.items():
+            if k=='greb': print('greb, du kan bygge ind:',*v,sep='\n  - ')
+            elif k=='medie' and any(q['medie']==v for q in klar()): print(f'medie: {v}\n   '+kodetekst(next(q for q in klar() if q['medie']==v)))
+            elif k=='form': print(f'FORM: {v}. {FORM[v][1]}\n   På hver linje: {FORM[v][2]}\n   Se på: {FORM[v][3]}')
+            else: print({'ud':'udseende'}.get(k,k)+f': {v}'+(f' ({COVER[v][1]})' if k=='cover' else f'\n   {UD[v][1]}\n   Se på: {UD[v][2]}' if k=='ud' and v in UD else ''))
+        print(IDE)

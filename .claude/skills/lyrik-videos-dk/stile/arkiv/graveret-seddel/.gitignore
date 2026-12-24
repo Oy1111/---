@@ -1,0 +1,17 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Ignore the output video from Git but not videos you import into src/.
+out
+sherpa-onnx-whisper-turbo/
+song.wav
+song16.wav
+refs/*/*.html
+out/
+stills/
+*.wav
+__pycache__/
+/song.mp3
+scan*.log

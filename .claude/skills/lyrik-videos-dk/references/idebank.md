@@ -1,0 +1,190 @@
+# Idébank: sådan findes en ny idé til hver edit
+
+Skrevet 2026-12-23 ud fra de 59 referencevideoer og alt det, der allerede er lavet. **Idéen kommer altid fra sangen.** Banken er til at komme i gang, ikke en liste at tage den næste fra. Bruger du en idé herfra, så skriv sangens navn ud for den og læg to nye ind.
+
+## 1. Opskriften (tager et par minutter)
+
+1. **Find sangens ene ord.** Titlen, ordet i omkvædet, eller det ord, der kommer flest gange.
+2. **Se det i §2.** Betyder det to ting? Så er idéen der næsten altid. (*Blæst* = berømt og vind. *Stream* = strøm. *Kort* = tyve slags kort. *Jalousi* = følelse og persienne.)
+3. **Skriv fem forslag:** en ting, et sted, en dobbeltbetydning, en situation alle danskere kender, og rapperen selv.
+4. **Byg den i den form, lodtrækningen gav** (portræt, billedserie, fortælling, skærm i brug, næsten ingenting, forvandling, afsløring, søgning, tæller, tæt på tingen, rejse). "Hvert ord bliver til en ting på samme sted" er vores dårlige vane (9 af 14 videoer): brug den kun, når den er trukket.
+5. **Prøv idéen mod fem spørgsmål:**
+   - Forstår man den på ét sekund uden lyd?
+   - Er det titlen, der er sjov, eller er det bare en pæn baggrund? (Slips = slange, node = fugl, containere = bogstaver: to ting, der ligner hinanden.)
+   - Kan den vise mindst 15 af linjerne uden at blive forladt?
+   - Er der noget, der *sker* med tingen (fyldes, tømmes, brænder, tælles, rulles, vaskes)?
+   - Ender den, hvor den begyndte?
+6. **Læg tre greb ind** fra `reference-teknik.md` (lodtrækningen foreslår dem).
+7. Skriv idéen i én sætning: *"Hele videoen er …, og hver gang …, så …"*, og tjek den: `python3 stile/vaelg_stil.py --ide "tingen stedet grebet"`.
+
+## 2. Ord med to betydninger
+
+| Ord | Betyder både … | Billede |
+|---|---|---|
+| **bord** | møbel · skibssiden ("over bord") | brugt: Bordet sejler (Ukendt Kunstner – Mand over bord) |
+| **matador** | brætspil · rigmand | hver linje er et felt, og terningen lander på slaget |
+| **kvarter** | bydel · 15 minutter | et ur, hvor skiven er kvarteret, og viseren går gennem gaderne |
+| **blok** | boligblok · kladdeblok · blokeret | hvert ark på blokken er en etage |
+| **krone** | penge · konge · trækrone · tandkrone | mønten vendes: plat eller krone |
+| **skat** | kæreste · told og skat · gemt guld | kærestebreve skrevet på årsopgørelsen |
+| **gift** | viet · giftig | bryllupskage med dødningehoved |
+| **ringe** | på fingeren · ringe op · i vandet · boksering · dårlig | alt rundt i sangen er en ring |
+| **bank** | penge · banke på · hjertet banker · sandbanke | døren til banken banker som et hjerte |
+| **slag** | trommeslag · hjerteslag · slå · stik i kortspil | brugt: Piñataen (Gilli, Kesi, Sivas – Rica). Tag næste gang hjerteslaget eller kortspillet |
+| **lam** | dyret · lammet (helt væk) | et lam med stjerner om hovedet |
+| **rica** (spansk) | lækker · rig | brugt: Piñataen |
+| **bar** | hvor man drikker · bære · nøgen · stang | en vægtstang med glas i hver ende |
+| **skud** | våben · mål · på planten · snaps | én plante, der skyder |
+| **linje** | tekst · buslinje · telefon · streg | rimene er stoppesteder på en linje |
+| **station** | politi · tog · tank · lade · rum | samme skilt, fem steder |
+| **kontakt** | i væggen · mennesker · linser | stik, der ikke passer sammen |
+| **forbindelse** | tog · wifi · mennesker | "Forbindelsen blev afbrudt" |
+| **net** | fodbold · internet · fisk · edderkop | noget sidder altid i nettet |
+| **regne** | vejret · matematik · regne med nogen | regnestykker, der falder som regn |
+| **regning** | at betale · mellemværende | bon, der bliver længere og længere |
+| **vejret** | sol og regn · at trække vejret | vejrudsigten for hans humør |
+| **celle** | fængsel · krop · batteri | et mikroskop, hvor cellerne har tremmer |
+| **dom** | retten · kirke | klokken og hammeren er samme lyd |
+| **straffe** | fængsel · straffespark | målmanden er dommeren |
+| **spor** | tog · fodspor · lydspor · bevis | gå baglæns efter sporene |
+| **plade** | musik · nummerplade · bagning | nummerpladerne siger ordene |
+| **hak** | i pladen · i tuden · hakke ud | teksten springer, når nålen gør |
+| **kæde** | om halsen · cykel · reaktion · butik | dominobrikker af guldled |
+| **ramme** | billedramme · ramme plet · blive ramt | rammer, der falder ned, når de rammer |
+| **slå op** | ende det · i ordbogen · på opslagstavlen | ordbogen blader til næste ord |
+| **hæve** | penge · stemmen · løfte | hæveautomaten giver mere end penge |
+| **pris** | hvad det koster · trofæ · sætte pris på | alt har et prismærke |
+| **brud** | gå fra hinanden · i en hvidløgsklar bruderøv · knoglebrud | gips med underskrifter |
+| **bane** | fodbold · tog · levevej · i spil | hver linje er en ny bane |
+| **mål** | scoring · formål · tommestok | målebånd, der aldrig er langt nok |
+| **vægt** | kilo · ansvar · fede bogstaver | ordene vejes på en badevægt |
+| **fald** | falde · vandfald · faldskærm | alt i videoen falder hele vejen |
+| **strøm** | el · vand · mangel på energi | mobilen går fra 100 til 1 % |
+| **spænding** | volt · nerver | måleren slår ud på nøgleord |
+| **klip** | frisør · klippekort · film · klippe ud | ét klip i kortet pr. linje |
+| **stik** | insekt · kort · kontakt · stikke af | |
+| **rulle** | trappe · gardin · film · i seng | |
+| **kugle** | is · billard · spåkone · disko · våben | samme rundhed, ny ting hver gang |
+| **stjerne** | himlen · Mercedes · anmeldelse · censur | "1 ud af 5 stjerner" |
+| **bund** | glas · hav · resultat | kameraet synker hele vejen |
+| **top** | bjerg · hitliste · træ | |
+| **sag** | retten · en ting · "min sag" | |
+| **nummer** | sang · telefon · i køen · trick | "Nr. 47, vær så god" |
+| **ledning / led** | kabel · i kæden · en port | |
+| **tone** | musik · hud · ringetone · tone ud | |
+| **vinde / vind** | sejr · blæst · viklet garn | |
+| **løbe** | sport · vand · næse · tiden | |
+| **pause** | knap · fra hinanden · i kampen | alt fryser undtagen ét |
+
+## 3. Idéer klar til brug
+
+Formen er: **navn** (af hvad) · idéen · *det der sker* · *slutning og loop*. Alle er tjekket mod `stile/README.md` 2026-12-23.
+
+### Penge, slid, op ad stigen
+1. **Hæveautomaten** (ting, skærm) · Hele sangen er en automat om natten. Spørgsmålene på skærmen er teksten, og han vælger. *Ud af sprækken kommer det, der siges: sedler, et brev, en vinterjakke, regn.* · "Tag dit kort" → kortet sættes i igen.
+2. **Bonen, der aldrig slutter** (kvittering) · Kameraet følger én bon ned ad disken, ud ad døren og gennem byen. Varerne er linjerne, prisen er, hvad det kostede ham. *Folk går på den, regn gør den blød, en saks klipper.* · "TAK FOR BESØGET" → ny bon.
+3. **Vægten på torvet** (ting) · En gammel skålvægt: det, han har, mod det, han mangler. *Hver linje lægger noget i en skål.* · i vater igen.
+4. **Pantmaskinen** (ægte ting) · Alt fra sangen kommes i maskinen, og beløbet tæller. *Den afviser nogle ting med en besked.* · bonen er titlen.
+5. **Tårnkranen** (sted, tegnet i lag) · Bygningen bygges én etage pr. linje, fra kælder til penthouse. *Hver etage er en scene.* · kranen løfter den første sten igen.
+6. **Lønningsposen** (papir) · Én kuvert åbnes, og indholdet fordeles i småkuverter: MOR, HUSLEJE, HÆVN, DRØMME. · til sidst er der én seddel, som lægges i en ny pose.
+
+### Gaden, sagen, nerverne
+7. **Dørtelefonen** (sted) · Opgangens panel om natten. Navnene er ordene, og han ringer på. *Lysene tændes, stemmer svarer som tekst, døren summer.* · hans eget navn → første skilt.
+8. **Køreskolen** (tryk) · Teoriprøvens billeder: "Hvad gør du nu? A, B eller C". *Et rødt kryds, et grønt flueben, lyskryds på slaget.* · "Du har brugt alle forsøg" → nyt spørgsmål 1.
+9. **S-togskortet** (metrokort) · Linjerne tegner det, han rapper om, og stationerne er ordene. *Toget er en prik, der altid er præcis på ordet.* · ringbanen går rundt.
+10. **Hittegodskontoret** (ægte ting på hylder) · Alt, han har mistet, ligger med mærkat: "Tillid, fundet i Nordvest". · den sidste mærkat er første.
+11. **Vagtens runde** (tegnet, lygte) · Kun det, lygten rammer, kan ses. *Noget er flyttet, når den kommer tilbage.* · samme dør.
+12. **Aflytningen** (ting: spolebånd) · To spoler drejer, papiret skriver ud, og hvert ord får en tusch-streg. *Overstregede linjer afsløres.* · båndet løber ud og sættes på igen.
+13. **Opslagstavlen i opgangen** (papir) · Husordenen, lapper med afrivningsnumre, "Har du set min cykel?". *Teksten er lapperne, og naboerne svarer med kuglepen.* · nogen river den første lap af.
+
+### Kærlighed, jalousi, brud
+14. **To tandbørster** (ægte ting i et glas) · Hylden på badeværelset gennem et helt forhold. *Ting flytter ind og flytter ud.* · ét glas, én børste, så to.
+15. **IKEA-vejledningen** (tegnet, streg) · Forholdet er en samlevejledning med de små figurer. *Trin 7 mangler en skrue.* · "Begynd forfra fra trin 1".
+16. **Værelse til leje** (papir, plantegning) · Lejligheden set oppefra. *Møblerne skubbes væk, efterhånden som hun flytter.* · en ny flytter ind.
+17. **Blomsterne i vasken** (ting, tid) · Den samme buket i ni dage, mens teksten kommer på kortet og kortene bliver flere. *Bladene falder på slagene.* · ny buket.
+18. **Fotoautomaten** (rapperens fotos) · Fire billeder pr. strimmel. *Den ene bliver væk i det tredje.* · "Vent på din strimmel".
+19. **Spåkonen** (ting, kugle) · Hver linje er noget, hun ser i kuglen. *Hun lukker den med et klæde på det, han ikke vil høre.* · hun rækker hånden frem igen.
+20. **Nøgler til hinandens døre** (tryk) · Én nøgle, hundrede låse. · den sidste lås er et hjerte, og den er skiftet.
+
+### Mor, barndom, minder
+21. **Køleskabsdøren** (magneter) · Barnets tegninger, rykkere, indkøbssedler og fotos skiftes ud gennem årene. *Magnetbogstaverne bygger linjen.* · den første tegning hænger der stadig.
+22. **Strygeperler** (materiale) · Hvert billede lægges med perler, og strygejernet smelter det. *Pladen falder på gulvet på "gik i stykker".* · perlerne hældes i bøtten.
+23. **Tekst-TV** (skærm) · Side 100-899. Sporten er hans liv, vejret er humøret, og side 398 er mor. *Sidetallet løber til næste emne.* · side 100.
+24. **Højdemærker på karmen** er brugt (R4). Tag i stedet **skoæskerne**: hver æske er et år, og skoene bliver større.
+25. **Madpakken** (ægte ting) · Papiret foldes ud hver dag med en ny seddel fra mor. · den sidste seddel har han skrevet.
+26. **Flyttekasserne** (papir) · "KØKKEN", "MIT", "ÅBN IKKE". *Han åbner den forkerte.* · låget lukkes, bilen kører.
+
+### Fest, rus, sen nat
+27. **Garderoben** (ting, numre) · Hver frakke er en person, og i lommen ligger linjen. *Nummeret kaldes op.* · hans egen frakke er væk.
+28. **Bunden af glasset** (én tagning) · Kameraet synker ned gennem et kæmpe glas, og alt fra aftenen flyder i det. · bunden er en ny overflade.
+29. **Taxameteret** (ting, by i ruden) · Prisen løber, byen er refleksioner i ruden, og chaufføren kigger i spejlet. *Han får at vide, hvad det koster at tænke.* · 39,00 igen.
+30. **Shawarmabaren kl. 5** (sted, neon og tavle) · Menutavlen er teksten: "Nr. 7: Fortrydelse, 65,-". *Spyddet drejer hele videoen.* · "Næste?"
+31. **Diskokuglen** (spejle) · Hver flise viser sit eget øjeblik. *Kuglen stopper på slaget.* · lyset tændes, og kuglen er grim.
+32. **Tømmermændene** (tegnet) · Små tømrere bygger inde i hans hoved, og de er med på beatet. · de holder fyraften og møder ind igen.
+
+53. **Brættet** (Matador set oppefra) · Hver linje er et felt: Rødovrevej, Rådhuspladsen, Prøv lykken, De fængsles. *Terningen lander på slaget, og huset sættes på ordet.* · forbi START igen: modtag 4000.
+
+### Alene, ro, tvivl
+33. **Venteværelset** (sted) · Nummeret på tavlen tæller, og de andre i stolene er hans tanker. *Bladene på bordet har overskrifterne.* · hans nummer er lige kaldt.
+34. **Vejrudsigten** (skærm, kort) · "Lavtryk over Vestegnen". Kortet over Danmark er hans humør. *Skyerne flyttes med hånden.* · "Og det var vejret".
+35. **Terrariet** (glas) · Hele hans liv i et glasbur, og nogen skifter lampen fra dag til nat. · et øje kigger ind.
+36. **Snekuglen** er brugt (Vinter-noir). Tag **akvariet hos tandlægen**: fiskene er dem, han kender.
+37. **Uret uden visere** (ting) · Skiven er kvarteret (dobbeltbetydning), og skyggen viser tiden.
+38. **Sidste mand slukker** (én tagning gennem en lejlighed) · Hver kontakt slukker en linje. · mørke → han tænder den første igen.
+
+### Fremgang, sejr, praleri
+39. **Hitlisten i håndskrift** (typografi) · Navne streges ud, og hans rykker op. · nr. 1 → ny uge.
+40. **Museumsrundvisningen** (rapperens fotos i rammer) · Hver genstand har et skilt: "Vinterjakke, ca. 2009. Delt af tre brødre." *Vagten rømmer sig på slaget.* · udgang gennem gavebutikken: LIKE, FØLG, SKRIV.
+41. **Fodboldalbummet** (tryk) · Klistermærker med folk fra sangen. *Han mangler ét.* · det er ham selv.
+42. **Løbende nyheder** (skærm) · "BREAKING: mor behøver ikke arbejde mere". *Bjælken i bunden er teksten.* · "Vi stiller om igen".
+43. **Auktionen** (ting) · "Første, anden …" *Hammeren falder på slaget, og det, der sælges, er minder.* · han køber sit eget tilbage.
+44. **Den røde løber** er lagt ud over Danmark: kortet, broerne, landevejene. · løberen rulles op igen.
+
+54. **Bagagebåndet** (sted, én tagning) · Lufthavnens bånd kører rundt, og hver kuffert er en linje. *Den bliver gennemlyst på ordet, så man ser, hvad han slæber rundt på.* · den samme kuffert kommer forbi igen.
+
+### Materialer, der bærer det hele
+45. **Laserskåret krydsfiner** · Nørrebro i ti lag træ med lys bag. *Lagene glider til siden som skydedøre.*
+46. **Gelé** · Tingene fra sangen ligger i en kuppel, der dirrer på bassen. *En ske tager en bid på "tog det fra mig".*
+47. **Isblomster** · Frosten tegner billederne, og en finger smelter ordene ind.
+48. **Fotokopimaskinen** · Lyset kører hen over glasset, og hver kopi er dårligere end den forrige. *Han lægger ansigtet på.*
+49. **Tapetet** · Mønstret er lavet af det, han rapper om, og det vender sig, når ingen kigger. *Et hjørne slipper, og årene ligger nedenunder.*
+50. **Stemplerne** · AFVIST, GODKENDT, HASTER, UDLØBET. Et skema for hele livet udfyldes.
+51. **Marionetterne** · Trædukkerne har korte tråde. På "ingen styrer mig" klipper han dem selv.
+52. **Spejlene** · Alt ses kun i spejle: sidespejl, barberspejl, vandpyt, en skefuld. · det sidste spejl er kameraet.
+55. **Tivoliboden** (ting) · Skydeteltet: alt i sangen er præmier og dåser på hylder. *Én ting vælter pr. slag, og bagvæggen bliver synlig.* · ejeren stiller det hele op igen.
+56. **Julekalenderen** (papir) · En låge pr. linje, og den skal rives op med en finger. *Tallet på lågen er tallet i teksten.* · låge 24 er forsiden af kalenderen.
+
+## 3b. Idéer til rigtige titler (2026-12-24)
+
+62 sange af de rappere, brugeren bruger mest, har en idé liggende i `stile/ideer.json`: titel, kunstner, form, udseende og idéen i én sætning. `python3 stile/vaelg_stil.py --ideer` viser dem alle, og `python3 stile/vaelg_stil.py "Kunstner - Titel"` finder den selv. Idéerne er lavet ud fra **titlen alene**. Læs derfor sangteksten først, og ret idéen til. Er idéen brugt, så skriv `"brugt": "mappen"` på linjen.
+
+De 12 bedste er tegnet, og brugeren har set dem med nummer (`stile/12-nye-ideer.jpg`, kode i `template/ide/ideer.py`). Det, der gjorde dem bedre end vores gamle:
+- **To ting, der har samme form:** nodelinjer og ledninger, slips og slange, stikkontakt og ansigt, containere og pixels, håndtryk og vinger. Tegn den ene, så man ser den anden.
+- **En opgave til seeren:** "Find 5 fejl" får folk til at se videoen igen og skrive i kommentarerne.
+- **Overgangen er sangens egen ting:** malerrullen maler det næste billede frem, tørklædet tryller det væk, og kameraet går ind gennem munden på den, der taler. 21 færdige ligger i `template/ting/overgange.py`.
+- **Noget alle danskere kender:** Vinted-annoncen, Lidl over for Netto, Mærsk-stjernen, SAS-flyet.
+- **Tolv forskellige farvebunde og fire slags skrift**, men altid én stor titel, som kan læses på et sekund.
+
+## 4. Når sangen siger …
+
+| Ordet | Det, der sker på det |
+|---|---|
+| Lidl, Netto, Aldi, Rema, Føtex, Bilka, 7-Eleven, Shell | skiltet med det ægte logo kommer op (pind, neon, pose, tilbudsavis, bon), i videoens materiale: `skilte.butik` |
+| Nørrebro, Vollsmose, Gellerup, Vesterbro, Aarhus V | byskilt, gadeskilt, S-togsskilt eller bussen med navnet i ruden (5C NØRREBRO) + det kendteste fra stedet (Dronning Louises Bro, søerne, blokkene) |
+| Mercedes, Audi, BMW, Porsche | bilen med det ægte logo i videoens materiale (`bil.py`) eller brugerens foto (`udklip.ting`), stjernen eller ringene tændes, lygterne blinker på slaget, logoet drejer i 3D |
+| Gucci, Prada, Louis, Nike, Moncler, Supreme | det ægte logo på tøjet, tasken eller kassen, syet, strikket eller som en væg, der ruller: `maerker.logo`, `maerker.vaeg` |
+| Rolex, AP, ur på armen | uret med det ægte mærke, og viserne løber til klokkeslættet i linjen: `udklip.ur` |
+| hæve, kort, konto, saldo, bank | Danske Bank-automaten: kort ind, pinkode, beløb, sedler ud. Eller AFVIST: `automat.py`, `udklip.kort` |
+| skriv til mig, ringer, unknown, send penge | iPhone med sms, opkald eller MobilePay, eller Nokia 3310: `udklip.iphone`, `skaerme.py`, `udklip.nokia` |
+| gin, juice, sjus, vin, whiskey, øl, juu | flasken, dåsen eller kruset med det ægte mærke, fotograferet oppefra og klar til brug: `oppefra.py` (Tanqueray, Jack Daniel's, Coca-Cola, Capri-Sun, Tuborg) |
+| hvad som helst, der skal gå i stykker på slaget | tingen eller logoet som piñata, der springer, så slik, konfetti eller danske sedler vælter ud: `pinata.haeng` |
+| et spansk ord, fest, sommer, fødselsdag | ordene skåret i papirflag, og bogstaverne falder ud, når de bliver sunget: `pinata.raekke` |
+| din bil | Mercedes-nøglen glider hen over bordet, og låsen blinker: `oppefra.py` (`noegle`) |
+| regninger, husleje, rykker | girokortet med beløbet fra linjen og stemplet RYKKER: `papirer.giro` |
+| 1000 / 10.000 / lapper / rack | rigtige danske sedler tælles til præcis det tal |
+| mor | et lys i et vindue, et opkald, en seddel, aldrig bare en figur |
+| politi, 112, 5-0 | blåt lys, der fejer hen over det, der allerede er i billedet |
+| jeg savner | noget mangler i et billede, vi har set før |
+| tid, klokken, i morgen | noget tæller, og tallet passer med linjen |
+| maske, hætte, elefanthue | den rulles op eller ned, række for række |
+| stoffer, våben | selve tingen, stiliseret, alene i billedet, aldrig hos en rigtig person |
