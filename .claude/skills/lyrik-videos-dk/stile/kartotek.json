@@ -780,6 +780,16 @@
   "ogsaa": "ild grøn flamme tændstik"
  },
  {
+  "navn": "Opslaget",
+  "ud": "tryk-papir",
+  "kort": "Et opslag med 17 riv-strimler på en mur om natten, og alt sker med papir i ét kamera",
+  "sang": "Quando Rondo – ABG",
+  "mappe": "abg",
+  "opskrift": "§AX",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/opslaget.jpg",
+  "ogsaa": "opslag plakat strimler papir mur fotokopi xerox tusch riv af"
+ },
+ {
   "navn": "Skyggehånden",
   "ud": "foto-ting",
   "kort": "Hele filmen er skyggerne af to hænder på en solbeskinnet væg, og de rører ved rigtige ting",
@@ -858,5 +868,15 @@
   "opskrift": ".claude/skills/lyrik-videos-dk/references/foto-25d-collage.md",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/fotocollage-opslagstavle.jpg",
   "ogsaa": "opslagstavle collage foto snor politi"
+ },
+ {
+  "navn": "Magneten",
+  "ud": "rapper-foto",
+  "kort": "Jernspåner på et sort bord samler sig til ansigter, biler, dyr og ord, når en rød magnet kommer forbi. Rigtige ting ligger ovenpå",
+  "sang": "D1ma, Vc Barre – Come my Way",
+  "mappe": "come-my-way",
+  "opskrift": "§AY",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/magneten.jpg",
+  "ogsaa": "magnet jernspåner spåner metal poler tiltrækning feltlinjer sort bord stål krom hest hennessy mercedes amg"
  }
 ]

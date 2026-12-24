@@ -27,7 +27,10 @@ def s(j):
     if j[1].startswith('z/'):
         z=zipfile.ZipFile(io.BytesIO(d));os.makedirs(f,exist_ok=True)
         for n in z.namelist():
-            if n.lower().endswith('.jpg') and '/' not in n and '..' not in n: open(os.path.join(f,n),'wb').write(z.read(n))
+            if n.lower().endswith('.jpg') and '/' not in n and '..' not in n:
+                b=z.read(n);open(os.path.join(f,n),'wb').write(b)
+                for m,e in (('_Color.','diff'),('_NormalGL.','nor'),('_Roughness.','rough'),('_Displacement.','disp'),('_AmbientOcclusion.','ao')):          # samme navne som Poly Haven, saa Mat('Rubber004') virker
+                    if m in n: os.makedirs(os.path.join(UD,'t'),exist_ok=True);open(os.path.join(UD,'t',f'{j[1][2:]}_{e}.jpg'),'wb').write(b)
     else: open(f,'wb').write(d)
 def sikker(f,j):
     try: f(j)

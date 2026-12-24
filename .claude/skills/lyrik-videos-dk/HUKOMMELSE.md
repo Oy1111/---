@@ -18,7 +18,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
   - Navnene på kunstnerne blev slået op bagefter, og 4 af 12 manglede en rapper. Slå dem altid op (Deezer: `api.deezer.com/track/ID`, feltet `contributors`), før et navn står på skærmen.
 - **2026-12-24, kl. 08.02 dansk tid:** "Men gem 3D-stilen, så hvis jeg vil bruge den, så er den gemt i skillet og i hukommelsen, så skal jeg bare sige, jeg vil bruge den … du skal bare gemme 3D-skills og alle skills."
   - Alle 11 3D-stile ligger i skillet `3d-lyric-stil` med kode, opsætning, render-tid og fælder: Neonlys-film, Vaskekælderen, Andedammen, Bordet sejler, Piñataen, Gips & Guld, Modellervoks, 3D-gården, Skakbrættet, Ægte 3D-gade og Fuld Tank. Alle er bygget igen fra de gemte filer og sammenlignet med den færdige film.
-  - Alle 86 stile står i `stile/kartotek.json`. **Siger brugeren et navn eller en beskrivelse** ("brug 3D", "brug Piñataen", "den med ænderne"): `python3 stile/vaelg_stil.py --brug "NAVN"`. Samme stil, men altid en ny idé fra den nye sang.
+  - Alle stile (88 lige nu) står i `stile/kartotek.json`. **Siger brugeren et navn eller en beskrivelse** ("brug 3D", "brug Piñataen", "den med ænderne"): `python3 stile/vaelg_stil.py --brug "NAVN"`. Samme stil, men altid en ny idé fra den nye sang.
   - Koden til 33 stile fra andre grene og fra den anden konto er hentet ind i `stile/arkiv/`, og de stil-skills, der kun lå på kontoen, ligger nu i `.claude/skills/`.
 - **2026-12-24, kl. 07.59 dansk tid (15 referencer og 1 billede, sæt W):** "Du skal huske altid at lave en ny stil og ny idé for hver edit. Jeg føler lige nu, du laver bare 3D hele tiden … du skal lave sådan forskellige type nye idéer og stil ligesom de her."
   - Brugeren havde ret: 5 af de 10 seneste videoer *så* 3D ud (Neonlys-film, Vaskekælderen, Andedammen, Bordet sejler, Piñataen), og de to sidste kom lige efter hinanden. Fejlen var, at reglen talte teknikken ("bygget af udklip, altså ikke 3D") og ikke det, man ser.
@@ -59,6 +59,10 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Det virker (genbrug)
 
+- **Find sangens modsætning, og giv den én fysisk ting.** I Come my Way (§AY) er *älskad/hatad* de to poler på en magnet. Så kom resten af sig selv: to ens poler er *ingen besties*, tre magneter mere er *fordobling*, og hesten løber efter magneten. Led efter ordpar som elsket/hadet, op/ned, varm/kold, før du leder efter en ting.
+- **Lad teksten røre ved verden.** Hvert ord skubber spånerne væk, når det lander. Det gør teksten læselig og ser samtidig ud, som om ordet selv er en magnet. Prøv det samme i sand, blade, vand og støv.
+- **De samme 170.000 spåner hele filmen, og elleve slags flyvetur.** Så er hvert skift en forvandling og ikke et klip. Motoren er `template/lys/magnet/`.
+- **Regn kun de billeder om, der er ændret, og sæt dem ind i de færdige bidder.** 157 af 1.654 billeder i stedet for 13 hele bidder.
 - **Én streng regel for hele filmen er stærkere end 20 gode ting.** I Hajde (§AW) må der kun være skygger på en væg og én rigtig ting ad gangen. Så hænger 21 scener sammen som ét sted, teksten står helt rent, og hver ny skygge er en lille gåde, man når at gætte.
 - **Lad lyset fortælle, hvor vi er.** Vindue, persienne, flyvinduer, kirkerude, tremmer, vand og discokugle er alt sammen den samme væg med et nyt hul, solen skinner igennem. Det er meget hurtigere at bygge end 21 steder, og det ligner ægte optagelser.
 - **Skygger kan spille det, en rigtig rapper ikke må laves om til.** Hænder og profiler er ingen bestemt person. De kan holde i hånd, blive brændt, få ring på og kysse. Rapperne er med som et billede ved siden af (print med tape, lysbillede i ruden).
@@ -203,6 +207,11 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Fælder (er sket – undgå)
 
+- **Se tre billeder inde i hvert skift, ikke kun før og efter.** I Come my Way så alle scener rigtige ud, men bilen kom frem i firkantede klumper med huller: de spåner, magneten havde revet ud af hjertet, ventede uden for billedet, til skiftet var slut. Får en scene ting til at forsvinde, skal den slippe dem igen, når den næste begynder.
+- **Et kontaktark viser kun hvert femte billede.** Et enkelt forkert billede lige før loopet i Come my Way blev kun set ved et tilfælde. Kør `come-my-way/enkelt.py` på de færdige bidder: den finder billeder, der ikke ligner hverken det før eller det efter, og sorte huller mellem to lyse billeder.
+- **Et stillbillede kan være rigtigt, mens filmen er forkert.** I Come my Way blev en scene lysere og lysere, fordi koden ændrede det gemte billede for hvert nyt billede. Sammenlign derfor enkelte billeder, der er regnet for sig selv, med de samme billeder i den færdige film: `come-my-way/taet.py` gør det på to minutter. Gør det, **før** videoen bliver sendt.
+- **Byg store ord op, så det første bliver stående.** Titlen fløj ud og ind for hvert ord, og det blinkede sort to gange på 0,4 sekund.
+- **En baggrund fuld af detaljer bliver til gråt mudder.** Spåner over hele bordet gav "for lidt ro" i look-tjekket. Saml detaljerne om tingen, og lad resten af billedet være mørkt.
 - **En linje delt i to blokke skjuler det sidste ord i den første blok** (Hajde 24-12: "mødt" stod i 0,05 s, "hen?" og "mig" i 0,1 s). Kontaktark viser det ikke. Mål alle ord: tid fra ordet til linjen går væk eller skiftet begynder, og ret alt under 0,25 s. Lad helst hele linjen blive stående.
 - **Læs teksten på skærmen igennem som en linje pr. sætning, før renderen**, og ikke kun billederne. Fejlen med "mødt" blev først set, da hele listen blev læst.
 - **En ru mur eller stærk struktur tager opmærksomheden** (look-tjek: ro 0,06). Større sten og 60 % sløring.
@@ -357,8 +366,18 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - Rigtig person + stof-linje ("Kokain … Carties"): vis IKKE kunstneren i den scene – vis genstanden alene (brillerne i et smykkeskrin).
 - Scene i et lille vindue/en ramme = afvist af brugeren. Altid fuldskærm.
 
+## Lært af Opslaget (2026-12-24)
+
+- **Baggrunden skal være mørkere og roligere, end man tror.** Første væg var smuk alene, men tog opmærksomheden fra papiret. Slør farven 50-60 %, svæk fugerne, og kør look-tjek, før alle scener er færdige.
+- **Mål, hvor længe hvert ord står** (`frit()` i `abg/ord.py`). Ved hurtig rap står sidste ord i en linje ofte under 0,2 s. Lad kun sidste række blive stående, til næste linje skal bruge pladsen.
+- **Kør alle billeder gennem mindst én gang i lille størrelse før den endelige render.** En bid faldt på en rod af et negativt tal, som kun ramte fire billeder, og som ingen prøvebilleder havde vist.
+- **Prøv mærkets egen hjemmeside, når Wikimedia er lukket** (Glock virkede; Ray-Ban og New Era gjorde ikke). Kan logoet ikke hentes, så skriv navnet som tekst. Tegn det ikke efter hukommelsen.
+- **Demucs kan være lukket (429 fra Hugging Face).** Spleeter fra GitHub klarer 70 s på 3 s og er god nok til ordtider.
+
 ## Lavede videoer på denne gren
 
+- 2026-12-24: D1ma, Vc Barre - Come my Way · Magneten ("Come my way" = en rød magnet på et sort bord; 170.000 jernspåner samler sig til Vc Barres foto, en Mercedes, et æsel, en galakse, Muybridges hest og titlen, og rigtige ting ligger ovenpå; 40 skift, 55,13 s = 125 slag ved 136 BPM, looper: hele Vc Barres vers, D1mas vers og omkvædet, og introen som bro tilbage). Svensk og dansk: RAPFRADK, "POV: alt kommer din vej". D1ma er silhuetten fra coveret "Tom Indeni", og linkets cover er med som en ting, der bliver revet over og samlet af et lyn. Magneten er eneste Blender-ting. Brugeren har ikke svaret endnu. Projekt: `come-my-way/`, motor: `template/lys/magnet/`.
+- 2026-12-24: Quando Rondo - ABG · Opslaget (ABG = "anybody can get it" = et opslag med 17 riv-strimler på en mur om natten; alt sker med papir i ét kamera uden klip; 20 linjer, 24 scener, 54,53 s = 20 takter ved 88 BPM, looper: "Ray Bans" til "my clip filled up"). Engelsk: MUSICFRAMES, "POV: anybody can take one", LIKE/FOLLOW/COMMENT. Rapperen er tre rigtige fotos kørt gennem en kopimaskine, med briller og studenterhue tegnet på med tusch. Brugeren har ikke svaret endnu. Projekt: `abg/`, motor: `template/lys/opslag/`.
 - 2026-12-24: Benny Jamz, Gilli, Kesi - Hajde · Skyggehånden (hele filmen er skyggerne af to hænder på en solbeskinnet væg, og de rører ved rigtige ting: iPhone, Rolex, stikkontakt, kalender, ring, plaster; 21 scener, 20 overgange i selve lyset, 54,67 s = 23 takter ved 101 BPM, looper: omkvædet, hele første vers og de tre takter før omkvædet). Tre billeder fra musikvideoen er med som print og lysbilleder, og farven er coverets lyserøde. Kronen er eneste Blender-ting. Brugeren har ikke svaret endnu. Projekt: `hajde/`, motor: `template/lys/skygge/`.
 - 2026-12-24: Prøveklip, 36 sekunder · Seks nye stile med rigtige billeder og rigtigt lys (Mørkekammeret, Køleskabet, TV-muren, Vandpytten, Sandet, Søgelyset) på seks af brugerens sange. Ikke en hel video. Kode: `template/lys/`, opskrift §AV.
 - 2026-12-24: Gilli, Kesi, Sivas - Rica · Piñataen (alt, sangen nævner, er en piñata, der bliver slået i stykker på slaget; ordene er skåret i papirflag hen over en malet gård, rapperne som papirklip fra Deezers pressefotos, 27 scener, 27 overgange, 55,00 s = 22 takter ved 96 BPM, looper: Gillis vers og "Åh mami", omkvædet og Kesis vers; Sivas' eget vers er ikke med). Coveret (strandfoto) er ikke brugt, selv om lodtrækningen sagde "som en ting". Projekt: `rica/`.

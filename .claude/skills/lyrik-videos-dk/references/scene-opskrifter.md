@@ -1233,6 +1233,109 @@ Kode: `template/lys/skygge/` (motoren, `README.md` og `oversigt.jpg`) og `templa
 
 **Regler for stilen:** kun skygger og rigtige ting, aldrig en tegnet hånd. Højst én ting i farver ad gangen. Rapperne er altid et billede: et print med tape eller et lysbillede i ruden. Ét stillbillede må være fra Blender (her kronen). Skrift: Anton som sort maling, nøgleordet i coverets lyserøde.
 
+## AX. Opslaget: et opslag med 17 strimler på en mur om natten, og alt sker med papir ("Quando Rondo – ABG", ny idé, 2026-12-24)
+
+Kode: `template/lys/opslag/` (motoren `papir.py` og `README.md`) og `template/lys/opslag/abg/` (filmen: `motiv.py`, `ord.py`, `film.py`, `lyd.py`, `opsaet.py`). Lyd, opsætning og render: `abg/` i repoet.
+
+**Idéen i én sætning:** ABG betyder "anybody can get it", så filmen er et opslag på en mur om natten med 17 strimler, som alle kan rive af. De 17 strimler er også "seventeen times", og på "my clip filled up" får opslaget sine 17 strimler igen. Det er første billede, så filmen går i ring.
+
+**Hvorfor den virker:** ét sted, ét kamera og ingen klip. Alligevel er der noget nyt på hver linje, fordi papir kan så meget: det kan smækkes op, vendes, tegnes på, glide, brænde, krølles, synke, få huller, rives af, blæse væk, blegne og blive skrevet på. Rapperen er rigtige fotos kørt gennem en kopimaskine. Kold mur, varm gadelampe og én neongul.
+
+| Linje | Hvad der sker med papiret |
+|---|---|
+| Ray Bans, this shit just don't seem right | solbriller tegnes på fotokopien med tusch; på *right* springer hæfteklammen, og opslaget hænger skævt |
+| All my n***as chase bands | vinden vender arket, og på bagsiden griner han med guldtænderne; danske sedler flyver forbi |
+| at the green light | gadelampen skifter til grøn på *green* |
+| what it be … slide on 'em | et gult spørgsmålstegn; billygter fejer over muren, og arket glider med |
+| Hop out on they street, put that fire | Jumpman hopper; et foto af en gade smækkes op og brænder fra bunden på *fire* |
+| We gon' ride … slide | bilen kører ind på arket med drejende hjul; så skrider hele arket ud |
+| Leeky in the backseat, big four-five | bagruden set bagfra, lyset i kabinen tænder på *backseat*; et 4-tal og et 5-tal smækkes på |
+| Quit all that flexin' … with it | 4 og 5 krølles til kugler og falder; et Rolex, der får stemplet FAKE på *with* |
+| Catch his ass down bad … fitted | uret glider ned ad muren; en New Era-kasket får ét hul på *fitted* |
+| A B G, anybody can get it | tre store ark smækker på bogstaverne; strimlerne bliver revet af. Anden gang bliver hele muren klistret til |
+| Quit all that flexin' … ridin' | et vindstød tager alle 25 ark; hjulene triller fra bilen, og den står på klodser |
+| in the streets … he lyin' | LOST: STREET CRED; næsen vokser ud af arket som en gul strimmel på *lyin'* |
+| Glock 21, seventeen times | 17 huller, ét ad gangen. Anden gang: 17 strimler rives af, mens tallet tæller op til 17 |
+| made it off my block, graduated | kort over Savannah med nål på *block*; årbogsfoto, og studenterhuen tegnes på |
+| pistol for Christmas … decorated | en gave, hvor papiret afslører formen; lyskæden tænder på *Christmas*, og pærerne springer på *decorated* |
+| Never sober, always faded, overrated | man ser dobbelt; en kopi af en kopi af en kopi, der blegner; 1,0 af 5 stjerner |
+| Mama told me … born to be hated | mors håndskrevne seddel, ord for ord, og *hated* bliver streget under |
+| Instagram thuggin' … pull up | et opslag på Instagram med tre strimler: LIKE, FOLLOW, COMMENT; billygter kører op foran |
+| Hollow tips filled to the tip, my clip filled up | hjertet i LIKE fyldes til spidsen; det første opslag kommer på igen, og de 17 strimler sætter sig én for én |
+
+**Overgange:** papir over papir. Samme bevægelse kommer aldrig to gange i træk: vend, smæk, glid, hop, brænd, skrid, krøl, synk, tapetser, blæs, pust til siden, fald.
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Muren tog for meget opmærksomhed** (look-tjek: detaljer 0,149 mod 0,075). 58 % sløring i farven, svagere fuger, mørkere træ og tre rester i stedet for syv gav 0,099 og fik papiret til at lyse.
+- **Ni ord stod under 0,25 s**, fordi næste linje kom oven i. `hold=` i `ord.py` lader sidste række stå, til næste linje skal bruge pladsen. Nu er det korteste ord 0,24 s.
+- **Strimlerne manglede i slutningen**, fordi blafren bruger tid minus hele filmen (så løkken passer), og "hvornår" stadig var sangtid. Bland ikke de to ure.
+- **Frilagte fotos mister håret i en fotokopi.** Brug fotoet med baggrund.
+- **`farve=sort` på et logo med flere lag bliver en klods.** Lav toneren af logoets egne farver (`logo_ton(..., ens=False)`).
+- **Hjul i en kopi skal tegnes med hvide eger**, ellers er de sorte skiver, og man kan ikke se dem dreje.
+
+**Regler for stilen:** aldrig huller, ild eller flænger i rapperens billede. Våben kun som tryk eller gave, aldrig i en hånd. Alt, der tegnes på et foto, er tydeligt tusch.
+
+## AY. Magneten: rapperne, bilen og ordene er jernspåner, der samler sig om en rød magnet ("D1ma, Vc Barre – Come my Way", ny idé, 2026-12-24)
+
+Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`) og `template/lys/magnet/come_my_way/` (filmen). Lyd, opsætning og mp4: `come-my-way/` i repoet.
+
+**Idéen i én sætning:** "Come my way" er en magnet. Alt kommer hans vej: pengene, blikkene og politiet.
+
+**Hvorfor den virker:** en magnet har to poler, og sangens første linje er netop to poler: *Ena dan älskad, andra dan hatad*. Den ene trækker ansigtet sammen, den anden skubber det fra hinanden. Resten følger af sig selv: to ens poler er *ingen besties*, tre magneter mere er *fordobling*, hesten løber efter magneten på *I make 'em run my way*, og "man er made in stars" er bogstaveligt rigtigt, for jern bliver lavet inde i stjerner. Der er kun ét bord, én lampe og én rød ting, så teksten står rent.
+
+**Udseende:** en sort gummimåtte under én varm lampe. 170.000 spåner i gråt, magneten i rødt, og rigtige ting klippet fri oven på. Rødt er den eneste accentfarve. Magneten er den eneste ting fra Blender.
+
+| Tid | Linje | Hvad der sker |
+|---|---|---|
+| 0,2 | Ena dan älskad, | magneten fejer op over bordet, og Vc Barres pressefoto samler sig af spåner |
+| 1,2 | andra dan hatad | magneten vender polerne på *hatad*, og ansigtet bliver skubbet væk |
+| 2,1 | Tur för boom, pow, skallarna rakad | to poler slår ned på *boom* og *pow*, og spånerne står som stråler; et kranie i krom med afrohår får håret revet af på *rakad* |
+| 3,8 | Fuck att va snäll, han ska dö, vadå skadad? | en smiley af spåner; bordet rystes på *dö*, og den er død; et plaster på *skadad* |
+| 5,5 | Free brorsan, | magneten tager håndjernene |
+| 6,2 | ey, brorsan blev jagad | én stålkugle bliver jaget gennem en bane af ni andre |
+| 7,2 | är uppe i Stockholm, de vet vem som gäller | redningskransen "Stockholms Hamnar"; så Sveriges tre kroner, én pr. ord |
+| 9,0 | Fick den att-, nu det Henny de häller | en flaske og et glas; Hennessy-etiketten smækkes på *Henny*, og flasken hælder spåner på *häller* |
+| 10,8 | Empatilös, bror, kanske det stämmer | magneten river hjertet ud, og hullet står tilbage |
+| 12,5 | Brorsan, jag kör när de andra, de väller | en Mercedes af spåner med tændte lygter; på *väller* vælter det hele ned |
+| 14,2 | Vi tænker fordobling, fordobling | én magnet, to, fire. Feltlinjerne er ægte og skifter hver gang |
+| 15,3 | siden køreskolen, har ikk' trådt på en kobling | tre pedaler; magneten river koblingen af på *kobling* |
+| 17,0 | Automatisk, g'ir dem noget at fuck' med | magneten trækker gearet P-R-N-D, og bordet begynder at køre |
+| 18,8 | Alle vendt' øje, fra sekundet vi trådt' ind | 30 rulleøjne drejer sig mod magneten, når den kommer ind |
+| 20,5 | Soixante trois, skwa skwa skwa | 6 og 3 og AMG i krom, med et stød i spånerne for hvert ord |
+| 22,3 | Push til' start, man er væk herfra | ENGINE START STOP bliver trykket ind på *start*; baglygter og to dækspor på *væk* |
+| 23,8 | Ma kat fhamsh kil hmar | et æsel af spåner vipper med ørerne på *hmar* (arabisk for æsel) |
+| 25,1 | Oh my God, deep in space | M101-galaksen drejer; kameraet dykker ind i kernen på *space* |
+| 26,5 | Man er made in stars | D1ma fra coveret "Tom Indeni" som silhuet, fyldt med stjerner |
+| 28,1 | Ho-Ho-Hold up, vent lige | et stopskilt smækkes ned tre gange, og alt bliver hængende i luften |
+| 30,0 | Hvordan er den bitch så sexy? | en rød stilet; nu er det skoen, der trækker magneten til sig |
+| 31,9 | og hvordan er mands drip så heftig? | Vc Barres to vedhæng og et Rolex flyver op på magneten |
+| 33,4 | Benefit bitches, ingen besties | et guldhjerte i to halve, BES og TIES. De er to ens poler og kan ikke komme sammen |
+| 34,8 | Come my way, lacag they come my way | danske sedler flyver op på magneten (*lacag* er somali for penge) |
+| 36,9 | I make 'em run my way, baby, come my way | Muybridges galopperende hest af spåner løber efter magneten |
+| 39,0 | Lacag they come my way | kroner hænger i kæde under polerne, én mere for hvert ord |
+| 40,4 | I make 'em run my way | Nike-såler træder i spånerne, ét skridt pr. ord |
+| 41,5 | Come-come my way, lacag they come my way | coveret er revet over; et lyn samler det igen, ligesom på det rigtige cover |
+| 43,9 | I make 'em run my way, baby, come my way | kort fra Stockholm til København; kuglerne triller langs feltlinjerne |
+| 46,0 | Lacag they come my way | alt fra filmen sidder på magneten |
+| 47,4 | Come my way | titlen i spåner: COME står først, så løber spånerne ned og bliver til MY og så WAY |
+| 49,6 | I make 'em run my way … (Ay, Martin!) | LIKE, FØLG og SKRIV er tre stålplader, som magneten trækker ind, og på *lacag* kommer sedlerne |
+
+**Loopet:** stålpladerne og de sidste sedler bliver trukket ud af billedet, og magneten er på vej ind igen fra nederste venstre hjørne. Det er første billede.
+
+**Overgange:** elleve forskellige flyveture for de samme 170.000 spåner (`fej`, `sug`, `spraeng`, `fald`, `stig`, `ryst`, `hvirvel`, `dyk`, `bolge`, `ring`, `drys`). Der er ingen klip uden om ét: kraniet lander på et slag.
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Hele bordet var fyldt med spåner, og det blev til gråt mudder** (look-tjek: "for lidt ro"). Spånerne blev samlet om tingen, løse spåner sat ned til en femtedel, og måttens riller gjort halvt så dybe.
+- **Spånerne lagde sig i ringe om polerne i stedet for i buer mellem dem**, fordi de fulgte lysets kant. `Billede(..., s1=30)` følger nu kun feltet.
+- **Teksten druknede i spånerne.** Hvert ord skubber dem nu væk, når det lander (`skrub` i `tekst.py`). Det ser ud, som om ordet også er en magnet.
+- **Mercedesen kom frem i firkantede klumper med store huller.** De spåner, magneten rev ud af hjertet, blev holdt uden for billedet, til bilen var færdig. Nu slipper et billede sine spåner undervejs i skiftet (`tilstand` i `film.py`), så alle når frem. **Se tre billeder inde i hvert skift, ikke kun før og efter.**
+- **Titlen blinkede sort to gange på 0,4 sekund**, fordi hele billedet fløj ud og ind for hvert ord. Nu bliver ordet stående, og spånerne drysser videre til det næste (`drys`).
+- **Ét enkelt billede viste titlen midt i slutkortet, 0,27 s før loopet.** Loopet begyndte 7 tusindedele for tidligt, så billedet faldt mellem to skift. `come-my-way/enkelt.py` finder den slags; et kontaktark finder dem kun, hvis man er heldig.
+- **BOOM og POW blev brændt helt hvide.** Lyset i spånerne blev ganget op i selve det gemte billede, så det lagde sig oven i sig selv for hvert nyt billede. Ét stillbillede så rigtigt ud, men filmen gjorde ikke. Motoren kopierer nu altid billedet først. `come-my-way/taet.py` finder den slags: den regner billeder om for sig selv og sammenligner med de færdige bidder.
+- **Kun de ændrede billeder blev regnet om** (157 af 1.654) og sat ind i de færdige bidder. Det tog to minutter i stedet for syv.
+
+**Regler for stilen:** alt, der ikke er af metal, er spåner; alt af metal ligger ovenpå og kan trækkes. Rapperen er altid et billede af spåner, en silhuet eller et tryk. Ingen våben i nærheden af dem. Skift aldrig accentfarve.
+
 ## AM. Træsnit-motor (klar, endnu ikke brugt i en video)
 
 Kode: `template/traesnit/` (`ts.py` = farver, streg og tryk på washi-papir; `fig/` = figurer og tøj fra Blender lavet om til streg). `press()` trykker flade farver (C) og sort stregblok (K) med årer, ujævn farve og forskudte plader. Brug den, når lodtrækningen giver `haandvaerk`, og sangen kan bære et gammelt japansk eller nordisk træsnit.
