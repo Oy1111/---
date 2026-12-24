@@ -4,23 +4,24 @@ from f16 import *
 import bil
 ORD, N, T = laes('r15'); O_ = [w[1] for w in ORD]; HV, GR, OR = (240, 255, 248), (40, 235, 150), (255, 140, 48); U = ROD + 'ud/'; h2, w2 = H // 2, W // 2
 A_, B_, C_, D_ = .44, 2.50, 4.70, 7.08; BY, ENZ, TYP, MEN, SKY = O_[4], O_[9], O_[15], O_[16], O_[20]
-TX = Fraser(ORD, [(['KØRER TILBAGE', 'IND TIL *BYEN*'], B_), (["HUN VIL GERN'", 'BLANDE', '*ENZYM*'], C_), (['HUN FORTÆLLER,', "JEG' LIGE HENDES", '*TYPE,*'], 6.52), (['*MEN–*'], D_), (["JEG' ALLEREDE", 'PÅ *SKYEN*'], T + .3)], y=1090, cap=(92, 168), max=860, luft=36, farver=dict(n=HV, k=HV, i=HV), mellem=.26, ud=.20)
+TX = Fraser(ORD, [(['KØRER TILBAGE', 'IND TIL *BYEN*'], B_), (["HUN VIL GERN'", 'BLANDE', '*ENZYM*'], C_), (['HUN FORTÆLLER,', "JEG' LIGE HENDES", '*TYPE,*'], 6.52), (['*MEN–*'], D_), (["JEG' ALLEREDE PÅ", '*SKYEN*'], T + .3)], y=1090, cap=(92, 168), max=860, luft=36, farver=dict(n=HV, k=HV, i=HV), mellem=.26, ud=.20)
 def f3(*a): return np.array(a, f32) / 255
 @lru_cache(None)
 def net(): y, x = np.mgrid[0:h2, 0:w2].astype(f32); return x, y
 @lru_cache(None)
-def _st(seed, sx, sy, hh=h2 * 2): a = stoej(seed, w2 // max(1, sx // 2) + 2, hh // max(1, sy // 2) + 2, 1.6); a = cv2.resize(a, (w2, hh), interpolation=cv2.INTER_CUBIC); a = np.vstack([a[:hh - 160], a[hh - 160:] * np.linspace(1, 0, 160, dtype=f32)[:, None] + a[:160] * np.linspace(0, 1, 160, dtype=f32)[:, None]]); return (a / a.std()).astype(f32)
-def rul(seed, sx, sy, v): a = _st(seed, sx, sy); k = int(v) % (a.shape[0] - 160); i = (np.arange(h2) + k) % (a.shape[0] - 160); return a[i]
-RAMP = {'g': ([0, .22, .45, .70, .90, 1.25], [(0, 0, 0), (0, 34, 22), (4, 130, 80), (30, 230, 145), (150, 255, 205), (240, 255, 248)]), 'o': ([0, .22, .45, .70, .90, 1.25], [(0, 0, 0), (52, 10, 0), (190, 62, 8), (255, 138, 40), (255, 214, 130), (255, 250, 232)])}
+def _st(seed, sx, sy, hh=h2 * 2): a = stoej(seed, w2 // max(1, sx // 2) + 2, hh // max(1, sy // 2) + 2, 1.6); a = cv2.resize(a, (w2, hh), interpolation=cv2.INTER_CUBIC); a = np.vstack([a[hh - 160:] * np.linspace(1, 0, 160, dtype=f32)[:, None] + a[:160] * np.linspace(0, 1, 160, dtype=f32)[:, None], a[160:hh - 160]]); return (a / a.std()).astype(f32)
+def rul(seed, sx, sy, v): a = _st(seed, sx, sy); k = int(v) % a.shape[0]; i = (np.arange(h2) + k) % a.shape[0]; return a[i]
+RAMP = {'g': ([0, .22, .45, .70, .90, 1.25], [(0, 0, 0), (0, 26, 14), (4, 96, 54), (18, 178, 100), (96, 238, 168), (214, 255, 232)]), 'o': ([0, .22, .45, .70, .90, 1.25], [(0, 0, 0), (52, 10, 0), (190, 62, 8), (255, 138, 40), (255, 214, 130), (255, 250, 232)])}
 def farv(v, n='g'): a, b = RAMP[n]; b = np.array(b, f32) / 255; return np.dstack([np.interp(v, a, b[:, i]) for i in range(3)]).astype(f32)
 def ild(M, t, G=None, vind=(0., -1.), trin=15, skridt=11, fald=.90, seed=1, uro=1., kerne=1.):
+    trin, skridt, fald, uro = trin * 2, skridt / 2, fald ** .5, uro / 2
     """M = maske (540 x 960). Flammerne er masken, der bliver trukket med vinden og revet i strimler. Giver styrken 0-1,3"""
     x, y = net(); s = rul(seed, 5, 34, 210 * t); g = rul(seed + 1, 44, 60, 120 * t); s2 = rul(seed + 2, 8, 60, 330 * t); L = np.hypot(*vind) + 1e-6; vx, vy = vind[0], vind[1]; mx = x - vx * skridt - uro * 4.5 * g; my = y - vy * skridt + uro * 1.5 * s; b = M * np.clip(.86 + .42 * s, 0, 1.4); acc = np.zeros_like(M)
-    for i in range(trin): b = cv2.remap(b, mx, my, cv2.INTER_LINEAR, borderValue=0) * np.clip(fald + .13 * s2 + .06 * g, 0, 1.02); acc = np.maximum(acc, b * (1 - i / trin) ** .8)
-    kant = np.clip(M - pust(M, 5), 0, 1) * 2 + np.clip(M - pust(M, 14), 0, 1) * 1.0; ind = .36 + .16 * s + .15 * g + (.55 * (G - .42) if G is not None else 0) + .75 * kant; return np.maximum(np.clip(acc * .86, 0, 1.1) * (1 - .4 * M), M * np.clip(ind * kerne, 0, 1.3))
+    for i in range(trin): b = cv2.remap(b, mx, my, cv2.INTER_LINEAR, borderValue=0) * np.clip(fald + .065 * s2 + .03 * g, 0, 1.01); acc = np.maximum(acc, b * (1 - i / trin) ** .8)
+    acc = pust(acc, 2.2); kant = np.clip(M - pust(M, 5), 0, 1) * 2 + np.clip(M - pust(M, 14), 0, 1) * 1.0; ind = .40 + .10 * s + .13 * g + (.50 * (G - .42) if G is not None else 0) + .62 * kant; return np.maximum(np.clip(acc * .80, 0, 1.) * (1 - .62 * M), M * np.clip(ind * kerne, 0, 1.3))
 def halv(I): return cv2.resize(I, (W, H), interpolation=cv2.INTER_LINEAR)
-def glo(O, s=(9, 34, 90), a=(.35, .35, .30)): Q = cv2.resize(np.clip(O, 0, 1.6), (W // 4, H // 4), interpolation=cv2.INTER_AREA); return O + sum(cv2.resize(pust(Q, q / 4), (W, H), interpolation=cv2.INTER_LINEAR) * k for q, k in zip(s, a))
-def bund(t, col=(8, 40, 28), y0=700, st=1.): x, y = net(); g = rul(31, 150, 150, 14 * t); return halv((np.exp(-(((x - 270) / 330) ** 2 + ((y - y0 / 2) / 330) ** 2)) * (.62 + .30 * g))[..., None] * f3(*col) * st) + f3(3, 6, 5)
+def glo(O, s=(9, 34, 90), a=(.22, .20, .15)): Q = cv2.resize(np.clip(O, 0, 1.6), (W // 4, H // 4), interpolation=cv2.INTER_AREA); return O + sum(cv2.resize(pust(Q, q / 4), (W, H), interpolation=cv2.INTER_LINEAR) * k for q, k in zip(s, a))
+def bund(t, col=(8, 40, 28), y0=700, st=1.): x, y = net(); g = rul(31, 150, 150, 14 * t); return halv((np.exp(-(((x - 270) / 330) ** 2 + ((y - y0 / 2) / 330) ** 2)) * (.50 + .34 * g))[..., None] * f3(*col) * .62 * st) + f3(2, 4, 3)
 def gnister(c, t, x, y, n, a, seed=1, f=(255, 150, 60), op=520, sp=300, vx=0., t0=0., liv=1.):
     r = np.random.default_rng(seed)
     for i in range(n):
@@ -40,21 +41,21 @@ def revner(w, h, n, seed):
 @lru_cache(None)
 def sten(n, b, celler=150, seed=3):
     """fotoet som grå, revnet sten: (rgb, maske, revnernes form 0-1)"""
-    M, G = foto(n, b); h, w = M.shape; hh = pust(G, 1.2); G2 = np.clip((hh - np.percentile(hh[M > .5], 3)) / (np.percentile(hh[M > .5], 98) - np.percentile(hh[M > .5], 3)), 0, 1); st = stoej(seed, w, h, 2.2) * .5 + stoej(seed + 1, w, h, 6) * .5 + stoej(seed + 2, w, h, 1.) * .3; R1, R2 = revner(w, h, celler, seed), revner(w, h, celler * 6, seed + 9); z = 9 * G2 + 1.1 * st - 5 * np.exp(-(R1 / 3.) ** 2) - 1.6 * np.exp(-(R2 / 1.6) ** 2); gx, gy = cv2.Sobel(z.astype(f32), cv2.CV_32F, 1, 0) / 8, cv2.Sobel(z.astype(f32), cv2.CV_32F, 0, 1) / 8; L = np.clip(.52 - .55 * gx - .75 * gy, .05, 1.5); C = (.06 + .55 * G2 ** 1.1)[..., None] * L[..., None] * f3(190, 214, 204); return C.astype(f32), M, np.exp(-(R1 / 3.4) ** 2).astype(f32) + .45 * np.exp(-(R1 / 9) ** 2).astype(f32)
+    M, G = foto(n, b); h, w = M.shape; hh = pust(G, 1.2); kr = ss(.50, .62, np.arange(h, dtype=f32) / h)[:, None] if n == 'mand' else 0.; hh = hh * (1 - kr) + pust(G, 11) * kr; G2 = np.clip((hh - np.percentile(hh[M > .5], 3)) / (np.percentile(hh[M > .5], 98) - np.percentile(hh[M > .5], 3)), 0, 1); st = stoej(seed, w, h, 2.2) * .5 + stoej(seed + 1, w, h, 6) * .5 + stoej(seed + 2, w, h, 1.) * .3; R1, R2 = revner(w, h, celler, seed), revner(w, h, celler * 6, seed + 9); z = 9 * G2 + 1.1 * st - 5 * np.exp(-(R1 / 3.) ** 2) - 1.6 * np.exp(-(R2 / 1.6) ** 2); gx, gy = cv2.Sobel(z.astype(f32), cv2.CV_32F, 1, 0) / 8, cv2.Sobel(z.astype(f32), cv2.CV_32F, 0, 1) / 8; L = np.clip(.52 - .55 * gx - .75 * gy, .05, 1.5); C = (.06 + .55 * G2 ** 1.1)[..., None] * L[..., None] * f3(190, 214, 204); return C.astype(f32), M, np.exp(-(R1 / 3.4) ** 2).astype(f32) + .45 * np.exp(-(R1 / 9) ** 2).astype(f32)
 def hel(q, *a, **k): return laeg(q, *a, w=W, h=H, **k)
 def neon(c, tegn, f=(120, 255, 200), a=1., w=6):
     tegn(c, lambda q=1.: P(f, .55 * a, w * 3.2 * q, sloer=11)); tegn(c, lambda q=1.: P(f, a, w * q)); tegn(c, lambda q=1.: P((255, 255, 250), .85 * a, w * .42 * q))
 # ---------- 0: tændstikken ----------
 @lru_cache(None)
 def _stik():
-    y, x = np.mgrid[0:H, 0:W].astype(f32); a = np.radians(-52); u, v = (x - 400) * np.cos(a) + (y - 900) * np.sin(a), -(x - 400) * np.sin(a) + (y - 900) * np.cos(a); n = stoej(41, W, H, 3) * .5 + stoej(42, W, H, 11) * .5; k = np.clip(1 - (u / 236) ** 2 - (v / 148) ** 2 + .045 * n, 0, 1); zk = 150 * np.sqrt(k) + 5 * n; mh = ss(0, .05, k); tr = stoej(43, W, 60, 2.); tr = cv2.resize(tr, (W, H)); g = cv2.remap(cv2.resize(stoej(44, 12, H, 1.2), (W, H), interpolation=cv2.INTER_CUBIC).astype(f32), np.clip(u * .3 + 400, 0, W - 1).astype(f32), np.clip(v * 3 + 900, 0, H - 1).astype(f32), cv2.INTER_LINEAR); ms = (u > 90) * ss(84, 80, np.abs(v)) * 1.; return u, v, zk.astype(f32), mh.astype(f32), g.astype(f32), ms.astype(f32), n.astype(f32)
+    y, x = np.mgrid[0:H, 0:W].astype(f32); a = np.radians(-52); u, v = (x - 400) * np.cos(a) + (y - 900) * np.sin(a), -(x - 400) * np.sin(a) + (y - 900) * np.cos(a); n = stoej(41, W, H, 3) * .5 + stoej(42, W, H, 11) * .5; n = n * .5 + stoej(46, W, H, 1.6) * .22; k = np.clip(1 - (u / 236) ** 2 - (v / 148) ** 2 + .035 * n, 0, 1); zk = 150 * np.sqrt(k) + 2.4 * n; mh = ss(0, .05, k); tr = stoej(43, W, 60, 2.); tr = cv2.resize(tr, (W, H)); g = cv2.remap(cv2.resize(stoej(44, 12, H, 1.2), (W, H), interpolation=cv2.INTER_CUBIC).astype(f32), np.clip(u * .3 + 400, 0, W - 1).astype(f32), np.clip(v * 3 + 900, 0, H - 1).astype(f32), cv2.INTER_LINEAR); ms = (u > 90) * ss(84, 80, np.abs(v)) * 1.; return u, v, zk.astype(f32), mh.astype(f32), g.astype(f32), ms.astype(f32), n.astype(f32)
 def taend(t):
     """tændstikken stryges: gnist -> glød -> hvidt"""
     u, v, zk, mh, g, ms, n = _stik(); k = float(np.clip((t + .30) / .72, 0, 1)); d = 46 * k; fl = (.06 + 2.6 * k ** 3.2) * (1 + .12 * np.sin(70 * t)); gx, gy = cv2.Sobel(zk, cv2.CV_32F, 1, 0) / 8, cv2.Sobel(zk, cv2.CV_32F, 0, 1) / 8; y, x = np.mgrid[0:H, 0:W].astype(f32); lx, ly = 300 - x, 1070 - y; r = np.hypot(lx, ly) + 40; nz = 1 / np.sqrt(1 + gx ** 2 + gy ** 2); lam = np.clip((-gx * lx / r - gy * ly / r + .30) * nz, 0, 1) * (260 / r) ** 1.35; ho = f3(120, 92, 78) * (.9 + .16 * n)[..., None]; tr = f3(214, 164, 92) * (.86 + .22 * g)[..., None] * np.where(np.abs(v)[..., None] < 40, 1., .55) ; S = tr * ((260 / r) ** 1.3 * .9)[..., None]; O = np.zeros((H, W, 3), f32) + f3(4, 7, 6); bord = ss(1086, 1100, y) * (.5 + .22 * _bordstr()) * (300 / r) ** 1.5; O = O + bord[..., None] * f3(96, 62, 40) * fl
     O = O * (1 - ms[..., None]) + S * fl * ms[..., None] + f3(20, 18, 16) * ms[..., None] * .25; O = O * (1 - mh[..., None]) + (ho * lam[..., None] * fl * 1.7 + f3(20, 20, 20) * .35) * mh[..., None]; O = O + (np.exp(-(r / (40 + 130 * k ** 2)) ** 1.2) * fl * 1.0)[..., None] * f3(255, 224, 150)
     q = flade(lambda c: gnister(c, t + 3, 300, 1080, int(10 + 90 * k), .5 + .5 * k, 7, (255, 176, 80), 430, 620, 60, 0, .5)); O = np.roll(O, int(d), axis=1) if 0 else O; return O + q[..., :3]
 @lru_cache(None)
-def _bordstr(): return cv2.resize(stoej(45, W, 140, 2.2), (W, H), interpolation=cv2.INTER_CUBIC).astype(f32)
+def _bordstr(): return cv2.resize(stoej(45, 60, H, 2.6), (W, H), interpolation=cv2.INTER_CUBIC).astype(f32)
 # ---------- 1: bilen af ild ind til byen ----------
 @lru_cache(None)
 def bilmaske(): q = flade(lambda c: bil.tegn(c, 'krom', 270, 420, 400, visning='side', gulv=False, px=800), w2, h2); a = q[..., 3]; return a, np.where(a > .1, q[..., 1] / np.maximum(a, .1), 0)
@@ -69,10 +70,10 @@ def skyline():
         x += b + int(r.integers(-6, 12))
     e = np.clip(M - cv2.erode(M, np.ones((5, 5))), 0, 1); return M, L, e
 def korsel(t):
-    u = t - A_; k = float(ss(BY - .30, BY + .25, t)); M, G = bilmaske(); dx = 26 * np.sin(1.4 * u) - 14; hop = 2.2 * abs(np.sin(9 * t)); M = np.roll(np.roll(M, int(dx), 1), -int(hop), 0); G = np.roll(np.roll(G, int(dx), 1), -int(hop), 0); v = ild(M, t, G, (-1.65, -.62), 20, 11, .925, 1, 1.0, 1.0); F = farv(v); O = bund(t, (10, 44, 30), 760) + bund(t + 9, (70, 30, 10), 900, k * 1.2)
-    m, l, e = skyline(); hy = 978; op = float(ud(np.clip((t - BY + .28) / .5, 0, 1))); X = int(150 * u) % 300; hh = int(400 * op)
-    if hh > 4: s = m[:hh, X:X + W], l[:hh, X:X + W], e[:hh, X:X + W]; Y = hy - hh; O[Y:hy] = O[Y:hy] * (1 - s[0][..., None] * .92) + s[1] * .95 + s[2][..., None] * f3(255, 120, 40) * .55
-    fu = np.vstack([F[:hy // 2], np.zeros_like(F)[:h2 - hy // 2]]); O = O + halv(fu)
+    u = t - A_; k = float(ss(BY - .30, BY + .25, t)); M, G = bilmaske(); dx = 26 * np.sin(1.4 * u) - 14; hop = 2.2 * abs(np.sin(9 * t)); M = np.roll(np.roll(M, int(dx), 1), -int(hop), 0); G = np.roll(np.roll(G, int(dx), 1), -int(hop), 0); v = ild(M, t, G, (-1.65, -.62), 34, 6, .955, 1, .7, 1.0); F = farv(v); O = bund(t, (10, 44, 30), 760) + bund(t + 9, (70, 30, 10), 900, k * 1.2)
+    m, l, e = [cv2.resize(q, (2100, 588), interpolation=cv2.INTER_NEAREST) for q in skyline()]; hy = 978; op = float(ud(np.clip((t - BY + .28) / .5, 0, 1))); X = 150 + int(150 * u); hh = int(560 * op)
+    if hh > 4: s = m[:hh, X:X + W], l[:hh, X:X + W], e[:hh, X:X + W]; Y = hy - hh; O[Y:hy] = O[Y:hy] * (1 - s[0][..., None] * .9) + s[1] * .8 + s[2][..., None] * f3(255, 120, 40) * .42
+    fu = np.vstack([F[:hy // 2], np.zeros_like(F)[:h2 - hy // 2]]); mu = halv(np.maximum(M, pust(M, 6) * .7)); mu[hy:] = 0; O = O * (1 - .88 * mu[..., None]) + halv(fu)
     def tegn(c):
         cx, cy = 540 + 2 * dx, 840 - 2 * hop
         for i in range(24): r = np.random.default_rng(i); yy = r.uniform(620, 960); q = ((t * r.uniform(1.5, 3) + r.random()) % 1); xx = W + 300 - 1900 * q; c.drawLine(xx, yy, xx + r.uniform(60, 260), yy, P((90, 255, 180), .10 + .16 * r.random(), r.uniform(1, 3)))
@@ -85,7 +86,7 @@ FX, FY = 430, 860                                       # kolbens midte
 def kolbe(c, p):
     k = blod([(-44, -250), (-44, -120), (-70, -60), (-168, 128), (-172, 176), (-138, 200), (138, 200), (172, 176), (168, 128), (70, -60), (44, -120), (44, -250)], False); c.drawPath(k, p()); c.drawRRect(RR(-60, -272, 60, -248, 11), p()); [c.drawLine(74 + 13 * i, 26 + 34 * i, 104 + 13 * i, 26 + 34 * i, p(.7)) for i in range(4)]
 def lab(t):
-    u = t - B_; e = float(ss(ENZ - .05, ENZ + .10, t)); M0, G0 = foto('haand', 560); vip = 5 * np.sin(2.2 * u) - 7 * float(ss(0, .5, u)); hx_, hy_ = 790 + 260 * (1 - float(ud(np.clip(u / .34, 0, 1)))), 560 + 8 * np.sin(3 * t); M = laeg(M0, hx_ / 2, hy_ / 2, -112 + vip); G = laeg(G0, hx_ / 2, hy_ / 2, -112 + vip); F = farv(ild(M, t, G, (-.25, -1.), 14, 11, .90, 5)); O = bund(t, (9, 46, 32), 800, 1.1) + bund(t + 5, (110, 44, 12), 820, 1.3 * e)
+    u = t - B_; e = float(ss(ENZ - .05, ENZ + .10, t)); M0, G0 = foto('haand', 560); vip = 5 * np.sin(2.2 * u) - 7 * float(ss(0, .5, u)); hx_, hy_ = 790 + 260 * (1 - float(ud(np.clip(u / .34, 0, 1)))), 560 + 8 * np.sin(3 * t); M = laeg(M0, hx_ / 2, hy_ / 2, -112 + vip); G = laeg(G0, hx_ / 2, hy_ / 2, -112 + vip); F = farv(ild(M, t, G, (-.25, -1.), 14, 11, .90, 5)); O = bund(t, (9, 46, 32), 800, 1.1) + bund(t + 5, (110, 44, 12), 820, 1.1 * e)
     a = np.radians(-112 + vip); f = lambda x, y: (hx_ + (x * np.cos(a) - y * np.sin(a)), hy_ + (x * np.sin(a) + y * np.cos(a))); s = 2 * 560 / 1099; tx, ty = 47 * s, -160 * s; op = f(tx, ty - 245)
     def roer(c, p): c.save(); c.translate(hx_, hy_); c.rotate(-112 + vip); c.translate(tx, ty); c.drawPath(blod([(-38, -240), (-38, 150), (-22, 186), (0, 194), (22, 186), (38, 150), (38, -240)], False), p()); c.drawRRect(RR(-50, -256, 50, -238, 8), p()); c.restore()
     def bag(c):
@@ -98,7 +99,7 @@ def lab(t):
         for i, (x, y, s_) in enumerate(((150, 480, .8), (890, 960, .74), (196, 1010, .5), (670, 330, .5))): molekyle(c, x + 10 * np.sin(t + i), y - 30 * u, 62 * s_, 14 * t + 40 * i, float(ss(.2 + .3 * i, .5 + .3 * i, u)) * .75, (255, 170, 90) if i % 2 else (90, 255, 180))
         if e > 0: gnister(c, t, FX, FY - 260, 150, e, 9, (255, 170, 80), 700, 720, 0, 0, .55); gnister(c, t, FX, FY - 250, 80, e, 19, (80, 255, 170), 760, 560, 0, 0, .6)
     q = flade(bag); O = O * (1 - .3 * q[..., 3:]) + q[..., :3]
-    if e > 0: m = np.zeros((h2, w2), f32); cv2.ellipse(m, (FX // 2, (FY - 262) // 2), (32, 12), 0, 0, 360, 1., -1); O = O + halv(farv(ild(pust(m, 2) * e * 1.3, t, None, (0, -1), 24, 11, .95, 9, 2.2), 'o')) * 1.1 + halv(farv(ild(pust(m, 3) * e, t + 2, None, (.1, -1), 24, 12, .96, 13, 3.), 'g')) * .6
+    if e > 0: m = np.zeros((h2, w2), f32); cv2.ellipse(m, (FX // 2, (FY - 262) // 2), (32, 12), 0, 0, 360, 1., -1); O = O + halv(farv(ild(pust(m, 2) * e * 1.3, t, None, (0, -1), 24, 11, .95, 9, 2.2), 'o')) * .9 + halv(farv(ild(pust(m, 3) * e, t + 2, None, (.1, -1), 24, 12, .96, 13, 3.), 'g')) * .35
     return glo(O + halv(F))
 def molekyle(c, x, y, r, v, a, f):
     def g(c, p):
@@ -106,10 +107,10 @@ def molekyle(c, x, y, r, v, a, f):
     a > 0 and (c.save(), c.translate(x, y), c.rotate(v), neon(c, g, f, a, 3.6), c.restore())
 # ---------- 3: hun hvisker, og stenen gløder ----------
 def hvisk(t):
-    u = t - C_; g = float(ss(TYP - .06, TYP + .28, t) * (1 - ss(MEN - .06, MEN + .16, t))); ud_ = float(ss(MEN - .02, MEN + .42, t)); C, M, V = sten('mand', 1240, 210, 3); z = 1 + .03 * u; X, Y = 250 - 6 * u, 690; f = lambda q: hel(q, X, Y, 2 * np.sin(1.2 * t) - 1.5, 1., z); c3, m, v = f(C), f(M)[..., None], f(V)[..., None]; O = bund(t, (10, 50, 34), 640, 1.1); O = O * (1 - m) + c3 * m
+    u = t - C_; g = float(ss(TYP - .06, TYP + .28, t) * (1 - ss(MEN - .06, MEN + .16, t))); ud_ = float(ss(MEN - .02, MEN + .42, t)); C, M, V = sten('mand', 1240, 210, 3); z = 1.04 + .03 * u; X, Y = 236 - 6 * u, 720; f = lambda q: hel(q, X, Y, 2 * np.sin(1.2 * t) - 1.5, 1., z); c3, m, v = f(C), f(M)[..., None], f(V)[..., None]; m = m * (1 - ss(980, 1150, np.arange(H, dtype=f32))[:, None, None]); O = bund(t, (10, 50, 34), 640, 1.1); O = O * (1 - m) + c3 * m
     x, y = np.meshgrid(np.arange(W, dtype=f32), np.arange(H, dtype=f32)); hx_, hy_ = 330, 990; d = np.hypot(x - hx_, y - hy_)[..., None]; ra = 60 + 1100 * float(ss(TYP - .05, TYP + .42, t)); gl = np.exp(-(d / 190) ** 2) * .5 * (1 + .3 * np.sin(8 * t)) * (1 - ud_) + g * (1 - ss(ra - 160, ra, d)); O = O + v * m * gl * f3(255, 110, 28) * 1.5 + m * gl * .10 * f3(255, 100, 30)
     kan = np.clip(m[..., 0] - pust(np.roll(m[..., 0], -14, 1), 9), 0, 1)[..., None] * ss(300, 560, x)[..., None]; O = O + kan * f3(60, 255, 165) * .9 * (1 - .8 * ud_)
-    K0, KG = foto('kvinde', 440); a = 1 - ud_; xk = 800 - 22 * float(ss(0, 1.2, u)) + 160 * ud_; K = laeg(K0, xk / 2, 760 / 2, 3 * np.sin(1.6 * t) - 5, -1., 1.05); G = laeg(KG, xk / 2, 760 / 2, 3 * np.sin(1.6 * t) - 5, -1., 1.05); yy = net()[1]; K = K * (1 - ss(520, 620, yy)); n = rul(23, 30, 30, 90 * t); K = K * ss(ud_ * 2.6 - 1.5, ud_ * 2.6 - 1.1, n) if ud_ > 0 else K; O = O * (1 - .8 * halv(K)[..., None]) + halv(farv(ild(K, t, G, (.35, -1.), 17, 11, .92, 3))) * 1.05
+    K0, KG = foto('kvinde', 440); a = 1 - ud_; xk = 800 - 22 * float(ss(0, 1.2, u)) + 160 * ud_; K = laeg(K0, xk / 2, 760 / 2, 3 * np.sin(1.6 * t) - 5, -1., 1.05); G = laeg(KG, xk / 2, 760 / 2, 3 * np.sin(1.6 * t) - 5, -1., 1.05); yy = net()[1]; G = .42 + (pust(G, 1.5) - .30) * .9; K = K * (1 - ss(520, 620, yy)); K = K * (1 - ud_) ** 1.2; O = O * (1 - .8 * halv(K)[..., None]) + halv(farv(ild(K, t, G, (.35 + 1.5 * ud_, -1.), 17 + int(15 * ud_), 11, .92 + .03 * ud_, 3))) * 1.05
     def h(c):
         p = 1 + .13 * abs(np.sin(np.pi * 1.7 * t)) + .5 * g; k = lambda q, w: (c.save(), c.translate(hx_, hy_), c.scale(p, p), c.drawPath(sk_hjerte(0, 0, 44), q), c.restore()); a = 1 - ud_
         if a > 0: k(P((255, 120, 36), .7 * a, sloer=24), 0); k(P((255, 170, 80), .85 * a), 0); k(P((255, 246, 214), a, 5), 0)
@@ -120,9 +121,8 @@ def sk_hjerte(x, y, r): p = skia.Path(); p.moveTo(x, y + r); p.cubicTo(x - r * 1
 # ---------- 4: på skyen over byen ----------
 @lru_cache(None)
 def skyen():
-    w, h = 1240, 640; y, x = np.mgrid[0:h, 0:w].astype(f32); r = np.random.default_rng(8); z = np.zeros((h, w), f32); f = stoej(61, w, h, 60) * .5 + stoej(62, w, h, 24) * .32 + stoej(63, w, h, 9) * .16; xx, yy = x + 26 * f, y + 22 * stoej(64, w, h, 34)
-    for bx, by, br in [(210, 420, 120), (330, 350, 150), (480, 380, 170), (640, 350, 190), (800, 370, 170), (950, 390, 150), (1060, 430, 110), (560, 450, 150), (760, 460, 150), (400, 460, 130), (900, 470, 120)] + [(r.uniform(160, 1080), r.uniform(330, 480), r.uniform(50, 100)) for _ in range(26)]: d = 1 - ((xx - bx) / br) ** 2 - ((yy - by) / (br * .82)) ** 2; z = np.maximum(z, br * np.sqrt(np.clip(d, 0, 1)))
-    z = pust(z, 5) + 15 * f; gx, gy = cv2.Sobel(z, cv2.CV_32F, 1, 0) / 8, cv2.Sobel(z, cv2.CV_32F, 0, 1) / 8; n = 1 / np.sqrt(1 + gx ** 2 + gy ** 2); l = lambda a, b, c: np.clip((-gx * a - gy * b + c) * n / np.sqrt(a * a + b * b + c * c), 0, 1); al = ss(18, 74, z); return al.astype(f32), np.dstack([l(-.2, -1, .45)[..., None] * f3(150, 190, 176) * .85 + l(.1, 1., .15)[..., None] * f3(20, 220, 130) * .75 + l(1., .5, .2)[..., None] * f3(255, 120, 40) * .30 + f3(10, 22, 18)]).astype(f32)
+    """en rigtig sky (Burst puffy-cloud), klippet fri af det blå og lyst op nedefra af den grønne by"""
+    I = cv2.imread(U + 'sky.jpg').astype(f32) / 255; h = 760; w = int(h * I.shape[1] / I.shape[0]); I = cv2.resize(I, (w, h), interpolation=cv2.INTER_AREA); y = np.linspace(0, 1, h, dtype=f32)[:, None]; x = np.linspace(0, 1, w, dtype=f32)[None]; q = I[..., 2] / np.maximum(I[..., 0], .02); al = pust(ss(.47, .74, q), .8) * ss(.88, .80, y) * ss(0, .05, x) * ss(.97, .86, x); L = np.clip((I @ f32([.2, .4, .4]) - .22) / .62, 0, 1.1); k = ss(.30, .85, y)[..., None]; C = (L ** 1.25)[..., None] * (f3(176, 226, 206) * (1 - k) + f3(60, 226, 150) * k) * .86 + (np.clip(1 - np.abs(L - .55) * 3, 0, 1) * ss(.55, 1., x))[..., None] * f3(90, 40, 12) * .6 + f3(5, 16, 12); return al.astype(f32), C.astype(f32)
 @lru_cache(None)
 def liggende():
     C, M, V = [q.copy() for q in sten('ligger', 1000, 120, 5)]; return C, M, V
@@ -130,13 +130,14 @@ def paasky(t):
     u = t - D_; a, s = skyen(); y0 = 700 + 90 * (1 - float(ud(np.clip(u / .9, 0, 1)))) - 10 * u + 9 * np.sin(1.7 * t); O = bund(t, (10, 46, 32), 640, 1.1) + bund(t + 3, (96, 42, 14), 1560, 1.7); r = np.random.default_rng(21)
     def by(c):
         for i in range(210): p = r.random(); y = 1010 + 930 * p ** 1.6; x = r.uniform(-60, 1140) + 26 * u * p; q = 3 + 34 * p ** 1.7 * r.uniform(.6, 1.2); f = [(255, 160, 56), (255, 160, 56), (60, 240, 150), (240, 240, 226)][r.integers(0, 4)]; c.drawCircle(x, y - 34 * u * p, q, P(f, r.uniform(.25, .8) * (1 - .35 * p) * (.8 + .2 * np.sin(5 * t + i)))); q > 9 and c.drawCircle(x, y - 34 * u * p, q, P(f, .5, 1.6))
-    q = flade(by); O = O + q[..., :3] * .85; C, M, V = liggende(); X = 560 + 8 * np.sin(t)
+    q = flade(by); O = O + q[..., :3] * .85; C, M, V = liggende(); X = 590 + 8 * np.sin(t)
     def pl(q, w, x, y, s=1., rot=0.): return hel(q, x, y, rot, 1., s)
-    sA, sC = pl(a, 0, 540, y0 + 220), pl(s, 0, 540, y0 + 220); O = O * (1 - sA[..., None] * .96) + sC * sA[..., None]; g = float(ss(SKY - .05, SKY + .2, t))
-    m, c3, v = pl(M, 0, X - 16, y0 - 6, 1.02, -1.5)[..., None], pl(C, 0, X - 16, y0 - 6, 1.02, -1.5), pl(V, 0, X - 16, y0 - 6, 1.02, -1.5)[..., None]; hm = flade(lambda c: (c.drawOval(R(196, y0 + 62, 318, y0 + 170), P((255, 255, 255))), c.drawPath(blod([(186, y0 + 96), (204, y0 + 56), (262, y0 + 48), (270, y0 + 66), (214, y0 + 118)]), P((255, 255, 255)))))[..., 3:]; O = O * (1 - hm) + f3(70, 80, 76) * (.55 + .4 * _bordstr()[..., None] * .3) * hm; O = O * (1 - m) + c3 * m; O = O + v * m * f3(255, 110, 28) * (.55 + .45 * np.sin(4 * t) * .4 + .8 * g); ka = np.clip(np.maximum(m, hm)[..., 0] - pust(np.roll(np.maximum(m, hm)[..., 0], 9, 0), 6), 0, 1)[..., None]; O = O + ka * f3(110, 255, 190) * .75
-    fr = pl(a, 0, 560, y0 + 330, .96)[..., None]; fr = fr * ss(y0 + 152, y0 + 236, np.arange(H, dtype=f32))[:, None, None]; O = O * (1 - fr) + pl(s, 0, 560, y0 + 330, .96) * fr
+    def sky_(O, x, y, sc, sx=1., lu=1.): A_, C_2 = hel(a, x, y, 0, sx, sc)[..., None], hel(s, x, y, 0, sx, sc); return O * (1 - A_) + C_2 * A_ * lu
+    O = sky_(O, 566, y0 + 8, 1.04, 1., .80); g = float(ss(SKY - .05, SKY + .2, t))
+    m, c3, v = pl(M, 0, X - 16, y0 - 6, 1.02, -1.5)[..., None], pl(C, 0, X - 16, y0 - 6, 1.02, -1.5), pl(V, 0, X - 16, y0 - 6, 1.02, -1.5)[..., None]; O = O * (1 - m) + c3 * m; O = O + v * m * f3(255, 110, 28) * (.55 + .45 * np.sin(4 * t) * .4 + .8 * g); ka = np.clip(m[..., 0] - pust(np.roll(m[..., 0], 9, 0), 6), 0, 1)[..., None]; O = O + ka * f3(110, 255, 190) * .75
+    O = sky_(O, 800, y0 + 292, .86, -1., .92); O = sky_(O, 545, y0 + 236, .52, -1., .96); O = sky_(O, 352, y0 + 172, .56, 1., 1.0); O = sky_(O, 90, y0 + 240, .5, -1., .95); O = sky_(O, 330, y0 + 340, .74, 1., .9)
     def ro(c):
-        for j in range(22): p = (t * .40 + j / 22) % 1; c.drawCircle(300 + 70 * np.sin(4.6 * p + 1.3 * t) * p + 60 * p, y0 + 60 - 480 * p, 8 + 58 * p, P((120, 255, 196), .17 * (1 - p) * min(1, 7 * p), sloer=9 + 16 * p))
+        for j in range(22): p = (t * .40 + j / 22) % 1; c.drawCircle(290 + 70 * np.sin(4.6 * p + 1.3 * t) * p + 60 * p, y0 + 60 - 480 * p, 8 + 58 * p, P((120, 255, 196), .17 * (1 - p) * min(1, 7 * p), sloer=9 + 16 * p))
         gnister(c, t, 540, 1240, 80, .8, 33, (255, 160, 70), 900, 1300, 0, 0, 1.6)
     q = flade(ro); return glo(O + q[..., :3])
 def tekst(c, t):
