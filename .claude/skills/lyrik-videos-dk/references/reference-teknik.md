@@ -58,6 +58,24 @@ Skrevet 2026-12-23, efter at alle 16 videoer blev set igennem i tætte ark (og 2
 - **Sådan kommer roen:** vælg én bund (papir, væg, sort, foto) og lad den fylde mindst halvdelen. Lad tingen komme ind, gøre sit og gå ud igen, i stedet for at stable ti ting. Sluk for alt bag teksten.
 - **Sådan bliver farven rigtig:** læg hele billedet i én tone, og giv kun ét ord eller én ting accentfarven.
 
+## 2b2. Lys, skygge og korn (målt 2026-12-24, efter "det er ikke den rigtige stil")
+
+`look_tjek.py` måler nu også **lys og skygge**: hvor meget af billedet, der går blødt fra lyst til mørkt, som når en lampe rammer noget rigtigt. Midten af tallene for hver video:
+
+| | Lys og skygge | Under grænsen (0,17) |
+|---|---|---|
+| De 16 referencer | 0,42 (fra 0,08 til 0,57) | 1 af 16 |
+| De seks nye i `template/lys/` | 0,35 (fra 0,26 til 0,43) | 0 af 6 |
+| De 12 flade idéer, brugeren sagde nej til | 0,13 | 8 af 12 |
+
+Fire af de flade slap altså igennem. Tallet fanger det værste, men øjnene afgør det: *kunne det være et fotografi eller et klip fra en musikvideo?*
+
+- **Lyset har en retning.** Én varm eller kold lampe fra siden, og en meget svagere i den modsatte farve. Aldrig jævnt lys.
+- **Bunden er et rigtigt materiale:** asfalt, sand, vand, metal, træ, papir. Ikke en farve.
+- **Kanterne bliver mørkere**, og det lyseste sted er dér, hvor ordet eller tingen er.
+- **Kornet er fint og svagt.** Vores første forsøg havde halvanden gang så meget som referencerne.
+- **Teksten er med i scenen:** den har en blød skygge på det, den står foran, og en smule struktur. Den er ellers helt ren.
+
 ## 2c. Hvordan de er bygget (talt op 2026-12-24)
 
 Tabellen står i `reference-katalog.md`, sæt X. Kort sagt: 16 referencer bruger ti forskellige former, og ingen af dem er "ét sted, hvor hvert ord bliver til en ting", som 9 af vores 14 seneste var. Lodtrækningen trækker derfor en form, og formen bliver bestemt **før** materialet: en tæller, en søgning og et portræt bliver tre forskellige videoer, også hvis alle tre er papirklip.

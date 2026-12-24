@@ -7,11 +7,12 @@ Alle stile, der er lavet til lyrik-videoerne: 85 i alt. **Brugeren kan sige navn
 | trække udseende og opbygning til en ny video | `python3 stile/vaelg_stil.py "Kunstner - Titel"` |
 | se idéerne til 62 rigtige sange (12 af dem med billede og nummer) | `python3 stile/vaelg_stil.py --ideer`, `12-nye-ideer.jpg` |
 | se de 12 i bevægelse (24 s) | `python3 template/ide/klip12.py video ud.mp4 lyd.wav` i skillets mappe (se `template/ide/README.md`) |
-| bruge en af de 12 ("brug nummer 7", "idé 7") | `python3 stile/vaelg_stil.py --brug "nummer 7"` |
+| bruge en af de seks nye stile ("brug nummer 3", "stil 3", "brug TV-muren") | `python3 stile/vaelg_stil.py --brug "nummer 3"` |
+| bruge en af de 12 idéer ("idé 3", "nummer 7" til 12) | `python3 stile/vaelg_stil.py --brug "idé 3"` |
 | se, om en idé ligner noget, vi har lavet | `python3 stile/vaelg_stil.py --ide "tingen stedet grebet"` |
 | hente en gemt stil frem ("brug Piñataen", "den med ænderne", "3D") | `python3 stile/vaelg_stil.py --brug "NAVN"` |
 | se hele listen, delt op efter udseende | `python3 stile/vaelg_stil.py --liste` |
-| se dem alle med billeder og navn | `Stil-katalog.pdf`, `otte-flade.jpg` og `3d-stilene.jpg` (lav dem om med `python3 stile/katalog.py`, når en stil er kommet til) |
+| se dem alle med billeder og navn | `Stil-katalog.pdf`, `seks-nye-stile.jpg`, `otte-flade.jpg` og `3d-stilene.jpg` (lav dem om med `python3 stile/katalog.py`, når en stil er kommet til) |
 | tjekke prøvebilleder, før resten bygges | `python3 stile/look_tjek.py a.png b.png c.png` |
 | lave filen, brugeren kan gemme på sin konto ("Save plugin") | `python3 stile/konto_fil.py mappe`, og send `mappe/lyrik-videos-dk.plugin` |
 | gemme en færdig video i historikken | `python3 stile/vaelg_stil.py --gem "Sang" "Stil" medie-id udseende cover-rolle form` |
@@ -24,9 +25,22 @@ Sådan genbruges en stil:
 3. Behold motoren, rekvisitterne og stilens regler. Skriv scenerne om ud fra en **ny idé fra den nye sang** (én bogstavelig scene pr. linje). Samme stil er ikke samme video.
 4. Regler, der altid gælder: sømløst loop, vandmærke i midten (RAPFRADK på danske sange, MUSICFRAMES på engelske), kun sangens egen lyd, ægte mærker, LIKE / FØLG / SKRIV-outro.
 
+## Seks nye stile med rigtige billeder og rigtigt lys (den rigtige stil)
+
+Lavet 2026-12-24, efter at brugeren sagde nej til de flade idéer, og sendt som ét klip på 36 sekunder. De er prøvet som korte scener og klar til hele videoer. **Koden er `template/lys/`** (begynd i README dér), og opskriften er §AV. Rene numre fra 1 til 6 er dem.
+
+| Nr. | Navn | Udseende | Lyset | Preview |
+|---|---|---|---|---|
+| 1 | **Mørkekammeret** | rapperens foto i fremkalderen, negativ bliver til positiv | rødt, og et hvidt spot | ![](preview/moerkekammeret.jpg) |
+| 2 | **Køleskabet** | varerne på hylderne fortæller linjen, coveret er en magnet på døren | køleskabets eget kolde lys | ![](preview/koeleskabet.jpg) |
+| 3 | **TV-muren** | syv gamle fjernsyn, der til sidst viser ét ansigt | kun skærmene | ![](preview/tvmuren.jpg) |
+| 4 | **Vandpytten** | våd asfalt, hvor huse, måne og vinduer kun ses som spejling | måne, telefon og ét vindue | ![](preview/vandpytten.jpg) |
+| 5 | **Sandet** | polaroids og boardingkort i sandet, et flys skygge | lav sol gennem palmer | ![](preview/sandet.jpg) |
+| 6 | **Søgelyset** | ting og ord, der flyder og synker i sort hav | én lyskegle | ![](preview/soegelyset.jpg) |
+
 ## Otte flade stilarter, der ligger klar
 
-**Brug dem kun, når brugeren nævner dem, eller når lodtrækningen giver det udseende, og giv dem lys, skygge og korn** (rettet 2026-12-24 kl. 09.48). Prøvet i et klip på 20 sekunder af Rica, som brugeren fik 2026-12-24, men ikke brugt i en hel video endnu. Brugeren kan sige navnet eller nummeret ("brug stil 3"), og lodtrækningen kan trække dem. Et rent nummer ("nummer 3") er de 12 nye idéer, for det ark er nyere. Kode, materiale og fælder: `../template/look/README.md`. Listen er `klar.json`. Er en af dem blevet til en hel video, så får den sin egen række i `kartotek.json` som alle andre stile.
+**Brug dem kun, når brugeren nævner dem, eller når lodtrækningen giver det udseende, og giv dem lys, skygge og korn** (rettet 2026-12-24 kl. 09.48). Prøvet i et klip på 20 sekunder af Rica, som brugeren fik 2026-12-24, men ikke brugt i en hel video endnu. Brugeren kan sige navnet eller "flad stil 3", og lodtrækningen kan trække dem. Kode, materiale og fælder: `../template/look/README.md`. Listen er `klar.json`. Er en af dem blevet til en hel video, så får den sin egen række i `kartotek.json` som alle andre stile.
 
 1 Blækfilm · 2 Dørspion · 3 Kæmpeprikker · 4 Én farve · 5 Afgangstavle · 6 Telenovela · 7 Fotokopi · 8 Kontaktark
 

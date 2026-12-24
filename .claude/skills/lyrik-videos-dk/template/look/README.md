@@ -1,6 +1,8 @@
 # Flade udseender: otte stilarter uden 3D
 
-Lavet, fordi brugeren skrev (2026-12-24): "Jeg føler lige nu, du laver bare 3D hele tiden … du skal lave forskellige typer nye idéer og stil ligesom de her." De otte er prøvet i ét klip på 20 sekunder af Rica, som brugeren har fået. **Brugeren kan sige navnet eller nummeret** ("brug nummer 3", "brug Fotokopi"): `python3 stile/vaelg_stil.py --brug "nummer 3"`. Lodtrækningen kan også trække dem.
+Lavet, fordi brugeren skrev (2026-12-24): "Jeg føler lige nu, du laver bare 3D hele tiden … du skal lave forskellige typer nye idéer og stil ligesom de her." De otte er prøvet i ét klip på 20 sekunder af Rica, som brugeren har fået. **Brugeren kan sige navnet eller "flad stil 3"** ("brug Fotokopi"): `python3 stile/vaelg_stil.py --brug "Fotokopi"`. Lodtrækningen kan også trække dem.
+
+**Flad er ikke stilen i sig selv** (brugeren 2026-12-24 kl. 09.48: "det er ikke den rigtige stil"). Bruger du en af dem, så giv den en lampe, skygger, korn og et rigtigt materiale fra `template/lys/`.
 
 ![](eksempel/otte.jpg)
 
