@@ -43,6 +43,7 @@ FLADE=('flad-grafik','streg','tryk-papir')   # idéer i ideer.json med de udseen
 # er rapperen med som rigtigt foto? 9 af de 16 referencer. Altid som et billede i scenen, aldrig sat realistisk ind i et sted eller en handling
 RAPPER={'ja, som hovedbilledet (stort udklip, print eller skærm, der er med det meste af tiden)':30,'ja, som en ting i scenen (print, plakat, mobil, klistermærke, id-kort, spejlbillede)':28,'nej, kun rigtige ting og lys':42}
 BLENDER=.18      # chance for "én ting må være lavet i Blender" (som tændstikken i Frk. Escobar)
+ARBEJDSGREN='claude/wizardly-keller-wr68uf'   # her ligger alle videoernes mapper. Standardgrenen har kun regler, hukommelse og skills
 TRE_D='3d'       # hele videoen i 3D: kun når brugeren siger det
 # hvad coveret må bestemme: (vægt, beskrivelse)
 COVER={
@@ -237,6 +238,7 @@ def brug(navn):
     if not L: print(f'Ingen gemt stil hedder "{navn}". Se dem alle: python3 stile/vaelg_stil.py --liste');return 1
     q=L[0];P=lambda p:os.path.join(ROD,p)
     print(f"STIL: {q['navn']}   (ser ud som: {q['ud']})\n{q['kort']}\nSang, den er lavet til: {q.get('sang') or '-'}\nMappe med koden: {q['mappe']} {'(findes)' if os.path.exists(P(q['mappe'])) else '(MANGLER)'}\nOpskrift: {q['opskrift']}\nPreview: {q.get('preview') or '-'}")
+    if not os.path.exists(P(q['mappe'])): print(f"Hent mappen (videoernes egne mapper ligger på arbejdsgrenen): git fetch origin {ARBEJDSGREN} && git checkout FETCH_HEAD -- {q['mappe'].rstrip('/')}")
     m=re.match(r'§(\S+)',q['opskrift'])
     if m:
         s=open(os.path.join(SK,'references','scene-opskrifter.md')).read();i=re.search(r'^## '+re.escape(m.group(1))+r'\. .*$',s,re.M)
