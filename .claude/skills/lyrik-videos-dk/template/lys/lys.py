@@ -38,7 +38,7 @@ def stoej(w, h, stor, seed=1, okt=4):
     r = np.random.default_rng(seed); O = np.zeros((h, w), f32); a = 1.; s = 0.
     for i in range(okt):
         k = max(2., stor / 2 ** i); q = r.random((int(h / k) + 4, int(w / k) + 4)).astype(f32); O += a * cv2.resize(q, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)[:h, :w]; s += a; a *= .5
-    O /= s; lo, hi = np.percentile(O, (1, 99)); return np.clip((O - lo) / (hi - lo), 0, 1)
+    O /= s; lo, hi = np.percentile(O, (1, 99)); return np.clip((O - lo) / (hi - lo), 0, 1).astype(f32)
 # ---------------------------------------------------------------- materialer
 class Mat:
     """ægte materiale fra Poly Haven. gang = gentagelser på tværs af billedet, dx/dy = forskydning, buk = hvor stærkt overfladen er buet"""

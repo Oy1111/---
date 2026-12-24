@@ -780,6 +780,16 @@
   "ogsaa": "ild grøn flamme tændstik"
  },
  {
+  "navn": "Opslaget",
+  "ud": "tryk-papir",
+  "kort": "Et opslag med 17 riv-strimler på en mur om natten, og alt sker med papir i ét kamera",
+  "sang": "Quando Rondo – ABG",
+  "mappe": "abg",
+  "opskrift": "§AX",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/opslaget.jpg",
+  "ogsaa": "opslag plakat strimler papir mur fotokopi xerox tusch riv af"
+ },
+ {
   "navn": "Skyggehånden",
   "ud": "foto-ting",
   "kort": "Hele filmen er skyggerne af to hænder på en solbeskinnet væg, og de rører ved rigtige ting",

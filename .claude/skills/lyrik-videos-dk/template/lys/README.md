@@ -17,6 +17,8 @@ Brugeren har fået de seks som ét klip (36 s) med numre. Siger de "brug nummer 
 
 **Syvende sted, hele videoen:** `skygge/` er sollys på en væg med hænder, hoveder, palmer, vinduer, persienner og ting, som skyggerne kan røre ved (Skyggehånden, Hajde, §AW). Se `skygge/README.md` og `skygge/oversigt.jpg`.
 
+**Ottende sted, hele videoen:** `opslag/` er papir på en mur om natten: ark, der smækkes op, vendes, brænder, krølles, får huller og blæser væk, og strimler, der rives af (Opslaget, ABG, §AX). Se `opslag/README.md`.
+
 ## I gang
 
 ```bash
