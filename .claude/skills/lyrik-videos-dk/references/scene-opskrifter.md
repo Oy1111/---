@@ -1185,6 +1185,54 @@ Lavet, fordi brugeren skrev om de flade idéer: "det er ikke den rigtige stil �
 
 **Rettet under kontrollen:** månen smeltede (bølgen i spejlet fra .92 til .62), fjernsynet slukkede for langsomt (.25 → .175 s), kornet var kraftigere end i referencerne (× .68), og en gammel linje stod oven i den nye (den forrige skal være væk 0,1 s før).
 
+## AW. Skyggehånden: hele filmen er skyggerne af to hænder på en solbeskinnet væg ("Benny Jamz, Gilli, Kesi – Hajde", ny idé, 2026-12-24)
+
+Kode: `template/lys/skygge/` (motoren, `README.md` og `oversigt.jpg`) og `template/lys/skygge/hajde/` (filmen). Lyd, opsætning og mp4: `hajde/` i repoet.
+
+**Idéen i én sætning:** "Tag min hånd": hele videoen er skyggerne af to hænder på en væg i solen. Lyset viser, hvor vi er, hænderne spiller hver linje, og skyggerne kan røre ved rigtige ting.
+
+**Hvorfor den virker:** sangen begynder med "Tag min hånd" og ender med "min dronning og mig". To hænder kan være alt det, der står imellem: en fugl, et fly, en hund, en snakkende mund, to der går. Seeren gætter med på hver linje, som når man laver skyggefigurer derhjemme. Der er kun væg, lys og skygge, så teksten står helt rent. Farven er coverets lyserøde solnedgang, og den fylder først billedet, når sangen når til hende.
+
+| Linje | Lyset | Hændelse på ordet |
+|---|---|---|
+| Tag min hånd | morgensol gennem et vindue, palmeblade | to hænder griber hinanden på *hånd* |
+| lad os rejs' væk, rejs' væk | samme | hænderne bliver til en fugl, der slår med vingerne på hvert ord og flyver ud ad ruden på det sidste *væk* |
+| Jay Sean | persienne | en skyggefinger trykker play på en rigtig iPhone med Spotify og det ægte "Ride It"-cover |
+| lad hende ride it, ride it | solens net gennem vand | hånden rider på en bølge, som når man holder den ud ad bilvinduet |
+| Kærlighed, ka' ikke sig' nej til | sol gennem et træ | hænderne danner et hjerte, og hullet fyldes med lyserødt; så siger fingeren nej, nej |
+| Ind i flyet | mørk kabine | rullegardinet skubbes op, og en Turkish Airlines-vinge ses i solen |
+| bar' hajde, hajde (hajde) | tre ovale vinduer vugger på væggen | fingrene ruller ind: kom, kom |
+| Baby, mama, ved hvad hun får | persienne i eftermiddagssol | et rigtigt Rolex glider ned om skyggens håndled på *får* |
+| Varm blod, flydende i ovnen | glød gennem en rist på hvide fliser | IKEA-termometret stiger til 250, og fingeren brænder sig på *ovnen* |
+| Bar' sov, vi ta'r den i morgen | nat, så solopgang | fingeren slukker på kontakten på *sov*, og bogstaverne lyser i mørket; solen kører op over væggen på *morgen* |
+| Godfather, ingen Corleone | en spot på en hvid mur | hånden holder et marionetkors, og bogstaverne hænger i snorene; to fingre klipper CORLEONE ned |
+| Baby, du' en velsignelse | kirkevindue med lyserødt glas | hænderne foldes, og lyset går op |
+| Du' min bedste ven, holder mig smilende | vindue | to lillefingre hægtes i hinanden på *bedste*; et foto af to af rapperne bliver tapet op på *smilende* |
+| Den måde du' loyal, ingen andre viser det | sol gennem et træ | en skyggehund gør på slaget, og hendes hånd klapper den |
+| Al' problemer … i 10'erne | vindue | en rigtig vægkalender bliver revet af: 2016, 17, 18, 19 og så 2020 |
+| Hvor vil du hen? Der ingen begrænsninger | fængselstremmer | hænderne tager fat og bøjer tremmerne, og palmerne er udenfor |
+| Du ka' få min ringefinger, andre får min langefinger | vindue | en guldring glider ned over fingeren; så knyttes hånden, og langefingeren ryger op |
+| Snak til mig, kom og ha' det rart | en lampe, så discokugle | to hænder snakker som munde; på *rart* tænder kuglen, og de rører hinanden |
+| Klar til at gå hel' vejen med dig | morgensol | to par fingre går side om side på en hylde |
+| jeg har set nogen piger før dig | en filmramme af fingre | tre profiler glider forbi, én pr. slag |
+| Men aldrig … en kvinde som dig | hun er der alene, og lyset bliver lyserødt | hans finger løfter hendes hage på *dig* |
+| En der' loyal, når du kender mine fejl | vindue | to knytnæver mødes på *loyal*; væggen revner gennem ordet FEJL, og hun sætter et rigtigt plaster på |
+| det' min dronning og mig | solnedgang | en guldkrone lander på hendes skygge på *dronning*, og de mødes næse mod næse på *mig* |
+| (slut) | solnedgang → morgen | tre billeder af rapperne og coveret skinner ind gennem hver sin rude. Hånden laver tommel (LIKE), trykker på en rød knap (FØLG) og skriver "hajde!" på en gul seddel (SKRIV). Så bliver det morgen, og hænderne kommer ind igen: loop |
+
+**Overgange (20, og de sker alle i lyset):** persiennen lukker, vand stiger, en hånd fejer forbi linsen, en sky glider for solen, lyset kommer nedefra, lampen blinker, spot, mørke, døre går op, blade, et kalenderblad flyver hen over linsen, tremmerne skydes til side, et spot vokser, discoblink, filmramme, et palmeblad. Navnene står i `gaa()`.
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Tre ord nåede næsten ikke at stå** ("mødt" 0,05 s, "mig" og "hen?" 0,1 s), fordi linjen var delt i to blokke lige der. Mål hvert ord: tid fra ordet til linjen går væk eller overgangen begynder. Under 0,25 s skal rettes. Lad helst hele linjen blive stående.
+- **Hovederne skal være små nok til, at næserne ses** (412 og 438 px), og de skal vende rigtigt: 90 er mod højre.
+- **Tomlen op:** en højrehånd fra siden peger nedad, hvis den ikke spejles. Se figuren, før scenen bygges.
+- **Rå mursten tog al opmærksomheden** (look-tjek: 0,06 i ro). Større sten og 60 % sløring gav roen tilbage.
+- **Knappen til FØLG lå under den gule seddel.** Ryd bordet 0,2 s før den næste ting kommer.
+- **Skift placering for vandmærket, og alt skal passe til det:** termometer og ur blev flyttet, så RAPFRADK stadig kan læses.
+- **"mig" blev holdt ind i næste omkvæd i sangen.** I loopet fik ordet en rumklang og to ekkoer på slaget af stemmesporet, så det klinger ud i stedet for at blive klippet.
+
+**Regler for stilen:** kun skygger og rigtige ting, aldrig en tegnet hånd. Højst én ting i farver ad gangen. Rapperne er altid et billede: et print med tape eller et lysbillede i ruden. Ét stillbillede må være fra Blender (her kronen). Skrift: Anton som sort maling, nøgleordet i coverets lyserøde.
+
 ## AM. Træsnit-motor (klar, endnu ikke brugt i en video)
 
 Kode: `template/traesnit/` (`ts.py` = farver, streg og tryk på washi-papir; `fig/` = figurer og tøj fra Blender lavet om til streg). `press()` trykker flade farver (C) og sort stregblok (K) med årer, ujævn farve og forskudte plader. Brug den, når lodtrækningen giver `haandvaerk`, og sangen kan bære et gammelt japansk eller nordisk træsnit.

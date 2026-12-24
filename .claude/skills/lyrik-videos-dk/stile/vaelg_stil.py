@@ -131,6 +131,7 @@ MEDIER={
  'koebmandsdisk':('foto-ting','montre med glas og pristavler, lyset tændes hylde for hylde'),
  'vindue-regn':('foto-ting','ægte dråber på en rude med lysene fra byen sløret bagved'),
  'scanner':('foto-ting','ting lagt direkte på en scanner: helt flade, helt skarpe, sort bund, og lyset kører hen over dem'),
+ 'skyggevaeg':('foto-ting','en solbeskinnet væg, hvor kun skyggerne spiller: hænder, palmer og vinduer, og skyggen rører ved rigtige ting (motor: template/lys/skygge/)'),
  'bevismateriale':('foto-ting','rigtige fotos af ting med nummerskilt og lineal, som i en politirapport'),
 }
 # HVORDAN IDÉEN ER BYGGET: (vægt, hvad videoen er, hvad der sker på hver linje, referencer, udseender der passer). Vægtene følger de 16 referencer

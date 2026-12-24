@@ -15,6 +15,8 @@ Brugeren har fået de seks som ét klip (36 s) med numre. Siger de "brug nummer 
 | 5 | **Sandet** | Gilli, Kesi, Sivas – Rica | Et flys skygge suser over stranden på *fart på*, og et boardingkort lander for hver by | sand, palmeskygger, polaroids af de tre, Avianca og Aeromexico | nej |
 | 6 | **Søgelyset** | Ukendt Kunstner – Mand over bord | Sort hav om natten, og en lyskegle leder. *Sorger* flyder og synker, og redningskransen lander på *bord* | havet (rigtige bølger), kransen, linen | kransen og huen: 63 billeder |
 
+**Syvende sted, hele videoen:** `skygge/` er sollys på en væg med hænder, hoveder, palmer, vinduer, persienner og ting, som skyggerne kan røre ved (Skyggehånden, Hajde, §AW). Se `skygge/README.md` og `skygge/oversigt.jpg`.
+
 ## I gang
 
 ```bash
