@@ -7,7 +7,7 @@ Alle stile, der er lavet til lyrik-videoerne: 85 i alt. **Brugeren kan sige navn
 | trække udseendet til en ny video | `python3 stile/vaelg_stil.py` |
 | hente en gemt stil frem ("brug Piñataen", "den med ænderne", "3D") | `python3 stile/vaelg_stil.py --brug "NAVN"` |
 | se hele listen, delt op efter udseende | `python3 stile/vaelg_stil.py --liste` |
-| se dem alle med billeder og navn | `Stil-katalog.pdf` og `3d-stilene.jpg` (lav dem om med `python3 stile/katalog.py`, når en stil er kommet til) |
+| se dem alle med billeder og navn | `Stil-katalog.pdf`, `otte-flade.jpg` og `3d-stilene.jpg` (lav dem om med `python3 stile/katalog.py`, når en stil er kommet til) |
 | tjekke prøvebilleder, før resten bygges | `python3 stile/look_tjek.py a.png b.png c.png` |
 | gemme en færdig video i historikken | `python3 stile/vaelg_stil.py --gem "Sang" "Stil" medie-id udseende cover-rolle` |
 
@@ -18,6 +18,14 @@ Sådan genbruges en stil:
 2. Lav nye ordtider til den nye sang (`timing-tools/` → `timing.js`, se `.claude/skills/lyrik-videos-dk/template/timing/README.md`).
 3. Behold motoren, rekvisitterne og stilens regler. Skriv scenerne om ud fra en **ny idé fra den nye sang** (én bogstavelig scene pr. linje). Samme stil er ikke samme video.
 4. Regler, der altid gælder: sømløst loop, vandmærke i midten (RAPFRADK på danske sange, MUSICFRAMES på engelske), kun sangens egen lyd, ægte mærker, LIKE / FØLG / SKRIV-outro.
+
+## Otte flade stilarter, der ligger klar
+
+Prøvet i et klip på 20 sekunder af Rica, som brugeren fik 2026-12-24, men ikke brugt i en hel video endnu. Brugeren kan sige navnet eller nummeret ("brug nummer 3"), og lodtrækningen kan trække dem. Kode, materiale og fælder: `../template/look/README.md`. Listen er `klar.json`. Er en af dem blevet til en hel video, så får den sin egen række i `kartotek.json` som alle andre stile.
+
+1 Blækfilm · 2 Dørspion · 3 Kæmpeprikker · 4 Én farve · 5 Afgangstavle · 6 Telenovela · 7 Fotokopi · 8 Kontaktark
+
+![](preview/otte-flade.jpg)
 
 ## 3D-stilene (kun når brugeren siger det)
 

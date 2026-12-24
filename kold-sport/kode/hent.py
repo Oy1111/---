@@ -11,6 +11,6 @@ for n,w in(('1010','1010'),('fly','flytilstand'),('okay','okay'),('kenny','kenny
     else: print('fandt ikke',w)
 J.append(('troeje',json.loads(g(f'https://api.deezer.com/artist/{AID}'))['picture_xl'].split('/images/')[1].rsplit('/',1)[0]))
 def h(j):
-    try: d=g(f'https://cdn-images.dzcdn.net/images/{j[1]}/1900x1900-000000-95-0-0.jpg');open(f'{D}/{j[0]}.jpg','wb').write(d);return j[0],len(d)
+    try: d=g(f'https://cdn-images.dzcdn.net/images/{j[1]}/1900x1900-000000-80-0-0.jpg');open(f'{D}/{j[0]}.jpg','wb').write(d);return j[0],len(d)
     except Exception as e: return j[0],'FEJL '+str(e)
 for r in T(6).map(h,J): print(*r)

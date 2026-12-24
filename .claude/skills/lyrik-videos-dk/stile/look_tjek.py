@@ -7,7 +7,8 @@
 1. Måler ro, farve og detaljer mod de 15 referencer (målt 2026-12-24 på 24 billeder pr. video).
 2. Lægger prøvebillederne på et ark oven over de seneste seks videoer. SE på arket, og svar på de tre spørgsmål nederst.
 """
-import cv2,numpy as np,sys,os,json
+import cv2,numpy as np,sys,os,json,signal
+signal.signal(signal.SIGPIPE,signal.SIG_DFL)          # så "| head" ikke giver en fejl
 D=os.path.dirname(os.path.realpath(__file__));ROD=os.path.abspath(os.path.join(D,'..','..','..','..'))
 # referencerne: gennemsnit. graense = der, hvor vores egne videoer blev for urolige
 REF=dict(flad=.42,farve=.093,kant=.075,kuloerer=1.5);GR=dict(flad=.25,farve=.17,kant=.12,kuloerer=3)
@@ -38,7 +39,8 @@ def main(F):
     for k in REF:
         slemt=m[k]<GR[k] if k=='flad' else m[k]>GR[k];slemt and galt.append(k);print(f"{navn[k]:28s} {m[k]:.3f}   referencerne {REF[k]:.3f}   {'<-- '+('for lidt ro' if k=='flad' else 'for meget') if slemt else 'ok'}")
     if 'flad' in galt or 'kant' in galt: print('Gør: færre ting (1-3 ad gangen), en ensfarvet bund, større motiv, væk med småting og struktur.')
-    if 'farve' in galt or 'kuloerer' in galt: print('Gør: sort, hvid eller creme og ÉN accentfarve. Tag resten af farven ud.')
+    if galt==['farve'] and m['kuloerer']<=1.6 and m['flad']>=.40: print('Det er ÉN ren farve på en rolig flade (som Én farve, Kæmpeprikker og Blækfilm i template/look/). Den er god i starten og på nøgleordene, men en hel video skal have sort, hvid eller creme bund det meste af tiden.')
+    elif 'farve' in galt or 'kuloerer' in galt: print('Gør: sort, hvid eller creme og ÉN accentfarve. Tag resten af farven ud.')
     # arket: prøvebillederne øverst, de seneste seks videoer nedenunder (hver sin række på 8 billeder fra previewet)
     h=json.load(open(D+'/historik.json'));K={q['navn']:q for q in json.load(open(D+'/kartotek.json'))};b,hh=216,384;top=[]
     for (n,I) in B[:6]: q=cv2.resize(I,(b,hh),interpolation=cv2.INTER_AREA);tekst(q,n[:26],20,(0,255,255));top.append(q)

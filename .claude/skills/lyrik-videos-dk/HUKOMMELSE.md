@@ -12,6 +12,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
   - Brugeren havde ret: 5 af de 10 seneste videoer *så* 3D ud (Neonlys-film, Vaskekælderen, Andedammen, Bordet sejler, Piñataen), og de to sidste kom lige efter hinanden. Fejlen var, at reglen talte teknikken ("bygget af udklip, altså ikke 3D") og ikke det, man ser.
   - Målt mod de 15 referencer har vores seneste videoer kun halvt så meget ro i billedet (0,22 mod 0,42), dobbelt så meget farve (0,175 mod 0,093) og flere detaljer (0,103 mod 0,075).
   - Derfor: lodtrækningen går nu efter udseendet, 3D bliver aldrig trukket, samme udseende kommer ikke igen i de næste to videoer, og tre prøvebilleder skal igennem `stile/look_tjek.py`, før resten bygges. (Erstatter "hele videoer i 3D ca. hver 20. video".)
+  - Brugeren har fået et klip på 20 sekunder med **otte flade stilarter** på Rica: Blækfilm, Dørspion, Kæmpeprikker, Én farve, Afgangstavle, Telenovela, Fotokopi og Kontaktark. Motoren er `template/look/`. Siger brugeren et navn eller "nummer 3", så brug `--brug`. Svaret på, hvilke de kan lide, er ikke kommet endnu: skriv det her, når det kommer.
 - **2026-12-23, kl. 21.32 dansk tid (16 billeder af ægte ting):** "Gør, så [du] altid bruger rigtige mærker/logoer, Mercedes og alle de der, BMW og alle de andre ting … dansk penge, dansk automat, Danske Bank … rigtige logoer … også Mercedes-logo på bilen. Det skal være branded mærker på alle ting, og find billeder af rapperen, og det må også være 3D og forskellig stil, og hvis han siger Nørrebro, så skal det være sådan."
   - Derfor er der nu et bibliotek med 237 ægte logoer, som kan laves i alle materialer og drejes i 3D (`maerker.py`, `stile/logo.py`), logoer på selve bilerne, en Danske Bank-automat, butiksskilte med de rigtige logoer, bus 5C og S-togsskilt til Nørrebro, telefonskærme og hævekort.
   - Brugerens billeder er klippet ud og gjort levende: Mercedes, BMW, Rolex med rigtige visere, Nokia 3310 med egen tekst, iPhone, mønter, girokort, maske, sedler. (Erstatter "tegn ikke rigtige logoer" fra de ældre skills.)
@@ -178,6 +179,8 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Fælder (er sket – undgå)
 
+- **Fotos fra Deezer findes kun i kvalitet 80** (24-12): `…-000000-90` og `-95` giver en tom fil. `rapper.py` er rettet og prøver to størrelser. Mangler pressefotoet pludselig, så er det nok dét igen.
+- **Se 10 billeder om hvert skift, også når hele arket ser godt ud** (prøveklippet 24-12). Fire fejl kunne kun ses dér: prikker uden for taleboblen, et hak tilbage i et klip, en dør, der var der på én gang, og et ark, der stod stille i et sekund.
 - **Ord, der aldrig når at blive farvet.** Når næste linje begynder under 0,3 s efter det sidste ord, skifter siden for tidligt ("NED" i Jesu Blod). Mål det for alle ord før render (sidens slut minus ordets start), og læg de to linjer på samme side.
 - **TikToks egen tekst dækker bunden.** LIKE/FØLG/SKRIV og alt vigtigt skal ligge over y ≈ 1590 (af 1920), og helst til venstre for x ≈ 940 mellem y 850 og 1550, hvor knapperne sidder.
 - **Mund på et hoved uden ansigt:** en kile ligner et næb. Lav et hak i silhuetten mod lys bund, og en rund mund med tænder mod mørk bund.

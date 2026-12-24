@@ -23,11 +23,13 @@ def ligner(p):
 def stilnavn(p):
     """Navnet paa en gemt stil, hvis beskeden siger det sammen med et ord som brug/stil/lav (ellers ville en sangtekst med 'telefonen' slaa ud)."""
     if not re.search(r'\b(brug|bruge|bruger|stil|stilen|style|skill|skillet|lav den i|ligesom)\b', p, re.I): return None
-    try: K = json.load(open(os.path.join(os.path.dirname(os.path.realpath(__file__)), '..', 'skills', 'lyrik-videos-dk', 'stile', 'kartotek.json'), encoding='utf-8'))
+    m = os.path.join(os.path.dirname(os.path.realpath(__file__)), '..', 'skills', 'lyrik-videos-dk', 'stile')
+    try: K = json.load(open(os.path.join(m, 'kartotek.json'), encoding='utf-8')) + (json.load(open(os.path.join(m, 'klar.json'), encoding='utf-8')) if os.path.exists(os.path.join(m, 'klar.json')) else [])
     except Exception: return None
     kort = '\n'.join(l for l in p.splitlines() if re.search(r'\b(brug|bruge|bruger|stil|stilen|style|skill|skillet|lav den i|ligesom)\b', l, re.I))
     fund = [q['navn'] for q in K if len(q['navn']) > 4 and re.search(r'(?<!\w)' + re.escape(q['navn']) + r'(?!\w)', kort, re.I)]
-    return max(fund, key=len) if fund else None
+    t = re.search(r'\b(?:nr\.?|nummer)\s*([1-8])\b', kort, re.I)                    # 'brug nummer 3' = de otte flade stilarter
+    return max(fund, key=len) if fund else 'nr %s' % t.group(1) if t else None
 if __name__ == '__main__':
     p = str(json.load(sys.stdin).get('prompt') or ''); ud = []
     d3 = re.search(r'\b3\s?-?d\b', p, re.I); s = stilnavn(p)

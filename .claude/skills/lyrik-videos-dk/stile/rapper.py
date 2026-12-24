@@ -53,7 +53,7 @@ def find(navn, mappe='.', link=None, covers=24):
     os.makedirs(mappe, exist_ok=True); K = []; d = _json('https://api.deezer.com/search/artist', q=navn, limit=12).get('data', []); d = sorted(d, key=lambda x: (-round(difflib.SequenceMatcher(None, _n(x['name']), _n(navn)).ratio(), 1), -x['nb_fan'])); U = []
     if d and difflib.SequenceMatcher(None, _n(d[0]['name']), _n(navn)).ratio() > .7:
         x = d[0]; print('Deezer: %s (%d fans)%s' % (x['name'], x['nb_fan'], '   ANDRE MED SAMME NAVN, så tjek ansigtet: ' + ', '.join('%s %d' % (y['name'], y['nb_fan']) for y in d[1:4] if _n(y['name']) == _n(navn)) if sum(_n(y['name']) == _n(navn) for y in d) > 1 else ''))
-        if '/artist//' not in x['picture_xl']: U.append(('foto', x['picture_xl'].replace('1000x1000-000000-80', '1400x1400-000000-90'), 'pressefoto, Deezer: ' + x['name']))
+        if '/artist//' not in x['picture_xl']: U += [('foto', x['picture_xl'].replace('1000x1000', q), 'pressefoto, Deezer: ' + x['name']) for q in ('1400x1400', '1000x1000')]      # kun kvaliteten 80 findes (24-12). Den lille er reserven; ens billeder bliver til ét
         U += [('cover', a['cover_xl'], 'cover, Deezer: %s - %s' % (x['name'], a['title'])) for a in _json('https://api.deezer.com/artist/%d/albums' % x['id'], limit=50).get('data', []) if a.get('cover_xl')][:covers]
     else: print('Deezer kender ikke', navn)
     I_ = [r for r in _json('https://itunes.apple.com/search', term=navn, country='dk', entity='album', limit=50).get('results', []) if _n(navn) in _n(r.get('artistName', '') + r.get('collectionName', ''))]

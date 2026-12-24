@@ -46,6 +46,7 @@ MEDIER={
  'halvtone-kaempe':('rapper-foto','ansigtet i kæmpe rasterprikker, der bliver store og små på slaget'),
  'dias-karrusel':('rapper-foto','diasprojektor i et mørkt rum: klik, nyt billede, og ordet er skrevet på diasrammen'),
  'pladecover-vaeg':('rapper-foto','en væg af pladecovers i en pladebutik, og fingeren bladrer til den rigtige'),
+ 'doerspion':('rapper-foto','næsten alt er sort, og rapperen ses gennem en dørspion, et nøglehul eller en kikkert'),
  'kontaktark':('rapper-foto','fotografens kontaktark: små sort-hvide billeder i rækker, og en rød fedtstift vælger, streger ud og skriver'),
  'fotoautomat':('rapper-foto','strimler fra en fotoautomat: fire billeder ad gangen, og posen skifter på slaget'),
  'plakatlag':('rapper-foto','lag på lag af plakater med rapperen, der bliver revet af og viser den forrige'),
@@ -54,6 +55,7 @@ MEDIER={
  'foto-strimler':('rapper-foto','fotoet er skåret i strimler, der forskydes og bliver til et nyt foto på slaget'),
  'jumbotron':('rapper-foto','storskærmen på et stadion eller en station: fotoet er bygget af lysende prikker'),
  'schweizerplakat':('flad-grafik','schweizisk plakat: kæmpe ord, cirkler og diagonaler i to farver, der skubber til hinanden'),
+ 'en-farve':('flad-grafik','hele skærmen har mærkets eller tingens egen farve, og der er kun ét kæmpe logo eller ét ord ad gangen'),
  'nattog':('flad-grafik','flade silhuetter i vinduerne på et tog, en opgang eller et højhus. Kun lys og mørke'),
  'skilteverden':('flad-grafik','hele historien fortalt med piktogrammer og advarselsskilte, som ændrer sig'),
  'tegneserie-noir':('flad-grafik','sort, creme og én farve med hårde skygger, som et stillbillede fra en graphic novel'),
@@ -116,6 +118,8 @@ def hist(): return json.load(open(H)) if os.path.exists(H) else []
 def norm(s): return re.sub(r'[^a-z0-9]+',' ',unicodedata.normalize('NFKD',s.lower().replace('æ','ae').replace('ø','oe').replace('å','aa')).encode('ascii','ignore').decode()).strip()
 # ---------- kartoteket: alle gemte stile
 def kartotek(): return json.load(open(os.path.join(D,'kartotek.json')))
+def klar(): return json.load(open(os.path.join(D,'klar.json')))      # materialer med faerdig kode i template/look/ (proevet i klippet "Otte flade stilarter")
+def kodetekst(q): return f"FÆRDIG KODE (prøvet): template/look/look.py -> {q['kode']}\n   Eksempel at kopiere: funktionen {q['scene']} i template/look/eksempel/otte.py. Billede: template/look/eksempel/otte.jpg (nr. {q['nr']}, {q['navn']}). Brug den til en ny idé, ikke som en kopi af eksemplet"
 def gamle_navne(): return [q['navn'] for q in kartotek() if q['ud']!=TRE_D]
 def rolle(h):
     nylig=any(q.get('cover')=='hele stilen' for q in h[-PAUSE_COVER:]);k=[c for c in COVER if not (nylig and c=='hele stilen')];return R.choices(k,[COVER[c][0] for c in k])[0]
@@ -140,6 +144,10 @@ Find idéen i sangen, før du bygger noget (idebank.md i skillet har dobbeltbety
 LOOK-TJEK, før resten bygges: lav 3 færdige prøvebilleder, og kør  python3 stile/look_tjek.py a.png b.png c.png . Ligner det 3D eller en af de sidste seks videoer, så lav stilen om, ikke detaljerne.'''
 SMAA=set('jeg vil gerne bruge brug kan du lave lav den det de en et i paa og eller er som med der ikke noget nogen til fra for af at stil stilen stile skill skills igen video videoen edit ligesom find findes saa men har min din'.split())
 def brug(navn):
+    n0=norm(navn);tal=re.search(r'\b(?:nr|nummer|stil|stilart) ?([1-8])\b',n0) or re.fullmatch(r'([1-8])',n0)
+    for q in klar():
+        if any(norm(k['navn'])==norm(q['navn']) for k in kartotek()): continue      # er den blevet til en hel video, så er det den, der gælder
+        if (tal and int(tal.group(1))==q['nr']) or re.search(r'\b'+norm(q['navn'])+r'(en|n|et|r|s)?\b',n0): print(f"STILART {q['nr']}: {q['navn']}   (ser ud som: {q['ud']}, materiale: {q['medie']})\n{q['kort']}\n{kodetekst(q)}\nNy sang = ny idé fra sangen. Reglerne i CLAUDE.md gælder stadig (loop, vandmærke, note, slutkort).");return 0
     K=kartotek();n=' '.join(w for w in norm(navn).split() if w not in SMAA) or norm(navn);ord3d=n in('3d','3 d','tre d','i 3d','3d stil','3d stilen','3d stile','3d skill','3d skills','3d agtig','aegte 3d','rigtig 3d')
     if ord3d:
         print('3D-STILENE (skillet .claude/skills/3d-lyric-stil/SKILL.md har opskriften). Har brugeren ikke nævnt en bestemt, så vælg den, der passer til sangen, og giv den en ny idé:\n')
@@ -152,7 +160,7 @@ def brug(navn):
         return (100 if a==n else 60 if len(n)>3 and (n in a or a in n) else 0)+sum(14 if ens(w,navne) else 8 if ens(w,ogsaa) else 3 if ens(w,kort) else 0 for w in o)
     L=[q for q in sorted(K,key=lambda q:-point(q)) if point(q)>=3]
     M_=[(m,u,t) for m,(u,t) in MEDIER.items() if any(w not in SMAA and ens(w,set(norm(m+' '+t).split())) for w in n.split())]   # materialer, der ligger klar, men ikke er lavet endnu
-    if M_ and (not L or point(L[0])<8): print('MATERIALE, der ligger klar i puljen (ikke lavet endnu):',*[f'{m} ({u}): {t}' for m,u,t in M_[:4]],sep='\n  - ')
+    if M_ and (not L or point(L[0])<8): print('MATERIALE i puljen (ikke lavet som hel video endnu):',*[f'{m} ({u}): {t}'+''.join('\n    '+kodetekst(q) for q in klar() if q['medie']==m) for m,u,t in M_[:4]],sep='\n  - ')
     if M_ and not L: return 0
     if not L: print(f'Ingen gemt stil hedder "{navn}". Se dem alle: python3 stile/vaelg_stil.py --liste');return 1
     q=L[0];P=lambda p:os.path.join(ROD,p)
@@ -169,6 +177,7 @@ def liste():
     for u in [*UD,TRE_D]:
         r=[q for q in K if q['ud']==u]
         if r: print(f"\n{'3D (kun når brugeren siger det)' if u==TRE_D else u}: {len(r)}");[print(f"  - {q['navn']}: {q['kort'][:110]}") for q in r]
+    print('\nKLAR TIL BRUG, ikke lavet som hel video endnu (template/look/, sig navnet eller nummeret):');[print(f"  {q['nr']}. {q['navn']} ({q['ud']}): {q['kort']}") for q in klar()]
     print(f'\n{len(K)} gemte stile. Find én frem: python3 stile/vaelg_stil.py --brug "NAVN"')
 if __name__=='__main__':
     a=sys.argv[1:];h=hist()
@@ -187,5 +196,6 @@ if __name__=='__main__':
         x=traek(h);print('Sidste videoer så ud som:',', '.join(f"{q['stil']} ({q.get('ud')})" for q in h[-4:]))
         for k,v in x.items():
             if k=='greb': print('greb, du kan bygge ind:',*v,sep='\n  - ')
+            elif k=='medie' and any(q['medie']==v for q in klar()): print(f'medie: {v}\n   '+kodetekst(next(q for q in klar() if q['medie']==v)))
             else: print({'ud':'udseende'}.get(k,k)+f': {v}'+(f' ({COVER[v][1]})' if k=='cover' else f'\n   {UD[v][1]}\n   Se på: {UD[v][2]}' if k=='ud' and v in UD else ''))
         print(IDE)

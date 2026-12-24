@@ -15,7 +15,7 @@ Svar altid på dansk, kort og konkret. Alt om videoerne ligger her: regler, huko
 4. **Find idéen i sangen** med `references/idebank.md` (§1 opskriften, §2 ord med to betydninger). Tjek den mod `python3 stile/vaelg_stil.py --liste`. Skriv idéen til brugeren i én sætning, og gå i gang.
 5. **Lyd og ordtider** (§1.1), udsnit på et helt antal slag, og loop-lyd.
 6. **Scene-plan:** én bogstavelig hændelse pr. linje, præcis på ordet (§3). Brug 4-6 greb fra `references/reference-teknik.md`.
-7. **Byg.** Se først i `template/ting/README.md`: ægte logoer, biler, penge, automat, telefoner, ur, skilte, papirer og overgange ligger færdige. **Alle mærker i videoen er de rigtige** (brugeren 2026-12-23 kl. 21.32). Find rapperen med `python3 stile/rapper.py "Navn" mappe --link LINK`, og find manglende logoer med `python3 stile/logo.py find "navn"`.
+7. **Byg.** Er udseendet et af de otte flade (Blækfilm, Dørspion, Kæmpeprikker, Én farve, Afgangstavle, Telenovela, Fotokopi, Kontaktark), så ligger motoren klar i `template/look/README.md`. Se ellers først i `template/ting/README.md`: ægte logoer, biler, penge, automat, telefoner, ur, skilte, papirer og overgange ligger færdige. **Alle mærker i videoen er de rigtige** (brugeren 2026-12-23 kl. 21.32). Find rapperen med `python3 stile/rapper.py "Navn" mappe --link LINK`, og find manglende logoer med `python3 stile/logo.py find "navn"`.
 8. **Look-tjek, før resten bygges** (brugeren 2026-12-24): tre færdige prøvebilleder → `python3 stile/look_tjek.py a.png b.png c.png`. Se på arket. Ligner det 3D eller en af de seneste seks videoer, så lav udseendet om, ikke detaljerne.
 9. **Se det hele på kontaktark**, ret, render, og mål loop og ordtider (§5).
 10. **Send videoen**, så snart den er klar.
@@ -33,6 +33,7 @@ Svar altid på dansk, kort og konkret. Alt om videoerne ligger her: regler, huko
 | Opskrift på hver stil, scene for scene (§A til §AU) | `references/scene-opskrifter.md` |
 | Rapperen som udklip, musikvideo, maske | `references/rapper-og-musikvideo.md` |
 | Ægte mærker, billeder af rapperen, penge, kreditering | `references/billeder-og-brands.md`, `stile/logo.py`, `stile/rapper.py` |
+| **Otte flade udseender med færdig kode**, som brugeren kan sige med navn eller nummer ("brug nummer 3") | `template/look/README.md`, `stile/klar.json` |
 | Færdige ting i kode (skia og numpy) | `template/ting/README.md` |
 | Finish i canvas-stile | skill **stil-overgange** (`references/finish-referencekvalitet.md`) |
 
@@ -142,7 +143,7 @@ Hele listen med 85 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes 
 
 ## 3. Ord → objekt (bogstaveligt, med de ægte ting)
 
-- **Se først i `template/ting/README.md`** (færdig kode i skia, kan farves og lægges ind i alle stile): 237 ægte logoer i alle materialer og i 3D, biler med logoet på, bus 5C, butiksskilte med de rigtige logoer, danske sedler og mønter, Danske Bank-automat, hævekort, Rolex, Nokia, iPhone med sms, MobilePay og Instagram, seddeltæller, kæde, strikket maske der rulles ned, dugget rude med finger og hånd, bon, girokort, rykker, papir der rives eller brænder. **Skiltet, bilen eller sedlen er helt fremme i samme billede, som ordet er sunget** (0,1-0,2 s), og det, der er landet, bliver liggende.
+- **Se først i `template/ting/README.md`** (færdig kode i skia, kan farves og lægges ind i alle stile): 238 ægte logoer i alle materialer og i 3D, biler med logoet på, bus 5C, butiksskilte med de rigtige logoer, danske sedler og mønter, Danske Bank-automat, hævekort, Rolex, Nokia, iPhone med sms, MobilePay og Instagram, seddeltæller, kæde, strikket maske der rulles ned, dugget rude med finger og hånd, bon, girokort, rykker, papir der rives eller brænder. **Skiltet, bilen eller sedlen er helt fremme i samme billede, som ordet er sunget** (0,1-0,2 s), og det, der er landet, bliver liggende.
 - **Brand nævnt i teksten** (Capri-Sun, Cocio, Faxe Kondi, Haribo, Nike, Louis Vuitton …): vis det ÆGTE mærke med det rigtige logo, i videoens materiale (brugeren 2026-12-23 kl. 21.32: "altid rigtige mærker/logoer … på alle ting").
   - Logoet: `maerker.logo(c, 'nike', x, y, b, 'strik')`, drejende i 3D: `maerker.drej(...)`, en hel væg: `maerker.vaeg(...)`. Mangler det: `python3 stile/logo.py find "navn"`.
   - Bilen har logoet på gitter, hjelm og hjul (`bil.tegn(..., maerke='bmw')`), eller er brugerens foto (`udklip.ting(c, 'mercedes', …)`).
@@ -221,7 +222,8 @@ De seneste otte videoer er bygget sådan, og hele filmen renderer på 5-20 minut
 - **Én fil pr. scene, en fælles motor**, og `samlet.py` med tidslinjen. Kør med `python3 samlet.py ark|video|stills`.
 - **Fire processer ad gangen, 12 bidder i kø** (`xargs -P4`). Frys koden i en egen mappe, før renderen starter.
 - **Kontaktark af hele filmen før render**, og bagefter 3 billeder på hver side af hvert klip.
-- Eksempler at kopiere fra: `jesu-blod/kode/` (streg og udklip), `lige-nu/kode/` (blad-motor, ting i tusindvis), `mand-over-bord/kode/` (ting på et bord med rigtigt lys, hav, skåret skrift), `kold-sport/kode/` (kort og papir oppefra), `moonlight/kode/` (gamle film), `moonlight-cover/kode/` (blyant).
+- **Udseendet** hentes fra `template/look/look.py` (streg, hul, prikker, ensfarvet, tavle, film, fotokopi, kontaktark), og **tingene** fra `template/ting/`.
+- Eksempler at kopiere fra: `template/look/eksempel/otte.py` (otte korte scener), `jesu-blod/kode/` (streg og udklip), `lige-nu/kode/` (blad-motor, ting i tusindvis), `mand-over-bord/kode/` (ting på et bord med rigtigt lys, hav, skåret skrift), `kold-sport/kode/` (kort og papir oppefra), `moonlight/kode/` (gamle film), `moonlight-cover/kode/` (blyant).
 
 ## 6. Værktøjer og plugins (undersøgt 2026-12-10)
 
