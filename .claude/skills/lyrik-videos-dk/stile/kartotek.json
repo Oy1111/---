@@ -2,7 +2,7 @@
  {
   "navn": "Neonlys-film",
   "ud": "3d",
-  "kort": "Fotorealistisk natgade i Blender: våde fliser, neonskilte, figurer, flammer og guldregn. Hver del af sangen har sin egen farve",
+  "kort": "Fotorealistisk natgade: våde fliser, neonskilte, figurer, flammer og guldregn. Hver del af sangen har sin egen farve",
   "sang": "Ukendt Kunstner – Langt væk",
   "mappe": "langt-vaek",
   "opskrift": "§AK",
@@ -12,7 +12,7 @@
  {
   "navn": "Vaskekælderen",
   "ud": "3d",
-  "kort": "Ægte ting i en vaskekælder om natten, bygget i Blender som plader: maskinen, tromlen med jordkloden, trøjer på snor, elevatoren",
+  "kort": "Ægte ting i en vaskekælder om natten: maskinen, tromlen med jordkloden, trøjer på snor og elevatoren",
   "sang": "Dangho, Doller – Vender i Morgen",
   "mappe": "vender-i-morgen",
   "opskrift": "§AL",
@@ -92,7 +92,7 @@
  {
   "navn": "Ægte 3D-gade",
   "ud": "3d",
-  "kort": "En nattegade med rapperens egen 3D-figur, gående kamera og sæt-stykker (Remotion og three.js)",
+  "kort": "En nattegade i gult og sort, hvor rapperens egen 3D-figur går mod kameraet, og tingene sker rundt om den",
   "sang": "Branco – 4x4",
   "mappe": "branco-3d",
   "opskrift": ".claude/skills/3d-lyric-stil/SKILL.md",
@@ -102,7 +102,7 @@
  {
   "navn": "Fuld Tank",
   "ud": "3d",
-  "kort": "Et lille spil-agtigt eventyr i three.js: manden med masken, tankstationen, Lidl og bilen",
+  "kort": "En tankstation om natten: pumpen tæller op, den hvide maske, Lidl-skiltet, klokken og regninger på et bord",
   "sang": "eksempel (Fuld Tank)",
   "mappe": ".claude/skills/lyrik-videos-dk/template/aegte-3d",
   "opskrift": ".claude/skills/lyrik-videos-dk/references/aegte-3d-historie.md",

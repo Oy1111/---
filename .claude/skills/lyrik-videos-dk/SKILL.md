@@ -57,6 +57,7 @@ Reglerne ligger på arbejds-grenene, og en ny session starter ofte fra en gammel
 **Efter hver video:**
 - `python3 stile/vaelg_stil.py --gem "Sang" "Stilnavn" medie-id udseende cover-rolle`. Udseendet er det, en fremmed ville sige, at videoen ligner;
 - stilen i `stile/kartotek.json` (navn, ud, kort, sang, mappe, opskrift, preview, og i `ogsaa` de ord, brugeren kunne finde på at kalde den), så den kan kaldes frem;
+- `python3 stile/katalog.py`, så billedkataloget over alle stile passer;
 - en række i `stile/README.md` og et preview (`stile/preview/<navn>.jpg`, 8 billeder side om side);
 - en opskrift i `references/scene-opskrifter.md` (idéen, linje → scene, motoren, hvad der blev rettet);
 - det, der virkede, og fælderne, i `HUKOMMELSE.md`, og videoen på listen nederst;
