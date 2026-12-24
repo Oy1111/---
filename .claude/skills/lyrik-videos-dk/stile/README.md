@@ -1,12 +1,26 @@
 # Stil-bibliotek
 
-Alle stile, der er lavet til lyrik-videoerne, med navn, mappe og opskrift. Hver video får en **helt ny idé** (brugerens ønske 2026-12-19 og 2026-12-23). Idéen kommer fra sangens titel og tekst, og **`python3 stile/vaelg_stil.py`** trækker, hvad billederne laves af (rapperens video/fotos, ægte ting, ægte sted, håndværk, skærm eller 3D): ca. 92 % nyt, ca. 8 % en gammel stil igen, 3D kun ca. hver 20. video (og mindst 8 videoer imellem) og aldrig samme kilde to gange i træk. Vil du genbruge en stil, så skriv bare fx **"brug stilen Telefonen på den her sang"**.
+Alle stile, der er lavet til lyrik-videoerne: 85 i alt. **Brugeren kan sige navnet på en af dem, så bliver den brugt** (brugeren 2026-12-24). Kilden er `kartotek.json`; tabellerne her er til at kigge i.
+
+| Vil du … | så kør (fra repoets rod) |
+|---|---|
+| trække udseendet til en ny video | `python3 stile/vaelg_stil.py` |
+| hente en gemt stil frem ("brug Piñataen", "den med ænderne", "3D") | `python3 stile/vaelg_stil.py --brug "NAVN"` |
+| se hele listen, delt op efter udseende | `python3 stile/vaelg_stil.py --liste` |
+| tjekke prøvebilleder, før resten bygges | `python3 stile/look_tjek.py a.png b.png c.png` |
+| gemme en færdig video i historikken | `python3 stile/vaelg_stil.py --gem "Sang" "Stil" medie-id udseende cover-rolle` |
+
+**Hver video får en ny idé OG et nyt udseende** (brugeren 2026-12-19, 12-23 og 12-24). Lodtrækningen går efter, hvordan videoen ser ud, ikke efter teknikken: rapperens fotos, flad grafik, streg, film, tryk og papir, skærm, lys på sort eller ét foto af en ting. Samme udseende kommer aldrig igen i de næste to videoer, en gammel stil kommer igen ca. hver 12. gang, og **3D bliver aldrig trukket**. Det kommer kun, når brugeren siger det.
 
 Sådan genbruges en stil:
-1. Kopiér stilens mappe til en ny mappe (uden mp4-filen).
+1. Kopiér stilens mappe til en ny mappe (uden mp4-filen). Ligger den i `arkiv/`, så står det i `HERFRA.md`, hvilken gren film og sang ligger på.
 2. Lav nye ordtider til den nye sang (`timing-tools/` → `timing.js`, se `.claude/skills/lyrik-videos-dk/template/timing/README.md`).
-3. Behold motoren (`index.html`, `fin.js`), rekvisitterne (`props.js` m.fl.) og stilens regler; skriv kun scenerne om, så de passer til den nye tekst (én bogstavelig scene pr. linje).
-4. Regler, der altid gælder: sømløst loop, vandmærke i midten (RAPFRADK på danske sange, MUSICFRAMES på engelske), kun sangens egen lyd, LIKE / FØLG / SKRIV-outro.
+3. Behold motoren, rekvisitterne og stilens regler. Skriv scenerne om ud fra en **ny idé fra den nye sang** (én bogstavelig scene pr. linje). Samme stil er ikke samme video.
+4. Regler, der altid gælder: sømløst loop, vandmærke i midten (RAPFRADK på danske sange, MUSICFRAMES på engelske), kun sangens egen lyd, ægte mærker, LIKE / FØLG / SKRIV-outro.
+
+## 3D-stilene (kun når brugeren siger det)
+
+Neonlys-film · Vaskekælderen · Andedammen · Bordet sejler · Piñataen · Gips & Guld · Modellervoks · 3D-gården · Skakbrættet · Ægte 3D-gade · Fuld Tank. Alle 11 kan bygges fra det, der ligger i repoet (prøvet 2026-12-24). Kode, opsætning, render-tid og fælder står i skillet `.claude/skills/3d-lyric-stil/SKILL.md`. Neonlys-film, Vaskekælderen, Andedammen, Bordet sejler, Piñataen og Modellervoks står også i tabellen herunder.
 
 ## Canvas-stile (december 2026)
 
@@ -58,51 +72,68 @@ Videoerne ligger ikke i repoet, men koden gør. De bygges med `npx remotion rend
 | **Vektor-hverdag** | Vektor-figurer, skole, klasseværelse, boligblok, egne tekst-stile pr. linje | Gigis – Gertrud | `gigis-gertrud/` |
 | **Varm nattegade** | Én tagning gennem en detaljeret nattegade, bil-cockpit, café-bord, film-look | Lamin – 100% | `lamin-100/` |
 | **Stuen om natten** | Én tagning gennem en stue om natten | Will – Sætter Sig Fast | `will-saetter-sig-fast/` |
-| **Neon-avatar** | Neon-avatar-stil | Branco – Ingen Introduktion – 4x4 | `branco-4x4/` (+ skill `skills/neon-avatar-lyric-stil/`) |
+| **Neon-avatar** | Neon-avatar-stil | Branco – Ingen Introduktion – 4x4 | `branco-4x4/` (+ skill `.claude/skills/neon-avatar-lyric-stil/`) |
 | **Ægte 3D-gade** | Ægte 3D med egen karakter, 3D-gade og sæt-stykker | Branco – 4x4 (3D) | `branco-3d/` |
 
 Flere grundstile (piktogram, papirklip, filt-collage, 404-nat, grøn ild, navy streg, VHS, graffiti, chat, månegade m.fl.) står i stil-kortet i `.claude/skills/lyrik-videos-dk/SKILL.md` §2.
 
-## Brugt på andre grene (tælles med som gamle stile)
+## Fra andre grene og brugerens anden konto (koden ligger nu i `arkiv/`)
 
-Lavet i andre sessioner og fra brugerens anden konto. Samlet fra commits 2026-12-23.
+Hentet ind 2026-12-24, så de kan bruges herfra. Færdige film, sange og lyd er ikke kopieret; grenen står i tabellen. Fuld Tank ligger i `template/aegte-3d/`, Gips & Guld i skillet `gips-og-guld-lyric-stil`, og Papirteatret er en opskrift i `.claude/skills/lyric-video-ultimate/references/stil-register.md`.
 
-| Stil | Medie | Sang | Gren |
+| Stil | Udseende | Kort fortalt | Sang | Mappe | Gren | Preview |
+|---|---|---|---|---|---|---|
+| **3D-gården** | 3D | Boligblokke i skumring som en by i 3D: kameraet flyver mellem dem med politilys, helikopter og vinduer, der tændes | ZK, Sivas – Drama | `stile/arkiv/3d-gaarden/` | `cool-allen-vh9yns` | ![](preview/3d-gaarden.jpg) |
+| **Skakbrættet** | 3D | Et skakparti på sort marmor under én spot. Rapperen er den sorte konge, og hver linje er et træk | S1 – Bin Laden | `stile/arkiv/skakbraettet/` | `cool-allen-vh9yns` | ![](preview/skakbraettet.jpg) |
+| **Levende oliemaleri** | rapperens foto | Rapperens musikvideo malet om til et levende oliemaleri, hvor munden følger teksten | Gilli – Baiana | `stile/arkiv/levende-oliemaleri/` | `cool-allen-vh9yns` | ![](preview/levende-oliemaleri.jpg) |
+| **Winwin-papirklip** | rapperens foto | Sort papir med afrevne sort-hvide fotostrimler og én rød farve | Noah Carter – winwin | `stile/arkiv/winwin-papirklip/` | `cool-allen-vh9yns` | ![](preview/winwin-papirklip.jpg) |
+| **Forruden** | flad grafik | Hele sangen set gennem forruden på en bil | S1 – Bin Laden | `stile/arkiv/forruden/` | `cool-allen-vh9yns` | ![](preview/forruden.jpg) |
+| **404-nat-gradient** | flad grafik | Bløde natscener med farveovergange, hætte-figur bagfra, måne og regn | Carmon – Præsident | `stile/arkiv/gradient-nat-404/` | `cool-allen-vh9yns` | ![](preview/gradient-nat-404.jpg) |
+| **Engangskameraet** | flad grafik | Fest i solen fotograferet med et engangskamera, billede efter billede | TopGunn – Nik & Jay | `stile/arkiv/engangskameraet/` | `cool-allen-vh9yns` | ![](preview/engangskameraet.jpg) |
+| **Poolen** | flad grafik | En pool set oppefra med badedyr og ord som badebogstaver | TopGunn – Nik & Jay | `stile/arkiv/poolen/` | `cool-allen-vh9yns` | ![](preview/poolen.jpg) |
+| **Hjem fra fabrikken** | flad grafik | Creme papir, sorte silhuetter og én blå farve: arbejdsdagen som piktogrammer | Andreas Odbjerg – Hjem fra fabrikken | `stile/arkiv/hjem-fra-fabrikken/` | `cool-allen-vh9yns` | ![](preview/hjem-fra-fabrikken.jpg) |
+| **Natsejlads** | flad grafik | En båd på havet om natten i flade lag | D1ma – Offline | `stile/arkiv/natsejlads/` | `brave-thompson-xc76ci` |  |
+| **Skomagerens Nat** | flad grafik | En skomagers værksted og by om natten, malet i lag | Chrome!, Skomager – Timberlands | `stile/arkiv/skomagerens-nat/` | `hej-c3ai47` |  |
+| **Natkridt** | streg | Hvidt kridt på våd asfalt om natten | King Von – Don't Want to Be Me | `stile/arkiv/natkridt/` | `zen-tesla-f4j2ii` | ![](preview/natkridt.jpg) |
+| **Kridt på coverets væg** | streg | Coverets egen væg, hvor historien bliver tegnet med kridt | Ukendt Kunstner – Begyndelsen | `stile/arkiv/kridt-paa-coveret/` | `cool-allen-vh9yns` | ![](preview/kridt-paa-coveret.jpg) |
+| **Den levende seddel** | tryk og papir | Alt er graveret som på en pengeseddel, og stregerne lever | NorthSideBenji – Left Hollywood | `stile/arkiv/den-levende-seddel/` | `zen-tesla-f4j2ii` | ![](preview/den-levende-seddel.jpg) |
+| **Graveret Seddel** | tryk og papir | Pengeseddel-gravering med rapperen som portræt | Benny Jamz, Gilli – Chicagenhagen | `stile/arkiv/graveret-seddel/` | `inspiring-clarke-rmbrr6` | ![](preview/graveret-seddel.jpg) |
+| **Seddel-gravure** | tryk og papir | Kobberstik i én farve på tonet seddelpapir med guldfolie og UV-lys | Larry – 16 | `stile/arkiv/seddel-gravure/` | `hej-9e7wjn` | ![](preview/seddel-gravure.jpg) |
+| **Vandmærket** | tryk og papir | Kobberstik, hvor motivet først ses som vandmærke, når lyset kommer | Gilli, Kimbo – Bagmand | `stile/arkiv/vandmaerket/` | `elegant-newton-m22s50` |  |
+| **Solkopien** | tryk og papir | Cyanotypi: hvide aftryk på blåt papir, som solen fremkalder | Ukendt Kunstner – Uden Dig | `stile/arkiv/solkopien/` | `zen-tesla-f4j2ii` | ![](preview/solkopien.jpg) |
+| **Voksprintet** | tryk og papir | Afrikansk voksprint på stof: mønstret bliver til tingene i sangen | Ndotz – Embrace It | `stile/arkiv/voksprintet/` | `zen-tesla-f4j2ii` | ![](preview/voksprintet.jpg) |
+| **Blik-jackpotten** | tryk og papir | Trykt blik som gammelt legetøj (gambling-ord censureres) | Ndotz – Embrace It | `stile/arkiv/blik-jackpotten/` | `zen-tesla-f4j2ii` | ![](preview/blik-jackpotten.jpg) |
+| **Filt-collage** | tryk og papir | Lys sommer klippet i filt og papir med dukkefigurer på tur | Jakob Theander – Sommer | `stile/arkiv/filt-collage/` | `cool-allen-vh9yns` | ![](preview/filt-collage.jpg) |
+| **Rosevinduet** | tryk og papir | Et stort rundt kirkevindue i farvet glas, der drejer | Pop Smoke – Got It On Me | `stile/arkiv/rosevinduet/` | `zen-tesla-f4j2ii` | ![](preview/rosevinduet.jpg) |
+| **Kirkevinduet** | tryk og papir | Glasmosaik, hvor hver rude er en linje, og lyset vandrer igennem | Gilli, Atypisk, Kesi – Kærlighed | `stile/arkiv/kirkevinduet/` | `wonderful-einstein-u49yw4` | ![](preview/kirkevinduet.jpg) |
+| **Airbrush-trøjen** | tryk og papir | Airbrush på en t-shirt: farven bliver sprøjtet på stoffet | Lamin – Enzym | `stile/arkiv/airbrush-troejen/` | `clever-dijkstra-ton5xm` |  |
+| **Impasto-hjørnet** | tryk og papir | Tyk oliemaling med tydelige penselstrøg på et gadehjørne | Benny Jamz, Noah Carter – Outside | `stile/arkiv/impasto-hjoernet/` | `focused-galileo-0psnqc` |  |
+| **Monaco-guld** | tryk og papir | Grøn filt, guldfolie og spillekort med rapperne. Brug kun version 2 uden gambling, TikTok afviste den første | Jimilian, Fouli – Monte Carlo | `stile/arkiv/monaco-guld/` | `hej-2hxtmo` |  |
+| **Skærmtid** | skærm | Telefonens skærmtid, notifikationer og apps fortæller sangen | Noah Carter – winwin | `stile/arkiv/skaermtid/` | `cool-allen-vh9yns` | ![](preview/skaermtid.jpg) |
+| **Neongaden** | lys på sort | En våd gade om natten, hvor ordene er neonskilte | Noah Carter – winwin | `stile/arkiv/neongaden/` | `cool-allen-vh9yns` | ![](preview/neongaden.jpg) |
+| **Det gyldne regnmaleri** | lys på sort | Guld og regn på mørk bund, malet i lys | Dave, Tems – Raindance | `stile/arkiv/det-gyldne-regnmaleri/` | `zen-tesla-f4j2ii` | ![](preview/det-gyldne-regnmaleri.jpg) |
+| **Lang lukketid** | lys på sort | Natfoto med lysstriber: ord og ting er malet af baglygter | Mas – Småting | `stile/arkiv/lang-lukketid/` | `hej-5fvhcl` |  |
+| **Dugget rude (vinterstue)** | foto af en ting | Fotos bag en dugget rude i en varm stue om vinteren | Gilli, Amina – Winter Season | `stile/arkiv/dugget-vinterstue/` | `eloquent-babbage-mnpwax` | ![](preview/dugget-vinterstue.jpg) |
+| **Motorhjelmen** | foto af en ting | Alt spejler sig i lakken på en motorhjelm | Cizzo – 26 | `stile/arkiv/motorhjelmen/` | `magical-ride-at3g2o` | ![](preview/motorhjelmen.jpg) |
+| **Fotocollage på opslagstavle** | foto af en ting | Udklippede fotos på en opslagstavle med rød snor, og kameraet flyver mellem lagene | eksempel (Hele historien) | `stile/arkiv/fotocollage-opslagstavle/` | `magical-ride-at3g2o` | ![](preview/fotocollage-opslagstavle.jpg) |
+
+## Stile, der er deres eget skill
+
+De ligger i `.claude/skills/` og er grundstile uden en bestemt sang.
+
+| Stil | Udseende | Kort fortalt | Skill |
 |---|---|---|---|
-| **Gips & Guld** | 3D (Blender): hvid gipsby, sorte lerfigurer, guld | King Von – From The Hood | `gracious-babbage-r0its7` |
-| **Dugget rude (vinterstue)** | fotos gennem duggen | Gilli, Amina – Winter Season | `eloquent-babbage-mnpwax` |
-| **Ægte-3D historie** | 3D (three.js) | Fuld Tank (eksempel) | `magical-ride-at3g2o` |
-| **FOTO-2.5D collage-historie** | fotocollage på opslagstavle | Hele historien (eksempel) | `magical-ride-at3g2o` |
-| **Voksprintet** | tekstil/voksprint | Ndotz – Embrace It | `zen-tesla-f4j2ii` |
-| **Det gyldne regnmaleri** | maleri | Dave & Tems – Raindance | `zen-tesla-f4j2ii` |
-| **Poolen** | badebogstaver og badedyr i en pool | Nik & Jay | `cool-allen-vh9yns` |
-| **Engangskameraet** | engangskamera | Nik & Jay | `cool-allen-vh9yns` |
-| **Forruden** | bilens forrude | S1 – Bin Laden | `cool-allen-vh9yns` |
-| **Skakbrættet** | skakspil | S1 – Bin Laden | `cool-allen-vh9yns` |
-| **Skærmtid** | telefonskærm | Noah Carter – winwin | `cool-allen-vh9yns` |
-| **Neongaden** | våd natgade med neonskilte | Noah Carter – winwin | `cool-allen-vh9yns` |
-| **404-nat-gradient** | gradient-nat | Carmon – Præsident | `cool-allen-vh9yns` |
-| **Filt-collage** | filt | Jakob Theander – Sommer | `cool-allen-vh9yns` |
-| **Kridt på coverets væg** | kridt | Ukendt Kunstner – Begyndelsen | `cool-allen-vh9yns` |
-| **Levende oliemaleri** | maleri med mund-sync | Gilli – Baiana | `cool-allen-vh9yns` |
-| **3D-gården** | 3D | ZK, Sivas – Drama | `cool-allen-vh9yns` |
-| **Den levende seddel** | gravering af pengeseddel | NorthSideBenji – Left Hollywood | `zen-tesla-f4j2ii` |
-| **Natkridt** | kridt på våd asfalt | King Von – Don't Want to Be Me | `zen-tesla-f4j2ii` |
-| **Rosevinduet** | farvet glas | Pop Smoke – Got It On Me | `zen-tesla-f4j2ii` |
-| **Solkopien** | cyanotypi | Ukendt Kunstner – Uden Dig | `zen-tesla-f4j2ii` |
-| **Blik-jackpotten** | trykt blik | Ndotz – Embrace It | `zen-tesla-f4j2ii` |
-| **Natsejlads** | 2,5D-vektor på havet | D1ma – Offline | `brave-thompson-xc76ci` |
-| **Kirkevinduet** | glasmosaik | Gilli, Atypisk, Kesi – Kærlighed | `wonderful-einstein-u49yw4` |
-| **Lang lukketid** | natfoto med lysstriber | Mas – Småting | `hej-5fvhcl` |
-| **Skomagerens Nat** | malet 2,5D | Chrome!, Skomager – Timberlands | `hej-c3ai47` |
-| **Vandmærket** | kobberstik | Gilli, Kimbo – Bagmand | `elegant-newton-m22s50` |
-| **Airbrush-trøjen** | airbrush på stof | Lamin – Enzym | `clever-dijkstra-ton5xm` |
-| **Impasto-hjørnet** | oliemaleri | Benny Jamz, Noah Carter – Outside | `focused-galileo-0psnqc` |
-| **Graveret Seddel** | gravering | Benny Jamz, Gilli – Chicagenhagen | `inspiring-clarke-rmbrr6` |
-| **Seddel-gravure** | gravering | Larry – 16 | `hej-9e7wjn` |
-| **Jackpot-casino (Monaco-guld)** | fløjl og guldfolie | Jimilian, Fouli – Monte Carlo | `hej-2hxtmo` |
-| **Papirteatret** | papirklip | D1ma – Vågn op | se `stil-register.md` |
+| **VHS-studie** | rapperens foto | Et næsten sort studie på et VHS-bånd med rapperen som udklip i to farver i midten | `vhs-studie-lyric-stil` |
+| **Piktogram** | flad grafik | Creme papir, flade sorte silhuetter og ét rødt. Et nyt enkelt billede for hver linje | `piktogram-lyric-stil` |
+| **Natkørsel** | flad grafik | Kameraet følger en sort bil gennem en navy streg-by om natten | `natkoersel-lyric-stil` |
+| **Én tagning** | flad grafik | Ét kamera gennem en detaljeret illustreret by uden klip | `en-tagning-lyric-stil` |
+| **Nat-streg** | streg | Creme streg på dyb navy med sorte silhuetter og én koral farve | `nat-streg-lyric-stil` |
+| **Månegaden** | streg | Hvid streg på sort: en silhuet går ned ad en dyb gade under en kæmpe måne | `maanegade-lyric-stil` |
+| **Graffiti** | streg | En betonmur, hvor spraydåsen maler hvert ord og hver tegning | `graffiti-lyric-stil` |
+| **Mørkt papirklip** | tryk og papir | Sort karton, lysegrå bogstaver og filt i grå, blågrå og ét rødt | `papirklip-moerk-lyric-stil` |
+| **Krypteret chat** | skærm | En mørk, grøn, krypteret chat, der låses op ord for ord | `krypteret-chat-lyric-stil` |
+| **Grøn ild** | lys på sort | Figurer af grøn flamme i en næsten sort verden | `groen-ild-lyric-stil` |
 
 ## Seneste medier
 
-Står i `historik.json`. Lodtrækningen bruger den til at undgå gentagelser.
+Står i `historik.json` med udseendet (`ud`) for hver video. Lodtrækningen bruger den til at undgå gentagelser.

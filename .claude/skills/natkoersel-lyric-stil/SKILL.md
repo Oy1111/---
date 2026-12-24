@@ -83,4 +83,6 @@ The camera follows the car the whole time. It changes distance, height and angle
   - Roll 180° for the flip; rise to 60–120 m for the flight; the car's y lifts off on 'flyver'.
 - **Car sprite:** draw the car in screen space at a size set by its projected distance. Rear trapezoid body, rear window with two head-and-shoulder silhouettes, two tail-light bars with a glow (3 wider strokes at low alpha), a plate, and a red reflection ellipse under it.
 - **Speed feel:** lane dashes and lamp glows streak (draw each as a short line from its position now to its position 1/30 s ago).
+
+> **Nyeste regler går forud (2026-12-24):** repoets `CLAUDE.md` og skillet `lyrik-videos-dk` bestemmer over det, der står her: sømløst loop, vandmærke (RAPFRADK på danske sange, MUSICFRAMES på engelske), kort note de første 4 sekunder, kun sangens egen lyd, ægte logoer og danske penge, LIKE / FØLG / SKRIV til sidst, og en ny idé fra sangen hver gang.
 - **Moon → clock:** cross-fade the moon disk into a clock face (12 ticks, two hands) and spin the hands at 4 rad/s.

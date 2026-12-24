@@ -88,4 +88,6 @@ Literal and quiet, in the same street:
 - **Grain dissolve transition:** for 0.25 s, mask the outgoing frame with growing random speck holes and the incoming frame with the inverse.
 - **Eroded text:** draw the text into a group, then subtract a noise mask with DEST_OUT at about 15% coverage. Add 20–40 specks scattered just outside the glyph edges. For the spray reveal, multiply the text group by a speck mask whose density rises from 0 to 1 over 0.1 s.
 - **Silhouette figures:** fill the body path in INK first, then stroke the same path in LINE at 5 px. Walk cycle by swinging the leg and arm segments. Reflections are the same figure flipped under the ground line at alpha 0.25 with horizontal streaks.
+
+> **Nyeste regler går forud (2026-12-24):** repoets `CLAUDE.md` og skillet `lyrik-videos-dk` bestemmer over det, der står her: sømløst loop, vandmærke (RAPFRADK på danske sange, MUSICFRAMES på engelske), kort note de første 4 sekunder, kun sangens egen lyd, ægte logoer og danske penge, LIKE / FØLG / SKRIV til sidst, og en ny idé fra sangen hver gang.
 - **Mirror moment:** render the frame to a surface, then paint it flipped (scale 1, −1) into the top or bottom half.

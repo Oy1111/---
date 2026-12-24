@@ -121,9 +121,40 @@ Brugerens ord: "… der er f.eks. paper cut, der er f.eks. sådan realistisk sti
 | rapperen fra musikvideoen | R2, R5, R7, R9, R10, R11, R12, U1 | §5 "Rapperen: sådan er han med" | `rapper-og-musikvideo.md` |
 | coveret kun nogle gange | S6 | §6 "Coveret: fire roller" | `stile/vaelg_stil.py` |
 
+## Sæt W: 15 referencer og 1 billede (sendt 2026-12-24 kl. 07:59 dansk tid)
+
+Brugerens ord: "Du skal huske altid at lave en ny stil og ny idé for hver edit. Jeg føler lige nu, du laver bare 3D hele tiden … du skal lave sådan forskellige type nye idéer og stil ligesom de her." Alle 15 er gengangere. Billedet er kanalens story om Carmon – 47 (U1). Denne gang blev de lagt ved siden af vores egne 10 seneste videoer og målt (tallene står i `reference-teknik.md` §2b).
+
+**Læg mærke til kolonnen "Ser ud som": 15 videoer, 15 forskellige udseender, og kun tre ligner 3D.** Sådan skal rækken af vores egne videoer også se ud.
+
+| # | Video | Ser ud som | Udseende i lodtrækningen |
+|---|---|---|---|
+| 1 | R13 Jalousi | skygger fra persienner på en varm, tom væg | lys |
+| 2 | R1 For Livet | creme streg på navyblå med gult og rødt | streg |
+| 3 | R2 Gadepenge | kæmpe sort-hvide fotos i lyset fra en projektor | rapper-foto |
+| 4 | R3 Frk. Escobar | grøn ild på sort | lys |
+| 5 | T1/R4 Branco Cypher | flad tegneserie i creme, sort og rød | flad-grafik |
+| 6 | R5 Ukronede Konger | YouTube-siden fra 2012 med fotos klistret på | skaerm |
+| 7 | R6 2 Stepper Company | sorte piktogrammer på creme | flad-grafik |
+| 8 | R7 Top Boy | xerox-collage med tape og neongule mærkater | tryk-papir |
+| 9 | R8 To telefoner | to telefoner på et mørkt bord | 3D |
+| 10 | R9 Knokler hårdt | et foto bag dugget glas | foto-ting |
+| 11 | R10 Muren | en udklippet gruppe bag en murstensmur | rapper-foto |
+| 12 | R12 Blændet af Penge | en benzinstander om natten | 3D |
+| 13 | R11 Holy Moly | dias og filmstrimler på et hvidt lysbord med lup | rapper-foto |
+| 14 | S6 Never Sober | en tegnet figur med neonby bagved | flad-grafik |
+| 15 | S4 Højhuset | et tegnet højhus om natten | flad-grafik |
+
+**Det, de gør, og som vores seneste videoer ikke gjorde:**
+1. **Ét stærkt billede.** En til tre ting ad gangen og en rolig bund. I snit er godt 40 % af billedet én ens flade.
+2. **Næsten ingen farve.** Sort, hvid eller creme og én accentfarve (i snit 1,5 farvefamilie pr. billede).
+3. **Rapperens rigtige foto fylder meget** i 7 af 15, og det er sort-hvidt eller i én tone.
+4. **Teksten er stor og alene** i øverste tredjedel. Der ligger ikke ting bag den.
+5. **Fladt eller fotografisk.** Dybden kommer af lag, skygger og bevægelse, ikke af blanke, runde ting i et rum.
+
 ## Det, referencerne har til fælles (brug det som tjekliste for hver ny idé)
 
-1. **Kun ganske få er 3D.** Resten er foto-udklip, tryk, streg, papir, blæk, spray, skærme eller ægte ting fotograferet oppefra.
+1. **Kun ganske få ligner 3D** (3 af 15 i sæt W), og vi laver det kun, når brugeren siger det. Resten er foto-udklip, tryk, streg, papir, blæk, spray, skærme eller ægte ting fotograferet oppefra.
 2. **Idéen kan siges i én sætning**, og den kommer fra titlen eller hovedordet.
 3. **Ét fast element går igennem hele videoen**: en ting, et sted, et materiale eller et udklip af rapperen.
 4. **Hver linje får sit eget konkrete billede**, tit en lille vittighed, og næsten altid en ting med en lille "rigtig" tekst på (regning, bon, mærkat, skilt, display, kort).

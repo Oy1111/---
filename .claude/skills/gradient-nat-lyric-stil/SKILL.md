@@ -25,3 +25,5 @@ Svar på dansk. Kopiér aldrig handle/watermark (@404musikdk, TikTok-logo). Ord-
 
 ## Kode
 `stil-overgange/template/stile-pro.html`: `shotC`, `hoodBack()`, `CITY`, `MARBLE`, stil `'marble'`. Hætte-figur forfra, lampekegle, gauge og RGB-split: `seg404` i `template/stil-kit-2.html`.
+
+> **Nyeste regler går forud (2026-12-24):** repoets `CLAUDE.md` og skillet `lyrik-videos-dk` bestemmer over det, der står her: sømløst loop, vandmærke (RAPFRADK på danske sange, MUSICFRAMES på engelske), kort note de første 4 sekunder, kun sangens egen lyd, ægte logoer og danske penge, LIKE / FØLG / SKRIV til sidst, og en ny idé fra sangen hver gang.

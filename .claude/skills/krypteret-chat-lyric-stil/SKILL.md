@@ -80,4 +80,6 @@ The chat app must be a **generic, invented** dark chat UI with no real app's nam
 - **Depth of field:** blur bubbles further than 2 messages from the newest by drawing them at 0.6 alpha with 3 offset copies at 0.15.
 - **Map card:** a dark grey rounded rect with a faint street grid (random lines), a dashed GREEN polyline drawn by progress, a pin (circle + triangle) with a label, and 2–3 expanding ring strokes.
 - **Timer:** remaining = DUR_LYRICS − t, formatted as 00:SS.cc; the header progress line width = remaining / total.
+
+> **Nyeste regler går forud (2026-12-24):** repoets `CLAUDE.md` og skillet `lyrik-videos-dk` bestemmer over det, der står her: sømløst loop, vandmærke (RAPFRADK på danske sange, MUSICFRAMES på engelske), kort note de første 4 sekunder, kun sangens egen lyd, ægte logoer og danske penge, LIKE / FØLG / SKRIV til sidst, og en ny idé fra sangen hver gang.
 - **Pixel glitch out:** slice the frame into 24 px blocks, randomly displace or drop them and tint some GREEN, over 0.4 s.

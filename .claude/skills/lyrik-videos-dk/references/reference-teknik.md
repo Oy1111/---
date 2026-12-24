@@ -42,6 +42,22 @@ Skrevet 2026-12-23, efter at alle 16 videoer blev set igennem i tætte ark (og 2
 - **Farvemætningen er lav** (0,09-0,42), også i de farverige. Én accentfarve, og resten er gråt, creme, navy eller sort.
 - **Enten lys eller mørk.** Halvdelen har over 28 % helt sort, og fem har over 17 % helt hvidt. Ingen er grå i midten.
 
+## 2b. Referencerne mod vores egne (målt 2026-12-24)
+
+15 referencer (sæt W) mod vores 10 seneste videoer, målt på 24 billeder pr. video i 288×512, med teksten på. `python3 stile/look_tjek.py` måler det samme på nye prøvebilleder.
+
+| Mål | Referencerne | Vores 10 seneste | Grænse i look-tjekket |
+|---|---|---|---|
+| Ro: andel af billedet, der er en ens flade | 0,42 | 0,22 | mindst 0,25 |
+| Farve: mætning gange lys | 0,093 | 0,175 | højst 0,17 |
+| Detaljer: andel kanter | 0,075 | 0,103 | højst 0,12 |
+| Antal tydelige farvefamilier | 1,5 | 2,0 | højst 3 |
+| Lys (0-1) | 0,41 | 0,36 | ingen |
+
+- Mest ved siden af var Piñataen: farve 0,34-0,37, fem farvefamilier og kun 0,14-0,17 ro. Den er flot til fest, men den må ikke være normalen.
+- **Sådan kommer roen:** vælg én bund (papir, væg, sort, foto) og lad den fylde mindst halvdelen. Lad tingen komme ind, gøre sit og gå ud igen, i stedet for at stable ti ting. Sluk for alt bag teksten.
+- **Sådan bliver farven rigtig:** læg hele billedet i én tone, og giv kun ét ord eller én ting accentfarven.
+
 ## 3. Teksten (ens i næsten alle)
 
 - **Plads:** ordene i y = 13-35 % af højden. Noten (sort label) i y = 64-71 % i de første 2-4 sekunder. Nogle har noten i 15-26 %, når motivet er i bunden.

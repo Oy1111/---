@@ -24,3 +24,5 @@ spenderer lapper → Fouli-kortet deles ud, 1000-kr-sedler eksploderer · kender
 - Logo-maske: `WebkitMaskImage: url(logo.svg)` + `maskSize: contain` på en div med folie-gradient. Kræver transparent SVG (fjern hvid rect).
 - Spillemaskine-hjul lander på symbol 0: `land = ceil(spin/6)*6`, ease 0,15 s.
 - Vajende flag: 30 lodrette strimler af samme billede med sin-forskydning i y og lysstyrke.
+
+> **Nyeste regler går forud (2026-12-24):** repoets `CLAUDE.md` og skillet `lyrik-videos-dk` bestemmer over det, der står her: sømløst loop, vandmærke (RAPFRADK på danske sange, MUSICFRAMES på engelske), kort note de første 4 sekunder, kun sangens egen lyd, ægte logoer og danske penge, LIKE / FØLG / SKRIV til sidst, og en ny idé fra sangen hver gang.

@@ -27,7 +27,11 @@ def billeder(F):
         else:
             I=cv2.imread(f);assert I is not None,'kan ikke læse '+f;o.append((os.path.basename(f),I))
     return o
-def tekst(I,s,y=20,f=(255,255,255)): cv2.putText(I,s,(6,y),cv2.FONT_HERSHEY_SIMPLEX,.45,(0,0,0),3,cv2.LINE_AA);cv2.putText(I,s,(6,y),cv2.FONT_HERSHEY_SIMPLEX,.45,f,1,cv2.LINE_AA)
+def tekst(I,s,y=20,f=(255,255,255)):                       # omrids = samme tynde tekst forskudt (en tyk streg er bredere end en tynd i opencv 5)
+    s=s.translate(str.maketrans({'æ':'ae','ø':'oe','å':'aa','Æ':'Ae','Ø':'Oe','Å':'Aa','ñ':'n','–':'-'}))
+    for dx in (-1,0,1,2):
+        for dy in (-1,0,1,2): cv2.putText(I,s,(6+dx,y+dy),cv2.FONT_HERSHEY_SIMPLEX,.45,(0,0,0),1,cv2.LINE_AA)
+    cv2.putText(I,s,(6,y),cv2.FONT_HERSHEY_SIMPLEX,.45,f,1,cv2.LINE_AA)
 def main(F):
     B=billeder(F);M=[maal(I) for _,I in B];m={k:float(np.mean([q[k] for q in M])) for k in REF}
     navn=dict(flad='rolige, ensfarvede flader',farve='farve (mætning x lys)',kant='kanter og detaljer',kuloerer='kulører på én gang');galt=[]

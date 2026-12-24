@@ -87,4 +87,6 @@ In our edits:
 - **Sticker:** stroke the shape path in white at width 18 under the fill, plus a shadow offset (6, 8) at alpha 0.35.
 - **Motion echo ('stepper'):** draw 3–4 copies of the sticker at previous positions with alpha 0.15–0.4.
 - **Glitch out:** for 0.25 s, slice the frame into 12 horizontal bands, shift each by random ±60 px, and add a horizontal smear (repeat each band at +8, +16 px with low alpha).
+
+> **Nyeste regler går forud (2026-12-24):** repoets `CLAUDE.md` og skillet `lyrik-videos-dk` bestemmer over det, der står her: sømløst loop, vandmærke (RAPFRADK på danske sange, MUSICFRAMES på engelske), kort note de første 4 sekunder, kun sangens egen lyd, ægte logoer og danske penge, LIKE / FØLG / SKRIV til sidst, og en ny idé fra sangen hver gang.
 - **Layout:** drawings scaled about 1.4× around the panel's bottom centre so the wall isn't empty; the text stack sits in the top 35%.

@@ -65,4 +65,6 @@ const LOWS={}; function soft(c,div,draw){const L=LOWS[div]||(LOWS[div]=Object.as
 ## 5. Tjek og render
 - Stills: `node render.mjs stills side.html st 0.5 … ` (ca. 2 pr. scene), saml dem i et 9:16-ark med PIL (contact_sheet.py fra saas-animation laver 16:9 og strækker billedet). Se efter: tekst der kolliderer med elementer, sorte huller ved whip-pans, ting der er udenfor billedet, slutbillede-tekst der er for bred.
 - Render: `node render.mjs video side.html "Kunstner - Titel.mp4" --fps 30 --scale 1 --audio KLIP.mp3` (1080×1920 er rigtigt til TikTok; ~3–4 min). Kør i baggrunden og poll.
+
+> **Nyeste regler går forud (2026-12-24):** repoets `CLAUDE.md` og skillet `lyrik-videos-dk` bestemmer over det, der står her: sømløst loop, vandmærke (RAPFRADK på danske sange, MUSICFRAMES på engelske), kort note de første 4 sekunder, kun sangens egen lyd, ægte logoer og danske penge, LIKE / FØLG / SKRIV til sidst, og en ny idé fra sangen hver gang.
 - Send MP4'en, opsummer i 2–3 linjer, og tilbyd rettelser med scenenummer (fx "ildkuglen 0,2 sek tidligere"). Gem hver version som ny fil (v2, v3) og behold den gamle side som backup før hver rettelsesrunde.

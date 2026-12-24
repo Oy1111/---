@@ -109,4 +109,6 @@ The title is a VHS tape:
 - **Silhouette crowd:** black rounded bodies with a white 2 px outline and two small white oval eyes with black pupils that look towards the narrator.
 - **VHS:** the static is a noise tile; the PLAY OSD is green monospace text 'PLAY ▸'; the tracking error is 2–3 horizontal bands shifted and brightened for a few frames.
 - **U-turn trail:** sample the car path; stroke it RED at width 10 with a glow (4 wider strokes at low alpha); grey smoke puffs spawn at the rear wheels.
+
+> **Nyeste regler går forud (2026-12-24):** repoets `CLAUDE.md` og skillet `lyrik-videos-dk` bestemmer over det, der står her: sømløst loop, vandmærke (RAPFRADK på danske sange, MUSICFRAMES på engelske), kort note de første 4 sekunder, kun sangens egen lyd, ægte logoer og danske penge, LIKE / FØLG / SKRIV til sidst, og en ny idé fra sangen hver gang.
 - **Counter:** a monospace red LED number that eases between values on the key words; notes are rotated red rectangles with '1000' and a white border.

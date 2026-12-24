@@ -1,6 +1,6 @@
 ---
-name: neon-avatar-lyric-stil
-description: Use with lyric-video-cinematic when the user wants the MusikFraFloor "neon avatar" style: the artist stands fixed in the centre of the frame (waist-up, facing camera) while a purple/pink/cyan neon city and one literal set piece per line change behind and around him.
+name: "neon-avatar-lyric-stil"
+description: "Use with lyric-video-cinematic when the user wants the MusikFraFloor \"neon avatar\" style: the artist stands fixed in the centre of the frame (waist-up, facing camera) while a purple/pink/cyan neon city and one literal set piece per line change behind and around him."
 ---
 
 # Neon-avatar style (MusikFraFloor reference, D1MA "Never Sober", tiktok @musikfrafloor/video/7707256930875788547)
@@ -46,3 +46,5 @@ Bruges sammen med `lyric-video-cinematic` (ord-sync, regler om våben/stoffer/br
 - Kamera ~3,3 m foran, kig på y≈1,6, fov 40: i 9:16 er kun ca. ±1 m synligt i siderne ved z≈−2 → placér sæt-stykker indenfor (x ≤ ±0,95), ellers ryger de ud af billedet. Ting lige bag figuren skjules af ham – flyt dem ud til siden eller op over skuldrene.
 - Lys: hemisphere + svag ambient, varm nøgle-spot foran-venstre, to farvede kant-spots bagfra, telefonens pointLight lyser ansigtet nedefra; få rigtige pointLights i gaden (resten emissive). Facader = CanvasTexture (map + emissiveMap for tændte vinduer), en materiale pr. bygning så vinduer kan slukke én for én.
 - Hook 2 kan genbruge hook 1's koreografi (samme ordtider + offset) men med andet vejr (regn som InstancedMesh, rødt/blåt kantlys).
+
+> **Nyeste regler går forud (2026-12-24):** repoets `CLAUDE.md` og skillet `lyrik-videos-dk` bestemmer over det, der står her: sømløst loop, vandmærke (RAPFRADK på danske sange, MUSICFRAMES på engelske), kort note de første 4 sekunder, kun sangens egen lyd, ægte logoer og danske penge, LIKE / FØLG / SKRIV til sidst, og en ny idé fra sangen hver gang.

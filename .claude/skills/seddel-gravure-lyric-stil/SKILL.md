@@ -1,6 +1,6 @@
 ---
-name: seddel-gravure-lyric-stil
-description: Use with lyric-video-ultimate when the user wants the banknote-engraving style: every scene full-screen as a copper engraving in one ink colour on tinted banknote paper (wavy lines + cross-hatching), the artist's real photo engraved like a banknote portrait, gold-foil key words, a red serial number counting every sung word, and a UV-light wow moment.
+name: "seddel-gravure-lyric-stil"
+description: "Use with lyric-video-ultimate when the user wants the banknote-engraving style: every scene full-screen as a copper engraving in one ink colour on tinted banknote paper (wavy lines + cross-hatching), the artist's real photo engraved like a banknote portrait, gold-foil key words, a red serial number counting every sung word, and a UV-light wow moment."
 ---
 
 # Seddel-gravure (lavet til "Larry - 16")
@@ -23,3 +23,5 @@ Svar på dansk. Motor og regler fra `lyric-video-ultimate` (fuldskærm, ord-sync
 - Filteret skal ligge på en gruppe UDEN transform; transformér scenen i en indre gruppe (ellers ændres linjetætheden med zoom).
 - Mørke scener: teksten kræver papir-dis øverst; UV-scener kræver lys blækfarve.
 - 55 s render ≈ 7 min med concurrency 4.
+
+> **Nyeste regler går forud (2026-12-24):** repoets `CLAUDE.md` og skillet `lyrik-videos-dk` bestemmer over det, der står her: sømløst loop, vandmærke (RAPFRADK på danske sange, MUSICFRAMES på engelske), kort note de første 4 sekunder, kun sangens egen lyd, ægte logoer og danske penge, LIKE / FØLG / SKRIV til sidst, og en ny idé fra sangen hver gang.
