@@ -30,7 +30,7 @@ def stilnavn(p):
     except Exception: return None
     kort = '\n'.join(l for l in p.splitlines() if re.search(ord_, l, re.I))
     fund = [q['navn'] for q in K if len(q['navn']) > 4 and re.search(r'(?<!\w)' + re.escape(q['navn']) + r'(?!\w)', kort, re.I)]
-    t = re.search(r'\b(nr\.?|nummer|id[eé]|stil)\s*(?:nr\.?|nummer)?\s*(\d{1,2})\b', kort, re.I)           # 'nummer 3' og 'stil 3' = de seks nye stile (nyeste ark), 'ide 3' = de 12 ideer. vaelg_stil.py --brug afgoer det
+    t = re.search(r'\b(nr\.?|nummer|id[eé]|stil)\s*(?:nr\.?|nummer)?\s*(\d{1,2})\b', kort, re.I)           # 'nummer 3' og 'stil 3' = de tolv stile med rigtigt lys (nyeste ark), 'ide 3' = de 12 ideer. vaelg_stil.py --brug afgoer det
     t = t and 0 < int(t.group(2)) < 13 and '%s %s' % ('ide' if t.group(1)[:2].lower() == 'id' else 'stil' if t.group(1).lower() == 'stil' else 'nr', t.group(2))
     return max(fund, key=len) if fund else t or None
 if __name__ == '__main__':

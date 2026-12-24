@@ -186,6 +186,10 @@ Brugt nu: **et opslag med riv-strimler på en mur** (*anybody can get it* = alle
 
 - **Kvitteringen** (rigtigt papir i rigtigt lys, rejse) · Hele sangen er én lang bon, der kører ud af printeren. *Hver linje er en vare med de ægte butikslogoer, og prisen er det, det kostede ham.* · bonen bliver revet af, og printeren begynder forfra. Til sange om penge, fortid og det, man har betalt.
 - **Nummerlappen** (næsten ingenting, tæller) · Et venteværelse om natten: en rød nummermaskine og en skærm, der tæller. *Hvert nummer i teksten er det næste nummer, og alle de andre stole bliver tomme.* · hans nummer kommer op, og lappen er den første igen. Til sange om at vente på sin tur.
+- **Pantautomaten** (rigtig ting, tæller) · Flasker og dåser med ægte mærker ryger ind i hullet i Netto, og displayet tæller op. *Hver linje er en vare, og til sidst kommer bonen ud med det, han er værd.
+- **Parkeringsskiven** (tæt på tingen, tid) · En blå P-skive i en forrude med regn: viseren drejer til det klokkeslæt, linjen handler om, og bag ruden skifter gaden. *"Ventet", "for sent", "hele natten".
+
+*Brugt 2026-12-24 (prøvet kort, klar til en hel video): fotoautomat, overheadprojektor, vaskemærke, forstærker, skrivemaskine og brev med dråber (`template/lys/eksempel2/`).*
 
 ## 4. Når sangen siger …
 

@@ -13,5 +13,8 @@
 | `template/look/eksempel/otte.jpg` og `stile/preview/otte-flade.jpg` (stills fra prøveklippet) | pressefotos af Gilli, Kesi, Sivas og Shakira og coveret til Shakiras "Grandes Exitos" | tilhører fotograferne og pladeselskaberne: kun små billeder til at vise stilarten. Fotofilerne ligger ikke i repoet | Deezer, se `template/look/eksempel/materiale.py` |
 | samme | tre stykker film: "Design for Dreaming" (1956, Prelinger) og "House on Haunted Hill" (1959) | står som frie (public domain) på Internet Archive | archive.org, se `materiale.py` |
 | samme | logoerne WhatsApp og Tango | tilhører firmaerne | `logoer.json` |
+| `stile/seks-stile-7-12.jpg` og `stile/preview/fotoautomaten.jpg` (stills fra prøveklippet) | pressefoto af Branco og udsnit af coverne til Ingen introduktion, No Warning, Do You Love Me? og Frihed | tilhører fotograferne og pladeselskaberne: kun små billeder i en fotostrimmel. Fotofilerne ligger ikke i repoet | Deezer og iTunes, hentet med `stile/rapper.py` |
+| samme, nummer 10 | logoerne Dior, Gucci, Dolce & Gabbana og Prada | tilhører firmaerne | `logoer.json` |
+| samme | materialerne Metal009, Fabric061, Paper001 (ambientCG) og white_plaster_02 (Poly Haven) | CC0 | `template/lys/eksempel2/materiale.py` |
 
 **Rapperens billeder** (pressefoto, cover, musikvideo) tilhører fotografen og pladeselskabet. `stile/rapper.py` skriver kilderne i `kilder.txt`. Læg dem ikke i repoet, men i videoens arbejdsmappe, og skriv i leveringen, hvor de kommer fra.

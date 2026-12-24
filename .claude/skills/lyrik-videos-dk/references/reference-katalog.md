@@ -185,6 +185,8 @@ Skriften er ren og stor i 13 af de 16 (hos os ca. 6 af 14): materialet ligger i 
 
 ## Sæt Y: hvordan de 16 er lavet, billede for billede (brugeren 2026-12-24 kl. 09.48, samme 16 som sæt X)
 
+**Sendt igen samme dag kl. 18.46** med ordene "kan du lave sådan nogen her som alle de her videoer". Alle 16 er set igennem og er de samme. Svaret blev nummer 7-12 (§AY).
+
 Brugeren om de 12 flade idéer: "det er ikke den rigtige stil … det ligner ikke det samme". Derfor er alle 16 set igen, 24 billeder pr. video og et stort billede af hver.
 
 | Video | Hvad den er lavet af |

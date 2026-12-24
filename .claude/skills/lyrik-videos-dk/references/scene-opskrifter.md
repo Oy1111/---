@@ -1278,3 +1278,59 @@ Kode: `template/lys/opslag/` (motoren `papir.py` og `README.md`) og `template/ly
 ## AM. Træsnit-motor (klar, endnu ikke brugt i en video)
 
 Kode: `template/traesnit/` (`ts.py` = farver, streg og tryk på washi-papir; `fig/` = figurer og tøj fra Blender lavet om til streg). `press()` trykker flade farver (C) og sort stregblok (K) med årer, ujævn farve og forskudte plader. Brug den, når lodtrækningen giver `haandvaerk`, og sangen kan bære et gammelt japansk eller nordisk træsnit.
+
+## AY. Seks stile til med rigtigt lys, nummer 7-12 (seks korte scener på brugerens egne sange, 2026-12-24 aften)
+
+Lavet, da brugeren sendte de 16 referencer igen med ordene "kan du lave sådan nogen her som alle de her videoer" og uden en sang. Seks sange, der ikke var med i §AV, i ét klip på 35,8 s. **Koden er `template/lys/eksempel2/`**, billeder: `stile/seks-stile-7-12.jpg`.
+
+**7. Fotoautomaten** (Branco – Ingen introduktion, 14 slag ved 138 BPM). POV: I kunne aldrig nøjes med ét billede.
+
+| Tekst | Det ser man |
+|---|---|
+| HOPPER UD AF FIRE GANG' | automatens lomme helt tæt på. Den første strimmel med fire billeder falder ned på *fire*, og blitzen lyser |
+| FIRE'N FIRE BRØDRE | kameraet kører ud, og tre strimler mere falder ned, én pr. ord: 4x4. Tælleren siger 1, 2, 3, 4 |
+| FIRE F*CKING 9'ERE MED MIG | tælleren springer til 9, og fire hylstre triller ned i lommen |
+| KA' TA' 15 LANGE ÅR, 15 HURTIG' SKUD | tælleren siger 15, og så løber den fra 1 til 15 på blitzene |
+
+**8. Overheaden** (Gigis – Gertrud, 12 slag). POV: den ene lærer, der troede på dig.
+
+| Tekst | Det ser man |
+|---|---|
+| OG JEG FIK ALTID 02 | planchen "Abdi 8.B" på væggen, og 02 bliver skrevet ud for dansk, matematik og engelsk |
+| MEN GERTRUD | skyggen af en hånd med en tusch streger alle tre ud |
+| HUN GA' MIG 10 | hun skriver 10 med rødt og en ring om |
+| HUN SAGDE "ABDI DU MÅ IKK' END' PÅ GADEN" | fingeren vifter som skygge på *må ikk'*, og hendes navn bliver skrevet nederst |
+
+**9. Vaskemærket** (Lamin – 100 %, 16 slag). POV: når nogen spørger, hvordan du har det.
+
+| Tekst | Det ser man |
+|---|---|
+| SVÆRT AT FORTÆL' HVORDAN DET FØLES | mærket i trøjen: "Hvad er du lavet af?" Vasketegnene kommer på slagene, og stoffet bølger på *føles* |
+| OM JEG VIL GØRE DET IGEN? | "Vendes og bruges igen" og det sidste vasketegn |
+| HUNDREDE PROCENT | nålen syr *100* og så *%* med rød tråd |
+
+**10. Forstærkeren** (Node – Pull Up, 12 slag). POV: naboen banker på væggen.
+
+| Tekst | Det ser man |
+|---|---|
+| PULL-PULL UP, PULL UP | anlægget tændes på første ord, og viserne følger sangen |
+| GI'R-GI'R DEM BAR' DESIGNER | Dior, Gucci, D&G og Prada tændes som fire knapper |
+| SÅ SKRUG OP (fire gange) | knappen drejer to tal pr. gang, fra 3 til 11, og viserne ryger i det røde. Til sidst brænder lyset ud |
+
+**11. Skrivemaskinen** (Will – Sætter Sig Fast, 10 slag). POV: overtænker klokken 03.14.
+
+| Tekst | Det ser man |
+|---|---|
+| ER DET SOM OM DE SAMME SPØRGSMÅL | "hvad gemmer du?" (sangens første linje) bliver skrevet igen og igen, to slag pr. linje |
+| SÆTTER SIG | vognen står stille, og bogstaverne rammer det samme sted |
+| FAST | fem typearme sidder fast i hinanden |
+
+**12. Dråbebrevet** (Zira – Jovina, 12 slag). POV: brevet, hun aldrig sendte.
+
+| Tekst | Det ser man |
+|---|---|
+| UH, FOR HUN VILLE GRÆDE EN | en dråbe pr. slag på et brev i blåt blæk. Hver dråbe forstørrer det, der ligger under |
+| SØ FOR MIG | dråberne løber sammen, og vandet stiger op over brevet |
+| JEG TROR HUN KU' DØ FOR MIG | blækket er opløst, og hele søen er blå |
+
+**Overgangene er scenens eget lys eller bevægelse:** blitz → projektorens firkant, lampen slukkes → lampen over stoffet, rap til siden → anlægget, for meget strøm → hvidt papir, arket rives op → brevet, solglimt → blitz (loop).

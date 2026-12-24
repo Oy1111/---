@@ -4,7 +4,12 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
-- **2026-12-24, kl. 09.48 dansk tid (nyeste, de samme 16 videoer som sæt X):** "Ja, du må godt gemme det, men det er ikke den rigtige stil … det er ikke det samme, det ligner ikke det samme, fordi nogle gange er det lidt 3D-agtigt, og nogle gange er det lidt Blender-ting … men ikke hele videoen, kun én ting på en af videoerne. Men på de andre videoer, jeg ved ikke, hvordan de bliver lavet, men du skal lave sådan nogle i den stil. Du kan se fx musikvideoer af rapperen eller billeder af rapperen … og så skal du lave sådan nogle nye stile for hver ny video og ny idé for hver ny video."
+- **2026-12-24, kl. 18.46 dansk tid (nyeste, de samme 16 videoer igen, uden en sang):** "Kan du lave sådan nogen her som alle de her videoer."
+  - Alle 16 er de samme som sæt X og Y (set igennem igen, 24 billeder pr. video). Brugeren vil altså stadig have flere stile af den slags: rigtige ting, rigtigt lys og én idé fra sangen.
+  - **Svaret, sendt samme aften: seks stile mere i ét klip på 36 sekunder**, på seks af brugerens egne sange, der ikke var med sidst: 7 Fotoautomaten (Branco), 8 Overheaden (Gigis), 9 Vaskemærket (Lamin), 10 Forstærkeren (Node), 11 Skrivemaskinen (Will), 12 Dråbebrevet (Zira). Koden er `template/lys/eksempel2/`, arket er `stile/seks-stile-7-12.jpg`, opskriften §AY.
+  - **Rene numre fra 1 til 12 er nu de tolv stile.** De 12 idéer hedder "idé 1" til "idé 12", og de flade "flad stil 1" til 8.
+  - **Mangler: en sang og brugerens svar på, hvilke numre de kan lide.** Kommer referencer uden en sang, så lav prøver på de sange, der ligger i repoet, og bed om en sang bagefter. Vent ikke på den.
+- **2026-12-24, kl. 09.48 dansk tid (de samme 16 videoer som sæt X):** "Ja, du må godt gemme det, men det er ikke den rigtige stil … det er ikke det samme, det ligner ikke det samme, fordi nogle gange er det lidt 3D-agtigt, og nogle gange er det lidt Blender-ting … men ikke hele videoen, kun én ting på en af videoerne. Men på de andre videoer, jeg ved ikke, hvordan de bliver lavet, men du skal lave sådan nogle i den stil. Du kan se fx musikvideoer af rapperen eller billeder af rapperen … og så skal du lave sådan nogle nye stile for hver ny video og ny idé for hver ny video."
   - **Nej til de 12 flade idéer** (og dermed også til de otte flade stilarter som standard). Fejlen var min: jeg læste "du laver bare 3D hele tiden" som "hold det fladt", og så forsvandt lys, skygger, korn, rigtige materialer og rapperens foto. Det er netop dét, stilen er lavet af.
   - **Sådan er de 16 lavet, billede for billede:** rapperen er et rigtigt foto eller klip i 9 af 16 (Carmon 47, For Livet, Gadepenge, Ukronede Konger, Top Boy, Knokler hårdt, Muren, Holy Moly, Blændet af Penge). Rigtigt lys og rigtige ting bærer Jalousi, To telefoner, Blændet af Penge og Højhuset. Kun to er flade (Branco Cypher og 2 Steppers), og selv de har korn, lyskegler og skygger. Én har Blender-ting (Frk. Escobar: tændstikken og hovedet), og én er 3D hele vejen (Never Sober).
   - **Svaret, sendt kl. 13 samme dag: seks nye stile i ét klip på 36 sekunder**, på brugerens egne sange og med rigtig tekst og lyd: 1 Mørkekammeret (Jesu Blod), 2 Køleskabet (Kold Sport), 3 TV-muren (Chat Freestyle), 4 Vandpytten (Moonlight), 5 Sandet (Rica), 6 Søgelyset (Mand over bord). Alt er rigtige fotos, materialer og mærker under rigtigt lys, og tre af dem har én Blender-ting (dåserne, fjernsynene, redningskransen). Motoren er `template/lys/`, arket er `stile/seks-nye-stile.jpg`, og `--brug "nummer 3"` henter dem.
@@ -58,6 +63,11 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Klokkeslæt:** giv dansk tid, regn 30 minutter til sidste kontrol, og send en hel video, så snart den findes.
 
 ## Det virker (genbrug)
+
+- **Lad tingen i scenen reagere på sangens rigtige lyd.** Viserne i Forstærkeren (§AY) er sangens egen styrke, målt billede for billede (`kurve()` i `template/lys/eksempel2/faelles2.py`). Det føles levende uden en eneste ekstra animation, og det kan bruges til lys, flammer, vand og højttalere.
+- **Find apparatet, der gør det, linjen siger:** skrug op = volumenknap, sætter sig fast = typearme i en klump, 02 bliver til 10 = lærerens tusch, skud = blitz, 100 % = vaskemærket, græde en sø = dråber på et brev. Et apparat har sine egne bevægelser, så scenen animerer næsten sig selv.
+- **Lad overgangen være det, de to scener har til fælles:** blitzen bliver til projektorens firkant, og for meget strøm på forstærkeren brænder ud til hvidt papir.
+- **Kør prøvebilleder med fire processer** (`eksempel2/still.py`). Fire billeder tager 3-6 sekunder i stedet for 15, og hele klippet som ark tager 25 sekunder. Så bliver der rettet flere ting.
 
 - **Én streng regel for hele filmen er stærkere end 20 gode ting.** I Hajde (§AW) må der kun være skygger på en væg og én rigtig ting ad gangen. Så hænger 21 scener sammen som ét sted, teksten står helt rent, og hver ny skygge er en lille gåde, man når at gætte.
 - **Lad lyset fortælle, hvor vi er.** Vindue, persienne, flyvinduer, kirkerude, tremmer, vand og discokugle er alt sammen den samme væg med et nyt hul, solen skinner igennem. Det er meget hurtigere at bygge end 21 steder, og det ligner ægte optagelser.
@@ -203,6 +213,9 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Fælder (er sket – undgå)
 
+- **Frys hele `template/`, ikke kun `template/lys/`**, når koden kopieres til en arbejdsmappe før renderen. Uden `template/ting/` ved siden af mangler logoerne og skrifterne, og halvdelen af delene fejlede (24-12 aften). Kør seks prøvebilleder fra kopien, én pr. scene, før de lange dele starter.
+- **Et cover med to navne siger ikke, hvem der er hvem** (24-12 aften: to fremmede ansigter var ved at komme på Brancos fotostrimmel). Læs `kilder.txt`, og brug kun billeder, hvor kilden selv siger, at det er rapperen. "Zira" på Deezer er en anden kunstner.
+- **Fire blitz på et halvt sekund er for mange.** Højst tre kraftige blink i sekundet på hele skærmen, af hensyn til dem, der ikke tåler det.
 - **En linje delt i to blokke skjuler det sidste ord i den første blok** (Hajde 24-12: "mødt" stod i 0,05 s, "hen?" og "mig" i 0,1 s). Kontaktark viser det ikke. Mål alle ord: tid fra ordet til linjen går væk eller skiftet begynder, og ret alt under 0,25 s. Lad helst hele linjen blive stående.
 - **Læs teksten på skærmen igennem som en linje pr. sætning, før renderen**, og ikke kun billederne. Fejlen med "mødt" blev først set, da hele listen blev læst.
 - **En ru mur eller stærk struktur tager opmærksomheden** (look-tjek: ro 0,06). Større sten og 60 % sløring.
@@ -367,6 +380,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Lavede videoer på denne gren
 
+- 2026-12-24 aften: Prøveklip, 36 sekunder · Seks stile til med rigtigt lys, nummer 7-12 (Fotoautomaten, Overheaden, Vaskemærket, Forstærkeren, Skrivemaskinen, Dråbebrevet) på seks af brugerens sange. Ikke en hel video. Kode: `template/lys/eksempel2/`, opskrift §AY.
 - 2026-12-24: Quando Rondo - ABG · Opslaget (ABG = "anybody can get it" = et opslag med 17 riv-strimler på en mur om natten; alt sker med papir i ét kamera uden klip; 20 linjer, 24 scener, 54,53 s = 20 takter ved 88 BPM, looper: "Ray Bans" til "my clip filled up"). Engelsk: MUSICFRAMES, "POV: anybody can take one", LIKE/FOLLOW/COMMENT. Rapperen er tre rigtige fotos kørt gennem en kopimaskine, med briller og studenterhue tegnet på med tusch. Brugeren har ikke svaret endnu. Projekt: `abg/`, motor: `template/lys/opslag/`.
 - 2026-12-24: Benny Jamz, Gilli, Kesi - Hajde · Skyggehånden (hele filmen er skyggerne af to hænder på en solbeskinnet væg, og de rører ved rigtige ting: iPhone, Rolex, stikkontakt, kalender, ring, plaster; 21 scener, 20 overgange i selve lyset, 54,67 s = 23 takter ved 101 BPM, looper: omkvædet, hele første vers og de tre takter før omkvædet). Tre billeder fra musikvideoen er med som print og lysbilleder, og farven er coverets lyserøde. Kronen er eneste Blender-ting. Brugeren har ikke svaret endnu. Projekt: `hajde/`, motor: `template/lys/skygge/`.
 - 2026-12-24: Prøveklip, 36 sekunder · Seks nye stile med rigtige billeder og rigtigt lys (Mørkekammeret, Køleskabet, TV-muren, Vandpytten, Sandet, Søgelyset) på seks af brugerens sange. Ikke en hel video. Kode: `template/lys/`, opskrift §AV.

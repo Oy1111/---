@@ -1,6 +1,6 @@
 # De 12 nye idéer (brugeren 2026-12-24 kl. 09.04)
 
-Lavet, fordi brugeren skrev: "for hver ny edit, så laver du en ny stil og ny idé ligesom de her videoer … helt nye idéer og ny stil." Hver idé er til en rigtig dansk sang og har sit eget udseende. Brugeren har fået dem som ark med nummer: `stile/12-nye-ideer.jpg`. Siger brugeren "idé 3" eller "nummer 7" til 12: `python3 stile/vaelg_stil.py --brug "idé 3"`. (Nummer 1-6 alene er de seks nye stile i `template/lys/`.) **Brug idéerne, ikke det flade udseende:** det sagde brugeren nej til 2026-12-24 kl. 09.48.
+Lavet, fordi brugeren skrev: "for hver ny edit, så laver du en ny stil og ny idé ligesom de her videoer … helt nye idéer og ny stil." Hver idé er til en rigtig dansk sang og har sit eget udseende. Brugeren har fået dem som ark med nummer: `stile/12-nye-ideer.jpg`. Siger brugeren "idé 3": `python3 stile/vaelg_stil.py --brug "idé 3"`. (Rene numre fra 1 til 12 er stilene i `template/lys/`.) **Brug idéerne, ikke det flade udseende:** det sagde brugeren nej til 2026-12-24 kl. 09.48.
 
 ```
 python3 template/ide/hent.py                 materialet til nr. 8 og 9 (ligger ikke i repoet)

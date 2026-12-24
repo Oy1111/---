@@ -4,7 +4,7 @@
   python3 stile/vaelg_stil.py "Kunstner - Titel"   træk til en ny video. Ligger der en færdig idé til sangen (ideer.json), så kommer den med
   python3 stile/vaelg_stil.py --ideer              alle idéer til rigtige titler. De 12 med nummer har brugeren set som billeder (12-nye-ideer.jpg)
   python3 stile/vaelg_stil.py --brug "Piñataen"    brugeren har nævnt en stil: opskrift, kode, preview og regler for den. Også "3d", "xerox", "tatovering" ...
-  python3 stile/vaelg_stil.py --brug "nummer 3"    1-6 er de seks nye stile med rigtigt lys (seks-nye-stile.jpg). "idé 3" er de 12 idéer, "flad stil 3" de otte flade
+  python3 stile/vaelg_stil.py --brug "nummer 3"    1-12 er de tolv stile med rigtigt lys (seks-nye-stile.jpg og seks-stile-7-12.jpg). "idé 3" er de 12 idéer, "flad stil 3" de otte flade
   python3 stile/vaelg_stil.py --liste              alle gemte stile, sorteret efter udseende (3D-stilene for sig)
   python3 stile/vaelg_stil.py --ide "persienne vindue lys"   ligner idéen noget, der er lavet før? Skriv ting, sted og greb
   python3 stile/vaelg_stil.py --gem "Sang" "Stilnavn" medie-id udseende cover-rolle form   skriv den færdige video i historikken
@@ -56,6 +56,7 @@ COVER={
 # id: (udseende, beskrivelse). Puljen af materialer. Er den ved at være tom for et udseende, så skriv nye ind
 MEDIER={
  'moerkekammer':('rapper-foto','mørkekammeret i rødt lys: fotoet kommer langsomt frem i væsken, og negativ bliver til positiv på ordet'),
+ 'fotoautomat':('rapper-foto','automatens stålfront: strimler med fire billeder af rapperen falder ned i lommen på slaget, posen skifter, og blitzen lyser'),
  'tv-mur':('rapper-foto','en mur af gamle fjernsyn: hver skærm sit klip, og på nøgleordet er de ét stort billede'),
  'busskur':('rapper-foto','reklamen i et busskur om natten: plakaten skifter bag glasset, og folk går forbi som skygger'),
  'vaeg-projektor':('rapper-foto','projektoren rammer en rigtig mur, og billedet bøjer over sten, dør og gardin'),
@@ -66,7 +67,6 @@ MEDIER={
  'pladecover-vaeg':('rapper-foto','en væg af pladecovers i en pladebutik, og fingeren bladrer til den rigtige'),
  'doerspion':('rapper-foto','næsten alt er sort, og rapperen ses gennem en dørspion, et nøglehul eller en kikkert'),
  'kontaktark':('rapper-foto','fotografens kontaktark: små sort-hvide billeder i rækker, og en rød fedtstift vælger, streger ud og skriver'),
- 'fotoautomat':('rapper-foto','strimler fra en fotoautomat: fire billeder ad gangen, og posen skifter på slaget'),
  'plakatlag':('rapper-foto','lag på lag af plakater med rapperen, der bliver revet af og viser den forrige'),
  'foto-tusch':('rapper-foto','sort-hvidt foto med hvid og farvet tusch tegnet ovenpå: streger, kroner, pile og ord, der koger'),
  'pas-foto':('rapper-foto','kort, pas, medlemskort og nøglekort med rapperens foto, stemplet og hullet'),
@@ -115,17 +115,21 @@ MEDIER={
  'flamme':('lys','én lighter eller tændstik (Blender-tingen) lyser et foto op, og flammen læner sig med musikken'),
  'lommelygte':('lys','en lygte leder hen over en mørk væg, og ordene står kun i lyskeglen'),
  'soegelys':('lys','søgelyset over sort vand eller en gård om natten finder tingene én ad gangen'),
+ 'overhead':('lys','overheadprojektoren i et mørkt lokale: planchen lyser på væggen, transparenter lægges oven på hinanden, og hænder er skygger i lyset'),
  'fyrvaerkeri':('lys','kun glimtene fra fyrværkeri eller blitz viser rummet, et nyt billede pr. glimt'),
  'neonroer':('lys','bøjede neonrør på sort væg, der tændes led for led'),
  'skyggeteater':('lys','skyggeteater med hænder og figurer bag et lagen'),
  'lysmaling':('lys','lysmaling i mørke: lang lukkertid og én lygte, der tegner'),
- 'overhead':('lys','overheadprojektor: transparenter lægges oven på hinanden med hånden'),
  'vandpyt':('foto-ting','våd asfalt om natten: alt ses som spejling i en vandpyt, og hver dråbe laver ringe på slaget'),
  'koeleskab':('foto-ting','køleskabet er det eneste lys i et mørkt køkken, og hver linje har noget nyt på hylderne'),
  'kassebaand':('foto-ting','kassebåndet i supermarkedet eller bagagebåndet i lufthavnen: tingene fra teksten kører forbi'),
  'bagrude':('foto-ting','bagruden på en bil set tæt på: regn, by og ting bag glasset, og et foto foran'),
  'vaerksted':('foto-ting','et værktøjsbord under én lampe, set lige oppefra, hvor hænder og værktøj skiller tingen ad'),
  'terning-sand':('foto-ting','ting halvt begravet i sand eller sne med lav sol og meget lange skygger'),
+ 'vaskemaerke':('foto-ting','mærket i tøjet helt tæt på: vævet tekst, sting og broderi med nål og tråd i skråt lys'),
+ 'forstaerker':('foto-ting','en gammel forstærker i mørke: varme visere, der følger sangens rigtige lyd, en stor drejet knap og lys i knapperne'),
+ 'skrivemaskine':('foto-ting','skrivemaskinen set forfra: typearme, farvebånd og papir, der ruller op på slaget'),
+ 'draabebrev':('foto-ting','et brev ved et vindue: vanddråber forstørrer ordene og opløser blækket'),
  'viskerblad':('foto-ting','forruden i regn: viskeren stryger billedet rent på hvert slag'),
  'spejlskaar':('foto-ting','et knust spejl på gulvet, hvor hvert skår viser sit eget billede'),
  'koebmandsdisk':('foto-ting','montre med glas og pristavler, lyset tændes hylde for hylde'),
@@ -168,9 +172,9 @@ def hist(): return json.load(open(H)) if os.path.exists(H) else []
 def norm(s): return re.sub(r'[^a-z0-9]+',' ',unicodedata.normalize('NFKD',s.lower().replace('æ','ae').replace('ø','oe').replace('å','aa')).encode('ascii','ignore').decode()).strip()
 # ---------- kartoteket: alle gemte stile
 def kartotek(): return json.load(open(os.path.join(D,'kartotek.json')))
-def klar(gruppe=None): return [q for q in json.load(open(os.path.join(D,'klar.json'))) if gruppe in (None,q['gruppe'])]      # materialer med faerdig kode: 'lys' = de seks nye i template/lys/ (den rigtige stil), 'flad' = de otte i template/look/
+def klar(gruppe=None): return [q for q in json.load(open(os.path.join(D,'klar.json'))) if gruppe in (None,q['gruppe'])]      # materialer med faerdig kode: 'lys' = de tolv i template/lys/ (den rigtige stil), 'flad' = de otte i template/look/
 def kodetekst(q):
-    if q['gruppe']=='lys': return f"FÆRDIG KODE (den rigtige stil: rigtige billeder og rigtigt lys): {q['kode']}\n   Eksempel at kopiere: template/lys/eksempel/{q['scene']}.py, motoren er template/lys/lys.py (læs template/lys/README.md). Billede: stile/seks-nye-stile.jpg (nr. {q['nr']}, {q['navn']}). Brug materialet, lyset og skriften til en ny idé, ikke en kopi af eksemplet"
+    if q['gruppe']=='lys': return f"FÆRDIG KODE (den rigtige stil: rigtige billeder og rigtigt lys): {q['kode']}\n   Eksempel at kopiere: template/lys/{'eksempel2' if q['nr']>6 else 'eksempel'}/{q['scene']}.py, motoren er template/lys/lys.py (læs template/lys/README.md). Billede: stile/{'seks-stile-7-12' if q['nr']>6 else 'seks-nye-stile'}.jpg (nr. {q['nr']}, {q['navn']}). Brug materialet, lyset og skriften til en ny idé, ikke en kopi af eksemplet"
     return f"FÆRDIG KODE (prøvet): template/look/look.py -> {q['kode']}\n   Eksempel at kopiere: funktionen {q['scene']} i template/look/eksempel/otte.py. Billede: template/look/eksempel/otte.jpg (nr. {q['nr']}, {q['navn']}). Flad er ikke stilen i sig selv: giv den en lampe, skygger og korn (template/lys/lys.py), og brug den til en ny idé"
 def ideer(): return json.load(open(os.path.join(D,'ideer.json')))      # idéer til rigtige titler. Dem med nr har kode i template/ide/
 def ideer_til(tekst_):
@@ -216,16 +220,16 @@ SMAA=set('jeg vil gerne bruge brug kan du lave lav den det de en et i paa og ell
 def vis_klar(q): print(f"{'STIL' if q['gruppe']=='lys' else 'FLAD STILART'} {q['nr']}: {q['navn']}   (ser ud som: {q['ud']}, materiale: {q['medie']})\n{q['kort']}\n{kodetekst(q)}\nNy sang = ny idé fra sangen. Reglerne i CLAUDE.md gælder stadig (loop, vandmærke, note, slutkort).")
 def brug(navn):
     n0=norm(navn);flad=re.search(r'\bflade?\b',n0);t=re.search(r'\b(?:stil|stilart|stilarten|nr|nummer) ?(?:nr|nummer)? ?(\d{1,2})\b',n0) or re.fullmatch(r'(\d{1,2})',n0);idenr=re.search(r'\bide(?:en)? ?(?:nr|nummer)? ?(\d{1,2})\b',n0);tal=int(t.group(1)) if t and not idenr else 0;stil=bool(re.search(r'\bstil(?:art|arten)? ?(?:nr|nummer)? ?\d',n0))
-    # Tre ark har numre. Det nyeste vinder: 1-6 er de seks nye stile (klip 2026-12-24 kl. 13). "idé 3" er de 12 idéer, "flad stil 3" de otte flade. 7-12 er idéerne, og "stil 7"/"stil 8" de to sidste flade
+    # Fire ark har numre. Det nyeste vinder: 1-6 og 7-12 er de tolv stile med rigtigt lys (klip 2026-12-24 kl. 13 og om aftenen). "idé 3" er de 12 idéer, og "flad stil 3" de otte flade
     six=[] if flad else [q for q in klar('lys') if q['nr']==tal]
-    v=[] if six or flad else [q for q in ideer() if 'nr' in q and ((idenr and int(idenr.group(1))==q['nr']) or (tal==q['nr'] and not (stil and tal<9)))] or ([] if tal or idenr else [q for q in ideer_til(navn) if 'nr' in q and not any(norm(k['navn'])==norm(q['titel']) for k in [*kartotek(),*klar()])])
+    v=[] if six or flad else [q for q in ideer() if 'nr' in q and ((idenr and int(idenr.group(1))==q['nr']) or (tal==q['nr'] and not stil))] or ([] if tal or idenr else [q for q in ideer_til(navn) if 'nr' in q and not any(norm(k['navn'])==norm(q['titel']) for k in [*kartotek(),*klar()])])
     if v: print(ideblok(v[0])+'\nEr sangen en anden, så tag måden at bygge på, og find en ny idé fra den nye sang. Reglerne i CLAUDE.md gælder stadig (loop, vandmærke, note, slutkort).');return 0
     faerdig={norm(k['navn']) for k in kartotek()}      # er en af dem blevet til en hel video, så er det videoen, der gælder
     for q in six or [x for x in klar() if norm(x['navn']) not in faerdig and ((tal==x['nr'] and x['gruppe']=='flad' and (flad or stil)) or re.search(r'\b'+norm(x['navn'])+r'(en|n|et|r|s)?\b',n0))]:
         vis_klar(q)
-        if six: print(f'(På de ældre ark: "idé {tal}" er {next(x["titel"] for x in ideer() if x.get("nr")==tal)}, og "flad stil {tal}" er {next(x["navn"] for x in klar("flad") if x["nr"]==tal)}. Er det uklart, hvilken brugeren mener, så er det den nyeste.)')
+        if six: g=next((x['navn'] for x in klar('flad') if x['nr']==tal),'');print(f'(På de ældre ark: "idé {tal}" er {next(x["titel"] for x in ideer() if x.get("nr")==tal)}'+(f', og "flad stil {tal}" er {g}' if g else '')+'. Er det uklart, hvilken brugeren mener, så er det den nyeste.)')
         return 0
-    if tal: print(f'Intet ark har nummer {tal}. 1-6 er de seks nye stile, 7-12 er idéer. Se dem alle: python3 stile/vaelg_stil.py --liste');return 1
+    if tal: print(f'Intet ark har nummer {tal}. 1-12 er de tolv stile med rigtigt lys, "idé 1" til "idé 12" er idéerne, og "flad stil 1" til 8 er de flade. Se dem alle: python3 stile/vaelg_stil.py --liste');return 1
     K=kartotek();n=' '.join(w for w in norm(navn).split() if w not in SMAA) or norm(navn);ord3d=n in('3d','3 d','tre d','i 3d','3d stil','3d stilen','3d stile','3d skill','3d skills','3d agtig','aegte 3d','rigtig 3d')
     if ord3d:
         print('3D-STILENE (skillet .claude/skills/3d-lyric-stil/SKILL.md har opskriften). Har brugeren ikke nævnt en bestemt, så vælg den, der passer til sangen, og giv den en ny idé:\n')
@@ -236,7 +240,7 @@ def brug(navn):
     def point(q):
         a=norm(q['navn']);o=set(n.split());navne=set(a.split())-SMAA;ogsaa=set(norm(q.get('ogsaa','')+' '+q.get('sang','')).split())-SMAA;kort=set(norm(q['kort']).split())-SMAA
         return (100 if a==n else 60 if len(n)>3 and (n in a or a in n) else 0)+sum(14 if ens(w,navne) else 8 if ens(w,ogsaa) else 3 if ens(w,kort) else 0 for w in o)
-    L=[q for q in sorted(K,key=lambda q:-point(q)) if point(q)>=3];ny=max(klar('lys'),key=point)                     # "vandpyt", "tv mur", "køleskab": de seks nye uden endelse
+    L=[q for q in sorted(K,key=lambda q:-point(q)) if point(q)>=3];ny=max(klar('lys'),key=point)                     # "vandpyt", "tv mur", "køleskab": de tolv uden endelse
     if norm(ny['navn']) not in faerdig and point(ny)>=8 and (not L or point(ny)>point(L[0])): vis_klar(ny);return 0
     M_=[(m,u,t) for m,(u,t) in MEDIER.items() if any(w not in SMAA and ens(w,set(norm(m+' '+t).split())) for w in n.split())]   # materialer, der ligger klar, men ikke er lavet endnu
     if M_ and (not L or point(L[0])<8): print('MATERIALE i puljen (ikke lavet som hel video endnu):',*[f'{m} ({u}): {t}'+''.join('\n    '+kodetekst(q) for q in klar() if q['medie']==m) for m,u,t in M_[:4]],sep='\n  - ')
@@ -268,7 +272,7 @@ def liste():
     for u in [*UD,TRE_D]:
         r=[q for q in K if q['ud']==u]
         if r: print(f"\n{'3D (kun når brugeren siger det)' if u==TRE_D else u}: {len(r)}");[print(f"  - {q['navn']}: {q['kort'][:110]}") for q in r]
-    for g,t in (('lys','DE SEKS NYE STILE, den rigtige stil (template/lys/, 2026-12-24 kl. 13). Sig navnet eller nummeret, fx "brug nummer 3"'),('flad','OTTE FLADE, ikke lavet som hel video (template/look/). Sig navnet eller "flad stil 3"')): print('\n'+t+':');[print(f"  {q['nr']}. {q['navn']} ({q['ud']}): {q['kort']}") for q in klar(g)]
+    for g,t in (('lys','DE TOLV STILE MED RIGTIGT LYS, den rigtige stil (template/lys/, 2026-12-24). Sig navnet eller nummeret, fx "brug nummer 3"'),('flad','OTTE FLADE, ikke lavet som hel video (template/look/). Sig navnet eller "flad stil 3"')): print('\n'+t+':');[print(f"  {q['nr']}. {q['navn']} ({q['ud']}): {q['kort']}") for q in klar(g)]
     print(f'\n{len(K)} gemte stile. Find én frem: python3 stile/vaelg_stil.py --brug "NAVN"')
 if __name__=='__main__':
     a=sys.argv[1:];h=hist()

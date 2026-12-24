@@ -4,7 +4,9 @@ Lavet 2026-12-24, fordi brugeren skrev om de flade idéer: "det er ikke den rigt
 
 ![](../../stile/seks-nye-stile.jpg)
 
-Brugeren har fået de seks som ét klip (36 s) med numre. Siger de "brug nummer 3", "stil 3" eller "brug TV-muren": `python3 stile/vaelg_stil.py --brug "nummer 3"`.
+![](../../stile/seks-stile-7-12.jpg)
+
+Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 og 7-12 (`eksempel2/`) om aftenen. Siger de "brug nummer 3", "stil 9" eller "brug TV-muren": `python3 stile/vaelg_stil.py --brug "nummer 3"`.
 
 | Nr. | Navn | Sang | Idéen | Det rigtige i billedet | Blender |
 |---|---|---|---|---|---|
@@ -14,6 +16,12 @@ Brugeren har fået de seks som ét klip (36 s) med numre. Siger de "brug nummer 
 | 4 | **Vandpytten** | D1ma – Moonlight | Alt ses som spejling i våd asfalt. Månen danser på slaget, telefonen *ringer*, så der kommer ringe i vandet, og et vindue tændes på *derhjemm'* | asfalt, en gade om natten, månen, coveret på en iPhone | nej |
 | 5 | **Sandet** | Gilli, Kesi, Sivas – Rica | Et flys skygge suser over stranden på *fart på*, og et boardingkort lander for hver by | sand, palmeskygger, polaroids af de tre, Avianca og Aeromexico | nej |
 | 6 | **Søgelyset** | Ukendt Kunstner – Mand over bord | Sort hav om natten, og en lyskegle leder. *Sorger* flyder og synker, og redningskransen lander på *bord* | havet (rigtige bølger), kransen, linen | kransen og huen: 63 billeder |
+| 7 | **Fotoautomaten** | Branco – Ingen introduktion | "Fire brødre" er de fire billeder på strimlen, og fire strimler giver 4x4. Tælleren følger tallene, og "15 hurtig' skud" er blitzen | børstet stål, fotos og covers af ham, messinghylstre | nej |
+| 8 | **Overheaden** | Gigis – Gertrud | Klasselokalet om vinteren: *02* bliver skrevet tre gange, og Gertruds tusch retter det til *10*. På *må ikk'* er hendes finger en skygge i lyset | mur, planche, støv, nakker, skyggehånd fra `skygge/` | hånden |
+| 9 | **Vaskemærket** | Lamin – 100 % | Hvad er du lavet af? Stoffet bølger på *føles*, og nålen syr *100 %* med rød tråd, mens han siger det | stof, vævet mærke, broderi, nål | nej |
+| 10 | **Forstærkeren** | Node – Pull Up | *Skrug op* er volumenknappen, et hak for hver gang, til den står på 11. *Designer* tænder Dior, Gucci, D&G og Prada. Viserne følger sangens lyd | metal, drejet knap, viserinstrumenter | nej |
+| 11 | **Skrivemaskinen** | Will – Sætter Sig Fast | *De samme spørgsmål*: "hvad gemmer du?" linje efter linje. På *sætter sig fast* rammer bogstaverne samme sted, og typearmene filtrer sig sammen | papir, blæk, farvebånd, 42 typearme | nej |
+| 12 | **Dråbebrevet** | Zira – Jovina | *Græde en sø*: dråberne falder på brevet, forstørrer ordene og bliver til en sø. På *dø* er blækket væk | papir i vinduessol, vand der bryder lyset | nej |
 
 **Syvende sted, hele videoen:** `skygge/` er sollys på en væg med hænder, hoveder, palmer, vinduer, persienner og ting, som skyggerne kan røre ved (Skyggehånden, Hajde, §AW). Se `skygge/README.md` og `skygge/oversigt.jpg`.
 
@@ -44,6 +52,17 @@ LYS_ROD=mappe python3 template/lys/eksempel/start.py foto.jpg ud.png      # et f
 - **En scene er en fil** med `SEK`, `START`, `bag(rute)` og `billede(t, V, ren=False)`. `eksempel/samlet.py` sætter dem sammen med overgange. Seks sekunder bliver renderet på 1-4 minutter med tre processer.
 - **Blender-tingene** ligger færdige i `eksempel/plader/` (fjernsyn og køleskab). Kransen laves med `ring.py 0 1` (63 billeder, ca. 12 minutter). De andre: `tvmur.py amb lys uv` og `koel.py hold|kap|rim|kaprim 100 22` (2-6 minutter pr. billede).
 
+**Nummer 7-12** ligger i `eksempel2/` med samme opbygning: `materiale.py` henter alt, `still.py s9 1.0 5.2` laver prøvebilleder med fire processer (3-6 s), `samlet.py ark ud.jpg 60` laver hele klippet som ark på 25 s, `maal_ord.py` siger, hvilke ord der står for kort, og `del a b navn` renderer. Nyt i `faelles2.py`, som kan bruges i alle scener:
+
+| Kode | Det gør den |
+|---|---|
+| `tegn(b, h, fn)` | skia-tegning som (lineær farve, alfa) |
+| `Form(hoej, farve, ru)`, `bland(A, B, a)` | din egen overflade af et højdekort (presset ramme, vævet mærke, broderi), lagt sammen med et ægte materiale |
+| `sdf(x, y, cx, cy, w, h, r)`, `nor(h)` | afstand til en afrundet kasse, og normaler af et højdekort |
+| `foto(f, x, y, b)` | udsnit af et foto, sort-hvidt |
+| `flyt(I, a, sted(cx, cy, b, h, z, rot))` + `over(L, q, a)` | læg en ting ind med drejning og størrelse |
+| `kurve(sang, start, sek)` | sangens rigtige styrke pr. billede: visere, lys og rystelser, der følger lyden |
+
 ## Sådan ligner det noget, der er filmet
 
 1. **Én lampe med et sted og en højde.** Lav lampe = lange skygger. Et koldt, svagt lys fra den anden side gør skyggerne blå i stedet for sorte. Tænd, sluk eller flyt lampen på nøgleordet.
@@ -56,6 +75,13 @@ LYS_ROD=mappe python3 template/lys/eksempel/start.py foto.jpg ud.png      # et f
 8. **Kør look-tjekket.** De seks ligger på 0,26-0,43 i "lys og skygge", referencerne på 0,42 og de flade idéer på 0,13.
 
 ## Rettet undervejs (gør det rigtigt fra starten)
+
+- **Blitz og blink højst tre gange i sekundet** på hele skærmen. Fire skud på et halvt sekund blev til to rigtige blitz og to svage glimt.
+- **Et cover med to personer er ikke et billede af rapperen.** Brug pressefotoet, solo-covers eller et cover, hvor navnet står under personen, og læs `kilder.txt`, før et ansigt kommer på.
+- **Vandmærket ligger ved y 950-985.** Hold trykt tekst i scenen væk derfra.
+- **Tekststakken skal slutte over y 690**, når tingen begynder dér. Mål det på det sidste ord, ikke det første.
+- **Skriv det skrevne i scenen, så det ikke gentager teksten ovenover**, men spørgsmålet bag den ("hvad gemmer du?", "hvad er du lavet af?").
+- **Stopper en sætning lige før næste ord**, så tag et slag mere med og ton lyden ud på 0,1 s (`lyd.py`, sidste tal), så det sidste ord når at stå.
 
 - **Huse i en vandpyt smelter**, når bølgerne er ens for alt. Husene spejles roligt (`spejl(.36)`), og kun månen danser (`.62`).
 - **Et ansigt over flere skærme** kan først kendes, når øjnene ligger på hver sin øverste skærm. Det samme med et Danmarkskort: ét kort med bynavn pr. skærm er bedre end ét kort over syv.

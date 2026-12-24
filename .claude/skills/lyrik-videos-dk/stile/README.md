@@ -7,12 +7,12 @@ Alle stile, der er lavet til lyrik-videoerne: 86 i alt. **Brugeren kan sige navn
 | trække udseende og opbygning til en ny video | `python3 stile/vaelg_stil.py "Kunstner - Titel"` |
 | se idéerne til 62 rigtige sange (12 af dem med billede og nummer) | `python3 stile/vaelg_stil.py --ideer`, `12-nye-ideer.jpg` |
 | se de 12 i bevægelse (24 s) | `python3 template/ide/klip12.py video ud.mp4 lyd.wav` i skillets mappe (se `template/ide/README.md`) |
-| bruge en af de seks nye stile ("brug nummer 3", "stil 3", "brug TV-muren") | `python3 stile/vaelg_stil.py --brug "nummer 3"` |
-| bruge en af de 12 idéer ("idé 3", "nummer 7" til 12) | `python3 stile/vaelg_stil.py --brug "idé 3"` |
+| bruge en af de tolv stile med rigtigt lys ("brug nummer 3", "stil 9", "brug TV-muren") | `python3 stile/vaelg_stil.py --brug "nummer 3"` |
+| bruge en af de 12 idéer (sig "idé 3", for rene numre er stilene) | `python3 stile/vaelg_stil.py --brug "idé 3"` |
 | se, om en idé ligner noget, vi har lavet | `python3 stile/vaelg_stil.py --ide "tingen stedet grebet"` |
 | hente en gemt stil frem ("brug Piñataen", "den med ænderne", "3D") | `python3 stile/vaelg_stil.py --brug "NAVN"` |
 | se hele listen, delt op efter udseende | `python3 stile/vaelg_stil.py --liste` |
-| se dem alle med billeder og navn | `Stil-katalog.pdf`, `seks-nye-stile.jpg`, `otte-flade.jpg` og `3d-stilene.jpg` (lav dem om med `python3 stile/katalog.py`, når en stil er kommet til) |
+| se dem alle med billeder og navn | `Stil-katalog.pdf`, `seks-nye-stile.jpg`, `seks-stile-7-12.jpg`, `otte-flade.jpg` og `3d-stilene.jpg` (lav dem om med `python3 stile/katalog.py`, når en stil er kommet til) |
 | tjekke prøvebilleder, før resten bygges | `python3 stile/look_tjek.py a.png b.png c.png` |
 | lave filen, brugeren kan gemme på sin konto ("Save plugin") | `python3 stile/konto_fil.py mappe`, og send `mappe/lyrik-videos-dk.plugin` |
 | gemme en færdig video i historikken | `python3 stile/vaelg_stil.py --gem "Sang" "Stil" medie-id udseende cover-rolle form` |
@@ -25,9 +25,9 @@ Sådan genbruges en stil:
 3. Behold motoren, rekvisitterne og stilens regler. Skriv scenerne om ud fra en **ny idé fra den nye sang** (én bogstavelig scene pr. linje). Samme stil er ikke samme video.
 4. Regler, der altid gælder: sømløst loop, vandmærke i midten (RAPFRADK på danske sange, MUSICFRAMES på engelske), kun sangens egen lyd, ægte mærker, LIKE / FØLG / SKRIV-outro.
 
-## Seks nye stile med rigtige billeder og rigtigt lys (den rigtige stil)
+## Tolv stile med rigtige billeder og rigtigt lys (den rigtige stil)
 
-Lavet 2026-12-24, efter at brugeren sagde nej til de flade idéer, og sendt som ét klip på 36 sekunder. De er prøvet som korte scener og klar til hele videoer. **Koden er `template/lys/`** (begynd i README dér), og opskriften er §AV. Rene numre fra 1 til 6 er dem.
+Lavet 2026-12-24, efter at brugeren sagde nej til de flade idéer, og sendt som to klip på 36 sekunder (1-6 kl. 13, 7-12 om aftenen). De er prøvet som korte scener og klar til hele videoer. **Koden er `template/lys/`** (begynd i README dér), og opskrifterne er §AV (1-6) og §AY (7-12). Rene numre fra 1 til 12 er dem.
 
 | Nr. | Navn | Udseende | Lyset | Preview |
 |---|---|---|---|---|
@@ -37,6 +37,12 @@ Lavet 2026-12-24, efter at brugeren sagde nej til de flade idéer, og sendt som 
 | 4 | **Vandpytten** | våd asfalt, hvor huse, måne og vinduer kun ses som spejling | måne, telefon og ét vindue | ![](preview/vandpytten.jpg) |
 | 5 | **Sandet** | polaroids og boardingkort i sandet, et flys skygge | lav sol gennem palmer | ![](preview/sandet.jpg) |
 | 6 | **Søgelyset** | ting og ord, der flyder og synker i sort hav | én lyskegle | ![](preview/soegelyset.jpg) |
+| 7 | **Fotoautomaten** | strimler med rapperens billeder falder ned i en stålfront, og en rød tæller følger tallene | varm lampe på stål og blitz på slaget | ![](preview/fotoautomaten.jpg) |
+| 8 | **Overheaden** | teksten bliver skrevet på en planche i et mørkt klasselokale, og hånden er en skygge | projektorens firkant på væggen | ![](preview/overheaden.jpg) |
+| 9 | **Vaskemærket** | mærket i trøjen helt tæt på, og en nål syr nøgleordet | skråt lys hen over stof | ![](preview/vaskemaerket.jpg) |
+| 10 | **Forstærkeren** | visere, der følger lyden, en stor knap og ægte mærker i knapperne | varmt gult lys indefra | ![](preview/forstaerkeren.jpg) |
+| 11 | **Skrivemaskinen** | den samme sætning linje efter linje, til typearmene sidder fast | bordlampe på papir | ![](preview/skrivemaskinen.jpg) |
+| 12 | **Dråbebrevet** | dråber forstørrer ordene i et brev og bliver til en sø | sol gennem et vindue med sprosser | ![](preview/draabebrevet.jpg) |
 
 ## Otte flade stilarter, der ligger klar
 
