@@ -1,37 +1,8 @@
 from sc5 import *
 # ============================================================ 21 SLUTNINGEN: coverets solnedgang. Billederne skinner ind gennem ruderne. Én haand bliver til LIKE, FOELG og SKRIV
-SKRIFT='caveat-700.ttf'
 T_ART,T_TIT=48.40,48.40;T_L,T_F,T_S=50.18,51.37,52.55
-def rudeM(i,j,kol=2,rk=3,spr=.035,x=540,y=960,b=960,h=1750,vip=-9.,sk=.14): return skraa(x,y,b,h,vip,sk),i/kol+spr/2,j/rk+spr*b/h/2,(i+1)/kol-spr/2,(j+1)/rk-spr*b/h/2
-@R_(8)
-def lysbillede(navn,x0,y0,b,h,i,j):
-    """et billede, der skinner gennem én rude og ligger paa muren: (farve 0-1, maske)"""
-    I=cv2.imread(navn)[y0:y0+h,x0:x0+b];I=lin(I)[...,::-1].copy();M,u0,v0,u1,v1=rudeM(i,j);q=f32([(M@np.array([u,v,1.]))[:2] for u,v in((u0,v0),(u1,v0),(u0,v1))]);T=cv2.getAffineTransform(f32([[0,0],[b,0],[0,h]]),q);k=max(1.,b/ (480*1.1));I=cv2.GaussianBlur(I,(0,0),.5*k) if k>1.2 else I
-    F=cv2.warpAffine(I,T,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE);m=cv2.warpAffine(np.ones((h,b),f32),T,(W,H),flags=cv2.INTER_LINEAR);return cv2.GaussianBlur(F,(0,0),1.5).astype(f32),cv2.GaussianBlur(m,(0,0),2.4)
 LINK=HA+'/foto/';COVER=HA+'/foto/hajde.jpg'
 RUDER=((LINK+'v2.jpg',470,112,414,498,0,1,48.40),(LINK+'v1.jpg',395,130,400,482,1,1,48.994),(LINK+'v3.jpg',372,112,412,496,0,2,49.588),(COVER,130,0,1245,1500,1,2,49.588))
-@R_(1)
-def blyant_():
-    """en rigtig blyant: sekskantet, gul og sort, med spids"""
-    L_b,b=620,34;px=2.
-    def g(c):
-        gr=lambda q:skia.GradientShader.MakeLinear([skia.Point(0,0),skia.Point(b,0)],[skia.ColorSetRGB(*z) for z in q],[0,.30,.31,.68,.69,1.]);c.translate(4,4)
-        c.drawRect(skia.Rect.MakeXYWH(0,0,b,26),skia.Paint(AntiAlias=True,Shader=gr([(232,150,160),(226,140,152),(206,112,126),(196,100,116),(150,68,84),(136,58,74)])))
-        c.drawRect(skia.Rect.MakeXYWH(-1,26,b+2,34),skia.Paint(AntiAlias=True,Shader=gr([(250,250,250),(226,228,232),(196,200,206),(160,164,172),(110,114,122),(92,96,104)])));[c.drawLine(-1,y,b+1,y,skia.Paint(AntiAlias=True,Color=skia.ColorSetARGB(120,60,62,68),StrokeWidth=2,Style=skia.Paint.kStroke_Style)) for y in(33,40,47,54)]
-        c.drawRect(skia.Rect.MakeXYWH(0,60,b,L_b-60),skia.Paint(AntiAlias=True,Shader=gr([(252,206,66),(250,196,46),(238,170,22),(230,160,16),(178,116,8),(160,102,6)])))
-        for a,z in((60,.31),(60,.69)): c.drawLine(b*z,60,b*z,L_b+8,skia.Paint(AntiAlias=True,Color=skia.ColorSetARGB(90,120,78,4),StrokeWidth=1.4,Style=skia.Paint.kStroke_Style))
-        p_=skia.Path();p_.moveTo(0,L_b);p_.quadTo(b*.16,L_b+12,b*.31,L_b);p_.quadTo(b*.5,L_b+14,b*.69,L_b);p_.quadTo(b*.84,L_b+12,b,L_b);p_.lineTo(b/2+4,L_b+70);p_.lineTo(b/2-4,L_b+70);p_.close();c.drawPath(p_,skia.Paint(AntiAlias=True,Shader=gr([(236,196,146),(230,186,132),(222,174,118),(208,158,102),(176,126,76),(158,110,64)])));z=skia.Path();z.moveTo(b/2-5.5,L_b+62);z.lineTo(b/2+5.5,L_b+62);z.lineTo(b/2,L_b+86);z.close();c.drawPath(z,skia.Paint(AntiAlias=True,Color=skia.ColorSetRGB(46,44,48)))
-        c.save();c.translate(b*.40,380);c.rotate(90);f=skia.Font(skia.Typeface.MakeFromFile(TING+'/ttf/inter-600.ttf'),15);c.drawString('HB 2',0,0,f,skia.Paint(AntiAlias=True,Color=skia.ColorSetRGB(60,40,6)));c.restore()
-    return rgba(b+8,L_b+100,g,1.)
-@R_(4)
-def foelgknap(ned,ok):
-    """den roede foelg-knap som en rigtig knap af emalje paa muren"""
-    n=250;y,x=np.mgrid[0:n,0:n].astype(f32);x-=n/2-.5;y-=n/2-.5;r=np.hypot(x,y);Hj=(20-10*ned)*blod_np((112-r)/22)+3*np.exp(-((r-84)/3.)**2)*-1;c_=lambda a:a
-    def g(c):
-        c.translate(n/2,n/2);z=skia.Paint(AntiAlias=True,Color=0xFFFFFFFF,StrokeWidth=19,Style=skia.Paint.kStroke_Style,StrokeCap=skia.Paint.kRound_Cap,StrokeJoin=skia.Paint.kRound_Join)
-        if ok: p_=skia.Path();p_.moveTo(-40,2);p_.lineTo(-12,31);p_.lineTo(43,-31);c.drawPath(p_,z)
-        else: c.drawLine(-42,0,42,0,z);c.drawLine(0,-42,0,42,z)
-    q,m=rgba(n,n,g,1.);Hj=Hj+2.2*m;Hj=cv2.GaussianBlur(Hj.astype(f32),(0,0),1.1);nx,ny=-cv2.Sobel(Hj,cv2.CV_32F,1,0,ksize=3)/8,-cv2.Sobel(Hj,cv2.CV_32F,0,1,ksize=3)/8;l=np.array(SOL);l=l/np.linalg.norm(l);nz=1/np.sqrt(nx*nx+ny*ny+1);nl=np.clip((nx*l[0]+ny*l[1]+l[2])*nz/l[2],0,2);h=l+[0,0,1];h=h/np.linalg.norm(h);sp=np.clip((nx*h[0]+ny*h[1]+h[2])*nz,0,1)**60;al=f32((.78,.022,.075))*(1-m[...,None])+f32((.88,.88,.88))*m[...,None];return (al*nl[...,None]+.16*sp[...,None]).astype(f32),np.clip(112.5-r,0,1).astype(f32)
 _g21={}
 def s21(t):
     S,A=vaeg('white_stucco',1.6);mo=blod(d_(t,53.55,54.30));Vv=vindue_()*palme(t-UD_,PALM1,16);V=Vv;st=640
@@ -61,18 +32,11 @@ def s21(t):
 KNX,KNY=404,1200
 BLV=34.;BL_=np.array([math.sin(math.radians(BLV)),-math.cos(math.radians(BLV))])*640
 SED=(556,1290,-5.)
-@R_(1)
-def ord_():
-    """det skrevne ord som streger (skelettet af en haandskrift)"""
-    f=skia.Font(skia.Typeface.MakeFromFile(TING+'/ttf/'+SKRIFT),196);o='hajde!';b=f.measureText(o);S_=skia.Surface(560,560);c=S_.getCanvas();c.clear(0);c.drawString(o,280-b/2,338,f,skia.Paint(AntiAlias=True,Color=0xFFFFFFFF));return S_.toarray()[...,3].astype(f32)/255,b
 def skriv(t):
     """blyantens spids: (x, y, hvor langt ordet er skrevet 0-1)"""
     k=d_(t,T_S-.02,T_S+.80);ind_=1-ud(d_(t,T_S-.36,T_S-.02));ud_=ind(d_(t,53.62,54.02))
     if t<T_S-.36 or t>54.02: return None,None,k
     a,b=ord_();u=blod(k)*.35+.65*k;x=-b/2+b*u;y=22+30*math.sin(u*31)+10*math.sin(u*67);r=math.radians(SED[2]);X,Y=SED[0]+x*math.cos(r)-y*math.sin(r),SED[1]+x*math.sin(r)+y*math.cos(r);z=ind_+ud_+(.10*ud(d_(t,T_S+.80,T_S+1.0)));return X+560*z,Y+330*z,u if k<1 else 1.
-def seddel_(u):
-    """en gul seddel paa muren med ordet skrevet saa langt, som blyanten er naaet"""
-    n=560;y,x=np.mgrid[0:n,0:n].astype(f32);v=y/n;F=f32((.94,.70,.13))*(.97-.10*v+.18*np.clip(v-.72,0,1)**1.1)[...,None]*(1-.03*stoej(n,n,4,7,2))[...,None];F*=(1-.10*np.exp(-((v-.13)/.05)**2))[...,None];a,b=ord_();m=a*np.clip(((-b/2+b*u+280)-x)/6+.5,0,1)*(.80+.20*stoej(n,n,3,9,2));F=F*(1-m[...,None]*.90)+f32((.035,.034,.042))*(m*.90)[...,None];return F.astype(f32),np.ones((n,n),f32)
 def raekker():
     U=[];y=165
     for (o,t0),(u,t1),i in((('LIKE',T_L),('HVIS DEN RAMTE',T_L+.18),0),(('FØLG',T_F),('FOR MERE',T_F+.18),1),(('SKRIV',T_S),('HVAD DU SYNES',T_S+.24),2)):

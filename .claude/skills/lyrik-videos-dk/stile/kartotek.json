@@ -780,6 +780,16 @@
   "ogsaa": "ild grøn flamme tændstik"
  },
  {
+  "navn": "Skyggehånden",
+  "ud": "foto-ting",
+  "kort": "Hele filmen er skyggerne af to hænder på en solbeskinnet væg, og de rører ved rigtige ting",
+  "sang": "Benny Jamz, Gilli, Kesi – Hajde",
+  "mappe": "hajde",
+  "opskrift": "§AW",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/skyggehaanden.jpg",
+  "ogsaa": "skygge skygger hånd hænder sol væg lys vindue palme"
+ },
+ {
   "navn": "Løvblæseren",
   "ud": "foto-ting",
   "kort": "Efterårsblade på ægte belægning set oppefra, og en løvblæser blæser ordene fri",

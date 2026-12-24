@@ -173,6 +173,13 @@ Mørkekammeret (*vende sjælen på vrangen* = negativ) · Køleskabet (*holdspor
 - **Hittegods** (rigtige ting i rigtigt lys) · Alt, han har mistet, ligger på en hylde på hittegodskontoret med mærkeseddel på snor: nøgler, ring, venner (fotos), tid (et ur). *En hånd skubber den næste ting frem på hver linje, og lampen over hylden blinker på slaget.* · til sidst er det hans eget foto, der får en mærkeseddel, og hylden er tom igen. Til sange om savn, brud og penge.
 - **Bilvasken** (set gennem forruden) · Alt i linjen dukker op bag skum, børster og vand, og hver børste tørrer det væk til det næste. *Skiltene uden for er de rigtige (Circle K, Q8, OK), og farverne kommer fra lamperne i tunnelen.* · bilen kører ud i lyset og er tilbage i køen. Til sange om at begynde forfra eller at vaske noget af sig.
 
+## 3d. Efter Skyggehånden (2026-12-24)
+
+Brugt nu: **kun skygger** (*Tag min hånd* = hænderne er hovedpersonen, Hajde, §AW). Motoren `template/lys/skygge/` må gerne bruges igen, men så med en anden hovedperson end hænderne: en cykel, en by af flasker, et tog, der kører hen over væggen, eller kun hans profil.
+
+- **Tørresnoren** (rigtige ting i rigtigt lys) · En tørresnor i solen: trøjer med de ægte mærker, 1000-kr.-sedler hængt til tørre (*hvidvask*), fotos i klemmer. *Vinden vender tøjet på slaget, og på bagsiden står næste ord. En klemme giver slip, når noget går galt.* · en hånd tager det sidste ned, og snoren er tom igen. Til sange om penge, familie og at gøre rent.
+- **Lyskrydset** (rigtigt lys, næsten ingenting) · Alt er kun lyst op af et trafiklys om natten. Rødt, gult og grønt skifter på slagene, og det, der står på vejen, er et nyt for hvert lys. *Den lille grønne mand spiller linjen, og nedtællingen til grønt er nedtællingen til omkvædet.* · grønt lys, bilen kører, og krydset er tomt. Til sange om at vente, stoppe eller køre.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

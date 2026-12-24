@@ -1,10 +1,5 @@
 from sc4 import *
 # ------------------------------------------------ ting oven paa teksten (revne, plaster, krone): samme lys som muren
-def over(L,V,ls,F,a,x,y,hoejde=8.,moerk=.9,eks=1.):
-    h,w=a.shape;x0,y0=int(round(x-w/2)),int(round(y-h/2));m=int(hoejde*2+30);S=np.zeros((H,W,3),f32);A=S.copy();M=np.zeros((H,W),f32);u0,v0,u1,v1=max(x0,0),max(y0,0),min(x0+w,W),min(y0+h,H)
-    if u1<=u0 or v1<=v0: return L
-    M[v0:v1,u0:u1]=a[v0-y0:v1-y0,u0-x0:u1-x0];q=F[v0-y0:v1-y0,u0-x0:u1-x0];S[v0:v1,u0:u1]=q;A[v0:v1,u0:u1]=q;ya,yb,xa,xb=max(0,v0-m),min(H,v1+m),max(0,u0-m),min(W,u1+m);dx,dy=-SOL[0]/SOL[2]*hoejde,-SOL[1]/SOL[2]*hoejde
-    k=skygge_af(M[ya:yb,xa:xb],dx,dy,max(1.6,hoejde*.17),moerk);mv=float(np.mean(V[::16,::16]));bund=(f32(ls[1])*(1+.38*mv));top=bund+f32(ls[0])*.9;L[ya:yb,xa:xb]*=1-(1-k)[...,None]*(1-M[ya:yb,xa:xb,None])*(1-bund/top);P_=lyset(S,A,V,ls,eks=eks);L*=1-M[...,None];L+=P_*M[...,None];return L
 # ============================================================ 17 JEG HAR SET NOGEN PIGER: haenderne laver en filmramme, og pigerne glider forbi paa slaget
 RAM=p((5,0,2,2),KN,KN,KN,(84,-2,0,-8,-12))
 SKIFT=(38.89,39.484,40.078,40.672)
@@ -19,8 +14,6 @@ def s17(t):
     V=np.maximum(V,.38+.62*vk)*(.20+.80*P_)*Hs;return lyset(S,A,V,GYLDEN,op=1.08)
 # ============================================================ 18 EN KVINDE SOM DIG: hun er der alene. Solen bliver lyseroed, og hans haand moeder hendes kind
 LOEFT=p((2,8,16,10),KN,KN,KN,(34,34,30,34,40))
-def haar_vind(q,x,st,t,k=1.):
-    u=np.clip((x-.36*st-q[:,0])/st,0,2);q=q.copy();q[:,1]+=k*st*(.10*np.sin(2.4*t-3.2*u)*u+.04*np.sin(5.1*t-6*u)*u-.10*u*(1+math.sin(1.3*t))*.5);q[:,0]-=k*st*.05*u*(1+np.sin(1.9*t-2*u));return q
 def s18(t):
     S,A=vaeg('white_stucco',1.6,dx=.3);kv=O('kvinde',5);di=O('kvinde',7);aa=ud(d_(t,40.62,41.05));V=np.clip(vindue_(560,1000,1000,1700,2,2,.03,-12.,.18,9.),0,1)*palme(t,((1150,200,900,160,-40,2),(-80,1700,900,-40,36,9)),18)
     x,y=gitter();
@@ -30,27 +23,6 @@ def s18(t):
     if kh>0: v_=520*(1-kh);V=V*skygge([han(LOEFT,1150+v_*.6,1948+v_,620,0,0,-41+1.2*math.sin(2*t))],s0=3.,s1=14.)
     return lyset(S,A,V,bl(GYLDEN,SOLNED,bølge(t,O('kvinde',1),kv+.1)))
 # ============================================================ 19 LOYAL / MINE FEJL: knytnaeverne moedes. Muren revner gennem ordet, og hun saetter et plaster paa
-@R_(1)
-def revne_x():
-    """revnens plads for hver raekke"""
-    r=np.random.default_rng(12);y=np.arange(H);x=np.interp(y,np.linspace(0,H,13),[610,560,640,585,520,596,540,470,560,500,452,520,470]);x=x+np.interp(y,np.linspace(0,H,60),r.normal(0,13,60))+np.interp(y,np.linspace(0,H,260),r.normal(0,3.4,260));return x.astype(f32)
-@R_(1)
-def smaa_revner():
-    r=np.random.default_rng(5);xc=revne_x();U=[]
-    for y0,sd,l in((250,1,190),(430,-1,240),(640,1,260),(820,-1,160),(1010,1,210),(1330,-1,250),(1480,1,200),(1650,-1,170)):
-        q=[(xc[y0],y0)];v=(25 if sd>0 else 155)+r.normal(0,14)
-        for i in range(9): v+=r.normal(0,17);q.append((q[-1][0]+l/9*math.cos(math.radians(v)),q[-1][1]+l/9*math.sin(math.radians(v))))
-        U.append((y0,q))
-    return U
-@R_(1)
-def plaster():
-    """et rigtigt plaster: vaevet stof, huller og en pude i midten"""
-    b,h=470,150;y,x=np.mgrid[0:h+20,0:b+20].astype(f32);x-=b/2+10;y-=h/2+10;R=h/2;d=np.hypot(np.maximum(np.abs(x)-b/2+R,0),y)-R;pude=np.maximum(np.abs(x)-88,np.abs(y)-60);Hj=7*blod_np(-d/9)+7*blod_np(-pude/20)+.55*np.sin(x*1.25)*np.sin(y*1.25)+1.3*(stoej(b+20,h+20,60,4,2)-.5);hul=np.zeros_like(x)
-    for i in range(-9,10):
-        for j in(-1.5,-.5,.5,1.5):
-            X=i*23.+(11.5 if int(j+1.5)%2 else 0);Y=j*30
-            if abs(X)>104: hul=np.maximum(hul,np.clip(3.2-np.hypot(x-X,y-Y)+.5,0,1)*(d<-10))
-    nx,ny=-cv2.Sobel(Hj.astype(f32),cv2.CV_32F,1,0,ksize=3)/8,-cv2.Sobel(Hj.astype(f32),cv2.CV_32F,0,1,ksize=3)/8;l=np.array(SOL);l=l/np.linalg.norm(l);nl=np.clip((nx*l[0]+ny*l[1]+l[2])/np.sqrt(nx*nx+ny*ny+1)/l[2],0,2);F=f32((.80,.46,.27))*nl[...,None]*(1-.62*hul)[...,None]*(1-.10*np.clip(1-np.abs(pude)/3,0,1))[...,None];return F.astype(f32),np.clip(.5-d,0,1).astype(f32)
 _g19={}
 def s19(t):
     S,A=vaeg('white_stucco',1.6,dx=.05,dy=.35);lo=O('fejl',2);fe=O('fejl',7);V=np.clip(vindue_(560,980,1040,1840,2,2,.03,9.,-.14,9.),0,1)*palme(t+30,((-70,1700,950,-34,-30,41),(1150,260,820,150,-32,43)),18);b=4*slag(t,SLAG,8)
@@ -84,9 +56,6 @@ def tekst19(L,ls,t):
     if kp>0: F,a=plaster();sk=1+.35*(1-blod(kp));F,a=drejet(F,a,-20+16*(1-kp),sk);q=_g19['V'];over(L,q,bl(GYLDEN,SOLNED,.35),F,a*min(1,kp*4),PLX+6+420*(1-ud(kp)),PLY+470*(1-ud(kp)),mix(70,3.5,blod(kp)))
     return L
 # ============================================================ 20 MIN DRONNING OG MIG: en rigtig guldkrone lander paa hendes skygge, og de to moedes pande mod pande
-@R_(2)
-def krone_(b):
-    I=np.load(MOTOR+'/data/krone.npz')['I'].astype(f32);a=I[...,3];F=I[...,2::-1]/np.maximum(a[...,None],1e-3);ys,xs=np.where(a>.02);q=slice(ys.min(),ys.max()+1),slice(xs.min(),xs.max()+1);F,a=F[q],a[q];k=b/a.shape[1];z=(b,int(a.shape[0]*k));return cv2.resize(F*a[...,None],z,interpolation=cv2.INTER_AREA)/np.maximum(cv2.resize(a,z,interpolation=cv2.INTER_AREA)[...,None],1e-3),cv2.resize(a,z,interpolation=cv2.INTER_AREA)
 _g20={}
 def s20(t):
     S,A=vaeg('white_stucco',1.6,dx=.62,dy=.2);dr=O('dron',5);mi=O('dron',7);V=np.clip(vindue_(540,1010,1060,1780,2,2,.026,-7.,.12,9.),0,1)*palme(t+8,((-80,260,980,24,44,51),(1160,1660,880,-148,-32,53),(1150,120,760,150,-36,55)),17)

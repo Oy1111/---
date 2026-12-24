@@ -1,6 +1,6 @@
 # Stil-bibliotek
 
-Alle stile, der er lavet til lyrik-videoerne: 85 i alt. **Brugeren kan sige navnet på en af dem, så bliver den brugt** (brugeren 2026-12-24). Kilden er `kartotek.json`; tabellerne her er til at kigge i.
+Alle stile, der er lavet til lyrik-videoerne: 86 i alt. **Brugeren kan sige navnet på en af dem, så bliver den brugt** (brugeren 2026-12-24). Kilden er `kartotek.json`; tabellerne her er til at kigge i.
 
 | Vil du … | så kør (fra repoets rod) |
 |---|---|
@@ -86,6 +86,7 @@ Neonlys-film · Vaskekælderen · Andedammen · Bordet sejler · Piñataen · Gi
 | **Knoglefolket** | Coveret er blevet levende: knoglemanden med de tunge øjenlåg og en hun med coverets krøllede hår er kærester i måneskin, tegnet med hvid blyant på sort papir. Coverets to halvmåner er parenteser, der åbner sig om hvert ord og lukker til en måne, når der er stille. Fordi de kan skilles ad, spiller de hver linje helt bogstaveligt: hovedet under armen, låg på kraniet, armen der bliver i hendes hånd, månen bag masken. LIKE, FØLG og SKRIV er tre gravsten, der skyder op på slagene | D1ma – Moonlight (coverversionen) | `moonlight-cover/` | §AS | ![](preview/knoglefolket.jpg) |
 | **Karaokemånen** | En karaokevideo fra 90'erne, hvor månen er den hoppende bold: den lander på hvert ord, præcis når det synges, og ordet farves fra venstre. Bag teksten kører rigtige farvefilm fra 1937–1961, valgt så de spiller ordet (øje, lomme, bowling, linedanser, nøglehul, avis). Alle klip har samme skiferblå måneskin med filmkorn. Slutkortet er karaoke-menuen med score | D1ma – Moonlight | `moonlight/` | §AR | ![](preview/karaokemaanen.jpg) |
 | **Den røde tråd** | Coveret er blevet levende: værelset, manden bagfra og planten er klippet ud af det mørkeblå cover, og ca. 30 nye ting er tegnet i samme hvide streg med ujævn trykkant. Den eneste farve er vinen, som løber fra scene til scene og fylder manden, planten, flaskerne og bogstaverne. Hver linje har sin egen vittighed tegnet på tingene (FEJL 3:16, IKKE DRIKKEVAND, HOKUS POKUS, dage uden rødvin). Til sidst vender hele værelset på hovedet, og det er loopet. Mørkeblå, hvid og vinrød; Londrina Solid | Ukendt Kunstner – Jesu Blod | `jesu-blod/` | §AQ | ![](preview/den-roede-traad.jpg) |
+| **Skyggehånden** | *Tag min hånd*: hele filmen er skyggerne af to hænder på en væg i solen. Lyset viser, hvor vi er (vindue, persienne, fly, kirke, vand, tremmer), og hænderne spiller hver linje: griber hinanden, bliver til en fugl, rider på bølger, bøjer tremmer, snakker, går. Skyggerne rører ved rigtige ting: iPhone, Rolex, stikkontakt, kalender, guldring, plaster. Teksten er sort maling på væggen med ét ord i coverets lyserøde. Overgangene sker i selve lyset. Kronen er den eneste ting fra Blender | Benny Jamz, Gilli, Kesi – Hajde | `hajde/` | §AW | ![](preview/skyggehaanden.jpg) |
 
 Opskrifterne ligger i `.claude/skills/lyrik-videos-dk/references/scene-opskrifter.md`.
 

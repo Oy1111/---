@@ -18,7 +18,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
   - Navnene på kunstnerne blev slået op bagefter, og 4 af 12 manglede en rapper. Slå dem altid op (Deezer: `api.deezer.com/track/ID`, feltet `contributors`), før et navn står på skærmen.
 - **2026-12-24, kl. 08.02 dansk tid:** "Men gem 3D-stilen, så hvis jeg vil bruge den, så er den gemt i skillet og i hukommelsen, så skal jeg bare sige, jeg vil bruge den … du skal bare gemme 3D-skills og alle skills."
   - Alle 11 3D-stile ligger i skillet `3d-lyric-stil` med kode, opsætning, render-tid og fælder: Neonlys-film, Vaskekælderen, Andedammen, Bordet sejler, Piñataen, Gips & Guld, Modellervoks, 3D-gården, Skakbrættet, Ægte 3D-gade og Fuld Tank. Alle er bygget igen fra de gemte filer og sammenlignet med den færdige film.
-  - Alle 85 stile står i `stile/kartotek.json`. **Siger brugeren et navn eller en beskrivelse** ("brug 3D", "brug Piñataen", "den med ænderne"): `python3 stile/vaelg_stil.py --brug "NAVN"`. Samme stil, men altid en ny idé fra den nye sang.
+  - Alle 86 stile står i `stile/kartotek.json`. **Siger brugeren et navn eller en beskrivelse** ("brug 3D", "brug Piñataen", "den med ænderne"): `python3 stile/vaelg_stil.py --brug "NAVN"`. Samme stil, men altid en ny idé fra den nye sang.
   - Koden til 33 stile fra andre grene og fra den anden konto er hentet ind i `stile/arkiv/`, og de stil-skills, der kun lå på kontoen, ligger nu i `.claude/skills/`.
 - **2026-12-24, kl. 07.59 dansk tid (15 referencer og 1 billede, sæt W):** "Du skal huske altid at lave en ny stil og ny idé for hver edit. Jeg føler lige nu, du laver bare 3D hele tiden … du skal lave sådan forskellige type nye idéer og stil ligesom de her."
   - Brugeren havde ret: 5 af de 10 seneste videoer *så* 3D ud (Neonlys-film, Vaskekælderen, Andedammen, Bordet sejler, Piñataen), og de to sidste kom lige efter hinanden. Fejlen var, at reglen talte teknikken ("bygget af udklip, altså ikke 3D") og ikke det, man ser.
@@ -59,6 +59,12 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Det virker (genbrug)
 
+- **Én streng regel for hele filmen er stærkere end 20 gode ting.** I Hajde (§AW) må der kun være skygger på en væg og én rigtig ting ad gangen. Så hænger 21 scener sammen som ét sted, teksten står helt rent, og hver ny skygge er en lille gåde, man når at gætte.
+- **Lad lyset fortælle, hvor vi er.** Vindue, persienne, flyvinduer, kirkerude, tremmer, vand og discokugle er alt sammen den samme væg med et nyt hul, solen skinner igennem. Det er meget hurtigere at bygge end 21 steder, og det ligner ægte optagelser.
+- **Skygger kan spille det, en rigtig rapper ikke må laves om til.** Hænder og profiler er ingen bestemt person. De kan holde i hånd, blive brændt, få ring på og kysse. Rapperne er med som et billede ved siden af (print med tape, lysbillede i ruden).
+- **Overgangen må være vejret eller en hånd:** en sky, en dør, et palmeblad, en persienne eller en hånd, der fejer forbi. 20 af dem ligger klar i `template/lys/skygge/tingene.py` (`gaa`).
+- **Tag titlen eller første linje helt bogstaveligt som filmens hovedperson.** "Tag min hånd" gjorde hånden til hovedpersonen, og så gav hver linje sin egen håndbevægelse. Lodtrækningen gav egentlig "bevismateriale" (politifotos), men den kunne ikke bære en kærlighedssang, og det må man gerne afvige fra, når grunden bliver skrevet ned.
+- **Flyt koden ind i skillet, og sammenlign med den færdige film** (44 billeder, ens på nær to usynlige gråtoner). Så ved den næste konto, at den virker.
 - **Lyset er halvdelen af idéen.** Alle seks nye stile (§AV) kan kendes på lyset alene: rødt mørkekammer, koldt køleskab, skærme, måne, lav sol, lyskegle. Vælg lampen samtidig med stedet, og lad den gøre noget på nøgleordet (tænde, slukke, flytte sig, blive hvid).
 - **Tag et ord med to betydninger, og lad tingen vende det:** *ringer* giver ringe i vandet, *vrangen* vender negativet, *holdsport* er dåser som et holdfoto, *drukne mine sorger* er ordet, der synker. Man forstår det uden lyd.
 - **Rapperen virker bedst som en ting i scenen:** et foto i fremkalderen, en polaroid i sandet, syv fjernsyn. Så er det hans rigtige ansigt, og der er ikke lavet om på noget.
@@ -197,6 +203,10 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Fælder (er sket – undgå)
 
+- **En linje delt i to blokke skjuler det sidste ord i den første blok** (Hajde 24-12: "mødt" stod i 0,05 s, "hen?" og "mig" i 0,1 s). Kontaktark viser det ikke. Mål alle ord: tid fra ordet til linjen går væk eller skiftet begynder, og ret alt under 0,25 s. Lad helst hele linjen blive stående.
+- **Læs teksten på skærmen igennem som en linje pr. sætning, før renderen**, og ikke kun billederne. Fejlen med "mødt" blev først set, da hele listen blev læst.
+- **En ru mur eller stærk struktur tager opmærksomheden** (look-tjek: ro 0,06). Større sten og 60 % sløring.
+- **cv2 kan ikke læse Blenders EXR her.** Læs den med `bpy`, og gem som `.npz` med gennemsigtig kant.
 - **"Ikke 3D" betyder ikke "fladt"** (24-12). Da brugeren klagede over 3D, fjernede jeg også lys, skygger, korn og rigtige materialer, og så var det ikke stilen længere. Skal noget væk, så se referencerne igennem igen, og find ud af præcis hvad.
 - **Prøv eksemplet i vejledningen, før den bliver gemt.** I den første udgave af `template/lys/README.md` var skyggen vendt om, så hele billedet blev sort. `start.py` er kørt og set.
 - **Målet for et helt klip skal være midten (medianen), ikke gennemsnittet,** når nogle scener med vilje er næsten sorte. Med gennemsnittet lignede halvdelen af referencerne de flade.
@@ -349,6 +359,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Lavede videoer på denne gren
 
+- 2026-12-24: Benny Jamz, Gilli, Kesi - Hajde · Skyggehånden (hele filmen er skyggerne af to hænder på en solbeskinnet væg, og de rører ved rigtige ting: iPhone, Rolex, stikkontakt, kalender, ring, plaster; 21 scener, 20 overgange i selve lyset, 54,67 s = 23 takter ved 101 BPM, looper: omkvædet, hele første vers og de tre takter før omkvædet). Tre billeder fra musikvideoen er med som print og lysbilleder, og farven er coverets lyserøde. Kronen er eneste Blender-ting. Brugeren har ikke svaret endnu. Projekt: `hajde/`, motor: `template/lys/skygge/`.
 - 2026-12-24: Prøveklip, 36 sekunder · Seks nye stile med rigtige billeder og rigtigt lys (Mørkekammeret, Køleskabet, TV-muren, Vandpytten, Sandet, Søgelyset) på seks af brugerens sange. Ikke en hel video. Kode: `template/lys/`, opskrift §AV.
 - 2026-12-24: Gilli, Kesi, Sivas - Rica · Piñataen (alt, sangen nævner, er en piñata, der bliver slået i stykker på slaget; ordene er skåret i papirflag hen over en malet gård, rapperne som papirklip fra Deezers pressefotos, 27 scener, 27 overgange, 55,00 s = 22 takter ved 96 BPM, looper: Gillis vers og "Åh mami", omkvædet og Kesis vers; Sivas' eget vers er ikke med). Coveret (strandfoto) er ikke brugt, selv om lodtrækningen sagde "som en ting". Projekt: `rica/`.
 - 2026-12-23: Ukendt Kunstner - Mand over bord · Bordet sejler (et værtshusbord er et skib på havet, set lige oppefra; ægte træ, hav og 46 ting fotograferet i seks lys, ordene skåret i træet og fyldt med øl og vin, rapperen som papirklip, 29 scener, 29 overgange, 56,73 s = 26 takter ved 110 BPM, looper: omkvæd 1 fra "Jeg prøver' stik' i de hoes" til "Ja" + sangen fra 3. omkvæd til "matros"). Projekt: `mand-over-bord/`, opskrift §AT.
