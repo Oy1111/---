@@ -4,6 +4,11 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
+- **2026-12-25, lige efter midnat dansk tid (nyeste, svar på de tre videoer Lamin, Node og Branco):** "du skal lave alle de 16 ikke kun 3 også gem dem ned alle sammen så den har det [i] hukommelsen også laver den en ny ide og ny stil for hver edit men først lav lige alle de 16".
+  - **Alle 16 referencer skal laves**, hver som sin egen video, præcis i referencens stil. 3 er færdige (Gadepenge, Top Boy, Holy Moly). Oversigten over, hvad der er lavet, og hvad der mangler, er `references/de-16.md`.
+  - Kort efter: **"også lav kun såen 10 sec klip af alle de 16"**: ét klip på cirka 10 sekunder pr. reference, ikke hele videoer.
+  - **Alle 16 gemmes** med motor, mål, opskrift og preview, så de kan hentes frem ved navn.
+  - **Bagefter: ny idé og ny stil til hver edit** (reglen gælder stadig, men først når de 16 er lavet).
 - **2026-12-24, kl. 23.01 dansk tid (nyeste, svar på klippet med nummer 7-12):** "NEJ LAV PRÆCIS SÅEN I DEN STIL SOM VIDEOERNE OGSÅ LAV IGEN", og lige efter: "Gem alt ned".
   - **Nummer 7-12 ramte ikke.** Brugeren vil have videoer, der ligner de 16 referencer *selv*, og ikke nye idéer "i samme ånd". Når brugeren siger "som de her videoer", så tag udseendet direkte fra en bestemt reference (samme slags billede, lys, farver, skrift, placering, tempo og overgange), og læg de to ved siden af hinanden, før resten bygges.
   - Sangen, teksten, billederne af rapperen og vandmærket er stadig brugerens egne. Afsenderens navn og logo fra referencen kommer aldrig med.
