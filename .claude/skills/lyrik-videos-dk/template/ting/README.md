@@ -47,7 +47,7 @@ Se det hele på ét ark: `eksempel/proeve.jpg` (30 s, to billeder i sekundet). K
 | `maske.py` | strikmasken, der rulles ned række for række, og en tegnet, anonym figur at lægge den på |
 | `pinata/` | **enhver ting, ethvert logo eller ord som piñata af crepepapir**: hænger i en snor, bliver slået med en pind og springer på slaget, så konfetti, slik med ægte mærker eller danske sedler vælter ud. **Papirflag** med et ord pr. flag, hvor bogstaverne falder ud, når de bliver sunget, eller brænder. Rapperen som papirklip i tre toner. 26 figurer klar (lama, æsel, papegøje, chili, telefon, WhatsApp, kuffert, hus, flaske …). `pinata.haeng(c, pinata.lav_logo('whatsapp'), x, y, t, slag=(1.0,), brud=1.6, slik='penge')` · `pinata.raekke(c, (('Mami', .5), ('rica', 1.0)), 150, t)` · `eksempel/pinata_proeve.py` |
 | `kaede.py` | guldkæden falder om halsen, og et ur, der kan synke i vand |
-| `overgange.py` | 14 overgange, hvor noget fysisk sker: dør, skak, rul, persienne, riv, brænd, splint, dug, vindue, pisk, hul, strik, blade, klap |
+| `overgange.py` | 21 overgange, hvor noget fysisk sker: dør, skak, rul, persienne, riv, brænd, splint, dug, vindue, pisk, hul, strik, blade, klap. Nye 2026-12-24: `kasser` (det næste billede falder ned i klodser), `maler` (en malerrulle maler det frem), `ark` (et ark glider op som i en app), `aftryk` (håndtryk ét for ét), `klud` (et stykke stof trækkes hen over), `mund` (ind gennem en åben mund), `lodret` (kameraet følger noget, der flyver op). **Vælg den, der er sangens egen ting:** malerrullen i en sang om at bygge, kluden i en om trylleri |
 | `billeder/`, `ttf/`, `maerker/foto/` | hånden, natgaden, skrifterne og udklippene. Kilderne står i `assets/KREDITERING.md` |
 
 ## Regler

@@ -23,3 +23,12 @@ def led(c, L, b, f, a=1.):
     p = skia.Path(); p.moveTo(*L[0]); [p.lineTo(*q) for q in L[1:]]; c.drawPath(p, P(f, a, streg=b))
 def klipom(c, p): c.clipPath(p, skia.ClipOp.kIntersect, True)
 def gem(a, f): cv2.imwrite(f, np.clip(a[..., ::-1] * 255 + .5, 0, 255).astype(np.uint8))
+BPM = 120.                                                                 # én takt pr. ide = 2 sekunder. Et slag er 0,5 s
+def fra(t, t0, d): return min(1., max(0., (t - t0) / d))                      # 0 -> 1 fra tiden t0 og d sekunder frem
+def blid(u): return u * u * (3 - 2 * u)
+def hop(u, k=1.9): return 0. if u <= 0 else 1 + (k + 1) * (u - 1) ** 3 + k * (u - 1) ** 2      # skyder lidt over og falder paa plads
+def puls(t, skarp=5.): return math.exp(-skarp * ((t * BPM / 60) % 1.))   # 1 paa slaget, falder hurtigt
+def sving(t, slag=2., fase=0.): return math.sin(2 * math.pi * (t * BPM / 60 / slag + fase))      # én hel svingning over saa mange slag
+def om(c, x, y, grader=0., sx=1., sy=None):
+    """drej og skaler om et punkt. Husk c.save() foer og c.restore() efter"""
+    c.translate(x, y); c.rotate(grader); c.scale(sx, sx if sy is None else sy); c.translate(-x, -y)

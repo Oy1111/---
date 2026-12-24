@@ -6,6 +6,7 @@ Alle stile, der er lavet til lyrik-videoerne: 85 i alt. **Brugeren kan sige navn
 |---|---|
 | trække udseende og opbygning til en ny video | `python3 stile/vaelg_stil.py "Kunstner - Titel"` |
 | se idéerne til 62 rigtige sange (12 af dem med billede og nummer) | `python3 stile/vaelg_stil.py --ideer`, `12-nye-ideer.jpg` |
+| se de 12 i bevægelse (24 s) | `python3 template/ide/klip12.py video ud.mp4 lyd.wav` i skillets mappe (se `template/ide/README.md`) |
 | bruge en af de 12 ("brug nummer 7", "idé 7") | `python3 stile/vaelg_stil.py --brug "nummer 7"` |
 | se, om en idé ligner noget, vi har lavet | `python3 stile/vaelg_stil.py --ide "tingen stedet grebet"` |
 | hente en gemt stil frem ("brug Piñataen", "den med ænderne", "3D") | `python3 stile/vaelg_stil.py --brug "NAVN"` |

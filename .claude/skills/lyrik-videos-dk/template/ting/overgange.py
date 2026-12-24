@@ -1,6 +1,7 @@
 """Overgange, hvor noget fysisk sker (R1-R12). a = billedet nu, b = det næste, k = 0 til 1. Alle tager og giver (H, W, 3) uint8.
 
-    a2 = overgange.OV['doer'](a, b, k)                         doer, skak, rul, persienne, riv, braend, splint, dug, vindue, pisk, hul, strik, blade, klap
+    a2 = overgange.OV['doer'](a, b, k)                         doer, skak, rul, persienne, riv, braend, splint, dug, vindue, pisk, hul, strik, blade, klap,
+                                                               kasser, maler, ark, aftryk, klud, mund, lodret
     overgange.OV['hul'](a, b, k, xy=(540, 800))                zoomer ind gennem et punkt (øje, ring, bogstavet O)
     overgange.OV['vindue'](a, b, k, felt=(300, 700, 480, 360))  b ligger i et lille felt (skærm, ramme, rude) og vokser
 Brug 5-9 billeder (0,17-0,30 s), læg midten på slaget, og brug ikke den samme to gange i træk."""
@@ -95,4 +96,55 @@ def blade(a, b, k, n=7, seed=3):
         if X1 <= X0: continue
         yy = np.s_[max(0, y0):min(h, y1 + 26)]; q2 = np.zeros((yy.stop - yy.start, w), np.float32); q2[:, X0:X1] = .4; o[yy] *= (1 - cv2.blur(q2, (45, 45)))[..., None]; o[y0:y1, X0:X1] = b[y0:y1, X0 - x:X1 - x]
     return U8(o)
-OV = dict(doer=doer, klap=klap, skak=skak, rul=rul, persienne=persienne, riv=riv, braend=braend, splint=splint, dug=dug, vindue=vindue, pisk=pisk, hul=hul, strik=strik, blade=blade)
+def kasser(a, b, k, nx=9, ny=16, seed=6):
+    """b falder ned som kasser, nederste række først, og bliver stablet"""
+    h, w = a.shape[:2]; o = a.copy(); f = R_(seed).random((ny, nx))
+    for j in range(ny - 1, -1, -1):
+        for i in range(nx):
+            q = kl((k - .52 * (ny - 1 - j) / (ny - 1) - .14 * f[j, i]) / .34)
+            if q <= 0: continue
+            x0, x1, y0, y1 = [int(round(v)) for v in (i * w / nx, (i + 1) * w / nx, j * h / ny, (j + 1) * h / ny)]; y = y0 - int((1 - q * q) * (y1 + 60)); t = max(0, -y)
+            if y + y1 - y0 <= 0: continue
+            o[y + t:y + y1 - y0, x0:x1] = b[y0 + t:y1, x0:x1]
+            if q < 1: o[y + t:y + y1 - y0, x0:x0 + 4] = o[y + t:y + y1 - y0, x0:x0 + 4] // 2; o[max(0, y + y1 - y0 - 5):y + y1 - y0, x0:x1] = o[max(0, y + y1 - y0 - 5):y + y1 - y0, x0:x1] // 2
+    return o
+def maler(a, b, k, n=4, f=(255, 90, 0), skaft=(18, 18, 18), seed=5):
+    """en malerrulle maler b frem i brede strøg, skiftevis op og ned, med våd farve bag rullen"""
+    h, w = a.shape[:2]; o = a.copy(); s = w / n; F = np.float32(f); Y = np.arange(h, dtype=np.float32)[:, None]; e = cv2.GaussianBlur(R_(seed).normal(0, 1, (1, w)).astype(np.float32), (0, 0), 5); e = e / (np.abs(e).max() + 1e-6) * 34; sidst = None
+    for i in range(n):
+        q = kl(k * (1 + (n - 1) * .66) - i * .66)
+        if q <= 0: continue
+        x0, x1 = int(i * s), int((i + 1) * s); op = i % 2 == 0; y = (h + 90) * (1 - q) - 60 if op else (h + 120) * q - 60; d = (Y - y - e[:, x0:x1]) if op else (y + e[:, x0:x1] - Y)
+        m = np.clip(d / 3 + .5, 0, 1)[..., None]; v = (np.clip(1 - d / 260, 0, 1) ** 1.4)[..., None] * (q < 1); o[:, x0:x1] = U8(o[:, x0:x1] * (1 - m) + (b[:, x0:x1] * (1 - v) + F * v) * m); sidst = (x0, x1, y, op) if 0 < q < 1 else sidst
+    if sidst:
+        x0, x1, y, op = sidst; y = int(y); cx = (x0 + x1) // 2; r = 46; cv2.line(o, (x1 - 8, y), (x1 + 26, y), skaft, 14, cv2.LINE_AA); cv2.line(o, (x1 + 26, y), (x1 + 26, y + 150), skaft, 14, cv2.LINE_AA); cv2.line(o, (x1 + 26, y + 150), (cx, y + 210), skaft, 14, cv2.LINE_AA); cv2.line(o, (cx, y + 210), (cx, h + 40), skaft, 30, cv2.LINE_AA)
+        cv2.rectangle(o, (x0 + 6, y - r), (x1 - 6, y + r), skaft, -1); cv2.rectangle(o, (x0 + 13, y - r + 7), (x1 - 13, y + r - 7), tuple(int(v) for v in f), -1); cv2.rectangle(o, (x0 + 24, y - r + 16), (x1 - 24, y - r + 26), tuple(int(v + (255 - v) * .45) for v in f), -1)
+    return o
+def ark(a, b, k, r=70):
+    """b glider op nedefra som et ark i en app, og a synker mørkere tilbage"""
+    h, w = a.shape[:2]; u = 1 - (1 - k) ** 3; y = h * (1 - u); s = 1 - .08 * u; o = cv2.warpAffine(a, np.float32([[s, 0, w / 2 * (1 - s)], [0, s, h * .06 * u]]), (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT) * (1 - .5 * u); r2 = max(1., r * min(1, (1 - u) * 6)); X = np.abs(np.arange(w, dtype=np.float32) - w / 2 + .5)[None] - (w / 2 - r2); Y = y + r2 - np.arange(h, dtype=np.float32)[:, None]
+    d = np.hypot(np.maximum(X, 0), np.maximum(Y, 0)) - r2; m = np.clip(.5 - d, 0, 1)[..., None]; iy = np.clip(np.arange(h) - int(y), 0, h - 1); sk = np.exp(-np.maximum(d, 0) / 40.)[..., None] * .35 * (u < 1); return U8(o * (1 - sk) * (1 - m) + b[iy] * m)
+_HAAND = os.path.dirname(os.path.abspath(__file__)) + '/billeder/haand-flade.png'
+@functools.lru_cache(2)
+def _aftryk(w, h, seed):
+    """hvert felt har tallet for, hvornår et håndtryk dækker det (0 = først). 1 = intet tryk"""
+    m0 = cv2.imread(_HAAND, -1)[4:800, :, 3].astype(np.float32) / 255; r = R_(seed); o = np.ones((h, w), np.float32); L = [((i + .5 + r.uniform(-.2, .2)) * w / 3, (j + .75 + r.uniform(-.15, .15)) * h / 4) for j in range(4) for i in range(3)]; r.shuffle(L)
+    for n, (x, y) in enumerate(L):
+        s = r.uniform(1.0, 1.25) * w / 1080; v = r.uniform(-38, 38); mm = m0[:, ::-1] if n % 2 else m0; M = cv2.getRotationMatrix2D((mm.shape[1] / 2, mm.shape[0] * .6), v, s); M[:, 2] += (x - mm.shape[1] / 2, y - mm.shape[0] * .6); q = cv2.warpAffine(mm, M, (w, h)); o = np.where((q > .5) & (o >= 1), n / len(L), o)
+    return o, cv2.distanceTransform((o >= 1).astype(np.uint8), cv2.DIST_L2, 5)
+def aftryk(a, b, k, seed=4):
+    """b kommer frem i håndtryk, ét ad gangen, til de dækker det hele"""
+    h, w = a.shape[:2]; t, d = _aftryk(w, h, seed); m = (t < k / .72).astype(np.float32); u = kl((k - .62) / .38); m = np.maximum(m, (d < u * (d.max() + 2)) * (u > 0)); m = cv2.GaussianBlur(m, (0, 0), 1.2)[..., None]; return U8(a * (1 - m) + b * m)
+def klud(a, b, k, f=((227, 18, 31), (181, 13, 25), (143, 7, 19)), bred=.62):
+    """et stykke stof bliver trukket skråt hen over billedet, og b står bagved. f = tre flade toner"""
+    h, w = a.shape[:2]; X, Y = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32)); p = (X * .80 + (h - Y) * .60) / (w * .80 + h * .60); tv = (X * .60 - (h - Y) * .80) / w; F = 1 + bred + .16; forr = -.08 + F * blod(k) + .030 * np.sin(tv * 7 + k * 7) + .012 * np.sin(tv * 17 - k * 11); bag = forr - bred * (1 - .25 * np.sin(math.pi * k)) + .025 * np.sin(tv * 9 + 2 - k * 6)
+    q = np.sin(tv * 15 + p * 5 + 1.6 * np.sin(p * 9 + k * 5)) + .35 * np.sin(tv * 34 + p * 13); st = np.where((q > -.25)[..., None], np.float32(f[0]), np.where((q > -.85)[..., None], np.float32(f[1]), np.float32(f[2]))); st = cv2.GaussianBlur(st, (0, 0), .8); mf = np.clip((forr - p) * 900 + .5, 0, 1)[..., None]; mb = np.clip((bag - p) * 900 + .5, 0, 1)[..., None]; o = a * (1 - mf) + st * mf; return U8(o * (1 - mb) + b * mb)
+def mund(a, b, k, xy=(402, 1214), bh=(82, 122), f=(28, 31, 30)):
+    """kameraet kører ind i en åben mund (flad foroven, rund forneden), og b er inde i den. xy = midt på overlæben, bh = halv bredde og højde"""
+    h, w = a.shape[:2]; u = blod(k); z = math.exp(math.log(30) * u ** 1.35); mx, my = xy[0], xy[1] + bh[1] * .45; tx, ty = lin(mx, w / 2, blod(kl(k * 1.4))), lin(my, h / 2, blod(kl(k * 1.4))); o = cv2.warpAffine(a, np.float32([[z, 0, tx - mx * z], [0, z, ty - my * z]]), (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    v = np.linspace(0, math.pi, 40); K = np.stack([xy[0] + bh[0] * np.sign(np.cos(v)) * np.abs(np.cos(v)) ** .75, xy[1] + bh[1] * np.sin(v) ** .8], 1); K = np.concatenate([[[xy[0] - bh[0], xy[1]], [xy[0] + bh[0], xy[1]]], K]) * z + (tx - mx * z, ty - my * z); m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [np.int32(np.clip(K, -30000, 30000))], 255, cv2.LINE_AA); m = m.astype(np.float32)[..., None] / 255
+    s = 1.18 - .18 * u; q = cv2.warpAffine(b, np.float32([[s, 0, w / 2 * (1 - s)], [0, s, h / 2 * (1 - s)]]), (w, h), flags=cv2.INTER_LINEAR); i = blod(kl((k - .12) / .38)); return U8(o * (1 - m) + (np.float32(f) * (1 - i) + q * i) * m) if k < 1 else b
+def lodret(a, b, k, op=True):
+    """som pisk, men op (eller ned): kameraet følger noget, der flyver op"""
+    return pisk(a.transpose(1, 0, 2), b.transpose(1, 0, 2), k, -1 if op else 1).transpose(1, 0, 2)
+OV = dict(doer=doer, klap=klap, skak=skak, rul=rul, persienne=persienne, riv=riv, braend=braend, splint=splint, dug=dug, vindue=vindue, pisk=pisk, hul=hul, strik=strik, blade=blade, kasser=kasser, maler=maler, ark=ark, aftryk=aftryk, klud=klud, mund=mund, lodret=lodret)

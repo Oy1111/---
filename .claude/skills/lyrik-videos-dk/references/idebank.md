@@ -161,6 +161,7 @@ Formen er: **navn** (af hvad) · idéen · *det der sker* · *slutning og loop*.
 De 12 bedste er tegnet, og brugeren har set dem med nummer (`stile/12-nye-ideer.jpg`, kode i `template/ide/ideer.py`). Det, der gjorde dem bedre end vores gamle:
 - **To ting, der har samme form:** nodelinjer og ledninger, slips og slange, stikkontakt og ansigt, containere og pixels, håndtryk og vinger. Tegn den ene, så man ser den anden.
 - **En opgave til seeren:** "Find 5 fejl" får folk til at se videoen igen og skrive i kommentarerne.
+- **Overgangen er sangens egen ting:** malerrullen maler det næste billede frem, tørklædet tryller det væk, og kameraet går ind gennem munden på den, der taler. 21 færdige ligger i `template/ting/overgange.py`.
 - **Noget alle danskere kender:** Vinted-annoncen, Lidl over for Netto, Mærsk-stjernen, SAS-flyet.
 - **Tolv forskellige farvebunde og fire slags skrift**, men altid én stor titel, som kan læses på et sekund.
 

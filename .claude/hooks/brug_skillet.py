@@ -33,6 +33,7 @@ def stilnavn(p):
     return max(fund, key=len) if fund else t or None
 if __name__ == '__main__':
     p = str(json.load(sys.stdin).get('prompt') or ''); ud = []
+    if re.match(r'\s*(\[SYSTEM NOTIFICATION|<task-notification>)', p): sys.exit()                 # automatisk besked fra systemet, ikke fra brugeren
     d3 = re.search(r'\b3\s?-?d\b', p, re.I); s = stilnavn(p)
     if ligner(p) or d3 or s: ud.append(TEKST)
     if d3: ud.append(TRED)
