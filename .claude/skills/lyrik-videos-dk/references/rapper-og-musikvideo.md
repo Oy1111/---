@@ -20,7 +20,7 @@ Kørende kode:
 - **Rapperen i titlen eller hook'en:**
   - åbn med rapperen som zine-udklip (§3);
   - eller vis rapperen bag muren i R2-looket (§4).
-- **Ellers er tegnet det normale.** Rigtige fotos er krydderi, ikke hele videoen, medmindre lodtrækningen gav "rapper". Byer laves i stilens eget medie eller vises som foto på en ting (side, postkort, polaroid, skærm). 3D kun, når det er trukket (2026-12-23).
+- **Rigtige fotos er stilen, ikke krydderi** (rettet 2026-12-24 kl. 09.48): rapperen er et rigtigt foto eller klip i 9 af de 16 referencer. Lodtrækningen siger, om han er hovedbilledet, en ting i scenen eller slet ikke med. Han er altid et *billede* (print, skærm, plakat, udklip, projektor, spejling) med samme lys, korn og farve som resten. Sted og by er rigtige materialer og fotos med lys, eller stilens eget medie.
 
 ## 2. Hvor fotoet kommer fra (prioriteret)
 

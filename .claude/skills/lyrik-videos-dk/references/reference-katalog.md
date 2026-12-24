@@ -174,7 +174,7 @@ Skriften er ren og stor i 13 af de 16 (hos os ca. 6 af 14): materialet ligger i 
 
 ## Det, referencerne har til fælles (brug det som tjekliste for hver ny idé)
 
-1. **Kun ganske få ligner 3D** (3 af 15 i sæt W), og vi laver det kun, når brugeren siger det. Resten er foto-udklip, tryk, streg, papir, blæk, spray, skærme eller ægte ting fotograferet oppefra.
+1. **Kun ganske få er 3D hele vejen**, og det laver vi kun, når brugeren siger det. Men lys, skygger og én Blender-ting hører til stilen (rettet kl. 09.48, se sæt Y). Resten er foto-udklip, tryk, streg, papir, blæk, spray, skærme eller ægte ting fotograferet oppefra.
 2. **Idéen kan siges i én sætning**, og den kommer fra titlen eller hovedordet.
 3. **Ét fast element går igennem hele videoen**: en ting, et sted, et materiale eller et udklip af rapperen.
 4. **Hver linje får sit eget konkrete billede**, tit en lille vittighed, og næsten altid en ting med en lille "rigtig" tekst på (regning, bon, mærkat, skilt, display, kort).
@@ -182,3 +182,34 @@ Skriften er ren og stor i 13 af de 16 (hos os ca. 6 af 14): materialet ligger i 
 6. **Teksten står i de øverste 8–30 %**: lille linje og ét kæmpe nøgleord.
 7. **Skift er match-cuts eller fysiske hændelser** (noget lander, rives, vendes, foldes), ikke bløde overblændinger.
 8. **Slutkortet er en ting i samme verden:** LIKE "hvis den ramte" · FØLG "for mere" · SKRIV "hvad du synes" + "og ønsk det næste nummer".
+
+## Sæt Y: hvordan de 16 er lavet, billede for billede (brugeren 2026-12-24 kl. 09.48, samme 16 som sæt X)
+
+Brugeren om de 12 flade idéer: "det er ikke den rigtige stil … det ligner ikke det samme". Derfor er alle 16 set igen, 24 billeder pr. video og et stort billede af hver.
+
+| Video | Hvad den er lavet af |
+|---|---|
+| Carmon 47 | farvefoto af rapperen klippet fri, stort i midten, foran bagruden på en bil. Alt sker i ruden: dråber, vand med Rolex, sedler, p-kælder, seddeltæller. Fotoet bliver mørkere, når ruden gør |
+| Jalousi | en væg med persienneskygger og en telefon i vindueskarmen. Lyset er hovedpersonen. Sort tekst og ét grønt ord |
+| For Livet | navy streg-by, metallisk diskette, duotone-foto af rapperen i et gult vindue, roser |
+| Gadepenge (Gilli) | projektorstråle på sort. Rigtige fotos og klip kastes op, en 1000-kr.-seddel ligger over ansigtet |
+| Frk. Escobar | tændstik fra Blender, hoved med lava-revner, kvinde af grøn ild, spejling i gulvet, dankort |
+| Branco Cypher | illustration i sort, creme og rød med papirkorn, døre og ægte 1000-kr.-sedler |
+| Ukronede Konger | YouTube 2012 med udklip og billeder fra videoen |
+| 2 Steppers | creme plakat, silhuetter, rød cirkel, en lampe og lange skygger |
+| Top Boy | halvtone og fotokopi, neongul, revet papir, rigtigt foto |
+| To telefoner | mørkeblåt bord oppefra med Nokia, iPhone og hylstre, bil og gade oppefra med lyspletter |
+| Knokler hårdt | dugget spejl, som en hånd tørrer af, og rapperen bag duggen |
+| Muren | klip af rapperen med hvid kant, sløret bund, murstensfoto, Aldi-skilt, klaptræ, sedler |
+| Holy Moly | lysbord, filmstrimler med billeder fra videoen, lup, dias, rød fedtstift |
+| Blændet af Penge | benzinstander med sort-hvidt foto i reklamen, tæller, girokort, maske, sedler |
+| Højhuset | blok om natten, lampe med kornet lys, røg, altan, politibiler oppefra, revnet rude |
+| Never Sober | 3D-figur i en neonby. Den eneste, der er 3D hele vejen |
+
+**Det, de har til fælles, og som de flade idéer manglede:**
+1. **Et rigtigt foto eller en rigtig ting i hvert billede.** Rapperen er med som foto i 9 af 16.
+2. **Ét lys, der har en retning.** Skyggerne falder samme vej, kanten af billedet er mørk, og lyset flytter sig eller blinker med musikken.
+3. **Fint korn i de lyse flader**, støv i lyskeglen og en blød glød om det lyseste.
+4. **Dybde:** noget helt tæt på er sløret, og kameraet glider lidt.
+5. **Teksten er ren:** Anton i creme, hvid eller sort. En lille linje på 95-135 px og ét nøgleord på ca. 225 px, mellem 13 og 31 % nede. Ordene tændes ét ad gangen, næste ord står svagt gråt, og den forrige linje falmer. Hvert bogstav står en anelse skævt.
+6. **Skift som et kamera:** whip-pan med sløring, lyset slukkes, eller noget kører tæt forbi.

@@ -16,7 +16,7 @@ Alle stile, der er lavet til lyrik-videoerne: 85 i alt. **Brugeren kan sige navn
 | lave filen, brugeren kan gemme på sin konto ("Save plugin") | `python3 stile/konto_fil.py mappe`, og send `mappe/lyrik-videos-dk.plugin` |
 | gemme en færdig video i historikken | `python3 stile/vaelg_stil.py --gem "Sang" "Stil" medie-id udseende cover-rolle form` |
 
-**Hver video får en ny idé OG et nyt udseende** (brugeren 2026-12-19, 12-23 og 12-24). Lodtrækningen går efter, hvordan videoen ser ud, ikke efter teknikken: rapperens fotos, flad grafik, streg, film, tryk og papir, skærm, lys på sort eller ét foto af en ting. Samme udseende kommer aldrig igen i de næste to videoer, en gammel stil kommer igen ca. hver 12. gang, og **3D bliver aldrig trukket**. Det kommer kun, når brugeren siger det. Siden 2026-12-24 kl. 09.04 trækkes også **formen**, altså hvordan videoen er bygget (portræt, billedserie, fortælling, tæller, afsløring …), for 9 af 14 videoer var bygget ens.
+**Hver video får en ny idé OG et nyt udseende** (brugeren 2026-12-19, 12-23 og 12-24). **Stilen er rigtige billeder og rigtigt lys** (2026-12-24 kl. 09.48: "det er ikke den rigtige stil" om de flade idéer). Lodtrækningen giver derfor oftest rapperens rigtige foto eller rigtige ting under ét lys, sjældnere film, papir, skærm og streg, og næsten aldrig ren plakat. Den siger også, om rapperen er hovedbilledet, en ting i scenen eller slet ikke med, og ca. hver 6. gang må én ting være lavet i Blender. Samme udseende kommer aldrig igen i de næste to videoer, en gammel stil kommer igen ca. hver 13. gang, og **en hel video i 3D bliver aldrig trukket**. Den kommer kun, når brugeren siger det. Siden kl. 09.04 trækkes også **formen**, altså hvordan videoen er bygget (portræt, billedserie, fortælling, tæller, afsløring …), for 9 af 14 videoer var bygget ens.
 
 Sådan genbruges en stil:
 1. Kopiér stilens mappe til en ny mappe (uden mp4-filen). Ligger den i `arkiv/`, så står det i `HERFRA.md`, hvilken gren film og sang ligger på.
@@ -26,7 +26,7 @@ Sådan genbruges en stil:
 
 ## Otte flade stilarter, der ligger klar
 
-Prøvet i et klip på 20 sekunder af Rica, som brugeren fik 2026-12-24, men ikke brugt i en hel video endnu. Brugeren kan sige navnet eller nummeret ("brug stil 3"), og lodtrækningen kan trække dem. Et rent nummer ("nummer 3") er de 12 nye idéer, for det ark er nyere. Kode, materiale og fælder: `../template/look/README.md`. Listen er `klar.json`. Er en af dem blevet til en hel video, så får den sin egen række i `kartotek.json` som alle andre stile.
+**Brug dem kun, når brugeren nævner dem, eller når lodtrækningen giver det udseende, og giv dem lys, skygge og korn** (rettet 2026-12-24 kl. 09.48). Prøvet i et klip på 20 sekunder af Rica, som brugeren fik 2026-12-24, men ikke brugt i en hel video endnu. Brugeren kan sige navnet eller nummeret ("brug stil 3"), og lodtrækningen kan trække dem. Et rent nummer ("nummer 3") er de 12 nye idéer, for det ark er nyere. Kode, materiale og fælder: `../template/look/README.md`. Listen er `klar.json`. Er en af dem blevet til en hel video, så får den sin egen række i `kartotek.json` som alle andre stile.
 
 1 Blækfilm · 2 Dørspion · 3 Kæmpeprikker · 4 Én farve · 5 Afgangstavle · 6 Telenovela · 7 Fotokopi · 8 Kontaktark
 

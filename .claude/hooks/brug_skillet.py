@@ -10,10 +10,10 @@ TEKST = '''Beskeden ligner en opgave til skillet `lyrik-videos-dk` (brugeren ska
 1. Laes `.claude/skills/lyrik-videos-dk/SKILL.md` (repoets udgave, plugin-udgaven kan vaere aeldre) og toppen af `HUKOMMELSE.md`. Er de allerede laest i denne samtale, saa gaa videre.
 2. Find foerst de nyeste regler paa claude/*-grenene (SKILL.md afsnit 0b).
 3. Er det en sang: link.py, vaelg_stil.py "Kunstner - Titel" (kender 62 sange med en faerdig ide), ny ide, nyt udseende OG ny opbygning, look_tjek.py paa tre proevebilleder, og koer hele vejen til den faerdige video.
-4. Videoen maa ikke ligne 3D, medmindre brugeren selv siger 3D eller navnet paa en 3D-stil.
+4. Stilen er rigtige billeder og rigtigt lys: rapperens fotos eller musikvideo, rigtige ting, lampe, skygger og korn. Ikke flade tegninger. Lidt 3D er fint, og een ting maa vaere lavet i Blender, men en hel 3D-video kun, naar brugeren siger det.
 5. Er det et oenske eller referencer: gem det i skillet samme dag (afsnit 0c).
 6. Gem alt nyt i skillet bagefter, commit og push til arbejds-grenen.'''
-TRED = '''Beskeden naevner 3D. Vil brugeren BRUGE 3D ("brug 3D", "jeg vil have 3D", "i 3D-stilen"), saa laes `.claude/skills/3d-lyric-stil/SKILL.md` og koer `python3 stile/vaelg_stil.py --brug "3d"`. Vil brugeren have MINDRE 3D ("ikke 3D"), saa hold videoen flad, og gem oensket i HUKOMMELSE.md.'''
+TRED = '''Beskeden naevner 3D. Vil brugeren BRUGE 3D ("brug 3D", "jeg vil have 3D", "i 3D-stilen"), saa laes `.claude/skills/3d-lyric-stil/SKILL.md` og koer `python3 stile/vaelg_stil.py --brug "3d"`. Vil brugeren have MINDRE 3D ("ikke hele videoen"), saa lad hoejst een ting vaere 3D, og byg resten af rigtige fotos og rigtigt lys. Flade tegninger er heller ikke stilen. Gem oensket i HUKOMMELSE.md.'''
 STIL = '''Beskeden naevner den gemte stil "%s". Vil brugeren have den, saa hent den med `python3 stile/vaelg_stil.py --brug "%s"` (kode, opskrift og preview), og find en ny ide fra den nye sang.'''
 def ligner(p):
     if len(re.findall(r'\S+', re.sub(r'\S*(tool loaded|image:)\S*', '', p, flags=re.I))) < 2 and not re.search(TEGN[0] + '|' + TEGN[1], p, re.I): return False
