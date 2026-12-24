@@ -1,0 +1,852 @@
+[
+ {
+  "navn": "Neonlys-film",
+  "ud": "3d",
+  "kort": "Fotorealistisk natgade i Blender: våde fliser, neonskilte, figurer, flammer og guldregn. Hver del af sangen har sin egen farve",
+  "sang": "Ukendt Kunstner – Langt væk",
+  "mappe": "langt-vaek",
+  "opskrift": "§AK",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/neonlys-film.jpg",
+  "ogsaa": "3d film københavn gade nat neon blender polaroid fest ild"
+ },
+ {
+  "navn": "Vaskekælderen",
+  "ud": "3d",
+  "kort": "Ægte ting i en vaskekælder om natten, bygget i Blender som plader: maskinen, tromlen med jordkloden, trøjer på snor, elevatoren",
+  "sang": "Dangho, Doller – Vender i Morgen",
+  "mappe": "vender-i-morgen",
+  "opskrift": "§AL",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/vaskekaelderen.jpg",
+  "ogsaa": "3d vaskemaskine kælder tromle trøje blender"
+ },
+ {
+  "navn": "Andedammen",
+  "ud": "3d",
+  "kort": "En å i skoven om natten med lysende badeænder og ord malet med lys over vandet",
+  "sang": "Sondergaard – Chat Freestyle",
+  "mappe": "chat-freestyle",
+  "opskrift": "§AO",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/andedammen.jpg",
+  "ogsaa": "3d and ænder badeand vand skov å lysmaling blender"
+ },
+ {
+  "navn": "Bordet sejler",
+  "ud": "3d",
+  "kort": "Et værtshusbord på havet set oppefra. Lampen svinger, tingene glider, og ordene er skåret i træet og bliver fyldt med øl",
+  "sang": "Ukendt Kunstner – Mand over bord",
+  "mappe": "mand-over-bord",
+  "opskrift": "§AT",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/bordet-sejler.jpg",
+  "ogsaa": "3d bord værtshus træ hav skib øl lampe dartpile"
+ },
+ {
+  "navn": "Piñataen",
+  "ud": "3d",
+  "kort": "Alt i sangen er en piñata af crepepapir, der hænger i en snor og bliver slået i stykker på slaget. Ordene er skåret i farvede papirflag",
+  "sang": "Gilli, Kesi, Sivas – Rica",
+  "mappe": "rica",
+  "opskrift": "§AU",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/pinataen.jpg",
+  "ogsaa": "3d pinata pinjata crepepapir konfetti papirflag mexico fest"
+ },
+ {
+  "navn": "Gips & Guld",
+  "ud": "3d",
+  "kort": "Hvid gipsby på et studiebord, næsten sorte lerfigurer med ansigter og stof, og guld som den eneste farve",
+  "sang": "King Von, Lil Durk – From The Hood",
+  "mappe": ".claude/skills/gips-og-guld-lyric-stil/template",
+  "opskrift": ".claude/skills/gips-og-guld-lyric-stil/SKILL.md",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/gips-og-guld.jpg",
+  "ogsaa": "3d gips guld by statue figurer blender kintsugi"
+ },
+ {
+  "navn": "Modellervoks",
+  "ud": "3d",
+  "kort": "Claymation: alt er ler på et lille bord, tolv til femten billeder i sekundet, med fingeraftryk og rullede ler-bogstaver",
+  "sang": "Icekiid – Cypher",
+  "mappe": "icekiid-cypher-ler",
+  "opskrift": "§AJ",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/modellervoks.jpg",
+  "ogsaa": "3d ler claymation clay stopmotion stop-motion voks"
+ },
+ {
+  "navn": "3D-gården",
+  "ud": "3d",
+  "kort": "Boligblokke i skumring som en by i 3D: kameraet flyver mellem dem med politilys, helikopter og vinduer, der tændes",
+  "sang": "ZK, Sivas – Drama",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/3d-gaarden",
+  "opskrift": ".claude/skills/3d-lyric-stil/SKILL.md",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/3d-gaarden.jpg",
+  "ogsaa": "3d gård blok boligblok nat politi helikopter drama"
+ },
+ {
+  "navn": "Skakbrættet",
+  "ud": "3d",
+  "kort": "Et skakparti på sort marmor under én spot. Rapperen er den sorte konge, og hver linje er et træk",
+  "sang": "S1 – Bin Laden",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/skakbraettet",
+  "opskrift": ".claude/skills/3d-lyric-stil/SKILL.md",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/skakbraettet.jpg",
+  "ogsaa": "3d skak skakspil brikker konge marmor"
+ },
+ {
+  "navn": "Ægte 3D-gade",
+  "ud": "3d",
+  "kort": "En nattegade med rapperens egen 3D-figur, gående kamera og sæt-stykker (Remotion og three.js)",
+  "sang": "Branco – 4x4",
+  "mappe": "branco-3d",
+  "opskrift": ".claude/skills/3d-lyric-stil/SKILL.md",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/aegte-3d-gade.jpg",
+  "ogsaa": "3d gade karakter figur remotion three.js bil"
+ },
+ {
+  "navn": "Fuld Tank",
+  "ud": "3d",
+  "kort": "Et lille spil-agtigt eventyr i three.js: manden med masken, tankstationen, Lidl og bilen",
+  "sang": "eksempel (Fuld Tank)",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/aegte-3d",
+  "opskrift": ".claude/skills/lyrik-videos-dk/references/aegte-3d-historie.md",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/aegte-3d-historie.jpg",
+  "ogsaa": "3d historie tankstation lidl maske three.js low poly gta"
+ },
+ {
+  "navn": "Alt er kort",
+  "ud": "rapper-foto",
+  "kort": "Samlekort på sort is set oppefra, rapperen som sort-hvidt udklip på 1/1-kortet. Alt i sangen er et kort",
+  "sang": "Benny Jamz – Kold Sport",
+  "mappe": "kold-sport",
+  "opskrift": "§AN",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/alt-er-kort.jpg",
+  "ogsaa": "samlekort kort is panini pokemon folie sort hvid"
+ },
+ {
+  "navn": "Levende oliemaleri",
+  "ud": "rapper-foto",
+  "kort": "Rapperens musikvideo malet om til et levende oliemaleri, hvor munden følger teksten",
+  "sang": "Gilli – Baiana",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/levende-oliemaleri",
+  "opskrift": ".claude/skills/lyrik-videos-dk/stile/arkiv/levende-oliemaleri/PLAN.md",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/levende-oliemaleri.jpg",
+  "ogsaa": "olie maleri musikvideo pensel"
+ },
+ {
+  "navn": "Winwin-papirklip",
+  "ud": "rapper-foto",
+  "kort": "Sort papir med afrevne sort-hvide fotostrimler og én rød farve",
+  "sang": "Noah Carter – winwin",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/winwin-papirklip",
+  "opskrift": ".claude/skills/lyrik-videos-dk/stile/arkiv/winwin-papirklip/PLAN.md",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/winwin-papirklip.jpg",
+  "ogsaa": "papirklip fotostrimler rød sort collage"
+ },
+ {
+  "navn": "VHS-studie",
+  "ud": "rapper-foto",
+  "kort": "Et næsten sort studie på et VHS-bånd med rapperen som udklip i to farver i midten",
+  "sang": "(skill)",
+  "mappe": ".claude/skills/vhs-studie-lyric-stil",
+  "opskrift": ".claude/skills/vhs-studie-lyric-stil/SKILL.md",
+  "preview": "",
+  "ogsaa": "vhs bånd kassette studie"
+ },
+ {
+  "navn": "Lyskeglen",
+  "ud": "flad-grafik",
+  "kort": "Creme papir, sorte silhuetter og ét rødt i en lyskegle, som en gammel film. Det ene motiv bliver til det næste",
+  "sang": "Ukendt Kunstner – For Livet",
+  "mappe": "for-livet",
+  "opskrift": "§N",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/lyskeglen.jpg",
+  "ogsaa": "piktogram noir spotlight film rød sort"
+ },
+ {
+  "navn": "Vinter-noir",
+  "ud": "flad-grafik",
+  "kort": "Mørkeblå nat med sne, sorte silhuetter og ét rødt",
+  "sang": "5ifty5ive, S1 – December",
+  "mappe": "december",
+  "opskrift": "§P",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/vinter-noir.jpg",
+  "ogsaa": "sne vinter december jul nat"
+ },
+ {
+  "navn": "Snegaden",
+  "ud": "flad-grafik",
+  "kort": "Ét kamera gennem en gade i snevejr, bygget som en ring",
+  "sang": "5ifty5ive, S1 – December (én tagning)",
+  "mappe": "december-tagning",
+  "opskrift": "§Q",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/snegaden.jpg",
+  "ogsaa": "sne gade én tagning vinter mercedes"
+ },
+ {
+  "navn": "Dukkehuset",
+  "ud": "flad-grafik",
+  "kort": "Et hus skåret over, og kameraet går fra rum til rum",
+  "sang": "Ukendt Kunstner – Hun sagde",
+  "mappe": "hun-sagde",
+  "opskrift": "§T",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/dukkehuset.jpg",
+  "ogsaa": "hus rum tværsnit"
+ },
+ {
+  "navn": "Rød dør",
+  "ud": "flad-grafik",
+  "kort": "Graphic novel i grå, sort og creme med én rød dør",
+  "sang": "Ukendt Kunstner – Hun sagde",
+  "mappe": "hun-sagde-roed-doer",
+  "opskrift": "§U",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/roed-doer.jpg",
+  "ogsaa": "graphic novel dør hjerte rød"
+ },
+ {
+  "navn": "Blå time",
+  "ud": "flad-grafik",
+  "kort": "Papirklip i blåt og guld: himmel, limousine, planeter og København",
+  "sang": "Kesi, Hans Philip – Blå himmel",
+  "mappe": "blaa-himmel",
+  "opskrift": "§W",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/blaa-time.jpg",
+  "ogsaa": "himmel blå guld papirklip limousine"
+ },
+ {
+  "navn": "Blitz",
+  "ud": "flad-grafik",
+  "kort": "Engangskamera til en fest: hårdt blitzlys, røde øjne og orange dato",
+  "sang": "Artigeardit, Lamin – Hvor fuck er min drink",
+  "mappe": "min-drink",
+  "opskrift": "§X",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/blitz.jpg",
+  "ogsaa": "engangskamera fest blitzlys party"
+ },
+ {
+  "navn": "Napoli-plakat",
+  "ud": "flad-grafik",
+  "kort": "Gamle italienske plakater på en mur, som bliver revet af og klistret på",
+  "sang": "Cizzo – Turbo S",
+  "mappe": "turbo-s",
+  "opskrift": "§Z",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/napoli-plakat.jpg",
+  "ogsaa": "plakat italien italiensk bil porsche mur"
+ },
+ {
+  "navn": "Tegneserie",
+  "ud": "flad-grafik",
+  "kort": "Pop-art tegneseriehæfte med rasterprikker, lydord og ruder, der sprænger",
+  "sang": "Sleiman, Gilli – Alt Eller Intet",
+  "mappe": "alt-eller-intet",
+  "opskrift": "§AA",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/tegneserie.jpg",
+  "ogsaa": "comic pop art marvel hæfte"
+ },
+ {
+  "navn": "All-in",
+  "ud": "flad-grafik",
+  "kort": "Spillekort og jetoner på et grønt bord i én stor cirkel (gambling-ord censureres)",
+  "sang": "Ukendt Kunstner – Alting/ingenting",
+  "mappe": "alting-ingenting",
+  "opskrift": "§AE",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/all-in.jpg",
+  "ogsaa": "spillekort poker bord grøn filt"
+ },
+ {
+  "navn": "Forruden",
+  "ud": "flad-grafik",
+  "kort": "Hele sangen set gennem forruden på en bil",
+  "sang": "S1 – Bin Laden",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/forruden",
+  "opskrift": ".claude/skills/lyrik-videos-dk/stile/arkiv/forruden/PLAN.md",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/forruden.jpg",
+  "ogsaa": "bil rude rat køretur"
+ },
+ {
+  "navn": "404-nat-gradient",
+  "ud": "flad-grafik",
+  "kort": "Bløde natscener med farveovergange, hætte-figur bagfra, måne og regn",
+  "sang": "Carmon – Præsident",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/gradient-nat-404",
+  "opskrift": ".claude/skills/gradient-nat-lyric-stil/SKILL.md",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/gradient-nat-404.jpg",
+  "ogsaa": "gradient nat måne hætte 404"
+ },
+ {
+  "navn": "Engangskameraet",
+  "ud": "flad-grafik",
+  "kort": "Fest i solen fotograferet med et engangskamera, billede efter billede",
+  "sang": "TopGunn – Nik & Jay",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/engangskameraet",
+  "opskrift": ".claude/skills/lyrik-videos-dk/stile/arkiv/engangskameraet/PLAN.md",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/engangskameraet.jpg",
+  "ogsaa": "kamera fest sommer foto"
+ },
+ {
+  "navn": "Poolen",
+  "ud": "flad-grafik",
+  "kort": "En pool set oppefra med badedyr og ord som badebogstaver",
+  "sang": "TopGunn – Nik & Jay",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/poolen",
+  "opskrift": ".claude/skills/lyrik-videos-dk/stile/arkiv/poolen/PLAN.md",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/poolen.jpg",
+  "ogsaa": "pool sommer badedyr vand svømmebassin"
+ },
+ {
+  "navn": "Hjem fra fabrikken",
+  "ud": "flad-grafik",
+  "kort": "Creme papir, sorte silhuetter og én blå farve: arbejdsdagen som piktogrammer",
+  "sang": "Andreas Odbjerg – Hjem fra fabrikken",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/hjem-fra-fabrikken",
+  "opskrift": ".claude/skills/lyrik-videos-dk/stile/arkiv/hjem-fra-fabrikken/PLAN.md",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/hjem-fra-fabrikken.jpg",
+  "ogsaa": "piktogram blå creme arbejde fabrik"
+ },
+ {
+  "navn": "Zira-film",
+  "ud": "flad-grafik",
+  "kort": "Filmisk lyrikvideo med store rolige billeder og præcise ord",
+  "sang": "Zira – Jovina",
+  "mappe": "videoer/zira-jovina",
+  "opskrift": "ingen skrevet opskrift: læs koden i mappen, den er kort kommenteret",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/zira-jovina.jpg",
+  "ogsaa": "zira film rolig"
+ },
+ {
+  "navn": "Natby med fotos",
+  "ud": "flad-grafik",
+  "kort": "Tegnet natby med Strøget, G-klasse og figurer",
+  "sang": "Node – Pull Up",
+  "mappe": "node-pull-up",
+  "opskrift": "node-pull-up/README.md",
+  "preview": "",
+  "ogsaa": "natby strøget g-klasse"
+ },
+ {
+  "navn": "Vektor-hverdag",
+  "ud": "flad-grafik",
+  "kort": "Vektorfigurer i skole, klasseværelse og boligblok",
+  "sang": "Gigis – Gertrud",
+  "mappe": "gigis-gertrud",
+  "opskrift": "ingen skrevet opskrift: læs koden i mappen, den er kort kommenteret",
+  "preview": "",
+  "ogsaa": "vektor skole hverdag"
+ },
+ {
+  "navn": "Varm nattegade",
+  "ud": "flad-grafik",
+  "kort": "Én tagning gennem en detaljeret nattegade, bilen og caféen",
+  "sang": "Lamin – 100%",
+  "mappe": "lamin-100",
+  "opskrift": "ingen skrevet opskrift: læs koden i mappen, den er kort kommenteret",
+  "preview": "",
+  "ogsaa": "nattegade én tagning café"
+ },
+ {
+  "navn": "Stuen om natten",
+  "ud": "flad-grafik",
+  "kort": "Én tagning gennem en stue om natten",
+  "sang": "Will – Sætter Sig Fast",
+  "mappe": "will-saetter-sig-fast",
+  "opskrift": "ingen skrevet opskrift: læs koden i mappen, den er kort kommenteret",
+  "preview": "",
+  "ogsaa": "stue nat én tagning"
+ },
+ {
+  "navn": "Neon-avatar",
+  "ud": "flad-grafik",
+  "kort": "Rapperen står fast i midten som tegnet avatar, og neonbyen skifter bag ham for hver linje",
+  "sang": "Branco – Ingen Introduktion 4x4",
+  "mappe": "branco-4x4",
+  "opskrift": ".claude/skills/neon-avatar-lyric-stil/SKILL.md",
+  "preview": "",
+  "ogsaa": "neon avatar pink lilla musikfrafloor"
+ },
+ {
+  "navn": "Natsejlads",
+  "ud": "flad-grafik",
+  "kort": "En båd på havet om natten i flade lag",
+  "sang": "D1ma – Offline",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/natsejlads",
+  "opskrift": ".claude/skills/lyrik-videos-dk/stile/arkiv/natsejlads/README.md",
+  "preview": "",
+  "ogsaa": "båd hav nat sejle"
+ },
+ {
+  "navn": "Skomagerens Nat",
+  "ud": "flad-grafik",
+  "kort": "En skomagers værksted og by om natten, malet i lag",
+  "sang": "Chrome!, Skomager – Timberlands",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/skomagerens-nat",
+  "opskrift": ".claude/skills/lyrik-videos-dk/stile/arkiv/skomagerens-nat/README.md",
+  "preview": "",
+  "ogsaa": "sko skomager timberland værksted"
+ },
+ {
+  "navn": "Piktogram",
+  "ud": "flad-grafik",
+  "kort": "Creme papir, flade sorte silhuetter og ét rødt. Et nyt enkelt billede for hver linje",
+  "sang": "(skill)",
+  "mappe": ".claude/skills/piktogram-lyric-stil",
+  "opskrift": ".claude/skills/piktogram-lyric-stil/SKILL.md",
+  "preview": "",
+  "ogsaa": "piktogram creme papir silhuet rød"
+ },
+ {
+  "navn": "Natkørsel",
+  "ud": "flad-grafik",
+  "kort": "Kameraet følger en sort bil gennem en navy streg-by om natten",
+  "sang": "(skill)",
+  "mappe": ".claude/skills/natkoersel-lyric-stil",
+  "opskrift": ".claude/skills/natkoersel-lyric-stil/SKILL.md",
+  "preview": "",
+  "ogsaa": "bil nat kørsel navy vej"
+ },
+ {
+  "navn": "Én tagning",
+  "ud": "flad-grafik",
+  "kort": "Ét kamera gennem en detaljeret illustreret by uden klip",
+  "sang": "(skill)",
+  "mappe": ".claude/skills/en-tagning-lyric-stil",
+  "opskrift": ".claude/skills/en-tagning-lyric-stil/SKILL.md",
+  "preview": "",
+  "ogsaa": "one take kamera by paris"
+ },
+ {
+  "navn": "Asfalt-kridt",
+  "ud": "streg",
+  "kort": "Farvet gadekridt på asfalt set oppefra, tegnet frem streg for streg",
+  "sang": "Ukendt Kunstner – Overleve",
+  "mappe": "overleve",
+  "opskrift": "§Æ",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/asfalt-kridt.jpg",
+  "ogsaa": "kridt asfalt gade tegning"
+ },
+ {
+  "navn": "Natkridt",
+  "ud": "streg",
+  "kort": "Hvidt kridt på våd asfalt om natten",
+  "sang": "King Von – Don't Want to Be Me",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/natkridt",
+  "opskrift": ".claude/skills/lyric-video-ultimate/references/stil-register.md (søg efter \"Don't Want to Be Me\")",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/natkridt.jpg",
+  "ogsaa": "kridt nat asfalt hvid"
+ },
+ {
+  "navn": "Kridt på coverets væg",
+  "ud": "streg",
+  "kort": "Coverets egen væg, hvor historien bliver tegnet med kridt",
+  "sang": "Ukendt Kunstner – Begyndelsen",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/kridt-paa-coveret",
+  "opskrift": ".claude/skills/lyrik-videos-dk/stile/arkiv/kridt-paa-coveret/PLAN.md",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/kridt-paa-coveret.jpg",
+  "ogsaa": "kridt cover væg"
+ },
+ {
+  "navn": "Den røde tråd",
+  "ud": "streg",
+  "kort": "Coveret levende i mørkeblå og hvid streg, og vinen er den eneste farve",
+  "sang": "Ukendt Kunstner – Jesu Blod",
+  "mappe": "jesu-blod",
+  "opskrift": "§AQ",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/den-roede-traad.jpg",
+  "ogsaa": "vin rød blå streg cover"
+ },
+ {
+  "navn": "Knoglefolket",
+  "ud": "streg",
+  "kort": "Hvid blyant på sort papir: to skeletter i måneskin",
+  "sang": "D1ma – Moonlight",
+  "mappe": "moonlight-cover",
+  "opskrift": "§AS",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/knoglefolket.jpg",
+  "ogsaa": "skelet knogler blyant sort måne"
+ },
+ {
+  "navn": "Tatovering",
+  "ud": "streg",
+  "kort": "Sort-grå tatoveringer, der bliver stukket på hud, mens man ser på",
+  "sang": "Sleiman, Gilli – Alt Eller Intet (Tatovering)",
+  "mappe": "alt-eller-intet-tatovering",
+  "opskrift": "§AB",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/tatovering.jpg",
+  "ogsaa": "tattoo hud nål blæk"
+ },
+ {
+  "navn": "Nat-streg",
+  "ud": "streg",
+  "kort": "Creme streg på dyb navy med sorte silhuetter og én koral farve",
+  "sang": "(skill)",
+  "mappe": ".claude/skills/nat-streg-lyric-stil",
+  "opskrift": ".claude/skills/nat-streg-lyric-stil/SKILL.md",
+  "preview": "",
+  "ogsaa": "navy streg nat"
+ },
+ {
+  "navn": "Månegaden",
+  "ud": "streg",
+  "kort": "Hvid streg på sort: en silhuet går ned ad en dyb gade under en kæmpe måne",
+  "sang": "(skill)",
+  "mappe": ".claude/skills/maanegade-lyric-stil",
+  "opskrift": ".claude/skills/maanegade-lyric-stil/SKILL.md",
+  "preview": "",
+  "ogsaa": "måne gade sort hvid"
+ },
+ {
+  "navn": "Graffiti",
+  "ud": "streg",
+  "kort": "En betonmur, hvor spraydåsen maler hvert ord og hver tegning",
+  "sang": "(skill)",
+  "mappe": ".claude/skills/graffiti-lyric-stil",
+  "opskrift": ".claude/skills/graffiti-lyric-stil/SKILL.md",
+  "preview": "",
+  "ogsaa": "spray mur graffiti stencil"
+ },
+ {
+  "navn": "Karaokemånen",
+  "ud": "film",
+  "kort": "Gamle farvefilm i skiferblåt måneskin, og månen er den hoppende bold over teksten",
+  "sang": "D1ma – Moonlight",
+  "mappe": "moonlight",
+  "opskrift": "§AR",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/karaokemaanen.jpg",
+  "ogsaa": "karaoke gamle film arkiv måne"
+ },
+ {
+  "navn": "Den levende seddel",
+  "ud": "tryk-papir",
+  "kort": "Alt er graveret som på en pengeseddel, og stregerne lever",
+  "sang": "NorthSideBenji – Left Hollywood",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/den-levende-seddel",
+  "opskrift": ".claude/skills/seddel-gravure-lyric-stil/SKILL.md",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/den-levende-seddel.jpg",
+  "ogsaa": "penge seddel gravering"
+ },
+ {
+  "navn": "Graveret Seddel",
+  "ud": "tryk-papir",
+  "kort": "Pengeseddel-gravering med rapperen som portræt",
+  "sang": "Benny Jamz, Gilli – Chicagenhagen",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/graveret-seddel",
+  "opskrift": ".claude/skills/seddel-gravure-lyric-stil/SKILL.md",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/graveret-seddel.jpg",
+  "ogsaa": "penge seddel portræt gravering"
+ },
+ {
+  "navn": "Seddel-gravure",
+  "ud": "tryk-papir",
+  "kort": "Kobberstik i én farve på tonet seddelpapir med guldfolie og UV-lys",
+  "sang": "Larry – 16",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/seddel-gravure",
+  "opskrift": ".claude/skills/seddel-gravure-lyric-stil/SKILL.md",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/seddel-gravure.jpg",
+  "ogsaa": "penge kobberstik uv guld"
+ },
+ {
+  "navn": "Vandmærket",
+  "ud": "tryk-papir",
+  "kort": "Kobberstik, hvor motivet først ses som vandmærke, når lyset kommer",
+  "sang": "Gilli, Kimbo – Bagmand",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/vandmaerket",
+  "opskrift": ".claude/skills/lyrik-videos-dk/stile/arkiv/vandmaerket/storyboard.md",
+  "preview": "",
+  "ogsaa": "kobberstik vandmærke papir"
+ },
+ {
+  "navn": "Solkopien",
+  "ud": "tryk-papir",
+  "kort": "Cyanotypi: hvide aftryk på blåt papir, som solen fremkalder",
+  "sang": "Ukendt Kunstner – Uden Dig",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/solkopien",
+  "opskrift": ".claude/skills/lyric-video-ultimate/references/stil-register.md (søg efter \"Uden Dig\")",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/solkopien.jpg",
+  "ogsaa": "cyanotypi blå sol aftryk"
+ },
+ {
+  "navn": "Voksprintet",
+  "ud": "tryk-papir",
+  "kort": "Afrikansk voksprint på stof: mønstret bliver til tingene i sangen",
+  "sang": "Ndotz – Embrace It",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/voksprintet",
+  "opskrift": ".claude/skills/lyric-video-ultimate/references/stil-register.md (søg efter \"Embrace It\")",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/voksprintet.jpg",
+  "ogsaa": "stof voks afrika mønster"
+ },
+ {
+  "navn": "Blik-jackpotten",
+  "ud": "tryk-papir",
+  "kort": "Trykt blik som gammelt legetøj (gambling-ord censureres)",
+  "sang": "Ndotz – Embrace It",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/blik-jackpotten",
+  "opskrift": ".claude/skills/lyric-video-ultimate/references/stil-register.md (søg efter \"Embrace It\")",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/blik-jackpotten.jpg",
+  "ogsaa": "blik legetøj automat retro"
+ },
+ {
+  "navn": "Filt-collage",
+  "ud": "tryk-papir",
+  "kort": "Lys sommer klippet i filt og papir med dukkefigurer på tur",
+  "sang": "Jakob Theander – Sommer",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/filt-collage",
+  "opskrift": ".claude/skills/papir-collage-lyric-stil/SKILL.md",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/filt-collage.jpg",
+  "ogsaa": "filt sommer papir sol collage"
+ },
+ {
+  "navn": "Mørkt papirklip",
+  "ud": "tryk-papir",
+  "kort": "Sort karton, lysegrå bogstaver og filt i grå, blågrå og ét rødt",
+  "sang": "(skill)",
+  "mappe": ".claude/skills/papirklip-moerk-lyric-stil",
+  "opskrift": ".claude/skills/papirklip-moerk-lyric-stil/SKILL.md",
+  "preview": "",
+  "ogsaa": "papirklip sort karton stopmotion"
+ },
+ {
+  "navn": "Rosevinduet",
+  "ud": "tryk-papir",
+  "kort": "Et stort rundt kirkevindue i farvet glas, der drejer",
+  "sang": "Pop Smoke – Got It On Me",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/rosevinduet",
+  "opskrift": ".claude/skills/lyric-video-ultimate/references/stil-register.md (søg efter \"Got It On Me\")",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/rosevinduet.jpg",
+  "ogsaa": "glas kirke mosaik vindue"
+ },
+ {
+  "navn": "Kirkevinduet",
+  "ud": "tryk-papir",
+  "kort": "Glasmosaik, hvor hver rude er en linje, og lyset vandrer igennem",
+  "sang": "Gilli, Atypisk, Kesi – Kærlighed",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/kirkevinduet",
+  "opskrift": ".claude/skills/lyrik-videos-dk/stile/arkiv/kirkevinduet/README.md",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/kirkevinduet.jpg",
+  "ogsaa": "glas mosaik kirke"
+ },
+ {
+  "navn": "Airbrush-trøjen",
+  "ud": "tryk-papir",
+  "kort": "Airbrush på en t-shirt: farven bliver sprøjtet på stoffet",
+  "sang": "Lamin – Enzym",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/airbrush-troejen",
+  "opskrift": ".claude/skills/lyrik-videos-dk/stile/arkiv/airbrush-troejen/SHOTLIST.md",
+  "preview": "",
+  "ogsaa": "airbrush trøje t-shirt stof"
+ },
+ {
+  "navn": "Impasto-hjørnet",
+  "ud": "tryk-papir",
+  "kort": "Tyk oliemaling med tydelige penselstrøg på et gadehjørne",
+  "sang": "Benny Jamz, Noah Carter – Outside",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/impasto-hjoernet",
+  "opskrift": ".claude/skills/lyrik-videos-dk/stile/arkiv/impasto-hjoernet/README.md",
+  "preview": "",
+  "ogsaa": "maling olie pensel hjørne"
+ },
+ {
+  "navn": "Monaco-guld",
+  "ud": "tryk-papir",
+  "kort": "Grøn filt, guldfolie og spillekort med rapperne. Brug kun version 2 uden gambling, TikTok afviste den første",
+  "sang": "Jimilian, Fouli – Monte Carlo",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/monaco-guld",
+  "opskrift": ".claude/skills/jackpot-casino-lyric-stil/SKILL.md",
+  "preview": "",
+  "ogsaa": "casino jackpot monaco guld filt"
+ },
+ {
+  "navn": "Papirteatret",
+  "ud": "tryk-papir",
+  "kort": "Et dukketeater af papir, hvor månen synker og bliver til sol",
+  "sang": "D1ma – Vågn op",
+  "mappe": ".claude/skills/lyric-video-ultimate",
+  "opskrift": ".claude/skills/lyric-video-ultimate/references/stil-register.md",
+  "preview": "",
+  "ogsaa": "papir teater måne sol"
+ },
+ {
+  "navn": "Telefonen",
+  "ud": "skaerm",
+  "kort": "Hele historien på hans telefon: chat, kamera, noter og kalender",
+  "sang": "Ukendt Kunstner – Hun sagde",
+  "mappe": "hun-sagde-telefon",
+  "opskrift": "§V",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/telefonen.jpg",
+  "ogsaa": "telefon iphone sms chat"
+ },
+ {
+  "navn": "Skærmtid",
+  "ud": "skaerm",
+  "kort": "Telefonens skærmtid, notifikationer og apps fortæller sangen",
+  "sang": "Noah Carter – winwin",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/skaermtid",
+  "opskrift": ".claude/skills/lyrik-videos-dk/stile/arkiv/skaermtid/PLAN.md",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/skaermtid.jpg",
+  "ogsaa": "telefon skærmtid apps"
+ },
+ {
+  "navn": "Overvågning",
+  "ud": "skaerm",
+  "kort": "Politiets kameraer: grønlig overvågning, varmekamera, bodycam og røde sporingsrammer",
+  "sang": "Cezar, Jamaika – HerEllerHabez",
+  "mappe": "her-eller-habez",
+  "opskrift": "§Y",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/overvaagning.jpg",
+  "ogsaa": "cctv politi kamera"
+ },
+ {
+  "navn": "Pitch-deck",
+  "ud": "skaerm",
+  "kort": "En investorpræsentation: hvide dias, grafer og stempler",
+  "sang": "Gilli – Ung Entreprenør",
+  "mappe": "ung-entreprenoer",
+  "opskrift": "§AH",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/pitch-deck.jpg",
+  "ogsaa": "powerpoint præsentation dias graf"
+ },
+ {
+  "navn": "Arkade",
+  "ud": "skaerm",
+  "kort": "16-bit pixelspil på en gammel skærm gennem København om natten",
+  "sang": "Mowgli – CPH Platform Freestyle",
+  "mappe": "cph-platform-arkade",
+  "opskrift": "§AD",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/arkade.jpg",
+  "ogsaa": "pixel spil retro nintendo 16-bit"
+ },
+ {
+  "navn": "Krypteret chat",
+  "ud": "skaerm",
+  "kort": "En mørk, grøn, krypteret chat, der låses op ord for ord",
+  "sang": "(skill)",
+  "mappe": ".claude/skills/krypteret-chat-lyric-stil",
+  "opskrift": ".claude/skills/krypteret-chat-lyric-stil/SKILL.md",
+  "preview": "",
+  "ogsaa": "chat encro krypteret grøn"
+ },
+ {
+  "navn": "Stjernebillede",
+  "ud": "lys",
+  "kort": "Et gammelt stjerneatlas: stjernebilleder tændes og bliver til tingene i sangen",
+  "sang": "Ukendt Kunstner – Stjernekigger",
+  "mappe": "stjernekigger",
+  "opskrift": "§Ø",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/stjernebillede.jpg",
+  "ogsaa": "stjerner himmel atlas guld"
+ },
+ {
+  "navn": "Røntgen",
+  "ud": "lys",
+  "kort": "Levende røntgenbilleder på mørk blå film med rød tusch",
+  "sang": "Mowgli – CPH Platform Freestyle",
+  "mappe": "cph-platform",
+  "opskrift": "§AC",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/roentgen.jpg",
+  "ogsaa": "røntgen knogler læge hospital"
+ },
+ {
+  "navn": "Neongaden",
+  "ud": "lys",
+  "kort": "En våd gade om natten, hvor ordene er neonskilte",
+  "sang": "Noah Carter – winwin",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/neongaden",
+  "opskrift": ".claude/skills/lyrik-videos-dk/stile/arkiv/neongaden/PLAN.md",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/neongaden.jpg",
+  "ogsaa": "neon skilte gade nat"
+ },
+ {
+  "navn": "Det gyldne regnmaleri",
+  "ud": "lys",
+  "kort": "Guld og regn på mørk bund, malet i lys",
+  "sang": "Dave, Tems – Raindance",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/det-gyldne-regnmaleri",
+  "opskrift": ".claude/skills/lyric-video-ultimate/references/stil-register.md (søg efter \"Raindance\")",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/det-gyldne-regnmaleri.jpg",
+  "ogsaa": "guld regn maleri"
+ },
+ {
+  "navn": "Lang lukketid",
+  "ud": "lys",
+  "kort": "Natfoto med lysstriber: ord og ting er malet af baglygter",
+  "sang": "Mas – Småting",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/lang-lukketid",
+  "opskrift": ".claude/skills/lyrik-videos-dk/stile/arkiv/lang-lukketid/README.md",
+  "preview": "",
+  "ogsaa": "lys striber nat foto bil"
+ },
+ {
+  "navn": "Grøn ild",
+  "ud": "lys",
+  "kort": "Figurer af grøn flamme i en næsten sort verden",
+  "sang": "(skill)",
+  "mappe": ".claude/skills/groen-ild-lyric-stil",
+  "opskrift": ".claude/skills/groen-ild-lyric-stil/SKILL.md",
+  "preview": "",
+  "ogsaa": "ild grøn flamme tændstik"
+ },
+ {
+  "navn": "Løvblæseren",
+  "ud": "foto-ting",
+  "kort": "Efterårsblade på ægte belægning set oppefra, og en løvblæser blæser ordene fri",
+  "sang": "Ukendt Kunstner – Lige nu",
+  "mappe": "lige-nu",
+  "opskrift": "§AP",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/loevblaeseren.jpg",
+  "ogsaa": "blade efterår løv jord"
+ },
+ {
+  "navn": "Postkort",
+  "ud": "foto-ting",
+  "kort": "Ægte fotos som postkort på et gammelt verdenskort med en rød rute",
+  "sang": "Ukendt Kunstner – Alting/ingenting",
+  "mappe": "alting-ingenting-postkort",
+  "opskrift": "§AF",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/postkort.jpg",
+  "ogsaa": "kort rejse verden fly postkort"
+ },
+ {
+  "navn": "Løsesum",
+  "ud": "foto-ting",
+  "kort": "Ægte fotos klippet ud på en grøn skæremåtte og tekst af bladbogstaver",
+  "sang": "Ukendt Kunstner – Spor 6",
+  "mappe": "spor-6",
+  "opskrift": "§AG",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/loesesum.jpg",
+  "ogsaa": "løsesum bogstaver blade saks collage"
+ },
+ {
+  "navn": "Dugget rude",
+  "ud": "foto-ting",
+  "kort": "Tegnet med en finger i duggen på en bilrude, og byen lyser bagved",
+  "sang": "Icekiid – Cypher",
+  "mappe": "icekiid-cypher",
+  "opskrift": "§AI",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/dugget-rude.jpg",
+  "ogsaa": "dug glas rude finger regn"
+ },
+ {
+  "navn": "Dugget rude (vinterstue)",
+  "ud": "foto-ting",
+  "kort": "Fotos bag en dugget rude i en varm stue om vinteren",
+  "sang": "Gilli, Amina – Winter Season",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/dugget-vinterstue",
+  "opskrift": "ingen skrevet opskrift: læs koden i mappen, den er kort kommenteret",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/dugget-vinterstue.jpg",
+  "ogsaa": "dug glas vinter jul stue"
+ },
+ {
+  "navn": "Motorhjelmen",
+  "ud": "foto-ting",
+  "kort": "Alt spejler sig i lakken på en motorhjelm",
+  "sang": "Cizzo – 26",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/motorhjelmen",
+  "opskrift": "ingen skrevet opskrift: læs koden i mappen, den er kort kommenteret",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/motorhjelmen.jpg",
+  "ogsaa": "bil lak spejling motorhjelm"
+ },
+ {
+  "navn": "Fotocollage på opslagstavle",
+  "ud": "foto-ting",
+  "kort": "Udklippede fotos på en opslagstavle med rød snor, og kameraet flyver mellem lagene",
+  "sang": "eksempel (Hele historien)",
+  "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/fotocollage-opslagstavle",
+  "opskrift": ".claude/skills/lyrik-videos-dk/references/foto-25d-collage.md",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/fotocollage-opslagstavle.jpg",
+  "ogsaa": "opslagstavle collage foto snor politi"
+ }
+]

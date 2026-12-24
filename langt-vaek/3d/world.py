@@ -1,4 +1,4 @@
-import sys;sys.path.insert(0,'/tmp/claude-0/s/126999458996/scratchpad/bl')
+import sys,os;os.environ.setdefault('ARBEJDE',os.path.dirname(os.path.dirname(os.path.abspath(__file__))));sys.path.insert(0,os.environ['ARBEJDE']+'/bl')
 from lib import *
 import random
 TX=S+'w/tex/'

@@ -1,7 +1,7 @@
 """loevblaeseren set oppefra: sort roer med fladt mundstykke, orange ring og en arbejdshandske om roeret. python3 t_blaes.py navn [r g b] [px]"""
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from pl import *
-FIG=os.path.join(HER,'../../../langt-vaek/figurer');os.environ.setdefault('FIGURGLB',os.path.join(FIG,'out'));sys.path.insert(0,FIG)   # figurerne laves af langt-vaek/figurer/mk.py
+FIG=os.path.join(HER,'../../../langt-vaek/figurer');os.environ.setdefault('FIGURGLB',os.path.join(HER,'../../../.claude/skills/3d-lyric-stil/figurer'));sys.path.insert(0,FIG)   # de faerdige figurer ligger i 3D-skillet (lavet med langt-vaek/figurer/mk.py)
 import lib
 navn=sys.argv[1];FA=tuple(float(q) for q in sys.argv[2:5]) if len(sys.argv)>4 else (.86,.17,.012);PX=int(sys.argv[5]) if len(sys.argv)>5 else 900
 E_=lambda k,d: float(os.environ.get(k,d))

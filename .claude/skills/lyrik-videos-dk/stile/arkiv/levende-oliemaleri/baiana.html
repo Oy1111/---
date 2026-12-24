@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- BAIANA (Gilli): tynd indpakning om baiana-scene.js (samme scene som Remotion-kompositionen "Baiana" i remotion/).
+     55 s, 112,6 BPM, "levende oliemaleri" i coverets farver, Gilli-fotos med mund-sync. Ordtider i baiana-tekst.js. Plan: PLAN.md.
+     Kontrakt: #c, renderAt(t), TOTAL, window.ready, ?scale=  (render med render.mjs) -->
+<style>html,body{margin:0;background:#000}canvas{width:540px;height:960px;display:block}</style></head>
+<body><canvas id="c"></canvas><script src="fin.js"></script><script src="baiana-tekst.js"></script><script src="baiana-mund.js"></script><script src="baiana-foto.js"></script><script src="baiana-scene.js"></script><script>
+const SC=+(new URLSearchParams(location.search).get('scale')||1);
+const scene=BaianaScene(document.getElementById('c'),{scale:SC});
+window.renderAt=scene.renderAt;window.TOTAL=scene.TOTAL;scene.ready.then(()=>{window.ready=true}).catch(e=>{window.loadError=String(e)});
+</script></body></html>

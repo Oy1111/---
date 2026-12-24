@@ -1,0 +1,25 @@
+# én række pr. tekstlinje; '/' deler i visnings-chunks. *ord* = nøgleord (amber lyspen), !ord! = rødt, ^ord^ = guld, _ord_ = italic
+Jeg' _den_ *bedst',* / og det' slet ikk' noget _at_ *snak'* _om_
+Du ved, hvor jeg har *været;* / bars'ne vælter ud _af_ *baglommen*
+I den *hurtige* bane / synes det hel', det går _for_ !langsomt!
+Jeg' *årtier* foran, / har været manden _siden_ *barndom*
+Holder ikk' *tilbage;* / det' de andre, der ska' !stop'! _for_ _mig_
+Kommer nede fra *bunden,* / sjovt, jeg altid har det ^top-dollar^
+*Dryp* sidder spredt _på_ _min_ krop / _ligesom_ *skoldkopper*
+*Hvæs* til min lunge, / Capri-Sun _i_ _den_ *kopholder*
+*Origami:* / måden, jeg altid har papir *foldet*
+De så vi *lagde* den, / så nu vil de *imitere* holdet
+Og de spørger, hvordan / jeg' !varm! hel' _tiden_
+*Solen* skinner _på_ _en_ vinder, / så det' klart, jeg altid bli'r !skoldet!
+Tryk *kobling,* / det' ren *fordobling*
+I bilen, bare *hop* ind
+Jeg har ikk' hel' !dagen! _(Har_ _ikk'_ _hel'_ _dagen)_
+*Penge* kom ind, / lagde lidt _på_ *shopping*
+Ikk' stress over ^småting^
+Jeg har ikk' hel' !dagen! _(Har_ _ikk'_ _hel'_ _dagen)_
+Tryk *kobling,* / det' ren *fordobling*
+I bilen, bare *hop* ind
+Jeg har ikk' hel' !dagen! _(Har_ _ikk'_ _hel'_ _dagen)_
+*Penge* kom ind, / lagde lidt _på_ *shopping*
+Ikk' stress over ^småting^
+Jeg har ikk' hel' !dagen! _(Har_ _ikk'_ _hel'_ _dagen)_

@@ -8,7 +8,7 @@ Skoven er et ægte 360°-foto. Badeanden er udklip af en rigtig badeand fra 96 v
 
 ## Sådan bygges den
 
-1. `./opsaet.sh`: henter skoven og anden (Poly Haven, CC0), laver de 96 udklip og skovens tekstur. Én gang, ca. 35 minutter på 4 kerner. Intet af det ligger i repoet.
+1. `./opsaet.sh`: henter skoven og anden (Poly Haven, CC0), pakker de 96 færdige ande-udklip ud (`and/faerdig/`) og laver skovens tekstur. Én gang, ca. et minut. Skal anden laves om i Blender: `./opsaet.sh blender` (35 minutter).
 2. `kode/ark.sh NAVN`: hele filmen som 8 kontaktark, et billede hvert kvarte sekund (ca. 1½ minut).
 3. `python3 kode/film.py stil ud.jpg 1.2,3.4,5.6 4`: enkelte billeder i halv størrelse, her i 4 kolonner.
 4. `kode/render.sh`: 12 bidder i en kø, fire ad gangen (ca. 11 minutter på 4 kerner). `kode/render.sh 3 4` renderer kun de to bidder om.

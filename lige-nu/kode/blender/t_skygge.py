@@ -1,7 +1,7 @@
 """skygger af mennesker (kun silhuet, alfa) + aaben handske-haand. python3 t_skygge.py navn ..."""
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from pl import *
-FIG=os.path.join(HER,'../../../langt-vaek/figurer');os.environ.setdefault('FIGURGLB',os.path.join(FIG,'out'));sys.path.insert(0,FIG)   # figurerne laves af langt-vaek/figurer/mk.py
+FIG=os.path.join(HER,'../../../langt-vaek/figurer');os.environ.setdefault('FIGURGLB',os.path.join(HER,'../../../.claude/skills/3d-lyric-stil/figurer'));sys.path.insert(0,FIG)   # de faerdige figurer ligger i 3D-skillet (lavet med langt-vaek/figurer/mk.py)
 import lib
 def scene_(px=900):
     s=ny(4,sol=0,fang=False);s.cycles.use_denoising=False;return s

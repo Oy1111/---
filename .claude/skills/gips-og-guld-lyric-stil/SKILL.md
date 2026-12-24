@@ -5,7 +5,9 @@ description: "Use with lyric-video-ultimate or lyrik-videos-dk when the user wan
 
 # Gips & Guld: ægte 3D-lyric-video uden GPU
 
-Svar altid på dansk. Første video: King Von, Lil Durk - From The Hood (55,5 s med loop, 2026-12-23). Koden ligger i `template/`, og hele projektet i `videoer/king-von-from-the-hood/`.
+Svar altid på dansk. Første video: King Von, Lil Durk - From The Hood (55,5 s med loop, 2026-12-23). Al koden ligger i `template/`. Start med `template/opsaet.sh ARBEJDSMAPPE` (ca. 3 minutter), så er figurerne klar.
+
+**3D kommer aldrig af sig selv.** Brug stilen, når brugeren siger "3D", "gips" eller "Gips & Guld" (2026-12-24). Reglerne i `CLAUDE.md` går forud for det, der står her: ægte mærker, vandmærke, note, loop og slutkort.
 
 ## 1. Stilen
 - **Koncept:** kvarteret er en hvid gipsmodel på et lysegråt studiebord. Menneskerne er næsten sorte lerfigurer. **Guld er den eneste farve**, og det bruges kun, når det betyder noget: revner der heles (kintsugi), kæde, tårer, krone, vinduer, en låst mund.
@@ -23,8 +25,8 @@ Svar altid på dansk. Første video: King Von, Lil Durk - From The Hood (55,5 s 
 - Planlæg teksten FØR kameraet: hver indstilling skal have et roligt felt i y 0,08–0,30 af billedet. Flyt kameraet, ikke teksten.
 
 ## 3. Arbejdsgang
-1. `VIRTUAL_ENV=… uv pip install bpy opencv-python-headless pillow shapely OpenEXR` (bpy 5.x har Cycles og OIDN indbygget, ingen GPU nødvendig).
-2. Hent Blender Studios **Human Base Meshes** (CC0) og læg stien i `kit.py`. Kroppene er kun råmodel: alle figurer får tøj på med stofsimulering (`dress.py`), før de bruges.
+1. `pip install bpy opencv-python-headless pillow OpenEXR` (bpy 5.x har Cycles og OIDN indbygget, ingen GPU nødvendig).
+2. `template/opsaet.sh ARBEJDSMAPPE` henter Blender Studios **Human Base Meshes** (CC0) og bygger de 14 figurer. Kroppene er kun råmodel: alle figurer får tøj på med stofsimulering (`dress.py`), før de bruges.
 3. `words.py`: ordtider + beatgrid. `figs.py` bygger figurer til `lib/*.blend` (`buildall.sh`). `block.py` er kvarteret, `film.py` gade-scenen, `stage.py` den mørke scene, `finale.py` slutningen.
 4. **Stills først:** `./stills.sh film.py 360x640x5 ark.jpg 8 "4.7 5.5" "11.0 12.2" "24.4 25.5"` pauser egne renders, kører tre processer samtidig og samler et ark med tekstzone-mærker. 20 stills tager under ét minut.
 5. **Tekst oven på stills, før der renderes:** `STILL=1 python comp.py stills cp 4.75 6.15 …`.

@@ -1,12 +1,12 @@
 # King Von, Lil Durk - From The Hood (55,5 s, 1080×1920, 24 fps, looper)
 
-Stil: **Gips & Guld** (se `skills/gips-og-guld-lyric-stil/`). Udsnit: sangen 1:36–2:31. Kun sangen som lyd. Version 2 (2026-12-23): engelsk outro, vandmærket MUSICFRAMES og et sømløst loop.
+Stil: **Gips & Guld** (se `../SKILL.md`). Udsnit: sangen 1:36–2:31. Kun sangen som lyd. Version 2 (2026-12-23): engelsk outro, vandmærket MUSICFRAMES og et sømløst loop.
 
 ## Sådan bygges den igen
-1. Python 3.13-miljø med `bpy`, `opencv-python-headless`, `pillow`, `shapely`, `OpenEXR`, `numpy`.
-2. Hent Blender Studios Human Base Meshes (CC0, `human-base-meshes-bundle-v1.4.1`) og ret stien `HBM` i `kit.py`.
+1. Python med `bpy`, `opencv-python-headless`, `pillow`, `OpenEXR`, `numpy` (et andet miljø: `PY=/sti/til/python`).
+2. **`./opsaet.sh ARBEJDSMAPPE`** kopierer koden, henter Blender Studios Human Base Meshes (CC0) og bygger de 14 figurer på ca. 3 minutter. Prøvet forfra 2026-12-24 (figurer og 8 stills).
 3. Sangen ligger ikke i repoet. Lav også et instrumentalspor fra 80,0 s og frem (fx med spleeter), så klippets start og slutning bliver rene.
-4. `./buildall.sh hero_boss hero_rise hero_sit hero_stand ace_stand ace_cross ace_bars jay_relax jay_bars twi_relax cuz_stand cuz_sit old_bars arm_point arm_up`
+4. Nye eller ændrede figurer: tilføj dem i `SPEC` i `figs.py`, og kør `./buildall.sh NAVN NAVN`.
 5. Nøgleord: `python kw.py HOOD:dark KING:gold …` (listen står i `pages.py`: K-ord + tone).
 6. Lige frames: `rend.py block 0 868 2 fr/block`, `rend.py stage 868 1154 2 fr/stage`, `rend.py final 1154 1321 2 fr/final` (del gerne i to processer med trin 4).
 7. Kamera: `cams.py block 0 870 fr/cam_block.npz` (samme for stage 866–1156 og final 1152–1322).
@@ -16,7 +16,7 @@ Stil: **Gips & Guld** (se `skills/gips-og-guld-lyric-stil/`). Udsnit: sangen 1:3
 11. `python synk.py vokal.wav` viser, hvor langt hvert nøgleord ligger fra anslaget i vokalen.
 12. Sidste kontrol: `python blink.py` (mellembilleder, der hopper), `python frisk.py` + `SPRING=1 python comp.py video cl 0 1332` (kun ændrede billeder laves om) og `python ordtjek.py ud.mp4` (nøgleord i den færdige fil).
 
-Scripts forventer Python-miljøet i `../bl/` (ret stien i `go.sh`, `stills.sh`, `buildall.sh` og `final.sh`, hvis dit ligger et andet sted).
+Færdig film og lyd ligger på grenen `claude/gracious-babbage-r0its7` i `videoer/king-von-from-the-hood/`: `git fetch origin claude/gracious-babbage-r0its7 && git show "origin/claude/gracious-babbage-r0its7:videoer/king-von-from-the-hood/FIL" > FIL`.
 
 ## Filer
 | Fil | Indhold |

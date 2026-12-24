@@ -8,7 +8,7 @@
 
 Kør fra `kode/`. Alt tungt havner i arbejdsmappen (`VASK`, ellers `kode/arbejde/`) og ligger ikke i repoet.
 
-1. `./opsaet.sh`: skrifter, jordklode-billeder og teksturer hentes.
+1. `./opsaet.sh`: skrifter, jordklode-billeder og alle færdige plader (`plader/`: maskinen, tromlen, rummet, elevatoren) lægges på plads på få sekunder. **Så er punkt 2-5 ikke nødvendige** (prøvet forfra 2026-12-24). Skal der bygges nye ting i Blender: `./opsaet.sh blender`, der også henter teksturerne.
 2. `python3 sy.py barn,tung,ny,h0,h1,h2,h3,h4,h5`: trøjerne sys og hænges op (stofsimulering).
 3. `python3 tumlesim.py`, derefter `python3 tumle.py tom 0 24 1 10 560` og `python3 tumle.py toej 0 112 1 7 560`: tromlen og tøjet i den.
 4. `./koe.sh`, `./koe2.sh`: alle opstillinger, én fil pr. lysgruppe.

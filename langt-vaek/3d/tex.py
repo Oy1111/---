@@ -1,6 +1,6 @@
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageEnhance
 import numpy as np,math
-S='/tmp/claude-0/s/126999458996/scratchpad/';T=S+'w/tex/';ft=lambda n,s:ImageFont.truetype(T+n+'.ttf',s)
+import os;S=os.environ.get('ARBEJDE',os.path.dirname(os.path.dirname(os.path.abspath(__file__))))+'/';T=S+'w/tex/';ft=lambda n,s:ImageFont.truetype(T+n+'.ttf',s)
 rng=np.random.default_rng(4)
 def grain(im,a=8):
     x=np.asarray(im).astype(np.float32);x+=rng.normal(0,a,x.shape[:2])[...,None];return Image.fromarray(np.clip(x,0,255).astype(np.uint8))

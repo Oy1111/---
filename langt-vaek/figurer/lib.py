@@ -1,7 +1,7 @@
 import bpy,math,numpy as np,os
 from mathutils import Vector as V,Quaternion as Q,Matrix as M,Euler
 import os
-S=(os.environ.get('ARBEJDE') or os.path.dirname(os.path.abspath(__file__)))+'/';GLB=os.environ.get('FIGURGLB') or S+'bl/out'   # kroppene fra mk.py (mappen out/)
+S=(os.environ.get('ARBEJDE') or os.path.dirname(os.path.abspath(__file__)))+'/';GLB=os.environ.get('FIGURGLB') or next((p for p in (S+'bl/out',os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../.claude/skills/3d-lyric-stil/figurer')) if os.path.isdir(p)),S+'bl/out')   # kroppene fra mk.py; de fire faerdige (dreng1, dreng2, hero, ven) ligger i 3D-skillet
 def V3(x,y,z): return V((x,y,z))
 def lerp(a,b,k): return a+(b-a)*k
 def lin(t,a,b): return 0. if t<=a else 1. if t>=b else (t-a)/(b-a)

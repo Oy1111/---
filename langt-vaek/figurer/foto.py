@@ -1,4 +1,4 @@
-import sys;sys.path.insert(0,'/tmp/claude-0/s/126999458996/scratchpad/bl')
+import sys,os;os.environ.setdefault('ARBEJDE',os.path.dirname(os.path.dirname(os.path.abspath(__file__))));sys.path.insert(0,os.environ['ARBEJDE']+'/bl')
 from lib import *
 bpy.ops.wm.read_homefile(use_empty=True)
 sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=20;sc.cycles.use_denoising=True;sc.render.resolution_x=880;sc.render.resolution_y=880;sc.view_settings.view_transform='AgX'
