@@ -170,5 +170,32 @@
   "ud": "tryk-papir",
   "cover": "farverne",
   "form": "forvandling"
+ },
+ {
+  "dato": "2026-12-24",
+  "sang": "Lamin – 100 %",
+  "stil": "Projektoren",
+  "medie": "vaeg-projektor",
+  "ud": "rapper-foto",
+  "cover": "slet ikke",
+  "form": "billedserie"
+ },
+ {
+  "dato": "2026-12-24",
+  "sang": "Node – Pull Up",
+  "stil": "Revet fotokopi",
+  "medie": "xerox",
+  "ud": "rapper-foto",
+  "cover": "slet ikke",
+  "form": "billedserie"
+ },
+ {
+  "dato": "2026-12-24",
+  "sang": "Branco – Ingen introduktion (4x4)",
+  "stil": "Lysbordet",
+  "medie": "lysbord",
+  "ud": "rapper-foto",
+  "cover": "slet ikke",
+  "form": "soegning"
  }
 ]
