@@ -19,6 +19,8 @@ Brugeren har fået de seks som ét klip (36 s) med numre. Siger de "brug nummer 
 
 **Ottende sted, hele videoen:** `opslag/` er papir på en mur om natten: ark, der smækkes op, vendes, brænder, krølles, får huller og blæser væk, og strimler, der rives af (Opslaget, ABG, §AX). Se `opslag/README.md`.
 
+**Niende sted, hele videoen:** `magnet/` er 170.000 jernspåner på et sort bord med en rød magnet: fotos, biler, dyr og ord samler sig af spåner, og rigtige ting ligger ovenpå (Magneten, Come my Way, §AY). Der ligger også ting klippet fri til alle stile: håndjern, kromkranie, stopskilt, stilet, redningskrans, galakse, æsel og en galopperende hest. Se `magnet/README.md` og `magnet/oversigt.jpg`.
+
 ## I gang
 
 ```bash

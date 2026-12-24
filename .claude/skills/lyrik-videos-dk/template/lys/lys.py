@@ -44,6 +44,8 @@ class Mat:
     """ægte materiale fra Poly Haven. gang = gentagelser på tværs af billedet, dx/dy = forskydning, buk = hvor stærkt overfladen er buet"""
     def __init__(s, navn, gang=1., w=W, h=H, dx=0., dy=0., rot=0., buk=1., farve=None, ruhed=None):
         L = lambda n: cv2.imread(f'{HENT}/t/{navn}_{n}.jpg', cv2.IMREAD_COLOR if n in ('diff', 'nor') else cv2.IMREAD_GRAYSCALE) if os.path.exists(f'{HENT}/t/{navn}_{n}.jpg') else None
+        if L('diff') is None or L('nor') is None:
+            raise SystemExit(f"\nMaterialet {navn} mangler i {HENT}/t. Hent det først:\n  python3 {os.path.join(os.path.dirname(os.path.realpath(__file__)), 'hent.py')} {HENT} {'acg' if navn[-3:].isdigit() and navn[:1].isupper() else 'tex'}:{navn}\n")
         def laeg(I):
             n = I.shape[0]; z = w / gang / n; M = cv2.getRotationMatrix2D((0, 0), rot, 1 / z); M[:, 2] += (dx * n, dy * n)
             if z < .8: k = 1 / max(1., .8 / z); I = cv2.resize(I, None, fx=k, fy=k, interpolation=cv2.INTER_AREA); M = M * k

@@ -187,6 +187,13 @@ Brugt nu: **et opslag med riv-strimler på en mur** (*anybody can get it* = alle
 - **Kvitteringen** (rigtigt papir i rigtigt lys, rejse) · Hele sangen er én lang bon, der kører ud af printeren. *Hver linje er en vare med de ægte butikslogoer, og prisen er det, det kostede ham.* · bonen bliver revet af, og printeren begynder forfra. Til sange om penge, fortid og det, man har betalt.
 - **Nummerlappen** (næsten ingenting, tæller) · Et venteværelse om natten: en rød nummermaskine og en skærm, der tæller. *Hvert nummer i teksten er det næste nummer, og alle de andre stole bliver tomme.* · hans nummer kommer op, og lappen er den første igen. Til sange om at vente på sin tur.
 
+## 3f. Efter Magneten (2026-12-24)
+
+Brugt nu: **en magnet og jernspåner** (*Come my way* = alt kommer hans vej, §AY). Motoren `template/lys/magnet/` må gerne bruges igen, men så uden magneten som hovedperson: spåner som sne, sand eller aske, eller kun stålkuglerne og feltlinjerne.
+
+- **Paternosteren** (rejse, én tagning, rigtigt lys) · Den gamle elevator uden døre på Københavns Rådhus, som aldrig stopper. *Hver etage glider forbi med linjens ting i lyset fra gangen, og den, der ikke når ud på ordet, må en tur mere.* · den kører rundt oppe og nede, så loopet er der af sig selv. Til sange om op- og nedture, penge og at blive hængende.
+- **Sikringsskabet** (rigtige ting i rigtigt lys, næsten ingenting) · Et gammelt eltavleskab med håndskrevne mærkater: HJERTET, GADEN, MOR, PENGE. *Hver linje slår en sikring til eller fra, og lyset falder på den ting, der hører til. På det værste ord springer hovedsikringen.* · én sikring bliver sat i igen. Til sange om at brænde ud, slukke for nogen eller få strøm på.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |
