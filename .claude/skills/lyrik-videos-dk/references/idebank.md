@@ -28,7 +28,10 @@ Skrevet 2026-12-23 ud fra de 59 referencevideoer og alt det, der allerede er lav
 | **gift** | viet · giftig | bryllupskage med dødningehoved |
 | **ringe** | på fingeren · ringe op · i vandet · boksering · dårlig | alt rundt i sangen er en ring |
 | **bank** | penge · banke på · hjertet banker · sandbanke | døren til banken banker som et hjerte |
-| **slag** | trommeslag · hjerteslag · slå · stik i kortspil | hver takt er et slag på noget |
+| **slag** | trommeslag · hjerteslag · slå · stik i kortspil | brugt: Piñataen (Gilli, Kesi, Sivas – Rica). Tag næste gang hjerteslaget eller kortspillet |
+| **lam** | dyret · lammet (helt væk) | et lam med stjerner om hovedet |
+| **rica** (spansk) | lækker · rig | brugt: Piñataen |
+| **bar** | hvor man drikker · bære · nøgen · stang | en vægtstang med glas i hver ende |
 | **skud** | våben · mål · på planten · snaps | én plante, der skyder |
 | **linje** | tekst · buslinje · telefon · streg | rimene er stoppesteder på en linje |
 | **station** | politi · tog · tank · lade · rum | samme skilt, fem steder |
@@ -146,6 +149,8 @@ Formen er: **navn** (af hvad) · idéen · *det der sker* · *slutning og loop*.
 50. **Stemplerne** · AFVIST, GODKENDT, HASTER, UDLØBET. Et skema for hele livet udfyldes.
 51. **Marionetterne** · Trædukkerne har korte tråde. På "ingen styrer mig" klipper han dem selv.
 52. **Spejlene** · Alt ses kun i spejle: sidespejl, barberspejl, vandpyt, en skefuld. · det sidste spejl er kameraet.
+55. **Tivoliboden** (ting) · Skydeteltet: alt i sangen er præmier og dåser på hylder. *Én ting vælter pr. slag, og bagvæggen bliver synlig.* · ejeren stiller det hele op igen.
+56. **Julekalenderen** (papir) · En låge pr. linje, og den skal rives op med en finger. *Tallet på lågen er tallet i teksten.* · låge 24 er forsiden af kalenderen.
 
 ## 4. Når sangen siger …
 
@@ -159,6 +164,8 @@ Formen er: **navn** (af hvad) · idéen · *det der sker* · *slutning og loop*.
 | hæve, kort, konto, saldo, bank | Danske Bank-automaten: kort ind, pinkode, beløb, sedler ud. Eller AFVIST: `automat.py`, `udklip.kort` |
 | skriv til mig, ringer, unknown, send penge | iPhone med sms, opkald eller MobilePay, eller Nokia 3310: `udklip.iphone`, `skaerme.py`, `udklip.nokia` |
 | gin, juice, sjus, vin, whiskey, øl, juu | flasken, dåsen eller kruset med det ægte mærke, fotograferet oppefra og klar til brug: `oppefra.py` (Tanqueray, Jack Daniel's, Coca-Cola, Capri-Sun, Tuborg) |
+| hvad som helst, der skal gå i stykker på slaget | tingen eller logoet som piñata, der springer, så slik, konfetti eller danske sedler vælter ud: `pinata.haeng` |
+| et spansk ord, fest, sommer, fødselsdag | ordene skåret i papirflag, og bogstaverne falder ud, når de bliver sunget: `pinata.raekke` |
 | din bil | Mercedes-nøglen glider hen over bordet, og låsen blinker: `oppefra.py` (`noegle`) |
 | regninger, husleje, rykker | girokortet med beløbet fra linjen og stemplet RYKKER: `papirer.giro` |
 | 1000 / 10.000 / lapper / rack | rigtige danske sedler tælles til præcis det tal |

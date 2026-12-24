@@ -2,12 +2,13 @@
 
 | Fil | Hvad og hvem | Licens | Kilde |
 |---|---|---|---|
-| `template/ting/maerker/logoer.json` | 229 logoer. Hvert logo har sin kilde i feltet `kilde` | logoerne tilhører firmaerne og bruges kun til at vise mærket, når sangen nævner det | Simple Icons, Iconify, World Vector Logo, mærkernes egne sider. Fundet med `stile/logo.py` |
+| `template/ting/maerker/logoer.json` | 237 logoer. Hvert logo har sin kilde i feltet `kilde` | logoerne tilhører firmaerne og bruges kun til at vise mærket, når sangen nævner det | Simple Icons, Iconify, World Vector Logo, mærkernes egne sider. Fundet med `stile/logo.py` |
 | `template/ting/maerker/foto/*.webp` (bil, ur, telefoner, mønter, sedler, maske) | klippet ud af de 16 billeder, brugeren sendte 2026-12-23. Bilerne har fået opdigtede danske plader | brugerens billeder | sendt af brugeren |
 | `assets/penge/` | danske sedler og mønter, brugeren sendte 2026-12-21 | brugerens billeder. Aldrig som flad kopi | sendt af brugeren |
 | `template/ting/billeder/haand-*.png` | hånden, der tørrer ruden: en 3D-krop, ikke et foto af nogen | CC0 | MakeHuman, lavet med `template/ting/billeder/haand.py` |
 | `template/ting/billeder/gade-nat.jpg` | gade om natten (Hansaplatz i Hamborg, ikke en dansk gade, så skriv ikke et dansk navn hen over den) | CC0 | Poly Haven |
 | `template/ting/oppefra/*.webp` | 46 ting fotograferet oppefra: skeer, glas, flasker, nøgle, sko, myg, kalender m.m. Bygget i Blender. Kompas, lommeur, lighter, lysestage, redningskrans, spand, clipboard og lampe er modeller fra Poly Haven, og hænderne er fra MakeHuman | CC0 (modellerne). Logoerne på flasker, dåser, sko og nøgle tilhører firmaerne | Poly Haven, MakeHuman, og `mand-over-bord/st/` |
 | `template/ting/ttf/` | skrifter | OFL | Fontsource |
+| `template/ting/pinata/ikoner.json` | 18 figurer fra Fluent Emoji (lama, papegøje, chili, hus, kuffert, sanser m.m.), lammet fra Noto Emoji og æslet "Piñata" af Delapouite fra game-icons.net. De bliver tegnet om til crepepapir | MIT (Fluent, Microsoft), Apache 2.0 (Noto, Google), CC BY 3.0 (game-icons.net) | Iconify |
 
 **Rapperens billeder** (pressefoto, cover, musikvideo) tilhører fotografen og pladeselskabet. `stile/rapper.py` skriver kilderne i `kilder.txt`. Læg dem ikke i repoet, men i videoens arbejdsmappe, og skriv i leveringen, hvor de kommer fra.

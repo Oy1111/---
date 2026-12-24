@@ -72,6 +72,7 @@ MEDIER={
  'tarot':('ting','tarotkort, der vendes ét for ét'),
  'arkivmappe':('ting','en sagsmappe med bilag, stempler og clips'),
  'bord':('ting','et bord set lige oppefra i lampelys: tingene fra sangen glider hen over pladen, og ordene er skåret i træet og bliver fyldt'),
+ 'pinata':('papir','alt er en piñata af crepepapir i en snor, der bliver slået i stykker på slaget, og ordene er skåret i papirflag'),
  'noegleknippe':('ting','ting fra en lomme tømt ud på et bord, hver ting har en linje'),
  'finer':('trae','indlagt træ: billeder lagt af tynde stykker i mange træsorter, og årerne løber igennem dem'),
  'marionet':('trae','trædukker i snore på en lille scene, hænderne ses foroven'),

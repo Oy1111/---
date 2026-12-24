@@ -27,7 +27,7 @@ Svar altid på dansk, kort og konkret. Alt om videoerne ligger her: regler, huko
 | Grebene i referencerne med tider, tekst, overgange, rapperen, coverets fire roller | `references/reference-teknik.md` |
 | Hvilken referencevideo viser hvad, og tjeklisten for en ny idé | `references/reference-katalog.md` |
 | Alle stile, der er brugt, og lodtrækningen | `stile/README.md`, `stile/vaelg_stil.py`, `stile/historik.json` |
-| Opskrift på hver stil, scene for scene (§A til §AT) | `references/scene-opskrifter.md` |
+| Opskrift på hver stil, scene for scene (§A til §AU) | `references/scene-opskrifter.md` |
 | Rapperen som udklip, musikvideo, maske | `references/rapper-og-musikvideo.md` |
 | Ægte mærker, billeder af rapperen, penge, kreditering | `references/billeder-og-brands.md`, `stile/logo.py`, `stile/rapper.py` |
 | Færdige ting i kode (skia og numpy) | `template/ting/README.md` |
@@ -116,6 +116,7 @@ Reglerne ligger på arbejds-grenene, og en ny session starter ofte fra en gammel
 | **Karaokemånen** (gamle farvefilm, månen er den hoppende bold) | – | dette skill: `moonlight/` + opskrift §AR |
 | **Knoglefolket** (hvid blyant på sort papir, halvmåner som parenteser om ordene) | – | dette skill: `moonlight-cover/` + opskrift §AS |
 | **Bordet sejler** (værtshusbord som skib på natligt hav, set lige oppefra; ord skåret i træet og fyldt med øl og vin, skumskrift på vandet) | – | dette skill: `mand-over-bord/` + opskrift §AT |
+| **Piñataen** (alt, sangen nævner, hænger i en snor og bliver slået i stykker på slaget; ordene er skåret i papirflag hen over en malet gård, dag til aften; fest, sommer, spansk) | – | dette skill: `rica/` + opskrift §AU |
 | **Træsnit-motor** (klar, ikke brugt endnu) | – | opskrift §AM |
 | **Y2K-web / YouTube 2012** | V4 | dette skill: s4 + stil-overgange (`stil-kit.html` page/xpDialog) |
 | **Projektor med rigtige fotos** | N10 | dette skill: s5 + `billeder-og-brands.md` |
@@ -131,7 +132,7 @@ Reglerne ligger på arbejds-grenene, og en ny session starter ofte fra en gammel
 
 ## 3. Ord → objekt (bogstaveligt, med de ægte ting)
 
-- **Se først i `template/ting/README.md`** (færdig kode i skia, kan farves og lægges ind i alle stile): 229 ægte logoer i alle materialer og i 3D, biler med logoet på, bus 5C, butiksskilte med de rigtige logoer, danske sedler og mønter, Danske Bank-automat, hævekort, Rolex, Nokia, iPhone med sms, MobilePay og Instagram, seddeltæller, kæde, strikket maske der rulles ned, dugget rude med finger og hånd, bon, girokort, rykker, papir der rives eller brænder. **Skiltet, bilen eller sedlen er helt fremme i samme billede, som ordet er sunget** (0,1-0,2 s), og det, der er landet, bliver liggende.
+- **Se først i `template/ting/README.md`** (færdig kode i skia, kan farves og lægges ind i alle stile): 237 ægte logoer i alle materialer og i 3D, biler med logoet på, bus 5C, butiksskilte med de rigtige logoer, danske sedler og mønter, Danske Bank-automat, hævekort, Rolex, Nokia, iPhone med sms, MobilePay og Instagram, seddeltæller, kæde, strikket maske der rulles ned, dugget rude med finger og hånd, bon, girokort, rykker, papir der rives eller brænder. **Skiltet, bilen eller sedlen er helt fremme i samme billede, som ordet er sunget** (0,1-0,2 s), og det, der er landet, bliver liggende.
 - **Brand nævnt i teksten** (Capri-Sun, Cocio, Faxe Kondi, Haribo, Nike, Louis Vuitton …): vis det ÆGTE mærke med det rigtige logo, i videoens materiale (brugeren 2026-12-23 kl. 21.32: "altid rigtige mærker/logoer … på alle ting").
   - Logoet: `maerker.logo(c, 'nike', x, y, b, 'strik')`, drejende i 3D: `maerker.drej(...)`, en hel væg: `maerker.vaeg(...)`. Mangler det: `python3 stile/logo.py find "navn"`.
   - Bilen har logoet på gitter, hjelm og hjul (`bil.tegn(..., maerke='bmw')`), eller er brugerens foto (`udklip.ting(c, 'mercedes', …)`).

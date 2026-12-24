@@ -1056,6 +1056,72 @@ Kode: `mand-over-bord/kode/`, og fotostudiet med 46 ting set lige oppefra i `man
 
 **Regler for stilen:** ét varmt lys (lampen) og ellers kold nat. Alt ses lige oppefra, og kameraet kigger aldrig op. Rapperen er et papirklip med hvid saksekant og ligger aldrig i samme billede som alkohol, piller eller sne. Skrift: Alfa Slab One. Coveret er med som et revet hjørne under askebægeret.
 
+## AU. Piñataen: alt, sangen nævner, hænger i en snor og bliver slået i stykker på slaget ("Gilli, Kesi, Sivas – Rica", ny idé, 2026-12-24)
+
+Kode: `rica/kode/`, gårdspladsen i `rica/gaard/`. Piñataer, flag og konfetti kan bruges i andre videoer med pakken `template/ting/pinata/` (eksempel: `template/ting/eksempel/pinata_proeve.py`).
+
+**Idéen i én sætning:** alt, sangen nævner, er en piñata, der hænger i en snor og bliver slået i stykker i takt med beatet, og ordene er skåret i farvede papirflag hen over gården.
+
+**Hvorfor den virker:** sangen er halvt spansk (papi, mami, rica, bonita, me gusta) og handler om en, der er helt skør med ham. En piñata er både festen og slagene. Så snart man har set den første gå i stykker, venter man på den næste, og slaget ligger altid på trommen. Filmen begynder *inde* i piñataen (mørkt, avispapir, sprækker af sol), og den slutter med at køre ind i hullet i et hjerte. Det er loopet.
+
+| Linje | Hvad hænger der | Hændelse på ordet |
+|---|---|---|
+| Hun er skør, skør, skør | vi sidder inde i piñataen | ordene slår huller i papmacheen, og solen vælter ind; på det sidste sprænger den |
+| helt ligesom Griselda Blanco | enke-edderkoppen med krone | konfetti og slik fra sprængningen, sort flag til GRISELDA |
+| Giver mig adressen | Google Maps-nålen | den falder ned på *adressen* |
+| jeg skal komme og banke på | en blå dør | pinden banker to gange på *banke på*, og døren går i stykker |
+| Papi, papi, hun ringer til min Tango | en telefon med det ægte Tango-logo | den ryster og ringer |
+| Bombarderer min WhatsApp | WhatsApp-boblen | "hvor er du", "SVAR!!" og "HALLO??" klasker på den, og tælleren går mod 999 |
+| der skal fart på | en Mercedes på en wire | gården bliver til striber på *fart*, og flagene står vandret |
+| Bogotá, Mexico, Fiji, Parikia | kameraet kigger op i himlen | fire flag med de rigtige landes flag klikker ind, og SAS-flyet krydser imellem |
+| ¿como te llamas? | en papegøje | næbbet siger det |
+| si, Kiko Harerra | HOLA mi nombre es-skilte | navnene bliver skrevet med tusch |
+| hun vil være min Shakira | et skørt med guldmønter | hofterne slår på trommen |
+| Hadida, Gerica? | et spørgsmålstegn | det bliver slået, og ti forkerte navneskilte vælter ud |
+| Åh mami, hvor skal du hen lige nu? | en kuffert med SAS-mærkat CPH → ??? | ordene er flagenes farvede solskygge på brostenene |
+| Vi kan bare blive herhjemme | kufferten, så et hus | kufferten bliver slået væk på *blive*, og huset lander på *herhjemme* |
+| Mami rica, aj-ja-ja-ja | bogstaverne R I C A under Gillis papirklip | ét bogstav pr. "ja", og ud kommer danske sedler |
+| Bo-bonita, aj-ja-ja-ja | BO, NI, TA og et hjerte ved Kesis papirklip | samme, oppefra og ned |
+| Mami nita, aj-ja-ja-ja | N, I, T og A i hvert sit hjørne om Sivas' papirklip | samme, rundt i hjørnerne |
+| (me gusta) | Facebook-tommelen | tre slag, og den sprænger |
+| Jeg ka' se, hun kigger hen | to øjne | de ruller hen mod flagene på *hen* |
+| fordi at mand er varm | en chili med solbriller i papirflammer | på *varm* går der ild i flagene, og de brænder over i næste scene |
+| hvor du har din salsa fra | et salsaglas fra Santa Maria, der danser | Netto-skiltet "SALSA, GANG 4 →" skyder op på *fra* |
+| Rykker tættere … danse med mig | en lama og et æsel | de rykker et hop tættere på hvert ord og danser |
+| smage lidt af Zanzibar | en ø med en palme | der bliver taget en bid af øen på *smage*, *lidt* og *af* |
+| Helt lam ind på Balthazar | et lam, der er helt væk (*lam* er både dyret og følelsen) | BALTHAZAR tænder i pærer |
+| Hælder ned, til vi ikke flere sanser har | en Moët-flaske hælder konfetti over fem sanser | øje, øre, næse, mund og hånd går ud én ad gangen |
+| mig og dig, vi burde tage herfra | lamaen og æslet under et UDGANG-skilt | snorene bliver klippet på *herfra*, og de stikker af |
+| Mami, tag min hånd, for du burde tage med mig | en hånd, så LIKE, FØLG og SKRIV | hjertet bliver slået, og vi kører ind i hullet: der er mørkt, og filmen begynder forfra |
+
+**Motoren (genbrug den):**
+- **`frynse.py`: enhver form bliver en piñata.** Giv den en tegning, et logo, et ikon eller et ord. Den laver en puklet krop med dybde og klistrer op til 8.000 crepestrimler på i rækker, med farven fra tegningen. Den kan dreje om sig selv (`th`), svinge (`rul`), blive ramt (`slag=[(tid siden slaget, x, y, styrke)]`, strimlerne flagrer) og gå i stykker (`brud`). 0,05-0,15 s pr. billede.
+- **`flag.py`: `Raekke([(ord, tid), …], y, farver).tegn(I, t, lys)`** er en snor med papirflag. Ordet er præget i papiret på forhånd, og bogstaverne falder ud, præcis når de bliver sunget. Skriften skal være en stencil (her Big Shoulders Stencil), så midten i O og A bliver siddende. `braend` lader dem brænde nedefra.
+- **`dele.portraet(navn)`** laver et foto om til et papirklip i tre toner med navnet under. Det er et udklip på en plakat, ikke en ændret person.
+- **`fest.py`:** `Haeng` (piñata i snor, der svinger og går i stykker på et bestemt slag), `pind`, `slagglimt`, `knald` (konfetti, ægte slik og sedler).
+- **`verden.py`: gårdspladsen er ét panorama** i tre lys (dag, gylden, aften), renderet én gang i Blender (10-15 min pr. styk) og slået op pr. billede. Kameraet kan dreje og kigge op og ned for 0,1 s, og lyset kan glide fra dag til aften. Piñataer og flag får farve og lys fra samme sol.
+- **`paa_jorden`** lægger flagene som farvet solskygge på brostenene, rettet lidt ud, så rækkerne langt væk kan læses.
+
+**Overgange (10 slags, aldrig samme to gange i træk):** piñataen sprænger, svirp, papirflag hen over linsen, ind i tingen, pinden slår billedet væk, ud fra himlen, blitz i solen, papir der rives, konfettistorm, ild i papiret.
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Bogstav-piñataer skal have én farve hver.** Med striber på tværs kan man ikke se, hvad der er bogstav, og hvad der er frynser.
+- **Snore tegnes før flag og skilte.** En snor hen over et ansigt eller et ord ses med det samme.
+- **Lad ikke det udskårne stykke af et ansigt falde ned foran ansigtet.** Det ser dobbelt ud. Kun baggrunden og navnet falder; de lyse toner bliver skåret frem oppefra.
+- **Et mørkt pressefoto (hætte, skygge) skal lysnes** (gamma 0,6) og have faste grænser, ellers bliver ansigtet én klat.
+- **Flag, der svinger skråt, skal have ekstra plads i billedet**, ellers bliver hjørnerne skåret af.
+- **Papir om natten skal være næsten tæt** (alfa 0,99), ellers skinner lyspærerne igennem teksten.
+- **Lysskilte med pærer: én række pærer langs stregen** (`paereskilt`). To rækker eller fyldte bogstaver flyder sammen, især H og A.
+- **Emoji-ikoner har ofte en skåret kant.** Øjnene blev tegnet selv som to ellipser.
+- **Tegnet → findes ikke i alle skrifter.** Tegn pilen som en streg.
+- **Et panorama har et hul lige under kameraet.** Kig ikke længere ned end panoramaet dækker (her −65°).
+- **Se ord med Å i fuld størrelse.** Store bogstaver fyldte hele flaget, så bollen blev skåret af, og "ÅH" og "PÅ" lignede AH og PA. `_bolle` i `flag.py` gør kun de bogstaver lavere, så bollen kan være der.
+- **Ligger en scene i to render-bidder, skal begge laves om**, ellers hopper teksten midt i scenen.
+- **Teksten nederst skal slutte ved y ca. 1640**, ellers ligger den under TikToks egen tekst.
+- **Mål, hvor længe hvert ord står frit** (`rica/kode/ordtjek.py`: tid fra ordet til næste overgang). 18 af 100 ord havde under 0,3 s. De fleste blev løst ved at flytte klippet 0,05-0,1 s og lægge det meste af overgangen efter klippet (`m=.4`).
+
+**Regler for stilen:** stærke, klare papirfarver mod en malet gård; dag i vers 1, solnedgang i omkvædet, aften i vers 2. Rapperne er altid papirklip på deres eget flag. De er aldrig selv en piñata, og pinden rammer aldrig portrættet. Alkohol er ikke i samme billede som dem. Skrift: stencil på flagene, tusch på navneskiltene. Coveret (et strandfoto) er ikke brugt.
+
 ## AM. Træsnit-motor (klar, endnu ikke brugt i en video)
 
 Kode: `template/traesnit/` (`ts.py` = farver, streg og tryk på washi-papir; `fig/` = figurer og tøj fra Blender lavet om til streg). `press()` trykker flade farver (C) og sort stregblok (K) med årer, ujævn farve og forskudte plader. Brug den, når lodtrækningen giver `haandvaerk`, og sangen kan bære et gammelt japansk eller nordisk træsnit.

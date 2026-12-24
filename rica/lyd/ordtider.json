@@ -1,0 +1,876 @@
+[
+{
+"k": "skoer",
+"t": "Hun er skør, skør, skør,",
+"ord": [
+[
+"Hun",
+0.043
+],
+[
+"er",
+0.143
+],
+[
+"skør,",
+0.243
+],
+[
+"skør,",
+0.583
+],
+[
+"skør,",
+0.923
+]
+],
+"slut": 1.223
+},
+{
+"k": "grisel",
+"t": "helt ligesom Griselda Blanco",
+"ord": [
+[
+"helt",
+1.243
+],
+[
+"ligesom",
+1.403
+],
+[
+"Griselda",
+1.713
+],
+[
+"Blanco",
+2.193
+]
+],
+"slut": 2.603
+},
+{
+"k": "adr",
+"t": "Giver mig adressen,",
+"ord": [
+[
+"Giver",
+2.623
+],
+[
+"mig",
+2.963
+],
+[
+"adressen,",
+3.113
+]
+],
+"slut": 3.553
+},
+{
+"k": "kom",
+"t": "siger til mig, jeg skal komme og banke på",
+"ord": [
+[
+"siger",
+3.573
+],
+[
+"til",
+3.723
+],
+[
+"mig,",
+3.893
+],
+[
+"jeg",
+4.043
+],
+[
+"skal",
+4.183
+],
+[
+"komme",
+4.383
+],
+[
+"og",
+4.573
+],
+[
+"banke",
+4.693
+],
+[
+"på",
+4.923
+]
+],
+"slut": 5.443
+},
+{
+"k": "papi",
+"t": "Papi, papi, hun ringer til min Tango",
+"ord": [
+[
+"Papi,",
+5.603
+],
+[
+"papi,",
+6.093
+],
+[
+"hun",
+6.403
+],
+[
+"ringer",
+6.583
+],
+[
+"til",
+6.853
+],
+[
+"min",
+6.993
+],
+[
+"Tango",
+7.203
+]
+],
+"slut": 7.603
+},
+{
+"k": "whats",
+"t": "Bombarderer min WhatsApp,",
+"ord": [
+[
+"Bombarderer",
+7.643
+],
+[
+"min",
+8.283
+],
+[
+"WhatsApp,",
+8.423
+]
+],
+"slut": 8.883
+},
+{
+"k": "fart",
+"t": "siger til mig, der skal fart på",
+"ord": [
+[
+"siger",
+8.903
+],
+[
+"til",
+9.073
+],
+[
+"mig,",
+9.213
+],
+[
+"der",
+9.353
+],
+[
+"skal",
+9.473
+],
+[
+"fart",
+9.693
+],
+[
+"på",
+9.973
+]
+],
+"slut": 10.493
+},
+{
+"k": "steder",
+"t": "Bogotá, Mexico, Fiji, Parikia",
+"ord": [
+[
+"Bogotá,",
+10.623
+],
+[
+"Mexico,",
+11.103
+],
+[
+"Fiji,",
+11.593
+],
+[
+"Parikia",
+11.893
+]
+],
+"slut": 12.743
+},
+{
+"k": "como",
+"t": "Hun siger, \"¿como te llamas?\",",
+"ord": [
+[
+"Hun",
+12.833
+],
+[
+"siger,",
+12.963
+],
+[
+"\"¿como",
+13.143
+],
+[
+"te",
+13.433
+],
+[
+"llamas?\",",
+13.523
+]
+],
+"slut": 13.863
+},
+{
+"k": "kiko",
+"t": "siger, \"si, Kiko Harerra\"",
+"ord": [
+[
+"siger,",
+13.883
+],
+[
+"\"si,",
+14.033
+],
+[
+"Kiko",
+14.193
+],
+[
+"Harerra\"",
+14.523
+]
+],
+"slut": 15.443
+},
+{
+"k": "shak",
+"t": "Ai, ai, hun vil være min Shakira",
+"ord": [
+[
+"Ai,",
+15.663
+],
+[
+"ai,",
+16.153
+],
+[
+"hun",
+16.413
+],
+[
+"vil",
+16.593
+],
+[
+"være",
+16.723
+],
+[
+"min",
+16.923
+],
+[
+"Shakira",
+17.043
+]
+],
+"slut": 18.043
+},
+{
+"k": "hadida",
+"t": "Hadida, Gerica?",
+"ord": [
+[
+"Hadida,",
+18.273
+],
+[
+"Gerica?",
+18.783
+]
+],
+"slut": 19.863
+},
+{
+"k": "aah",
+"t": "Åh mami, hvor skal du hen lige nu?",
+"ord": [
+[
+"Åh",
+19.963
+],
+[
+"mami,",
+20.283
+],
+[
+"hvor",
+21.053
+],
+[
+"skal",
+21.193
+],
+[
+"du",
+21.423
+],
+[
+"hen",
+21.593
+],
+[
+"lige",
+21.863
+],
+[
+"nu?",
+22.213
+]
+],
+"slut": 22.473
+},
+{
+"k": "blive",
+"t": "Vi kan bare blive, blive herhjemme lige nu",
+"ord": [
+[
+"Vi",
+22.493
+],
+[
+"kan",
+22.623
+],
+[
+"bare",
+22.803
+],
+[
+"blive,",
+23.143
+],
+[
+"blive",
+23.733
+],
+[
+"herhjemme",
+23.893
+],
+[
+"lige",
+24.403
+],
+[
+"nu",
+24.713
+]
+],
+"slut": 24.863
+},
+{
+"k": "ri1",
+"t": "Mami rica,",
+"ord": [
+[
+"Mami",
+24.893
+],
+[
+"rica,",
+25.293
+]
+],
+"slut": 26.223
+},
+{
+"k": "aj1",
+"t": "aj-ja-ja-ja",
+"ord": [
+[
+"aj-ja-ja-ja",
+26.237
+]
+],
+"slut": 27.443
+},
+{
+"k": "bo",
+"t": "Bo-bonita,",
+"ord": [
+[
+"Bo-bonita,",
+27.493
+]
+],
+"slut": 28.693
+},
+{
+"k": "aj2",
+"t": "aj-ja-ja-ja",
+"ord": [
+[
+"aj-ja-ja-ja",
+28.737
+]
+],
+"slut": 29.863
+},
+{
+"k": "ni",
+"t": "Mami nita,",
+"ord": [
+[
+"Mami",
+29.883
+],
+[
+"nita,",
+30.323
+]
+],
+"slut": 31.193
+},
+{
+"k": "aj3",
+"t": "aj-ja-ja-ja",
+"ord": [
+[
+"aj-ja-ja-ja",
+31.237
+]
+],
+"slut": 32.343
+},
+{
+"k": "ri2",
+"t": "Mami rica",
+"ord": [
+[
+"Mami",
+32.383
+],
+[
+"rica",
+32.803
+]
+],
+"slut": 33.093
+},
+{
+"k": "gus1",
+"t": "(me gusta)",
+"ord": [
+[
+"(me",
+33.113
+],
+[
+"gusta)",
+33.223
+]
+],
+"slut": 34.693
+},
+{
+"k": "varm",
+"t": "Jeg ka' se, hun kigger hen,",
+"ord": [
+[
+"Jeg",
+34.983
+],
+[
+"ka'",
+35.143
+],
+[
+"se,",
+35.283
+],
+[
+"hun",
+35.513
+],
+[
+"kigger",
+35.653
+],
+[
+"hen,",
+35.913
+]
+],
+"slut": 36.103
+},
+{
+"k": "mand",
+"t": "fordi at mand er varm",
+"ord": [
+[
+"fordi",
+36.113
+],
+[
+"at",
+36.453
+],
+[
+"mand",
+36.753
+],
+[
+"er",
+37.043
+],
+[
+"varm",
+37.193
+]
+],
+"slut": 37.383
+},
+{
+"k": "salsa",
+"t": "Mamacita, sig mig, hvor du har din salsa fra",
+"ord": [
+[
+"Mamacita,",
+37.403
+],
+[
+"sig",
+38.103
+],
+[
+"mig,",
+38.283
+],
+[
+"hvor",
+38.443
+],
+[
+"du",
+38.603
+],
+[
+"har",
+38.743
+],
+[
+"din",
+38.943
+],
+[
+"salsa",
+39.243
+],
+[
+"fra",
+39.703
+]
+],
+"slut": 39.963
+},
+{
+"k": "ryk",
+"t": "Rykker tættere,",
+"ord": [
+[
+"Rykker",
+40.013
+],
+[
+"tættere,",
+40.303
+]
+],
+"slut": 40.603
+},
+{
+"k": "dans",
+"t": "bare fordi hun gerne vil danse med mig",
+"ord": [
+[
+"bare",
+40.623
+],
+[
+"fordi",
+40.823
+],
+[
+"hun",
+41.073
+],
+[
+"gerne",
+41.253
+],
+[
+"vil",
+41.453
+],
+[
+"danse",
+41.733
+],
+[
+"med",
+42.033
+],
+[
+"mig",
+42.193
+]
+],
+"slut": 42.423
+},
+{
+"k": "zanz",
+"t": "Så jeg la' hende smage lidt af Zanzibar",
+"ord": [
+[
+"Så",
+42.463
+],
+[
+"jeg",
+42.663
+],
+[
+"la'",
+42.823
+],
+[
+"hende",
+43.113
+],
+[
+"smage",
+43.393
+],
+[
+"lidt",
+43.743
+],
+[
+"af",
+43.933
+],
+[
+"Zanzibar",
+44.103
+]
+],
+"slut": 44.843
+},
+{
+"k": "gus2",
+"t": "(me gusta)",
+"ord": [
+[
+"(me",
+44.863
+],
+[
+"gusta)",
+45.033
+]
+],
+"slut": 45.543
+},
+{
+"k": "lam",
+"t": "Helt lam ind på Balthazar",
+"ord": [
+[
+"Helt",
+45.613
+],
+[
+"lam",
+45.783
+],
+[
+"ind",
+46.233
+],
+[
+"på",
+46.393
+],
+[
+"Balthazar",
+46.583
+]
+],
+"slut": 47.363
+},
+{
+"k": "sans",
+"t": "Hælder ned, til vi ikke flere sanser har",
+"ord": [
+[
+"Hælder",
+47.443
+],
+[
+"ned,",
+47.803
+],
+[
+"til",
+48.083
+],
+[
+"vi",
+48.263
+],
+[
+"ikke",
+48.483
+],
+[
+"flere",
+48.743
+],
+[
+"sanser",
+49.043
+],
+[
+"har",
+49.593
+]
+],
+"slut": 49.943
+},
+{
+"k": "ay",
+"t": "Ay, mig og dig, vi burde tage herfra",
+"ord": [
+[
+"Ay,",
+50.033
+],
+[
+"mig",
+50.623
+],
+[
+"og",
+50.843
+],
+[
+"dig,",
+50.973
+],
+[
+"vi",
+51.273
+],
+[
+"burde",
+51.423
+],
+[
+"tage",
+51.733
+],
+[
+"herfra",
+52.173
+]
+],
+"slut": 52.463
+},
+{
+"k": "haand",
+"t": "Mami, tag min hånd,",
+"ord": [
+[
+"Mami,",
+52.483
+],
+[
+"tag",
+53.003
+],
+[
+"min",
+53.243
+],
+[
+"hånd,",
+53.373
+]
+],
+"slut": 53.603
+},
+{
+"k": "mig",
+"t": "for du burde tage med mig",
+"ord": [
+[
+"for",
+53.613
+],
+[
+"du",
+53.743
+],
+[
+"burde",
+53.913
+],
+[
+"tage",
+54.243
+],
+[
+"med",
+54.403
+],
+[
+"mig",
+54.523
+]
+],
+"slut": 54.983
+}
+]

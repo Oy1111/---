@@ -5,7 +5,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 ## Brugerens ønsker, med dato
 
 - **2026-12-23, kl. 21.32 dansk tid (nyeste, med 16 billeder af ægte ting):** "Gør, så [du] altid bruger rigtige mærker/logoer, Mercedes og alle de der, BMW og alle de andre ting … dansk penge, dansk automat, Danske Bank … rigtige logoer … også Mercedes-logo på bilen. Det skal være branded mærker på alle ting, og find billeder af rapperen, og det må også være 3D og forskellig stil, og hvis han siger Nørrebro, så skal det være sådan."
-  - Derfor er der nu et bibliotek med 229 ægte logoer, som kan laves i alle materialer og drejes i 3D (`maerker.py`, `stile/logo.py`), logoer på selve bilerne, en Danske Bank-automat, butiksskilte med de rigtige logoer, bus 5C og S-togsskilt til Nørrebro, telefonskærme og hævekort.
+  - Derfor er der nu et bibliotek med 237 ægte logoer, som kan laves i alle materialer og drejes i 3D (`maerker.py`, `stile/logo.py`), logoer på selve bilerne, en Danske Bank-automat, butiksskilte med de rigtige logoer, bus 5C og S-togsskilt til Nørrebro, telefonskærme og hævekort.
   - Brugerens billeder er klippet ud og gjort levende: Mercedes, BMW, Rolex med rigtige visere, Nokia 3310 med egen tekst, iPhone, mønter, girokort, maske, sedler. (Erstatter "tegn ikke rigtige logoer" fra de ældre skills.)
   - `stile/rapper.py` finder selv billeder af rapperen. (Erstatter "bed brugeren sende et foto", som nu kun er nødvendigt, når intet passer.)
   - 3D på enkelte ting er i orden i alle stile. Hele videoer i 3D er stadig kun nogle gange.
@@ -38,6 +38,14 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Det virker (genbrug)
 
+- **Find noget, der skal gå i stykker på slaget.** I Piñataen (§AU) hænger alt fra sangen i en snor, og hvert trommeslag rammer det. Man venter på det næste slag, så man bliver hængende. Motoren `template/ting/pinata/` gør enhver tegning, ethvert ord og ethvert logo til en piñata.
+- **Slut filmen dér, hvor den begyndte, ved at køre ind i tingen.** Piñataen begynder indefra, og til sidst kører vi ind i hullet i et hjerte. Loopet er en del af idéen og ikke en teknisk detalje.
+- **Byg stedet som ét panorama, og render det kun én gang.** Gårdspladsen er lavet i Blender i tre slags lys (10-15 minutter pr. styk) og slås op pr. billede på 0,1 sekund. Den fylder 1,4 MB pr. lys i repoet (`rica/gaard/pak.py`). Så får man et rigtigt rum med dag, solnedgang og aften, uden at filmen bliver en 3D-video.
+- **Skift lyset med sangens dele:** dag i vers 1, solnedgang i omkvædet, aften i vers 2. Man mærker, at der sker noget nyt, selv om stedet er det samme.
+- **Er rapperne tre, så giv dem hver sit bogstavspil i omkvædet.** Gilli, Kesi og Sivas kommer som papirklip på hvert sit flag, og titlen bliver slået i stykker ved siden af dem. De bliver aldrig selv ramt.
+- **Se alle ord med Æ, Ø og Å i fuld størrelse før renderen.** Bollen over Å blev skåret af på flagene, og det kunne ikke ses på et lille kontaktark.
+- **Mål, hvor længe hvert ord står frit, med et script** (`rica/kode/ordtjek.py`), og flyt klippet 0,05-0,1 s, hvor det er for kort. Det er hurtigere end at lede med øjnene.
+- **Prøv projektmappen, før den bliver gemt:** byg 8 billeder fra repoets kode, og sammenlign med originalen. Så ved vi, at en anden konto kan bygge videre.
 - **Fotografér tingen én gang i seks lys, så er den 2D bagefter.** Hver ting bliver taget lige oppefra med lys fra oven, fra fire sider og fra himlen. Så kan den ligge hvor som helst på et bord, dreje, svæve og få rigtig glans og skygge fra en lampe, der svinger, for 0,02 sekunder pr. billede (`template/ting/oppefra.py`, 46 ting klar, §AT). Det ligner et foto, og det føles ikke som en 3D-video.
 - **Lad ordene ligge der på forhånd.** I Bordet sejler er teksten skåret i træet, før den bliver sunget, og bliver så fyldt med øl, vin eller sne. Man kan se, at der kommer noget, og det rammer præcist.
 - **Lad farten komme fra det, der sker:** lampen svinger i takt, bordet krænger, og tingene skrider. Så lever billedet hele tiden, også når kameraet er roligt.
@@ -308,6 +316,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Lavede videoer på denne gren
 
+- 2026-12-24: Gilli, Kesi, Sivas - Rica · Piñataen (alt, sangen nævner, er en piñata, der bliver slået i stykker på slaget; ordene er skåret i papirflag hen over en malet gård, rapperne som papirklip fra Deezers pressefotos, 27 scener, 27 overgange, 55,00 s = 22 takter ved 96 BPM, looper: Gillis vers og "Åh mami", omkvædet og Kesis vers; Sivas' eget vers er ikke med). Coveret (strandfoto) er ikke brugt, selv om lodtrækningen sagde "som en ting". Projekt: `rica/`.
 - 2026-12-23: Ukendt Kunstner - Mand over bord · Bordet sejler (et værtshusbord er et skib på havet, set lige oppefra; ægte træ, hav og 46 ting fotograferet i seks lys, ordene skåret i træet og fyldt med øl og vin, rapperen som papirklip, 29 scener, 29 overgange, 56,73 s = 26 takter ved 110 BPM, looper: omkvæd 1 fra "Jeg prøver' stik' i de hoes" til "Ja" + sangen fra 3. omkvæd til "matros"). Projekt: `mand-over-bord/`, opskrift §AT.
 - 2026-12-23: D1ma - Moonlight, coverversionen · Knoglefolket (coverets knoglemand og kæreste i hvid blyant på sort papir, coverets halvmåner er parenteser om ordene, 32 scener, 31 overgange, 54,47 s = 27 takter ved 119 BPM, looper). Samme lyd og ordtider som Karaokemånen. Projekt: `moonlight-cover/`.
 - 2026-12-23: D1ma - Moonlight · Karaokemånen (rigtige farvefilm fra 1937–1961 + NASA's måne som hoppende bold, 35 skud, 34 overgange, 54,47 s = 27 takter ved 119 BPM, looper). Bagefter bad brugeren om, at stilen bygges ud fra coveret, når linket er et cover; det gælder fra og med Jesu Blod. Projekt: `moonlight/`.

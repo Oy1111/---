@@ -18,7 +18,7 @@ Se det hele på ét ark: `eksempel/proeve.jpg` (30 s, to billeder i sekundet). K
 
 | Fil | Hvad | Prøv |
 |---|---|---|
-| `maerker.py` | 229 ægte logoer i mærkets farver eller i alle materialer, drejende i 3D, eller som en væg, der ruller | `logo(c, 'gucci', x, y, b, 'broderi')` · `drej(c, 'bmw', x, y, b, 90 * t, 'krom')` · `vaeg(c, ['prada', 'dior'], t, T=4)` · `ark_over('ark.png')` |
+| `maerker.py` | 237 ægte logoer i mærkets farver eller i alle materialer, drejende i 3D, eller som en væg, der ruller | `logo(c, 'gucci', x, y, b, 'broderi')` · `drej(c, 'bmw', x, y, b, 90 * t, 'krom')` · `vaeg(c, ['prada', 'dior'], t, T=4)` · `ark_over('ark.png')` |
 | `udklip.py` | brugerens egne ting klippet ud: Mercedes, BMW, Rolex med rigtige visere, Nokia 3310 med egen tekst, iPhone, hævekort, mønter, maske, seddelbundt. 12 stile til fotos | `ting(c, 'mercedes', x, y, b, mat='halvtone')` · `ur(c, x, y, b, (23, 45), sek=t)` · `nokia(c, x, y, h, ['HVOR ER DU'])` · `kort(c, x, y, b, grader, 'danske-bank')` · `moentregn(c, t)` |
 | `oppefra.py` | **46 ting fotograferet lige oppefra i seks lys**: Mercedes-nøgle, Tuborg (askebæger, kapsel, tændstikker), Jack Daniel's, Tanqueray, Coca-Cola, Capri-Sun, ølkrus, vinglas i fire vinkler, Nike-sko, myg, snemand, redningskrans, ror, kompas, lommeur, lighter, pilleglas, stetoskop, en hånd der peger … De får rigtig glans og skygge fra den lampe, du giver dem | `tegn(c, 'krus', x, y, b, rot=12, lampe=(700, 600, 900))` · `lager('noegle')` til en numpy-motor · se `oppefra/ark.jpg` |
 | `skaerme.py` | telefonens skærm: låseskærm, sms, opkald, MobilePay, Danske Bank, Instagram, Spotify | `udklip.iphone(c, x, y, h, lambda c, w, h: skaerme.sms(c, w, h, 'Bror', [(0, 'dem', 'hvor er du?'), (.8, 'mig', 'nørrebro')], t))` |
@@ -43,6 +43,7 @@ Se det hele på ét ark: `eksempel/proeve.jpg` (30 s, to billeder i sekundet). K
 | `streg.py` | bogstaver, der skrives i rigtig rækkefølge: finger i dug, kridt, spray, sne |
 | `rude.py` | dugget glas: ord skrevet med en finger, en hånd der tørrer, dryp, vand der stiger, ringe på slaget |
 | `maske.py` | strikmasken, der rulles ned række for række, og en tegnet, anonym figur at lægge den på |
+| `pinata/` | **enhver ting, ethvert logo eller ord som piñata af crepepapir**: hænger i en snor, bliver slået med en pind og springer på slaget, så konfetti, slik med ægte mærker eller danske sedler vælter ud. **Papirflag** med et ord pr. flag, hvor bogstaverne falder ud, når de bliver sunget, eller brænder. Rapperen som papirklip i tre toner. 26 figurer klar (lama, æsel, papegøje, chili, telefon, WhatsApp, kuffert, hus, flaske …). `pinata.haeng(c, pinata.lav_logo('whatsapp'), x, y, t, slag=(1.0,), brud=1.6, slik='penge')` · `pinata.raekke(c, (('Mami', .5), ('rica', 1.0)), 150, t)` · `eksempel/pinata_proeve.py` |
 | `kaede.py` | guldkæden falder om halsen, og et ur, der kan synke i vand |
 | `overgange.py` | 14 overgange, hvor noget fysisk sker: dør, skak, rul, persienne, riv, brænd, splint, dug, vindue, pisk, hul, strik, blade, klap |
 | `billeder/`, `ttf/`, `maerker/foto/` | hånden, natgaden, skrifterne og udklippene. Kilderne står i `assets/KREDITERING.md` |
