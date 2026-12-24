@@ -31,6 +31,13 @@
 - **Lad noget fysisk ske med tingen:** en hånd tørrer duggen af ruden, en maske rulles op række for række, vandet stiger i bagruden, seddeltælleren tæller op, muren bygges.
 - **Skift materiale fra video til video:** papirklip, foto, træ, glas og dug, voks, stof, skærm, tegning. Alt det nye i referencerne står i skillets `references/reference-katalog.md` (sæt R til X), og selve grebene er målt i `references/reference-teknik.md`. Alt det færdige står i `template/ting/README.md`.
 
+## "Som de her videoer" betyder præcis den stil (brugeren 2026-12-24, kl. 23.01, nyeste)
+
+- Brugeren om klippet med nummer 7-12: **"NEJ LAV PRÆCIS SÅEN I DEN STIL SOM VIDEOERNE OGSÅ LAV IGEN"** og **"Gem alt ned"**.
+- **Sender brugeren videoer og siger "lav sådan nogen", så byg udseendet direkte efter en bestemt af dem:** samme slags billede, lys, farver, skrift, placering, tempo og overgange. Læg et prøvebillede ved siden af referencens eget billede, og ret, til de to ligner hinanden. En ny idé "i samme ånd" er ikke nok. Det går forud for "ny stil til hver edit", når brugeren selv peger på videoerne.
+- Sangen, billederne af rapperen og vandmærket er brugerens egne. Navn og logo fra den, der lavede referencen, kommer aldrig med.
+- Gem og push undervejs, ikke først til sidst.
+
 ## Stilen er rigtige billeder og rigtigt lys (brugeren 2026-12-24 kl. 09.48, nyeste, med de samme 16 videoer)
 
 - Brugeren om de 12 flade idéer: **"det er ikke den rigtige stil … det ligner ikke det samme … nogle gange er det lidt 3D-agtigt, og nogle gange er det lidt Blender-ting … men ikke hele videoen, kun én ting på en af videoerne … du kan se fx musikvideoer af rapperen eller billeder af rapperen … lav sådan nogle nye stile for hver ny video og ny idé for hver ny video."**

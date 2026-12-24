@@ -4,7 +4,11 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
-- **2026-12-24, kl. 18.46 dansk tid (nyeste, de samme 16 videoer igen, uden en sang):** "Kan du lave sådan nogen her som alle de her videoer."
+- **2026-12-24, kl. 23.01 dansk tid (nyeste, svar på klippet med nummer 7-12):** "NEJ LAV PRÆCIS SÅEN I DEN STIL SOM VIDEOERNE OGSÅ LAV IGEN", og lige efter: "Gem alt ned".
+  - **Nummer 7-12 ramte ikke.** Brugeren vil have videoer, der ligner de 16 referencer *selv*, og ikke nye idéer "i samme ånd". Når brugeren siger "som de her videoer", så tag udseendet direkte fra en bestemt reference (samme slags billede, lys, farver, skrift, placering, tempo og overgange), og læg de to ved siden af hinanden, før resten bygges.
+  - Sangen, teksten, billederne af rapperen og vandmærket er stadig brugerens egne. Afsenderens navn og logo fra referencen kommer aldrig med.
+  - **Gem alt med det samme**: ønsker, kode, ark og færdige ting bliver skrevet ned og pushet undervejs og ikke først til sidst.
+- **2026-12-24, kl. 18.46 dansk tid (de samme 16 videoer igen, uden en sang):** "Kan du lave sådan nogen her som alle de her videoer."
   - Alle 16 er de samme som sæt X og Y (set igennem igen, 24 billeder pr. video). Brugeren vil altså stadig have flere stile af den slags: rigtige ting, rigtigt lys og én idé fra sangen.
   - **Svaret, sendt samme aften: seks stile mere i ét klip på 36 sekunder**, på seks af brugerens egne sange, der ikke var med sidst: 7 Fotoautomaten (Branco), 8 Overheaden (Gigis), 9 Vaskemærket (Lamin), 10 Forstærkeren (Node), 11 Skrivemaskinen (Will), 12 Dråbebrevet (Zira). Koden er `template/lys/eksempel2/`, arket er `stile/seks-stile-7-12.jpg`, opskriften §AY.
   - **Rene numre fra 1 til 12 er nu de tolv stile.** De 12 idéer hedder "idé 1" til "idé 12", og de flade "flad stil 1" til 8.
