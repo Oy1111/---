@@ -1122,6 +1122,69 @@ Kode: `rica/kode/`, gårdspladsen i `rica/gaard/`. Piñataer, flag og konfetti k
 
 **Regler for stilen:** stærke, klare papirfarver mod en malet gård; dag i vers 1, solnedgang i omkvædet, aften i vers 2. Rapperne er altid papirklip på deres eget flag. De er aldrig selv en piñata, og pinden rammer aldrig portrættet. Alkohol er ikke i samme billede som dem. Skrift: stencil på flagene, tusch på navneskiltene. Coveret (et strandfoto) er ikke brugt.
 
+## AV. Seks nye stile med rigtige billeder og rigtigt lys (seks korte scener på brugerens egne sange, 2026-12-24)
+
+Lavet, fordi brugeren skrev om de flade idéer: "det er ikke den rigtige stil … det ligner ikke det samme" (kl. 09.48). Seks sange, seks steder, seks slags lys, i ét klip på 35,67 s. **Koden, tallene og fælderne står i `template/lys/README.md`.** Billeder: `stile/seks-nye-stile.jpg`. Brugeren kan sige navnet eller nummeret.
+
+**1. Mørkekammeret** (Ukendt Kunstner – Jesu Blod, 12 slag ved 120 BPM). POV: du ser dig selv udefra.
+
+| Tekst | Det ser man |
+|---|---|
+| ÅH GUD, JEG PRØVER AT VENDE MIN SJÆL PÅ | fotoet af de to ligger som negativ i fremkalderen i rødt lys, og væsken bølger på slaget |
+| VRANGEN | negativet bliver vendt og er nu et rigtigt billede. En bølge går ud fra midten |
+| DE SI'R, SCENEN DEN ER DIN | det røde lys dæmpes, og forstørrerens hvide lys rammer de to som et spot på en scene |
+
+**2. Køleskabet** (Benny Jamz – Kold Sport, 12 slag). POV: dit hold er iskoldt.
+
+| Tekst | Det ser man |
+|---|---|
+| OG DET' EN | Samsung-dør med coveret som magnetfoto og en huskeseddel. Den går op, og lyset vælter ud |
+| HOLDSPORT | elleve ægte Faxe Kondi med rygnumre står som et holdfoto med bold |
+| DET' EN KOLD SPORT | rim kravler op ad dåserne på *kold* |
+| JA, VI' I TOPFORM | isen springer, og anføreren hopper frem |
+| OG VI' I VORES EGEN LIGA | kameraet kører ned: på hylden under ligger B-holdet, bulet og tomt |
+| DE KAN IKK' STOP' OS NU | døren vil lukke, men bolden ligger i vejen på *stop'* |
+
+**3. TV-muren** (Sondergaard – Chat Freestyle, 16 slag). POV: hele Danmark ser med.
+
+| Tekst | Det ser man |
+|---|---|
+| DE VIL ALLE VÆRE HER, CHATTEN | syv gamle fjernsyn tænder et ad gangen, og chatten ruller hen over dem |
+| JEG' LIVE PÅ MIT SØNDERTHON | LIVE lyser rødt på tre skærme, og på to af dem løber tallet med seere op |
+| EN VILD KARRIERE | der bliver zappet gennem hans covers og billeder, et klik pr. slag |
+| DET' MIG | de syv skærme bliver til ét ansigt: øjne, smil og hage på hver sin skærm |
+| HELE DANMARK DE SNAKKER OM | et bykort pr. skærm: Esbjerg, Brande, Aalborg, Aarhus, Odense, København |
+
+**4. Vandpytten** (D1ma – Moonlight, 12 slag). POV: du venter på det opkald.
+
+| Tekst | Det ser man |
+|---|---|
+| VI DANSER KUN I MOONLIGHT | husene og månen ses kun som spejling i pytten, og månen danser i takt |
+| BABY, JEG RINGER | telefonen på asfalten ringer og ryster, og der kommer ringe i vandet |
+| FØRST, NÅR DU ER DERHJEMM' | ét vindue i spejlingen tændes varmt på *derhjemm'* |
+
+**5. Sandet** (Gilli, Kesi, Sivas – Rica, 10 slag). POV: chaufføren kører mod lufthavnen.
+
+| Tekst | Det ser man |
+|---|---|
+| SIGER TIL MIG, DER SKAL FART PÅ | polaroids af de tre i sandet under palmeskygger. Et flys skygge suser over på *fart på* |
+| BOGOTÁ, MEXICO, FIJI, PARIKIA | et boardingkort lander for hver by. Avianca og Aeromexico har deres rigtige logo, de to andre er uden mærke |
+| "¿COMO TE LLAMAS?" "SI, KIKO HARERRA" | et navneskilt med "Hola, me llamo" lander og bliver skrevet på med tusch |
+
+**6. Søgelyset** (Ukendt Kunstner – Mand over bord, 8 slag). POV: skibet sejler uden dig.
+
+| Tekst | Det ser man |
+|---|---|
+| JEG PRØVER' DRUKNE MINE SORGER | lyskeglen finder ordet *sorger*, som flyder på vandet, bliver vådt og synker |
+| SÅ DE RÅBER "MAND OVER BORD" | redningskransen flyver ind i en bue og rammer vandet på *bord* |
+| MEN JEG' IKKE EN MATROS | en matroshue lander i lyskeglen |
+
+**Overgange (seks forskellige, hver lavet af scenens eget lys):** lampen slukkes, og køleskabsdøren går op · billedet klapper sammen som et gammelt fjernsyn · sne på skærmen · rap opad fra asfalt til sand · en skygge kører ind over sandet og bliver til havet · søgelyset rammer linsen og bliver til mørkekammerets røde lys (loopet).
+
+**Tal:** hver sang ligger på hele slag af sig selv, så klippene passer med 0,0 ms forskel mellem lyd og billede (målt tre steder i alle seks). Lydene glider over i hinanden på 12 millisekunder præcis på slaget, alle sat til samme styrke (−12,7 LUFS).
+
+**Rettet under kontrollen:** månen smeltede (bølgen i spejlet fra .92 til .62), fjernsynet slukkede for langsomt (.25 → .175 s), kornet var kraftigere end i referencerne (× .68), og en gammel linje stod oven i den nye (den forrige skal være væk 0,1 s før).
+
 ## AM. Træsnit-motor (klar, endnu ikke brugt i en video)
 
 Kode: `template/traesnit/` (`ts.py` = farver, streg og tryk på washi-papir; `fig/` = figurer og tøj fra Blender lavet om til streg). `press()` trykker flade farver (C) og sort stregblok (K) med årer, ujævn farve og forskudte plader. Brug den, når lodtrækningen giver `haandvaerk`, og sangen kan bære et gammelt japansk eller nordisk træsnit.

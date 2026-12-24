@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """STIL-KATALOGET: billeder af alle gemte stile med navn, så brugeren kan pege ("brug Piñataen").
-  python3 stile/katalog.py          skriver stile/3d-stilene.jpg, stile/otte-flade.jpg og stile/Stil-katalog.pdf ud fra kartotek.json, klar.json og previews. Kør den, når en ny stil er gemt.
+  python3 stile/katalog.py          skriver stile/3d-stilene.jpg, stile/otte-flade.jpg og stile/Stil-katalog.pdf ud fra kartotek.json, klar.json og previews (side 1 er stile/seks-nye-stile.jpg). Kør den, når en ny stil er gemt.
 """
 import json,os,skia
 D=os.path.dirname(os.path.realpath(__file__));ROD=os.path.abspath(os.path.join(D,'..','..','..','..'));TT=os.path.join(D,'..','template','ting','ttf')
@@ -35,16 +35,25 @@ def side(c,titel,under,L,w=None):
     return y
 def klar_side():
     """de otte flade stilarter, der ligger klar (klar.json): ét billede til hver, med nummer og navn"""
-    L=json.load(open(D+'/klar.json',encoding='utf-8'));I=skia.Image.open(D+'/preview/otte-flade.jpg');b=(B_-48-3*14)/4;q=b*320/180;h=int(172+2*(q+176));S=skia.Surface(B_,h);c=S.getCanvas()
-    c.clear(0xFF101010);c.drawString('KLAR TIL BRUG',24,92,skia.Font(A,76),skia.Paint(Color=0xFFFFD23F,AntiAlias=True));c.drawString('8 flade stilarter. Sig navnet eller nummeret, fx "brug nummer 3"',24,136,skia.Font(B,27),skia.Paint(Color=0xFFE8E8E8,AntiAlias=True))
+    L=[x for x in json.load(open(D+'/klar.json',encoding='utf-8')) if x['gruppe']=='flad'];I=skia.Image.open(D+'/preview/otte-flade.jpg');b=(B_-48-3*14)/4;q=b*320/180;h=int(172+2*(q+176));S=skia.Surface(B_,h);c=S.getCanvas()
+    c.clear(0xFF101010);c.drawString('OTTE FLADE STILARTER',24,92,skia.Font(A,76),skia.Paint(Color=0xFFFFD23F,AntiAlias=True));c.drawString('Sig navnet, fx "brug Telenovela", eller "flad stil 3"',24,136,skia.Font(B,27),skia.Paint(Color=0xFFE8E8E8,AntiAlias=True))
     for i,x in enumerate(L):
         X,Y=24+i%4*(b+14),172+i//4*(q+176);c.drawImageRect(I,skia.Rect.MakeXYWH(i*180,0,180,320),skia.Rect.MakeXYWH(X,Y,b,q),skia.SamplingOptions(skia.CubicResampler.Mitchell()));f=skia.Font(A,34);c.drawString(f"{x['nr']}. {x['navn']}",X,Y+q+44,f,skia.Paint(Color=0xFFFFFFFF,AntiAlias=True));g=skia.Font(B,18)
+        for j,l in enumerate(linjer(x['kort'],g,b)[:4]): c.drawString(l,X,Y+q+72+j*23,g,skia.Paint(Color=0xFFB9B9B9,AntiAlias=True))
+    return S,h
+def seks_side():
+    """de seks nye stile med rigtige billeder og rigtigt lys: arket seks-nye-stile.jpg (3 x 2) med navn under hver"""
+    L=[x for x in json.load(open(D+'/klar.json',encoding='utf-8')) if x['gruppe']=='lys'];I=skia.Image.open(D+'/seks-nye-stile.jpg');bi,hi=I.width()/3,I.height()/2;b=(B_-48-2*14)/3;q=b*hi/bi;h=int(172+2*(q+176));S=skia.Surface(B_,h);c=S.getCanvas()
+    c.clear(0xFF101010);c.drawString('SEKS NYE STILE',24,92,skia.Font(A,76),skia.Paint(Color=0xFFFFD23F,AntiAlias=True));c.drawString('Rigtige billeder og rigtigt lys. Sig navnet eller nummeret, fx "brug nummer 3"',24,136,skia.Font(B,27),skia.Paint(Color=0xFFE8E8E8,AntiAlias=True))
+    for i,x in enumerate(L):
+        X,Y=24+i%3*(b+14),172+i//3*(q+176);c.drawImageRect(I,skia.Rect.MakeXYWH(i%3*bi,i//3*hi,bi,hi),skia.Rect.MakeXYWH(X,Y,b,q),skia.SamplingOptions(skia.CubicResampler.Mitchell()));c.drawString(f"{x['nr']}. {x['navn']}",X,Y+q+44,skia.Font(A,34),skia.Paint(Color=0xFFFFFFFF,AntiAlias=True));g=skia.Font(B,18)
         for j,l in enumerate(linjer(x['kort'],g,b)[:4]): c.drawString(l,X,Y+q+72+j*23,g,skia.Paint(Color=0xFFB9B9B9,AntiAlias=True))
     return S,h
 def main():
     d3=[x for x in K if x['ud']=='3d'];h=int(172+sum(hoejde(x) for x in d3)+10);S=skia.Surface(B_,h);side(S.getCanvas(),'3D-STILENE',f'{len(d3)} stile. Sig navnet, fx "brug {d3[4]["navn"]}", så bliver den brugt.',d3)
     S.makeImageSnapshot().save(D+'/3d-stilene.jpg',skia.kJPEG,86);n=0
     st=skia.FILEWStream(D+'/Stil-katalog.pdf');doc=skia.PDF.MakeDocument(st);MAX=2300
+    S,h=seks_side();c=doc.beginPage(B_,h);c.drawImage(skia.Image.MakeFromEncoded(S.makeImageSnapshot().encodeToData(skia.kJPEG,88)),0,0);doc.endPage();n+=1
     S,h=klar_side();c=doc.beginPage(B_,h);c.drawImage(skia.Image.MakeFromEncoded(S.makeImageSnapshot().encodeToData(skia.kJPEG,86)),0,0);doc.endPage();n+=1;S.makeImageSnapshot().save(D+'/otte-flade.jpg',skia.kJPEG,88)
     for ud,navn in UD:
         L=sorted([x for x in K if x['ud']==ud],key=lambda x:billede(x) is None);S_=[[]];y=172

@@ -165,6 +165,14 @@ De 12 bedste er tegnet, og brugeren har set dem med nummer (`stile/12-nye-ideer.
 - **Noget alle danskere kender:** Vinted-annoncen, Lidl over for Netto, Mærsk-stjernen, SAS-flyet.
 - **Tolv forskellige farvebunde og fire slags skrift**, men altid én stor titel, som kan læses på et sekund.
 
+## 3c. Prøvet som korte scener (2026-12-24), og to nye
+
+De seks i `template/lys/` er lavet på 5-7 sekunder hver, ikke som hele videoer. Idéerne må gerne bruges til en hel video på en **anden** sang, men så skal der findes en ny grund i teksten:
+Mørkekammeret (*vende sjælen på vrangen* = negativ) · Køleskabet (*holdsport* = dåser som holdfoto) · TV-muren (*hele Danmark snakker*) · Vandpytten (*ringer* = ringe i vandet) · Sandet (*fart på* = flyets skygge) · Søgelyset (*drukne mine sorger* = ordet synker).
+
+- **Hittegods** (rigtige ting i rigtigt lys) · Alt, han har mistet, ligger på en hylde på hittegodskontoret med mærkeseddel på snor: nøgler, ring, venner (fotos), tid (et ur). *En hånd skubber den næste ting frem på hver linje, og lampen over hylden blinker på slaget.* · til sidst er det hans eget foto, der får en mærkeseddel, og hylden er tom igen. Til sange om savn, brud og penge.
+- **Bilvasken** (set gennem forruden) · Alt i linjen dukker op bag skum, børster og vand, og hver børste tørrer det væk til det næste. *Skiltene uden for er de rigtige (Circle K, Q8, OK), og farverne kommer fra lamperne i tunnelen.* · bilen kører ud i lyset og er tilbage i køen. Til sange om at begynde forfra eller at vaske noget af sig.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |
