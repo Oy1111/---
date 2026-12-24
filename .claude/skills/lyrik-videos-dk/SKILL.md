@@ -66,6 +66,8 @@ Reglerne ligger på arbejds-grenene, og en ny session starter ofte fra en gammel
 - to nye idéer i `references/idebank.md`, og streg den brugte;
 - commit og push til arbejds-grenen.
 
+**Kontoens egen kopi** bliver ikke opdateret af et push. Er der kommet meget nyt, så lav en fil med `python3 stile/konto_fil.py mappe` og send den: brugeren trykker selv "Save plugin", én gang på hver konto. Den har skillet, 3D-skillet og de ni stil-skills, der ellers kun ligger i repoet.
+
 ## 1. Arbejdsgang (følg den hver gang)
 
 1. **Sang og tekst.** Tag brugerens lyd og tekst. Find BPM og beat-grid, og lav ordtider.

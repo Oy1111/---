@@ -9,6 +9,7 @@ Alle stile, der er lavet til lyrik-videoerne: 85 i alt. **Brugeren kan sige navn
 | se hele listen, delt op efter udseende | `python3 stile/vaelg_stil.py --liste` |
 | se dem alle med billeder og navn | `Stil-katalog.pdf`, `otte-flade.jpg` og `3d-stilene.jpg` (lav dem om med `python3 stile/katalog.py`, når en stil er kommet til) |
 | tjekke prøvebilleder, før resten bygges | `python3 stile/look_tjek.py a.png b.png c.png` |
+| lave filen, brugeren kan gemme på sin konto ("Save plugin") | `python3 stile/konto_fil.py mappe`, og send `mappe/lyrik-videos-dk.plugin` |
 | gemme en færdig video i historikken | `python3 stile/vaelg_stil.py --gem "Sang" "Stil" medie-id udseende cover-rolle` |
 
 **Hver video får en ny idé OG et nyt udseende** (brugeren 2026-12-19, 12-23 og 12-24). Lodtrækningen går efter, hvordan videoen ser ud, ikke efter teknikken: rapperens fotos, flad grafik, streg, film, tryk og papir, skærm, lys på sort eller ét foto af en ting. Samme udseende kommer aldrig igen i de næste to videoer, en gammel stil kommer igen ca. hver 12. gang, og **3D bliver aldrig trukket**. Det kommer kun, når brugeren siger det.
