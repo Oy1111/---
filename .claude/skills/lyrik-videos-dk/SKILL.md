@@ -28,7 +28,7 @@ Svar altid på dansk, kort og konkret. Alt om videoerne ligger her: regler, huko
 | Grebene i referencerne med tider, tekst, overgange, rapperen, coverets fire roller | `references/reference-teknik.md` |
 | Hvilken referencevideo viser hvad, og tjeklisten for en ny idé | `references/reference-katalog.md` |
 | Idéer til 62 rigtige sange (12 med billede, kode og nummer) | `stile/ideer.json` (`--ideer`), `stile/12-nye-ideer.jpg`, `template/ide/README.md` |
-| Lodtrækning, look-tjek og alle 86 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
+| Lodtrækning, look-tjek og alle 87 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
 | 3D, når brugeren siger det | skillet **3d-lyric-stil** |
 | Koden til stile fra andre grene | `stile/arkiv/<navn>/` (`HERFRA.md` siger, hvor film og sang ligger) |
 | Opskrift på hver stil, scene for scene (§A til §AV) | `references/scene-opskrifter.md` |
@@ -95,7 +95,7 @@ Reglerne ligger på arbejds-grenene, og en ny session starter ofte fra en gammel
 
 ## 2. Stil-kort (hvilket skill til hvad)
 
-Hele listen med 86 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes frem med `--brug "NAVN"`, også på ord som "ler", "ænder" eller "skak". Rækkerne mærket **3D** bruges kun, når brugeren siger det.
+Hele listen med 87 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes frem med `--brug "NAVN"`, også på ord som "ler", "ænder" eller "skak". Rækkerne mærket **3D** bruges kun, når brugeren siger det.
 
 | Stil | Referencer | Skill |
 |---|---|---|
@@ -128,6 +128,7 @@ Hele listen med 86 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes 
 | **Karaokemånen** (gamle farvefilm, månen er den hoppende bold) | – | dette skill: `moonlight/` + opskrift §AR |
 | **Knoglefolket** (hvid blyant på sort papir, halvmåner som parenteser om ordene) | – | dette skill: `moonlight-cover/` + opskrift §AS |
 | **Skyggehånden** (skygger af to hænder på en væg i solen; de rører ved rigtige ting, og overgangene sker i lyset) | – | dette skill: `template/lys/skygge/` + `hajde/` + opskrift §AW |
+| **Opslaget** (et opslag med 17 riv-strimler på en mur om natten; alt sker med papir i ét kamera) | – | dette skill: `template/lys/opslag/` + `abg/` + opskrift §AX |
 | **Bordet sejler** (**3D**, værtshusbord som skib på natligt hav, set lige oppefra; ord skåret i træet og fyldt med øl og vin, skumskrift på vandet) | – | dette skill: `mand-over-bord/` + opskrift §AT |
 | **Piñataen** (**3D**, alt, sangen nævner, hænger i en snor og bliver slået i stykker på slaget; ordene er skåret i papirflag hen over en malet gård, dag til aften; fest, sommer, spansk) | – | dette skill: `rica/` + opskrift §AU |
 | **Mørkekammeret · Køleskabet · TV-muren · Vandpytten · Sandet · Søgelyset** (rigtige billeder og rigtigt lys, numrene 1-6; prøvet som korte scener, klar til hele videoer) | – | dette skill: `template/lys/` + opskrift §AV |

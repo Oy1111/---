@@ -357,8 +357,17 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - Rigtig person + stof-linje ("Kokain … Carties"): vis IKKE kunstneren i den scene – vis genstanden alene (brillerne i et smykkeskrin).
 - Scene i et lille vindue/en ramme = afvist af brugeren. Altid fuldskærm.
 
+## Lært af Opslaget (2026-12-24)
+
+- **Baggrunden skal være mørkere og roligere, end man tror.** Første væg var smuk alene, men tog opmærksomheden fra papiret. Slør farven 50-60 %, svæk fugerne, og kør look-tjek, før alle scener er færdige.
+- **Mål, hvor længe hvert ord står** (`frit()` i `abg/ord.py`). Ved hurtig rap står sidste ord i en linje ofte under 0,2 s. Lad kun sidste række blive stående, til næste linje skal bruge pladsen.
+- **Kør alle billeder gennem mindst én gang i lille størrelse før den endelige render.** En bid faldt på en rod af et negativt tal, som kun ramte fire billeder, og som ingen prøvebilleder havde vist.
+- **Prøv mærkets egen hjemmeside, når Wikimedia er lukket** (Glock virkede; Ray-Ban og New Era gjorde ikke). Kan logoet ikke hentes, så skriv navnet som tekst. Tegn det ikke efter hukommelsen.
+- **Demucs kan være lukket (429 fra Hugging Face).** Spleeter fra GitHub klarer 70 s på 3 s og er god nok til ordtider.
+
 ## Lavede videoer på denne gren
 
+- 2026-12-24: Quando Rondo - ABG · Opslaget (ABG = "anybody can get it" = et opslag med 17 riv-strimler på en mur om natten; alt sker med papir i ét kamera uden klip; 20 linjer, 24 scener, 54,53 s = 20 takter ved 88 BPM, looper: "Ray Bans" til "my clip filled up"). Engelsk: MUSICFRAMES, "POV: anybody can take one", LIKE/FOLLOW/COMMENT. Rapperen er tre rigtige fotos kørt gennem en kopimaskine, med briller og studenterhue tegnet på med tusch. Brugeren har ikke svaret endnu. Projekt: `abg/`, motor: `template/lys/opslag/`.
 - 2026-12-24: Benny Jamz, Gilli, Kesi - Hajde · Skyggehånden (hele filmen er skyggerne af to hænder på en solbeskinnet væg, og de rører ved rigtige ting: iPhone, Rolex, stikkontakt, kalender, ring, plaster; 21 scener, 20 overgange i selve lyset, 54,67 s = 23 takter ved 101 BPM, looper: omkvædet, hele første vers og de tre takter før omkvædet). Tre billeder fra musikvideoen er med som print og lysbilleder, og farven er coverets lyserøde. Kronen er eneste Blender-ting. Brugeren har ikke svaret endnu. Projekt: `hajde/`, motor: `template/lys/skygge/`.
 - 2026-12-24: Prøveklip, 36 sekunder · Seks nye stile med rigtige billeder og rigtigt lys (Mørkekammeret, Køleskabet, TV-muren, Vandpytten, Sandet, Søgelyset) på seks af brugerens sange. Ikke en hel video. Kode: `template/lys/`, opskrift §AV.
 - 2026-12-24: Gilli, Kesi, Sivas - Rica · Piñataen (alt, sangen nævner, er en piñata, der bliver slået i stykker på slaget; ordene er skåret i papirflag hen over en malet gård, rapperne som papirklip fra Deezers pressefotos, 27 scener, 27 overgange, 55,00 s = 22 takter ved 96 BPM, looper: Gillis vers og "Åh mami", omkvædet og Kesis vers; Sivas' eget vers er ikke med). Coveret (strandfoto) er ikke brugt, selv om lodtrækningen sagde "som en ting". Projekt: `rica/`.

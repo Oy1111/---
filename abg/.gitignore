@@ -1,0 +1,11 @@
+# hentes af opsaet.sh eller laves af render.sh. Sangen og billeder af rigtige mennesker ligger ikke i repoet
+udkl/
+hent/
+link/
+rap/
+gem/
+ud/
+st/
+*.mp4
+lyd/*.wav
+lyd/*.mp3

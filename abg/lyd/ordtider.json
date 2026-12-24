@@ -1,0 +1,10 @@
+{
+ "kilde": "CTC paa stemmesporet, sekunder i sangen",
+ "bpm": 88.0,
+ "foerste_etslag": 0.0185,
+ "udsnit": [
+  89.8,
+  144.3455
+ ],
+ "ord": "se kode/ord.py"
+}

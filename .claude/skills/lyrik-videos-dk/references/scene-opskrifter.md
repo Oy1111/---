@@ -1233,6 +1233,48 @@ Kode: `template/lys/skygge/` (motoren, `README.md` og `oversigt.jpg`) og `templa
 
 **Regler for stilen:** kun skygger og rigtige ting, aldrig en tegnet hånd. Højst én ting i farver ad gangen. Rapperne er altid et billede: et print med tape eller et lysbillede i ruden. Ét stillbillede må være fra Blender (her kronen). Skrift: Anton som sort maling, nøgleordet i coverets lyserøde.
 
+## AX. Opslaget: et opslag med 17 strimler på en mur om natten, og alt sker med papir ("Quando Rondo – ABG", ny idé, 2026-12-24)
+
+Kode: `template/lys/opslag/` (motoren `papir.py` og `README.md`) og `template/lys/opslag/abg/` (filmen: `motiv.py`, `ord.py`, `film.py`, `lyd.py`, `opsaet.py`). Lyd, opsætning og render: `abg/` i repoet.
+
+**Idéen i én sætning:** ABG betyder "anybody can get it", så filmen er et opslag på en mur om natten med 17 strimler, som alle kan rive af. De 17 strimler er også "seventeen times", og på "my clip filled up" får opslaget sine 17 strimler igen. Det er første billede, så filmen går i ring.
+
+**Hvorfor den virker:** ét sted, ét kamera og ingen klip. Alligevel er der noget nyt på hver linje, fordi papir kan så meget: det kan smækkes op, vendes, tegnes på, glide, brænde, krølles, synke, få huller, rives af, blæse væk, blegne og blive skrevet på. Rapperen er rigtige fotos kørt gennem en kopimaskine. Kold mur, varm gadelampe og én neongul.
+
+| Linje | Hvad der sker med papiret |
+|---|---|
+| Ray Bans, this shit just don't seem right | solbriller tegnes på fotokopien med tusch; på *right* springer hæfteklammen, og opslaget hænger skævt |
+| All my n***as chase bands | vinden vender arket, og på bagsiden griner han med guldtænderne; danske sedler flyver forbi |
+| at the green light | gadelampen skifter til grøn på *green* |
+| what it be … slide on 'em | et gult spørgsmålstegn; billygter fejer over muren, og arket glider med |
+| Hop out on they street, put that fire | Jumpman hopper; et foto af en gade smækkes op og brænder fra bunden på *fire* |
+| We gon' ride … slide | bilen kører ind på arket med drejende hjul; så skrider hele arket ud |
+| Leeky in the backseat, big four-five | bagruden set bagfra, lyset i kabinen tænder på *backseat*; et 4-tal og et 5-tal smækkes på |
+| Quit all that flexin' … with it | 4 og 5 krølles til kugler og falder; et Rolex, der får stemplet FAKE på *with* |
+| Catch his ass down bad … fitted | uret glider ned ad muren; en New Era-kasket får ét hul på *fitted* |
+| A B G, anybody can get it | tre store ark smækker på bogstaverne; strimlerne bliver revet af. Anden gang bliver hele muren klistret til |
+| Quit all that flexin' … ridin' | et vindstød tager alle 25 ark; hjulene triller fra bilen, og den står på klodser |
+| in the streets … he lyin' | LOST: STREET CRED; næsen vokser ud af arket som en gul strimmel på *lyin'* |
+| Glock 21, seventeen times | 17 huller, ét ad gangen. Anden gang: 17 strimler rives af, mens tallet tæller op til 17 |
+| made it off my block, graduated | kort over Savannah med nål på *block*; årbogsfoto, og studenterhuen tegnes på |
+| pistol for Christmas … decorated | en gave, hvor papiret afslører formen; lyskæden tænder på *Christmas*, og pærerne springer på *decorated* |
+| Never sober, always faded, overrated | man ser dobbelt; en kopi af en kopi af en kopi, der blegner; 1,0 af 5 stjerner |
+| Mama told me … born to be hated | mors håndskrevne seddel, ord for ord, og *hated* bliver streget under |
+| Instagram thuggin' … pull up | et opslag på Instagram med tre strimler: LIKE, FOLLOW, COMMENT; billygter kører op foran |
+| Hollow tips filled to the tip, my clip filled up | hjertet i LIKE fyldes til spidsen; det første opslag kommer på igen, og de 17 strimler sætter sig én for én |
+
+**Overgange:** papir over papir. Samme bevægelse kommer aldrig to gange i træk: vend, smæk, glid, hop, brænd, skrid, krøl, synk, tapetser, blæs, pust til siden, fald.
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Muren tog for meget opmærksomhed** (look-tjek: detaljer 0,149 mod 0,075). 58 % sløring i farven, svagere fuger, mørkere træ og tre rester i stedet for syv gav 0,099 og fik papiret til at lyse.
+- **Ni ord stod under 0,25 s**, fordi næste linje kom oven i. `hold=` i `ord.py` lader sidste række stå, til næste linje skal bruge pladsen. Nu er det korteste ord 0,24 s.
+- **Strimlerne manglede i slutningen**, fordi blafren bruger tid minus hele filmen (så løkken passer), og "hvornår" stadig var sangtid. Bland ikke de to ure.
+- **Frilagte fotos mister håret i en fotokopi.** Brug fotoet med baggrund.
+- **`farve=sort` på et logo med flere lag bliver en klods.** Lav toneren af logoets egne farver (`logo_ton(..., ens=False)`).
+- **Hjul i en kopi skal tegnes med hvide eger**, ellers er de sorte skiver, og man kan ikke se dem dreje.
+
+**Regler for stilen:** aldrig huller, ild eller flænger i rapperens billede. Våben kun som tryk eller gave, aldrig i en hånd. Alt, der tegnes på et foto, er tydeligt tusch.
+
 ## AM. Træsnit-motor (klar, endnu ikke brugt i en video)
 
 Kode: `template/traesnit/` (`ts.py` = farver, streg og tryk på washi-papir; `fig/` = figurer og tøj fra Blender lavet om til streg). `press()` trykker flade farver (C) og sort stregblok (K) med årer, ujævn farve og forskudte plader. Brug den, når lodtrækningen giver `haandvaerk`, og sangen kan bære et gammelt japansk eller nordisk træsnit.

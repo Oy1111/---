@@ -180,6 +180,13 @@ Brugt nu: **kun skygger** (*Tag min hånd* = hænderne er hovedpersonen, Hajde, 
 - **Tørresnoren** (rigtige ting i rigtigt lys) · En tørresnor i solen: trøjer med de ægte mærker, 1000-kr.-sedler hængt til tørre (*hvidvask*), fotos i klemmer. *Vinden vender tøjet på slaget, og på bagsiden står næste ord. En klemme giver slip, når noget går galt.* · en hånd tager det sidste ned, og snoren er tom igen. Til sange om penge, familie og at gøre rent.
 - **Lyskrydset** (rigtigt lys, næsten ingenting) · Alt er kun lyst op af et trafiklys om natten. Rødt, gult og grønt skifter på slagene, og det, der står på vejen, er et nyt for hvert lys. *Den lille grønne mand spiller linjen, og nedtællingen til grønt er nedtællingen til omkvædet.* · grønt lys, bilen kører, og krydset er tomt. Til sange om at vente, stoppe eller køre.
 
+## 3e. Efter Opslaget (2026-12-24)
+
+Brugt nu: **et opslag med riv-strimler på en mur** (*anybody can get it* = alle kan tage en, ABG, §AX). Motoren `template/lys/opslag/` må gerne bruges igen, men ikke muren og strimlerne.
+
+- **Kvitteringen** (rigtigt papir i rigtigt lys, rejse) · Hele sangen er én lang bon, der kører ud af printeren. *Hver linje er en vare med de ægte butikslogoer, og prisen er det, det kostede ham.* · bonen bliver revet af, og printeren begynder forfra. Til sange om penge, fortid og det, man har betalt.
+- **Nummerlappen** (næsten ingenting, tæller) · Et venteværelse om natten: en rød nummermaskine og en skærm, der tæller. *Hvert nummer i teksten er det næste nummer, og alle de andre stole bliver tomme.* · hans nummer kommer op, og lappen er den første igen. Til sange om at vente på sin tur.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |
