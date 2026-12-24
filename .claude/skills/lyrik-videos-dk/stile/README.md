@@ -4,15 +4,18 @@ Alle stile, der er lavet til lyrik-videoerne: 85 i alt. **Brugeren kan sige navn
 
 | Vil du … | så kør (fra repoets rod) |
 |---|---|
-| trække udseendet til en ny video | `python3 stile/vaelg_stil.py` |
+| trække udseende og opbygning til en ny video | `python3 stile/vaelg_stil.py "Kunstner - Titel"` |
+| se idéerne til 62 rigtige sange (12 af dem med billede og nummer) | `python3 stile/vaelg_stil.py --ideer`, `12-nye-ideer.jpg` |
+| bruge en af de 12 ("brug nummer 7", "idé 7") | `python3 stile/vaelg_stil.py --brug "nummer 7"` |
+| se, om en idé ligner noget, vi har lavet | `python3 stile/vaelg_stil.py --ide "tingen stedet grebet"` |
 | hente en gemt stil frem ("brug Piñataen", "den med ænderne", "3D") | `python3 stile/vaelg_stil.py --brug "NAVN"` |
 | se hele listen, delt op efter udseende | `python3 stile/vaelg_stil.py --liste` |
 | se dem alle med billeder og navn | `Stil-katalog.pdf`, `otte-flade.jpg` og `3d-stilene.jpg` (lav dem om med `python3 stile/katalog.py`, når en stil er kommet til) |
 | tjekke prøvebilleder, før resten bygges | `python3 stile/look_tjek.py a.png b.png c.png` |
 | lave filen, brugeren kan gemme på sin konto ("Save plugin") | `python3 stile/konto_fil.py mappe`, og send `mappe/lyrik-videos-dk.plugin` |
-| gemme en færdig video i historikken | `python3 stile/vaelg_stil.py --gem "Sang" "Stil" medie-id udseende cover-rolle` |
+| gemme en færdig video i historikken | `python3 stile/vaelg_stil.py --gem "Sang" "Stil" medie-id udseende cover-rolle form` |
 
-**Hver video får en ny idé OG et nyt udseende** (brugeren 2026-12-19, 12-23 og 12-24). Lodtrækningen går efter, hvordan videoen ser ud, ikke efter teknikken: rapperens fotos, flad grafik, streg, film, tryk og papir, skærm, lys på sort eller ét foto af en ting. Samme udseende kommer aldrig igen i de næste to videoer, en gammel stil kommer igen ca. hver 12. gang, og **3D bliver aldrig trukket**. Det kommer kun, når brugeren siger det.
+**Hver video får en ny idé OG et nyt udseende** (brugeren 2026-12-19, 12-23 og 12-24). Lodtrækningen går efter, hvordan videoen ser ud, ikke efter teknikken: rapperens fotos, flad grafik, streg, film, tryk og papir, skærm, lys på sort eller ét foto af en ting. Samme udseende kommer aldrig igen i de næste to videoer, en gammel stil kommer igen ca. hver 12. gang, og **3D bliver aldrig trukket**. Det kommer kun, når brugeren siger det. Siden 2026-12-24 kl. 09.04 trækkes også **formen**, altså hvordan videoen er bygget (portræt, billedserie, fortælling, tæller, afsløring …), for 9 af 14 videoer var bygget ens.
 
 Sådan genbruges en stil:
 1. Kopiér stilens mappe til en ny mappe (uden mp4-filen). Ligger den i `arkiv/`, så står det i `HERFRA.md`, hvilken gren film og sang ligger på.
@@ -22,7 +25,7 @@ Sådan genbruges en stil:
 
 ## Otte flade stilarter, der ligger klar
 
-Prøvet i et klip på 20 sekunder af Rica, som brugeren fik 2026-12-24, men ikke brugt i en hel video endnu. Brugeren kan sige navnet eller nummeret ("brug nummer 3"), og lodtrækningen kan trække dem. Kode, materiale og fælder: `../template/look/README.md`. Listen er `klar.json`. Er en af dem blevet til en hel video, så får den sin egen række i `kartotek.json` som alle andre stile.
+Prøvet i et klip på 20 sekunder af Rica, som brugeren fik 2026-12-24, men ikke brugt i en hel video endnu. Brugeren kan sige navnet eller nummeret ("brug stil 3"), og lodtrækningen kan trække dem. Et rent nummer ("nummer 3") er de 12 nye idéer, for det ark er nyere. Kode, materiale og fælder: `../template/look/README.md`. Listen er `klar.json`. Er en af dem blevet til en hel video, så får den sin egen række i `kartotek.json` som alle andre stile.
 
 1 Blækfilm · 2 Dørspion · 3 Kæmpeprikker · 4 Én farve · 5 Afgangstavle · 6 Telenovela · 7 Fotokopi · 8 Kontaktark
 

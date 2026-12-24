@@ -11,8 +11,8 @@ Svar altid på dansk, kort og konkret. Alt om videoerne ligger her: regler, huko
 
 1. **Find de nyeste regler** (§0b), og læs toppen af `HUKOMMELSE.md`.
 2. **Kig på linket:** `python3 stile/link.py LINK mappe`.
-3. **Træk udseendet:** `python3 stile/vaelg_stil.py`. Den giver udseende, materiale, farver, kamera, klipperytme, coverets rolle og tre greb. **Har brugeren nævnt en stil** ("brug 3D", "brug Piñataen", "den med tatoveringerne"), så kør `--brug "NAVN"` i stedet. 3D bliver aldrig trukket, kun brugt på ordre (skillet **3d-lyric-stil**).
-4. **Find idéen i sangen** med `references/idebank.md` (§1 opskriften, §2 ord med to betydninger). Tjek den mod `python3 stile/vaelg_stil.py --liste`. Skriv idéen til brugeren i én sætning, og gå i gang.
+3. **Træk udseende og opbygning:** `python3 stile/vaelg_stil.py "Kunstner - Titel"`. Den giver udseende, materiale, farver, **form** (hvordan videoen er bygget), skrift, kamera, klipperytme, coverets rolle og tre greb. Har sangen en færdig idé (`stile/ideer.json`, 62 titler), så kommer den øverst. **Har brugeren nævnt en stil** ("brug 3D", "brug Piñataen", "den med tatoveringerne"), så kør `--brug "NAVN"` i stedet. 3D bliver aldrig trukket, kun brugt på ordre (skillet **3d-lyric-stil**).
+4. **Find idéen i sangen** med `references/idebank.md` (§1 opskriften, §2 ord med to betydninger), og byg den i den form, der er trukket. "Hvert ord bliver til en ting på samme sted" er vores vane og ikke en idé (9 af 14 videoer var bygget sådan, 2026-12-24). Tjek den: `python3 stile/vaelg_stil.py --ide "tingen stedet grebet"`. Skriv idéen til brugeren i én sætning, og gå i gang.
 5. **Lyd og ordtider** (§1.1), udsnit på et helt antal slag, og loop-lyd.
 6. **Scene-plan:** én bogstavelig hændelse pr. linje, præcis på ordet (§3). Brug 4-6 greb fra `references/reference-teknik.md`.
 7. **Byg.** Er udseendet et af de otte flade (Blækfilm, Dørspion, Kæmpeprikker, Én farve, Afgangstavle, Telenovela, Fotokopi, Kontaktark), så ligger motoren klar i `template/look/README.md`. Se ellers først i `template/ting/README.md`: ægte logoer, biler, penge, automat, telefoner, ur, skilte, papirer og overgange ligger færdige. **Alle mærker i videoen er de rigtige** (brugeren 2026-12-23 kl. 21.32). Find rapperen med `python3 stile/rapper.py "Navn" mappe --link LINK`, og find manglende logoer med `python3 stile/logo.py find "navn"`.
@@ -27,6 +27,7 @@ Svar altid på dansk, kort og konkret. Alt om videoerne ligger her: regler, huko
 | Nye idéer, ord med to betydninger, "når sangen siger …" | `references/idebank.md` |
 | Grebene i referencerne med tider, tekst, overgange, rapperen, coverets fire roller | `references/reference-teknik.md` |
 | Hvilken referencevideo viser hvad, og tjeklisten for en ny idé | `references/reference-katalog.md` |
+| Idéer til 62 rigtige sange (12 med billede, kode og nummer) | `stile/ideer.json` (`--ideer`), `stile/12-nye-ideer.jpg`, `template/ide/README.md` |
 | Lodtrækning, look-tjek og alle 85 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
 | 3D, når brugeren siger det | skillet **3d-lyric-stil** |
 | Koden til stile fra andre grene | `stile/arkiv/<navn>/` (`HERFRA.md` siger, hvor film og sang ligger) |
@@ -56,14 +57,14 @@ Reglerne ligger på arbejds-grenene, og en ny session starter ofte fra en gammel
 - nye referencer i `references/reference-katalog.md` (idéen i én sætning, materialet, vittighederne) og nye greb med tider i `references/reference-teknik.md`.
 
 **Efter hver video:**
-- `python3 stile/vaelg_stil.py --gem "Sang" "Stilnavn" medie-id udseende cover-rolle`. Udseendet er det, en fremmed ville sige, at videoen ligner;
+- `python3 stile/vaelg_stil.py --gem "Sang" "Stilnavn" medie-id udseende cover-rolle form`. Udseendet er det, en fremmed ville sige, at videoen ligner, og formen er, hvordan den er bygget;
 - stilen i `stile/kartotek.json` (navn, ud, kort, sang, mappe, opskrift, preview, og i `ogsaa` de ord, brugeren kunne finde på at kalde den), så den kan kaldes frem;
 - `python3 stile/katalog.py`, så billedkataloget over alle stile passer;
 - en række i `stile/README.md` og et preview (`stile/preview/<navn>.jpg`, 8 billeder side om side);
 - en opskrift i `references/scene-opskrifter.md` (idéen, linje → scene, motoren, hvad der blev rettet);
 - det, der virkede, og fælderne, i `HUKOMMELSE.md`, og videoen på listen nederst;
 - ting, der kan bruges igen (et skilt, en bil, en overgang), som et modul i `template/ting/`;
-- to nye idéer i `references/idebank.md`, og streg den brugte;
+- to nye idéer i `references/idebank.md` eller `stile/ideer.json` (idéer til rigtige titler), og streg den brugte;
 - commit og push til arbejds-grenen.
 
 **Kontoens egen kopi** bliver ikke opdateret af et push. Er der kommet meget nyt, så lav en fil med `python3 stile/konto_fil.py mappe` og send den: brugeren trykker selv "Save plugin", én gang på hver konto. Den har skillet, 3D-skillet og de ni stil-skills, der ellers kun ligger i repoet.
@@ -145,7 +146,7 @@ Hele listen med 85 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes 
 
 ## 3. Ord → objekt (bogstaveligt, med de ægte ting)
 
-- **Se først i `template/ting/README.md`** (færdig kode i skia, kan farves og lægges ind i alle stile): 238 ægte logoer i alle materialer og i 3D, biler med logoet på, bus 5C, butiksskilte med de rigtige logoer, danske sedler og mønter, Danske Bank-automat, hævekort, Rolex, Nokia, iPhone med sms, MobilePay og Instagram, seddeltæller, kæde, strikket maske der rulles ned, dugget rude med finger og hånd, bon, girokort, rykker, papir der rives eller brænder. **Skiltet, bilen eller sedlen er helt fremme i samme billede, som ordet er sunget** (0,1-0,2 s), og det, der er landet, bliver liggende.
+- **Se først i `template/ting/README.md`** (færdig kode i skia, kan farves og lægges ind i alle stile): 240 ægte logoer i alle materialer og i 3D, biler med logoet på, bus 5C, butiksskilte med de rigtige logoer, danske sedler og mønter, Danske Bank-automat, hævekort, Rolex, Nokia, iPhone med sms, MobilePay og Instagram, seddeltæller, kæde, strikket maske der rulles ned, dugget rude med finger og hånd, bon, girokort, rykker, papir der rives eller brænder. **Skiltet, bilen eller sedlen er helt fremme i samme billede, som ordet er sunget** (0,1-0,2 s), og det, der er landet, bliver liggende.
 - **Brand nævnt i teksten** (Capri-Sun, Cocio, Faxe Kondi, Haribo, Nike, Louis Vuitton …): vis det ÆGTE mærke med det rigtige logo, i videoens materiale (brugeren 2026-12-23 kl. 21.32: "altid rigtige mærker/logoer … på alle ting").
   - Logoet: `maerker.logo(c, 'nike', x, y, b, 'strik')`, drejende i 3D: `maerker.drej(...)`, en hel væg: `maerker.vaeg(...)`. Mangler det: `python3 stile/logo.py find "navn"`.
   - Bilen har logoet på gitter, hjelm og hjul (`bil.tegn(..., maerke='bmw')`), eller er brugerens foto (`udklip.ting(c, 'mercedes', …)`).

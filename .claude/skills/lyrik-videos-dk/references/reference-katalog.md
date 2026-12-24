@@ -152,6 +152,26 @@ Brugerens ord: "Du skal huske altid at lave en ny stil og ny idé for hver edit.
 4. **Teksten er stor og alene** i øverste tredjedel. Der ligger ikke ting bag den.
 5. **Fladt eller fotografisk.** Dybden kommer af lag, skygger og bevægelse, ikke af blanke, runde ting i et rum.
 
+## Sæt X: 16 referencer (sendt 2026-12-24 kl. 09:04 dansk tid)
+
+Brugerens ord: "Så for hver ny edit, så laver du en ny stil og ny idé ligesom de her videoer i går, sådan nogle her: helt nye idéer og ny stil." Alle 16 er gengangere. Denne gang blev de lagt op efter, **hvordan de er bygget**, ved siden af vores egne 14 seneste.
+
+| Form | Referencerne (16) | Vores 14 seneste |
+|---|---|---|
+| portræt: én person fylder billedet hele vejen | U1 Carmon 47, R10 Muren, S6 Never Sober | 0 |
+| billedserie: et nyt stort billede pr. linje, intet fast sted | R2 Gadepenge, R6 2 Steppers, R7 Top Boy | 1 |
+| fortælling: scener med begyndelse og slutning | R1 For Livet, T1/R4 Branco Cypher, S4 Højhuset | 4 |
+| skærm i brug | R5 Ukronede Konger | 0 |
+| næsten ingenting: tom flade, lys og tekst | R13 Jalousi | 0 |
+| forvandling: én form bliver til den næste | R3 Frk. Escobar | 0 |
+| afsløring: billedet er dækket og kommer frem | R9 Knokler hårdt | 0 |
+| søgning: noget bliver ledt efter | R11 Holy Moly | 0 |
+| tæller: et tal eller en mængde vokser | R12 Blændet af Penge | 0 |
+| tæt på tingen: én ting, som man bruger | R8 To telefoner | 0 |
+| **ét sted, hvor hvert ord bliver til en ting** | **0** | **9** |
+
+Skriften er ren og stor i 13 af de 16 (hos os ca. 6 af 14): materialet ligger i billedet, ikke i bogstaverne.
+
 ## Det, referencerne har til fælles (brug det som tjekliste for hver ny idé)
 
 1. **Kun ganske få ligner 3D** (3 af 15 i sæt W), og vi laver det kun, når brugeren siger det. Resten er foto-udklip, tryk, streg, papir, blæk, spray, skærme eller ægte ting fotograferet oppefra.

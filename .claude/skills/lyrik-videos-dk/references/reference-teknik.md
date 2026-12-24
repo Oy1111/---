@@ -58,6 +58,10 @@ Skrevet 2026-12-23, efter at alle 16 videoer blev set igennem i tætte ark (og 2
 - **Sådan kommer roen:** vælg én bund (papir, væg, sort, foto) og lad den fylde mindst halvdelen. Lad tingen komme ind, gøre sit og gå ud igen, i stedet for at stable ti ting. Sluk for alt bag teksten.
 - **Sådan bliver farven rigtig:** læg hele billedet i én tone, og giv kun ét ord eller én ting accentfarven.
 
+## 2c. Hvordan de er bygget (talt op 2026-12-24)
+
+Tabellen står i `reference-katalog.md`, sæt X. Kort sagt: 16 referencer bruger ti forskellige former, og ingen af dem er "ét sted, hvor hvert ord bliver til en ting", som 9 af vores 14 seneste var. Lodtrækningen trækker derfor en form, og formen bliver bestemt **før** materialet: en tæller, en søgning og et portræt bliver tre forskellige videoer, også hvis alle tre er papirklip.
+
 ## 3. Teksten (ens i næsten alle)
 
 - **Plads:** ordene i y = 13-35 % af højden. Noten (sort label) i y = 64-71 % i de første 2-4 sekunder. Nogle har noten i 15-26 %, når motivet er i bunden.

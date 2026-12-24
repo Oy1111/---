@@ -7,13 +7,15 @@ Skrevet 2026-12-23 ud fra de 59 referencevideoer og alt det, der allerede er lav
 1. **Find sangens ene ord.** Titlen, ordet i omkvædet, eller det ord, der kommer flest gange.
 2. **Se det i §2.** Betyder det to ting? Så er idéen der næsten altid. (*Blæst* = berømt og vind. *Stream* = strøm. *Kort* = tyve slags kort. *Jalousi* = følelse og persienne.)
 3. **Skriv fem forslag:** en ting, et sted, en dobbeltbetydning, en situation alle danskere kender, og rapperen selv.
-4. **Prøv dem mod fire spørgsmål:**
+4. **Byg den i den form, lodtrækningen gav** (portræt, billedserie, fortælling, skærm i brug, næsten ingenting, forvandling, afsløring, søgning, tæller, tæt på tingen, rejse). "Hvert ord bliver til en ting på samme sted" er vores dårlige vane (9 af 14 videoer): brug den kun, når den er trukket.
+5. **Prøv idéen mod fem spørgsmål:**
    - Forstår man den på ét sekund uden lyd?
+   - Er det titlen, der er sjov, eller er det bare en pæn baggrund? (Slips = slange, node = fugl, containere = bogstaver: to ting, der ligner hinanden.)
    - Kan den vise mindst 15 af linjerne uden at blive forladt?
    - Er der noget, der *sker* med tingen (fyldes, tømmes, brænder, tælles, rulles, vaskes)?
    - Ender den, hvor den begyndte?
-5. **Læg tre greb ind** fra `reference-teknik.md` (lodtrækningen foreslår dem).
-6. Skriv idéen i én sætning: *"Hele videoen er …, og hver gang …, så …"*
+6. **Læg tre greb ind** fra `reference-teknik.md` (lodtrækningen foreslår dem).
+7. Skriv idéen i én sætning: *"Hele videoen er …, og hver gang …, så …"*, og tjek den: `python3 stile/vaelg_stil.py --ide "tingen stedet grebet"`.
 
 ## 2. Ord med to betydninger
 
@@ -151,6 +153,16 @@ Formen er: **navn** (af hvad) · idéen · *det der sker* · *slutning og loop*.
 52. **Spejlene** · Alt ses kun i spejle: sidespejl, barberspejl, vandpyt, en skefuld. · det sidste spejl er kameraet.
 55. **Tivoliboden** (ting) · Skydeteltet: alt i sangen er præmier og dåser på hylder. *Én ting vælter pr. slag, og bagvæggen bliver synlig.* · ejeren stiller det hele op igen.
 56. **Julekalenderen** (papir) · En låge pr. linje, og den skal rives op med en finger. *Tallet på lågen er tallet i teksten.* · låge 24 er forsiden af kalenderen.
+
+## 3b. Idéer til rigtige titler (2026-12-24)
+
+62 sange af de rappere, brugeren bruger mest, har en idé liggende i `stile/ideer.json`: titel, kunstner, form, udseende og idéen i én sætning. `python3 stile/vaelg_stil.py --ideer` viser dem alle, og `python3 stile/vaelg_stil.py "Kunstner - Titel"` finder den selv. Idéerne er lavet ud fra **titlen alene**. Læs derfor sangteksten først, og ret idéen til. Er idéen brugt, så skriv `"brugt": "mappen"` på linjen.
+
+De 12 bedste er tegnet, og brugeren har set dem med nummer (`stile/12-nye-ideer.jpg`, kode i `template/ide/ideer.py`). Det, der gjorde dem bedre end vores gamle:
+- **To ting, der har samme form:** nodelinjer og ledninger, slips og slange, stikkontakt og ansigt, containere og pixels, håndtryk og vinger. Tegn den ene, så man ser den anden.
+- **En opgave til seeren:** "Find 5 fejl" får folk til at se videoen igen og skrive i kommentarerne.
+- **Noget alle danskere kender:** Vinted-annoncen, Lidl over for Netto, Mærsk-stjernen, SAS-flyet.
+- **Tolv forskellige farvebunde og fire slags skrift**, men altid én stor titel, som kan læses på et sekund.
 
 ## 4. Når sangen siger …
 

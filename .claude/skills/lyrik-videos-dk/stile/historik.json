@@ -7,7 +7,8 @@
   "familie": "foto",
   "kilde": "rapper",
   "cover": "slet ikke",
-  "ud": "foto-ting"
+  "ud": "foto-ting",
+  "form": "sted-med-ting"
  },
  {
   "dato": "2026-12-21",
@@ -17,7 +18,8 @@
   "familie": "tegnet",
   "kilde": "haandvaerk",
   "cover": "slet ikke",
-  "ud": "foto-ting"
+  "ud": "foto-ting",
+  "form": "sted-med-ting"
  },
  {
   "dato": "2026-12-21",
@@ -27,7 +29,8 @@
   "familie": "materiale",
   "kilde": "haandvaerk",
   "cover": "slet ikke",
-  "ud": "3d"
+  "ud": "3d",
+  "form": "sted-med-ting"
  },
  {
   "dato": "2026-12-22",
@@ -37,7 +40,8 @@
   "familie": "3d",
   "kilde": "3d",
   "cover": "slet ikke",
-  "ud": "3d"
+  "ud": "3d",
+  "form": "fortaelling"
  },
  {
   "dato": "2026-12-23",
@@ -47,7 +51,8 @@
   "familie": "3d",
   "kilde": "3d",
   "cover": "slet ikke",
-  "ud": "3d"
+  "ud": "3d",
+  "form": "fortaelling"
  },
  {
   "dato": "2026-12-23",
@@ -57,7 +62,8 @@
   "familie": "vaskekaelder",
   "kilde": "ting",
   "cover": "slet ikke",
-  "ud": "3d"
+  "ud": "3d",
+  "form": "sted-med-ting"
  },
  {
   "dato": "2026-12-23",
@@ -67,7 +73,8 @@
   "familie": "rapper",
   "kilde": "rapper",
   "cover": "slet ikke",
-  "ud": "rapper-foto"
+  "ud": "rapper-foto",
+  "form": "sted-med-ting"
  },
  {
   "dato": "2026-12-23",
@@ -77,7 +84,8 @@
   "familie": "lys",
   "kilde": "haandvaerk",
   "cover": "slet ikke",
-  "ud": "3d"
+  "ud": "3d",
+  "form": "sted-med-ting"
  },
  {
   "dato": "2026-12-23",
@@ -87,7 +95,8 @@
   "familie": "ting",
   "kilde": "ting",
   "cover": "slet ikke",
-  "ud": "foto-ting"
+  "ud": "foto-ting",
+  "form": "sted-med-ting"
  },
  {
   "dato": "2026-12-23",
@@ -97,7 +106,8 @@
   "familie": "skaerm",
   "kilde": "skaerm",
   "cover": "slet ikke",
-  "ud": "film"
+  "ud": "film",
+  "form": "billedserie"
  },
  {
   "dato": "2026-12-23",
@@ -107,7 +117,8 @@
   "familie": "tryk",
   "kilde": "haandvaerk",
   "cover": "hele stilen",
-  "ud": "streg"
+  "ud": "streg",
+  "form": "fortaelling"
  },
  {
   "dato": "2026-12-23",
@@ -117,7 +128,8 @@
   "familie": "tegnet",
   "kilde": "haandvaerk",
   "cover": "hele stilen",
-  "ud": "streg"
+  "ud": "streg",
+  "form": "fortaelling"
  },
  {
   "dato": "2026-12-23",
@@ -127,7 +139,8 @@
   "familie": "ting",
   "kilde": "ting",
   "cover": "som en ting",
-  "ud": "3d"
+  "ud": "3d",
+  "form": "sted-med-ting"
  },
  {
   "dato": "2026-12-24",
@@ -137,6 +150,7 @@
   "familie": "papir",
   "kilde": "rapper",
   "cover": "slet ikke",
-  "ud": "3d"
+  "ud": "3d",
+  "form": "sted-med-ting"
  }
 ]

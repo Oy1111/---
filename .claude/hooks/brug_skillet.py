@@ -9,7 +9,7 @@ TEGN = (r'\.(mp3|m4a|wav|aac|flac|ogg|opus|mp4|mov|webm)\b', r'youtu\.?be|soundc
 TEKST = '''Beskeden ligner en opgave til skillet `lyrik-videos-dk` (brugeren skal aldrig skrive en kommando). Brug det uden at spoerge:
 1. Laes `.claude/skills/lyrik-videos-dk/SKILL.md` (repoets udgave, plugin-udgaven kan vaere aeldre) og toppen af `HUKOMMELSE.md`. Er de allerede laest i denne samtale, saa gaa videre.
 2. Find foerst de nyeste regler paa claude/*-grenene (SKILL.md afsnit 0b).
-3. Er det en sang: link.py, vaelg_stil.py, ny ide OG nyt udseende fra sangen selv, look_tjek.py paa tre proevebilleder, og koer hele vejen til den faerdige video.
+3. Er det en sang: link.py, vaelg_stil.py "Kunstner - Titel" (kender 62 sange med en faerdig ide), ny ide, nyt udseende OG ny opbygning, look_tjek.py paa tre proevebilleder, og koer hele vejen til den faerdige video.
 4. Videoen maa ikke ligne 3D, medmindre brugeren selv siger 3D eller navnet paa en 3D-stil.
 5. Er det et oenske eller referencer: gem det i skillet samme dag (afsnit 0c).
 6. Gem alt nyt i skillet bagefter, commit og push til arbejds-grenen.'''
@@ -28,8 +28,9 @@ def stilnavn(p):
     except Exception: return None
     kort = '\n'.join(l for l in p.splitlines() if re.search(r'\b(brug|bruge|bruger|stil|stilen|style|skill|skillet|lav den i|ligesom)\b', l, re.I))
     fund = [q['navn'] for q in K if len(q['navn']) > 4 and re.search(r'(?<!\w)' + re.escape(q['navn']) + r'(?!\w)', kort, re.I)]
-    t = re.search(r'\b(?:nr\.?|nummer)\s*([1-8])\b', kort, re.I)                    # 'brug nummer 3' = de otte flade stilarter
-    return max(fund, key=len) if fund else 'nr %s' % t.group(1) if t else None
+    t = re.search(r'\b(nr\.?|nummer|id[eé]|stil)\s*(\d{1,2})\b', kort, re.I)           # 'brug nummer 7' = de 12 nye ideer (nyeste ark), 'stil 3' = de otte flade stilarter
+    t = t and 0 < int(t.group(2)) < 13 and '%s %s' % ('ide' if t.group(1)[:2].lower() == 'id' else 'stil' if t.group(1).lower() == 'stil' else 'nr', t.group(2))
+    return max(fund, key=len) if fund else t or None
 if __name__ == '__main__':
     p = str(json.load(sys.stdin).get('prompt') or ''); ud = []
     d3 = re.search(r'\b3\s?-?d\b', p, re.I); s = stilnavn(p)
