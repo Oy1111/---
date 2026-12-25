@@ -1575,3 +1575,44 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - **Rens baggrunden bag en person på lys himmel:** håret får en grå kant. Kanten gøres mørk (`e` i `s_hold`).
 
 **Regler for stilen:** ét nyt klip pr. linje, hårdt klip på slaget. Alt i navy og creme, og kun gult og rødt får lov at blive. Afspilleren må højst sige én ting ad gangen, og den skal *udføre* linjen. Logoet ligger over filmen og under teksten.
+
+## §BF Pilotbriller (Benny Jamz – Pilot, 2026-12-25)
+
+**Idéen i én sætning:** *Pilot* = pilotbriller. Alt er sløret af røg, og kun gennem brillen er verden skarp. Ordene er uskarpe, til de bliver sunget. Hver linje er et *par*, ét motiv til hvert glas.
+
+**Rammen:** 55,2 s = 92 slag = 23 takter ved 100 BPM, 1656 billeder. Udsnit fra 0:24,6: omkvædet fra anden linje, hele vers 1. Omkvædets første linje og vers 2 er ikke med. RAPFRADK, note "POV: du låner Benny Jamz' pilotbriller", LIKE / FØLG / SKRIV som gavemærkater under juletræet.
+**Bygget som:** tæt på tingen. Én brille hele vejen på ét kameraspor (`SPOR`), og verden bagved skifter. Udseende: rapperens fotos og rigtige klip. Kode: `template/lys/briller/`.
+
+| Tid | Tekst | Det, man ser gennem glassene |
+|---|---|---|
+| 0,0 | Følelsen er der næsten, kald det en letning | landingsbanen om natten, flyet letter |
+| 4,2 | man er pilot, ska' nok sørge for besætning | rapperen fra musikvideoen, cockpittet, og på *besætning* gruppebilledet fra coveret til *B.O. Bop*, ét ansigt i hvert glas |
+| 7,4 | vi' højt op' | linkets cover: springet over skyerne, og brillen flyver væk på *op'* |
+| 8,9 | ka' ikk' engang åbn' min øjn' op', så meget røg herinde | flyvinduer, og glassene dugger til |
+| 12,2 | hun begynder at hive sin trøje op, sit tøj af | sikkerhedskontrollens bakker: sovemaske, lommeur, trøje, sko og en BMW-nøgle lander på ordene. Ingen person |
+| 14,8 | "f*ck det, lad os bare gøre det herinde" | flyets toiletlås glider til OPTAGET |
+| 16,5 | alting, kun ros | coveret til *1010* med 10/10 og fem stjerner |
+| 17,6 | altid ur på, kald det en hypnose, psykose | Rolex, der bliver til en spiral |
+| 21,2 | chocolate mushrooms, lastbil, futtog | chokolade i det ene glas og svampe i det andet, så lastbil og tog |
+| 23,7 | alting spind' nu, tyfon, gatling, glycon | jetmotoren, en hvirvel i hvert glas, seks løb der drejer, og slangen (Glycon er en slangegud) |
+| 26,6 | rapting, gyros, matching sutsko | *gyros* = flyets to kunstige horisonter, der vipper, og så et par sutsko |
+| 29,6 | fat det nu, bro, vi stable kun flous | en bro i solnedgang, og bundter med danske 1000-kr.-sedler, et på hvert slag |
+| 31,9 | skys, bruge nogle flytilstand | himmel med et fly og sedler, der blæser, og så knappen til flytilstand på en iPhone |
+| 34,4 | de ka' ikk' ringe til min dryp, dryp, splash, vandpyt, gummistøvle | "Ukendt nummer ringer op … Opkaldet mislykkedes", ringe i en vandpyt, dråber på glassene, og et par grønne støvler lander, én i hvert glas (eneste Blender-ting) |
+| 37,8 | de ska' ikk' tale til mig | to papegøjer |
+| 40,3 | hun vil dans' med mig, jeg forsvandt | dansende ben, og så discokuglen, hvor selve brillen forsvinder i røg |
+| 42,7 | bash på de cali-packs, øjn' rosenrøde | coveret til *Gelato*, der selv er en pose, og så bliver glassene røde foran våde roser |
+| 45,0 | du ved, jamz, maler byen rød | coveret til *Koldt Herinde*, gruppebilledet fra *B.O. Bop*, og Nyhavn, der bliver malet rød |
+| 47,5 | trykker sedel som et tastatur, har computer med | tasterne A og S bliver trykket ned, og en seddel flyver ud foran brillen for hvert tryk. MacBook |
+| 49,8 | suser stadig, nye fælge, nye hjul på slæden | to fælge ruller ind i hvert sit glas og videre på en Mercedes |
+| 52,3 | hundred packs, flere pakker end under juletræet | juletræet, og LIKE / FØLG / SKRIV på mærkaterne |
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Genskin i glasset skal være tynde, skrå striber.** Lyskassen fra HDRI'en gav en hvid klat lige over rapperens øje.
+- **Lyse himle æder den lyse tekst.** `scene()` måler den øverste tredjedel og dæmper den selv.
+- **Gamle ord skal væk på 0,08 s, når næste linje kommer inden for et halvt sekund**, ellers ligger to nøgleord oven i hinanden (RINGE og DRYP).
+- **`foer` må ikke være længere end 17 % af scenen.** Ellers ser man aldrig den korte scene skarp.
+- **Zoom ind på covers, før de bruges.** Et af dem havde et lille våben trykt nederst, og det blev dækket.
+- **Korn .026** gav ro nok i look-tjekket.
+
+**Regler for stilen:** brillen er den eneste faste ting, og den bliver aldrig sat på rapperens ansigt. Baggrunden er altid samme verden som i glasset, bare sløret. Ét motiv pr. glas.

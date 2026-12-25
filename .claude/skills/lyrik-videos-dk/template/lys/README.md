@@ -39,6 +39,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Tolvte sted, hele videoen:** `dvd/` er rigtige filmklip, der skifter for hver linje, og en DVD-afspiller ovenpå: fælles farve fra navy til creme, ord bagved personen i levende film, menuer, lydstyrke, zoom, spolestriber, ridset skive og DVD-logoet, der hopper (Pauseskærmen, Undervuderet, §BE). Den viser også, hvor man henter klip med fri licens. Se `dvd/README.md`.
 
+**Trettende sted, hele videoen:** `briller/` er en verden, der kun er skarp gennem to brilleglas: guldbrille med rigtigt genskin, glas med forstørrelse, farvekant og dug, ægte skiveformet uskarphed, røg fra rigtige klip og et kameraspor, der følger brillen (Pilotbriller, Pilot, §BF). Samme trick kan bruges med lup, kikkert, kamera eller nøglehul. Se `briller/README.md`.
+
 ## I gang
 
 ```bash

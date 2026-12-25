@@ -227,6 +227,13 @@ Brugt nu: **en film på en DVD, hvor afspilleren udfører linjen, og logoet hopp
 - **Lufthavnsfilmen** (rigtige klip, billedserie) · Alt er set gennem det lille runde vindue i et fly, og sikkerhedsvideoen siger linjen. *Hver linje er et trin i instruksen: spænd selen, tag masken på, find din udgang.* · flyet lander, hvor det lettede. Til *væk*, *flyver*, *langt fra*, *tryghed*.
 - **Overvågningen** (rigtige klip, søgning) · Vagtens mur af skærme om natten, og kun én kamera ad gangen er skarp. *Personen i sangen går fra kamera til kamera, og tiden i hjørnet passer med linjen.* · på det sidste billede er stolen tom. Til *ser dig*, *holder øje*, *alene*, *hvor er du*.
 
+## 3k. Efter Pilotbriller (2026-12-25)
+
+Brugt nu: **en pilotbrille, hvor verden kun er skarp gennem glassene, og hver linje er et par** (*pilot*, Benny Jamz, §BF). Motoren `template/lys/briller/` må gerne bruges igen til andre ting, man kigger igennem (lup, nøglehul, kikkert, kameraets søger), men ikke med briller.
+
+- **Synsprøven** (rigtig ting, søgning) · Optikerens tavle i et mørkt rum, hvor bogstaverne bliver mindre for hver linje. *Et tungt metalapparat klikker en ny linse ned på hvert slag, og ordet springer fra sløret til skarpt.* · nederste række er titlen, og så begynder den forfra. Til *kan du se*, *tydeligt*, *blind*, *fokus*. Gør noget andet ved ordene end i Pilotbriller.
+- **Lommelygten i lageret** (rigtige ting, afsløring) · Et helt mørkt lagerrum, og kun lygtens runde plet viser noget. *Ordene står på kasser, plomber og fragtsedler, og lygten finder dem på slaget.* · sidste kasse er den første. Til *skjult*, *pakker*, *leder efter*, *natten*.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

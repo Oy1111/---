@@ -1087,5 +1087,15 @@
   "opskrift": "§BE",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/pauseskaermen.jpg",
   "ogsaa": "dvd dvd-menu dvd-logo logoet hopper hjørnet pauseskærm afspiller fjernbetjening filmklip menu undertekst willev undervurderet undervuderet navy"
+ },
+ {
+  "navn": "Pilotbriller",
+  "ud": "rapper-foto",
+  "kort": "Alt er sløret i røg, og kun gennem en pilotbrille i guld er verden skarp: hver linje er et par, ét motiv i hvert glas, og ordene kommer i fokus, når de bliver sunget",
+  "sang": "Benny Jamz – Pilot",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/briller/",
+  "opskrift": "§BF",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/pilotbriller.jpg",
+  "ogsaa": "briller pilotbrille solbriller guldbrille glas uskarp sløret fokus røg fly cockpit pilot benny jamz par"
  }
 ]

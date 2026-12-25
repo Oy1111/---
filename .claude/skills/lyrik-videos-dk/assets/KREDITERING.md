@@ -65,3 +65,13 @@
 | DVD-logoet og Prada | `template/ting/maerker/` | varemærker, tilhører DVD FLLC og Prada |
 
 **Rapperens billeder** (pressefoto, cover, musikvideo) tilhører fotografen og pladeselskabet. `stile/rapper.py` skriver kilderne i `kilder.txt`. Læg dem ikke i repoet, men i videoens arbejdsmappe, og skriv i leveringen, hvor de kommer fra.
+
+## Pilotbriller (Benny Jamz – Pilot, 2026-12-25)
+
+| Ting | Kilde | Licens |
+|---|---|---|
+| 17 filmklip (landingsbane, cockpit, røg, lastbil, tog, hvirvel, papegøjer, dans, discokugle, jul …) | Mixkit; adresserne står i `template/lys/briller/eksempel/kilder.json` | Mixkit Free License. Klippene ligger ikke i repoet |
+| flyvindue, chokolade, svamp, slange, sutsko, bro, asfalt, tastatur, Nyhavn, roser | StockSnap (samme fil) | CC0 |
+| gummistøvler, studielys, metal | Poly Haven, ambientCG | CC0 |
+| Rolex, Off-White, BMW, Apple, Mercedes | `template/ting/maerker/` | varemærker, tilhører ejerne |
+| billede fra musikvideoen, linkets cover og covers til Koldt Herinde, 1010, B.O. Bop/Wawa og Gelato | YouTube, Deezer, iTunes | tilhører fotograf, kunstner og pladeselskab. Ligger ikke i repoet |
