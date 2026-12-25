@@ -449,7 +449,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Ord bagved en person i levende film:** RVM (`dvd/maske.py`) giver et rent omrids på et par sekunder pr. klip. Personen skal rykkes ned, så hovedet kun dækker underkanten af ordet.
 - **En lille ting, der følger med hele vejen, holder på seeren.** Logoet skal ramme hjørnet, og noten siger det fra starten. Lad det næsten ske midtvejs, og lad det ske lige før loopet. Banen looper, når antal ture på begge leder er lige.
 - **"LIKE hvis den ramte" får to betydninger**, når noget rent faktisk rammer til sidst.
-- **Linjens sidste ord:** `fr()` rykker det op til 0,2 s frem, når næste linje kommer lige efter, og udtoningen er 0,08 s. Så kan alle ord ses i mindst 0,34 s.
+- **Linjens sidste ord:** `fr()` rykker det op til 0,23 s frem, når næste linje kommer lige efter, og udtoningen er 0,08 s. Målt på alle 192 ord: det korteste står fremme i 0,31 s.
 - **Vent, til filen er skrevet færdig**, før den kontrolleres. En halv mp4 giver "moov atom not found".
 - **Lukket den dag:** Wikimedia (for mange kald), Openverse og Octen.
 
