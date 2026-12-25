@@ -36,7 +36,7 @@ Rapperens billeder hører til fotografen og pladeselskabet, så de hentes hver g
 
 - `til_skia` i `f16` vil have 0-255. Er alt 0-1, så brug udgaven øverst i `r16`, ellers er billedet usynligt.
 - En stjerne i et censureret ord skal skrives `¤`, for `*` er mærket for nøgleord.
-- Å's ring rammer rækken ovenover: giv `luft=80`, eller flyt ordet en række op.
+- Å's ring rammer rækken ovenover: afstanden skal være mindst 0,8 gange versalhøjden (`luft=98` til 124 px), eller flyt ordet en række op. Se det i stort format, for på arket ligner det, at der er plads.
 - `cv2.remap` og `cv2.Sobel` vil have float32.
 - To ord i ét felt i `klip.json` ("all in") får skriften og indekset til at tælle forkert. Del dem.
 - Korte ord ved hurtig rap: flyt tiden op til 0,05 s, så hvert ord står mindst 0,25 s.

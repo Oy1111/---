@@ -191,6 +191,14 @@ Brugt nu: **et opslag med riv-strimler på en mur** (*anybody can get it* = alle
 
 *Brugt 2026-12-24 (prøvet kort, klar til en hel video): fotoautomat, overheadprojektor, vaskemærke, forstærker, skrivemaskine og brev med dråber (`template/lys/eksempel2/`).*
 
+## 3f. Efter de 16 (2026-12-25)
+
+Brugt nu (se `references/de-16.md`): plakat med kæmpe sko, maskeret figur i neonby, dugget glasvæg, benzinstander, YouTube 2012, papirteater, udklip bag en mur, projektor, persienne, lysbord med lup, navy streg-by, to telefoner oppefra, natlejlighed, revet fotokopi, grøn ild og bagrude. De må komme igen, når brugeren siger navnet. Ellers er det nye ting herfra:
+
+- **Isblokken** (rigtig ting, afsløring) · En klar isblok på sort metal med koldt lys bagfra. Tingene fra teksten er frosset inde i den. *På hvert nøgleord smelter eller springer et stykke, og næste ting kommer frem. Rapperens foto ligger inderst.* · vandet fryser til igen. Til sange om kulde, hjerte og at holde noget inde.
+- **Elevatoren** (rigtigt metal, rejse) · Knappanelet og dørene i en gammel opgang. Tallet over døren er linjens tal, og hver gang dørene går op, er der en ny etage af hans liv. *Den stopper mellem to etager, når noget går galt.* · dørene lukker, og den er i stuen igen. Til sange om op ad stigen, status og blokken.
+- **Vaskehallen** (lys og vand, næsten ingenting) · Bilen står stille i vaskehallen, set indefra. Børster, skum og blæser er scenerne, og ordene bliver skrevet i skummet og skyllet af. *Skyllet til sidst viser, hvad der var bag skummet.* · døren går op, og næste vask begynder. Til sange om at blive ren, starte forfra og biler.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

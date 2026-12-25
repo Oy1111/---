@@ -7,7 +7,7 @@ ORD, N, T = laes('r16'); ORD = [q for s, t in ORD for q in ([(s, t)] if ' ' not 
 def ix(s, n=0): return [i for i, w in enumerate(ORD) if w[0].lower().strip(",.'") == s][n]
 BLOK, CAS, TASK, STOP1, STOP2, ELLER, GOR, STAD, NARK, SIR, HYL, DER, FART = [O_[i] for i in (ix('blokken'), ix('casino'), ix('task'), ix('stop'), ix('stop', 1), ix('eller'), ix('gøremål'), ix('stadigvæk'), ix('narko'), ix('sirener'), ix('hyler'), ix('der'), ix('fart'))]
 SOM, DEM2 = O_[ix('som')], O_[-1]
-TX = Fraser(ORD, [(["SATSET LIVET UD'", 'PÅ *BLOKKEN*'], SOM - .05, dict(luft=80)), (['SOM C¤SINO DE', 'GÅR *ALL* *IN*'], TASK - .04, dict(luft=80)), (["TASK FORCE KA' IKK'", '*STOP* *DEM,* *STOP* *DEM*'], ELLER - .04), (['ELLER DERES', '*GØREMÅL*'], STAD - .04, dict(luft=80)), (['STADIGVÆK DE', 'RYKKER *NARKO*'], SIR - .04), (['SIRENER', '*HYLER*'], DER - .04), (["DER' *FART*", 'PÅ DEM'], T + .3)], y=262, cap=(76, 124), max=960, luft=30, farver=dict(n=HV, k=HV, i=HV), mellem=.26, ud=.14)
+TX = Fraser(ORD, [(["SATSET LIVET UD'", 'PÅ *BLOKKEN*'], SOM - .05, dict(luft=98)), (['SOM C¤SINO DE', 'GÅR *ALL* *IN*'], TASK - .04, dict(luft=98)), (["TASK FORCE KA' IKK'", '*STOP* *DEM,* *STOP* *DEM*'], ELLER - .04), (['ELLER DERES', '*GØREMÅL*'], STAD - .04, dict(luft=98)), (['STADIGVÆK DE', 'RYKKER *NARKO*'], SIR - .04), (['SIRENER', '*HYLER*'], DER - .04), (["DER' *FART*", 'PÅ DEM'], T + .3, dict(luft=62))], y=262, cap=(76, 124), max=960, luft=30, farver=dict(n=HV, k=HV, i=HV), mellem=.26, ud=.14)
 def f3(*a): return np.array(a, f32) / 255
 L_ = 72.                                                 # verden gentager sig for hver 72 m
 def fart(t): return 12.5 + 15 * ss(FART - .15, FART + .25, t) * (1 - ss(T - .55, T, t))
