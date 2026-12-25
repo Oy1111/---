@@ -463,6 +463,8 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Nøgleord må aldrig ligge oven i hinanden:** er der under 0,5 s til næste linje, så ud på 0,08 s og væk 0,06 s før.
 - **Overgangen "foer":** glasset, skærmen eller vinduet viser næste linje lidt før resten af billedet skifter. Højst 17 % af scenens længde.
 - **Kig covers igennem i fuld størrelse.** Et af dem havde et lille våben trykt ved stregkoden. Det blev dækket.
+- **Send en fil, telefonen kan hente:** crf 23 gav 82 MB, crf 26,5 gav 32 MB, og de to kan næsten ikke kendes fra hinanden. Brug `lever.sh ... 26.5`, når der er korn i billedet.
+- **Brug ikke `sed -i` på `HUKOMMELSE.md` i roden:** det gør genvejen til en almindelig fil. Ret filen i skillet.
 - **Et modul må ikke hedde `faelles.py`:** ting-mappen har allerede et.
 - **`skia` mangler tit libEGL i en ny container:** `apt-get install -y libegl1 libgl1`.
 
