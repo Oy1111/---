@@ -92,6 +92,6 @@
 | Ting | Kilde | Licens |
 |---|---|---|
 | guldfisken | iNaturalist, foto 347270084 | CC0 |
-| pariserhjul (`LKJINN2P3C`), karrusel (`A8CFE9WADG`), Mercedes (`HWB67VMHDJ`), finger (`UYEQFX5VDZ`), kat, haj, kromkranie og hånd med lighter | StockSnap | CC0. Personerne i bilen er mørklagt, så de ikke kan ses |
+| pariserhjul (`LKJINN2P3C`), karrusel (`A8CFE9WADG`), Mercedes (`HWB67VMHDJ`), finger (`UYEQFX5VDZ`), kat (`FYVUEHATWU`), haj (`UKZCDUVYZS`), kromkranie (`ZK8O6RDT8X`) og hånd med lighter (`UZ8XKPAEQ1`) | StockSnap | CC0. Personerne i bilen er mørklagt, så de ikke kan ses |
 | logoer: Louis Vuitton, Netto, 3M, Mercedes, Rolex, Richard Mille, Nike, Apple, Nokia | `template/ting/maerker/` | varemærker, tilhører firmaerne |
 | linkets cover | YouTube `Oi64V_ft2zc` | kun brugt til farverne. Tilhører fotograf, kunstner og pladeselskab |

@@ -10,6 +10,6 @@ Brugt til *Guldfiskeposen* (Emil Stabil – Boom Boom Boom, §BH i `references/s
 | `rekvisit.py` | `saet()` lægger alt på plads (størrelse, vinkel, sløring), og her ligger kat, haj, kranie, finger, lighter, Mercedes, silikonefisk, prismærke, fartskilt, superlim, sedler og bobler |
 | `eksempel/` | hele filmen: `film.py`, `tekst.py`, `ord.json` og `lav.py` (lyden) |
 
-**Kør den:** `LYS_ROD=mappe python3 eksempel/film.py stil UD/ 0 300 900`. Mappen skal have `fo/` (fotos, se `assets/KREDITERING.md`) og `kl/` (masker fra `rembg`, `NAVN_m.png`). Hele filmen: `vaerktoej/byg.sh`, ca. 15 minutter på fire kerner.
+**Kør den:** `LYS_ROD=mappe python3 eksempel/film.py stil UD/ 0 300 900`. Mappen skal have `fo/` (fotos) og `kl/` (masker): `python3 eksempel/hent.py mappe` henter og klipper dem. Hele filmen: `vaerktoej/byg.sh`, ca. 15 minutter på fire kerner.
 
 **Kan genbruges til:** glas, flaske, snekugle, akvarium, vandballon, dråbe, isterning, linse. Skift `PROFIL` (højde og radius) for at få en anden form.
