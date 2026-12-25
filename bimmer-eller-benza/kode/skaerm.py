@@ -32,16 +32,22 @@ def _glas(seed=0):
         for _ in range(14): a += r.normal(0, .35); p = p + 7 * np.array([np.cos(a), np.sin(a)]); Q.append(p.copy())
         cv2.polylines(S, [(np.array(Q) * 8).astype(np.int32)], False, .55, 1, cv2.LINE_AA, 3)
     return np.clip(F * m, 0, 1), cv2.GaussianBlur(S, (0, 0), .8)
-def film(P, cx, cy, z, tx=.0, ty=.0, ro=0., fokus=1., aab=9., t=0., lampe=(.85, .15), eks=1.):
-    """-> lineært lys. fokus = den dybde, der er skarp (1 = midten), aab = hvor hurtigt resten bliver sløret"""
-    O, A = np.empty((H, W, 3), f32), np.empty((H, W), f32); _lcd(P.astype(f32), O, A, cx, cy, z, tx, ty, ro); O *= eks
+def film(P, cx, cy, z, tx=.0, ty=.0, ro=0., fokus=1., aab=9., vx=0, vy=0, lampe=(.85, .15, 1.), farve=(1., .86, .68), eks=1., fart=(0, 0)):
+    """-> lineært lys. (cx, cy) = midten af billedet på siden, (vx, vy) = P's hjørne på siden. fokus = den dybde, der er skarp (1 = midten), aab = hvor hurtigt resten bliver sløret, fart = kameraets fart i px pr. billede"""
+    O, A = np.empty((H, W, 3), f32), np.empty((H, W), f32); _lcd(P.astype(f32), O, A, cx - vx, cy - vy, z, tx, ty, ro); O *= eks
+    v = math.hypot(*fart) * .55
+    if v > 5:                                                                                             # bevægelsessløring: lukkeren er åben halvdelen af tiden
+        n = int(min(18, max(4, v / 6))); q = cv2.resize(O, (W // 2, H // 2), interpolation=cv2.INTER_AREA); S = np.zeros_like(q)
+        for i in range(n): k = (i / (n - 1) - .5) * .55 / 2; S += cv2.warpAffine(q, f32([[1, 0, fart[0] * k], [0, 1, fart[1] * k]]), (W // 2, H // 2), borderMode=cv2.BORDER_REPLICATE)
+        k = min(1., (v - 5) / 9); O = O * (1 - k) + cv2.resize(S / n, (W, H), interpolation=cv2.INTER_LINEAR) * k
     G = cv2.resize(cv2.GaussianBlur(cv2.resize(O, (W // 6, H // 6), interpolation=cv2.INTER_AREA), (0, 0), 16), (W, H), interpolation=cv2.INTER_LINEAR)                     # skærmens eget lys på glasset
     k = np.clip(np.abs(A - fokus) * aab, 0, 1)[..., None]; B1, B2 = cv2.GaussianBlur(O, (0, 0), 3.2), cv2.resize(cv2.GaussianBlur(cv2.resize(O, (W // 3, H // 3), interpolation=cv2.INTER_AREA), (0, 0), 4), (W, H), interpolation=cv2.INTER_LINEAR)
     O = np.where(k < .5, O * (1 - 2 * k) + B1 * 2 * k, B1 * (2 - 2 * k) + B2 * (2 * k - 1))
-    F, S = _glas(); q = z / 4.5; x, y = LY.gitter(W, H); M = f32([[1 / q ** .6, 0, F.shape[1] / 2 + (cx - 240) * 1.02 - W / 2 / q ** .6], [0, 1 / q ** .6, F.shape[0] / 2 + (cy - 300) * 1.02 - H / 2 / q ** .6]])
-    Fg = cv2.warpAffine(F, M, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REFLECT); Sg = cv2.warpAffine(S, M, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REFLECT)
-    L = np.exp(-np.hypot((x - lampe[0] * W) / 620, (y - lampe[1] * H) / 900) ** 1.6)[..., None]; varm = f32((1.0, .86, .68))
-    return O + G * (.10 + .55 * Fg[..., None] + .9 * Sg[..., None]) + L * varm * (.010 + .050 * Fg[..., None] + .16 * Sg[..., None])
+    F, S = _glas(); q = 4.5 / z; x, y = LY.gitter(W, H); M = f32([[q, 0, cx * 4.5 - W / 2 * q], [0, q, cy * 4.5 - H / 2 * q]]); w = lambda I: cv2.warpAffine(I, M, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REFLECT)
+    Fg, Sg = w(F)[..., None], w(S)[..., None]
+    if v > 5: Sg = Sg * max(0., 1 - (v - 5) / 12)
+    L = np.exp(-np.hypot((x - lampe[0] * W) / 620, (y - lampe[1] * H) / 900) ** 1.6)[..., None] * lampe[2]
+    return O + G * (.10 + .55 * Fg + .9 * Sg) + L * f32(farve) * (.010 + .050 * Fg + .16 * Sg)
 # ---------------------------------------------------------------- billedet, der loader
 @functools.lru_cache(4)
 def foto(n, b=480): I = cv2.imread(f'{ROD}/foto_{n}.png')[..., ::-1]; h = b * I.shape[0] // I.shape[1]; return LY.lin(cv2.resize(I, (b, h), interpolation=cv2.INTER_AREA))
@@ -53,9 +59,10 @@ def loader(I, grov, fin, linje):
     """rækkerne over linje (0-1) er allerede hentet i den fine udgave. Der, hvor den arbejder, lyser én række klodser"""
     h = I.shape[0]; O = klodser(I, grov).copy(); y = int(round(linje * h / fin) * fin) if fin >= 1 else int(linje * h); y = min(h, y); O[:y] = klodser(I, fin)[:y]; return O, y
 # ---------------------------------------------------------------- sidens tekst og knapper: tegnes 4 gange så stort og regnes ned til LCD-pixels
-OP = 4; INTER = {q: skia.Typeface('Inter', getattr(skia.FontStyle, q)()) for q in ('Bold', 'Normal')}
-def lag(w, h, tegn): S = skia.Surface(w * OP, h * OP); c = S.getCanvas(); c.clear(0); c.scale(OP, OP); tegn(c); a = S.toarray(colorType=skia.kRGBA_8888_ColorType).astype(f32) / 255; a = cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA); return a[..., :3], a[..., 3:]
+OP = 3; INTER = {q: skia.Typeface('Inter', getattr(skia.FontStyle, q)()) for q in ('Bold', 'Normal')}
+def lag(w, h, tegn, vx=0, vy=0): S = skia.Surface(w * OP, h * OP); c = S.getCanvas(); c.clear(0); c.scale(OP, OP); c.translate(-vx, -vy); tegn(c); a = S.toarray(colorType=skia.kRGBA_8888_ColorType).astype(f32) / 255; a = cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA); return a[..., :3], a[..., 3:]
 def paa(P, L): f, a = L; P[:] = P * (1 - a) + np.power(np.clip(f / np.maximum(a, 1e-4), 0, 1), 2.2) * a if False else P * (1 - a) + np.power(np.clip(f, 0, 1), 2.2) * a; return P
+@functools.lru_cache(256)
 def F(st, fed=True): f = skia.Font(INTER['Bold' if fed else 'Normal'], st); f.setSubpixel(True); return f
 def farve(f, a=1.): return skia.Paint(AntiAlias=True, Color4f=skia.Color4f(f[0] / 255, f[1] / 255, f[2] / 255, a))
 def tx(c, s, x, y, st, f=(236, 240, 246), fed=True, just='v', a=1.): q = F(st, fed); b = q.measureText(s); c.drawString(s, x - b * {'v': 0, 'm': .5, 'h': 1}[just], y, q, farve(f, a)); return b
