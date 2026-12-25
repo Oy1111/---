@@ -233,4 +233,4 @@ class Pose:
             G[~np.isfinite(G)] = 0
             G[G[..., 0] > 1e8] = -1e9; n = G[..., 4:]; vend = np.sign(n[..., 2:]); vend[vend == 0] = 1; G[..., 4:] = n * vend; GB[..., 0] = 1e9; _skyg(B, float(M), E, G, GB, tomR, N, RO, tom, tom, float(S), float(cx), float(cy), float(D), 0., 0., -9., 0., 0., 1., arg(toning), arg(taet), 0., float(glans) * .8, 0., 0., 0., 1., arg(indlys), 0., tom, U)
         # bloed kant (posen er tegnet uden kantudjaevning)
-        m = np.maximum(GF[..., 0] > -1e8, G1[..., 0] > -1e8).astype(f32); m = cv2.GaussianBlur(m, (0, 0), .8); m = np.clip((m - .32) / .5, 0, 1)[..., None]; U[:] = Uo * (1 - m) + U * m; return knude
+        m = np.maximum(GF[..., 0] > -1e8, G1[..., 0] > -1e8).astype(f32); m = cv2.GaussianBlur(m, (0, 0), .8); m = np.clip((m - .32) / .5, 0, 1)[..., None]; s.maske = np.zeros((H, W), f32); s.maske[y0:y1, x0:x1] = m[..., 0]; U[:] = Uo * (1 - m) + U * m; return knude

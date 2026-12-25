@@ -49,6 +49,7 @@ def _baand(T, X, Z, L, V0, dv, O):
                 O[y, j, 3] = O[y, j, 3] * (1 - al) + al
 class Fisk:
     def __init__(s, ROD, slags='roed'):
+        s.slags = slags
         d = np.load(klip(ROD)); s.x0, s.x1 = d['x']; s.y0, s.y1 = d['y']; K = d['krop'].astype(f32); F = d['finne'].astype(f32); s.rod = d['rod']; g = lambda T: np.dstack([s.farv(T[..., :3], T[..., 3], slags), T[..., 3]])
         K, F = g(K), g(F); K = K[:, s.x0:s.x1 + 1]; F = F[:, s.x0:s.x1 + 1]; s.K, s.F = K.copy(), F.copy(); s.w = K.shape[1]; s.h = K.shape[0]; s.rx = (s.rod[0] - s.x0) / s.w; s.ry = s.rod[1]; s.my = .5 * (s.y0 + s.y1) - 40; s.lille = None
         k = .5; s.K2, s.F2 = [cv2.resize(q, None, fx=k, fy=k, interpolation=cv2.INTER_AREA) for q in (s.K, s.F)]
