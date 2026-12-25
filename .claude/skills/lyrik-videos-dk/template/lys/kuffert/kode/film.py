@@ -78,7 +78,7 @@ def vand(I,S,cx,cy,rx,ry,t,om,l,hul=.0,a=1.):
     x0,x1,y0,y1=int((cx-rx)*SK),int((cx+rx)*SK),int((cy-ry)*SK),int((cy+ry)*SK); X,Y=np.meshgrid(np.linspace(-1,1,x1-x0),np.linspace(-1,1,y1-y0)); r=np.hypot(X,Y).astype(f32); th=np.arctan2(Y,X); n=_skum(); u=np.mod((th/(2*pi)*2+np.log(r+.04)*.55-om)*512,512).astype(f32); v=np.mod((np.log(r+.04)*.9+t*.35)*512,512).astype(f32); q=cv2.remap(np.pad(n,((0,1),(0,1)),mode='wrap'),u,v,cv2.INTER_LINEAR); sp=.5+.5*np.sin(th*3+np.log(r+.05)*7.5-om*2*pi*1.5+q*3.); skum=sm(.55,.82,q*.62+sp*.42)*sm(.06,.3,r); m=(1-sm(.90,1.,r))[...,None]*a; U=I[y0:y1,x0:x1]; s=S[y0:y1,x0:x1]; L=np.array(l.f,f32)*l.i*s*.55+np.array(l.kold,f32)*1.3; f=(np.array([.16,.40,.48],f32)*(1-skum[...,None])+np.array([.86,.92,.93],f32)*skum[...,None])*(.40+.75*sm(.02,.75,r))[...,None]; f=f*(1-(1-sm(hul*.6,hul+.02,r))[...,None]*.985) if hul>0 else f; gl=np.clip(np.gradient(q*.7+sp*.5,axis=0)*46*SK,0,1)**3; U[:]=U*(1-m)+m*(f*L+gl[...,None]*L*.35)
 def s5(t):
     B=o(141.23); fl=t>=o(142.95); k=(t-B)/(SLAG); n=int(max(0,k*1.)) ; v=k-n; e=(sm(0,.05,v)*(1-sm(.30,.95,v)) if t>=B else 0.); si=n%2
-    if t<o(143.02): lp=Lampe(110 if si==0 else 970,560,900,.35+3.3*e,(.10,.30,1.),(.035,.055,.11),fald=1.6)
+    if t<o(143.02): lp=Lampe(110 if si==0 else 970,560,900,.95+2.7*e,(.13,.34,1.),(.055,.085,.17),fald=1.6)
     else: w=.5+.5*math.cos((t-o(143.02))*2*pi/(2*SLAG)); lp=Lampe(470,620,1500,2.0,(.86-.28*w,.93-.12*w,1.),(.15,.24,.36))
     lp.kold=tuple(q*1.6 for q in lp.kold); r=R(t,lp,ryst=ryst(t,o(141.23),o(141.55),o(143.05),st=13)); r.ord(); u=o(142.93)
     r.ned('pose',335,1260,380,-8,o(141.23),ud=u,udv=(-1300,0)); r.ned('pose',735,1300,390,7,o(141.55),ud=u,udv=(1300,0))
@@ -142,11 +142,11 @@ def ramme_(I,x,y,b,h,t,s,far=(.86,.07,.05)):
     if s: w=bred(s,'share-tech-mono-400',38); c.drawRect(skia.Rect.MakeXYWH(x-b/2,y-h/2-58,w+32,46),pn(far)); skriv(c,s,x-b/2+16,y-h/2-22,'share-tech-mono-400',38,pn((1,1,1)),-1)
     q=Su.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType).astype(f32)/255; I[:]=I*(1-q[...,3:])+q[...,:3]; return I
 def flapper(I,u):
-    """gummilapperne i maskinens aabning: u 0 -> 1 daekker nedefra, 1 -> 2 letter opad"""
-    for i in range(9):
-        x0,x1=int(i*BW/9),int((i+1)*BW/9); f=kl(u*1.5-.06*abs(i-4)) if u<1 else 1-kl((u-1)*1.5-.05*(8-abs(i-4)*2)*.5); y=int(BH*(1-ud3(f))) if u<1 else 0; y1=BH if u<1 else int(BH*ud3(f)); 
-        if y1>y: g=np.linspace(-1,1,x1-x0,dtype=f32); I[y:y1,x0:x1]=(np.array([.035,.040,.045],f32)*(1.1-.8*g[:,None]**2+.5*np.exp(-((g[:,None]+.55)/.12)**2)))[None]
-    return I
+    """gummilapperne i maskinens aabning: u 0 -> 1 daekker nedefra, 1 -> 2 letter opad. Lapperne har runde hjoerner, en blank kant og kaster skygge foran sig"""
+    n=7; X=np.arange(BW,dtype=f32)+.5; b=BW/n; i=np.minimum((X/b).astype(int),n-1); d=np.abs(X-(i+.5)*b)/(b/2); of=np.array([.05,.0,.075,.02,.06,.01,.045],f32)[i]; hj=34*SK*(1-np.sqrt(np.clip(1-np.clip((d-.72)/.28,0,1)**2,0,1)))
+    q=u if u<1 else u-1; f=np.clip(q*1.10-of,0,1); f=f*f*(3-2*f); f=f if u<1 else f; Y=np.arange(BH,dtype=f32)[:,None]+.5; e=(BH*1.04*(1-f)+hj-BH*.02) if u<1 else (BH*1.04*(1-f)-hj-BH*.0)
+    s=(Y-e) if u<1 else (e-Y); m=np.clip(s+.5,0,1); sk=np.exp(-np.clip(-s,0,None)/(70*SK))*.75*(1-m)
+    g=(X/b-i)*2-1; c=(1.05-.75*g**2+.55*np.exp(-((g+.55)/.12)**2))[None]*(1+1.6*np.exp(-np.clip(s,0,None)/(5*SK))); return (I*(1-sk[...,None]))*(1-m[...,None])+c[...,None]*np.array([.035,.040,.045],f32)*m[...,None]
 _vip=lambda t: 11*math.sin((t-o(151.04))*8)*math.exp(-1.3*(t-o(151.04))) if t>=o(151.04) else 0.
 def s7b(t):
     x=Xray(); u=o(149.0); dy=900*(1-ud5((t-u+.05)/.35)); x.kuffert(0,dy); x.ting('rm',300,1285+dy,302,-7,METAL,.95); x.ting('hus',610,1120+dy,240,-10,PLAST,.5); x.ting('container',655,1385+dy,640,4,PLAST,.34)
@@ -285,8 +285,8 @@ def kamera(I,f,t):
 def _vm():
     q=lav(560,90,lambda c:skriv(c,'MUSICFRAMES',280,62,'anton',38,pn((1,1,1)),0,12))[...,3].astype(f32); q=q/max(q.max(),1e-6); return q[...,None],cv2.GaussianBlur(np.minimum(1,cv2.GaussianBlur(q,(0,0),7)*2.4),(0,0),3)[...,None]
 def vandm(I,y=992):
-    """vandmaerket: hvidt og gennemsigtigt med en bloed skygge bag, saa det kan laeses baade paa haengslerne og i det moerke"""
-    q,s=_vm(); h,w=q.shape[:2]; x=(I.shape[1]-w)//2; U=I[y:y+h,x:x+w]; U[:]=U*(1-.42*s); U[:]=U*(1-.40*q)+.40*q
+    """vandmaerket: hvidt med en bloed skygge paa moerkt, moerkt uden skygge paa lyst, saa det kan laeses overalt"""
+    q,s=_vm(); h,w=q.shape[:2]; x=(I.shape[1]-w)//2; U=I[y:y+h,x:x+w]; l=cv2.GaussianBlur(U.mean(2),(0,0),15)[...,None]; b=np.clip((l-.46)/.16,0,1); U[:]=U*(1-.34*s*(1-b)); k=q*(.40+.06*b); U[:]=U*(1-k)+k*(1-.92*b)
 def billede(t,ren=False):
     t=t%TOT; f=next(q for e,q in SC if t<e)
     if t>TOT-.42:                                                                                   # den gamle kuffert koerer ud foroven, og den tomme foelger efter paa samme baand

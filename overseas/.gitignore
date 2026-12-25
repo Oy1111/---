@@ -1,0 +1,8 @@
+# koden, studiet og ordtiderne ligger i skillets template/lys/kuffert/
+kode/
+st/
+lyd/
+__pycache__/
+*.mp4
+*.wav
+*.mp3

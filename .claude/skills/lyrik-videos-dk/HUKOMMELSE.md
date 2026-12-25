@@ -427,6 +427,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Et tal, der stiger hele vejen, holder på seeren.** Sig grænsen fra start (LIMIT 23.0 KG), og ram den præcis på sangens sidste ord.
 - **Røntgen er en hel stil for sig selv** (klassen `Xray` i `film.py`): det skjulte kan komme frem præcis på ordet, og våben og stoffer kan vises stiliseret.
 - **Match-klip på en cirkel** (sigtekorn til skål) er den bedste overgang, vi har lavet på denne motor. Led efter to runde ting, der følger efter hinanden i teksten.
+- **Lav en hel render tidligt og kig på den i fuld størrelse.** Den tager 6 minutter, og den viste fem fejl, som prøvearkene skjulte (se §BD). Regn med to gennemløb.
 - **Fotos uden konto:** StockSnap og Burst virkede, da Openverse og Wikimedia var lukket. Worldvectorlogo har Richard Mille og Off-White; begge ligger nu i logobiblioteket (246).
 
 ## Lært af Indlæser (2026-12-25)

@@ -1514,6 +1514,10 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - **En ting set oppefra kan være umulig at kende i røntgen.** Anden måtte ligge på siden. Tjek silhuetten alene.
 - **Hvide ting (sedler, trøje, skål) skal have 60-70 % lys**, ellers forsvinder trykket.
 - **To kufferter på samme bånd giver det bedste loop:** afstanden skal gå op i båndets mønster (1920 = 8 x 240).
+- **Se halvdelen af filmen i fuld størrelse, før den sidste render.** Fem fejl kunne ikke ses i halv størrelse: husene var hvide klodser, vandmærket forsvandt på hængslerne, nøglerne tonede ind som spøgelser, teksten blev sort mellem de blå blink, og gummilapperne lignede en skyline.
+- **Tone aldrig en faldende ting ind.** Den skal være der helt fra første billede og have bevægelsessløring.
+- **Blinkende lys må ikke slukke teksten:** hold lampen på mindst 0,95 mellem blinkene.
+- **Vandmærket** skifter selv til mørkt på lys bund (`vandm` i `film.py`) og ligger på det roligste sted midt i billedet.
 - **Et kø-script må ikke rettes, mens det kører.** To ting kom ikke med og måtte køres bagefter.
 
 **Regler for stilen:** alt lander i kufferten præcis på ordet, og tallet følger med. Displayet må også tale (£250,000, 7 x 100.000, DELAYED). 1-3 ting ad gangen, og en ny lampe til hver linje: kold hal, dæmpet, blåt blink, sol, lygte, røntgen.
