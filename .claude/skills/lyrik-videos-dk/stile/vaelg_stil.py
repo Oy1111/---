@@ -23,7 +23,7 @@ import json,os,re,secrets,signal,sys,datetime,unicodedata
 signal.signal(signal.SIGPIPE,signal.SIG_DFL)
 D=os.path.dirname(os.path.realpath(__file__));H=os.path.join(D,'historik.json');SK=os.path.dirname(D);ROD=os.path.abspath(os.path.join(SK,'..','..','..'))
 R=secrets.SystemRandom()
-GENBRUG=.08      # chance for en stil, der er brugt før (aldrig en 3D-stil)
+GENBRUG=0.       # chance for en stil, der er brugt før. 0 fra 2026-12-25: "husk lav en ny stil og ny ide for hver ny edit". Gamle stile kommer kun, når brugeren siger navnet (--brug)
 PAUSE_UD=2       # samme udseende må ikke komme igen i de næste 2 videoer
 PAUSE_STIL=8     # en gammel stil skal have ligget stille i mindst 8 videoer
 PAUSE_COVER=5    # "hele stilen fra coveret" kun nogle få gange
@@ -55,6 +55,24 @@ COVER={
 }
 # id: (udseende, beskrivelse). Puljen af materialer. Er den ved at være tom for et udseende, så skriv nye ind
 MEDIER={
+ # skrevet ind 2026-12-25, da de 16 var lavet
+ 'garderobeskab':('rapper-foto','omklædningsrummets metalskabe: rapperens billeder hænger på indersiden af lågerne, og en ny låge smækkes op for hver linje'),
+ 'fotoalbum':('rapper-foto','familiens fotoalbum med fotohjørner og silkepapir: siderne vendes, og et billede mangler på det vigtigste ord'),
+ 'kamera-soeger':('rapper-foto','rapperen på skærmen af et kamera i mørke: fokusfelt, billedtæller og en finger, der bladrer til næste billede'),
+ 'vippekort':('rapper-foto','riflet vippekort: når kortet drejes i lyset, skifter rapperens billede til linjens ting'),
+ 'butiksrude-tv':('rapper-foto','elektronikbutik om natten set fra fortovet: skærmene bag ruden viser rapperen, og gaden spejler sig i glasset'),
+ 'isblok':('foto-ting','klar isblok på sort metal med koldt lys bagfra: tingene er frosset inde og kommer frem, når et stykke springer'),
+ 'elevator':('foto-ting','knappanel og døre i en gammel opgang: tallet over døren er linjens tal, og hver etage er et nyt billede'),
+ 'vaskehal':('foto-ting','vaskehallen set inde fra bilen: ordene skrives i skummet og bliver skyllet af'),
+ 'toerresnor':('foto-ting','tørresnor i solen: trøjer med de ægte mærker, sedler og fotos i klemmer, og vinden vender dem på slaget'),
+ 'sikringsskab':('foto-ting','eltavle med håndskrevne mærkater: hver linje slår en sikring til eller fra, og lyset falder på tingen'),
+ 'pantautomat':('foto-ting','pantautomaten i Netto: flasker og dåser med ægte mærker ryger ind, og displayet tæller op'),
+ 'lyskryds':('lys','alt er kun lyst op af et trafiklys om natten: rødt, gult og grønt skifter på slaget'),
+ 'fyrtaarn':('lys','lyskeglen fra et fyr fejer rundt, og hver omgang står der noget nyt i mørket'),
+ 'stearinlys':('lys','et bord med stearinlys: hver linje tænder eller puster et ud, og skyggerne fortæller resten'),
+ 'svejsning':('lys','et værksted i mørke, hvor kun glimtene fra svejsningen viser tingen, og ordet bliver svejset i metal'),
+ 'dashcam':('film','dashcam i en rigtig bil om natten: dato, fart og GPS i hjørnet, og linjen sker ude på vejen'),
+ 'dvd-menu':('film','menuen på en gammel DVD: baggrundsklip i ring, kapitler, sprog og undertekster, der fortæller linjen'),
  'moerkekammer':('rapper-foto','mørkekammeret i rødt lys: fotoet kommer langsomt frem i væsken, og negativ bliver til positiv på ordet'),
  'fotoautomat':('rapper-foto','automatens stålfront: strimler med fire billeder af rapperen falder ned i lommen på slaget, posen skifter, og blitzen lyser'),
  'tv-mur':('rapper-foto','en mur af gamle fjernsyn: hver skærm sit klip, og på nøgleordet er de ét stort billede'),
@@ -207,7 +225,11 @@ def _traek(h):
     sidst={q.get('ud') for q in h[-PAUSE_UD:]};nye={q['stil'] for q in h[-PAUSE_STIL:]}
     k=[q for q in kartotek() if q['ud']!=TRE_D and q['ud'] not in sidst and q['navn'] not in nye]
     if k and R.random()<GENBRUG: q=R.choices(k,[UD[q['ud']][0] for q in k])[0];return dict(type='gammel stil igen',stil=q['navn'],ud=q['ud'],medie='gammel')
-    u=[a for a in UD if a not in sidst];ud=R.choices(u,[UD[a][0] for a in u])[0];brugt={q.get('medie') for q in h};ok=[m for m,(f,_) in MEDIER.items() if f==ud];m=R.choice([m for m in ok if m not in brugt] or ok)
+    brugt={q.get('medie') for q in h}|{q['medie'] for q in klar()}      # også dem, brugeren kun har set som korte klip, er brugt
+    fri={a:[m for m,(f,_) in MEDIER.items() if f==a and m not in brugt] for a in UD};u=[a for a in UD if a not in sidst and fri[a]] or [a for a in UD if fri[a]]
+    if not u: sys.exit('PULJEN ER TOM: skriv nye materialer ind i MEDIER, og træk igen.')
+    ud=R.choices(u,[UD[a][0] for a in u])[0];m=R.choice(fri[ud])
+    if len(fri[ud])<4 and '--test' not in sys.argv: print(f'OBS: kun {len(fri[ud])} nye materialer tilbage i {ud}. Skriv mindst fem nye ind i MEDIER, når videoen er gemt.')
     return dict(type='ny idé',ud=ud,medie=m,medie_beskrivelse=MEDIER[m][1],farver=R.choice(FARVER))
 IDE='''
 Find idéen i sangen, før du bygger noget (idebank.md i skillet har dobbeltbetydninger og færdige idéer til inspiration):

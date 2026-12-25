@@ -4,12 +4,15 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
-- **2026-12-25, lige efter midnat dansk tid (nyeste, svar på de tre videoer Lamin, Node og Branco):** "du skal lave alle de 16 ikke kun 3 også gem dem ned alle sammen så den har det [i] hukommelsen også laver den en ny ide og ny stil for hver edit men først lav lige alle de 16".
+- **2026-12-25, kl. 01.06 dansk tid (nyeste, da de 16 klip var ved at være færdige):** "gem alt. men husk lav en ny stil og ny ide for hver ny edit".
+  - **Hver ny edit får en stil og en idé, der aldrig er brugt.** `vaelg_stil.py` trækker ikke gamle stile mere (chancen er 0), og materialer fra de korte klip tæller som brugt. Er en pulje ved at være tom, siger scriptet det, og så skrives der nye ind.
+  - Gamle stile, også de 16, kommer kun igen, når brugeren siger navnet, nummeret eller referencen.
+- **2026-12-25, lige efter midnat dansk tid (svar på de tre videoer Lamin, Node og Branco):** "du skal lave alle de 16 ikke kun 3 også gem dem ned alle sammen så den har det [i] hukommelsen også laver den en ny ide og ny stil for hver edit men først lav lige alle de 16".
   - **Alle 16 er lavet og sendt** natten til 25-12, hver præcis i referencens stil. Oversigten er `references/de-16.md`, arket er `stile/de-16.jpg`, og koden er `template/lys/de16/`. **Mangler: brugerens svar på, hvilke de kan lide.**
   - Kort efter: **"også lav kun såen 10 sec klip af alle de 16"**: ét klip på cirka 10 sekunder pr. reference, ikke hele videoer.
   - **Alle 16 gemmes** med motor, mål, opskrift og preview, så de kan hentes frem ved navn.
   - **Fra nu af: ny idé og ny stil til hver edit** (de 16 er lavet, så reglen gælder igen). De 16 bruges kun igen, når brugeren siger navnet, nummeret eller referencen, og så med en ny idé fra den nye sang.
-- **2026-12-24, kl. 23.01 dansk tid (nyeste, svar på klippet med nummer 7-12):** "NEJ LAV PRÆCIS SÅEN I DEN STIL SOM VIDEOERNE OGSÅ LAV IGEN", og lige efter: "Gem alt ned".
+- **2026-12-24, kl. 23.01 dansk tid (svar på klippet med nummer 7-12):** "NEJ LAV PRÆCIS SÅEN I DEN STIL SOM VIDEOERNE OGSÅ LAV IGEN", og lige efter: "Gem alt ned".
   - **Nummer 7-12 ramte ikke.** Brugeren vil have videoer, der ligner de 16 referencer *selv*, og ikke nye idéer "i samme ånd". Når brugeren siger "som de her videoer", så tag udseendet direkte fra en bestemt reference (samme slags billede, lys, farver, skrift, placering, tempo og overgange), og læg de to ved siden af hinanden, før resten bygges.
   - Sangen, teksten, billederne af rapperen og vandmærket er stadig brugerens egne. Afsenderens navn og logo fra referencen kommer aldrig med.
   - **Svaret, sendt samme aften: tre hele videoer, hver bygget direkte efter én af de 16:** Lamin – 100 % efter Gadepenge (projektoren), Node – Pull Up efter Top Boy (revet fotokopi) og Branco – Ingen introduktion efter Holy Moly (lysbordet med lup). Koden ligger i `template/lys/projektor/`, `fotokopi/` og `lysbord/`, opskriften er §AZ. **Mangler: brugerens svar.**
@@ -58,7 +61,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
   3. Lille linje og ét kæmpe nøgleord i smal, fed skrift i øverste tredjedel. Sort eller creme og ÉN accentfarve. Ordene kommer ét ad gangen, og det kommende ord står svagt.
   4. Teksten bliver også skrevet på tingene i scenen (display, mærkat, dug, skilt).
   5. Outroen foregår i samme verden (skilte på pinde, lysbordet, bonen).
-- **2026-12-23:** Stilen trækkes tilfældigt: næsten altid ny, lav chance for en gammel. 3D kun, når brugeren siger det (24-12, se øverst). (Erstatter "2,5D/3D altid" fra 12-09.)
+- **2026-12-23:** Stilen trækkes tilfældigt (fra 25-12 altid en ny, aldrig en gammel). 3D kun, når brugeren siger det (24-12, se øverst). (Erstatter "2,5D/3D altid" fra 12-09.)
 - **2026-12-23:** Vandmærke: RAPFRADK til danske sange, MUSICFRAMES til engelske. (Erstatter "RAPFRADK altid" og "MUSICFRAMES altid".)
 - **2026-12-23:** Altid loop i billede og lyd ("AND REMEMBER MAKING IT LOOP"). Outro på engelsk, når sangen er engelsk.
 - **2026-12-21:** Gambling-ord censureres på skærmen (L*TTO), fordi TikTok fjerner dem. Rapperen (foto/musikvideo) kun i nogle edits. Ikke samme medie to gange i træk.
