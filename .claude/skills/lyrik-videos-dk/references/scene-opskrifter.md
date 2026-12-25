@@ -1516,6 +1516,7 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - **To kufferter på samme bånd giver det bedste loop:** afstanden skal gå op i båndets mønster (1920 = 8 x 240).
 - **Se halvdelen af filmen i fuld størrelse, før den sidste render.** Fem fejl kunne ikke ses i halv størrelse: husene var hvide klodser, vandmærket forsvandt på hængslerne, nøglerne tonede ind som spøgelser, teksten blev sort mellem de blå blink, og gummilapperne lignede en skyline.
 - **Tone aldrig en faldende ting ind.** Den skal være der helt fra første billede og have bevægelsessløring.
+- **Sidste ord i linjen skal kunne ses.** Når næste linje begynder inden for 0,3 sekund, forsvandt *him*, *f\*ce*, *a\*\*e* og *drum* næsten med det samme. `_plads()` i `film.py` rykker det sidste ord op til 0,06 s frem og lader næste linje vente op til 0,15 s. Udtoningen er 0,05 s.
 - **Blinkende lys må ikke slukke teksten:** hold lampen på mindst 0,95 mellem blinkene.
 - **Vandmærket** skifter selv til mørkt på lys bund (`vandm` i `film.py`) og ligger på det roligste sted midt i billedet.
 - **Et kø-script må ikke rettes, mens det kører.** To ting kom ikke med og måtte køres bagefter.

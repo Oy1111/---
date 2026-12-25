@@ -82,7 +82,7 @@ def tryk(I,B,t,ud=1e9,farve=CREME,dx=0.,dy=0.,a=1.,vaev=.80,noegle=None,bund=Non
     """trykker blokken B paa det, der er i billedet: farven faar samme lys og samme vaev som stoffet nedenunder"""
     fr=foer() if bund is None else np.array(bund,f32)
     for i,(o_,t0,*_,k) in enumerate(B.o):
-        u=sm(-.045,.05,t-t0)*(1-sm(ud-.12,ud,t))*a
+        u=sm(-.045,.05,t-t0)*(1-sm(ud-.05,ud,t))*a
         if u<=.004: continue
         x0,y0,m=B.maske(i,.10*(1-ud3((t-t0+.045)/.13)) if t-t0<.09 else 0.); U,m=_udsnit(I,x0+int(round(dx*SK)),y0+int(round(dy*SK)),m)
         if U is None: continue

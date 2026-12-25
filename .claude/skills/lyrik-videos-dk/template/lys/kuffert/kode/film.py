@@ -4,6 +4,14 @@ from smaa import *
 import subprocess
 S0=tekst.S0; o=lambda x:x-S0
 BL=[Ord(R) for R in tekst.blokke()]; T0=[b.t0 for b in BL]
+def _plads(maal=.32):
+    """naar naeste linje begynder med det samme, skal det sidste ord stadig kunne ses: det kommer op til .06 s foer, og den naeste linje venter op til .15 s"""
+    for i in range(len(BL)-1):
+        A,B=BL[i].o,BL[i+1].o; k=max(range(len(A)),key=lambda j:A[j][1]); g=T0[i+1]-A[k][1]
+        if g>=maal: continue
+        f=[q[1] for q in A if q is not A[k]]; t=max(A[k][1]-min(.06,maal-g),max(f)+.05 if f else 0.); v=min(.15,max(0.,maal-(T0[i+1]-t))); A[k]=(A[k][0],t,*A[k][2:]); T0[i+1]+=v
+        BL[i+1].o=[(q[0],max(q[1],T0[i+1]),*q[2:]) for q in B]
+_plads()
 def bix(t): return max([i for i,x in enumerate(T0) if t>=x-.06] or [0])
 # ---------- hjaelpere
 @functools.lru_cache(None)
@@ -117,7 +125,7 @@ class Xray:
     def kuffert(s,dx=0.,dy=0.,a=1.): s.D+=_xkuf(int(dx*SK),int(dy*SK))*a
     def ord(s,B,t,ud,mu=BLY):
         for i,(w,t0,*_) in enumerate(B.o):
-            u=sm(-.045,.05,t-t0)*(1-sm(ud-.10,ud,t))
+            u=sm(-.045,.05,t-t0)*(1-sm(ud-.05,ud,t))
             if u<=0: continue
             x0,y0,m=B.maske(i,.0); g=cv2.GaussianBlur(m,(0,0),7*SK); q=m*(.80+.45*(1-g)); U,q=_udsnit(s.D,x0,y0,q)
             if U is not None: U+=(q*u*1.25)[...,None]*mu

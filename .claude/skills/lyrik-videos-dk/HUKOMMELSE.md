@@ -428,6 +428,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Røntgen er en hel stil for sig selv** (klassen `Xray` i `film.py`): det skjulte kan komme frem præcis på ordet, og våben og stoffer kan vises stiliseret.
 - **Match-klip på en cirkel** (sigtekorn til skål) er den bedste overgang, vi har lavet på denne motor. Led efter to runde ting, der følger efter hinanden i teksten.
 - **Lav en hel render tidligt og kig på den i fuld størrelse.** Den tager 6 minutter, og den viste fem fejl, som prøvearkene skjulte (se §BD). Regn med to gennemløb.
+- **Tjek hver linjes sidste ord på den færdige film.** Synges næste linje lige bagefter, når ordet ikke at blive set. Løsningen er `_plads()` (§BD), og den kan bruges i alle motorer, der viser ordene én linje ad gangen.
 - **Fotos uden konto:** StockSnap og Burst virkede, da Openverse og Wikimedia var lukket. Worldvectorlogo har Richard Mille og Off-White; begge ligger nu i logobiblioteket (246).
 
 ## Lært af Indlæser (2026-12-25)
