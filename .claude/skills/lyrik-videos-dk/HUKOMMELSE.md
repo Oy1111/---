@@ -4,6 +4,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
+- **2026-12-25 formiddag:** ny sang: **Volkan – Bimmer Eller Benza, 55 sekunder**. Link og tekst kom med, **mp3'en manglede**. Idéen ("Indlæser": en bilannonce, hvor billedet loader langsomt på en skærm i ægte pixels), motoren og tre prøvebilleder ligger i `bimmer-eller-benza/` på `claude/amazing-lovelace-yb44kt`. **Mangler: mp3'en og brugerens svar.** Så begynd ved ordtiderne, og brug scene-planen i mappens README.
 - **2026-12-25, kl. 01.06 dansk tid (nyeste, da de 16 klip var ved at være færdige):** "gem alt. men husk lav en ny stil og ny ide for hver ny edit".
   - **Hver ny edit får en stil og en idé, der aldrig er brugt.** `vaelg_stil.py` trækker ikke gamle stile mere (chancen er 0), og materialer fra de korte klip tæller som brugt. Er en pulje ved at være tom, siger scriptet det, og så skrives der nye ind.
   - Gamle stile, også de 16, kommer kun igen, når brugeren siger navnet, nummeret eller referencen.
