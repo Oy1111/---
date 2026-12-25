@@ -1,47 +1,32 @@
-# Volkan – Bimmer Eller Benza (55 s) · stil: "Indlæser"
+# Volkan – Bimmer Eller Benza · Indlæser
 
-**Status 2026-12-25: venter på mp3'en.** Beskeden havde link og tekst, men ingen lydfil, og den ligger ikke på nogen gren. Idé, udseende, motor og tre prøvebilleder er færdige. Når sangen kommer: lyd og ordtider → scener → render.
+**Lavet og sendt 2026-12-25.** 55,2 sekunder (92 slag = 23 takter ved 100 BPM), 1080x1920, 30 billeder i sekundet, looper.
 
-**Idéen i én sætning:** Hele videoen er en bilannonce på en skærm i mørke, hvor billedet loader på et elendigt langsomt internet. Hver gang han synger "vi venter", snurrer loading-hjulet, og for hvert omkvæd bliver pixlerne finere, til man kan se, om det er en bimmer eller en Benza.
+![](../.claude/skills/lyrik-videos-dk/stile/preview/indlaeser.jpg)
 
-**Trukket:** udseende `skaerm`, form `afsloering`, én tagning uden klip, kameraet kører sidelæns, ren skrift (Anton). Linket er en musikvideo, så coveret styrer kun farverne (kold grå og sort fra p-kælderen). Rapperen er ikke med. Accentfarven er ravgul som et blinklys.
+**Idéen:** *Og vi venter*. Hele videoen er en bilannonce på en skærm i mørket, og billedet loader ulideligt langsomt. For hvert omkvæd bliver klodserne finere, til man endelig ser, om det er en bimmer eller en Benza. Så er den solgt.
 
-| Fil | Gør |
+Linje for linje, hvad der blev rettet, og reglerne for stilen: skillets `references/scene-opskrifter.md` §BC. Motoren til nye videoer: skillets `template/lys/skaerm/`.
+
+| Fil | Hvad |
 |---|---|
-| `kode/foto.py` | annoncens to fotos: brugerens BMW og Mercedes i en rigtig p-kælder med tændte lygter |
-| `kode/skaerm.py` | motoren: `film(P, cx, cy, z, tx, ty, ro)` filmer en side i ægte LCD-pixels (rød, grøn, blå) med perspektiv, uskarphed, fingeraftryk og støv. `loader` og `klodser` er billedet, der loader |
-| `kode/proeve.py` | siden, hjulet, fejlboksen og de tre prøvebilleder (`ark3.sh`) |
+| `kode/film.py` | kameraets vej, teksten, lighteren, røgen og render |
+| `kode/side.py` | annoncen, fotoet i klodser, alle vinduerne, musen, SOLGT og LIKE/FØLG/SKRIV |
+| `kode/skaerm.py` | motoren: rigtige LCD-pixels, glas, dybde og bevægelsessløring |
+| `kode/data.py` | kortet over Vestre (OpenStreetMap), huset og de parkerede biler |
+| `kode/foto.py` | BMW og Mercedes i en rigtig p-kælder |
+| `kode/proeve.py`, `ark3.sh`, `proevebilleder.jpg` | de tre første prøvebilleder |
+| `lyd/lav.py`, `lyd/ord.json` | klip og loop af sangen, og de 181 ord med tid |
 
 ```bash
-export ROD=/en/arbejdsmappe; S=.claude/skills/lyrik-videos-dk/template
-pip install opencv-python-headless skia-python numba scipy soundfile; apt-get install -y libegl1 libgl1
-python3 -I $S/lys/hent.py $ROD/hent hdri:parking_garage acg:Fingerprints001
-cd bimmer-eller-benza/kode && python3 foto.py && ./ark3.sh        # -> $ROD/p.jpg
+export ROD=/en/tom/arbejdsmappe TRAADE=1
+pip install opencv-python-headless skia-python scipy soundfile numba
+L=.claude/skills/lyrik-videos-dk/template/lys
+python3 $L/hent.py $ROD/hent hdri:parking_garage hdri:stuttgart_suburbs acg:Fingerprints001
+curl -o $ROD/vestre.osm 'https://api.openstreetmap.org/api/0.6/map?bbox=12.5215,55.6575,12.5370,55.6675'
+cd bimmer-eller-benza/kode && python3 foto.py && python3 data.py
+../../$L/vaerktoej/byg.sh film.py indl 1656                                  # 5 minutter med fire processer
+../../$L/vaerktoej/lever.sh indl $PWD/../lyd/loop.wav $ROD/ud.mp4 22          # loop.wav laves af lyd/lav.py ud fra mp3'en
 ```
 
-## Linje → det, der sker på skærmen (tiderne sættes, når lyden er her)
-
-| Linje | På skærmen |
-|---|---|
-| Hvis de ikke rammer millen i morgen, prøver de igen ugen efter | fejlboks "Ramte ikke millionen. Prøver igen om 7 dage", og markøren trykker *Prøv igen* på "igen" |
-| Imens de deler poser i gården | *Del*-menuen folder ud, og poserne bliver sendt som filer |
-| sidder drengene inde i Vestre | kortet zoomer ind på Vestre Fængsel, og adgang nægtet-gitteret går ned |
-| Drømmer om en bimmer eller benza | klodserne samler sig til BMW'en på *bimmer* og til Mercedesen på *benza*, finere for hver gang |
-| Og vi venter og vi venter | loading-hjulet med det ægte mærke i midten, og procenten går i stå |
-| Efter 2-15, gider ikke ældre | årgangs-skyderen trækkes op, og de gamle biler ryger ud af listen |
-| Sørger for et hus til den ene af mine forældre | huset loader i en ny fane: "Til: Mor" |
-| For den anden var der aldrig til at hjælpe mig | *Hjælp* bliver trykket på: "Far blev ikke fundet" (404) |
-| Da jeg havde brug for ham / har ikk' brug for ham | kontakten *Far*: ulæste beskeder, og så *Slet kontakt?* |
-| at elske mit barn eller viv | baggrundsbilledet: barnehånd i en stor hånd |
-| Og selvom jeg har meget modgang | fejlbokse stabler sig op på slaget |
-| Læner mig tilbage, tænder, gør mit hoved lam | skærmen dæmpes og bliver langsom, en glød spejler sig i glasset |
-| Så jeg køber kun en bil for at outshine ham | lysstyrken skrues helt op, og forlygterne brænder ud gennem skærmen |
-| LIKE / FØLG / SKRIV | knapperne under annoncen |
-| loop | "Forbindelsen blev afbrudt" → siden henter forfra, første klods er første billede |
-
-## Målt på prøven
-- 40 billeder i bevægelse, komprimeret til 720p med 1,8 Mbit: pixelmønstret holder, og gennemsnitligt flimmer pr. felt er 0,5 ud af 255.
-- Look-tjek: alle fem mål består (ro 0,26 · farve 0,10 · kanter 0,06 · kulører 2,3 · lys 0,26). Kornet skal være lavt (`korn=.022`), ellers falder "ro" til 0,05, fordi pixels og støv allerede er fin struktur.
-- 1 sekund film renderer på cirka 8 sekunder med fire processer.
-- z over 6 viser hver pixel tydeligt, z under 3 er et rent foto. Overskriften på siden skal være væk (`top=0`), når teksten ligger over den.
-- `biler.dk` og lignende domæner kan være rigtige sider. Brug sangens titel i adresselinjen.
+Sangen, videoen og `loop.wav` ligger ikke i repoet. Klippet begynder 14,59 s inde i mp3'en. Kortet er © OpenStreetMaps bidragydere. BMW- og Mercedes-mærkerne tilhører BMW og Mercedes-Benz.

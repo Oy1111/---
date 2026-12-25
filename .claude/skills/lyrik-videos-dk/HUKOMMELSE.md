@@ -4,7 +4,8 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
-- **2026-12-25 formiddag:** ny sang: **Volkan – Bimmer Eller Benza, 55 sekunder**. Link og tekst kom med, **mp3'en manglede**. Idéen ("Indlæser": en bilannonce, hvor billedet loader langsomt på en skærm i ægte pixels), motoren og tre prøvebilleder ligger i `bimmer-eller-benza/` på `claude/amazing-lovelace-yb44kt`. **Mangler: mp3'en og brugerens svar.** Så begynd ved ordtiderne, og brug scene-planen i mappens README.
+- **2026-12-25 formiddag:** ny sang: **Volkan – Bimmer Eller Benza, 55 sekunder** ("Lav den 55 sec lang"). Link og tekst kom først, mp3'en lige efter. **Videoen er lavet og sendt samme dag** som *Indlæser*: en bilannonce på en skærm i ægte pixels, hvor billedet loader hele sangen. Kode og ordtider: `bimmer-eller-benza/` på `claude/amazing-lovelace-yb44kt`, opskrift §BC. **Mangler: brugerens svar.**
+  - Mangler mp3'en i en bestilling, så sig det med det samme, og lav idé, udseende, motor og prøvebilleder imens. Så er der kun ordtider og scener tilbage, når den kommer.
 - **2026-12-25, kl. 01.06 dansk tid (nyeste, da de 16 klip var ved at være færdige):** "gem alt. men husk lav en ny stil og ny ide for hver ny edit".
   - **Hver ny edit får en stil og en idé, der aldrig er brugt.** `vaelg_stil.py` trækker ikke gamle stile mere (chancen er 0), og materialer fra de korte klip tæller som brugt. Er en pulje ved at være tom, siger scriptet det, og så skrives der nye ind.
   - Gamle stile, også de 16, kommer kun igen, når brugeren siger navnet, nummeret eller referencen.
@@ -418,7 +419,19 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Prøv mærkets egen hjemmeside, når Wikimedia er lukket** (Glock virkede; Ray-Ban og New Era gjorde ikke). Kan logoet ikke hentes, så skriv navnet som tekst. Tegn det ikke efter hukommelsen.
 - **Demucs kan være lukket (429 fra Hugging Face).** Spleeter fra GitHub klarer 70 s på 3 s og er god nok til ordtider.
 
+## Lært af Indlæser (2026-12-25)
+
+- **En skærm bliver først til et foto, når man kan se, at det er en skærm:** tre striber pr. pixel, dybdesløring mod kanterne, fingeraftryk og støv i glasset, og et kamera, der aldrig står helt stille. Så kan en flad hjemmeside bestå look-tjekket.
+- **Læg teksten på lærredet og ikke på skærmen.** Ordene er store og rene foran, og vinduerne siger vittigheden med små ord bagved.
+- **Lad brugeren af skærmen spille linjen.** Musen, der klikker præcis på nøgleordet, er det, der binder ord og billede sammen. Skriv musens vej som en liste af (tid, x, y).
+- **Ét kamera og vinduer i to kolonner:** hvert vindue popper op på den modsatte side af det forrige, så kameraet glider 200 px sidelæns for hver linje. Det giver tempo uden et eneste klip.
+- **Ordtider med tre stemmer:** CTC på vokal og på hele mixet var enige på næsten alle ord. De seks, de var uenige om, blev afgjort af Parakeet v3 (`template/timing/README.md`). CTC'en skriver selv ingenting på denne sang, men passer alligevel teksten til lyden.
+- **Rigtige kort er gratis:** OpenStreetMap giver veje og bygninger for et lille område (`template/lys/skaerm/kort.py`). Skriv "© OpenStreetMap" i leveringen.
+- **Lukket den dag:** Openverse (dagens kvote), Wikimedia (for mange kald), Octen (betaling). Poly Havens 360°-fotos har rigtige huse og parkerede biler, som kan skæres ud med `pano.udsnit`.
+
 ## Lavede videoer på denne gren
+
+- 2026-12-25: Volkan - Bimmer Eller Benza · Indlæser ("Og vi venter" = en bilannonce, hvor billedet loader hele sangen på en skærm i ægte pixels; ét kamera uden klip, 20 vinduer og hændelser på ordet, BMW og Mercedes med de ægte mærker, det rigtige kort over Vestre Fængsel; 55,2 s = 92 slag = 23 takter ved 100 BPM, looper: hele verset og omkvædet). RAPFRADK, "POV: du venter på din drømmebil", LIKE/FØLG/SKRIV. Rapperen er ikke med. Projekt: `bimmer-eller-benza/`.
 
 - 2026-12-25: De 16 · ét klip på 9-12 sekunder efter hver af brugerens referencer, på brugerens egne sange: Stepper (Plakaten), Halloween (Neonbyen), Tidligt op (Duggen), Hot (Tanken), Nik & Jay (YouTube 2012), Drama i gården (Billedbogen), Outside (Muren), 100 % (Projektoren), Fængselsbrev (Persiennen), Ingen introduktion (Lysbordet), Love Over Money (Navy streg), Offline (To telefoner), 16 (Natlejligheden), Pull Up (Revet fotokopi), Enzym (Grøn ild), Sugo (Bagruden). Alle looper. Kode: `template/lys/de16/`, opskrift §BA.
 - 2026-12-24: D1ma, Vc Barre - Come my Way · Magneten ("Come my way" = en rød magnet på et sort bord; 170.000 jernspåner samler sig til Vc Barres foto, en Mercedes, et æsel, en galakse, Muybridges hest og titlen, og rigtige ting ligger ovenpå; 40 skift, 55,13 s = 125 slag ved 136 BPM, looper: hele Vc Barres vers, D1mas vers og omkvædet, og introen som bro tilbage). Svensk og dansk: RAPFRADK, "POV: alt kommer din vej". D1ma er silhuetten fra coveret "Tom Indeni", og linkets cover er med som en ting, der bliver revet over og samlet af et lyn. Magneten er eneste Blender-ting. Brugeren har ikke svaret endnu. Projekt: `come-my-way/`, motor: `template/lys/magnet/`.

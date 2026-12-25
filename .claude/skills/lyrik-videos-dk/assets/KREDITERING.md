@@ -32,4 +32,14 @@
 | 16 | hunden JM6KOTW1NW (StockSnap) | CC0 | `klargoer.py` |
 | 5, 16 | skriften Comic Neue | OFL | Fontsource |
 
+## Indlæser (Volkan – Bimmer Eller Benza, 2026-12-25)
+
+| Ting | Kilde | Licens |
+|---|---|---|
+| BMW'en og Mercedesen | brugerens egne billeder (`template/ting/maerker/foto/`) | brugerens |
+| p-kælderen, huset og de parkerede biler | Poly Haven: `parking_garage` og `stuttgart_suburbs` | CC0 |
+| fingeraftryk og støv på glasset | ambientCG: `Fingerprints001` | CC0 |
+| kortet over Vestre Fængsel | OpenStreetMaps bidragydere | ODbL, skriv "© OpenStreetMap" |
+| BMW-mærket og Mercedes-stjernen | `template/ting/maerker/` | varemærker, tilhører BMW og Mercedes-Benz |
+
 **Rapperens billeder** (pressefoto, cover, musikvideo) tilhører fotografen og pladeselskabet. `stile/rapper.py` skriver kilderne i `kilder.txt`. Læg dem ikke i repoet, men i videoens arbejdsmappe, og skriv i leveringen, hvor de kommer fra.

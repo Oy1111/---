@@ -1432,3 +1432,44 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - **Kun de ændrede billeder blev regnet om** (157 af 1.654) og sat ind i de færdige bidder. Det tog to minutter i stedet for syv.
 
 **Regler for stilen:** alt, der ikke er af metal, er spåner; alt af metal ligger ovenpå og kan trækkes. Rapperen er altid et billede af spåner, en silhuet eller et tryk. Ingen våben i nærheden af dem. Skift aldrig accentfarve.
+
+## BC. Indlæser: en bilannonce på en skærm, hvor billedet loader hele sangen ("Volkan – Bimmer Eller Benza", ny idé, 2026-12-25)
+
+**Idéen i én sætning:** *Og vi venter*: hele videoen er en bilannonce, hvor billedet loader på ulideligt langsomt internet, og for hvert omkvæd bliver klodserne finere, til man endelig ser, om det er en bimmer eller en Benza. Så er den solgt.
+
+**Lodtrækning:** skærm, afsløring, én tagning uden klip, kamera der kører sidelæns, ren skrift, coveret kun som farver, rapperen ikke med. Accentfarve: ravgul som et blinklys. Kode: `bimmer-eller-benza/kode/`, og motoren alene i `template/lys/skaerm/`. 55,2 s = 92 slag ved 100 BPM, 1656 billeder, ca. 7 minutter med fire processer.
+
+| Tid | Linje | Det, der sker på skærmen |
+|---|---|---|
+| 0,0 | (slaget) | grove klodser og hjulet "Indlæser …", noten "POV: du venter på din drømmebil" |
+| 0,5 | Hvis de ikke rammer millen i morgen | opsparingen løber mod 1.000.000 og stopper på 999.900: "Ramte ikke millen" |
+| 2,6 | prøver de igen ugen efter | musen klikker *Prøv igen* på *igen*, og ugedagene tændes én ad gangen |
+| 5,5 | Imens de deler poser i gården | delemenuen: *pose_01.zip* til *pose_04.zip* (en zip-fil er en lynlåspose), til "Gården" |
+| 7,4 | sidder drengene inde i Vestre | det rigtige kort: tre prikker kører ind i den krydsformede bygning, tremmer smækker ned på *Vestre* |
+| 9,2 | Drømmer om en bimmer eller benza | kameraet kører ud, og klodserne samler sig næsten til en bil |
+| 11,2 | Efter 2-15, gider ikke ældre | "Årgang efter" ruller til 2015, en 316i og en C180 streges over og glider væk |
+| 13,4 | Sørger for et hus til den ene af mine forældre | et hus loader færdigt på *hus*. Køber: *Mor*, og *Far* bliver grå |
+| 16,1 | For den anden var der aldrig til at hjælpe mig | søgefeltet "Hjælp": *far* → 404, "Far blev ikke fundet" på *hjælpe* |
+| 18,2 | Da jeg havde brug for ham ×2 | beskeder til Far: "Ikke leveret" to gange, "Sidst set: aldrig" |
+| 20,6 | Har ikk' brug for ham til at leve mit liv | "Slet »Far«?", og der bliver klikket på *liv* |
+| 22,7 | Og jeg får ikk' brug for ham ×2 | "Gendan »Far«?" *Nej* på begge *ikk'*, og "Spørg ikke igen" krydses af |
+| 25,4 | Til at lære at elske mit barn eller viv | hjertet fyldes, en børnetegning tegner sig selv, og en ring kommer frem |
+| 27,9 | Og selvom jeg har meget modgang | et fejlvindue pr. stavelse, og så tyve i en hale |
+| 30,2 | Læner mig tilbage, tænder, gør mit hoved lam | kameraet læner sig tilbage, en lighter spejler sig i glasset og viser fingeraftrykkene, og så svømmer skærmen ("svarer ikke") |
+| 32,6 | Ved du elsker biler, prøver på at gør' det sam' | "din bil" bliver kopieret til "din bil – kopi", og kopien er i klodser |
+| 34,7 | Så jeg køber kun en bil for at outshine ham | *Køb nu*, "Kun 1 bil", og lysstyrken skrues op til 100 %, til forlygterne brænder igennem |
+| 38,0 | omkvæd 1 | grove klodser, hjulet med Mercedes-stjernen: 44 %, "Resterende tid: 7 år" |
+| 42,8 | omkvæd 2 | finere klodser, hjulet med BMW-mærket: 99 %, "Stadig 99 %" |
+| 47,5 | omkvæd 3 | helt skarp BMW på *bimmer* og Mercedes på *benza*. På *venter*: SOLGT |
+| 51,2 | (og vi venter) | LIKE, FØLG og SKRIV er annoncens knapper, og musen klikker på dem |
+| 54,6 | og vi venter | siden genindlæses, og klodserne og hjulet er første billede igen |
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Kortet blev hængende i omkvædet**, fordi vinduet lukkede for sent. Når kameraet kører ud, skal alle vinduer være lukket: luk dem i det øjeblik, kameraet begynder at køre.
+- **De første klodser var for grove til, at man anede en bil.** 22 px i vers, 13, 7 og 1 i omkvædene giver en rigtig afsløring.
+- **"TÆNDER" stod kun i 0,2 sekund**, fordi næste linje begynder lige efter. Korte ord skal stå i samme blok som linjen efter.
+- **Lighterens flamme forsvandt foran de hvide vinduer.** Genskin i glas kan kun ses mod det mørke. Den blev flyttet over i den mørke side.
+- **Rystelsen på slaget må ikke give bevægelsessløring.** Kameraets fart regnes uden rystelsen, ellers bliver hvert slag uskarpt.
+- **Vandmærket står på y = 800** i hele videoen, for vinduernes tekst ligger midt i billedet.
+
+**Regler for stilen:** hver ting er et vindue, en knap eller et billede på skærmen. Kun lighteren og røgen er ude i rummet, og de ses som genskin i glasset. Ravgult er det eneste, der lyser. Musen gør alt det, linjen siger, præcis på ordet.

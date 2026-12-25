@@ -206,6 +206,13 @@ Brugt nu: **en magnet og jernspåner** (*Come my way* = alt kommer hans vej, §B
 - **Paternosteren** (rejse, én tagning, rigtigt lys) · Den gamle elevator uden døre på Københavns Rådhus, som aldrig stopper. *Hver etage glider forbi med linjens ting i lyset fra gangen, og den, der ikke når ud på ordet, må en tur mere.* · den kører rundt oppe og nede, så loopet er der af sig selv. Til sange om op- og nedture, penge og at blive hængende.
 - **Sikringsskabet** (rigtige ting i rigtigt lys, næsten ingenting) · Et gammelt eltavleskab med håndskrevne mærkater: HJERTET, GADEN, MOR, PENGE. *Hver linje slår en sikring til eller fra, og lyset falder på den ting, der hører til. På det værste ord springer hovedsikringen.* · én sikring bliver sat i igen. Til sange om at brænde ud, slukke for nogen eller få strøm på.
 
+## 3h. Efter Indlæser (2026-12-25)
+
+Brugt nu: **et billede, der loader langsomt på en skærm** (*og vi venter* = indlæsning, Volkan, §BC). Motoren `template/lys/skaerm/` må gerne bruges igen, men så med en anden skærm end en annonce med vinduer: et kassedisplay, en bilradio, en babyalarm eller et ur.
+
+- **Telefonkøen** (rigtig ting, tæller) · En gammel fastnettelefon med lille display under én lampe: "Du er nummer 14 i køen." *Tallet falder for hver linje, røret bliver lagt på og taget op på slaget, og ledningen snor sig til den næste ting.* · til sidst er han nummer 1, og så bliver der lagt på. Til *vente*, *ringe*, *ingen svarer*
+- **Synshallen** (rigtigt lys, billedserie) · En bil på liften i synshallen, set nedefra og oppefra med lygte. *Hver linje er et punkt på synsrapporten: godkendt, bemærkning eller nedlagt.* · stemplet på nøgleordet er *Godkendt* eller *Ikke godkendt*. Til *biler*, *fejl*, *holder den*, *gammel*
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

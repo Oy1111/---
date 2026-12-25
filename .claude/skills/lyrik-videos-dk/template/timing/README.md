@@ -37,3 +37,11 @@ Whisper turbo på drill-vokal med autotune/808 gav mest opdigtet tekst. Når tek
 Triol-fælde ("Hun sagde", 144 BPM): autokorrelationen gav både 0,62 s og 0,42 s som toppe. Kør autokorrelationen pr. frekvensbånd (kick, snare, hihat) og se efter takt-toppen (4 slag = 1,67 s): den afgør, at slaget er 0,4166 s. Forfin perioden over hele sangen (fejl på 1 ms bliver 0,1 s efter 100 slag). CTC på både vokal og mix virkede igen: 18 linjer, alle ord ankret i `tekst.txt`, og `gen.py` springer fuldt ankrede spænd over, så `syl.json` ikke behøves.
 
 Punkteret-hihat-fælde ("Mowgli – CPH Platform Freestyle", 2026-12-20): kam-scanningen gav 136 BPM (0,441 s), men linjerne kom hver 2,35 s. Båndvis autokorrelation (kick 30–120 Hz) gav takten 2,356 s = 4 × 0,589 s → 102 BPM; 0,441 s er en punkteret ottendedel (3-3-2-hihats). Tjek altid, om linjeafstanden er et helt antal takter af det fundne tempo. Nedslaget er den fase, hvor kick og snare er stærkest i takt-perioden, og hvor linjerne starter lige efter.
+
+## Tredje stemme: Parakeet v3 ("Bimmer Eller Benza", 100 BPM, 2026-12-25)
+
+CTC-modellen gav en helt tom tekst på denne sang, når den selv skulle skrive, men forced alignment af den kendte tekst virkede: vokal og mix var enige inden for ca. 0,02 s på næsten alle ord. Kun seks steder var de uenige (korte ord som *og*, *vi*, *ham* efter en pause). De blev afgjort med **`sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8`** fra samme GitHub-side (tag `asr-models`). Den kan dansk og giver tider pr. ordstykke, og den er bedre end Whisper til at se, *hvornår* et ord begynder. Rettelserne står i `FIX` i `bimmer-eller-benza/lyd/lav.py`.
+
+- **Fælde, hvis Viterbi skrives om i numba:** gem ikke tilbagesporet som int8 og træk det direkte fra (`s -= bp[t, s]` løber over efter 127). `ctc_align.py` her bruger almindelige heltal og er i orden.
+- **Find tempoet i mange takter ad gangen:** autokorrelation ved 1, 2, 4 … 48 takter skal give samme slag. Her gav alle 0,600 s.
+- **Begynd loopet, hvor stemmen er stille** (vokal-envelopen), og glid 35 ms fra lyden lige før klippets start ind i slutningen.

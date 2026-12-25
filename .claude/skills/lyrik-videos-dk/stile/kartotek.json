@@ -1057,5 +1057,15 @@
   "opskrift": "§BA",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/bagruden.jpg",
   "ogsaa": "carmon 47 bagrude bilrude køretur nat politi betjent blokken jamaika sugo kabine U1"
+ },
+ {
+  "navn": "Indlæser",
+  "ud": "skaerm",
+  "kort": "En bilannonce på en skærm i mørket, filmet så tæt på, at man ser hver pixel. Billedet loader ulideligt langsomt, og for hvert omkvæd bliver klodserne finere, til man ser, om det er en bimmer eller en Benza",
+  "sang": "Volkan – Bimmer Eller Benza",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/skaerm/",
+  "opskrift": "§BC",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/indlaeser.jpg",
+  "ogsaa": "loader loading indlæsning pixel pixels lcd skærm annonce bilannonce bimmer benza bmw mercedes volkan venter klodser vinduer fejl internet"
  }
 ]

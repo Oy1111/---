@@ -33,6 +33,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Niende sted, hele videoen:** `magnet/` er 170.000 jernspåner på et sort bord med en rød magnet: fotos, biler, dyr og ord samler sig af spåner, og rigtige ting ligger ovenpå (Magneten, Come my Way, §BB). Der ligger også ting klippet fri til alle stile: håndjern, kromkranie, stopskilt, stilet, redningskrans, galakse, æsel og en galopperende hest. Se `magnet/README.md` og `magnet/oversigt.jpg`.
 
+**Tiende sted, hele videoen:** `skaerm/` er en skærm filmet tæt på: rigtige LCD-pixels, dybdesløring, fingeraftryk og støv på glasset, bevægelsessløring og et kamera, der kører hen over en side med vinduer, knapper, mus, kort og et billede, der loader i klodser (Indlæser, Volkan, §BC). Se `skaerm/README.md`.
+
 ## I gang
 
 ```bash
