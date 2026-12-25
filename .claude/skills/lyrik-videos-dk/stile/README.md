@@ -1,6 +1,6 @@
 # Stil-bibliotek
 
-Alle stile, der er lavet til lyrik-videoerne: 103 i alt. **Brugeren kan sige navnet på en af dem, så bliver den brugt** (brugeren 2026-12-24). Kilden er `kartotek.json`; tabellerne her er til at kigge i.
+Alle stile, der er lavet til lyrik-videoerne: 104 i alt. **Brugeren kan sige navnet på en af dem, så bliver den brugt** (brugeren 2026-12-24). Kilden er `kartotek.json`; tabellerne her er til at kigge i.
 
 | Vil du … | så kør (fra repoets rod) |
 |---|---|
@@ -131,6 +131,7 @@ Neonlys-film · Vaskekælderen · Andedammen · Bordet sejler · Piñataen · Gi
 | **Den røde tråd** | Coveret er blevet levende: værelset, manden bagfra og planten er klippet ud af det mørkeblå cover, og ca. 30 nye ting er tegnet i samme hvide streg med ujævn trykkant. Den eneste farve er vinen, som løber fra scene til scene og fylder manden, planten, flaskerne og bogstaverne. Hver linje har sin egen vittighed tegnet på tingene (FEJL 3:16, IKKE DRIKKEVAND, HOKUS POKUS, dage uden rødvin). Til sidst vender hele værelset på hovedet, og det er loopet. Mørkeblå, hvid og vinrød; Londrina Solid | Ukendt Kunstner – Jesu Blod | `jesu-blod/` | §AQ | ![](preview/den-roede-traad.jpg) |
 | **Skyggehånden** | *Tag min hånd*: hele filmen er skyggerne af to hænder på en væg i solen. Lyset viser, hvor vi er (vindue, persienne, fly, kirke, vand, tremmer), og hænderne spiller hver linje: griber hinanden, bliver til en fugl, rider på bølger, bøjer tremmer, snakker, går. Skyggerne rører ved rigtige ting: iPhone, Rolex, stikkontakt, kalender, guldring, plaster. Teksten er sort maling på væggen med ét ord i coverets lyserøde. Overgangene sker i selve lyset. Kronen er den eneste ting fra Blender | Benny Jamz, Gilli, Kesi – Hajde | `hajde/` | §AW | ![](preview/skyggehaanden.jpg) |
 | **Opslaget** | ABG = *anybody can get it*: et opslag med 17 strimler på en mur om natten, som alle kan rive af. Ét kamera, ingen klip, og alt sker med papir: det vendes, brænder, krølles, glider, får huller, rives af, klistres til og blæses væk. Rapperen er fotokopier, som der bliver tegnet på med tusch. Kold mur, varm gadelampe, neongul og ren Anton. Strimlerne tæller de 17, og til sidst er opslaget fyldt op igen | Quando Rondo – ABG | `abg/` | §AX | ![](preview/opslaget.jpg) |
+| **Magneten** | *Come my way*: en rød magnet på et sort bord, og alt kommer dens vej. 170.000 jernspåner samler sig til Vc Barres foto, en Mercedes, et æsel, en galakse, Muybridges hest og titlen, og imellem ligger de rigtige ting: håndjern, Hennessy-etiket, AMG i krom, stopskilt, rød stilet, Rolex, danske sedler og mønter. To ens poler er *ingen besties*, og D1ma er *made in stars*. Feltlinjerne er ægte, og hvert ord skubber spånerne væk, når det lander. Én lampe, gråt og sort med rød som den eneste farve; magneten er den eneste ting fra Blender | D1ma, Vc Barre – Come my Way | `come-my-way/` | §BB | ![](preview/magneten.jpg) |
 
 Opskrifterne ligger i `.claude/skills/lyrik-videos-dk/references/scene-opskrifter.md`.
 
