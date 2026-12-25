@@ -75,3 +75,14 @@
 | gummistøvler, studielys, metal | Poly Haven, ambientCG | CC0 |
 | Rolex, Off-White, BMW, Apple, Mercedes | `template/ting/maerker/` | varemærker, tilhører ejerne |
 | billede fra musikvideoen, linkets cover og covers til Koldt Herinde, 1010, B.O. Bop/Wawa og Gelato | YouTube, Deezer, iTunes | tilhører fotograf, kunstner og pladeselskab. Ligger ikke i repoet |
+
+## Uendeligt zoom (Tobias Rahim, Andreas Odbjerg – Stor Mand, 2026-12-25)
+
+| Ting | Kilde | Licens |
+|---|---|---|
+| vækkeur, dollar, brødrister, hus, sko på vej, kanal, måne, øl, asfalt, silhuet, gade, papirbåd, roser | StockSnap; numrene står i `template/lys/zoom/eksempel/hent.py` | CC0 |
+| hænderne | Burst (Shopify): `hands-hold-red-apple` | Burst-licensen, fri brug |
+| kortet over Danmark | Natural Earth (10 m) | public domain |
+| kortet over Aarhus | OpenStreetMaps bidragydere | ODbL, "© OpenStreetMap" står på kortet i filmen |
+| de to kunstnere | billeder fra den officielle musikvideo (YouTube `HfmWPfqyYyY`), pressefotos fra Deezer (kun omridset) | tilhører fotograf, kunstnere og pladeselskab. Ligger ikke i repoet |
+| Evergreen | evergreen-marine.com, nu i `template/ting/maerker/` (`evergreen`, `evergreen-line`) | varemærke, tilhører Evergreen Marine |

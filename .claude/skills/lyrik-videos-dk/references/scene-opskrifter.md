@@ -1616,3 +1616,40 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - **Korn .026** gav ro nok i look-tjekket.
 
 **Regler for stilen:** brillen er den eneste faste ting, og den bliver aldrig sat på rapperens ansigt. Baggrunden er altid samme verden som i glasset, bare sløret. Ét motiv pr. glas.
+
+## §BG Uendeligt zoom (Tobias Rahim, Andreas Odbjerg – Stor Mand, 2026-12-25)
+
+**Idéen i én sætning:** kameraet trækker sig ud hele vejen, og hvert billede viser sig at være en lille ting i det næste, til man til sidst ser, at det hele sidder på én stor mand. Han står selv som et lille billede på kortet over Jylland, som filmen begyndte med.
+
+**Lodtrækning:** udseende *streg* (tegnet streg på rigtige fotos), medie *kuglepen*, to farver og papir, form *fortælling*, kamera "trækker sig ud, så helheden først ses til sidst", coveret slet ikke, rapperen som en ting. **Farverne kommer fra musikvideoen:** gule skjorter og blå skrift.
+**Rammen:** 55,89 s = 136 slag = 34 takter ved 146 BPM, 1677 billeder. Udsnit fra 0:06,55: hele første vers, broen og det første omkvæd til og med "En stor mand som dig". RAPFRADK, note "POV: du danser med en stor mand for første gang", LIKE / FØLG / SKRIV i kuglepen ved siden af manden. Kode: `template/lys/zoom/`.
+
+| Tid | Tekst | Billedet, og hvad det sidder på bagefter |
+|---|---|---|
+| 0,2 | Jeg' i Jylland, brænder Cali-weed | kortet over Danmark med Jylland i gult; jointen tændes på *Cali*. Kortet er etiketten på … |
+| 3,2 | Min' tanker kører om en Evergreen | … en plade. Den drejer, og et containerskib med det ægte EVERGREEN-logo sejler rundt på den (en evergreen er også en sang) |
+| 6,5 | Vi teamer op om godt halvanden time | … et vækkeur. Viserne løber præcis halvanden time, og to tegnede mænd giver high five |
+| 9,8 | På Grønnegade med et dollargrin | … et klistermærke på en dollar. Gadeskiltet kommer på *Grønnegade*, og på *dollargrin* bliver der tegnet et grin og to dollartegn |
+| 13,1 | Du siger, du ruller op, hvis jeg rister | … brødet i en brødrister. Papiret *RULLER OP* bliver rullet sammen, og på *rister* springer brødet op |
+| 17,3 | Imens morgenerne bli'r til nætter | … vinduet i et hus. Solen går ned, månen op, og himlen bliver skraveret blå. De to sidder på taget |
+| 20,4 | Alle er blå – blå silhuetter | … ryggen på en af fem silhuetter, der bliver skraveret blå på ordet |
+| 23,6 | Jeg vil bar' gå endnu længere med dig | … et billede på en vej. Fodsporene går længere og længere væk |
+| 28,0 | Driver langs åen | … et sejl på en papirbåd, der driver ned ad den rigtige å på kortet over Aarhus |
+| 30,1 | jeg ser månen bli'r blokeret af dig | … månen. Den store mand træder ind foran den på *blokeret* |
+| 34,5 | Ned' på Den Sidste er vi de første til at gå vores vej | … ølbrikken fra Den Sidste. De to går ud af billedet |
+| 40,3 | Ta'r dig ind, ta'r dig nu, ta'r dig sommeren ud | … juni på en kalender. Juni, juli og august bliver revet af, og september er tom med et hjerte |
+| 43,7 | Her, jeg gi'r dig mit hjerte i Århus | … Aarhus klippet som et hjerte i to hænder, med byskiltet på *Århus* |
+| 47,7 | Har aldrig danset med en stor mand | … et frimærke på et kæmpe bukseben. Den lille mand danser på tagene mellem benene |
+| 51,9 | En stor mand som dig | … hele den store mand over Aarhus (domkirken, rådhustårnet, ARoS' regnbue) med en målestok: STOR |
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Å-ringen rammer linjen over.** Rækker med Å skal have 15-20 px mere luft.
+- **Alt på det forrige billede skal sidde fast på det, der bevæger sig** (`foelg = True`). Ellers hopper hjertet og frimærket, når zoomet begynder.
+- **Kameraets rette vinkel til næste billede** må først komme, når det er i gang: ur-visere og båden vokser op, mens zoomet kører, ellers dækker de hele skærmen i første billede.
+- **Et rundt hul kræver flader med ekstra kant** (`HEL`), ellers ser man papirets kant.
+- **Intet må ligge i tekstens zone på det sidste billede,** og LIKE-teksten må ikke røre vandmærket (y 978).
+- **Vej, å og huse fra OpenStreetMap er for tætte bag tekst.** Kontrasten er sat ned til 30 % øverst.
+- **Look-tjekket siger "for meget farve"**, fordi hele filmen er blå og gul. Det er stilen: to trykfarver på papir, og der er kun ét motiv ad gangen.
+- **Frø til tilfældige tal skal være positive:** `default_rng(abs(int(frø)))`. Huse med negativ x stoppede renderingen.
+
+**Regler for stilen:** kun blå, gul og papir (grønt er kun til Evergreen og klistermærket). Hver linje skal have en grund til at være *en ting*, så den kan sidde på den næste. Rapperen er altid et tryk eller et udklip, og det tegnede er tydeligt kuglepen.

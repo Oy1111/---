@@ -234,6 +234,13 @@ Brugt nu: **en pilotbrille, hvor verden kun er skarp gennem glassene, og hver li
 - **Synsprøven** (rigtig ting, søgning) · Optikerens tavle i et mørkt rum, hvor bogstaverne bliver mindre for hver linje. *Et tungt metalapparat klikker en ny linse ned på hvert slag, og ordet springer fra sløret til skarpt.* · nederste række er titlen, og så begynder den forfra. Til *kan du se*, *tydeligt*, *blind*, *fokus*. Gør noget andet ved ordene end i Pilotbriller.
 - **Lommelygten i lageret** (rigtige ting, afsløring) · Et helt mørkt lagerrum, og kun lygtens runde plet viser noget. *Ordene står på kasser, plomber og fragtsedler, og lygten finder dem på slaget.* · sidste kasse er den første. Til *skjult*, *pakker*, *leder efter*, *natten*.
 
+## 3l. Efter Uendeligt zoom (2026-12-25)
+
+Brugt nu: **ét kamera, der trækker sig ud, så hvert billede er en lille ting i det næste** (*Stor mand*, Tobias Rahim og Andreas Odbjerg, §BG). Idé 8 (små arbejdere passer et kæmpe foto) er ikke lavet, men titlen er brugt. Trykkeriet i `template/lys/zoom/tryk.py` må gerne bruges igen med andre farver.
+
+- **Målebåndet** (rigtige ting, tæller) · Et gult målebånd bliver trukket ud hen over ting, der bliver større og større, og centimeterne er ordene. *Båndet stopper med et ryk på det tal, linjen siger, og smækker tilbage ind i huset på slaget.* · huset er tomt igen. Til *stor*, *længere*, *hvor meget*, *måler*.
+- **Skygger på dansegulvet** (rigtigt lys, næsten ingenting) · Kun to par sko og to lange skygger på et trægulv set oppefra. *Skyggerne danser, selv når skoene står stille, og ordene ligger i lyset imellem dem.* · lampen svinger én hel gang. Til *danset*, *sammen*, *natten*, *dig og mig*.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

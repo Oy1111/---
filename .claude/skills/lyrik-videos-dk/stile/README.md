@@ -1,6 +1,6 @@
 # Stil-bibliotek
 
-Alle stile, der er lavet til lyrik-videoerne: 108 i alt. **Brugeren kan sige navnet på en af dem, så bliver den brugt** (brugeren 2026-12-24). Kilden er `kartotek.json`; tabellerne her er til at kigge i.
+Alle stile, der er lavet til lyrik-videoerne: 109 i alt. **Brugeren kan sige navnet på en af dem, så bliver den brugt** (brugeren 2026-12-24). Kilden er `kartotek.json`; tabellerne her er til at kigge i.
 
 | Vil du … | så kør (fra repoets rod) |
 |---|---|
@@ -136,6 +136,7 @@ Neonlys-film · Vaskekælderen · Andedammen · Bordet sejler · Piñataen · Gi
 | **23 Kilo** | *Overseas*: en åben aluminiumskuffert på check-in-vægten, set lige oppefra, og alt i sangen bliver kastet ned i den præcis på ordet. Displayet tæller fra 0.0 til 23.0 KG. Lyset skifter for hver linje (hal, dæmpet, blåt blink, sol, lygte), låget smækker, og kufferten kører gennem røntgen og ud på bagagebåndet. Ægte ting og mærker: Richard Mille, Rolex, Jeep, Maersk, Off-White og seks bilnøgler. Ren Anton trykt på foret i mørk petroleum | D-Block Europe, Central Cee – Overseas | `template/lys/kuffert/` | §BD | ![](preview/23-kilo.jpg) |
 | **Pauseskærmen** | *Undervurderet*: en film på DVD til 10,- som ingen har lejet. Hver linje er et rigtigt filmklip eller foto, farvet om fra mørk navy til creme, og det store ord står bagved personen. DVD-afspilleren udfører linjen: NÆSTE, FORTSÆT, SPROG, LYDSTYRKE, ZOOM, ×8, HANDLING IKKE MULIG, KAPITELVALG og stjerner, der går fra én til fem. Det ægte DVD-logo hopper hele vejen, rammer næsten hjørnet midtvejs og rammer det præcis lige før loopet. Gult og rødt er de eneste farver | Willev – Undervuderet | `template/lys/dvd/` | §BE | ![](preview/pauseskaermen.jpg) |
 | **Pilotbriller** | *Pilot* = pilotbriller. Alt er sløret og ligger i røg, og kun gennem de to glas er verden skarp. Hver linje er et par: to flyvinduer, to Rolex-ure, to horisonter fra cockpittet, to papegøjer, to fælge. Ordene er uskarpe, til de bliver sunget. Brillen er regnet i 3D med rigtigt genskin; resten er rigtige klip, fotos, covers og ægte ting | Benny Jamz – Pilot | `template/lys/briller/` | §BF | ![](preview/pilotbriller.jpg) |
+| **Uendeligt zoom** | *Stor mand*: kameraet trækker sig ud hele vejen, og hvert billede viser sig at være en lille ting i det næste: kortet over Jylland er etiketten på en plade, pladen sidder i et ur, uret er et klistermærke på en dollar, dollaren sidder i en brødrister, og sådan videre, til man ser, at det hele sidder på én stor mand over Aarhus. Han står selv som et lille billede på kortet i begyndelsen. Rigtige fotos trykt i to farver, blå kuglepen og gul, med trykkeriets prikker på papir; tegnede mænd med kuglepen; Anton, der bliver fyldt ud på ordet. Ingen klip | Tobias Rahim, Andreas Odbjerg – Stor Mand | `template/lys/zoom/` | §BG | ![](preview/uendeligt-zoom.jpg) |
 
 Opskrifterne ligger i `.claude/skills/lyrik-videos-dk/references/scene-opskrifter.md`.
 

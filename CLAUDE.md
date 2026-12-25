@@ -7,7 +7,7 @@
 
 ## Ægte mærker på alt (brugeren 2026-12-23 kl. 21.32, nyeste, med 16 billeder)
 
-- **Brug altid de rigtige logoer og mærker, på alle ting og i alle stile:** Mercedes-stjernen, BMW- og Audi-mærket sidder på selve bilen, Rolex på uret, Gucci, Louis Vuitton og Nike på tøjet, og Netto, Lidl, 7-Eleven, MobilePay, Instagram og Spotify ser ud som i virkeligheden. 246 logoer ligger klar i `template/ting/maerker.py`. Mangler et: `python3 stile/logo.py find "navn"`. Tegn aldrig et opdigtet mærke, når der findes et ægte.
+- **Brug altid de rigtige logoer og mærker, på alle ting og i alle stile:** Mercedes-stjernen, BMW- og Audi-mærket sidder på selve bilen, Rolex på uret, Gucci, Louis Vuitton og Nike på tøjet, og Netto, Lidl, 7-Eleven, MobilePay, Instagram og Spotify ser ud som i virkeligheden. 248 logoer ligger klar i `template/ting/maerker.py`. Mangler et: `python3 stile/logo.py find "navn"`. Tegn aldrig et opdigtet mærke, når der findes et ægte.
 - **Danske penge og en dansk automat:** rigtige 1000-, 500-, 200-, 100- og 50-kr.-sedler (`seddel.py`), mønter (`udklip.moent`) og Danske Banks hæveautomat med kort ind, pinkode og sedler ud (`automat.py`). Sedler er altid i bevægelse, skrå eller buede, aldrig en flad kopi.
 - **Find billeder af rapperen:** `python3 stile/rapper.py "Navn" mappe --link YOUTUBE`. Den henter pressefoto, covers og billeder fra musikvideoen, finder ansigterne og kan klippe personen fri. Vis rapperen som et billede i videoen (plakat, klistermærke, projektor, halvtone, papirklip), og kun nogle gange.
 - **3D er i orden på enkelte ting i alle stile:** et logo, der drejer, en mønt, en seddel, en telefon. En hel video må kun ligne 3D, når brugeren selv siger det (se længere nede).

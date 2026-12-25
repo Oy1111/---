@@ -1097,5 +1097,15 @@
   "opskrift": "§BF",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/pilotbriller.jpg",
   "ogsaa": "briller pilotbrille solbriller guldbrille glas uskarp sløret fokus røg fly cockpit pilot benny jamz par"
+ },
+ {
+  "navn": "Uendeligt zoom",
+  "ud": "streg",
+  "kort": "Kameraet trækker sig ud hele vejen: hvert billede viser sig at være en lille ting i det næste, og til sidst sidder det hele på én stor mand. Rigtige fotos trykt i blå kuglepen og gul på papir",
+  "sang": "Tobias Rahim, Andreas Odbjerg – Stor Mand",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/zoom/",
+  "opskrift": "§BG",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/uendeligt-zoom.jpg",
+  "ogsaa": "zoom zoomet ud uendelig droste kuglepen blå gul tryk prikker raster papir kort jylland aarhus stor mand tobias rahim andreas odbjerg billede i billedet"
  }
 ]

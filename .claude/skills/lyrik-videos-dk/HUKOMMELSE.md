@@ -4,7 +4,8 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
-- **2026-12-25 om eftermiddagen (nyeste sang):** **Benny Jamz – Pilot**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Pilotbriller*: alt er sløret i røg, og kun gennem en pilotbrille i guld er verden skarp. 55,2 s. Opskrift §BF, motor `template/lys/briller/`. Omkvædets allerførste linje og vers 2 er ikke med. **Mangler: brugerens svar.**
+- **2026-12-25 om eftermiddagen (nyeste sang):** **Tobias Rahim, Andreas Odbjerg – Stor Mand**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Uendeligt zoom*: kameraet trækker sig ud hele vejen, og hvert billede viser sig at være en lille ting i det næste, til det hele sidder på én stor mand over Aarhus. Alt er trykt i blå kuglepen og gul, farverne fra musikvideoen. 55,9 s. Opskrift §BG, motor `template/lys/zoom/`. Vers 2 er ikke med. **Mangler: brugerens svar.**
+- **2026-12-25 om eftermiddagen:** **Benny Jamz – Pilot**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Pilotbriller*: alt er sløret i røg, og kun gennem en pilotbrille i guld er verden skarp. 55,2 s. Opskrift §BF, motor `template/lys/briller/`. Omkvædets allerførste linje og vers 2 er ikke med. **Mangler: brugerens svar.**
 - **2026-12-25 om eftermiddagen:** **Willev – Undervuderet**, med mp3 og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Pauseskærmen*: en undervurderet film på DVD, hvor afspilleren gør, hvad linjen siger, og DVD-logoet hopper, til det rammer hjørnet. 54,6 s. Opskrift §BE, motor `template/lys/dvd/`. Vers 2 er ikke med. **Mangler: brugerens svar.**
 - **2026-12-25 formiddag:** **D-Block Europe, Central Cee – Overseas**, med mp3, link og tekst: **"Make it 55 sec Long"**. **Videoen er lavet og sendt samme dag** som *23 Kilo*: én kuffert på check-in-vægten, hvor alt i sangen bliver pakket ned, og tallet rammer 23.0. 56,5 s, fordi det er hele 16 takter. Vandmærke MUSICFRAMES og LIKE / FOLLOW / COMMENT, for sangen er engelsk. N-ordet er skrevet N****, og FACE og ARSE er skrevet med stjerner. Opskrift §BD, motor `template/lys/kuffert/`. **Mangler: brugerens svar.**
 - **2026-12-25 formiddag:** ny sang: **Volkan – Bimmer Eller Benza, 55 sekunder** ("Lav den 55 sec lang"). Link og tekst kom først, mp3'en lige efter. **Videoen er lavet og sendt samme dag** som *Indlæser*: en bilannonce på en skærm i ægte pixels, hvor billedet loader hele sangen. Kode og ordtider: `bimmer-eller-benza/` på `claude/amazing-lovelace-yb44kt`, opskrift §BC. **Mangler: brugerens svar.**
@@ -454,6 +455,19 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Vent, til filen er skrevet færdig**, før den kontrolleres. En halv mp4 giver "moov atom not found".
 - **Lukket den dag:** Wikimedia (for mange kald), Openverse og Octen.
 
+## Lært af Uendeligt zoom (2026-12-25)
+
+- **Overgangen kan være hele idéen.** Hver linje skulle være *en ting, der kan sidde på den næste* (etiket, urskive, klistermærke, brød, vindue, ryg, sejl, brik, kalenderblad, frimærke). Så kom billederne næsten af sig selv, og slutningen forklarer hele filmen.
+- **Alt i to trykfarver gør 16 fremmede fotos til én verden.** Gør fotoet til mængden af blæk (`tryk.blaek`), læg prikker på, og lad streg og skrift bruge samme blæk. Tag de to farver fra musikvideoen.
+- **Zoomet skal ske i ryk på linjens første ord** (0,7 s), og så drive langsomt. Jævn fart hele vejen kan ikke læses.
+- **Ordene ligger som tomme omrids og bliver fyldt ud på ordet.** Så kan man læse linjen i ro, og ordet er stadig præcist.
+- **Se hver overgang i syv billeder ved siden af hinanden,** før hele filmen renderes. Det fandt alle fejlene: hoppende hjerte, ur-visere over hele skærmen, papirkant i et rundt hul.
+- **`lever.sh` skar sidste billede af** (`-shortest`), når lyden var kortere end et helt billede. Rettet: den bruger nu hele billedlængden.
+- **Prikker og korn fylder:** crf 26,5 gav 54 MB, `-crf 29 -preset medium` gav 30 MB, og man kan næsten ikke se forskel.
+- **Parakeet hører kun 12 af 104 ord, når der bliver sunget jysk og melodisk.** Tjek i stedet ordtiderne ved at klippe hver halve linje ud præcis ved tiderne og lade Whisper lytte: rammer teksten de rigtige stumper, så passer de. Og sammenlign ordtider fra vokalen med ordtider fra hele mixet (103 af 104 lå inden for 0,10 s).
+- **Et færdigt logo-bibliotek kan have det forkerte firma.** "Evergreen" var et softwarefirma; rederiets logo kom fra evergreen-marine.com.
+- **En kopi af koden, der ligger uden for repoet, skal have `SKILL=` sat**, ellers finder den ikke skillets mapper.
+
 ## Lært af Pilotbriller (2026-12-25)
 
 - **Ét sted at være skarp giver ro.** Baggrunden må være hvad som helst, når den er sløret (skive på 44 px, ikke en blød Gauss) og alt det vigtige ligger i to små glas. Look-tjekket var grønt på alle fem tal, selv med 32 forskellige verdener.
@@ -470,6 +484,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Lavede videoer på denne gren
 
+- 2026-12-25: Tobias Rahim, Andreas Odbjerg - Stor Mand · Uendeligt zoom (kameraet trækker sig ud hele vejen, 15 billeder i hinanden, uden klip; blå kuglepen og gul på papir, Jylland, Evergreen, Grønnegade, åen, Den Sidste og Aarhus; 55,89 s = 136 slag = 34 takter ved 146 BPM, looper: vers 1, broen og det første omkvæd). RAPFRADK, "POV: du danser med en stor mand for første gang", LIKE/FØLG/SKRIV. De to er med som tryk fra musikvideoen. Kode: `template/lys/zoom/`.
 - 2026-12-25: Benny Jamz - Pilot · Pilotbriller (alt er sløret i røg, og kun gennem en guldbrille er verden skarp; 32 verdener, hver linje et par, ordene kommer i fokus; 55,20 s = 92 slag = 23 takter ved 100 BPM, looper: omkvædet fra anden linje og hele vers 1). RAPFRADK, "POV: du låner Benny Jamz' pilotbriller", LIKE/FØLG/SKRIV som gavemærkater. Rapperen er med som et billede fra musikvideoen og fire covers. Støvlerne er eneste Blender-ting. Kode: `template/lys/briller/`, projekt: `pilot/`.
 - 2026-12-25: Willev - Undervuderet · Pauseskærmen (en undervurderet film på DVD; 30 rigtige filmklip og 17 fotos i navy og creme, 50 scener, DVD-afspilleren udfører linjen, og logoet rammer hjørnet på slag 130; 54,63 s = 132 slag = 33 takter ved 145 BPM, looper: vers 1, broen og første halvdel af omkvædet). RAPFRADK, "POV: du venter på, at den rammer hjørnet", LIKE/FØLG/SKRIV. Rapperen og coveret er ikke med. Kode: `template/lys/dvd/`, projekt: `undervuderet/`.
 - 2026-12-25: D-Block Europe, Central Cee - Overseas · 23 Kilo (én åben aluminiumskuffert på check-in-vægten set lige oppefra; alt i sangen bliver pakket ned på ordet, og tallet stiger fra 0.0 til præcis 23.0; røntgen, toilet, bagagebånd, polaroids af de tre fra musikvideoen; 56,5 s = 64 slag = 16 takter ved 68 BPM, looper: hele omkvæd 2 og sidste vers). Kode: `template/lys/kuffert/`.

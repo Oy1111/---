@@ -41,6 +41,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Trettende sted, hele videoen:** `briller/` er en verden, der kun er skarp gennem to brilleglas: guldbrille med rigtigt genskin, glas med forstørrelse, farvekant og dug, ægte skiveformet uskarphed, røg fra rigtige klip og et kameraspor, der følger brillen (Pilotbriller, Pilot, §BF). Samme trick kan bruges med lup, kikkert, kamera eller nøglehul. Se `briller/README.md`.
 
+**Fjortende sted, hele videoen:** `zoom/` er ét kamera, der trækker sig ud hele vejen, så hvert billede bliver til en lille ting i det næste, og et trykkeri, der gør alle fotos til to farver blæk på papir: blå kuglepen og gul (Uendeligt zoom, Stor Mand, §BG). Der ligger også kuglepensstreg, skravering og en lille tegnet mand med led. Se `zoom/README.md`.
+
 ## I gang
 
 ```bash

@@ -20,7 +20,7 @@ Alle 12 er en funktion af tiden (`i7(t)`, t fra 0 til 2 sekunder), og hændelser
 | 5 | Thor Farlov, Kesi – Hjerte Til Salg | annonce på Vinted | `plaster()`, `stjernelinje()`, app-kort |
 | 6 | MellemFingaMuzik, Gilli – A.P. Møller | containere staver navnet | `ordnet()` (pixelbogstaver), `cont()`, `maersk()` |
 | 7 | Icekiid – Kobra | slipset er en kobra | kobraen, jakkesættet, slangen som O |
-| 8 | Tobias Rahim, Andreas Odbjerg – Stor Mand | små arbejdere passer et kæmpe foto | `arb()`, `stillads()`, foto bag og foran bogstaver |
+| 8 | Tobias Rahim, Andreas Odbjerg – Stor Mand (sangen er lavet som Uendeligt zoom, §BG) | små arbejdere passer et kæmpe foto | `arb()`, `stillads()`, foto bag og foran bogstaver |
 | 9 | Carmon, Icekiid – Hun Er Varm | gammel film i varmekamera | `ironbow()`, hud fundet på farven, én person varm og én kold |
 | 10 | Sivas – Blod på mine hænder | håndtryk bliver til vinger | `tryk()`, `stempel()` |
 | 11 | Dani M, Icekiid – Trylleri | to hvide handsker på sort | `handske()`: hånden i tre flade toner |
