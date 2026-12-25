@@ -4,7 +4,8 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
-- **2026-12-25 formiddag (nyeste sang):** **D-Block Europe, Central Cee – Overseas**, med mp3, link og tekst: **"Make it 55 sec Long"**. **Videoen er lavet og sendt samme dag** som *23 Kilo*: én kuffert på check-in-vægten, hvor alt i sangen bliver pakket ned, og tallet rammer 23.0. 56,5 s, fordi det er hele 16 takter. Vandmærke MUSICFRAMES og LIKE / FOLLOW / COMMENT, for sangen er engelsk. N-ordet er skrevet N****, og FACE og ARSE er skrevet med stjerner. Opskrift §BD, motor `template/lys/kuffert/`. **Mangler: brugerens svar.**
+- **2026-12-25 om eftermiddagen (nyeste sang):** **Willev – Undervuderet**, med mp3 og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Pauseskærmen*: en undervurderet film på DVD, hvor afspilleren gør, hvad linjen siger, og DVD-logoet hopper, til det rammer hjørnet. 54,6 s. Opskrift §BE, motor `template/lys/dvd/`. Vers 2 er ikke med. **Mangler: brugerens svar.**
+- **2026-12-25 formiddag:** **D-Block Europe, Central Cee – Overseas**, med mp3, link og tekst: **"Make it 55 sec Long"**. **Videoen er lavet og sendt samme dag** som *23 Kilo*: én kuffert på check-in-vægten, hvor alt i sangen bliver pakket ned, og tallet rammer 23.0. 56,5 s, fordi det er hele 16 takter. Vandmærke MUSICFRAMES og LIKE / FOLLOW / COMMENT, for sangen er engelsk. N-ordet er skrevet N****, og FACE og ARSE er skrevet med stjerner. Opskrift §BD, motor `template/lys/kuffert/`. **Mangler: brugerens svar.**
 - **2026-12-25 formiddag:** ny sang: **Volkan – Bimmer Eller Benza, 55 sekunder** ("Lav den 55 sec lang"). Link og tekst kom først, mp3'en lige efter. **Videoen er lavet og sendt samme dag** som *Indlæser*: en bilannonce på en skærm i ægte pixels, hvor billedet loader hele sangen. Kode og ordtider: `bimmer-eller-benza/` på `claude/amazing-lovelace-yb44kt`, opskrift §BC. **Mangler: brugerens svar.**
   - Mangler mp3'en i en bestilling, så sig det med det samme, og lav idé, udseende, motor og prøvebilleder imens. Så er der kun ordtider og scener tilbage, når den kommer.
 - **2026-12-25, kl. 01.06 dansk tid (nyeste, da de 16 klip var ved at være færdige):** "gem alt. men husk lav en ny stil og ny ide for hver ny edit".
@@ -441,8 +442,20 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Rigtige kort er gratis:** OpenStreetMap giver veje og bygninger for et lille område (`template/lys/skaerm/kort.py`). Skriv "© OpenStreetMap" i leveringen.
 - **Lukket den dag:** Openverse (dagens kvote), Wikimedia (for mange kald), Octen (betaling). Poly Havens 360°-fotos har rigtige huse og parkerede biler, som kan skæres ud med `pano.udsnit`.
 
+## Lært af Pauseskærmen (2026-12-25)
+
+- **Rigtige filmklip i én fælles farve ligner en musikvideo med det samme.** 30 klip fra ti forskellige steder hænger sammen, når alle går gennem `grad()` (navy til creme) og kun gult og rødt får lov at blive. Look-tjekket var grønt i andet forsøg.
+- **Mixkit har gratis klip i HD uden konto**, men kun dem med "Mixkit Free License" må bruges (ikke "Restricted"). Hent roligt, ét ad gangen: efter mange hurtige kald lukker siden i og viser en robotspærring, og den omgås ikke. Internet Archive kan hentes i bidder med `ffmpeg -ss`, også CC0-klip fra Pixabay.
+- **Ord bagved en person i levende film:** RVM (`dvd/maske.py`) giver et rent omrids på et par sekunder pr. klip. Personen skal rykkes ned, så hovedet kun dækker underkanten af ordet.
+- **En lille ting, der følger med hele vejen, holder på seeren.** Logoet skal ramme hjørnet, og noten siger det fra starten. Lad det næsten ske midtvejs, og lad det ske lige før loopet. Banen looper, når antal ture på begge leder er lige.
+- **"LIKE hvis den ramte" får to betydninger**, når noget rent faktisk rammer til sidst.
+- **Linjens sidste ord:** `fr()` rykker det op til 0,2 s frem, når næste linje kommer lige efter, og udtoningen er 0,08 s. Så kan alle ord ses i mindst 0,34 s.
+- **Vent, til filen er skrevet færdig**, før den kontrolleres. En halv mp4 giver "moov atom not found".
+- **Lukket den dag:** Wikimedia (for mange kald), Openverse og Octen.
+
 ## Lavede videoer på denne gren
 
+- 2026-12-25: Willev - Undervuderet · Pauseskærmen (en undervurderet film på DVD; 30 rigtige filmklip og 17 fotos i navy og creme, 50 scener, DVD-afspilleren udfører linjen, og logoet rammer hjørnet på slag 130; 54,63 s = 132 slag = 33 takter ved 145 BPM, looper: vers 1, broen og første halvdel af omkvædet). RAPFRADK, "POV: du venter på, at den rammer hjørnet", LIKE/FØLG/SKRIV. Rapperen og coveret er ikke med. Kode: `template/lys/dvd/`, projekt: `undervuderet/`.
 - 2026-12-25: D-Block Europe, Central Cee - Overseas · 23 Kilo (én åben aluminiumskuffert på check-in-vægten set lige oppefra; alt i sangen bliver pakket ned på ordet, og tallet stiger fra 0.0 til præcis 23.0; røntgen, toilet, bagagebånd, polaroids af de tre fra musikvideoen; 56,5 s = 64 slag = 16 takter ved 68 BPM, looper: hele omkvæd 2 og sidste vers). Kode: `template/lys/kuffert/`.
 - 2026-12-25: Volkan - Bimmer Eller Benza · Indlæser ("Og vi venter" = en bilannonce, hvor billedet loader hele sangen på en skærm i ægte pixels; ét kamera uden klip, 20 vinduer og hændelser på ordet, BMW og Mercedes med de ægte mærker, det rigtige kort over Vestre Fængsel; 55,2 s = 92 slag = 23 takter ved 100 BPM, looper: hele verset og omkvædet). RAPFRADK, "POV: du venter på din drømmebil", LIKE/FØLG/SKRIV. Rapperen er ikke med. Projekt: `bimmer-eller-benza/`.
 

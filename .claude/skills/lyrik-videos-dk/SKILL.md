@@ -132,6 +132,7 @@ Hele listen med 87 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes 
 | **Karaokemånen** (gamle farvefilm, månen er den hoppende bold) | – | dette skill: `moonlight/` + opskrift §AR |
 | **Knoglefolket** (hvid blyant på sort papir, halvmåner som parenteser om ordene) | – | dette skill: `moonlight-cover/` + opskrift §AS |
 | **Skyggehånden** (skygger af to hænder på en væg i solen; de rører ved rigtige ting, og overgangene sker i lyset) | – | dette skill: `template/lys/skygge/` + `hajde/` + opskrift §AW |
+| **Pauseskærmen** (rigtige filmklip i navy og creme; en DVD-afspiller udfører linjen, og DVD-logoet hopper, til det rammer hjørnet) | – | dette skill: `template/lys/dvd/` + opskrift §BE |
 | **23 Kilo** (en åben kuffert på check-in-vægten set lige oppefra; alt i sangen lander i den på ordet, og tallet stiger til 23.0; røntgen og bagagebånd) | – | dette skill: `template/lys/kuffert/` + opskrift §BD |
 | **Indlæser** (en bilannonce på en skærm i ægte pixels, hvor billedet loader hele sangen; vinduer popper op på ordet, og musen spiller linjen; ét kamera uden klip) | – | dette skill: `template/lys/skaerm/` + `bimmer-eller-benza/` + opskrift §BC |
 | **Opslaget** (et opslag med 17 riv-strimler på en mur om natten; alt sker med papir i ét kamera) | – | dette skill: `template/lys/opslag/` + `abg/` + opskrift §AX |

@@ -37,6 +37,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Ellevte sted, hele videoen:** `kuffert/` er en verden set lige oppefra, hvor rigtige ting falder ned på ordet: aluminiumskuffert med låg i ni vinkler, vægt med display, røntgenmaskine, toilet med hvirvel, bagagebånd og palmeskygger (23 Kilo, Overseas, §BD). Fotostudiet i Blender ligger i `kuffert/st/`. Se `kuffert/README.md`.
 
+**Tolvte sted, hele videoen:** `dvd/` er rigtige filmklip, der skifter for hver linje, og en DVD-afspiller ovenpå: fælles farve fra navy til creme, ord bagved personen i levende film, menuer, lydstyrke, zoom, spolestriber, ridset skive og DVD-logoet, der hopper (Pauseskærmen, Undervuderet, §BE). Den viser også, hvor man henter klip med fri licens. Se `dvd/README.md`.
+
 ## I gang
 
 ```bash

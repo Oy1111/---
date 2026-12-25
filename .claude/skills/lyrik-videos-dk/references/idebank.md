@@ -220,6 +220,13 @@ Brugt nu: **én kuffert på check-in-vægten** (*overseas* = 23 kg, D-Block Euro
 - **Tolden** (rigtige ting, søgning) · Et langt stålbord i tolden, og en hånd i hvid gummihandske lægger én ting frem for hver linje. *Hver ting får en lille gul talbrik som bevis nr. 1, 2, 3, og blitzen går på slaget.* · til sidst mangler ét nummer. Til *skjuler*, *finder dem aldrig*, *hvad har du i lommen*.
 - **Pantautomaten** (rigtig ting, tæller) · Maskinens runde hul set lige forfra, hvor flasker, dåser og ting fra sangen bliver taget eller spyttet ud igen. *Beløbet tæller op for hver linje, og det, hun ikke vil have, kommer tilbage.* · bonen er omkvædet. Til *værdi*, *tilbage*, *småpenge*, *skrald*.
 
+## 3j. Efter Pauseskærmen (2026-12-25)
+
+Brugt nu: **en film på en DVD, hvor afspilleren udfører linjen, og logoet hopper mod hjørnet** (*undervurderet*, Willev, §BE). Motoren `template/lys/dvd/` må gerne bruges igen til andre billedserier med rigtige klip, men så uden DVD-menu og logo: skift afspilleren ud med noget andet.
+
+- **Lufthavnsfilmen** (rigtige klip, billedserie) · Alt er set gennem det lille runde vindue i et fly, og sikkerhedsvideoen siger linjen. *Hver linje er et trin i instruksen: spænd selen, tag masken på, find din udgang.* · flyet lander, hvor det lettede. Til *væk*, *flyver*, *langt fra*, *tryghed*.
+- **Overvågningen** (rigtige klip, søgning) · Vagtens mur af skærme om natten, og kun én kamera ad gangen er skarp. *Personen i sangen går fra kamera til kamera, og tiden i hjørnet passer med linjen.* · på det sidste billede er stolen tom. Til *ser dig*, *holder øje*, *alene*, *hvor er du*.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

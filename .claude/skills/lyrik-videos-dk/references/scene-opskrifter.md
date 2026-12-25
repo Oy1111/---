@@ -1522,3 +1522,56 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - **Et kø-script må ikke rettes, mens det kører.** To ting kom ikke med og måtte køres bagefter.
 
 **Regler for stilen:** alt lander i kufferten præcis på ordet, og tallet følger med. Displayet må også tale (£250,000, 7 x 100.000, DELAYED). 1-3 ting ad gangen, og en ny lampe til hver linje: kold hal, dæmpet, blåt blink, sol, lygte, røntgen.
+
+## BE. Pauseskærmen: en undervurderet film på en DVD, hvor afspilleren gør, hvad linjen siger ("Willev – Undervuderet", ny idé, 2026-12-25)
+
+**Idéen i én sætning:** *Undervurderet* er en film på DVD til 10,- som ingen har lejet: hver linje er et rigtigt filmklip, afspilleren udfører linjen (NÆSTE, FORTSÆT, SPROG, LYDSTYRKE, ×8, "Handling ikke mulig"), og DVD-logoet hopper hele vejen, til det rammer hjørnet på det sidste slag.
+
+**Lodtrækning:** film, billedserie, DVD-menu som medie, mørk navy med to små farver, hårde klip på slaget, ren skrift delvist bagved personen, coveret slet ikke, rapperen ikke med. Kode: `template/lys/dvd/`. 54,63 s = 132 slag = 33 takter ved 145 BPM, 1639 billeder.
+
+| Tid | Linje | Det, der sker |
+|---|---|---|
+| 0,0 | Lad mig kom' ind som Top 1 | en skikkelse bagfra i et spotlys, TOP 1 bag hovedet. Noten "POV: du venter på, at den rammer hjørnet" |
+| 1,4 | De elsker og snak' de, up next | festivalpublikum. NÆSTE-ruden popper op med en ged og vokser til fuld skærm |
+| 2,9 | Snak om GOAT, de må fortsæt' | geden, og GOAT står bag hornene. ▶ på *fortsæt* |
+| 4,4 | El Paso, skift sprog nu | kaktusser. Sprogmenuen hopper fra DANSK til ESPAÑOL |
+| 5,5 | Det historie | cowboy i silhuet, og så ×8 TILBAGE gennem klippene |
+| 7,2 | Lær at snak' om dig selv … de andre | en mand, der ser sig selv i spejlet, og en menneskemængde |
+| 8,8 | Ka' ik' styre dine tanker | fjernbetjening fra 1961 med forbudt-tegn: HANDLING IKKE MULIG |
+| 9,9 | Lille showcase, flyv til de varmer' | mikrofon i lys, flyvinge |
+| 11,6 | Rammer solen nu, vi i Banja | palme, og LYSSTYRKE skrues op på *solen* |
+| 13,1 | Hent en forstærker, lyden er lidt lav, brormand | knapperne på en forstærker, studie, LYDSTYRKE fra 6 til 40 på *brormand* |
+| 15,2 | Ik' nærm dig | ZOOM ×2, ×4, og så siger afspilleren nej |
+| 17,2 | Du forsvinder i beatet | manden går i klodser, og klodserne bliver til søjlerne i beatet |
+| 18,2 | Ser kun stjerner | Mælkevejen og fem stjerner, der fyldes |
+| 19,0 | 60/40 i glasset, synet forstærker | glasset er delt 60 % og 40 %, og øjet zoomes ind |
+| 20,7 | Hent dine Prada ud, invester ligesom Bagger | blanke sko og det ægte Prada-logo som ordet. Kursen tegner sig op til +60,40 % |
+| 22,3 | Rammer en mil, hele holdet swagger | 1000-kr.-sedler og tælleren til 1.000.000 KR. To på en basketbane |
+| 24,1 | Ud i gården, open binjada | to boligblokke mod lys himmel med sort skrift, og neonskiltet OPEN *er* ordet |
+| 25,6 | (pause) | PAUSESKÆRM: logoet rammer næsten hjørnet. "(næsten!)" |
+| 26,6 | Nu vil' kald på mig, lig' alt på mig | mobil, og fem klip bliver lagt ovenpå, ét pr. ord |
+| 28,5 | Snak problemer finder en vej … til top, og de uden | motorvej om natten, klatrer, menneskene i krydset |
+| 31,8 | Du skal ik' se mig | manden bliver mosaik, og så slukker fjernsynet |
+| 33,6 | F*ck også dem alle, f*ck også telefonopkald | ⏭ NÆSTE for hvert ord, og den røde læg på-knap |
+| 35,6 | Telefonen hele tiden tændt, har lidt travlt | mobilen tændes på *tændt*, ×8 på *travlt* |
+| 37,6 | Prøver at bli' kendt bror, du ik' dem | REC og en blitz, og én alene foran kameraet |
+| 39,3 | (pause) | KAPITELVALG med tolv klip |
+| 39,9 | Snak om at være undervurderet | DVD-æsken med Willevs navn, TILBUD 10,- og én stjerne ud af fem |
+| 41,3 | … ham fra kvarteret | en mørk gade, og tiden rammer 00:15:00 (et kvarter) |
+| 43,2 | Ik' døm folk der ik' er nomineret | dommerhammer med forbudt-tegn, pokal |
+| 44,6 | Champagne op i vejret, bare hæld i bægeret | proppen springer på *op*, glasset fyldes |
+| 46,9 | Inde på den klub, undervurderet | klub, og stjernerne går fra én til fem |
+| 48,4 | Giz inviterer, ik' venter outside | dj i silhuet, storby i hurtig gang |
+| 50,3 | Som vejret altid offside, som bolden ik' observeret | lyn på *vejret* og *altid*, VAR-TJEK, og BOLD: IKKE FUNDET |
+| 53,0 | (outro) | LIKE hvis den ramte, FØLG, SKRIV som DVD-menu. Logoet rammer hjørnet på slag 130 |
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Hovedet skal ligge under y = 560**, når nøgleordet står bag personen. I første forsøg forsvandt SWAGGER, GIZ, MIG og BRORMAND bag hovederne. `hoej()` rykker billedet ned og lader baggrunden fortsætte opad.
+- **Kun nøgleordet står bag personen.** De små ord er altid foran.
+- **Antons versalhøjde er 0,86 af skriftstørrelsen, ikke 0,73**, som der står i `f16.py`. Ellers rører rækkerne hinanden. Ord med Å skal have ekstra luft (`luft=84`).
+- **Korn på 0,024 gav "for lidt ro" i look-tjekket.** 0,015 er nok, og filen bliver mindre.
+- **Gamle film i 640 x 480 bliver grød, når de zoomes til 9:16.** Fjernbetjeningen holder, fordi den er tæt på; børsfolkene gjorde ikke og blev skiftet ud med bylys, der ligner kurser.
+- **Tjek skilte i baggrunden:** et stormagasin i Seoul hedder næsten det samme som et spil. Beskæringen blev flyttet.
+- **Rens baggrunden bag en person på lys himmel:** håret får en grå kant. Kanten gøres mørk (`e` i `s_hold`).
+
+**Regler for stilen:** ét nyt klip pr. linje, hårdt klip på slaget. Alt i navy og creme, og kun gult og rødt får lov at blive. Afspilleren må højst sige én ting ad gangen, og den skal *udføre* linjen. Logoet ligger over filmen og under teksten.

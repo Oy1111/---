@@ -53,4 +53,15 @@
 | tre polaroids | billeder fra den officielle musikvideo (YouTube `I4Ra4z2Arqg`) | tilhører kunstnerne og pladeselskabet; ligger ikke i repoet |
 | Richard Mille, Off-White, Jeep, Maersk, Lamborghini, Ferrari, Porsche, BMW, Bentley | `template/ting/maerker/` (Richard Mille og Off-White fra worldvectorlogo) | varemærker, tilhører mærkerne |
 
+## Pauseskærmen (Willev – Undervuderet, 2026-12-25)
+
+| Ting | Kilde | Licens |
+|---|---|---|
+| 26 filmklip (spotlys, festival, kaktus, cowboy, spejl, palme, studie, øje, champagne, fodbold …) | Mixkit; adresserne står i `template/lys/dvd/eksempel/kilder.json` | Mixkit Free License. Klippene ligger ikke i repoet |
+| fjernbetjeningen fra 1961 | Internet Archive, Prelinger: `Televisi1961` | public domain |
+| motorvejen, storbyen og bylysene | Internet Archive: `pixabay-21770`, `pixabay-21116`, `pixabay-22276` | CC0 |
+| geden, gaden, hættetrøjen, klatreren, lynene, dvd-bordene | StockSnap | CC0 |
+| forstærker, hammer, pokal, sko, basketbane, dj, klub, OPEN, blokke | Burst (Shopify) | Burst-licensen, fri brug |
+| DVD-logoet og Prada | `template/ting/maerker/` | varemærker, tilhører DVD FLLC og Prada |
+
 **Rapperens billeder** (pressefoto, cover, musikvideo) tilhører fotografen og pladeselskabet. `stile/rapper.py` skriver kilderne i `kilder.txt`. Læg dem ikke i repoet, men i videoens arbejdsmappe, og skriv i leveringen, hvor de kommer fra.

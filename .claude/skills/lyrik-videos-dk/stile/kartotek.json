@@ -1077,5 +1077,15 @@
   "opskrift": "§BD",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/23-kilo.jpg",
   "ogsaa": "kuffert kufferten bagage vægt vægten kilo 23 kg lufthavn røntgen xray x-ray overseas dbe d-block europe central cee check-in rejse oppefra"
+ },
+ {
+  "navn": "Pauseskærmen",
+  "ud": "film",
+  "kort": "En undervurderet film på en gammel DVD: hver linje er et rigtigt filmklip i navy og creme, afspilleren gør det, linjen siger (næste, sprog, lydstyrke, zoom, spol), og DVD-logoet hopper hele vejen, til det rammer hjørnet",
+  "sang": "Willev – Undervuderet",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/dvd/",
+  "opskrift": "§BE",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/pauseskaermen.jpg",
+  "ogsaa": "dvd dvd-menu dvd-logo logoet hopper hjørnet pauseskærm afspiller fjernbetjening filmklip menu undertekst willev undervurderet undervuderet navy"
  }
 ]
