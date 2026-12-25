@@ -42,4 +42,15 @@
 | kortet over Vestre Fængsel | OpenStreetMaps bidragydere | ODbL, skriv "© OpenStreetMap" |
 | BMW-mærket og Mercedes-stjernen | `template/ting/maerker/` | varemærker, tilhører BMW og Mercedes-Benz |
 
+## 23 Kilo (D-Block Europe, Central Cee – Overseas, 2026-12-25)
+
+| Ting | Kilde | Licens |
+|---|---|---|
+| musefælde, badeand, stof til foret, gummi til båndet | Poly Haven: `mousetrap`, `rubber_duck_toy`, `cotton_jersey`, `rubberized_track` | CC0 |
+| villaen med pool og de sorte stiletter | StockSnap `8512A55AD8` og `OYB0IZTBTV` | CC0 |
+| parasollerne på stranden | Burst (Shopify): `grassy-beach-umbrellas` | Burst-licensen, fri brug |
+| Rolex-uret | brugerens eget billede (`template/ting/maerker/foto/`) | brugerens |
+| tre polaroids | billeder fra den officielle musikvideo (YouTube `I4Ra4z2Arqg`) | tilhører kunstnerne og pladeselskabet; ligger ikke i repoet |
+| Richard Mille, Off-White, Jeep, Maersk, Lamborghini, Ferrari, Porsche, BMW, Bentley | `template/ting/maerker/` (Richard Mille og Off-White fra worldvectorlogo) | varemærker, tilhører mærkerne |
+
 **Rapperens billeder** (pressefoto, cover, musikvideo) tilhører fotografen og pladeselskabet. `stile/rapper.py` skriver kilderne i `kilder.txt`. Læg dem ikke i repoet, men i videoens arbejdsmappe, og skriv i leveringen, hvor de kommer fra.

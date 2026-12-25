@@ -1473,3 +1473,47 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - **Vandmærket står på y = 800** i hele videoen, for vinduernes tekst ligger midt i billedet.
 
 **Regler for stilen:** hver ting er et vindue, en knap eller et billede på skærmen. Kun lighteren og røgen er ude i rummet, og de ses som genskin i glasset. Ravgult er det eneste, der lyser. Musen gør alt det, linjen siger, præcis på ordet.
+
+## BD. 23 Kilo: alt i sangen bliver pakket ned i én kuffert på vægten ("D-Block Europe, Central Cee – Overseas", ny idé, 2026-12-25)
+
+**Idéen i én sætning:** *Overseas*: man må tage 23 kg med, og alt, der bliver sagt, bliver pakket ned i én åben kuffert på check-in-vægten. Tallet stiger hele sangen og rammer præcis 23.0 på *no money to waste*: ingen overvægt, intet gebyr.
+
+**Lodtrækning:** rigtige ting i rigtigt lys, tæller, kameraet står stille, teksten står på noget i verdenen (foret i låget), coveret kun som farver (petroleum, sort, brun), rapperne kun som tre polaroids fra musikvideoen. Lodtrækningen gav tørresnoren som medie, men den kan ikke bære en sang om at rejse. Accentfarve: displayets gule. Kode: `template/lys/kuffert/`. 56,5 s = 64 slag = 16 takter ved 68 BPM (sangen går selv videre til omkvædet, så loopet er musikalsk), 1694 billeder, ca. 7 minutter med fire processer.
+
+| Tid | Linje | Det, der sker |
+|---|---|---|
+| 0,0 | (slaget) | en tom kuffert ruller op på vægten, 0.0 KG, noten "POV: you're moving overseas with 23 kg" |
+| 0,4 | the year has just started … cribs overseas | kalenderen 1. januar, to små huse, pas og enkeltbillet LHR-AGP |
+| 3,9 | givin' my lady some drivin' lessons … Jeep | hjerte, det engelske L-skilt, prisskilt £100,000 og Jeep-nøglen |
+| 7,3 | see me in public, no photos | tre polaroids med blitz, som vender sig om: NO PHOTOS |
+| 9,4 | privacy please | dørskiltet fra et hotel |
+| 10,7 | sat on my f*ce … legs have gone weak | lyset bliver dæmpet, sovemaske, og to stiletter vælter på *weak* (neutralt, ingen personer) |
+| 14,2 | bad, bad, see the jakes outside | mørkt med blåt lys fra siderne på hvert andet slag, to poser |
+| 16,0 | flushin' the work down the toilet | et toilet lander i kufferten, posen hvirvler rundt og væk, tallet falder til 0.0, og hele billedet suges med ned |
+| 17,7 | mad mad Richard Mille, a crib by the port, imported | Richard Mille, huset, en Maersk-container og stemplet IMPORTED |
+| 21,3 | sad, sad | låget smækker, og den lukkede kuffert kører ind bag gummilapperne |
+| 22,0 | if you knew the truth … awkward | røntgen: på *truth* ses det skjulte i containeren (NOT DECLARED), på *awkward* er det en badeand |
+| 25,2 | get money … taught him | røntgen bliver vasket væk, anden ligger der, bundter lander, og bogen HOW TO GET MONEY |
+| 27,9 | I love the trap, trap | en musefælde med et hjerte som ost. Den smækker, og på det andet *trap* knækker hjertet |
+| 29,6 | quarter milli' on cars | £250,000 på displayet, og tolv nøgler regner ned (Lamborghini, Ferrari, Porsche, BMW, Bentley, Jeep) |
+| 32,4 | put it aside, cop me a villa in Marbs | bundterne skubbes ud, varm sol og palmeskygger, villaen og et postkort fra Marbella |
+| 35,5 | ten racks … on my dargs | ti bundter tælles på displayet, og to hundetegn lander |
+| 39,2 | swervin' the Rona … masks | kun en lygte i mørket: mundbindet slingrer ind, og en strikmaske lander ovenpå |
+| 42,7 | fill up the drum … spin it back … target | røntgen igen: patronerne fylder tromlen til 50/50, den drejer baglæns, og et rødt sigte låser |
+| 46,2 | kitchen, whippin' … off-white with no garlic | sigtets cirkel bliver til skålens kant. Piskeriset kører, Off-White-trøjen lander, og hvidløget bliver streget ud og knipset væk |
+| 49,6 | it's a carousel … flight is delayed | bagagebåndet drejer med fire kufferter, tavlen skriver teksten, og på *delayed* stopper det hele i rødt |
+| 53,3 | go flex in my Rollie, no money to waste | låget åbner, LIKE, FOLLOW og COMMENT er bagagemærker, Rolex, sedler, og 23.0 i grønt |
+| 56,1 | (loop) | den fulde kuffert kører ud foroven, og en tom følger efter på det samme bånd |
+
+**Sådan er det lavet:** hver ting er fotograferet én gang i Blender lige oppefra i seks lys (`st/`), og numpy-motoren lægger lampe, glans og skygge på bagefter. Selve kufferten er to store stakke (bund og låg) plus ni vinkler af låget. Teksten er trykt på foret: den får stoffets eget lys og væv. Røntgen er regnet ud fra tingenes egne højder med tre slags stof (metal blå, organisk orange, plast grøn).
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Blankt metal set lige oppefra brænder ud**, fordi det spejler lampen. Dæmp alt over 0,34 i de seks lys (`_mat` i `verden.py`), så ligner det aluminium.
+- **Foret skulle være mørkere, og båndet næsten glat.** Riller og struktur i baggrunden gav "for lidt ro" i look-tjekket. Mørk petroleum bag cremehvid tekst gør hele forskellen.
+- **Bogstaver, der er lysere end 0,9, gløder som neon.** 0,66 af hvidt og halv glød er nok.
+- **En ting set oppefra kan være umulig at kende i røntgen.** Anden måtte ligge på siden. Tjek silhuetten alene.
+- **Hvide ting (sedler, trøje, skål) skal have 60-70 % lys**, ellers forsvinder trykket.
+- **To kufferter på samme bånd giver det bedste loop:** afstanden skal gå op i båndets mønster (1920 = 8 x 240).
+- **Et kø-script må ikke rettes, mens det kører.** To ting kom ikke med og måtte køres bagefter.
+
+**Regler for stilen:** alt lander i kufferten præcis på ordet, og tallet følger med. Displayet må også tale (£250,000, 7 x 100.000, DELAYED). 1-3 ting ad gangen, og en ny lampe til hver linje: kold hal, dæmpet, blåt blink, sol, lygte, røntgen.

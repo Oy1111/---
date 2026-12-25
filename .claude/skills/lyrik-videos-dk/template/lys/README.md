@@ -35,6 +35,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Tiende sted, hele videoen:** `skaerm/` er en skærm filmet tæt på: rigtige LCD-pixels, dybdesløring, fingeraftryk og støv på glasset, bevægelsessløring og et kamera, der kører hen over en side med vinduer, knapper, mus, kort og et billede, der loader i klodser (Indlæser, Volkan, §BC). Se `skaerm/README.md`.
 
+**Ellevte sted, hele videoen:** `kuffert/` er en verden set lige oppefra, hvor rigtige ting falder ned på ordet: aluminiumskuffert med låg i ni vinkler, vægt med display, røntgenmaskine, toilet med hvirvel, bagagebånd og palmeskygger (23 Kilo, Overseas, §BD). Fotostudiet i Blender ligger i `kuffert/st/`. Se `kuffert/README.md`.
+
 ## I gang
 
 ```bash

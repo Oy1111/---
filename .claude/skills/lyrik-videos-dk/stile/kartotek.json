@@ -1067,5 +1067,15 @@
   "opskrift": "§BC",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/indlaeser.jpg",
   "ogsaa": "loader loading indlæsning pixel pixels lcd skærm annonce bilannonce bimmer benza bmw mercedes volkan venter klodser vinduer fejl internet"
+ },
+ {
+  "navn": "23 Kilo",
+  "ud": "foto-ting",
+  "kort": "En åben kuffert på check-in-vægten set lige oppefra. Alt i sangen bliver kastet ned i den på ordet, og tallet stiger fra 0.0 til præcis 23.0. Undervejs kører den gennem røntgen og ud på bagagebåndet",
+  "sang": "D-Block Europe, Central Cee – Overseas",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/kuffert/",
+  "opskrift": "§BD",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/23-kilo.jpg",
+  "ogsaa": "kuffert kufferten bagage vægt vægten kilo 23 kg lufthavn røntgen xray x-ray overseas dbe d-block europe central cee check-in rejse oppefra"
  }
 ]

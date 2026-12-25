@@ -4,6 +4,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
+- **2026-12-25 formiddag (nyeste sang):** **D-Block Europe, Central Cee – Overseas**, med mp3, link og tekst: **"Make it 55 sec Long"**. **Videoen er lavet og sendt samme dag** som *23 Kilo*: én kuffert på check-in-vægten, hvor alt i sangen bliver pakket ned, og tallet rammer 23.0. 56,5 s, fordi det er hele 16 takter. Vandmærke MUSICFRAMES og LIKE / FOLLOW / COMMENT, for sangen er engelsk. N-ordet er skrevet N****, og FACE og ARSE er skrevet med stjerner. Opskrift §BD, motor `template/lys/kuffert/`. **Mangler: brugerens svar.**
 - **2026-12-25 formiddag:** ny sang: **Volkan – Bimmer Eller Benza, 55 sekunder** ("Lav den 55 sec lang"). Link og tekst kom først, mp3'en lige efter. **Videoen er lavet og sendt samme dag** som *Indlæser*: en bilannonce på en skærm i ægte pixels, hvor billedet loader hele sangen. Kode og ordtider: `bimmer-eller-benza/` på `claude/amazing-lovelace-yb44kt`, opskrift §BC. **Mangler: brugerens svar.**
   - Mangler mp3'en i en bestilling, så sig det med det samme, og lav idé, udseende, motor og prøvebilleder imens. Så er der kun ordtider og scener tilbage, når den kommer.
 - **2026-12-25, kl. 01.06 dansk tid (nyeste, da de 16 klip var ved at være færdige):** "gem alt. men husk lav en ny stil og ny ide for hver ny edit".
@@ -419,6 +420,15 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Prøv mærkets egen hjemmeside, når Wikimedia er lukket** (Glock virkede; Ray-Ban og New Era gjorde ikke). Kan logoet ikke hentes, så skriv navnet som tekst. Tegn det ikke efter hukommelsen.
 - **Demucs kan være lukket (429 fra Hugging Face).** Spleeter fra GitHub klarer 70 s på 3 s og er god nok til ordtider.
 
+## Lært af 23 Kilo (2026-12-25)
+
+- **Fotostudiet er den hurtigste vej til rigtige ting i rigtigt lys.** En ting er bygget på 10-30 linjer (højdekort eller drejet profil), fotograferet i seks lys på 1-3 minutter og kan bagefter ligge i alle vinkler under alle lamper. 20 nye ligger klar i `template/ting/oppefra/`: Richard Mille, nøgler med ægte bilmærker, toilet, musefælde, badeand, piskeris, skål, pose, container, seddelbundt, hundetegn, sovemaske, mundbind, strikmaske, Off-White-trøje, hvidløg, hjerte og den lukkede kuffert.
+- **Ét sted kan bære 56 sekunder, når lyset skifter for hver linje.** Hallen, dæmpet, blåt blink, sol med palmer, lygte og røntgen føles som seks steder, selv om kufferten aldrig flytter sig.
+- **Et tal, der stiger hele vejen, holder på seeren.** Sig grænsen fra start (LIMIT 23.0 KG), og ram den præcis på sangens sidste ord.
+- **Røntgen er en hel stil for sig selv** (klassen `Xray` i `film.py`): det skjulte kan komme frem præcis på ordet, og våben og stoffer kan vises stiliseret.
+- **Match-klip på en cirkel** (sigtekorn til skål) er den bedste overgang, vi har lavet på denne motor. Led efter to runde ting, der følger efter hinanden i teksten.
+- **Fotos uden konto:** StockSnap og Burst virkede, da Openverse og Wikimedia var lukket. Worldvectorlogo har Richard Mille og Off-White; begge ligger nu i logobiblioteket (246).
+
 ## Lært af Indlæser (2026-12-25)
 
 - **En skærm bliver først til et foto, når man kan se, at det er en skærm:** tre striber pr. pixel, dybdesløring mod kanterne, fingeraftryk og støv i glasset, og et kamera, der aldrig står helt stille. Så kan en flad hjemmeside bestå look-tjekket.
@@ -431,6 +441,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Lavede videoer på denne gren
 
+- 2026-12-25: D-Block Europe, Central Cee - Overseas · 23 Kilo (én åben aluminiumskuffert på check-in-vægten set lige oppefra; alt i sangen bliver pakket ned på ordet, og tallet stiger fra 0.0 til præcis 23.0; røntgen, toilet, bagagebånd, polaroids af de tre fra musikvideoen; 56,5 s = 64 slag = 16 takter ved 68 BPM, looper: hele omkvæd 2 og sidste vers). Kode: `template/lys/kuffert/`.
 - 2026-12-25: Volkan - Bimmer Eller Benza · Indlæser ("Og vi venter" = en bilannonce, hvor billedet loader hele sangen på en skærm i ægte pixels; ét kamera uden klip, 20 vinduer og hændelser på ordet, BMW og Mercedes med de ægte mærker, det rigtige kort over Vestre Fængsel; 55,2 s = 92 slag = 23 takter ved 100 BPM, looper: hele verset og omkvædet). RAPFRADK, "POV: du venter på din drømmebil", LIKE/FØLG/SKRIV. Rapperen er ikke med. Projekt: `bimmer-eller-benza/`.
 
 - 2026-12-25: De 16 · ét klip på 9-12 sekunder efter hver af brugerens referencer, på brugerens egne sange: Stepper (Plakaten), Halloween (Neonbyen), Tidligt op (Duggen), Hot (Tanken), Nik & Jay (YouTube 2012), Drama i gården (Billedbogen), Outside (Muren), 100 % (Projektoren), Fængselsbrev (Persiennen), Ingen introduktion (Lysbordet), Love Over Money (Navy streg), Offline (To telefoner), 16 (Natlejligheden), Pull Up (Revet fotokopi), Enzym (Grøn ild), Sugo (Bagruden). Alle looper. Kode: `template/lys/de16/`, opskrift §BA.

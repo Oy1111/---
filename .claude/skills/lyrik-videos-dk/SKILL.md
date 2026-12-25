@@ -31,7 +31,7 @@ Svar altid på dansk, kort og konkret. Alt om videoerne ligger her: regler, huko
 | Lodtrækning, look-tjek og alle 90 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
 | 3D, når brugeren siger det | skillet **3d-lyric-stil** |
 | Koden til stile fra andre grene | `stile/arkiv/<navn>/` (`HERFRA.md` siger, hvor film og sang ligger) |
-| Opskrift på hver stil, scene for scene (§A til §AZ) | `references/scene-opskrifter.md` |
+| Opskrift på hver stil, scene for scene (§A til §BD) | `references/scene-opskrifter.md` |
 | Rapperen som udklip, musikvideo, maske | `references/rapper-og-musikvideo.md` |
 | Ægte mærker, billeder af rapperen, penge, kreditering | `references/billeder-og-brands.md`, `stile/logo.py`, `stile/rapper.py` |
 | **Præcis som brugerens referencer:** tre motorer, der er målt og lagt side om side: `projektor/` (Gadepenge), `fotokopi/` (Top Boy), `lysbord/` (Holy Moly), hver med en hel video som eksempel. Værktøjerne til prøvebilleder, render og levering er `vaerktoej/` | `template/lys/projektor/README.md`, `template/lys/fotokopi/README.md`, `template/lys/lysbord/README.md` |
@@ -132,6 +132,7 @@ Hele listen med 87 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes 
 | **Karaokemånen** (gamle farvefilm, månen er den hoppende bold) | – | dette skill: `moonlight/` + opskrift §AR |
 | **Knoglefolket** (hvid blyant på sort papir, halvmåner som parenteser om ordene) | – | dette skill: `moonlight-cover/` + opskrift §AS |
 | **Skyggehånden** (skygger af to hænder på en væg i solen; de rører ved rigtige ting, og overgangene sker i lyset) | – | dette skill: `template/lys/skygge/` + `hajde/` + opskrift §AW |
+| **23 Kilo** (en åben kuffert på check-in-vægten set lige oppefra; alt i sangen lander i den på ordet, og tallet stiger til 23.0; røntgen og bagagebånd) | – | dette skill: `template/lys/kuffert/` + opskrift §BD |
 | **Indlæser** (en bilannonce på en skærm i ægte pixels, hvor billedet loader hele sangen; vinduer popper op på ordet, og musen spiller linjen; ét kamera uden klip) | – | dette skill: `template/lys/skaerm/` + `bimmer-eller-benza/` + opskrift §BC |
 | **Opslaget** (et opslag med 17 riv-strimler på en mur om natten; alt sker med papir i ét kamera) | – | dette skill: `template/lys/opslag/` + `abg/` + opskrift §AX |
 | **De 16** (1 Plakaten · 2 Neonbyen · 3 Duggen · 4 Tanken · 5 YouTube 2012 · 6 Billedbogen · 7 Muren · 8 Projektoren · 9 Persiennen · 10 Lysbordet · 11 Navy streg · 12 To telefoner · 13 Natlejligheden · 14 Revet fotokopi · 15 Grøn ild · 16 Bagruden) | alle 16 | dette skill: `template/lys/de16/` + opskrift §BA og `references/de-16.md` |
@@ -157,7 +158,7 @@ Hele listen med 87 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes 
 
 ## 3. Ord → objekt (bogstaveligt, med de ægte ting)
 
-- **Se først i `template/ting/README.md`** (færdig kode i skia, kan farves og lægges ind i alle stile): 242 ægte logoer i alle materialer og i 3D, biler med logoet på, bus 5C, butiksskilte med de rigtige logoer, danske sedler og mønter, Danske Bank-automat, hævekort, Rolex, Nokia, iPhone med sms, MobilePay og Instagram, seddeltæller, kæde, strikket maske der rulles ned, dugget rude med finger og hånd, bon, girokort, rykker, papir der rives eller brænder. **Skiltet, bilen eller sedlen er helt fremme i samme billede, som ordet er sunget** (0,1-0,2 s), og det, der er landet, bliver liggende.
+- **Se først i `template/ting/README.md`** (færdig kode i skia, kan farves og lægges ind i alle stile): 246 ægte logoer i alle materialer og i 3D, biler med logoet på, bus 5C, butiksskilte med de rigtige logoer, danske sedler og mønter, Danske Bank-automat, hævekort, Rolex, Nokia, iPhone med sms, MobilePay og Instagram, seddeltæller, kæde, strikket maske der rulles ned, dugget rude med finger og hånd, bon, girokort, rykker, papir der rives eller brænder. **Skiltet, bilen eller sedlen er helt fremme i samme billede, som ordet er sunget** (0,1-0,2 s), og det, der er landet, bliver liggende.
 - **Brand nævnt i teksten** (Capri-Sun, Cocio, Faxe Kondi, Haribo, Nike, Louis Vuitton …): vis det ÆGTE mærke med det rigtige logo, i videoens materiale (brugeren 2026-12-23 kl. 21.32: "altid rigtige mærker/logoer … på alle ting").
   - Logoet: `maerker.logo(c, 'nike', x, y, b, 'strik')`, drejende i 3D: `maerker.drej(...)`, en hel væg: `maerker.vaeg(...)`. Mangler det: `python3 stile/logo.py find "navn"`.
   - Bilen har logoet på gitter, hjelm og hjul (`bil.tegn(..., maerke='bmw')`), eller er brugerens foto (`udklip.ting(c, 'mercedes', …)`).

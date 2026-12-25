@@ -1,4 +1,4 @@
-"""46 ægte ting fotograferet én gang lige oppefra i seks lys (over, øst, nord, vest, syd, himmel). Tingen er 2D bagefter, men får rigtig glans og skygge
+"""70 ægte ting fotograferet én gang lige oppefra i seks lys (over, øst, nord, vest, syd, himmel). Tingen er 2D bagefter, men får rigtig glans og skygge
 fra den lampe, du giver den, uanset hvor den ligger, og hvordan den drejer.
 
     import oppefra

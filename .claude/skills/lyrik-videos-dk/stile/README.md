@@ -1,6 +1,6 @@
 # Stil-bibliotek
 
-Alle stile, der er lavet til lyrik-videoerne: 105 i alt. **Brugeren kan sige navnet på en af dem, så bliver den brugt** (brugeren 2026-12-24). Kilden er `kartotek.json`; tabellerne her er til at kigge i.
+Alle stile, der er lavet til lyrik-videoerne: 106 i alt. **Brugeren kan sige navnet på en af dem, så bliver den brugt** (brugeren 2026-12-24). Kilden er `kartotek.json`; tabellerne her er til at kigge i.
 
 | Vil du … | så kør (fra repoets rod) |
 |---|---|
@@ -133,6 +133,7 @@ Neonlys-film · Vaskekælderen · Andedammen · Bordet sejler · Piñataen · Gi
 | **Opslaget** | ABG = *anybody can get it*: et opslag med 17 strimler på en mur om natten, som alle kan rive af. Ét kamera, ingen klip, og alt sker med papir: det vendes, brænder, krølles, glider, får huller, rives af, klistres til og blæses væk. Rapperen er fotokopier, som der bliver tegnet på med tusch. Kold mur, varm gadelampe, neongul og ren Anton. Strimlerne tæller de 17, og til sidst er opslaget fyldt op igen | Quando Rondo – ABG | `abg/` | §AX | ![](preview/opslaget.jpg) |
 | **Magneten** | *Come my way*: en rød magnet på et sort bord, og alt kommer dens vej. 170.000 jernspåner samler sig til Vc Barres foto, en Mercedes, et æsel, en galakse, Muybridges hest og titlen, og imellem ligger de rigtige ting: håndjern, Hennessy-etiket, AMG i krom, stopskilt, rød stilet, Rolex, danske sedler og mønter. To ens poler er *ingen besties*, og D1ma er *made in stars*. Feltlinjerne er ægte, og hvert ord skubber spånerne væk, når det lander. Én lampe, gråt og sort med rød som den eneste farve; magneten er den eneste ting fra Blender | D1ma, Vc Barre – Come my Way | `come-my-way/` | §BB | ![](preview/magneten.jpg) |
 | **Indlæser** | *Og vi venter*: hele videoen er en bilannonce på en skærm i mørket, og billedet loader ulideligt langsomt. Skærmen er filmet så tæt på, at man ser hver pixel (rød, grøn og blå stribe), med fingeraftryk og støv på glasset og ét kamera uden klip. Hvert omkvæd giver finere klodser, til man ser, at det er en BMW og så en Mercedes, og så er den SOLGT. I versene popper vinduer op på ordet: en opsparing, der ikke rammer millen, *pose.zip*, det rigtige kort over Vestre Fængsel med tremmer, en søgning på *far*, der giver 404, tyve fejlvinduer på *modgang*, en lighter spejlet i glasset. Hjulet, der drejer, har Mercedes-stjernen og BMW-mærket i midten. Sort, gråt og ravgult som et blinklys; Anton | Volkan – Bimmer Eller Benza | `bimmer-eller-benza/` | §BC | ![](preview/indlaeser.jpg) |
+| **23 Kilo** | *Overseas*: en åben aluminiumskuffert på check-in-vægten, set lige oppefra, og alt i sangen bliver kastet ned i den præcis på ordet. Displayet tæller fra 0.0 til 23.0 KG. Lyset skifter for hver linje (hal, dæmpet, blåt blink, sol, lygte), låget smækker, og kufferten kører gennem røntgen og ud på bagagebåndet. Ægte ting og mærker: Richard Mille, Rolex, Jeep, Maersk, Off-White og seks bilnøgler. Ren Anton trykt på foret i mørk petroleum | D-Block Europe, Central Cee – Overseas | `template/lys/kuffert/` | §BD | ![](preview/23-kilo.jpg) |
 
 Opskrifterne ligger i `.claude/skills/lyrik-videos-dk/references/scene-opskrifter.md`.
 

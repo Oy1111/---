@@ -1,0 +1,53 @@
+"""Ordtiderne til "Overseas" (sekunder i brugerens mp3). S0 = klippets start. Kør filen for at skrive ord.json med klip-tider."""
+import json,os
+S0=127.044
+# (linje, blokke). blok = raekker; raekke = (stoerrelse, "ORD@tid ORD@tid ..."), l = lille, S = kaempe
+B=[
+[('l',"THE@127.44 YEAR@127.58 HAS@127.74 JUST@127.86"),('S',"STARTED@128.00")],
+[('l',"AND@128.24 RIGHT@128.50 NOW@128.66 I'M@128.78"),('l',"LOOKIN'@128.90 FOR@129.16 CRIBS@129.28"),('S',"OVERSEAS@129.50")],
+[('l',"I'M@130.90 GIVIN'@131.10 MY@131.38 LADY@131.52"),('l',"SOME@131.80 DRIVIN'@131.96"),('S',"LESSONS@132.34")],
+[('l',"IN@132.66 A@132.80 HUNDRED-GRAND@132.88"),('S',"JEEP@133.34")],
+[('l',"WHEN@134.31 YOU@134.45 SEE@134.60 ME@134.77"),('S',"IN@134.89 PUBLIC@135.07")],
+[('S',"NO@135.33 PHOTOS@135.49"),('l',"MAN,@135.81 I@136.03 NEED@136.13 SOME@136.27")],
+[('S',"PRIVACY@136.43"),('S',"PLEASE@136.88")],
+[('l',"GOOD@137.73 GIRL,@138.03"),('l',"SHE@138.31 JUST@138.47 SAT@138.61 ON@138.79 MY@138.91"),('S',"F*CE@139.05")],
+[('l',"NOW@139.21 SHE'S@139.37 SAYIN'@139.51 HER@139.79"),('l',"LEGS@139.93 HAVE@140.09 GONE@140.23"),('S',"WEAK@140.43")],
+[('S',"BAD,@141.23 BAD,@141.55")],
+[('l',"SEE@141.88 THE@142.01"),('S',"JAKES@142.15"),('S',"OUTSIDE@142.41")],
+[('l',"NOW@142.81 I'M@142.91"),('S',"FLUSHIN'@143.05"),('l',"THE@143.35 WORK@143.45")],
+[('l',"DOWN@143.67 THE@143.81"),('S',"TOILET@143.93")],
+[('l',"MAD,@144.77 MAD@145.09"),('S',"RICHARD@145.43"),('S',"MILLE@145.69")],
+[('l',"A@145.95 CRIB@146.05 BY@146.27 THE@146.38"),('S',"PORT@146.51"),('l',"AND@146.97")],
+[('l',"IT'S@147.13"),('S',"IMPORTED@147.30")],
+[('S',"SAD,@148.30")],[('S',"SAD,@148.65")],
+[('l',"IF@149.08 YOU@149.18 KNEW@149.32 THE@149.50"),('S',"TRUTH@149.60"),('l',"'BOUT@149.82 THAT@149.94 N****@150.10")],
+[('l',"THEN@150.38 IT@150.58 WOULD@150.66 GET@150.84"),('S',"AWKWARD@151.04")],
+[('l',"AND@152.20 I@152.36 KNOW@152.44 THAT@152.58 N****@152.74"),('S',"GET@153.00 MONEY@153.19")],
+[('l',"NOW@153.48 I@153.68 AM@153.80 THE@153.94 N****@154.06"),('S',"THAT@154.30 TAUGHT@154.51"),('S',"HIM@154.83")],
+[('l',"I@154.90 LOVE@154.98 THE@155.18"),('S',"TRAP@155.34"),('S',"TRAP@155.80")],
+[('S',"QUARTER@156.64"),('S',"MILLI'@156.98"),('l',"ON@157.34 CARS@157.52")],
+[('l',"AIN'T@157.88 NEVER@158.04"),('S',"ENOUGH@158.36")],
+[('l',"COUPLE@159.46 MILLI',@159.68 I@160.04 PUT@160.16 IT@160.38"),('S',"ASIDE@160.52")],
+[('l',"COP@161.06 ME@161.28 A@161.43"),('S',"VILLA@161.51"),('S',"IN@161.89 MARBS@162.03")],
+[('l',"SHE@162.51 NEED@162.69"),('S',"TEN@162.93 RACKS@163.25"),('l',"FOR@163.49 HER@163.65 A**E@163.83")],
+[('l',"I@163.97 SAID@164.01 \"BRO,@164.19 I'LL@164.33 PUT@164.51 THAT@164.67"),('l',"ON@164.83 MY@164.93"),('S',"DARGS\"@165.19")],
+[('l',"MY@166.23"),('S',"KILLERS@166.37"),('l',"STILL@166.65 SWERVIN'@166.83 THE@167.17"),('S',"RONA@167.31")],
+[('l',"BUT@167.59 THAT@167.71 AIN'T@167.89"),('l',"THE@168.03 REASON@168.17 FOR@168.43"),('S',"MASKS@168.63")],
+[('l',"I@169.75 FILL@169.87 UP@170.09 THE@170.21"),('S',"DRUM@170.35")],
+[('l',"AND@170.57 IT'S@170.69"),('S',"KICKIN'@170.83"),('S',"AWAY@171.21")],
+[('S',"SPIN@171.67 IT@171.87"),('S',"BACK@172.03")],
+[('l',"LIKE@172.25 I'M@172.43"),('S',"TARGET@172.61")],
+[('l',"I@173.27 SAT@173.41 IN@173.63 MY@173.77"),('S',"KITCHEN@173.89")],
+[('l',"I'M@174.23"),('S',"WHIPPIN'@174.35"),('S',"AWAY@174.73")],
+[('l',"AND@175.01 I'M@175.11 DROPPIN'@175.25"),('S',"OFF-WHITE@175.55")],
+[('l',"WITH@175.84"),('S',"NO@175.96"),('S',"GARLIC@176.16")],
+[('l',"IT'S@176.64 A@176.88"),('S',"CAROUSEL@177.02")],
+[('l',"WHEN@177.58 I'M@177.72"),('S',"SPINNIN'@177.84"),('S',"THE@178.18 TRAY@178.36")],
+[('l',"HATE@178.74 WHEN@178.88 MY@179.02"),('S',"FLIGHT@179.16"),('l',"IS@179.40")],
+[('l',"I@180.38 TELL@180.50 MY@180.72 LIL'@180.82 N****@181.02"),('S',"GO@181.24 FLEX@181.38"),],
+[('l',"IN@181.62 MY@181.72"),('S',"ROLLIE@181.86")],
+[('S',"NO@182.14 MONEY@182.30"),('S',"TO@182.54 WASTE@182.74")],
+]
+def blokke(): return [[(k,[(o.split('@')[0],round(float(o.split('@')[1])-S0,3)) for o in r.split()]) for k,r in b] for b in B]
+if __name__=='__main__':
+    q=[dict(ord=o,t=t) for b in blokke() for k,r in b for o,t in r]; assert all(a['t']<=b['t'] for a,b in zip(q,q[1:])); json.dump(q,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'ord.json'),'w'),ensure_ascii=False,indent=0); print(len(q),'ord',q[0],q[-1])

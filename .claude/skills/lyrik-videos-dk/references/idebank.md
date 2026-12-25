@@ -140,7 +140,7 @@ Formen er: **navn** (af hvad) · idéen · *det der sker* · *slutning og loop*.
 43. **Auktionen** (ting) · "Første, anden …" *Hammeren falder på slaget, og det, der sælges, er minder.* · han køber sit eget tilbage.
 44. **Den røde løber** er lagt ud over Danmark: kortet, broerne, landevejene. · løberen rulles op igen.
 
-54. **Bagagebåndet** (sted, én tagning) · Lufthavnens bånd kører rundt, og hver kuffert er en linje. *Den bliver gennemlyst på ordet, så man ser, hvad han slæber rundt på.* · den samme kuffert kommer forbi igen.
+54. ~~**Bagagebåndet**~~ (brugt i 23 Kilo, §BD) (sted, én tagning) · Lufthavnens bånd kører rundt, og hver kuffert er en linje. *Den bliver gennemlyst på ordet, så man ser, hvad han slæber rundt på.* · den samme kuffert kommer forbi igen.
 
 ### Materialer, der bærer det hele
 45. **Laserskåret krydsfiner** · Nørrebro i ti lag træ med lys bag. *Lagene glider til siden som skydedøre.*
@@ -212,6 +212,13 @@ Brugt nu: **et billede, der loader langsomt på en skærm** (*og vi venter* = in
 
 - **Telefonkøen** (rigtig ting, tæller) · En gammel fastnettelefon med lille display under én lampe: "Du er nummer 14 i køen." *Tallet falder for hver linje, røret bliver lagt på og taget op på slaget, og ledningen snor sig til den næste ting.* · til sidst er han nummer 1, og så bliver der lagt på. Til *vente*, *ringe*, *ingen svarer*
 - **Synshallen** (rigtigt lys, billedserie) · En bil på liften i synshallen, set nedefra og oppefra med lygte. *Hver linje er et punkt på synsrapporten: godkendt, bemærkning eller nedlagt.* · stemplet på nøgleordet er *Godkendt* eller *Ikke godkendt*. Til *biler*, *fejl*, *holder den*, *gammel*
+
+## 3i. Efter 23 Kilo (2026-12-25)
+
+Brugt nu: **én kuffert på check-in-vægten** (*overseas* = 23 kg, D-Block Europe og Central Cee, §BD), med røntgen og bagagebånd. Motoren `template/lys/kuffert/` må gerne bruges igen til andre ting set lige oppefra, men ikke med en kuffert.
+
+- **Tolden** (rigtige ting, søgning) · Et langt stålbord i tolden, og en hånd i hvid gummihandske lægger én ting frem for hver linje. *Hver ting får en lille gul talbrik som bevis nr. 1, 2, 3, og blitzen går på slaget.* · til sidst mangler ét nummer. Til *skjuler*, *finder dem aldrig*, *hvad har du i lommen*.
+- **Pantautomaten** (rigtig ting, tæller) · Maskinens runde hul set lige forfra, hvor flasker, dåser og ting fra sangen bliver taget eller spyttet ud igen. *Beløbet tæller op for hver linje, og det, hun ikke vil have, kommer tilbage.* · bonen er omkvædet. Til *værdi*, *tilbage*, *småpenge*, *skrald*.
 
 ## 4. Når sangen siger …
 
