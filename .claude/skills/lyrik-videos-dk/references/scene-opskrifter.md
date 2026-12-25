@@ -1653,3 +1653,44 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - **Frø til tilfældige tal skal være positive:** `default_rng(abs(int(frø)))`. Huse med negativ x stoppede renderingen.
 
 **Regler for stilen:** kun blå, gul og papir (grønt er kun til Evergreen og klistermærket). Hver linje skal have en grund til at være *en ting*, så den kan sidde på den næste. Rapperen er altid et tryk eller et udklip, og det tegnede er tydeligt kuglepen.
+
+## §BH Guldfiskeposen (Emil Stabil – Boom Boom Boom, 2026-12-25)
+
+**Idéen i én sætning:** *klar som en plastikpose* = en guldfisk i en gennemsigtig pose vand, vundet i Tivoli. Posen er hjertet, og den slår på *boom boom boom*.
+
+**Rammen:** 54,37 s = 116 slag = 29 takter ved 128 BPM, 1631 billeder. Udsnit: 0:07,35-0:43,10 (vers 1, broen og første halvdel af omkvædet), klip på en taktstreg til 0:50,60-1:07,30 (sidste "Du får mit hjerte" og vers 2), og til sidst introens stille takt 0:05,4-0:07,35 som luft før loopet. Anden halvdel af omkvædet og alt efter vers 2 (gentagelser) er ikke med. RAPFRADK, note "POV: du vandt den eneste ene i Tivoli", LIKE / FØLG / SKRIV som tre prismærker på snore.
+**Bygget som:** næsten ingenting. Én ting, ét kamera uden klip, og lyset skifter på ordet. Linkets cover (jeep med blomster) gav kun farverne: navy, koral og grøn. Kode: `template/lys/pose/`.
+
+| Tid | Tekst | Det, man ser |
+|---|---|---|
+| 0,0 | folk snakker, hør' ikk' på nogen | en bod fuld af poser med BLA BLA på mærkerne; de slukkes en for en |
+| 2,2 | for de falsk' som silikone | en silikonefisk kommer ned på en krog og dirrer, mærket 100 % SILIKONE. Vores: ÆGTE |
+| 4,2 | jeg' en ener, vi ku' bli' til to | mærket vender til 1 og så 2, og en hvid fisk svømmer ind på *to* |
+| 6,0 | risikoen | en kat bagved: først øjnene, så hovedet |
+| 7,9 | du en af trillion | 330 grå fisk i mørket, og kun vores er rød |
+| 9,5 | stilikon | Louis Vuitton trykt på plastikken, tre blitz |
+| 11,4 | hvis de truer dig, bli' i troen | en haj i mørket; på *troen* kommer der lys ovenfra, og den trækker sig |
+| 13,3 | det kun dig der' i mit hovede | et hoved i profil mod lamperne, og posen hænger, hvor hjernen er |
+| 15,0 | jeg ser det igen og du klar som en plastikpose | plastikken dugger til, bliver helt klar på *klar* og får det ægte Netto-tryk på *pose* |
+| 18,7 | mine tanker, det banker | helt tæt på, og en finger banker to gange, så vandet ringer |
+| 20,6 | og du sidder fast i hovedet | et kranie i krom ligger i posen, og fisken sidder fast i øjet |
+| 22,4 | jeg klarer mig, jeg har dig | mørkt og alene, så varmt lys og to fisk |
+| 24,2 | det ligemeget hva' du ska' bruge | tusindlapper og mønter synker gennem vandet |
+| 26,2 | ingen andre der brænder mig | en lighter under posen, der ikke går i stykker |
+| 28,5 | du får mit hjerte, boom ×9 | posen bliver til et hjerte og slår rødt; lampeguirlanden er en hjertekurve; i anden omgang slår hele boden med |
+| 36,0 | til at gå … sidder fast lig'som superlim | snoren knækker, posen falder, og den stopper brat i limtråde fra en 3M-tube |
+| 39,6 | jeg ville ønske at du var min | en tyvekrone som ønskebrønd, og mærket siger MIN |
+| 41,4 | faktisk ønsker jeg tusind ting | Rolex, Richard Mille, Mercedes-nøgle, Nike, iPhone og Nokia falder i vandet |
+| 43,1 | men bare du med så det super fint | tingene forsvinder, og kun de to er tilbage i varmt lys |
+| 46,8 | Mercedes Benz, nå vi suser ind | lygterne tænder bag posen, og bilen kører forbi |
+| 48,7 | og hundrede, lig'som jeg husker hend' | 100-skiltet og et polaroidbillede af den hvide fisk |
+| 50,6 | vi holder sammen, bare tro på det | de to svømmer ens. Så LIKE / FØLG / SKRIV, og boden tænder igen |
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **For- og bagside i rasteren:** ser man kun genskin og ingen fisk, er fortegnet på trekanterne byttet om.
+- **En fisk som bånd bliver flad, når den vender.** Et tegnet ansigt forfra lignede et påskeæg. Løsningen er en hurtig vending (0,2 s), hvor hovedet drejer først og halen følger efter, og lidt vandret sløring.
+- **Bollen over Å støder ind i rækken over.** `tekst.py` lægger nu 21 % ekstra luft ind.
+- **Tryk på posen skal dreje modsat posen**, ellers kigger logoet væk.
+- **Små poser bagved skal have mørkt vand.** Med lyst vand lignede de beige klatter.
+
+**Regler for stilen:** posen hænger altid i samme snor og er det eneste skarpe. Teksten ligger bag posen, så man også ser den på hovedet i vandet. Prismærket skifter kun på et ord, og altid til noget, der kommenterer linjen.

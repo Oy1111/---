@@ -240,6 +240,8 @@ Brugt nu: **ét kamera, der trækker sig ud, så hvert billede er en lille ting 
 
 - **Målebåndet** (rigtige ting, tæller) · Et gult målebånd bliver trukket ud hen over ting, der bliver større og større, og centimeterne er ordene. *Båndet stopper med et ryk på det tal, linjen siger, og smækker tilbage ind i huset på slaget.* · huset er tomt igen. Til *stor*, *længere*, *hvor meget*, *måler*.
 - **Skygger på dansegulvet** (rigtigt lys, næsten ingenting) · Kun to par sko og to lange skygger på et trægulv set oppefra. *Skyggerne danser, selv når skoene står stille, og ordene ligger i lyset imellem dem.* · lampen svinger én hel gang. Til *danset*, *sammen*, *natten*, *dig og mig*.
+- **Terningen i glasset** (tæt på, forvandling) · Et glas på en bar, og tingene fra teksten er frosset ind i terningerne. *Hvert ord får en terning til at klirre, dreje og smelte lidt.* Motor: `template/lys/pose/`. · bartenderen lægger en ny terning i. Til *kold*, *drink*, *natklub*, *smelter*.
+- **Sæbeboblen** (næsten ingenting, søgning) · Én sæbeboble svæver gennem byen om natten, og hele verden spejler sig i den. *Hvert nøgleord er et nyt sted i spejlingen, og på det hårdeste ord springer den, og en ny bliver pustet.* Motor: `template/lys/pose/` med en kugle som profil og uden vand. · den nye boble. Til *drømme*, *for evigt*, *springer*, *op*.
 
 ## 4. Når sangen siger …
 

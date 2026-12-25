@@ -86,3 +86,12 @@
 | kortet over Aarhus | OpenStreetMaps bidragydere | ODbL, "© OpenStreetMap" står på kortet i filmen |
 | de to kunstnere | billeder fra den officielle musikvideo (YouTube `HfmWPfqyYyY`), pressefotos fra Deezer (kun omridset) | tilhører fotograf, kunstnere og pladeselskab. Ligger ikke i repoet |
 | Evergreen | evergreen-marine.com, nu i `template/ting/maerker/` (`evergreen`, `evergreen-line`) | varemærke, tilhører Evergreen Marine |
+
+## Guldfiskeposen (Emil Stabil – Boom Boom Boom, 2026-12-25)
+
+| Ting | Kilde | Licens |
+|---|---|---|
+| guldfisken | iNaturalist, foto 347270084 | CC0 |
+| pariserhjul (`LKJINN2P3C`), karrusel (`A8CFE9WADG`), Mercedes (`HWB67VMHDJ`), finger (`UYEQFX5VDZ`), kat, haj, kromkranie og hånd med lighter | StockSnap | CC0. Personerne i bilen er mørklagt, så de ikke kan ses |
+| logoer: Louis Vuitton, Netto, 3M, Mercedes, Rolex, Richard Mille, Nike, Apple, Nokia | `template/ting/maerker/` | varemærker, tilhører firmaerne |
+| linkets cover | YouTube `Oi64V_ft2zc` | kun brugt til farverne. Tilhører fotograf, kunstner og pladeselskab |

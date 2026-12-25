@@ -1107,5 +1107,15 @@
   "opskrift": "§BG",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/uendeligt-zoom.jpg",
   "ogsaa": "zoom zoomet ud uendelig droste kuglepen blå gul tryk prikker raster papir kort jylland aarhus stor mand tobias rahim andreas odbjerg billede i billedet"
+ },
+ {
+  "navn": "Guldfiskeposen",
+  "ud": "foto-ting",
+  "kort": "En guldfisk i en gennemsigtig pose vand, vundet i Tivoli. Vandet bryder lyset som en rigtig linse, posen er hjertet og slår på ordet, og prismærket kommenterer hver linje",
+  "sang": "Emil Stabil – Boom Boom Boom",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/pose/",
+  "opskrift": "§BH",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/guldfiskeposen.jpg",
+  "ogsaa": "guldfisk fisk pose plastikpose vand tivoli gevinst prismærke hjerte puls linse emil stabil boom hængende snor"
  }
 ]

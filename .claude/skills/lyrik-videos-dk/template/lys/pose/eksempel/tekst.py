@@ -22,7 +22,7 @@ i | *hovedet
 jeg klarer mig
 jeg har | *dig
 det ligemeget hva' | du ska' | *bruge
-ingen andre | der | *brænder | mig
+ingen andre der | *brænder mig
 du får mit | *hjerte
 til at | *gå
 *boom
@@ -63,9 +63,10 @@ def blokke():
     assert i == len(O), (i, len(O)); U = []
     for n, R in enumerate(B):
         t0 = R[0][1][0][1]; sidst = R[-1][1][-1][1]; nt = B[n + 1][0][1][0][1] if n + 1 < len(B) else 52.76
-        if nt - sidst < .50: t1, fa = nt - .06, .08                 # tæt på næste linje: hurtigt væk
+        if nt - sidst < .50: t1, fa = min(nt - .06, max(nt - .14, sidst + .13)), .08                 # tæt på næste linje: hurtigt væk
         else: t1, fa = min(nt - .24, sidst + 1.5), .15
-        U.append((t0, t1, _saet(R), fa))
+        ene = lambda q: 0 <= q < len(B) and len(B[q]) == 1 and B[q][0][1][0][0] == 'BOOM'; nr = (0 if not ene(n - 1) else 1 if not ene(n - 2) else 2) if ene(n) else None          # BOOM vokser for hvert slag
+        U.append((t0, t1, _saet(R) if nr is None else _saet(R, br=(560, 740, 930)[nr]), fa))
     return U
 def _saet(R, top=196, maks=508, br=930, luft=30):
     """rækkerne: (ord, x, grundlinje, størrelse, tid)"""
@@ -73,7 +74,7 @@ def _saet(R, top=196, maks=508, br=930, luft=30):
     for k, o in R:
         s = ' '.join(w for w, _, _ in o).replace('- ', '-'); st.append(min(460 if k else 108, int(100 * (br if k else 880) / _b(s, 100))))
     c = [_maal(s)[1] for s in st]; sm = sum(c) + luft * (len(R) - 1)
-    aa = [1.21 if i and any('Å' in w for w, _, _ in o) else 1. for i, (k, o) in enumerate(R)]          # bollen over Å skal have plads
+    aa = [1.36 if i and any('Å' in w for w, _, _ in o) else 1. for i, (k, o) in enumerate(R)]          # bollen over Å skal have plads
     if sum(q * e for q, e in zip(c, aa)) + luft * (len(R) - 1) > maks: kk = [k for k, _ in R]; f = (maks - luft * (len(R) - 1) - sum(q * e for q, e, k in zip(c, aa, kk) if not k)) / sum(q * e for q, e, k in zip(c, aa, kk) if k); st = [int(s * f) if k else s for s, k in zip(st, kk)]; c = [_maal(s)[1] for s in st]; sm = sum(c) + luft * (len(R) - 1)
     aa = [(e - 1) * h for e, h in zip(aa, c)]
     y = top + max(0, (430 - sm - sum(aa)) * .5); U = []

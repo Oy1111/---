@@ -43,6 +43,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Fjortende sted, hele videoen:** `zoom/` er ét kamera, der trækker sig ud hele vejen, så hvert billede bliver til en lille ting i det næste, og et trykkeri, der gør alle fotos til to farver blæk på papir: blå kuglepen og gul (Uendeligt zoom, Stor Mand, §BG). Der ligger også kuglepensstreg, skravering og en lille tegnet mand med led. Se `zoom/README.md`.
 
+**Femtende sted, hele videoen:** `pose/` er én gennemsigtig ting med vand, der bryder lyset som en rigtig linse: pose og hjerte med folder, vandspejl, dug, tryk og buler, en rigtig guldfisk der svømmer, ting der synker i vandet, og et prismærke der kommenterer linjen (Guldfiskeposen, Boom Boom Boom, §BH). Samme regnestykke kan bruges til glas, flaske, snekugle og isterning. Se `pose/README.md`.
+
 ## I gang
 
 ```bash
