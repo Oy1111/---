@@ -4,7 +4,7 @@
   python3 stile/vaelg_stil.py "Kunstner - Titel"   træk til en ny video. Ligger der en færdig idé til sangen (ideer.json), så kommer den med
   python3 stile/vaelg_stil.py --ideer              alle idéer til rigtige titler. De 12 med nummer har brugeren set som billeder (12-nye-ideer.jpg)
   python3 stile/vaelg_stil.py --brug "Piñataen"    brugeren har nævnt en stil: opskrift, kode, preview og regler for den. Også "3d", "xerox", "tatovering" ...
-  python3 stile/vaelg_stil.py --brug "nummer 3"    1-12 er de tolv stile med rigtigt lys (seks-nye-stile.jpg og seks-stile-7-12.jpg). "idé 3" er de 12 idéer, "flad stil 3" de otte flade
+  python3 stile/vaelg_stil.py --brug "nummer 3"    1-16 er DE 16 (de-16.jpg). "lys stil 3" er de tolv fra seks-nye-stile.jpg og seks-stile-7-12.jpg, "idé 3" de 12 idéer, "flad stil 3" de otte flade
   python3 stile/vaelg_stil.py --liste              alle gemte stile, sorteret efter udseende (3D-stilene for sig)
   python3 stile/vaelg_stil.py --ide "persienne vindue lys"   ligner idéen noget, der er lavet før? Skriv ting, sted og greb
   python3 stile/vaelg_stil.py --gem "Sang" "Stilnavn" medie-id udseende cover-rolle form   skriv den færdige video i historikken
@@ -221,7 +221,10 @@ SMAA=set('jeg vil gerne bruge brug kan du lave lav den det de en et i paa og ell
 def vis_klar(q): print(f"{'STIL' if q['gruppe']=='lys' else 'FLAD STILART'} {q['nr']}: {q['navn']}   (ser ud som: {q['ud']}, materiale: {q['medie']})\n{q['kort']}\n{kodetekst(q)}\nNy sang = ny idé fra sangen. Reglerne i CLAUDE.md gælder stadig (loop, vandmærke, note, slutkort).")
 def brug(navn):
     n0=norm(navn);flad=re.search(r'\bflade?\b',n0);t=re.search(r'\b(?:stil|stilart|stilarten|nr|nummer) ?(?:nr|nummer)? ?(\d{1,2})\b',n0) or re.fullmatch(r'(\d{1,2})',n0);idenr=re.search(r'\bide(?:en)? ?(?:nr|nummer)? ?(\d{1,2})\b',n0);tal=int(t.group(1)) if t and not idenr else 0;stil=bool(re.search(r'\bstil(?:art|arten)? ?(?:nr|nummer)? ?\d',n0))
-    # Fire ark har numre. Det nyeste vinder: 1-6 og 7-12 er de tolv stile med rigtigt lys (klip 2026-12-24 kl. 13 og om aftenen). "idé 3" er de 12 idéer, og "flad stil 3" de otte flade
+    # Fem ark har numre. Det nyeste vinder: 1-16 er DE 16 (ét klip på 10 sekunder efter hver reference, 2026-12-25). "lys stil 3" er de tolv fra 2026-12-24, "idé 3" de 12 idéer, og "flad stil 3" de otte flade
+    lys=re.search(r'\blys(?:et)?\b',n0);ny16=[q for q in kartotek() if tal and q.get('nr')==tal] if not (flad or lys) else []
+    if ny16:
+        vis_gemt(ny16[0]);g=next((x['navn'] for x in klar('lys') if x['nr']==tal),'');print(f'(Nummeret er fra det nyeste ark, stile/de-16.jpg.'+(f' På arket fra 2026-12-24 er "lys stil {tal}" {g}.' if g else '')+')');return 0
     six=[] if flad else [q for q in klar('lys') if q['nr']==tal]
     v=[] if six or flad else [q for q in ideer() if 'nr' in q and ((idenr and int(idenr.group(1))==q['nr']) or (tal==q['nr'] and not stil))] or ([] if tal or idenr else [q for q in ideer_til(navn) if 'nr' in q and not any(norm(k['navn'])==norm(q['titel']) for k in [*kartotek(),*klar()])])
     if v: print(ideblok(v[0])+'\nEr sangen en anden, så tag måden at bygge på, og find en ny idé fra den nye sang. Reglerne i CLAUDE.md gælder stadig (loop, vandmærke, note, slutkort).');return 0
@@ -230,7 +233,7 @@ def brug(navn):
         vis_klar(q)
         if six: g=next((x['navn'] for x in klar('flad') if x['nr']==tal),'');print(f'(På de ældre ark: "idé {tal}" er {next(x["titel"] for x in ideer() if x.get("nr")==tal)}'+(f', og "flad stil {tal}" er {g}' if g else '')+'. Er det uklart, hvilken brugeren mener, så er det den nyeste.)')
         return 0
-    if tal: print(f'Intet ark har nummer {tal}. 1-12 er de tolv stile med rigtigt lys, "idé 1" til "idé 12" er idéerne, og "flad stil 1" til 8 er de flade. Se dem alle: python3 stile/vaelg_stil.py --liste');return 1
+    if tal: print(f'Intet ark har nummer {tal}. 1-16 er de 16 klip (stile/de-16.jpg), "lys stil 1" til 12 er de tolv med rigtigt lys, "idé 1" til "idé 12" er idéerne, og "flad stil 1" til 8 er de flade. Se dem alle: python3 stile/vaelg_stil.py --liste');return 1
     K=kartotek();n=' '.join(w for w in norm(navn).split() if w not in SMAA) or norm(navn);ord3d=n in('3d','3 d','tre d','i 3d','3d stil','3d stilen','3d stile','3d skill','3d skills','3d agtig','aegte 3d','rigtig 3d')
     if ord3d:
         print('3D-STILENE (skillet .claude/skills/3d-lyric-stil/SKILL.md har opskriften). Har brugeren ikke nævnt en bestemt, så vælg den, der passer til sangen, og giv den en ny idé:\n')
@@ -247,16 +250,18 @@ def brug(navn):
     if M_ and (not L or point(L[0])<8): print('MATERIALE i puljen (ikke lavet som hel video endnu):',*[f'{m} ({u}): {t}'+''.join('\n    '+kodetekst(q) for q in klar() if q['medie']==m) for m,u,t in M_[:4]],sep='\n  - ')
     if M_ and not L: return 0
     if not L: print(f'Ingen gemt stil hedder "{navn}". Se dem alle: python3 stile/vaelg_stil.py --liste');return 1
-    q=L[0];P=lambda p:os.path.join(ROD,p)
-    print(f"STIL: {q['navn']}   (ser ud som: {q['ud']})\n{q['kort']}\nSang, den er lavet til: {q.get('sang') or '-'}\nMappe med koden: {q['mappe']} {'(findes)' if os.path.exists(P(q['mappe'])) else '(MANGLER)'}\nOpskrift: {q['opskrift']}\nPreview: {q.get('preview') or '-'}")
+    vis_gemt(L[0])
+    if len(L)>1: print('Ligner også:',', '.join(x['navn'] for x in L[1:5]))
+    return 0
+def vis_gemt(q):
+    P=lambda p:os.path.join(ROD,p)
+    print(f"STIL{' '+str(q['nr'])+' af de 16' if q.get('nr') else ''}: {q['navn']}   (ser ud som: {q['ud']})\n{q['kort']}\nSang, den er lavet til: {q.get('sang') or '-'}\nMappe med koden: {q['mappe']} {'(findes)' if os.path.exists(P(q['mappe'])) else '(MANGLER)'}\nOpskrift: {q['opskrift']}\nPreview: {q.get('preview') or '-'}"+(f"\nKlippet på 10 sekunder: {q['klip']}" if q.get('klip') else '')+("\nVærktøjet til alle 16: template/lys/de16/README.md, oversigten: references/de-16.md" if q.get('nr') else ''))
     if not os.path.exists(P(q['mappe'])): print(f"Hent mappen (videoernes egne mapper ligger på arbejdsgrenen): git fetch origin {ARBEJDSGREN} && git checkout FETCH_HEAD -- {q['mappe'].rstrip('/')}")
     m=re.match(r'§(\S+)',q['opskrift'])
     if m:
         s=open(os.path.join(SK,'references','scene-opskrifter.md')).read();i=re.search(r'^## '+re.escape(m.group(1))+r'\. .*$',s,re.M)
         if i: l=s[:i.start()].count('\n')+1;print(f"Læs opskriften: references/scene-opskrifter.md fra linje {l}: {i.group(0)[3:140]}")
     print('Sådan bruges den igen: ny sang, ny idé fra sangen og nye scener, men samme materiale, lys, skrift og overgange. Reglerne i CLAUDE.md gælder stadig (loop, vandmærke, note, slutkort).')
-    if len(L)>1: print('Ligner også:',', '.join(x['navn'] for x in L[1:5]))
-    return 0
 def ide(tekst_):
     """er tingen, stedet eller grebet brugt før?"""
     o=[w for w in norm(tekst_).split() if w not in SMAA and len(w)>2];L=[]
@@ -269,11 +274,11 @@ def ide(tekst_):
     b=[l.strip()[:170] for l in [*bank.split('\n'),*[f"{q['titel']} ({q['kunstner']}): {q['ide']}" for q in ideer()]] if len(l)>30 and sum(w in norm(l).split() for w in o)>=max(1,min(2,len(o)))]
     if b: print('Står allerede i idebanken (må gerne bruges, streg den bagefter):',*b[:4],sep='\n  - ')
 def liste():
-    K=kartotek()
+    K=kartotek();print('DE 16, ét klip efter hver af brugerens referencer (stile/de-16.jpg, template/lys/de16/). Sig navnet eller nummeret, fx "brug nummer 3":');[print(f"  {q['nr']}. {q['navn']} ({q['ud']}): {q['kort'][:110]}") for q in sorted((q for q in K if q.get('nr')),key=lambda q:q['nr'])]
     for u in [*UD,TRE_D]:
         r=[q for q in K if q['ud']==u]
         if r: print(f"\n{'3D (kun når brugeren siger det)' if u==TRE_D else u}: {len(r)}");[print(f"  - {q['navn']}: {q['kort'][:110]}") for q in r]
-    for g,t in (('lys','DE TOLV STILE MED RIGTIGT LYS, den rigtige stil (template/lys/, 2026-12-24). Sig navnet eller nummeret, fx "brug nummer 3"'),('flad','OTTE FLADE, ikke lavet som hel video (template/look/). Sig navnet eller "flad stil 3"')): print('\n'+t+':');[print(f"  {q['nr']}. {q['navn']} ({q['ud']}): {q['kort']}") for q in klar(g)]
+    for g,t in (('lys','DE TOLV STILE MED RIGTIGT LYS, den rigtige stil (template/lys/, 2026-12-24). Sig navnet eller "lys stil 3"'),('flad','OTTE FLADE, ikke lavet som hel video (template/look/). Sig navnet eller "flad stil 3"')): print('\n'+t+':');[print(f"  {q['nr']}. {q['navn']} ({q['ud']}): {q['kort']}") for q in klar(g)]
     print(f'\n{len(K)} gemte stile. Find én frem: python3 stile/vaelg_stil.py --brug "NAVN"')
 if __name__=='__main__':
     a=sys.argv[1:];h=hist()

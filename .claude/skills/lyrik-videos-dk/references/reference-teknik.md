@@ -86,6 +86,8 @@ Målt i 576x1024 og ganget op til 1080x1920. Hele listen med mål og fælder st�
 | R7 Top Boy | `template/lys/fotokopi/` | varmt gråt papir med revet sort kant, 45-graders raster på 8,6 px, hvid saksekant, lampevæg, laps i hvid, sort og neongul, lysbånd og revne som overgang |
 | R11 Holy Moly | `template/lys/lysbord/` | hvid lysplade, 35 mm-strimler og dias, lup med sort ring der forstørrer 1,5 gange, rød fedtstift, sort Anton med ét rødt ord, zoom ud over hele bordet til sidst |
 
+**Alle 16 er nu genskabt som klip på 10 sekunder** (2026-12-25): farver, skrift, det faste i billedet og skiftene for hver af dem står i `references/de-16.md`, og koden er `template/lys/de16/`.
+
 **Sådan blev de ramt på få forsøg:** (1) fire fulde billeder fra referencen og et tæt ark på 48 billeder af én overgang, (2) mål på kanter, afstande og farver i px, (3) ét prøvebillede lagt *lige under* referencens i samme størrelse, (4) først derefter resten af scenerne.
 
 ## 2c. Hvordan de er bygget (talt op 2026-12-24)

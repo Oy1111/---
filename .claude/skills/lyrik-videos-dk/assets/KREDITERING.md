@@ -21,4 +21,15 @@
 | `template/lys/lysbord/` | 15 fotos til dias: StockSnap (Defender, patroner, celle, hånd i hånd, øjne, skak, bildør, leopard, babyhånd, fotoalbum, gadehjørne), Burst (timeglas), iNaturalist 386217484 (forglemmigej) | CC0, og Burst er fri til brug | `eksempel/hent_dias.py` |
 | `template/lys/projektor/` | skriften Saira | OFL | Google Fonts. Kloden er NASA Blue Marble (fri) |
 
+**De 16** (`template/lys/de16/`, `stile/de-16.jpg` og de 16 previews):
+
+| Klip | Hvad og hvem | Licens | Kilde |
+|---|---|---|---|
+| 3, 4, 5, 7, 11, 16 | billeder fra kunstnernes egne musikvideoer: Gilli (GilliVEVO), Nik & Jay (Warner Music Denmark), TopGunn (TopGunnVEVO), Benny Jamz (Benny Jamz), Merro8 (Shot By Seb), Jamaika (Ace Entertainment) | tilhører filmholdene og pladeselskaberne: kun små billeder her til at vise stilen, og billederne selv ligger ikke i repoet | `template/lys/de16/hent_billeder.sh` |
+| 8, 10, 14 | Lamin, Branco og Node som i §AZ | samme | rækkerne ovenfor |
+| 7 | mur UVSNXMW1SY, gade LLR7GN4RIT, hjerne 5NLKT00MVB (StockSnap), paraply "red-umbrella-walk-in-the-rain" (Burst) | CC0, og Burst er fri til brug | `klargoer.py` |
+| 15 | modeller LFKUHOHQJN og 2010434197 (StockSnap), "professional-man-portrait", "hand-with-idea-lightbulb" og "puffy-cloud" (Burst). De er tegnet om til sten og ild og forestiller ikke Lamin | CC0, og Burst er fri til brug | `klargoer.py` |
+| 16 | hunden JM6KOTW1NW (StockSnap) | CC0 | `klargoer.py` |
+| 5, 16 | skriften Comic Neue | OFL | Fontsource |
+
 **Rapperens billeder** (pressefoto, cover, musikvideo) tilhører fotografen og pladeselskabet. `stile/rapper.py` skriver kilderne i `kilder.txt`. Læg dem ikke i repoet, men i videoens arbejdsmappe, og skriv i leveringen, hvor de kommer fra.

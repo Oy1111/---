@@ -1,18 +1,20 @@
 # Stil-bibliotek
 
-Alle stile, der er lavet til lyrik-videoerne: 90 i alt. **Brugeren kan sige navnet på en af dem, så bliver den brugt** (brugeren 2026-12-24). Kilden er `kartotek.json`; tabellerne her er til at kigge i.
+Alle stile, der er lavet til lyrik-videoerne: 103 i alt. **Brugeren kan sige navnet på en af dem, så bliver den brugt** (brugeren 2026-12-24). Kilden er `kartotek.json`; tabellerne her er til at kigge i.
 
 | Vil du … | så kør (fra repoets rod) |
 |---|---|
 | trække udseende og opbygning til en ny video | `python3 stile/vaelg_stil.py "Kunstner - Titel"` |
 | se idéerne til 62 rigtige sange (12 af dem med billede og nummer) | `python3 stile/vaelg_stil.py --ideer`, `12-nye-ideer.jpg` |
 | se de 12 i bevægelse (24 s) | `python3 template/ide/klip12.py video ud.mp4 lyd.wav` i skillets mappe (se `template/ide/README.md`) |
-| bruge en af de tolv stile med rigtigt lys ("brug nummer 3", "stil 9", "brug TV-muren") | `python3 stile/vaelg_stil.py --brug "nummer 3"` |
+| bruge en af **de 16** ("brug nummer 3", "stil 9", "brug Duggen", "som Top Boy") | `python3 stile/vaelg_stil.py --brug "nummer 3"`, billede: `de-16.jpg` |
+| bruge en af de tolv stile med rigtigt lys ("lys stil 3", "brug TV-muren") | `python3 stile/vaelg_stil.py --brug "lys stil 3"` |
+| finde en af brugerens egne sange på en anden gren | `python3 stile/hent_sang.py "navn" mappe` |
 | bruge en af de 12 idéer (sig "idé 3", for rene numre er stilene) | `python3 stile/vaelg_stil.py --brug "idé 3"` |
 | se, om en idé ligner noget, vi har lavet | `python3 stile/vaelg_stil.py --ide "tingen stedet grebet"` |
 | hente en gemt stil frem ("brug Piñataen", "den med ænderne", "3D") | `python3 stile/vaelg_stil.py --brug "NAVN"` |
 | se hele listen, delt op efter udseende | `python3 stile/vaelg_stil.py --liste` |
-| se dem alle med billeder og navn | `Stil-katalog.pdf`, `seks-nye-stile.jpg`, `seks-stile-7-12.jpg`, `otte-flade.jpg` og `3d-stilene.jpg` (lav dem om med `python3 stile/katalog.py`, når en stil er kommet til) |
+| se dem alle med billeder og navn | `Stil-katalog.pdf`, `de-16.jpg`, `seks-nye-stile.jpg`, `seks-stile-7-12.jpg`, `otte-flade.jpg` og `3d-stilene.jpg` (lav dem om med `python3 stile/katalog.py`, når en stil er kommet til) |
 | tjekke prøvebilleder, før resten bygges | `python3 stile/look_tjek.py a.png b.png c.png` |
 | lave filen, brugeren kan gemme på sin konto ("Save plugin") | `python3 stile/konto_fil.py mappe`, og send `mappe/lyrik-videos-dk.plugin` |
 | gemme en færdig video i historikken | `python3 stile/vaelg_stil.py --gem "Sang" "Stil" medie-id udseende cover-rolle form` |
@@ -25,7 +27,32 @@ Sådan genbruges en stil:
 3. Behold motoren, rekvisitterne og stilens regler. Skriv scenerne om ud fra en **ny idé fra den nye sang** (én bogstavelig scene pr. linje). Samme stil er ikke samme video.
 4. Regler, der altid gælder: sømløst loop, vandmærke i midten (RAPFRADK på danske sange, MUSICFRAMES på engelske), kun sangens egen lyd, ægte mærker, LIKE / FØLG / SKRIV-outro.
 
-## Tre stile bygget præcis efter brugerens egne referencer (nyeste, begynd her)
+## De 16: ét klip efter hver af brugerens referencer (nyeste, begynd her)
+
+![](de-16.jpg)
+
+Lavet 2026-12-25, efter "du skal lave alle de 16 ikke kun 3" og "kun sådan 10 sec klip af alle de 16". Alle er sendt. Koden er `template/lys/de16/`, opskriften §BA, og farver, faste ting og skift står i `references/de-16.md`.
+
+| Nr. | Navn | Efter | Sang | Preview |
+|---|---|---|---|---|
+| 1 | **Plakaten** | 2 Steppers | Michael Williams – Stepper | ![](preview/plakaten.jpg) |
+| 2 | **Neonbyen** | den maskerede figur | S1 – Halloween | ![](preview/neonbyen.jpg) |
+| 3 | **Duggen** | Knokler hårdt | Gilli – Tidligt op | ![](preview/duggen.jpg) |
+| 4 | **Tanken** | Blændet af Penge | Nik & Jay – Hot | ![](preview/tanken.jpg) |
+| 5 | **YouTube 2012** | Ukronede Konger | TopGunn – Nik & Jay | ![](preview/youtube-2012.jpg) |
+| 6 | **Billedbogen** | Branco Cypher | ZK – Drama i gården | ![](preview/billedbogen.jpg) |
+| 7 | **Muren** | Jer | Benny Jamz – Outside | ![](preview/muren.jpg) |
+| 8 | **Projektoren** | Gadepenge | Lamin – 100 % | ![](preview/projektoren-klip.jpg) |
+| 9 | **Persiennen** | Jalousi | BEKO – Fængselsbrev | ![](preview/persiennen.jpg) |
+| 10 | **Lysbordet** | Holy Moly | Branco – Ingen introduktion | ![](preview/lysbordet-klip.jpg) |
+| 11 | **Navy streg** | For Livet | Merro8 – Love Over Money | ![](preview/navy-streg.jpg) |
+| 12 | **To telefoner** | De kan få 10 gange | D1ma – Offline | ![](preview/to-telefoner.jpg) |
+| 13 | **Natlejligheden** | Højhuset | Larry – 16 | ![](preview/natlejligheden.jpg) |
+| 14 | **Revet fotokopi** | Top Boy | Node – Pull Up | ![](preview/revet-fotokopi-klip.jpg) |
+| 15 | **Grøn ild** | Frk. Escobar | Lamin – Enzym | ![](preview/groen-ild.jpg) |
+| 16 | **Bagruden** | Carmon 47 | Jamaika – Sugo | ![](preview/bagruden.jpg) |
+
+## Tre af dem som hele videoer
 
 Lavet 2026-12-24 om aftenen, efter "NEJ LAV PRÆCIS SÅEN I DEN STIL SOM VIDEOERNE". Hele videoer, sendt til brugeren. Siger de "den som Top Boy" eller "brug lysbordet": `python3 stile/vaelg_stil.py --brug "lysbordet"`. Opskrift: §AZ. Mål og fælder: README i hver mappe.
 
@@ -178,7 +205,7 @@ De ligger i `.claude/skills/` og er grundstile uden en bestemt sang.
 | **Graffiti** | streg | En betonmur, hvor spraydåsen maler hvert ord og hver tegning | `graffiti-lyric-stil` |
 | **Mørkt papirklip** | tryk og papir | Sort karton, lysegrå bogstaver og filt i grå, blågrå og ét rødt | `papirklip-moerk-lyric-stil` |
 | **Krypteret chat** | skærm | En mørk, grøn, krypteret chat, der låses op ord for ord | `krypteret-chat-lyric-stil` |
-| **Grøn ild** | lys på sort | Figurer af grøn flamme i en næsten sort verden | `groen-ild-lyric-stil` |
+| **Grøn ild (tegnet)** | lys på sort | Figurer af grøn flamme i en næsten sort verden | `groen-ild-lyric-stil` |
 
 ## Seneste medier
 

@@ -19,7 +19,7 @@ Laver lyrik-videoer til TikTok (9:16, sømløst loop) til danske og engelske san
 
 - **Hver video får en ny idé, et nyt udseende og en ny opbygning.** 3D kommer kun, når du siger "brug 3D".
 - **Vil du have en gammel stil, så sig navnet:** "brug Piñataen", "den med ænderne", "brug TV-muren".
-- **Seks nye stile med rigtige billeder og rigtigt lys har et nummer:** 1 Mørkekammeret, 2 Køleskabet, 3 TV-muren, 4 Vandpytten, 5 Sandet, 6 Søgelyset. Sig "brug nummer 3".
+- **De 16 stile fra dine egne referencer har et nummer:** 1 Plakaten, 2 Neonbyen, 3 Duggen, 4 Tanken, 5 YouTube 2012, 6 Billedbogen, 7 Muren, 8 Projektoren, 9 Persiennen, 10 Lysbordet, 11 Navy streg, 12 To telefoner, 13 Natlejligheden, 14 Revet fotokopi, 15 Grøn ild, 16 Bagruden. Sig "brug nummer 3", "brug Duggen" eller "som Top Boy".
 - **62 danske sange har en færdig idé.** De 12 bedste har også et nummer: "idé 7" er Kobra.
 - Med i filen: skillet `lyrik-videos-dk` med regler, hukommelse, logoer, sedler og byggeklodser, 3D-skillet og ni stil-skills.
 - Koden til de gamle videoer ligger i repoet `oy1111/---`, for den fylder for meget her.

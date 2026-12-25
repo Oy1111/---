@@ -6,9 +6,11 @@ Lavet 2026-12-24, fordi brugeren skrev om de flade idéer: "det er ikke den rigt
 
 ![](../../stile/seks-stile-7-12.jpg)
 
-Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 og 7-12 (`eksempel2/`) om aftenen. Siger de "brug nummer 3", "stil 9" eller "brug TV-muren": `python3 stile/vaelg_stil.py --brug "nummer 3"`.
+Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 og 7-12 (`eksempel2/`) om aftenen. Siger de "lys stil 3" eller "brug TV-muren": `python3 stile/vaelg_stil.py --brug "lys stil 3"`. (Rene numre fra 1 til 16 er de 16 klip, for det ark er nyest.)
 
-**Nyest: tre hele videoer, der er bygget præcis efter brugerens referencer** (2026-12-24 aften): `projektor/` (Gadepenge → Lamin), `fotokopi/` (Top Boy → Node) og `lysbord/` (Holy Moly → Branco). Peger brugeren på en af deres egne videoer, så begynd dér. Hver har en README med målene i px. Prøvebilleder, render og levering: `vaerktoej/ark.sh`, `stor.sh`, `byg.sh`, `lever.sh`.
+**Nyest: alle 16 referencer som klip på 10 sekunder** (2026-12-25): `de16/`, med ét fælles værktøj (`f16.py`) og én fil pr. stil. Se `references/de-16.md`. Den korteste vej til et nyt klip er at kopiere det af dem, der ligner mest.
+
+**Tre hele videoer, der er bygget præcis efter brugerens referencer** (2026-12-24 aften): `projektor/` (Gadepenge → Lamin), `fotokopi/` (Top Boy → Node) og `lysbord/` (Holy Moly → Branco). Peger brugeren på en af deres egne videoer, så begynd dér. Hver har en README med målene i px. Prøvebilleder, render og levering: `vaerktoej/ark.sh`, `stor.sh`, `byg.sh`, `lever.sh`.
 
 | Nr. | Navn | Sang | Idéen | Det rigtige i billedet | Blender |
 |---|---|---|---|---|---|

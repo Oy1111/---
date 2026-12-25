@@ -770,7 +770,7 @@
   "ogsaa": "lys striber nat foto bil"
  },
  {
-  "navn": "Grøn ild",
+  "navn": "Grøn ild (tegnet)",
   "ud": "lys",
   "kort": "Figurer af grøn flamme i en næsten sort verden",
   "sang": "(skill)",
@@ -877,7 +877,9 @@
   "mappe": ".claude/skills/lyrik-videos-dk/template/lys/projektor",
   "opskrift": "§AZ",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/projektoren.jpg",
-  "ogsaa": "gadepenge projektor lys væg solskin lamin sort-hvid stråler R2"
+  "ogsaa": "gadepenge projektor lys væg solskin lamin sort-hvid stråler R2",
+  "nr": 8,
+  "klip": ".claude/skills/lyrik-videos-dk/template/lys/de16/r08_projektor.py"
  },
  {
   "navn": "Revet fotokopi",
@@ -887,7 +889,9 @@
   "mappe": ".claude/skills/lyrik-videos-dk/template/lys/fotokopi",
   "opskrift": "§AZ",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/revet-fotokopi.jpg",
-  "ogsaa": "top boy xerox kopimaskine raster gul laps node R7 klip papir"
+  "ogsaa": "top boy xerox kopimaskine raster gul laps node R7 klip papir",
+  "nr": 14,
+  "klip": ".claude/skills/lyrik-videos-dk/template/lys/de16/r14_fotokopi.py"
  },
  {
   "navn": "Lysbordet",
@@ -897,6 +901,151 @@
   "mappe": ".claude/skills/lyrik-videos-dk/template/lys/lysbord",
   "opskrift": "§AZ",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/lysbordet.jpg",
-  "ogsaa": "holy moly lup film dias strimmel negativ lysbord branco R11 fedtstift"
+  "ogsaa": "holy moly lup film dias strimmel negativ lysbord branco R11 fedtstift",
+  "nr": 10,
+  "klip": ".claude/skills/lyrik-videos-dk/template/lys/de16/r10_lysbord.py"
+ },
+ {
+  "navn": "Plakaten",
+  "nr": 1,
+  "ud": "flad-grafik",
+  "kort": "Cremefarvet plakat med sorte silhuetter, ét rødt, en lampe med lange skygger, og en kæmpe sko der træder hver scene væk",
+  "sang": "Michael Williams – Stepper",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/de16/r01_plakaten.py",
+  "opskrift": "§BA",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/plakaten.jpg",
+  "ogsaa": "2 steppers stepper creme rød cirkel silhuet sko lampe plakat R6"
+ },
+ {
+  "navn": "Neonbyen",
+  "nr": 2,
+  "ud": "lys",
+  "kort": "En maskeret figur i dynejakke står fast i midten, og en lilla neonby kører forbi bagved. Lyset på jakken følger byen",
+  "sang": "S1 – Halloween",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/de16/r02_neonbyen.py",
+  "opskrift": "§BA",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/neonbyen.jpg",
+  "ogsaa": "never sober neon avatar maske dynejakke neonby lilla halloween S6"
+ },
+ {
+  "navn": "Duggen",
+  "nr": 3,
+  "ud": "rapper-foto",
+  "kort": "Et dugget glas: en finger skriver ordene, en hånd tørrer striber fri, og rapperen står bagved i sort-hvid",
+  "sang": "Gilli – Tidligt op",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/de16/r03_duggen.py",
+  "opskrift": "§BA",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/duggen.jpg",
+  "ogsaa": "knokler hårdt dug spejl finger hånd tørrer gilli dugget glas R9"
+ },
+ {
+  "navn": "Tanken",
+  "nr": 4,
+  "ud": "foto-ting",
+  "kort": "Én benzinstander om natten: skiltet med rapperen, displayet der tæller, hylden, hanen og bilen ved siden af",
+  "sang": "Nik & Jay – Hot",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/de16/r04_tanken.py",
+  "opskrift": "§BA",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/tanken.jpg",
+  "ogsaa": "blændet af penge benzin tank tankstation stander q8 display tæller hot R12"
+ },
+ {
+  "navn": "YouTube 2012",
+  "nr": 5,
+  "ud": "skaerm",
+  "kort": "Hele billedet er en gammel YouTube-side, og i afspilleren kører en hjemmelavet lyrik-video med WordArt, klistermærker og en alt for stor musemarkør",
+  "sang": "TopGunn – Nik & Jay",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/de16/r05_youtube.py",
+  "opskrift": "§BA",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/youtube-2012.jpg",
+  "ogsaa": "ukronede konger youtube 2012 wordart paint windows xp y2k hjemmeside topgunn R5"
+ },
+ {
+  "navn": "Billedbogen",
+  "nr": 6,
+  "ud": "flad-grafik",
+  "kort": "Papirklip i sort, creme og rødt med lyskegler og en dreng, der ser det hele. Ordene skifter farve, hvor lyset rammer",
+  "sang": "ZK – Drama i gården",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/de16/r06_billedbogen.py",
+  "opskrift": "§BA",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/billedbogen.jpg",
+  "ogsaa": "branco cypher han var 10 forkerte dør papirklip teater tæppe dreng lyskegle R4 T1"
+ },
+ {
+  "navn": "Muren",
+  "nr": 7,
+  "ud": "rapper-foto",
+  "kort": "En rigtig mur nederst, en sløret gade bagved, og rapperen som sort-hvidt klip med hvid kant, der popper op sammen med skilte og ting",
+  "sang": "Benny Jamz – Outside",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/de16/r07_muren.py",
+  "opskrift": "§BA",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/muren.jpg",
+  "ogsaa": "muren jer jamaika hele blokken kunne den udenad mur skilt aldi lidl udklip hvid kant paraply sol R10"
+ },
+ {
+  "navn": "Persiennen",
+  "nr": 9,
+  "ud": "foto-ting",
+  "kort": "Kun sollys gennem en persienne: striber på væggen, en vindueskarm og persiennen forfra. Når den lukkes, bliver striberne til tremmer",
+  "sang": "BEKO – Fængselsbrev",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/de16/r09_persiennen.py",
+  "opskrift": "§BA",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/persiennen.jpg",
+  "ogsaa": "jalousi icekiid persienne persienner solstriber vindue skygge væg brev tremmer R13"
+ },
+ {
+  "navn": "Navy streg",
+  "nr": 11,
+  "ud": "streg",
+  "kort": "En by skåret i blå og creme streger på sort med ravgule vinduer, og kameraet kastes rundt i den. Først en rigtig ting, og dens hjul bliver til månen",
+  "sang": "Merro8 – Love Over Money",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/de16/r11_navystreg.py",
+  "opskrift": "§BA",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/navy-streg.jpg",
+  "ogsaa": "for livet navy streg by kassettebånd diskette måne gult vindue roser merro8 love over money R1"
+ },
+ {
+  "navn": "To telefoner",
+  "nr": 12,
+  "ud": "foto-ting",
+  "kort": "Alt ses lige oppefra på et mørkeblåt bord, og det eneste lys kommer fra skærmene: en Nokia og en iPhone",
+  "sang": "D1ma – Offline",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/de16/r12_totelefoner.py",
+  "opskrift": "§BA",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/to-telefoner.jpg",
+  "ogsaa": "to telefoner de kan få 10 gange nokia iphone oppefra blåt bord sms offline d1ma R8"
+ },
+ {
+  "navn": "Natlejligheden",
+  "nr": 13,
+  "ud": "lys",
+  "kort": "Mørkeblå nat og varmt lampelys med korn. Silhuetter med en tynd lysende kant, og hver linje har sit eget rum",
+  "sang": "Larry – 16",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/de16/r13_natlejlighed.py",
+  "opskrift": "§BA",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/natlejligheden.jpg",
+  "ogsaa": "højhuset udsigt på frejas sal freja nat lejlighed blok altan lampe silhuet rum larry 16 S4"
+ },
+ {
+  "navn": "Grøn ild",
+  "nr": 15,
+  "ud": "lys",
+  "kort": "Næsten sort verden med tændstik, og figurer fra rigtige fotos: stenmanden med revner af ild og kvinden af grønne flammer, spejlet i gulvet",
+  "sang": "Lamin – Enzym",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/de16/r15_groenild.py",
+  "opskrift": "§BA",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/groen-ild.jpg",
+  "ogsaa": "frk escobar grøn ild flamme tændstik sten revner lava kvinde enzym lamin R3 N08"
+ },
+ {
+  "navn": "Bagruden",
+  "nr": 16,
+  "ud": "rapper-foto",
+  "kort": "Rapperens foto stort i midten foran bagruden på en bil, der kører om natten. Alt i teksten sker ude på vejen",
+  "sang": "Jamaika – Sugo",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/de16/r16_bagruden.py",
+  "opskrift": "§BA",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/bagruden.jpg",
+  "ogsaa": "carmon 47 bagrude bilrude køretur nat politi betjent blokken jamaika sugo kabine U1"
  }
 ]

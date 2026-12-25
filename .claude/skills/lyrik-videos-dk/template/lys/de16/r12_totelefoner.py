@@ -3,7 +3,7 @@ from f16 import *
 import skaerme, udklip
 ORD, N, T = laes('r12'); O_ = [w[1] for w in ORD]; HV, RD, SO = (240, 236, 226), (206, 30, 36), (6, 8, 16)
 A_, B_, C_, D_, E_ = 0., 2.70, 5.46, 6.96, 8.52; OFF, RING, BI, VAAG, FEJL, TRIP, STR, MOD = O_[2], O_[5], O_[7], O_[12], O_[15], O_[19], O_[23], O_[24]
-TX = Fraser(ORD, [(['JEG VAR', '*OFFLINE,*', 'DA DU RINGEDE,'], 2.12), (["LIL' *B¤TCH*"], B_), (["JEG VAR IKK'", 'ENGANG', '*VÅGEN*'], 5.1, dict(luft=84, cap=(92, 176))), (["ERKENDER MIN'", '*FEJL,*'], D_), (['DU ERKENDER', 'DIN *TRIP*'], E_), (["LA' DIG IKK'", '*STRIDE MOD*'], T + .3)], y=226, cap=(96, 196), max=930, luft=38, farver=dict(n=HV, k=HV, i=HV), mellem=.26)
+TX = Fraser(ORD, [(['JEG VAR', '*OFFLINE,*', 'DA DU RINGEDE,'], 2.12), (["LIL' *B¤TCH*"], B_), (["JEG VAR IKK' ENGANG", '*VÅGEN*'], 5.1, dict(luft=138, cap=(88, 170))), (["ERKENDER MIN'", '*FEJL,*'], D_), (['DU ERKENDER', 'DIN *TRIP*'], E_), (["LA' DIG IKK'", '*STRIDE MOD*'], T + .3)], y=226, cap=(96, 196), max=930, luft=38, farver=dict(n=HV, k=HV, i=HV), mellem=.26)
 r0 = np.random.default_rng(4)
 for F in TX.F:
     for o in F[0]: o['j'] = [(r0.uniform(-1.8, 1.8), r0.uniform(-.018, .018)) for _ in o['s']]; o['f'] = RD if o['s'] == 'FEJL,' else HV
