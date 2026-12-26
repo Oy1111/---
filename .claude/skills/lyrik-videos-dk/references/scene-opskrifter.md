@@ -1774,6 +1774,8 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - **Hvide skyer på cremet emalje kan ikke ses.** Skiltene fik et felt af blå himmel.
 - **Huse skiftede farve mellem det store og det tætte kort.** Hvert hus får nu farve efter sit eget nummer i OpenStreetMap.
 - **Covers og pressefotos på navnet "ZK" var andre kunstnere.** Kun de tre billeder fra musikvideoen er den rigtige. Andre mennesker i billederne er klippet væk.
+- **Å-ringen i "SMÅ" rørte linjen over.** 24 px mere luft.
+- **Renderingen gik ned 17 billeder før loopet**, og scriptet samlede filmen alligevel. Fundet ved at tælle billederne; `byg.sh` gør det nu selv.
 - **"9'er" er et våben i teksten.** Det er vist som 9 grader, så ingen rigtig person får et våben i billedet.
 
 **Regler for stilen:** ét kamera, ingen klip. Alt er enten på kortet (det kan køres hen til) eller foran det (værten og ugens vejr). Kun solen og ét ord pr. linje er rigtig gult.

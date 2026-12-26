@@ -518,6 +518,8 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Efterhoppet skal være en andel af faldhøjden** (5,5 %), ellers hopper ting på skærmen vildt.
 - **Tal i teksten kan få en uskyldig dobbeltbetydning:** 9'er = 9 grader, syv *na* = syv dage. Så vises våben ikke sammen med en rigtig person, og linjen er stadig bogstavelig.
 - **Shopifys fotoarkiv (Burst) svarer 429 efter to søgninger.** Tag StockSnap i stedet, og lad Burst være resten af dagen.
+- **En del kan gå ned midtvejs, og filmen bliver alligevel samlet, bare for kort.** Her manglede 17 billeder lige før loopet, fordi en variabel kun fandtes, når papiret var synligt. `byg.sh` tæller nu billederne i hver del og siger præcis, hvilken der skal køres om. Prøv altid et stillbillede for hver halve takt hen over loopet før renderingen.
+- **Et kæmpe Å (over 300) skal have 24 px ekstra luft op til linjen over**, ellers rører ringen bogstaverne (`tekst.py` i `vejr/eksempel/`).
 - **Tjek, at fotos af rapperen er den rigtige.** Alle covers på navnet ZK var andre kunstnere.
 
 ## Lavede videoer på denne gren

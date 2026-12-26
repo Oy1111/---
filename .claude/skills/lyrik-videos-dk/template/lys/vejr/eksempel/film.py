@@ -186,9 +186,9 @@ def forrest(O, kam, sol, t):
     """det, der er foran kortet: ZK, papiret, saksen, sedlerne og ugens vejr"""
     tl = t if t < 30 else t - T; i0 = ot(23, 5) - T
     if i0 - .3 < tl < 2.75:                                                       # ZK bliver klippet ud af papiret
-        z = zk_(1); b = 850.; k = b / z.w; f = fald(tl, i0, .55, .2)
+        z = zk_(1); b = 850.; k = b / z.w; f = fald(tl, i0, .55, .2); ks = ot(0, 1)
         if f is not None:
-            ks = ot(0, 1); d = max(0., tl - ks); ud_ = glat(tl, 2.36, 2.72); fri = tl > ks; y = 1935 - (16 * hop(t) if fri else 0) + 1100 * ud_; g = 1 + f[0]; sp = 1 + .05 * math.exp(-8 * d) * math.sin(24 * d) if fri else 1.; W_ark = ark_().w * k
+            d = max(0., tl - ks); ud_ = glat(tl, 2.36, 2.72); fri = tl > ks; y = 1935 - (16 * hop(t) if fri else 0) + 1100 * ud_; g = 1 + f[0]; sp = 1 + .05 * math.exp(-8 * d) * math.sin(24 * d) if fri else 1.; W_ark = ark_().w * k
             if tl < ks + .75: laeg_ting(O, None, sol, ark_(), 540 - 120 * d, 1997 - (z.h + 70 - ark_().h / 2) * k + 1500 * d * d * 1.6, W_ark * g, -.9 * d, 0, al=f[1], skaerm=True, kast=54 + 200 * f[0])
             laeg_ting(O, None, sol, z, 540, y + (z.h - (ark_().h - 70)) * k * 0 + 60 * (0 if fri else 1) * 0 + 62, b * g * sp, ((.014 if int((t - .17) // .588235) % 2 else -.014) * d_(d, 0, .3)), 0, al=f[1], mid=(.5, 1.), skaerm=True, kast=54 + 200 * f[0], skygge=.8 if fri else 0.)
         s = d_(tl, -.10, ks + .05); e = glat(tl, ks + .08, ks + .42); i_ = ud(d_(tl, -.24, -.02)); P = np.float64([(1010, 1890), (985, 1640), (905, 1420), (800, 1290), (735, 1180)]); q = np.array([np.interp(s, np.linspace(0, 1, 5), P[:, j]) for j in (0, 1)]); aab = .30 * abs(math.cos(math.pi * (tl - ot(0)) / .225)) if tl < ks else .02
