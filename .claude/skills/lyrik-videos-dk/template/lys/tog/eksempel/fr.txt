@@ -1,0 +1,43 @@
+bus 42583 0.5 10
+fest 4640 0.5 14
+kram 4709 0 8.8
+veninder 42299 0.2 10
+fodbold 4567 2 10
+and 4370 0 9
+sol 4803 0 9
+griner 8741 0 9
+oeje 4257 0 6.2
+kat 1546 0 9 700
+prop 51549 0 13
+glimmer 51529 0 13
+stjernekast 51541 0 14
+stjerner2 51539 0 14
+fyr 4064 0 4 1280
+neon 46893 0 12
+klub 46896 0 12
+dans 46874 0 10
+penge 18296 0 9
+guld 2862 0 9
+bokser 40276 0 9 700
+gade 4437 0 8
+mik 4743 0 16
+headset 43534 0 8
+headset2 43530 0 8
+smil 4883 0 8.5
+laeber 41157 0 9.8
+studie 2960 0 11
+telefon 144 0 9
+hoere 4845 0 13
+paraglider 4647 0 10
+dj 4187 0 7
+balloner 4053 0 16
+bil 74 0 9
+pool 40105 0 9
+yacht 4280 0 9
+pladevender 831 0 10
+cykler 41875 0 9
+spejl 34538 8.4 6.5 700
+natgade 42039 0 10
+natby 42343 0 9
+dame 51530 0 9
+baal 42754 0 9

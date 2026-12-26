@@ -94,7 +94,7 @@ MEDIER={
  'jumbotron':('rapper-foto','storskærmen på et stadion eller en station: fotoet er bygget af lysende prikker'),
  'schweizerplakat':('flad-grafik','schweizisk plakat: kæmpe ord, cirkler og diagonaler i to farver, der skubber til hinanden'),
  'en-farve':('flad-grafik','hele skærmen har mærkets eller tingens egen farve, og der er kun ét kæmpe logo eller ét ord ad gangen'),
- 'nattog':('flad-grafik','flade silhuetter i vinduerne på et tog, en opgang eller et højhus. Kun lys og mørke'),
+ 'sejlfaerge':('flad-grafik','plakat fra et gammelt færgeselskab: skibssiden med koøjne, havet i tre farver, trykkorn og en lyskegle fra broen'),        # 'nattog' er taget ud: brugt som Ekstratoget 2026-12-26
  'skilteverden':('flad-grafik','hele historien fortalt med piktogrammer og advarselsskilte, som ændrer sig'),
  'tegneserie-noir':('flad-grafik','sort, creme og én farve med hårde skygger, som et stillbillede fra en graphic novel'),
  'papirsilhuet':('flad-grafik','sorte silhuetter i profil mod store rolige farveflader, i takt med dansen'),
@@ -113,6 +113,8 @@ MEDIER={
  'delt-skaerm':('film','to til seks rigtige klip på skærmen ad gangen, og de spiller sammen på slaget'),
  'undervisningsfilm':('film','undervisningsfilm fra 1950\'erne, der forklarer sangens ord helt alvorligt'),
  'super8':('film','familiens smalfilm: varm, rystende, med lyslæk og datoer'),
+ 'overspillet-vhs':('film','et VHS-bånd, der er optaget oven i noget andet: den gamle optagelse titter frem mellem linjerne og svarer på dem'),
+ 'raafilm':('film','ufærdige optagelser fra en filmdag: klaptræ med linjen på, omtagninger, mikrofonen i billedet og instruktørens kryds på det bedste'),
  'risograph':('tryk-papir','risograph i 2-3 stærke farver med forskudte lag og korn'),
  'avis':('tryk-papir','forsiden af en avis, hvor fotos og overskrifter lever'),
  'traesnit':('tryk-papir','japansk træsnit: flade farver, bølger og regn i streger, ét tryk pr. farve'),

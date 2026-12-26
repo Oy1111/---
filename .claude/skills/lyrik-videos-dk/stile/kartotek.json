@@ -1117,5 +1117,15 @@
   "opskrift": "§BH",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/guldfiskeposen.jpg",
   "ogsaa": "guldfisk fisk pose plastikpose vand tivoli gevinst prismærke hjerte puls linse emil stabil boom hængende snor"
+ },
+ {
+  "navn": "Ekstratoget",
+  "ud": "film",
+  "kort": "Ét kamera langs et nattog uden klip. Hvert vindue er et rigtigt filmklip, og det, linjen siger, sidder på toget eller kommer forbi: station, røde signaler, rejsekort, køreplan, container fuld af sedler. Toget bliver til en ring om månen",
+  "sang": "Kesi – Ekstra",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/tog/",
+  "opskrift": "§BI",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/ekstratoget.jpg",
+  "ogsaa": "tog ekstra ekstratog nattog togvinduer vinduer perron station dsb signaler rejsekort køreplan sne måne ring kesi dobbeltdækker container"
  }
 ]

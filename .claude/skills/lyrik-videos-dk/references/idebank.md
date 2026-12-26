@@ -243,6 +243,15 @@ Brugt nu: **ét kamera, der trækker sig ud, så hvert billede er en lille ting 
 - **Terningen i glasset** (tæt på, forvandling) · Et glas på en bar, og tingene fra teksten er frosset ind i terningerne. *Hvert ord får en terning til at klirre, dreje og smelte lidt.* Motor: `template/lys/pose/`. · bartenderen lægger en ny terning i. Til *kold*, *drink*, *natklub*, *smelter*.
 - **Sæbeboblen** (næsten ingenting, søgning) · Én sæbeboble svæver gennem byen om natten, og hele verden spejler sig i den. *Hvert nøgleord er et nyt sted i spejlingen, og på det hårdeste ord springer den, og en ny bliver pustet.* Motor: `template/lys/pose/` med en kugle som profil og uden vand. · den nye boble. Til *drømme*, *for evigt*, *springer*, *op*.
 
+## 3m. Efter Ekstratoget (2026-12-26)
+
+Brugt: ekstratog, nattog med klip i vinduerne, toget som ring om månen. To nye, der ikke er brugt:
+
+- **Ekstrabladet / ekstranummer** (tryk, afsløring) · Forsiden på en spiseseddel bliver skrevet om for hver linje, mens avisbudet står i regnen. *Limen er våd, og hjørnet slipper på ordet, så man ser overskriften nedenunder.* · den første spiseseddel bliver klistret op igen. Til sange om rygter, "de snakker", "alle ved det".
+- **Perronens venterum** (sted ude på vejen, næsten ingenting) · En bænk, ét ur og en slikautomat. Hver linje er en vare i automaten, og den falder ned på ordet. *Varen sidder fast på "næsten", og på "ta'r den" bliver der sparket.* · hylden bliver fyldt op igen. Til sange om at ville have, købe, vente.
+
+Ord at prøve foran eller bagved en titel: -tog, -nummer, -time, -udgave, sidste-, dobbelt-, nød-, fri-.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

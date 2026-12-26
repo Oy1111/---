@@ -45,6 +45,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Femtende sted, hele videoen:** `pose/` er én gennemsigtig ting med vand, der bryder lyset som en rigtig linse: pose og hjerte med folder, vandspejl, dug, tryk og buler, en rigtig guldfisk der svømmer, ting der synker i vandet, og et prismærke der kommenterer linjen (Guldfiskeposen, Boom Boom Boom, §BH). Samme regnestykke kan bruges til glas, flaske, snekugle og isterning. Se `pose/README.md`.
 
+**Sekstende sted, hele videoen:** `tog/` er ét kamera, der kører langs et nattog uden klip: vogne af rigtigt stål og messing under gadelamper, der kører forbi, filmklip med ægte dybde bag hver rude, gardiner og lamper, lysende tavler, sne i rummet, station, signaler, tunnel og et tog, der bøjer sig til en ring om månen (Ekstratoget, Ekstra, §BI). Kan også bære bus, metro, facade eller butiksgade. Se `tog/README.md`.
+
 ## I gang
 
 ```bash

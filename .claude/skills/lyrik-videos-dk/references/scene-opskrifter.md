@@ -1694,3 +1694,46 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - **Små poser bagved skal have mørkt vand.** Med lyst vand lignede de beige klatter.
 
 **Regler for stilen:** posen hænger altid i samme snor og er det eneste skarpe. Teksten ligger bag posen, så man også ser den på hovedet i vandet. Prismærket skifter kun på et ord, og altid til noget, der kommenterer linjen.
+
+## §BI Ekstratoget (Kesi – Ekstra, 2026-12-26)
+
+**Idéen i én sætning:** *Ekstra* er et ekstratog. Kameraet kører langs et endeløst nattog i ét stræk uden klip, og hvert vindue er et rigtigt filmklip.
+
+**Lodtrækning:** udseende *film*, medie *delt skærm* (to til seks klip ad gangen), form *rejse*, kamera sidelæns, kolde farver med ét varmt lys, coveret slet ikke, ingen rapper. Den delte skærm er blevet til togvinduer, så delingen har en grund.
+**Rammen:** 53,33 s = 32 takter à 1,6667 s (144 BPM), 1600 billeder. Udsnit fra 0:27,7: anden halvdel af omkvædet og hele vers 1. Omkvædet kommer selv igen præcis dér, så sangen looper af sig selv. 33 takter (55,0 s) ville skære det over. RAPFRADK, note "POV: dine venner står aldrig af". Kode: `template/lys/tog/`.
+
+| Tid | Tekst | Det, der sker |
+|---|---|---|
+| 0,1 | Alle jeg er sammen med, de' hele vejen | venner i hvert vindue; lystavlerne skifter fra EKSTRATOG til HELE VEJEN |
+| 3,4 | Jeg har det så godt, du ska' ikk' tænk' på mig | sovevognen: badeand og solnedgang, og rullegardinerne ryger ned: "Forstyr ikke" |
+| 5,6 | Ah, ah-ah, ved godt, hvad de' efter | vinduerne er to øjne, der åbner på *ah*. På *godt* bliver de til katteøjne |
+| 9,6 | De ka' li' os for livsstilen, er så ekstra | spisevognen: proppen springer på *li'*. På *ekstra* trækker kameraet sig ud, og himlen er fuld af fyrværkeri |
+| 12,5 | Jeg ka' vis' dig hvor'n man lever, alle, jeg' med | to skydedøre åbner på *vis'*, og festen er bagved |
+| 15,6 | Jeg plejed' ikk' at ha' noget, men jeg fik det | en tom Mærsk-container med én pære. Porten ruller op på *fik*, og den næste er fuld af danske sedler, der blæser ud |
+| 17,9 | jeg ga' aldrig op | tredje port ruller op: en bokser |
+| 19,2 | Lig'meget hvor vi går, er der altid meget snak om os | dobbeltdækker i mørke. For hvert ord tænder et vindue med en mund, der snakker |
+| 22,7 | Men de vil altid snak', når man har det godt | tunnel. En mand tager høretelefoner på på *godt* |
+| 25,7 | Designer sidder på mig, som det' skræddersyet | Louis Vuitton, Gucci, Prada og Fendi i messing, syersker i vinduerne (film fra 1948), målebånd og sting langs vognen |
+| 29,3 | Alt, jeg gør, gør det for min egen by | toget bremser og holder ved stationsskiltet MIN EGEN BY. Nyhavn i vinduerne |
+| 32,1 | Vi har gjort alting, så det' aldrig nyt | ti vinduer med faldskærm, balloner, sportsvogn og yacht. På *aldrig nyt* går farven ud af dem alle, og tavlen siger KEDELIGT |
+| 35,4 | Jeg har altid været mig selv, jeg har aldrig snydt | to spejle; derefter Rejsekort-standeren: kortet på, grøn OK, "God rejse" |
+| 38,5 | Nej, nej, nej, nej, okay | fire signaler bliver røde ét ad gangen, toget holder. På *okay* bliver de grønne |
+| 41,2 | Mine nætter kører i ring | toget bøjer sig til en ring rundt om månen og kører rundt |
+| 43,7 | Jeg har damer, jeg har venner, ka' ikk' klage | salonen; tavlen skifter til KLAGER: 0 |
+| 47,1 | Jeg har ting, som jeg skal nå, jeg har en plan | to stationsure, hvor viserne raser. Så kommer den gule køreplan: 20.10 PENGE, 21.35 DAMER, 22.00 VENNER … |
+| 50,4 | Den her livsstil var alt, hvad jeg vil' ha' | LIKE / FØLG / SKRIV som klistermærker på tre ruder, og så kommer den første vogn igen |
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Sidste ord nåede kun at stå 0,1-0,2 s**, fordi sangen hopper lige videre. Løsning: hele linjen står mørk og læselig fra begyndelsen (`venter=.25`), linjen bliver stående til næste ord lyder, og to korte linjer er slået sammen.
+- **Billedet hoppede 60 px tilbage ved hver landing**, 30 gange i filmen, fordi kameraets drejning fulgte farten, og farten slap på ét billede. Kontaktarkene viste det ikke. Det blev fundet ved at måle, hvor mange pixels et punkt flytter sig fra billede til billede. Banen er nu glattet over 0,1 s og drejningen over 0,2 s.
+- **Hvide blink i fyrværkeriklippet** (billede 10, 18 og 29) bliver sprunget over. Mål lyset billede for billede i hvert klip med fyrværkeri, koncert eller blitz.
+- **Å-ringen** får luft efter skriftens størrelse (`luft=26 + .085 * st`).
+- **Penge skal være danske.** Det frie klip viste dollars, så containeren blev fyldt med brugerens egne sedler i stedet.
+- **Logoer med flere lag** (Mærsk, DSB) bliver til en massiv klods, når alle lag tegnes i samme metal. Brug `hul=` til det lag, der skal skæres ud.
+- **Høje logoer (Gucci, Fendi) skal have bredde efter højden.** Ens bredde gav et F på størrelse med et vindue.
+- **Fyrværkeriet skal være væk, før kameraet farer videre.** Ellers bliver det til hvide striber bag næste linje.
+- **Ringen og det lige tog passer ikke helt sammen i farver.** De toner over i hinanden på 0,15 s.
+- **Negative tal i en potens giver et sort billede** (`np.maximum(I, 0) ** 1.15`). Foto i lineært lys kan være en anelse under nul efter forstørrelse.
+- **Klip med ansigter:** bag en høj rude ses kun 80 % af klippet. Se udsnittet ved starten, midten og slutningen af linjen.
+
+**Regler for stilen:** ét tog, én retning, ingen klip. Alt, linjen siger, sidder på toget eller kommer forbi det. Klippene må have alle farver, men toget, himlen og jorden er kun navy, messing og sne.

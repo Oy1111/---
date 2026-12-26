@@ -95,3 +95,14 @@
 | pariserhjul (`LKJINN2P3C`), karrusel (`A8CFE9WADG`), Mercedes (`HWB67VMHDJ`), finger (`UYEQFX5VDZ`), kat (`FYVUEHATWU`), haj (`UKZCDUVYZS`), kromkranie (`ZK8O6RDT8X`) og hånd med lighter (`UZ8XKPAEQ1`) | StockSnap | CC0. Personerne i bilen er mørklagt, så de ikke kan ses |
 | logoer: Louis Vuitton, Netto, 3M, Mercedes, Rolex, Richard Mille, Nike, Apple, Nokia | `template/ting/maerker/` | varemærker, tilhører firmaerne |
 | linkets cover | YouTube `Oi64V_ft2zc` | kun brugt til farverne. Tilhører fotograf, kunstner og pladeselskab |
+
+## Ekstratoget (Kesi – Ekstra, 2026-12-26)
+
+| Ting | Kilde | Licens |
+|---|---|---|
+| filmklip i vinduerne (numre og titler i `template/lys/tog/eksempel/kilder.json`) | Mixkit | gratis licens. Hvert klips egen side er tjekket ("copyrightNotice": "Free"). Klip med "Mixkit Restricted License" er ikke brugt |
+| hænder, der måler, klipper og syr | "Pattern for Smartness", 1948, Prelinger/Internet Archive (`Patternf1948`) | public domain |
+| himmel (`9NRF8XPDPJ`), by om natten (`7AVEXUYJHQ`), månen (`JQG2VEJN6M`), Nyhavn (`CWQTH6Q5O9`) | StockSnap | CC0 |
+| stål, containerblik, rullejalousi, rust, velour, grus | Poly Haven og ambientCG | CC0 |
+| danske sedler | brugerens egne billeder (`assets/penge/`) | altid i bevægelse, aldrig en flad kopi |
+| logoer: Mærsk, DSB, Rejsekort, Louis Vuitton, Gucci, Prada, Fendi | `template/ting/maerker/` | varemærker, tilhører firmaerne |
