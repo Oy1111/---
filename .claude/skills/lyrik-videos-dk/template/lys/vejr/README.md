@@ -10,7 +10,7 @@ python3 eksempel/lav.py hel.wav                    # loop.wav og ord.json
 bash eksempel/ark.sh ark.jpg 8 1.0 17.9 51.2       # prøvebilleder på et ark, 1 sekund pr. billede på fire kerner
 python3 eksempel/fart.py                           # hvor mange px billedet flytter sig, og hvor det rykker
 bash ../vaerktoej/byg.sh $PWD/eksempel/film.py solskin 1694        # i baggrunden, ca. 10 minutter
-bash ../vaerktoej/lever.sh solskin $PWD/eksempel/loop.wav ud.mp4 26
+bash ../vaerktoej/lever.sh solskin $PWD/eksempel/loop.wav ud.mp4 28.5   # 30 MB; 26 giver 47 MB, for husene er mange små detaljer
 ```
 
 | Fil | Det, den gør |
