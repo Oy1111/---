@@ -1127,5 +1127,15 @@
   "opskrift": "§BI",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/ekstratoget.jpg",
   "ogsaa": "tog ekstra ekstratog nattog togvinduer vinduer perron station dsb signaler rejsekort køreplan sne måne ring kesi dobbeltdækker container"
+ },
+ {
+  "navn": "Vejrudsigten",
+  "ud": "skaerm",
+  "kort": "Rapperen er vejrvært, klippet ud af papir, foran hele København som vejrkort med rigtige huse, skygger og vand. Hver linje er et sted med sit eget vejr: hedefri, syndflod, solopgang, regn af sedler, koldfront af politi, 9°-flag og syv dage på syv na",
+  "sang": "ZK – Solskin",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/vejr/",
+  "opskrift": "§BJ",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/vejrudsigten.jpg",
+  "ogsaa": "vejr vejret vejrudsigt vejrkort kort københavn by solskin sol skyer regn oversvømmelse syndflod termometer vejrvært zk hedefri koldfront modelby oppefra"
  }
 ]

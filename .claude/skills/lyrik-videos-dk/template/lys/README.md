@@ -47,6 +47,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Sekstende sted, hele videoen:** `tog/` er ét kamera, der kører langs et nattog uden klip: vogne af rigtigt stål og messing under gadelamper, der kører forbi, filmklip med ægte dybde bag hver rude, gardiner og lamper, lysende tavler, sne i rummet, station, signaler, tunnel og et tog, der bøjer sig til en ring om månen (Ekstratoget, Ekstra, §BI). Kan også bære bus, metro, facade eller butiksgade. Se `tog/README.md`.
 
+**Syttende sted, hele videoen:** `vejr/` er hele København set oppefra med 148.771 rigtige huse, der kaster skygge efter solens stilling: sol, regn, oversvømmelse, solopgang, nat med gadelys og gråvejr. Ovenpå ligger emaljeskilte, fotograferede skyer, danske mønter og sedler, og rapperen som papudklip (Vejrudsigten, Solskin, §BJ). Kan også bære en jagt, en bestemt bydel, et bus- eller taxakort og en anden by. Se `vejr/README.md`.
+
 ## I gang
 
 ```bash

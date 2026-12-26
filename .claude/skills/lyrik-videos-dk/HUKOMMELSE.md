@@ -4,7 +4,8 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
-- **2026-12-26 (nyeste sang):** **Kesi – Ekstra**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Ekstratoget*: ét kamera langs et nattog uden klip, hvor hvert vindue er et rigtigt filmklip. 53,3 s, fordi sangen selv gentager sig præcis dér. Anden halvdel af omkvædet og hele vers 1. Opskrift §BI, motor `template/lys/tog/`. **Mangler: brugerens svar.**
+- **2026-12-26 (nyeste sang):** **ZK – Solskin**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Vejrudsigten*: ZK er vejrvært foran hele København med rigtige huse, og alle venter på solskin. 56,5 s, fordi det er 24 hele takter. Første 8 takter af vers 1 og hele vers 2 er ikke med. Opskrift §BJ, motor `template/lys/vejr/`. **Mangler: brugerens svar.**
+- **2026-12-26:** **Kesi – Ekstra**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Ekstratoget*: ét kamera langs et nattog uden klip, hvor hvert vindue er et rigtigt filmklip. 53,3 s, fordi sangen selv gentager sig præcis dér. Anden halvdel af omkvædet og hele vers 1. Opskrift §BI, motor `template/lys/tog/`. **Mangler: brugerens svar.**
 - **2026-12-25 om aftenen:** **Emil Stabil – Boom Boom Boom**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Guldfiskeposen*: en guldfisk i en pose vand, vundet i Tivoli. Posen er hjertet og slår på hvert *boom*. 54,4 s. Opskrift §BH, motor `template/lys/pose/`. Anden halvdel af omkvædet og gentagelserne efter vers 2 er ikke med. **Mangler: brugerens svar.**
 - **2026-12-25 om eftermiddagen:** **Tobias Rahim, Andreas Odbjerg – Stor Mand**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Uendeligt zoom*: kameraet trækker sig ud hele vejen, og hvert billede viser sig at være en lille ting i det næste, til det hele sidder på én stor mand over Aarhus. Alt er trykt i blå kuglepen og gul, farverne fra musikvideoen. 55,9 s. Opskrift §BG, motor `template/lys/zoom/`. Vers 2 er ikke med. **Mangler: brugerens svar.**
 - **2026-12-25 om eftermiddagen:** **Benny Jamz – Pilot**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Pilotbriller*: alt er sløret i røg, og kun gennem en pilotbrille i guld er verden skarp. 55,2 s. Opskrift §BF, motor `template/lys/briller/`. Omkvædets allerførste linje og vers 2 er ikke med. **Mangler: brugerens svar.**
@@ -507,8 +508,21 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Mål kameraets bevægelse, før hele filmen renderes:** hvor mange pixels flytter et punkt midt i billedet sig fra billede til billede? Skifter det retning på ét billede, er der et ryk, og det ses ikke på et kontaktark. En nøglebane (PCHIP) lander brat, så den skal glattes over cirka 0,1 s.
 - **Vognene bygges én gang som plader** (2 minutter), og så tager et billede kun ca. 1 sekund.
 
+## Lært af Vejrudsigten (2026-12-26)
+
+- **Et rigtigt kort er en færdig verden.** OpenStreetMap har hvert hus med højde. Solens stilling giver skyggerne, og så er dag, nat, flod og gråvejr kun tal. København ligger færdig i `template/lys/vejr/kbh/`, så intet skal hentes.
+- **Overpass:** `overpass.openstreetmap.fr` er hurtig. `kumi` svarer tit 504, og `overpass-api.de` er blokeret. `out tags geom` taber relationernes ringe (søer og store bygninger), så de hentes for sig med `out geom`.
+- **Dæmp verdenen, ikke tingene.** 70 % farve, mørkere og uskarp væk fra midten. Look-tjekket klager stadig over detaljer, men tingen står klart.
+- **Skyggen til skriften skal regne sig selv ud.** Mål lyset i den øverste tredjedel, og sænk det til samme niveau i hvert billede. Så virker creme skrift både i sol og nat.
+- **Rigtige skyer:** klip dem ud af en himmel fra Poly Haven efter, hvor blå himlen er. Hvid sky på lys bund kræver et blåt felt bag.
+- **Efterhoppet skal være en andel af faldhøjden** (5,5 %), ellers hopper ting på skærmen vildt.
+- **Tal i teksten kan få en uskyldig dobbeltbetydning:** 9'er = 9 grader, syv *na* = syv dage. Så vises våben ikke sammen med en rigtig person, og linjen er stadig bogstavelig.
+- **Shopifys fotoarkiv (Burst) svarer 429 efter to søgninger.** Tag StockSnap i stedet, og lad Burst være resten af dagen.
+- **Tjek, at fotos af rapperen er den rigtige.** Alle covers på navnet ZK var andre kunstnere.
+
 ## Lavede videoer på denne gren
 
+- 2026-12-26: ZK - Solskin · Vejrudsigten (ZK som vejrvært i papirklip foran hele København med 148.771 rigtige huse; hver linje sit eget vejr; syv *na* = syv dage; 56,47 s = 24 takter ved 102 BPM, 0:21,75-1:18,2). Motor: `template/lys/vejr/`, noter: `solskin/`.
 - 2026-12-26: Kesi - Ekstra · Ekstratoget (ét kamera langs et nattog uden klip, hvert vindue er et rigtigt filmklip; stopper ved MIN EGEN BY og for fire røde signaler; bliver til en ring om månen; 53,33 s = 32 takter ved 144 BPM, looper: anden halvdel af omkvædet og hele vers 1). RAPFRADK, "POV: dine venner står aldrig af", LIKE/FØLG/SKRIV på tre ruder.
 - 2026-12-25: Emil Stabil - Boom Boom Boom · Guldfiskeposen (en guldfisk i en pose vand på én snor, uden klip; posen bliver til et hjerte og slår på *boom*; snoren knækker på *gå*, superlim på *fast*; 54,37 s = 116 slag = 29 takter ved 128 BPM, looper: vers 1, broen, halvt omkvæd og vers 2). RAPFRADK, "POV: du vandt den eneste ene i Tivoli", LIKE/FØLG/SKRIV på prismærker.
 - 2026-12-25: Tobias Rahim, Andreas Odbjerg - Stor Mand · Uendeligt zoom (kameraet trækker sig ud hele vejen, 15 billeder i hinanden, uden klip; blå kuglepen og gul på papir, Jylland, Evergreen, Grønnegade, åen, Den Sidste og Aarhus; 55,89 s = 136 slag = 34 takter ved 146 BPM, looper: vers 1, broen og det første omkvæd). RAPFRADK, "POV: du danser med en stor mand for første gang", LIKE/FØLG/SKRIV. De to er med som tryk fra musikvideoen. Kode: `template/lys/zoom/`.

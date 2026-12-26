@@ -1737,3 +1737,43 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - **Klip med ansigter:** bag en høj rude ses kun 80 % af klippet. Se udsnittet ved starten, midten og slutningen af linjen.
 
 **Regler for stilen:** ét tog, én retning, ingen klip. Alt, linjen siger, sidder på toget eller kommer forbi det. Klippene må have alle farver, men toget, himlen og jorden er kun navy, messing og sne.
+
+## §BJ Vejrudsigten (ZK – Solskin, 2026-12-26)
+
+**Idéen i én sætning:** *Vi venter på solskin.* ZK er vejrværten, klippet ud af papir, og hele København er vejrkortet: hver linje er et sted i byen med sit eget vejr, og alle venter på solen.
+
+**Lodtrækning:** udseende *skærm*, medie *den første iPhone*, støvede farver som en gammel plakat, coveret slet ikke, form *søgning*, ét kamera, ren stor skrift. En telefon kan ikke bære en sang om at vente på solen. Skærmen er derfor blevet til vejrudsigten i fjernsynet, og telefonen er med på "Müsteri tripper på telefon". Lodtrækningens tre greb var en lup, dug og et byskilt, og ingen af dem er brugt: byens egne bydelsnavne står i stedet malet på kortet.
+**Rammen:** 56,47 s = 24 takter ved 102 BPM, 1694 billeder. Udsnit 0:21,75 til 1:18,2: anden halvdel af vers 1, "Siden vi var små", "Hvem vil ikk'", "Forstår du" og første omkvæd. De første 8 takter af vers 1 og hele vers 2 er ikke med. "Så vi ka' gå hårdt ind" går direkte over i "Frisk klippet, dejlig brun". RAPFRADK, note "POV: ZK laver vejrudsigten". Kode: `template/lys/vejr/`.
+
+| Tid | Tekst | Det, der sker |
+|---|---|---|
+| 0,1 | Frisk klippet, dejlig brun | ZK sidder i et ark papir. Saksen klipper langs den stiplede linje, og på *klippet* falder papiret væk. Fuld sol og et skilt: UV 7, HUSK SOLCREME |
+| 2,6 | Müsteri tripper på telefon | iPhonen ringer med navnet Müsteri og hopper et skridt for hvert ord. Fodspor tripper forbi |
+| 4,8 | Tjen dine skejs, glem skol' | danske mønter falder ned over Frederiksberg. Skiltet SKOLE vender og bliver til HEDEFRI, 27° |
+| 7,2 | Frem med smilet og ikk' stol på nogen | solen får et smil, kigger sig til siderne og tager solbriller på |
+| 9,6 | Hold dig til side, for det' nu det begynder | to store skyer viger til siden. Det bliver mørkt, og lynet slår ned på *begynder* |
+| 12,0 | Hold dig tilbage og slip for din' synder | VARSEL: SYNDFLOD. Havnen stiger op i gaderne, og en redningskrans flyder forbi |
+| 14,6 | Vågn op og be' dine bønner | solen står op af Øresund med lange skygger fra hvert hus. Lysstråler på *bønner* |
+| 16,6 | Fortiden er grim, fremtiden er kønner' | to vejrskilte: I GÅR (torden) og I MORGEN (sol) |
+| 19,4 | Siden vi var små har vi drømt om boksen | en barnetegning med sol i hjørnet. Pengeskabet er tegnet i farveblyant, og på *ja* flyver der sedler ud |
+| 24,2 | Siden vi var små, men blev hurtig voksen | et termometer, hvor graderne er år. Det skyder op på 18 på *voksen* |
+| 28,9 | Hvem vil ikk' være rig (fortæl mig) | vejrskilt: REGN, 1000 KR., og det regner med rigtige sedler |
+| 30,8 | Hvem vil ikk' løbe fra politi (fortæl mig) | koldfronten er politiet: blå trekanter, blå blink og en patruljevogn efter fodsporene |
+| 33,1 | Så de mødtes klokken ni | byen om natten. Fodspor fra fire sider mødes ved uret, og viserne stopper på 9 præcis på *ni* |
+| 35,4 | Masken på, de rykker ti | solen får elefanthue på, og på *ti* er de ti |
+| 38,2 | Forstår du hva' jeg siger, de små fra kvarteret de vifter med 9'er | gråvejr, 9 grader. Små flag med 9° vifter i bydelene. Anden gang er hele byen fuld af dem |
+| 48,3 | Na na na na na na na | syv *na* = syv dage: MAN til SØN lander ét skilt ad gangen, alle med 9° |
+| 49,9 | Vi venter på solskin | skyerne lukker. På *solskin* ryger de væk, og SØN bliver til sol |
+| 52,2 | Na na na na na na na | én dag vender for hvert *na*, til hele ugen er 25°. LIKE / FØLG / SKRIV som emaljeskilte |
+| 54,6 | Så vi ka' gå hårdt ind | skiltene flyver væk, og på *ind* hamrer solen og papiret med ZK ned igen |
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Efterhoppet skal passe til faldet.** Skiltene på skærmen hoppede 24 gange for højt, fordi hoppet var i byens mål. Nu er det 5,5 % af faldhøjden.
+- **Byen var for urolig** i look-tjekket. Den fik 30 % mindre farve, mørke og uskarphed væk fra midten, og så stod tingene frem.
+- **"SIDE" stod kun fremme i et kvart sekund**, fordi næste ord kom lige bagefter. De to dele deler nu skærmen, og BEGYNDER får sin egen.
+- **Hvide skyer på cremet emalje kan ikke ses.** Skiltene fik et felt af blå himmel.
+- **Huse skiftede farve mellem det store og det tætte kort.** Hvert hus får nu farve efter sit eget nummer i OpenStreetMap.
+- **Covers og pressefotos på navnet "ZK" var andre kunstnere.** Kun de tre billeder fra musikvideoen er den rigtige. Andre mennesker i billederne er klippet væk.
+- **"9'er" er et våben i teksten.** Det er vist som 9 grader, så ingen rigtig person får et våben i billedet.
+
+**Regler for stilen:** ét kamera, ingen klip. Alt er enten på kortet (det kan køres hen til) eller foran det (værten og ugens vejr). Kun solen og ét ord pr. linje er rigtig gult.

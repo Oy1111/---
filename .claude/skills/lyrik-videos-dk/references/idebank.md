@@ -126,7 +126,7 @@ Formen er: **navn** (af hvad) · idéen · *det der sker* · *slutning og loop*.
 
 ### Alene, ro, tvivl
 33. **Venteværelset** (sted) · Nummeret på tavlen tæller, og de andre i stolene er hans tanker. *Bladene på bordet har overskrifterne.* · hans nummer er lige kaldt.
-34. **Vejrudsigten** (skærm, kort) · "Lavtryk over Vestegnen". Kortet over Danmark er hans humør. *Skyerne flyttes med hånden.* · "Og det var vejret".
+34. ~~**Vejrudsigten** (skærm, kort)~~ (brugt 2026-12-26: ZK – Solskin) · "Lavtryk over Vestegnen". Kortet over Danmark er hans humør. *Skyerne flyttes med hånden.* · "Og det var vejret".
 35. **Terrariet** (glas) · Hele hans liv i et glasbur, og nogen skifter lampen fra dag til nat. · et øje kigger ind.
 36. **Snekuglen** er brugt (Vinter-noir). Tag **akvariet hos tandlægen**: fiskene er dem, han kender.
 37. **Uret uden visere** (ting) · Skiven er kvarteret (dobbeltbetydning), og skyggen viser tiden.
@@ -251,6 +251,11 @@ Brugt: ekstratog, nattog med klip i vinduerne, toget som ring om månen. To nye,
 - **Perronens venterum** (sted ude på vejen, næsten ingenting) · En bænk, ét ur og en slikautomat. Hver linje er en vare i automaten, og den falder ned på ordet. *Varen sidder fast på "næsten", og på "ta'r den" bliver der sparket.* · hylden bliver fyldt op igen. Til sange om at ville have, købe, vente.
 
 Ord at prøve foran eller bagved en titel: -tog, -nummer, -time, -udgave, sidste-, dobbelt-, nød-, fri-.
+
+## 3n. Efter Vejrudsigten (2026-12-26)
+
+- **Blackout** (rigtigt kort, nat) · til sange om at være væk, slukke telefonen eller miste nogen. Hele byen er oplyst set oppefra, og kvarter for kvarter går strømmen, indtil ét vindue er tilbage. *På omkvædet tænder gaderne igen som en bølge ud fra det vindue.*
+- **Skyggen kl. 9 til 21** (rigtigt foto, forvandling) · til sange om en dag på gaden. Ét sted, én lygtepæl og solens gang: skyggen drejer som en viser hen over fliserne, og ordene står dér, hvor skyggen peger. *Når det bliver aften, er skyggen så lang, at den når ud af billedet.*
 
 ## 4. Når sangen siger …
 

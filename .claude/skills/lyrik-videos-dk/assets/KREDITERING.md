@@ -106,3 +106,13 @@
 | stål, containerblik, rullejalousi, rust, velour, grus | Poly Haven og ambientCG | CC0 |
 | danske sedler | brugerens egne billeder (`assets/penge/`) | altid i bevægelse, aldrig en flad kopi |
 | logoer: Mærsk, DSB, Rejsekort, Louis Vuitton, Gucci, Prada, Fendi | `template/ting/maerker/` | varemærker, tilhører firmaerne |
+
+## Vejrudsigten (ZK – Solskin, 2026-12-26)
+
+| Ting | Kilde | Licens |
+|---|---|---|
+| København: huse, veje, vand, parker og bane (også maskerne i `template/lys/vejr/kbh/`) | **© OpenStreetMap contributors** | ODbL 1.0: skriv kilden, og del bearbejdede kortdata på samme vilkår |
+| skyerne (`kloofendal_48d_partly_cloudy_puresky`) | Poly Haven | CC0 |
+| saksen (`FOTXQJQPG0`) | StockSnap | CC0 |
+| ZK | tre billeder fra musikvideoen, som brugeren sendte linket til (YouTube `xmIOu2iVDcc`) | tilhører kunstner, fotograf og pladeselskab. Ligger ikke i repoet |
+| danske sedler og mønter | brugerens egne billeder (`assets/penge/`) | altid i bevægelse, aldrig en flad kopi |
