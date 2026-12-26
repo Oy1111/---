@@ -1,7 +1,7 @@
 # Læses ind af film.py. Ren Anton i øverste tredjedel. Ét ord i solens farve
 GU = (1., .745, .20); TY = 214
 def _r(l, a, b, st, til, gul=(), slag_=False, fra=None, **kw):
-    o = [(ORD['ord'][LI[l] + i][0].upper(), ot(l, i)) for i in range(a, b + 1)]; o[-1] = (o[-1][0].rstrip(','), o[-1][1]); f = {o[i - a][0]: GU for i in gul}; return dict(ord=o, st=st, til=til, f=f, ind='slag' if slag_ else 'ton', fra=fra if fra is not None else o[0][1] - .12, venter=kw.pop('venter', .12), luft=26 + (.085 * min(st, 230) if any('Å' in w[0] for w in o) else 0), **kw)
+    o = [(ORD['ord'][LI[l] + i][0].upper(), ot(l, i)) for i in range(a, b + 1)]; o[-1] = (o[-1][0].rstrip(','), o[-1][1]); f = {o[i - a][0]: GU for i in gul}; return dict(ord=o, st=st, til=til, f=f, ind='slag' if slag_ else 'ton', fra=fra if fra is not None else o[0][1] - .12, venter=kw.pop('venter', .12), luft=26 + (.085 * min(st, 230) + (24 if st > 300 else 0) if any('Å' in w[0] for w in o) else 0), **kw)
 def blok(l, til, *rk, y=TY, **kw):
     """rk = (fra ord, til ord, størrelse, gule ord)"""
     fra = ot(l, rk[0][0]) - .05; return stak(y, *[_r(l, a, b, st, til, g, st > 150, fra=fra, venter=.25, **kw) for a, b, st, *g_ in rk for g in (g_[0] if g_ else (),)])
@@ -15,9 +15,9 @@ LINJER = sum((
  blok(5, E_(5, 3), (0, 1, 128), (2, 2, 290, (2,))), blok(5, E_(6), (3, 6, 118), (7, 7, 290, (7,))),
  blok(6, E_(6, 2), (0, 1, 260, (1,))), blok(6, E_(7), (2, 4, 118), (5, 5, 290, (5,))),
  blok(7, E_(7, 3), (0, 1, 142), (2, 2, 330, (2,))), blok(7, E_(8), (3, 4, 142), (5, 5, 300, (5,))),
- blok(8, E_(8, 4), (0, 2, 142), (3, 3, 330, (3,)), y=200), blok(8, E_(9), (4, 6, 142), (7, 7, 330, (7,)), y=200),
+ blok(8, E_(8, 4), (0, 2, 142), (3, 3, 330, (3,)), y=184), blok(8, E_(9), (4, 6, 142), (7, 7, 330, (7,)), y=184),
  blok(9, E_(9, 5), (0, 3, 118), (4, 4, 300, (4,))), blok(9, E_(10), (5, 6, 330)),
- blok(10, E_(10, 4), (0, 2, 142), (3, 3, 330, (3,)), y=200), blok(10, E_(11), (4, 6, 142), (7, 7, 330, (7,)), y=200),
+ blok(10, E_(10, 4), (0, 2, 142), (3, 3, 330, (3,)), y=184), blok(10, E_(11), (4, 6, 142), (7, 7, 330, (7,)), y=184),
  blok(11, E_(11, 4), (0, 2, 128), (3, 3, 312, (3,))), blok(11, E_(12), (4, 5, 330)),
  blok(12, E_(12, 5), (0, 3, 118), (4, 4, 330, (4,))), blok(12, E_(13), (5, 6, 214)),
  blok(13, E_(13, 6), (0, 4, 104), (5, 5, 312, (5,))), blok(13, E_(14), (6, 7, 214)),
