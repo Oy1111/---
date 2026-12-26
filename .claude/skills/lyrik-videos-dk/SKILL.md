@@ -28,7 +28,7 @@ Svar altid på dansk, kort og konkret. Alt om videoerne ligger her: regler, huko
 | Grebene i referencerne med tider, tekst, overgange, rapperen, coverets fire roller | `references/reference-teknik.md` |
 | Hvilken referencevideo viser hvad, og tjeklisten for en ny idé | `references/reference-katalog.md` |
 | Idéer til 62 rigtige sange (12 med billede, kode og nummer) | `stile/ideer.json` (`--ideer`), `stile/12-nye-ideer.jpg`, `template/ide/README.md` |
-| Lodtrækning, look-tjek og alle 90 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
+| Lodtrækning, look-tjek og alle 113 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
 | 3D, når brugeren siger det | skillet **3d-lyric-stil** |
 | Koden til stile fra andre grene | `stile/arkiv/<navn>/` (`HERFRA.md` siger, hvor film og sang ligger) |
 | Opskrift på hver stil, scene for scene (§A til §BD) | `references/scene-opskrifter.md` |
@@ -137,6 +137,7 @@ Hele listen med 87 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes 
 | **Guldfiskeposen** (en guldfisk i en pose vand på én snor, uden klip; vandet bryder lyset, posen bliver til et hjerte og slår på ordet; prismærket kommenterer hver linje) | – | dette skill: `template/lys/pose/` + opskrift §BH |
 | **Ekstratoget** (ét kamera langs et nattog uden klip; hvert vindue er et rigtigt filmklip, og det, linjen siger, sidder på toget eller kommer forbi: station, røde signaler, rejsekort, køreplan, container fuld af sedler; toget bliver til en ring om månen) | – | dette skill: `template/lys/tog/` + opskrift §BI |
 | **Vejrudsigten** (rapperen er vejrvært, klippet ud af papir, foran hele København som vejrkort med rigtige huse, skygger og vand; hver linje er et sted med sit eget vejr: syndflod, solopgang, regn af 1000-kr.-sedler, koldfront af politi, 9°-flag, syv dage på syv *na*) | – | dette skill: `template/lys/vejr/` + opskrift §BJ |
+| **Klippet ud** (sort-hvide papirfotos fylder skærmen, en saks klipper de andre ud på ordet, og gennem hullerne ses farverne og rapperen; fotoet vendes om til sidst) | – | dette skill: `template/lys/klippet/` + opskrift §BK |
 | **Pilotbriller** (alt er sløret i røg, og kun gennem en guldbrille er verden skarp; hver linje er et par, ét motiv i hvert glas; ordene kommer i fokus) | – | dette skill: `template/lys/briller/` + opskrift §BF |
 | **23 Kilo** (en åben kuffert på check-in-vægten set lige oppefra; alt i sangen lander i den på ordet, og tallet stiger til 23.0; røntgen og bagagebånd) | – | dette skill: `template/lys/kuffert/` + opskrift §BD |
 | **Indlæser** (en bilannonce på en skærm i ægte pixels, hvor billedet loader hele sangen; vinduer popper op på ordet, og musen spiller linjen; ét kamera uden klip) | – | dette skill: `template/lys/skaerm/` + `bimmer-eller-benza/` + opskrift §BC |

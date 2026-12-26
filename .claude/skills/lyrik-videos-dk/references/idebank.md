@@ -257,6 +257,13 @@ Ord at prøve foran eller bagved en titel: -tog, -nummer, -time, -udgave, sidste
 - **Blackout** (rigtigt kort, nat) · til sange om at være væk, slukke telefonen eller miste nogen. Hele byen er oplyst set oppefra, og kvarter for kvarter går strømmen, indtil ét vindue er tilbage. *På omkvædet tænder gaderne igen som en bølge ud fra det vindue.*
 - **Skyggen kl. 9 til 21** (rigtigt foto, forvandling) · til sange om en dag på gaden. Ét sted, én lygtepæl og solens gang: skyggen drejer som en viser hen over fliserne, og ordene står dér, hvor skyggen peger. *Når det bliver aften, er skyggen så lang, at den når ud af billedet.*
 
+## 3o. Efter Klippet ud (2026-12-26)
+
+Brugt: hun har klippet de andre ud af billederne, og han er i hullet. To nye, der ikke er brugt:
+
+- **Negativet** (rigtigt foto, afsløring) · til sange om løgn, dobbeltliv og "du ved ikke, hvem jeg er". En strimmel negativer mod en lysende himmel: alt er omvendt, sorte tænder og hvide øjne. *På ordet bliver ét felt trykt rigtigt, og så ser man, hvad der faktisk skete.* · strimlen bliver trukket én hel omgang.
+- **Venstre halvdel** (revet foto, søgning) · til sange om en eks eller en ven, der er væk. Hver linje viser kun den ene halvdel af et foto, og resten af videoen leder efter den anden: under en sofa, i en jakke, i regnen. *På omkvædet passer kanterne sammen, men det er et forkert billede.* · til sidst passer de.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

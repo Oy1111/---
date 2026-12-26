@@ -4,7 +4,8 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
-- **2026-12-26 (nyeste sang):** **ZK – Solskin**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Vejrudsigten*: ZK er vejrvært foran hele København med rigtige huse, og alle venter på solskin. 56,5 s, fordi det er 24 hele takter. Første 8 takter af vers 1 og hele vers 2 er ikke med. Opskrift §BJ, motor `template/lys/vejr/`. **Mangler: brugerens svar.**
+- **2026-12-26 om aftenen (nyeste sang):** **Artigeardit, KESI – Er her**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Klippet ud*: hun har klippet alle de andre ud af sine billeder, og i hullet er han. 55,2 s = hele vers 1 og de første fire linjer af omkvædet. KESIs vers er ikke med, men han er i tre af billederne. Opskrift §BK, motor `template/lys/klippet/`. **Mangler: brugerens svar.**
+- **2026-12-26:** **ZK – Solskin**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Vejrudsigten*: ZK er vejrvært foran hele København med rigtige huse, og alle venter på solskin. 56,5 s, fordi det er 24 hele takter. Første 8 takter af vers 1 og hele vers 2 er ikke med. Opskrift §BJ, motor `template/lys/vejr/`. **Mangler: brugerens svar.**
 - **2026-12-26:** **Kesi – Ekstra**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Ekstratoget*: ét kamera langs et nattog uden klip, hvor hvert vindue er et rigtigt filmklip. 53,3 s, fordi sangen selv gentager sig præcis dér. Anden halvdel af omkvædet og hele vers 1. Opskrift §BI, motor `template/lys/tog/`. **Mangler: brugerens svar.**
 - **2026-12-25 om aftenen:** **Emil Stabil – Boom Boom Boom**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Guldfiskeposen*: en guldfisk i en pose vand, vundet i Tivoli. Posen er hjertet og slår på hvert *boom*. 54,4 s. Opskrift §BH, motor `template/lys/pose/`. Anden halvdel af omkvædet og gentagelserne efter vers 2 er ikke med. **Mangler: brugerens svar.**
 - **2026-12-25 om eftermiddagen:** **Tobias Rahim, Andreas Odbjerg – Stor Mand**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Uendeligt zoom*: kameraet trækker sig ud hele vejen, og hvert billede viser sig at være en lille ting i det næste, til det hele sidder på én stor mand over Aarhus. Alt er trykt i blå kuglepen og gul, farverne fra musikvideoen. 55,9 s. Opskrift §BG, motor `template/lys/zoom/`. Vers 2 er ikke med. **Mangler: brugerens svar.**
@@ -522,8 +523,20 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Et kæmpe Å (over 300) skal have 24 px ekstra luft op til linjen over**, ellers rører ringen bogstaverne (`tekst.py` i `vejr/eksempel/`).
 - **Tjek, at fotos af rapperen er den rigtige.** Alle covers på navnet ZK var andre kunstnere.
 
+## Lært af Klippet ud (2026-12-26)
+
+- **Tag en linje på ordet, og lad den styre hele videoen.** "De andre de skal fjerne sig" blev til en saks, og titlen blev til det, man ser i hullet. Så skal hver scene kun svare på ét spørgsmål: hvad bliver klippet ud, og hvad er bagved?
+- **Sort-hvidt foran og farver bagved gør 24 forskellige fotos til én verden.** Fotoene behøver ikke passe sammen, for printet, kornet og lampen er ens.
+- **Et hul er den nemmeste ærlige måde at vise rapperen på.** Han er hele tiden et foto bag papiret, aldrig sat ind i et sted, han ikke har været.
+- **Fotoets baggrund kan farves om, så alle billeder af rapperen passer sammen** (`person()` i `klippet/eksempel/film.py`): blåt studie, cover med bogstaver og skumring blev alle til rav.
+- **Se fotos af mennesker igennem, efter farven er væk.** Lysegrå leggings ligner nøgen hud i sort-hvid.
+- **960 px brede fotos er nok**, når de bliver til print med korn. StockSnaps download-knap afviser robotter efter nogle få hentninger, og så skal den have ro.
+- **Hurtig rap: hele linjen på tre rækker i ét billede.** Delt i to blokke stod seks ord under 0,2 s. `klippet/eksempel/ordtjek.py` (tid fra ordet til blokken er væk) finder dem på få sekunder.
+- **Loop gennem et hul:** det første billede ligger bagved og bliver regnet for tiden *t - T*, så lys og kamera fortsætter helt uden hop. Lyset fra hullet skal være slukket, når dykket er slut.
+
 ## Lavede videoer på denne gren
 
+- 2026-12-26: Artigeardit, KESI - Er Her · Klippet ud (sort-hvide papirfotos, en saks klipper de andre ud på ordet, og han er i hullet; 24 scener; HER er selv huller, og kameraet dykker igennem til første billede; 55,2 s = 23 takter ved 100 BPM, 0:09,63-1:04,83). RAPFRADK, "POV: hun har klippet de andre ud", LIKE/FØLG/SKRIV på bagsiden af fotoet. Motor: `template/lys/klippet/`, noter: `er-her/`.
 - 2026-12-26: ZK - Solskin · Vejrudsigten (ZK som vejrvært i papirklip foran hele København med 148.771 rigtige huse; hver linje sit eget vejr; syv *na* = syv dage; 56,47 s = 24 takter ved 102 BPM, 0:21,75-1:18,2). Motor: `template/lys/vejr/`, noter: `solskin/`.
 - 2026-12-26: Kesi - Ekstra · Ekstratoget (ét kamera langs et nattog uden klip, hvert vindue er et rigtigt filmklip; stopper ved MIN EGEN BY og for fire røde signaler; bliver til en ring om månen; 53,33 s = 32 takter ved 144 BPM, looper: anden halvdel af omkvædet og hele vers 1). RAPFRADK, "POV: dine venner står aldrig af", LIKE/FØLG/SKRIV på tre ruder.
 - 2026-12-25: Emil Stabil - Boom Boom Boom · Guldfiskeposen (en guldfisk i en pose vand på én snor, uden klip; posen bliver til et hjerte og slår på *boom*; snoren knækker på *gå*, superlim på *fast*; 54,37 s = 116 slag = 29 takter ved 128 BPM, looper: vers 1, broen, halvt omkvæd og vers 2). RAPFRADK, "POV: du vandt den eneste ene i Tivoli", LIKE/FØLG/SKRIV på prismærker.

@@ -1137,5 +1137,15 @@
   "opskrift": "§BJ",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/vejrudsigten.jpg",
   "ogsaa": "vejr vejret vejrudsigt vejrkort kort københavn by solskin sol skyer regn oversvømmelse syndflod termometer vejrvært zk hedefri koldfront modelby oppefra"
+ },
+ {
+  "navn": "Klippet ud",
+  "ud": "rapper-foto",
+  "kort": "Sort-hvide papirfotos fylder skærmen, og en saks klipper personen eller tingen ud på ordet. Gennem hullet ses farverne, og på 'her' er rapperen bagved: i sidespejlet, i øjet, i guldrammen, ved siden af hende. Bagsiden af fotoet er LIKE / FØLG / SKRIV",
+  "sang": "Artigeardit, KESI – Er Her",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/klippet/",
+  "opskrift": "§BK",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/klippet-ud.jpg",
+  "ogsaa": "klippet ud udklip saks hul huller foto fotos billeder sort-hvid papirfoto print artigeardit kesi er her de andre skal fjerne sig fujifilm x-fyr ansigt kat mus"
  }
 ]

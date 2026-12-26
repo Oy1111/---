@@ -1779,3 +1779,50 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - **"9'er" er et våben i teksten.** Det er vist som 9 grader, så ingen rigtig person får et våben i billedet.
 
 **Regler for stilen:** ét kamera, ingen klip. Alt er enten på kortet (det kan køres hen til) eller foran det (værten og ugens vejr). Kun solen og ét ord pr. linje er rigtig gult.
+
+## §BK Klippet ud (Artigeardit, KESI – Er Her, 2026-12-26)
+
+**Idéen i én sætning:** *"De andre de skal fjerne sig"* tages på ordet: hun har klippet alle de andre ud af sine billeder, og i hullet er han. *Jeg er her.*
+
+**Lodtrækning:** udseende *rapper-foto*, form *billedserie*, hårde klip på slaget, ren Anton i øverste tredjedel med ét ord i accentfarven. Linket er en musikvideo, så coverets rolle er *farverne*: rav og mørkegrøn fra lamperne i baren.
+**Rammen:** 55,2 s = 23 takter ved 100 BPM, 1656 billeder. Udsnit 0:09,63 til 1:04,83: hele vers 1 og de første fire linjer af omkvædet. KESIs vers er ikke med. RAPFRADK, note "POV: hun har klippet de andre ud". Kode: `template/lys/klippet/`.
+
+| Tid | Tekst | Det, der sker |
+|---|---|---|
+| 0,6 | Hun ka godt lide fangeleg ligesom Tom og Jerry | en mus kigger ud af et lysende musehul og løber. På *Tom* er katten klippet ud og springer, på *Jerry* er musen hjemme igen |
+| 3,1 | Vil ha hendes opmærksomhed men prøver ik ihærdigt | en hel koncertsal rækker hænderne mod scenen. Der er klippet et hul, og dér står han med armene over kors |
+| 5,5 | Gir hende ik for mange komplimenter | buketten er klippet ud af hånden, bagved er en rose i farver. På *det hun vant til* regner det med buketter |
+| 8,2 | alt for meget ansigt | saksen klipper hendes ansigt ud, og bagved er et endnu større ansigt. *For hun har nok af det*: ti ansigter lander i en bunke |
+| 12,2 | Hendes x fyr har 2 telefoner der opladte | x-fyren falder ud af brudebilledet, to iPhones lander og når 100 % på *opladte* |
+| 14,7 | set lidt af hvert | iris er et hul, og ni billeder kører forbi |
+| 16,1 | ben op i vejret | fotoet af hæle på en trappe bliver vendt på hovedet, så de stritter op i himlen på næste billede |
+| 17,7 | miste vejret | himlen er klippet ud og falder ned. Bagved er der fyrværkeri |
+| 20,0 | tænke på nogle andre ting | baghovedet er et hul med skiftende ting. På *ting* er det ham |
+| 21,8 | en der ka forandre hende | kjolen er et hul og skifter stof seks gange |
+| 23,5 | Rapper med et dranker gen | flasken er et hul med øl i, og boblerne snor sig som DNA |
+| 25,0 | Og med fis i kasketten | kasketten letter som et låg, og der kommer røg ud |
+| 26,5 | Alt for mange falske … en ægte | tre mannequiner med stemplet FALSK. Den sidste bliver klippet ud, og han står bagved med mærkatet ÆGTE |
+| 29,2 | villig til at åbne op | saksen klipper langs tre sider af døren, og den går op på et hængsel. Kameraet dykker ind i festen |
+| 31,4 | Hendes øjne siger at jeg ska gå amok | ild i øjenhullerne, og på *amok* bliver hele billedet flænset |
+| 33,0 | Hun plejer ik ku tåle folk | hovederne i mængden bliver hullet ud, ét for ét |
+| 34,7 | de andre de ska fjerne sig | fire venner bliver klippet ud på ordene, og kun hun står tilbage |
+| 37,0 | hun nyder at jeg er her | hun kigger op, og på *her* glider han ind bag hullet ved siden af hende |
+| 39,0 | (musik) | han er også i lænestolen, i guldrammen, i vinduet og i himlen, ét billede pr. slag |
+| 41,7 | jeg er her | spejlbilledet falder ud af hendes sidespejl, landskaber kører forbi derinde, og på *her* er det ham |
+| 44,4 | (musik) | KESI på mobilen, i leoparden og i saksen |
+| 46,4 | Ja … jeg er her | pupillen vokser på slaget, fordi hun nyder det, og han står derinde. Så klipper saksen hele iris ud |
+| 49,2 | LIKE · FØLG · SKRIV | billedet bliver vendt om. På Fujifilms bagside er ordene klippet ud med lyset bagved, og alle de udklippede drysser ned |
+| 54,1 | her | HER i kæmpe bogstaver, som selv er hullerne. Kameraet dykker gennem E'et og ned i det første billede |
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Et foto af en kvinde i lysegrå leggings lignede en nøgen kvinde i sort-hvid.** Skiftet ud med hvide bukser og hæle på en trappe. Tjek alle fotos af mennesker, *efter* farven er væk.
+- **Seks ord stod under 0,2 sekund**, fordi linjen var delt i for små bidder. Ved hurtig rap: hele linjen i ét billede på tre rækker.
+- **I de korte billeder på ét slag så man ham kun i 0,15 s.** Stykket bliver nu revet ud til siden og er væk efter 0,3 s.
+- **HER var bredere end skærmen.** Anton på 735 px, strakt 1,42 gange i højden, fylder præcis.
+- **Loopet havde et gult skær i de sidste billeder**, fordi lyset i hullet også farvede det billede, vi dykker ned i. `Visning.neutral` går mod 1 under dykket.
+- **Blå studiebaggrund og bogstaver fra coveret** ødelagde farverne i hullet. `person()` beholder rapperen og farver baggrunden om til rav.
+- **To scener stod stille i 1,5 sekund, før noget skete** (spejlet og øjet), og det sås først på det tætte ark over hele filmen. Lad hullet åbne på første slag, og lad noget skifte derinde, til ordet kommer.
+- **Orange ord oven på orange lys kan ikke læses** (DRANKER, ÅBNE OP). Ordet er creme, når hullet ligger bag det.
+- **Røgen var en gul klat.** Totter med støj og lys fra siden (`roeg`) ligner røg.
+- **StockSnaps download-knap afviser robotter efter et par hentninger.** De frie 960 px-udgaver er nok, når fotoet bliver til et print med korn.
+

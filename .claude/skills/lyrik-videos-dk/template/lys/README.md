@@ -49,6 +49,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Syttende sted, hele videoen:** `vejr/` er hele København set oppefra med 148.771 rigtige huse, der kaster skygge efter solens stilling: sol, regn, oversvømmelse, solopgang, nat med gadelys og gråvejr. Ovenpå ligger emaljeskilte, fotograferede skyer, danske mønter og sedler, og rapperen som papudklip (Vejrudsigten, Solskin, §BJ). Kan også bære en jagt, en bestemt bydel, et bus- eller taxakort og en anden by. Se `vejr/README.md`.
 
+**Attende sted, hele videoen:** `klippet/` er sort-hvide papirfotos, der fylder hele skærmen, og en saks, der klipper personer og ting ud på ordet. Gennem hullet ses et foto i farver, som ligger et stykke bagved, med rigtig skygge fra papirkanten. Stykket falder ud mod os, og hele billedet kan smides, rives, klippes over og vendes om til Fujifilms bagside (Klippet ud, Er Her, §BK). Kan også bære gruppefotos, familiealbum, breakup og før/nu.
+
 ## I gang
 
 ```bash

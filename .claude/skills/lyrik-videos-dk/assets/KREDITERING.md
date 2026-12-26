@@ -116,3 +116,14 @@
 | saksen (`FOTXQJQPG0`) | StockSnap | CC0 |
 | ZK | tre billeder fra musikvideoen, som brugeren sendte linket til (YouTube `xmIOu2iVDcc`) | tilhører kunstner, fotograf og pladeselskab. Ligger ikke i repoet |
 | danske sedler og mønter | brugerens egne billeder (`assets/penge/`) | altid i bevægelse, aldrig en flad kopi |
+
+## Klippet ud (Artigeardit, KESI – Er Her, 2026-12-26)
+
+| Ting | Kilde | Licens |
+|---|---|---|
+| 35 fotos: kat, sal, buket, ansigt, brudepar, øje, trappe, vej, flaske, kasket, mannequiner, dør, folk, sidespejl, stol, ramme, saks m.fl. (numrene i `template/lys/klippet/eksempel/hent.py`) | StockSnap | CC0 |
+| rød kjole, fem venner med solformørkelsesbriller, hårknold | Burst (Shopify) | gratis licens |
+| musen (`photos/221438373`) | iNaturalist | CC0 |
+| FUJIFILM-trykket på bagsiden, Adidas på kasketten | rigtige mærker | varemærker, tilhører firmaerne |
+| Artigeardit og KESI | pressefotos, covers og billeder fra deres egne musikvideoer | tilhører kunstner, fotograf og pladeselskab. Ligger ikke i repoet |
+
