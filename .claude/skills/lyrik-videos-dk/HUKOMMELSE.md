@@ -4,7 +4,8 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
-- **2026-12-26 om aftenen (nyeste sang):** **Artigeardit, KESI – Er her**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Klippet ud*: hun har klippet alle de andre ud af sine billeder, og i hullet er han. 55,2 s = hele vers 1 og de første fire linjer af omkvædet. KESIs vers er ikke med, men han er i tre af billederne. Opskrift §BK, motor `template/lys/klippet/`. **Mangler: brugerens svar.**
+- **2026-12-27 (nyeste sang):** **Shooter Gang – Stjerneskud**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Batteriet*: et nytårsbatteri med 32 skud, ét pr. takt, hvor hvert skud lyser linjen op i mørket. 54,1 s, fordi det er 32 hele takter, og omkvædet kommer igen præcis dér. Første omkvæd og hele vers 2. Vers 1 og Bellys vers er ikke med. Opskrift §BL, motor `template/lys/fyr/`. **Mangler: brugerens svar.**
+- **2026-12-26 om aftenen:** **Artigeardit, KESI – Er her**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Klippet ud*: hun har klippet alle de andre ud af sine billeder, og i hullet er han. 55,2 s = hele vers 1 og de første fire linjer af omkvædet. KESIs vers er ikke med, men han er i tre af billederne. Opskrift §BK, motor `template/lys/klippet/`. **Mangler: brugerens svar.**
 - **2026-12-26:** **ZK – Solskin**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Vejrudsigten*: ZK er vejrvært foran hele København med rigtige huse, og alle venter på solskin. 56,5 s, fordi det er 24 hele takter. Første 8 takter af vers 1 og hele vers 2 er ikke med. Opskrift §BJ, motor `template/lys/vejr/`. **Mangler: brugerens svar.**
 - **2026-12-26:** **Kesi – Ekstra**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Ekstratoget*: ét kamera langs et nattog uden klip, hvor hvert vindue er et rigtigt filmklip. 53,3 s, fordi sangen selv gentager sig præcis dér. Anden halvdel af omkvædet og hele vers 1. Opskrift §BI, motor `template/lys/tog/`. **Mangler: brugerens svar.**
 - **2026-12-25 om aftenen:** **Emil Stabil – Boom Boom Boom**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Guldfiskeposen*: en guldfisk i en pose vand, vundet i Tivoli. Posen er hjertet og slår på hvert *boom*. 54,4 s. Opskrift §BH, motor `template/lys/pose/`. Anden halvdel af omkvædet og gentagelserne efter vers 2 er ikke med. **Mangler: brugerens svar.**
@@ -534,8 +535,21 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Hurtig rap: hele linjen på tre rækker i ét billede.** Delt i to blokke stod seks ord under 0,2 s. `klippet/eksempel/ordtjek.py` (tid fra ordet til blokken er væk) finder dem på få sekunder.
 - **Loop gennem et hul:** det første billede ligger bagved og bliver regnet for tiden *t - T*, så lys og kamera fortsætter helt uden hop. Lyset fra hullet skal være slukket, når dykket er slut.
 
+## Lært af Batteriet (2026-12-27)
+
+- **Del filmen op i takter, og giv hver takt én hændelse.** 32 takter blev til 32 skud, og så skrev tælleren sig selv. Den fortæller også seeren, hvor langt der er igen.
+- **Titlen og kunstnerens navn kan være varens navn.** "Shooter Gang · STJERNESKUD · 32 SKUD" ligner et rigtigt nytårsbatteri. Prøv det med andre: et øl, en parfume, en slikpose.
+- **Kør `eksempel/ordtjek.py`, før filmen renderes.** Syv ord var tændt i under 0,2 s, og det blev først opdaget midt i renderingen. Hele linjen i ét billede på to-tre rækker løser det.
+- **Stærkt lys æder farven.** Er det farven, linjen handler om, så giv tingen højst halvdelen af lyset.
+- **Spejling i vand vender tingen om, og det kan være en pointe:** 👎 på himlen blev til 👍 i vandet.
+- **Figurer af prikker skal være fyldt ud.** Kun et omrids kan ikke genkendes på et kvart sekund (`fyldt` i `fyr.py`).
+- **Et foto kan ikke vælte.** Skal en kasse falde, så lad den blive kastet op og ud af billedet.
+- **Kun de berørte dele skal renderes om.** En rettelse midt i renderingen: stop de dele, der er ramt, behold resten, og saml de 12 bidder til sidst.
+- **NASA's billedarkiv (`images-api.nasa.gov`) er offentlig ejendom og virker her:** rumdragt, månen, skibe, raketter i stor størrelse.
+
 ## Lavede videoer på denne gren
 
+- 2026-12-27: Shooter Gang - Stjerneskud · Batteriet (nytårsbatteri med 32 skud, ét pr. takt; rigtige fotos lyst op af gnister over våd asfalt og havn; Blender kun til kassen; tæller SKUD 01/32-32/32; 54,1 s = 32 takter ved 142 BPM, 0:40,7-1:34,7). RAPFRADK, "POV: 32 skud, og alle rammer teksten", LIKE/FØLG/SKRIV på tre batterier. Motor: `template/lys/fyr/`, noter: `stjerneskud/`.
 - 2026-12-26: Artigeardit, KESI - Er Her · Klippet ud (sort-hvide papirfotos, en saks klipper de andre ud på ordet, og han er i hullet; 24 scener; HER er selv huller, og kameraet dykker igennem til første billede; 55,2 s = 23 takter ved 100 BPM, 0:09,63-1:04,83). RAPFRADK, "POV: hun har klippet de andre ud", LIKE/FØLG/SKRIV på bagsiden af fotoet. Motor: `template/lys/klippet/`, noter: `er-her/`.
 - 2026-12-26: ZK - Solskin · Vejrudsigten (ZK som vejrvært i papirklip foran hele København med 148.771 rigtige huse; hver linje sit eget vejr; syv *na* = syv dage; 56,47 s = 24 takter ved 102 BPM, 0:21,75-1:18,2). Motor: `template/lys/vejr/`, noter: `solskin/`.
 - 2026-12-26: Kesi - Ekstra · Ekstratoget (ét kamera langs et nattog uden klip, hvert vindue er et rigtigt filmklip; stopper ved MIN EGEN BY og for fire røde signaler; bliver til en ring om månen; 53,33 s = 32 takter ved 144 BPM, looper: anden halvdel af omkvædet og hele vers 1). RAPFRADK, "POV: dine venner står aldrig af", LIKE/FØLG/SKRIV på tre ruder.

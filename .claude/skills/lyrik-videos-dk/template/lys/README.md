@@ -51,6 +51,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Attende sted, hele videoen:** `klippet/` er sort-hvide papirfotos, der fylder hele skærmen, og en saks, der klipper personer og ting ud på ordet. Gennem hullet ses et foto i farver, som ligger et stykke bagved, med rigtig skygge fra papirkanten. Stykket falder ud mod os, og hele billedet kan smides, rives, klippes over og vendes om til Fujifilms bagside (Klippet ud, Er Her, §BK). Kan også bære gruppefotos, familiealbum, breakup og før/nu.
 
+**Nittende sted, hele videoen:** `fyr/` er fyrværkeri i mørke over våd asfalt og vand: gnister med rigtig fart, tyngde og luftmodstand, som lyser rigtige fotos op i deres egen farve, og et spejlbillede af det hele. Figurer af gnister (stjerne, hjerte, tommelfinger, spørgsmålstegn), kometer, fontæner, lunte, vandringe, røg som overgang og 24 færdige ting (Batteriet, Stjerneskud, §BL). Kan også bære lyn, bål, koncert, stadion og en by, der bliver oplyst i glimt. Se `fyr/README.md`.
+
 ## I gang
 
 ```bash

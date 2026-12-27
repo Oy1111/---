@@ -127,3 +127,13 @@
 | FUJIFILM-trykket på bagsiden, Adidas på kasketten | rigtige mærker | varemærker, tilhører firmaerne |
 | Artigeardit og KESI | pressefotos, covers og billeder fra deres egne musikvideoer | tilhører kunstner, fotograf og pladeselskab. Ligger ikke i repoet |
 
+## Batteriet (Shooter Gang – Stjerneskud, 2026-12-27)
+
+| Ting | Kilde | Licens |
+|---|---|---|
+| ni fotos: bil, boligblok, hæk, kølerstjerne, kalender, havn, by om natten, svejser, irsk kaffe (numrene i `template/lys/fyr/eksempel/hent.py`) | StockSnap | CC0 |
+| rumdragten på månen (`as16-113-18339`) og skibet (`jsc2022e044211`) | NASA | offentlig ejendom |
+| asfalt (`asphalt_02`) og pap (`Cardboard004`) | Poly Haven, ambientCG | CC0 |
+| flasken | producentens produktbillede fra baileys.com | varemærke, tilhører firmaet. Ligger ikke i repoet |
+| logoer: Mercedes, Baileys, DHL, Netto, iPhone | `template/ting/maerker/` og produktbillede | varemærker, tilhører firmaerne |
+| danske sedler | brugerens egne billeder (`assets/penge/`) | altid i bevægelse, aldrig en flad kopi |

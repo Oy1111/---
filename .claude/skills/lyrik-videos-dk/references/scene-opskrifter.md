@@ -1826,3 +1826,54 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - **Røgen var en gul klat.** Totter med støj og lys fra siden (`roeg`) ligner røg.
 - **StockSnaps download-knap afviser robotter efter et par hentninger.** De frie 960 px-udgaver er nok, når fotoet bliver til et print med korn.
 
+## §BL Batteriet (Shooter Gang – Stjerneskud, 2026-12-27)
+
+**Idéen i én sætning:** *Stjerneskud* af *Shooter Gang* er et nytårsbatteri med 32 skud, ét pr. takt. Alt er mørkt, og hvert skud lyser det op, linjen siger.
+
+**Lodtrækning:** udseende *rigtige ting*, medie *vaskehal*, farver *sort-hvid med én farve*, coveret slet ikke, form *tæller*, ren stor skrift øverst, uden rapperen. En vaskehal kan ikke bære en sang om et stjerneskud, så tingen blev et fyrværkeribatteri. Resten af lodtrækningen er fulgt: tælleren er SKUD 01/32 til 32/32, og farven er rød.
+**Rammen:** 54,1 s = 32 takter ved 142 BPM, 1623 billeder. Sangen gentager selv omkvædet præcis dér. Udsnit 0:40,7 til 1:34,7: første omkvæd (16 takter) og hele vers 2 (16 takter). Vers 1 og Bellys vers er ikke med. RAPFRADK, note "POV: 32 skud, og alle rammer teksten". Kode: `template/lys/fyr/`.
+
+| Tid | Tekst | Det, der sker |
+|---|---|---|
+| 0,5 | Wavy, wavy | lunten brænder, og to kometer flyver i bølger hen over blokken, én på hvert ord |
+| 2,1 | nu de alle copy, paste | batteriet bliver markeret med en stiplet ramme og sat ind igen og igen, til gården er fuld |
+| 3,8 | For vi startede en ny wave | kasserne skyder på række som en publikumsbølge |
+| 5,5 | Set dem falde, set dem hate | kopierne bliver sprængt i luften og falder. Originalen står. På *hate* er der en rød tommelfinger ned på himlen |
+| 7,2 | stjerneskud, det Mercedes | en komet flyver ind og bliver til Mercedes-stjernen i gnister |
+| 10,6 | Samme farve ligsom Bailey | en hvid Mercedes får samme farve som flasken ved siden af, og nummerpladen er BAILEY |
+| 12,3 | Ude og grind, og det daily | en evighedskalender med gnister fra en vinkelsliber. På *daily* skifter dagen, til den er 31. december |
+| 13,9 | Wavy ... set dem hate | de samme linjer ved havnen. Alt sker to gange, for vandet kopierer det. 👎 på himlen er 👍 i vandet |
+| 20,8 | stjerneskud, det Mercedes | kølerstjernen i krom, og bomben springer lige bag den |
+| 24,2 | Samme farve ligsom Bailey | flasken skænker op i en irsk kaffe |
+| 25,9 | Ude og grind, og det daily | en svejser i gnistregn |
+| 27,3 | Så svært at forstå | brugsanvisningen er på kinesisk |
+| 28,2 | så let at bli' dræbt | to fareskilte og LIVSFARE bliver klistret på |
+| 29,3 | du kan ende i en dragt | en rumdragt: Apollo 16 på månen, med fyrværkeri over |
+| 30,9 | Sender dem videre, lig'som det fragt | en DHL-pakke mærket 1.4G flyver væk på to raketter |
+| 32,6 | tæller en stak ... penge, magt, respekt | en stak 1000-kr.-sedler vokser og springer, og på *respekt* er der en krone af gnister |
+| 35,6 | Ud på post bag en hæk | en hæk og en kikkert med fyrværkeri i glassene |
+| 37,5 | Når panser kommer, så det væk | blåt blink og en politibil. På *væk* er alle kasserne væk |
+| 38,9 | Hurtig videre som en stafet | lunten løber fra kasse til kasse, og hver af dem skyder, når den får ilden |
+| 41,0 | Skubber bølger, wavy | et skud springer i vandet og sender ringe ud |
+| 42,7 | Ude på flåden lig'som Navy | tre skibe på række, der saluterer |
+| 44,2 | De spørg om det mig, maybe | tre spørgsmålstegn på himlen |
+| 45,9 | hun vil date me | iPhone kl. 23:59, "Skal vi på date?", og et hjerte rundt om den |
+| 47,8 | Træk en slah, det min løsning | en pistol tegnet kun af gnister, og den opløser sig i en bombe. Den er aldrig i hånden på nogen |
+| 49,5 | Mangler du en? Køb en | UDSOLGT på hylden. På *køb* kommer Netto-skiltet: 99,95 |
+| 51,2 | Ude på blokken jeg en høvding | en rigtig boligblok, og på *høvding* får den fjerkrone af kometer |
+| 52,5 | Stjerneskud, keep on searchin' | tre kasser: LIKE, FØLG og SKRIV. Røgen åbner sig ind til det første batteri, som er tændt igen |
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Lyset brændede det hele hvidt.** Bilen var ikke Baileys-farvet på ordet *Bailey*, fordi bomben lyste for stærkt. Tingene får nu kun .3-.5 af lyset.
+- **En tommelfinger af kun et omrids lignede ingenting.** Knyttet hånd med fire fingre, fyldt med prikker, kan genkendes på et kvart sekund.
+- **Kasserne væltede som stive papskilte.** Et foto kan ikke lægge sig ned uden at ligne et skilt. Nu bliver de sprængt op og falder ud af billedet, og det passer også bedre til *falde*.
+- **Politibilen havde stadig nummerpladen BAILEY**, fordi det var den samme bil. Tjek altid en ting, der bliver brugt to gange.
+- **Et kæmpe Å rørte tælleren.** 46 px mere luft i linjer med Å i første række.
+- **Flasken skænkede med proppen i siden af billedet.** Halsen skal stå lige over glasset, og strålen skal starte dér.
+- **Noten lå oven på titlen på kassen.** Den står nu i det mørke felt over.
+- **Skriften fra linjen før lå oven i den nye.** Linjen slutter .09 s før næste ord.
+- **Syv ord var tændt i under 0,2 s** (FALDE, KOMMER, FLÅDEN, DADA, SLAH …), fordi linjerne var delt i to blokke. Nu står hele linjen i ét billede på to eller tre rækker. `eksempel/ordtjek.py` finder dem på fem sekunder: kør den, før filmen renderes.
+- **"Flåden" var ét skib.** De to andre lå gemt bag det første. Tre skibe i en V-form fylder hele horisonten.
+- **Guldregn på himlen ødelagde "én farve".** Den blev hvid.
+
+**Regler for stilen:** ét skud pr. takt, og tælleren følger med. Røgen er det eneste klip. Kun rød, sort og hvid, undtagen Baileys og politiet.

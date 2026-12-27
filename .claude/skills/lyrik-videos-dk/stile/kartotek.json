@@ -1147,5 +1147,15 @@
   "opskrift": "§BK",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/klippet-ud.jpg",
   "ogsaa": "klippet ud udklip saks hul huller foto fotos billeder sort-hvid papirfoto print artigeardit kesi er her de andre skal fjerne sig fujifilm x-fyr ansigt kat mus"
+ },
+ {
+  "navn": "Batteriet",
+  "ud": "foto-ting",
+  "kort": "Et nytårsbatteri med 32 skud, ét pr. takt. Alt er mørkt, og hvert skud lyser rigtige ting op over våd asfalt og havn: Mercedes, Baileys, kalender, svejser, månen, pakke, sedler, politi, skibe. Røgen fra det ene skud åbner sig ind til det næste, og en tæller går fra 01 til 32",
+  "sang": "Shooter Gang – Stjerneskud",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/fyr/",
+  "opskrift": "§BL",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/batteriet.jpg",
+  "ogsaa": "fyrværkeri fyrværkeribatteri nytår nytårsaften raket raketter bombe gnister krudt skud 32 stjerneskud shooter gang asfalt våd havn vand spejling tæller røg baileys netto"
  }
 ]

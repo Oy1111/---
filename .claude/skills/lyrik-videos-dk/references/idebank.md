@@ -264,6 +264,13 @@ Brugt: hun har klippet de andre ud af billederne, og han er i hullet. To nye, de
 - **Negativet** (rigtigt foto, afsløring) · til sange om løgn, dobbeltliv og "du ved ikke, hvem jeg er". En strimmel negativer mod en lysende himmel: alt er omvendt, sorte tænder og hvide øjne. *På ordet bliver ét felt trykt rigtigt, og så ser man, hvad der faktisk skete.* · strimlen bliver trukket én hel omgang.
 - **Venstre halvdel** (revet foto, søgning) · til sange om en eks eller en ven, der er væk. Hver linje viser kun den ene halvdel af et foto, og resten af videoen leder efter den anden: under en sofa, i en jakke, i regnen. *På omkvædet passer kanterne sammen, men det er et forkert billede.* · til sidst passer de.
 
+## 3p. Efter Batteriet (2026-12-27)
+
+Brugt: nytårsbatteriet med 32 skud, ét pr. takt. To nye, der ikke er brugt:
+
+- **Bagsiden af pakken** (tryk, tæt på tingen) · til sange om at være farlig, stærk eller giftig. Hele teksten er varedeklarationen på en dåse, et glas piller eller en pose chips, og kameraet kører rundt om den: indhold, dosis, bivirkninger, bedst før. *Dåsen bliver drejet på slaget, og på omkvædet bliver den åbnet, og låget siger psst.* · rundt til begyndelsen.
+- **Strømafbryderen** (rigtigt foto, næsten ingenting) · til sange om nat, ensomhed og "sluk lyset". Ét rum og én kontakt. Hver gang den klikker, er lyset tændt i et andet rum, et andet år eller med en anden i sengen. *På ordet "alene" klikker den, og der sker ingenting.* · klik, og det er det første rum.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

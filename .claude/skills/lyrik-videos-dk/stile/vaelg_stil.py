@@ -64,6 +64,7 @@ MEDIER={
  'isblok':('foto-ting','klar isblok på sort metal med koldt lys bagfra: tingene er frosset inde og kommer frem, når et stykke springer'),
  'elevator':('foto-ting','knappanel og døre i en gammel opgang: tallet over døren er linjens tal, og hver etage er et nyt billede'),
  'vaskehal':('foto-ting','vaskehallen set inde fra bilen: ordene skrives i skummet og bliver skyllet af'),
+ 'fyrvaerkeribatteri':('foto-ting','et nytårsbatteri på våd asfalt: hvert skud lyser linjens ting op i mørket, og tælleren løber'),
  'kuffertvaegt':('foto-ting','en åben kuffert på check-in-vægten: alt i sangen bliver pakket ned på ordet, og tallet stiger mod grænsen'),
  'toldbord':('foto-ting','et langt stålbord i tolden: en hånd i hvid handske lægger én ting frem pr. linje med en gul talbrik ved, og blitzen går på slaget'),
  'toerresnor':('foto-ting','tørresnor i solen: trøjer med de ægte mærker, sedler og fotos i klemmer, og vinden vender dem på slaget'),

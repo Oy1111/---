@@ -1,6 +1,6 @@
 ---
 name: lyrik-videos-dk
-description: "Brug ALTID det her skill af dig selv, når brugeren sender en sang (mp3, m4a, wav), en sangtekst, et YouTube-link, et cover eller en referencevideo, eller skriver 'Lav den 55 sec lang', 'lyrik-video', 'edit', 'ny stil'. Brugeren skal ikke skrive en kommando. Master skill for TikTok lyric edits of Danish and English songs (9:16, 1080x1920, seamless loop): finds ONE new idea in the song itself every time (a double meaning, one thing, one place), draws material, camera and how much the cover may decide, and shows each word as the real thing with the real brand logo exactly when it is sung (Lidl sign, bus 5C to Nørrebro, Danish banknotes, Danske Bank cash machine, a Mercedes, a Rolex, a hand wiping foggy glass, a knitted mask). Every edit gets a new idea AND a new look built from real photos of the rapper, real things and real light (never flat vector drawings); one single Blender object is fine, a whole 3D video only when the user asks for it, and any of the 112 saved styles comes back when the user says its name ('brug 3D', 'brug Piñataen'). Holds the user's rules, the memory, the list of used styles, an idea bank, measured techniques from the reference videos and ready building blocks. Use it also when the user says how the videos should be, so the wish is saved here."
+description: "Brug ALTID det her skill af dig selv, når brugeren sender en sang (mp3, m4a, wav), en sangtekst, et YouTube-link, et cover eller en referencevideo, eller skriver 'Lav den 55 sec lang', 'lyrik-video', 'edit', 'ny stil'. Brugeren skal ikke skrive en kommando. Master skill for TikTok lyric edits of Danish and English songs (9:16, 1080x1920, seamless loop): finds ONE new idea in the song itself every time (a double meaning, one thing, one place), draws material, camera and how much the cover may decide, and shows each word as the real thing with the real brand logo exactly when it is sung (Lidl sign, bus 5C to Nørrebro, Danish banknotes, Danske Bank cash machine, a Mercedes, a Rolex, a hand wiping foggy glass, a knitted mask). Every edit gets a new idea AND a new look built from real photos of the rapper, real things and real light (never flat vector drawings); one single Blender object is fine, a whole 3D video only when the user asks for it, and any of the 114 saved styles comes back when the user says its name ('brug 3D', 'brug Piñataen'). Holds the user's rules, the memory, the list of used styles, an idea bank, measured techniques from the reference videos and ready building blocks. Use it also when the user says how the videos should be, so the wish is saved here."
 ---
 
 # Lyrik-videoer DK: master-skillet
@@ -28,7 +28,7 @@ Svar altid på dansk, kort og konkret. Alt om videoerne ligger her: regler, huko
 | Grebene i referencerne med tider, tekst, overgange, rapperen, coverets fire roller | `references/reference-teknik.md` |
 | Hvilken referencevideo viser hvad, og tjeklisten for en ny idé | `references/reference-katalog.md` |
 | Idéer til 62 rigtige sange (12 med billede, kode og nummer) | `stile/ideer.json` (`--ideer`), `stile/12-nye-ideer.jpg`, `template/ide/README.md` |
-| Lodtrækning, look-tjek og alle 113 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
+| Lodtrækning, look-tjek og alle 114 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
 | 3D, når brugeren siger det | skillet **3d-lyric-stil** |
 | Koden til stile fra andre grene | `stile/arkiv/<navn>/` (`HERFRA.md` siger, hvor film og sang ligger) |
 | Opskrift på hver stil, scene for scene (§A til §BD) | `references/scene-opskrifter.md` |
@@ -99,7 +99,7 @@ Reglerne ligger på arbejds-grenene, og en ny session starter ofte fra en gammel
 
 ## 2. Stil-kort (hvilket skill til hvad)
 
-Hele listen med 87 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes frem med `--brug "NAVN"`, også på ord som "ler", "ænder" eller "skak". Rækkerne mærket **3D** bruges kun, når brugeren siger det.
+Hele listen med 114 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes frem med `--brug "NAVN"`, også på ord som "ler", "ænder" eller "skak". Rækkerne mærket **3D** bruges kun, når brugeren siger det.
 
 | Stil | Referencer | Skill |
 |---|---|---|
@@ -138,6 +138,7 @@ Hele listen med 87 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes 
 | **Ekstratoget** (ét kamera langs et nattog uden klip; hvert vindue er et rigtigt filmklip, og det, linjen siger, sidder på toget eller kommer forbi: station, røde signaler, rejsekort, køreplan, container fuld af sedler; toget bliver til en ring om månen) | – | dette skill: `template/lys/tog/` + opskrift §BI |
 | **Vejrudsigten** (rapperen er vejrvært, klippet ud af papir, foran hele København som vejrkort med rigtige huse, skygger og vand; hver linje er et sted med sit eget vejr: syndflod, solopgang, regn af 1000-kr.-sedler, koldfront af politi, 9°-flag, syv dage på syv *na*) | – | dette skill: `template/lys/vejr/` + opskrift §BJ |
 | **Klippet ud** (sort-hvide papirfotos fylder skærmen, en saks klipper de andre ud på ordet, og gennem hullerne ses farverne og rapperen; fotoet vendes om til sidst) | – | dette skill: `template/lys/klippet/` + opskrift §BK |
+| **Batteriet** (et nytårsbatteri med 32 skud, ét pr. takt: alt er mørkt, og hvert skud lyser rigtige ting op over våd asfalt og havn, med tæller og røg som overgang; 👎 på himlen er 👍 i vandet) | – | dette skill: `template/lys/fyr/` + opskrift §BL |
 | **Pilotbriller** (alt er sløret i røg, og kun gennem en guldbrille er verden skarp; hver linje er et par, ét motiv i hvert glas; ordene kommer i fokus) | – | dette skill: `template/lys/briller/` + opskrift §BF |
 | **23 Kilo** (en åben kuffert på check-in-vægten set lige oppefra; alt i sangen lander i den på ordet, og tallet stiger til 23.0; røntgen og bagagebånd) | – | dette skill: `template/lys/kuffert/` + opskrift §BD |
 | **Indlæser** (en bilannonce på en skærm i ægte pixels, hvor billedet loader hele sangen; vinduer popper op på ordet, og musen spiller linjen; ét kamera uden klip) | – | dette skill: `template/lys/skaerm/` + `bimmer-eller-benza/` + opskrift §BC |
