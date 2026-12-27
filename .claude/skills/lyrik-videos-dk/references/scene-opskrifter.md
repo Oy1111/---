@@ -1874,6 +1874,7 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - **Skriften fra linjen før lå oven i den nye.** Linjen slutter .09 s før næste ord.
 - **Syv ord var tændt i under 0,2 s** (FALDE, KOMMER, FLÅDEN, DADA, SLAH …), fordi linjerne var delt i to blokke. Nu står hele linjen i ét billede på to eller tre rækker. `eksempel/ordtjek.py` finder dem på fem sekunder: kør den, før filmen renderes.
 - **"Flåden" var ét skib.** De to andre lå gemt bag det første. Tre skibe i en V-form fylder hele horisonten.
+- **Hækken sluttede midt i billedet** med en lige kant mod asfalten, og den forreste række dukkede først op på ordet. En ting, der er i forgrunden, skal gå helt ud af billedet fra første billede.
 - **Guldregn på himlen ødelagde "én farve".** Den blev hvid.
 
 **Regler for stilen:** ét skud pr. takt, og tælleren følger med. Røgen er det eneste klip. Kun rød, sort og hvid, undtagen Baileys og politiet.

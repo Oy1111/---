@@ -222,7 +222,7 @@ def M(t):
         if op > 0 and 'spejl' in m:
             Y = .46 + .40 * op; B.ting(kikkert_(), .12, 1.2, .82, Y=Y, E=(1, 1, 1), fald=0, **m); g = math.exp(-2.2 * max(0, t - h)) * (t > h - .06)
             for dx in (-.20, .20): x, y, _ = k.p(.12 + dx - .03, Y + .24, 1.2); glimt(B.O, x, y, 90 + 160 * g, .5 + 1.6 * g, (1., .35, .28))
-            B.ting(haek_(), .9, 1.1, 6.0, Y=-1.12, E=E * .9 + .085, fald=.55, rand=0., **m)
+        if 'spejl' in m: B.ting(haek_(), .9, 1.1, 6.0, Y=-1.12, E=E * .9 + .085, fald=.55, rand=0., **m)                    # den forreste række er der hele tiden, så hækken går helt ud af billedet
     return tegn(t, M_fx(), k, ting=ting, jord='asfalt').ud()
 # ============================================================ 14. panser: blåt blink, og så er alt væk
 @C1
