@@ -1878,3 +1878,36 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - **Guldregn på himlen ødelagde "én farve".** Den blev hvid.
 
 **Regler for stilen:** ét skud pr. takt, og tælleren følger med. Røgen er det eneste klip. Kun rød, sort og hvid, undtagen Baileys og politiet.
+
+## §BM Plænen (TopGunn – Kongens Have, 2026-12-28)
+
+**Idéen i én sætning:** hele videoen er plænen i Kongens Have, set lige oppefra. Der, hvor nogen har ligget og gået, bliver græsset gult og trådt ned, så alt det, de to nåede, står som aftryk i græsset, og hendes aftryk mangler dér, hvor hun ikke kom.
+
+**Lodtrækning:** udseende *rigtigt lys*, form *forvandling*, rapperen som hovedbillede, coveret slet ikke, én tagning uden klip. Mediet *fyrtårn* (ét lys i mørke) er ikke brugt: videoen før var også mørke med glimt, og en sommerpark skal have sol. Resten er fulgt. Lyset går i stedet gennem to døgn.
+**Rammen:** 55,4 s = 24 takter ved 104 BPM (96 slag), 1662 billeder. Sangen selv gentager omkvædet præcis dér, så loopet er sangens eget. Udsnit fra 1:18,0: hele vers 2, "min mor"-stykket og omkvæd 2. Vers 1 er ikke med. RAPFRADK, note "POV: du venter stadig på hende i parken". Kode: `template/lys/graes/`.
+
+| Tid | Tekst | Det, der sker |
+|---|---|---|
+| 0,0 | Hun er fra Århus, og jeg er fra København | Danmark er gult i græsset. Knappenåle og fotoprint lander på de to byer, og der bliver kridtet en stiplet linje: 157 KM |
+| 4,3 | Og hun havde lagt mærk' til mig | hans portræt gror frem i græsset. Rød spray tegner en ring om ham og en pil |
+| 6,0 | Lang tid før at jeg havde kendt hendes navn | skyerne jager hen over ham som en dag på hurtig frem. Et navneskilt lander: HEJ, JEG HEDDER ... |
+| 9,1 | Vi havde ikke så meget til fælles | to kridtede cirkler, HENDE og MIG. Det eneste i midten er en Tuborg-kapsel |
+| 11,3 | Men vi blev lidt forelsket | cirklerne glider sammen, bliver til et hjerte, og krammet fra musikvideoen gror inden i det. Tusindfryd springer ud hele vejen rundt |
+| 13,7 | Ingen havde set den komme | en skygge vokser, og en fodbold lander midt i hjertet på *komme* |
+| 15,3 | så f*cked op ... ham du tog hjem med | flaske og kapsler i hjertet, som falmer. To par fodspor går ud af billedet sammen, og en DSB-billet ligger tilbage: 2 × VOKSEN, ENKELT, sidder sammen |
+| 18,5 | Min mor havde advaret mig om din slags | telefonen i græsset ringer, og så skriver hun. På *din slags* et planteskilt ved en rød rose: HJERTEKNUSER, *Cordifraga pulchra*, smuk · stikker · flytter sig |
+| 24,4 | Smukke piger er altid på jagt | plænen visner til savanne, og en løvinde gror frem. Øjnene lyser på *jagt* |
+| 27,7 | Men jeg tror | sprederen gør græsset grønt igen, og han står med lukkede øjne og armene over hjertet |
+| 30,2 | at vi stadigvæk ku' ha' holdt kontakt | et stik hopper nærmere for hvert slag og rammer den smilende stikdåse på *kontakt*: lyskæden tænder |
+| 33,7 | Men du skred! | stikket ryger ud, alt bliver revet med, og et hjulspor flår plænen op |
+| 34,9 | sammen med ham frem for mig | en stemmeseddel i kridt: kryds ved HAM, tomt ved MIG |
+| 37,1 | Jeg sku' ha' gået her med dig | hans fodspor bliver trådt ét pr. halve slag. Hendes er kun stiplede |
+| 39,4 | Jeg sku' ha' stået her med dig | hans lange skygge i lav sol. Hendes er kun en stiplet streg |
+| 41,7 | Jeg håber du er alene, synd man ærger sig | en stor tusindfryd bliver plukket: ELSKER MIG / ELSKER MIG IKKE, og det sidste blad falder på *ærger* |
+| 46,3 | Du sku' ha' gået / stået her med mig | måneskin og ildfluer. Der springer tusindfryd ud i hendes tomme fodspor og i hendes omrids |
+| 50,6 | Du når det hele, men du nåede ik' i Kongens Have med mig | en huskeseddel: ☑ LIKE ☑ FØLG ☑ SKRIV på slaget, og KONGENS HAVE *med mig* får en rød ring og aldrig et flueben. Vinden tager sedlen, og Danmark gror frem igen |
+
+**Det, der bærer den:** "her med dig" og "her med mig" er samme billede to gange, først tomt i solen og så fyldt med blomster om natten. Det er seeren, der opdager, at blomsterne kun er dér, hvor hun mangler.
+
+**Rettet undervejs:** ansigtet var for lille til at kunne genkendes i strå, malingen fulgte stråene og flossede teksten, papir og skilte kastede skygge på sig selv, telefonens beskeder var for små, titlen på coveret groede med i portrættet, kvindens omrids var et rod af stiplede linjer, farven var for kraftig, og linjer overlappede hinanden i skiftet.
+

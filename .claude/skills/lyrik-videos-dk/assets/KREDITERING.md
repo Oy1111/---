@@ -127,6 +127,20 @@
 | FUJIFILM-trykket på bagsiden, Adidas på kasketten | rigtige mærker | varemærker, tilhører firmaerne |
 | Artigeardit og KESI | pressefotos, covers og billeder fra deres egne musikvideoer | tilhører kunstner, fotograf og pladeselskab. Ligger ikke i repoet |
 
+## Plænen (TopGunn – Kongens Have, 2026-12-28)
+
+| Ting | Kilde | Licens |
+|---|---|---|
+| TopGunn: portrættet, billedet med armene over kors og printet | coverne til hans singler og hans pressefoto, fundet med `stile/rapper.py` | fotografen og pladeselskabet. Ligger ikke i repoet |
+| kvinden på printet og krammet i hjertet | billeder fra den officielle musikvideo (linket) | samme. Ligger ikke i repoet |
+| løvinden (`GBV4APX0N7`) og rosen (`W5WITNCF4Z`) | StockSnap | CC0 |
+| tusindfryd (`b219183950`) | iNaturalist | CC0 |
+| fodbolden (`football`) | Poly Haven | CC0 |
+| Danmarks omrids | Natural Earth 1:10m | offentlig ejendom |
+| logoer: Tuborg, Jack Daniel's, DSB, iPhone | `template/ting/` | varemærker, tilhører firmaerne |
+| plænen | lavet selv i Blender, strå for strå | vores egen |
+
+
 ## Batteriet (Shooter Gang – Stjerneskud, 2026-12-27)
 
 | Ting | Kilde | Licens |

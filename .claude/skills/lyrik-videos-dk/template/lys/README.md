@@ -53,6 +53,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Nittende sted, hele videoen:** `fyr/` er fyrværkeri i mørke over våd asfalt og vand: gnister med rigtig fart, tyngde og luftmodstand, som lyser rigtige fotos op i deres egen farve, og et spejlbillede af det hele. Figurer af gnister (stjerne, hjerte, tommelfinger, spørgsmålstegn), kometer, fontæner, lunte, vandringe, røg som overgang og 24 færdige ting (Batteriet, Stjerneskud, §BL). Kan også bære lyn, bål, koncert, stadion og en by, der bliver oplyst i glimt. Se `fyr/README.md`.
 
+**Tyvende sted, hele videoen:** `graes/` er en rigtig plæne set lige oppefra, lavet strå for strå og klar som færdige plader. Man kan farve, male, trampe, vande og lyse på den: fotos gror frem i gult og grønt græs, tekst er stribemaling, der er fodspor, hjulspor, lange skygger, ting i græsset, lamper og et helt døgn i syv slags lys (Plænen, Kongens Have, §BM). Plænen har ingen ende, så kameraet kan køre videre i alle retninger. Kan også bære fodbold, festival, sommer, kirkegård, villavej og alt, der handler om at være væk. Se `graes/README.md`.
+
 ## I gang
 
 ```bash

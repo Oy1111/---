@@ -1157,5 +1157,15 @@
   "opskrift": "§BL",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/batteriet.jpg",
   "ogsaa": "fyrværkeri fyrværkeribatteri nytår nytårsaften raket raketter bombe gnister krudt skud 32 stjerneskud shooter gang asfalt våd havn vand spejling tæller røg baileys netto"
+ },
+ {
+  "navn": "Plænen",
+  "ud": "foto-ting",
+  "kort": "En rigtig plæne set lige oppefra, strå for strå. Rapperens portræt, Danmark, et kram i et hjerte og en løvinde gror frem i gult græs, teksten er stribemaling, og fodspor, lange skygger og tusindfryd viser, hvem der mangler. Lyset går gennem to døgn, uden klip",
+  "sang": "TopGunn – Kongens Have",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/graes/",
+  "opskrift": "§BM",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/plaenen.jpg",
+  "ogsaa": "græs græsset græsplæne plæne park kongens have topgunn fodspor skygge skygger tusindfryd blomster stribemaling kridt fodbold løve løvinde danmarkskort oppefra sommer portræt i græs hjerteknuser"
  }
 ]

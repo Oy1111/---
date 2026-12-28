@@ -4,7 +4,8 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
-- **2026-12-27 (nyeste sang):** **Shooter Gang – Stjerneskud**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Batteriet*: et nytårsbatteri med 32 skud, ét pr. takt, hvor hvert skud lyser linjen op i mørket. 54,1 s, fordi det er 32 hele takter, og omkvædet kommer igen præcis dér. Første omkvæd og hele vers 2. Vers 1 og Bellys vers er ikke med. Opskrift §BL, motor `template/lys/fyr/`. **Mangler: brugerens svar.**
+- **2026-12-28 (nyeste sang):** **TopGunn – Kongens Have**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Plænen*: hele videoen er plænen i parken set lige oppefra, hvor alt, de to nåede, står som aftryk i græsset, og hendes aftryk mangler. 55,4 s, fordi det er 24 hele takter, og omkvædet kommer igen præcis dér. Hele vers 2, "min mor"-stykket og omkvæd 2. Vers 1 er ikke med. Opskrift §BM, motor `template/lys/graes/`. **Mangler: brugerens svar.**
+- **2026-12-27:** **Shooter Gang – Stjerneskud**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Batteriet*: et nytårsbatteri med 32 skud, ét pr. takt, hvor hvert skud lyser linjen op i mørket. 54,1 s, fordi det er 32 hele takter, og omkvædet kommer igen præcis dér. Første omkvæd og hele vers 2. Vers 1 og Bellys vers er ikke med. Opskrift §BL, motor `template/lys/fyr/`. **Mangler: brugerens svar.**
 - **2026-12-26 om aftenen:** **Artigeardit, KESI – Er her**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Klippet ud*: hun har klippet alle de andre ud af sine billeder, og i hullet er han. 55,2 s = hele vers 1 og de første fire linjer af omkvædet. KESIs vers er ikke med, men han er i tre af billederne. Opskrift §BK, motor `template/lys/klippet/`. **Mangler: brugerens svar.**
 - **2026-12-26:** **ZK – Solskin**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Vejrudsigten*: ZK er vejrvært foran hele København med rigtige huse, og alle venter på solskin. 56,5 s, fordi det er 24 hele takter. Første 8 takter af vers 1 og hele vers 2 er ikke med. Opskrift §BJ, motor `template/lys/vejr/`. **Mangler: brugerens svar.**
 - **2026-12-26:** **Kesi – Ekstra**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Ekstratoget*: ét kamera langs et nattog uden klip, hvor hvert vindue er et rigtigt filmklip. 53,3 s, fordi sangen selv gentager sig præcis dér. Anden halvdel af omkvædet og hele vers 1. Opskrift §BI, motor `template/lys/tog/`. **Mangler: brugerens svar.**
@@ -535,6 +536,17 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Hurtig rap: hele linjen på tre rækker i ét billede.** Delt i to blokke stod seks ord under 0,2 s. `klippet/eksempel/ordtjek.py` (tid fra ordet til blokken er væk) finder dem på få sekunder.
 - **Loop gennem et hul:** det første billede ligger bagved og bliver regnet for tiden *t - T*, så lys og kamera fortsætter helt uden hop. Lyset fra hullet skal være slukket, når dykket er slut.
 
+## Lært af Plænen (2026-12-28)
+
+- **Lad ét materiale være både lærred og historie.** Græsset kan vise et foto, bære teksten og fortælle, hvem der har været der. Så behøver videoen ingen klip: alt gror, visner, bliver trådt ned eller blæser væk.
+- **Det samme billede to gange er stærkere end to nye.** "Her med dig" i solen med tomme omrids og "her med mig" om natten med blomster i dem er pointen i hele videoen.
+- **Lav pladerne én gang, og regn resten i numpy.** Tre plader af plænen (stråene op, trådt til den ene side, trådt til den anden) tog 13 minutter i Blender. Bagefter koster hvert billede cirka ét sekund, også når alt ændrer sig.
+- **Rapperens foto i et andet materiale virker med det samme,** når ansigtet er mindst 600 px bredt, og lyset i fotoet er strakt fra helt mørkt til helt lyst. Under 400 px kan ingen se, hvem det er.
+- **Læg vandmærkets plads ind i planen fra begyndelsen** (y 945-985). Skilte og lister skal have luft dér, ellers står der to ting oven i hinanden.
+- **Lodtrækningen må ændres på ét punkt, når sangen siger det:** et fyrtårn i mørke passer ikke til en sommerpark, og videoen før var også mørk. Skriv hvorfor.
+- **`skaerme.sms` og `opkald` har hver sit klokkeslæt.** Sæt det samme på begge.
+
+
 ## Lært af Batteriet (2026-12-27)
 
 - **Del filmen op i takter, og giv hver takt én hændelse.** 32 takter blev til 32 skud, og så skrev tælleren sig selv. Den fortæller også seeren, hvor langt der er igen.
@@ -549,6 +561,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Lavede videoer på denne gren
 
+- 2026-12-28: TopGunn - Kongens Have · Plænen (en rigtig plæne set lige oppefra, uden klip; portrættet, krammet, Danmark og en løvinde gror i græsset; hans fodspor og skygge er rigtige, hendes er stiplede og bliver fyldt med tusindfryd; to døgn i lys; Blender kun til plænen og fodbolden; 55,4 s = 24 takter ved 104 BPM, 1:18,0-2:13,4). RAPFRADK, "POV: du venter stadig på hende i parken", LIKE/FØLG/SKRIV på en huskeseddel. Motor: `template/lys/graes/`, noter: `kongens-have/`.
 - 2026-12-27: Shooter Gang - Stjerneskud · Batteriet (nytårsbatteri med 32 skud, ét pr. takt; rigtige fotos lyst op af gnister over våd asfalt og havn; Blender kun til kassen; tæller SKUD 01/32-32/32; 54,1 s = 32 takter ved 142 BPM, 0:40,7-1:34,7). RAPFRADK, "POV: 32 skud, og alle rammer teksten", LIKE/FØLG/SKRIV på tre batterier. Motor: `template/lys/fyr/`, noter: `stjerneskud/`.
 - 2026-12-26: Artigeardit, KESI - Er Her · Klippet ud (sort-hvide papirfotos, en saks klipper de andre ud på ordet, og han er i hullet; 24 scener; HER er selv huller, og kameraet dykker igennem til første billede; 55,2 s = 23 takter ved 100 BPM, 0:09,63-1:04,83). RAPFRADK, "POV: hun har klippet de andre ud", LIKE/FØLG/SKRIV på bagsiden af fotoet. Motor: `template/lys/klippet/`, noter: `er-her/`.
 - 2026-12-26: ZK - Solskin · Vejrudsigten (ZK som vejrvært i papirklip foran hele København med 148.771 rigtige huse; hver linje sit eget vejr; syv *na* = syv dage; 56,47 s = 24 takter ved 102 BPM, 0:21,75-1:18,2). Motor: `template/lys/vejr/`, noter: `solskin/`.

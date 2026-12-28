@@ -271,6 +271,13 @@ Brugt: nytårsbatteriet med 32 skud, ét pr. takt. To nye, der ikke er brugt:
 - **Bagsiden af pakken** (tryk, tæt på tingen) · til sange om at være farlig, stærk eller giftig. Hele teksten er varedeklarationen på en dåse, et glas piller eller en pose chips, og kameraet kører rundt om den: indhold, dosis, bivirkninger, bedst før. *Dåsen bliver drejet på slaget, og på omkvædet bliver den åbnet, og låget siger psst.* · rundt til begyndelsen.
 - **Strømafbryderen** (rigtigt foto, næsten ingenting) · til sange om nat, ensomhed og "sluk lyset". Ét rum og én kontakt. Hver gang den klikker, er lyset tændt i et andet rum, et andet år eller med en anden i sengen. *På ordet "alene" klikker den, og der sker ingenting.* · klik, og det er det første rum.
 
+## 3q. Efter Plænen (2026-12-28)
+
+Brugt: plænen set lige oppefra, hvor alt, de to nåede, står som aftryk. To nye, der ikke er brugt:
+
+- **Garderobenummeret** (rigtigt foto, søgning) · til sange om byen, en aften og en, der gik for tidligt. En garderobe med hundrede jakker på stang. Kameraet kører langs dem, og hver jakkes lomme gemmer det, linjen siger: en bon, en nøgle, en læbestift, en taxakvittering. *På det vigtigste ord hænger der en tom bøjle med hendes nummer.* · stangen er en ring, så den første jakke kommer igen.
+- **Havnebadet** (vand set oppefra, afsløring) · til sommer, fortrydelse og "jeg var tæt på". Klart vand med fliser på bunden, og på bunden ligger det, sangen handler om. Hver gang nogen springer i, bliver billedet brudt i ringe, og når vandet falder til ro, ligger der noget andet. *På "du" er der ringe, men ingen, der er sprunget.* · det sidste ringslag er det første.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |
