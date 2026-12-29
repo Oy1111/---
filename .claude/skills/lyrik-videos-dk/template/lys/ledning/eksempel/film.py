@@ -87,7 +87,7 @@ def pose(j, s):
     if k == 6: z = 1.0 + .05 * u; dx += -30 + 90 * io(d_(s, 19.2, 21.4))
     if k == 10: dx += 60 * io(d_(s, 32.0, 32.6)); z *= 1 - .03 * u
     if k == 12: z *= 1 + .05 * io(d_(s, 39.5, 39.9))
-    if k == 13: q = io(d_(s, 42.86, 43.36)); z = math.exp(ln(math.log(z), math.log(.50), q)); dy = 150 * q; r += 3 * q
+    if k == 13: q = io(d_(s, 42.86, 43.36)); z = math.exp(ln(math.log(z), math.log(.56), q)); dy = 520 * q; r += 3 * q
     if k == 14: dx += .42 * bilx(s)
     if k == 16: r = 7 - 14 * u; z = .97 + .05 * u
     return x + dx, y - 190 / z + dy, z, r

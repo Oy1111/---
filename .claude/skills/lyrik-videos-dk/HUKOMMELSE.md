@@ -548,6 +548,8 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Et rigtigt klip af en danser kan blive til stof og tråd** (`billedbroderi` og `bleg` i `template/lys/ledning/`). Rækkerne skal ligge fast på stoffet, ellers ligner det støj.
 - **`SK=.5` og `ark.sh` giver 48 prøvebilleder på 18 sekunder.** Hele filmen kan ses igennem i små billeder flere gange, før den bliver renderet.
 - **Læg skiftet mellem over og under bag en ting.** To halve kabler, der mødes frit, giver en skarp kant.
+- **Én fejl kræver ikke hele filmen om.** Kun den del, fejlen ligger i (1/12), blev lavet om, delt i fire stykker på hver sin kerne og samlet igen med `ledningen_del/l.txt`: under to minutter i stedet for 14.
+- **Zoomer kameraet ud, kommer nabostedet ind i teksten.** Flyt kameraet samme vej som historien (ned mod huset, han kom fra), så øverste tredjedel er tom.
 
 ## Lært af Gul streg (2026-12-29)
 
