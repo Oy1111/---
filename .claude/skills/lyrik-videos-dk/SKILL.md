@@ -28,7 +28,7 @@ Svar altid på dansk, kort og konkret. Alt om videoerne ligger her: regler, huko
 | Grebene i referencerne med tider, tekst, overgange, rapperen, coverets fire roller | `references/reference-teknik.md` |
 | Hvilken referencevideo viser hvad, og tjeklisten for en ny idé | `references/reference-katalog.md` |
 | Idéer til 62 rigtige sange (12 med billede, kode og nummer) | `stile/ideer.json` (`--ideer`), `stile/12-nye-ideer.jpg`, `template/ide/README.md` |
-| Lodtrækning, look-tjek og alle 117 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
+| Lodtrækning, look-tjek og alle 118 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
 | 3D, når brugeren siger det | skillet **3d-lyric-stil** |
 | Koden til stile fra andre grene | `stile/arkiv/<navn>/` (`HERFRA.md` siger, hvor film og sang ligger) |
 | Opskrift på hver stil, scene for scene (§A til §BO) | `references/scene-opskrifter.md` |
@@ -99,7 +99,7 @@ Reglerne ligger på arbejds-grenene, og en ny session starter ofte fra en gammel
 
 ## 2. Stil-kort (hvilket skill til hvad)
 
-Hele listen med 117 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes frem med `--brug "NAVN"`, også på ord som "ler", "ænder" eller "skak". Rækkerne mærket **3D** bruges kun, når brugeren siger det.
+Hele listen med 118 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes frem med `--brug "NAVN"`, også på ord som "ler", "ænder" eller "skak". Rækkerne mærket **3D** bruges kun, når brugeren siger det.
 
 | Stil | Referencer | Skill |
 |---|---|---|
