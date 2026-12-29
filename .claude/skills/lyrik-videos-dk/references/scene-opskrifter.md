@@ -1986,3 +1986,43 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 **Det, der bærer den:** L og R er de to. De bliver til et hjerte, L går til fest, og R bliver liggende. Den historie kan følges uden lyd.
 
 **Rettet undervejs:** stoffet var for lyst og groft, pæren var mælkehvid, iPod'en brændte ud, diskokuglen manglede i den anden fest, skoen stak ind i nabostedet, kablet blev skåret skarpt af ved ringene, og fem ord stod under 0,3 s.
+
+## §BP Hotelfacaden (Kundo – Shen Mao, 2026-12-29)
+
+**Idéen i én sætning:** Shen Mao er et hotel, og hvert af de 6400 vinduer er en billedprik: de tænder, slukker og trækker for på ordet, så huset selv viser det, han siger, og til sidst ham.
+
+**Lodtrækning:** rapper-foto, form *portræt*, coveret som *farver* (rød, orange, gul). Det trukne medie (kameraets søger) lignede Engangskameraet og Kontaktarket, og et forsøg med en elevator lignede Big Suite. Derfor facaden: kartoteket havde intet hus, der selv er skærmen.
+**Rammen:** 56,5 s = 28 takter ved 118,96 slag i minuttet, 1695 billeder. Udsnit 0:57,4 til 1:55,9: anden halvdel af omkvædet, hele vers 2, broen og de første fire takter af det sidste omkvæd. Én tom takt før omkvædet er klippet ud, og vers 1 er ikke med. RAPFRADK, note "POV: du har booket et værelse på Hotel Shen Mao", LIKE / FØLG / SKRIV. Kode: `template/lys/hotel/`.
+
+| Tid | Tekst | Det, der sker |
+|---|---|---|
+| 0,0 | Outside, street lights | fortovet foran hotellet. En Mercedes holder ved lobbyen, vinduerne slukker, og gadelygterne tænder på *street* og *lights* |
+| 4,3 | Hotel | op i luften: HOTEL-skiltet tænder ned ad siden, og alle vinduer vågner |
+| 5,9 | Kom og se mig | vinduerne bygger Kundos smil, ét ad gangen |
+| 8,3 | Shen Mao | tagskiltet, ét ord ad gangen, og en farve fra coveret løber ned ad huset |
+| 9,9 | Fuck et penthouse | de tre øverste etager tænder i guld, og en hånd af vinduer rejser langefingeren mod dem |
+| 12,0 | I burd' allesammen | tæt på: der er folk i alle vinduer |
+| 13,9 | Tage noget ansvar | de trækker alle gardinet for. Én når ikke at gemme sig |
+| 15,7 | Direkte ud ad motorvejen | huset er E45 mod Vejle, med hvide og røde lygter |
+| 18,6 | Overgearet, borderline | vinduerne er sangens egen equalizer, og på *borderline* slår den over den røde streg |
+| 20,5 | Vi stod ude i solen | nat bliver til dag, og solen spejler sig i ruderne |
+| 22,5 | Selvom det var hårdt arbejde | en vinduespudser i sin gondol, midt i solen |
+| 24,3 | Du faldt som en meteor | meteoren falder ned langs huset og lyser hver karm op |
+| 26,6 | Landede hernede på jorden | nedslaget sender en bølge op gennem etagerne, og vinduerne bliver til jordkloden |
+| 28,6 | Ramt' mig med blinde ord | alle persienner (*blinds*) ryger ned, og ordene står i blindskrift |
+| 30,6 | Jeg fik så meget indenbords | huset fyldes med øl, med skum på |
+| 33,2 | Uforsvarlig | et fjernsyn ryger ud gennem ruden |
+| 34,9 | Tendenser, jeg har dem | og så alt det andet: kuffert, stol, sko, Nokia, sedler |
+| 37,1 | Vi' så farlige | en tiger, og på *farlige* fire flænger |
+| 38,7 | Sidste timer var så poppin' | uret går 03:00, 04:00, 05:00, og så er der fest på hvert værelse |
+| 41,2 | Telefonen larmede | én telefon i ét vindue. På *larmede* vågner hele huset |
+| 42,7 | Ka' ikk' mærk' min sjæl og arme | en figur af lys. Sjælen går op i blåt, og armene slukker |
+| 45,2 | Du vil gerne ha' mig | et banner med Kundos foto ruller ned ad facaden |
+| 46,7 | Men jeg ta'r den hele vejen | elevatoren, fra stuen til skiltet og månen |
+| 48,9 | Outside, street lights | gaden igen, nu med en BMW |
+| 52,8 | Hotel, kom og se mig | ♥ LIKE, ✚ FØLG, 💬 SKRIV i vinduerne |
+| 55,6 | (loop) | kameraet dykker ned til Mercedesen, hvor det begyndte |
+
+**Det, der bærer den:** man vil hele tiden vide, hvad huset bliver til bagefter, og hver tur helt tæt på minder om, at det er rigtige værelser.
+
+**Rettet undervejs:** neonrørene havde pigge (nu tegnet af et afstandskort), gaden lignede sand, månen lå foran huset, portrættet med foldede hænder blev et kranie og er nu et banner, FØLG lå bag HOTEL-skiltet, figuren var et piktogram uden krop, og de faldende ting druknede i oplyste værelser.

@@ -1,6 +1,7 @@
-import sys; sys.path[:0]=['hotel/eksempel']; from portraet import net
+"""rapperens billeder som 64 x 100 vinduer: ROD=arbejdsmappe python3 net.py -> ROD/net.npz og et prøvebillede. net(foto, friskåret, x0, y0, bredde, …): vælg udsnittet TÆT på ansigtet (øjne og mund skal fylde mindst 40 vinduer), ellers kan han ikke kendes"""
+import sys,os; sys.path[:0]=[os.path.dirname(os.path.realpath(__file__))]; from portraet import net
 import cv2,numpy as np
-S='/tmp/claude-0/s/151904670543/scratchpad/'; k=S+'kundo/knh8b-SxulA-'; f=S+'fri/k_knh8b-SxulA-'
+S=os.environ['ROD']+'/'; k=S+'kundo/knh8b-SxulA-'; f=S+'fri/k_knh8b-SxulA-'
 hue=[(640,0),(634,110),(640,215),(690,145),(800,130),(960,150),(1080,175),(1200,230),(1256,262),(1250,130),(1220,0)]
 A=net(k+'maxres3.jpg',f+'maxres3.png',600,-400,680,gamma=.72,hvid=90,sort=.5,fyld=hue,skarp=1.)
 B=net(k+'maxresdefault.jpg',None,430,-245,460,gamma=.95,hvid=99.7,skarp=1.)

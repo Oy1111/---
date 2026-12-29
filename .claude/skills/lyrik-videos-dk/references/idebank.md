@@ -292,6 +292,13 @@ Brugt: plænen set lige oppefra, hvor alt, de to nåede, står som aftryk. To ny
 - **Røntgen i lufthavnen** (skærm i brug, afsløring) · til rejser, hemmeligheder og "du ved ikke, hvem jeg er". Kufferter kører gennem scanneren i orange, grøn og blå, og alt i sangen ligger indeni som gennemlyste ting. *På det ord, han skjuler, stopper båndet, og manden bag skærmen zoomer ind.* · båndet kører videre, og den første kuffert kommer igen.
 - **Pladerillen** (tæt på tingen, rejse) · til gamle minder, soul og kærlighed. Kameraet kører nede i rillen på en LP som i en slugt, støvkorn er store som sten, og nålen kommer som et skib. *På omkvædet hopper nålen, og vi lander i samme rille igen.* · rillen er en ring.
 
+## 3t. Efter Hotelfacaden (2026-12-29)
+
+*Hotelfacaden* viste, at **et fremmed ord i titlen gerne må få sin egen verden**: ingen ved, hvad *Shen Mao* er, men linjen før siger *hotel*, og så er det navnet på skiltet. Og at **et sted, der selv er et gitter, kan vise alt**: vinduer, sæder, fliser, æg i en bakke. To nye, der ikke er brugt:
+
+- **Tribunen** (forvandling, afsløring) · til stolthed, hold, by og "alle kender mig". Titusind tilskuere med hver sit farvede ark, set fra den anden side af banen. På ordet vender de arket, og tribunen er et ansigt, et flag eller ét ord. *På "ingen" sidder de alle med ryggen til, og ét menneske rejser sig.* · bølgen går hele stadion rundt og er tilbage ved den første.
+- **Parkeringshuset** (rejse, tæller) · til biler, natten og at komme op fra bunden. Et kamera kører rampen op, etage for etage, og hver etage er en linje i sit eget lys. *På "toppen" kører vi ud på taget, og hele byen ligger der.* · rampen er en spiral, og næste etage er den nederste.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

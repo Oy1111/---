@@ -59,6 +59,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Toogtyvende sted, hele videoen:** `ledning/` er ét langt hvidt høretelefonkabel på rigtigt denim, set lige oppefra, der på ordet strammer sig til det, der bliver sunget: pære, flamme, hjerte, g-nøgle, løve, hus, bil, guitar. Der er broderi tråd for tråd, film, der bliver syet eller bleget ned i stoffet, en diskokugle med ægte spejlinger, en iPod med levende skærm og en rejse uden klip, der ender, hvor den begyndte (Ledningen, Music All Over Her Body, §BO). Kan også bære telefonopkald (spiralledning), strikketøj og garn, snørebånd, opladere, lænker og alt, der binder to sammen. Se `ledning/README.md`.
 
+**Treogtyvende sted, hele videoen:** `hotel/` er en hotelfacade om natten med 6400 vinduer, der hver er en billedprik og tæt på et rigtigt værelse. Rapperens foto, en motorvej, en sol eller et ord tænder vindue for vindue på slaget. Der er tagskilt, HOTEL-skilt, gade med våd asfalt og biler, himmel fra dag til nat, et banner der ruller ned, og et kamera, der flyver fra fortovet til taget uden klip (Hotelfacaden, Shen Mao, §BP). Kan også bære ensomhed (ét vindue er tændt), naboer, blokken, fest og 'alle kigger på mig'.
+
 ## I gang
 
 ```bash

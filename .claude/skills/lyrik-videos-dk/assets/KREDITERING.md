@@ -172,3 +172,16 @@
 | pressefoto af Finn Askew og singlens cover | pladeselskabet | tilhører kunstneren. Ligger ikke i repoet |
 | iPod, propper, pære, ringe, knap og nitte | lavet selv i Blender | vores egne. iPod er et varemærke, der tilhører Apple |
 | logoer: Levi's, Nike, Zippo, Mercedes, BMW, Porsche | `template/ting/` | varemærker, tilhører firmaerne |
+
+
+## Hotelfacaden (Kundo – Shen Mao, 2026-12-29)
+
+| Ting | Kilde | Licens |
+|---|---|---|
+| værelser, gæster, tiger, måne, stjerner, skyline, telefon og vinduespudser (numrene i `template/lys/hotel/eksempel/hent.sh`) | StockSnap og Burst | CC0 og Bursts egen fri licens |
+| beton (`concrete_wall_008`, `concrete_panels`) og asfalt (`asphalt_02`) | Poly Haven | CC0 |
+| landene på jordkloden | pakken `global-land-mask` | MIT |
+| billederne af Kundo | hans egen musikvideo "7100" | tilhører fotografen og pladeselskabet. Ligger ikke i repoet |
+| hotel, skilte, tv, stol, gondol og sten | lavet selv i Blender | vores egne |
+| logoer og produkter: Mercedes, BMW, Nike, Nokia, Coca-Cola, Jack Daniel's m.fl. | `template/ting/` | varemærker, tilhører firmaerne |
+| danske sedler | brugerens egne billeder (`assets/penge/`) | altid i bevægelse, aldrig en flad kopi |
