@@ -55,6 +55,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Tyvende sted, hele videoen:** `graes/` er en rigtig plæne set lige oppefra, lavet strå for strå og klar som færdige plader. Man kan farve, male, trampe, vande og lyse på den: fotos gror frem i gult og grønt græs, tekst er stribemaling, der er fodspor, hjulspor, lange skygger, ting i græsset, lamper og et helt døgn i syv slags lys (Plænen, Kongens Have, §BM). Plænen har ingen ende, så kameraet kan køre videre i alle retninger. Kan også bære fodbold, festival, sommer, kirkegård, villavej og alt, der handler om at være væk. Se `graes/README.md`.
 
+**Enogtyvende sted, hele videoen:** `fedtstift/` er rigtige sort-hvide fotos, hvor én gul fedtstift tegner det, der mangler. Strøgene er voksede og levende, bliver tegnet i den rækkefølge en pen ville tage dem, kan følge omridset af et rigtigt foto og løbe væk igen. Der er 2,5D-kamera, lyslæk, filmstrimmel, Danske Bank på mobilen og færdige strøg til jet, yacht, Mercedes, Rolex og 1000-kr.-sedlen (Gul streg, Tjep, §BN). Kan også bære savn (den, der mangler, er tegnet ind), barndom, planer, løgne og alt, der er "næsten". Se `fedtstift/README.md`.
+
 ## I gang
 
 ```bash

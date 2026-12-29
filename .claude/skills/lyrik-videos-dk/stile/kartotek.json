@@ -1167,5 +1167,15 @@
   "opskrift": "§BM",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/plaenen.jpg",
   "ogsaa": "græs græsset græsplæne plæne park kongens have topgunn fodspor skygge skygger tusindfryd blomster stribemaling kridt fodbold løve løvinde danmarkskort oppefra sommer portræt i græs hjerteknuser"
+ },
+ {
+  "navn": "Gul streg",
+  "ud": "streg",
+  "kort": "Rigtige sort-hvide fotos, der hver mangler noget, og én hurtig gul fedtstift, der tegner det, sangen drømmer om: checken i den tomme hånd, vinger på bussen, seddel på fiskekrogen. Til sidst bliver drømmene til farvefotos, og så løber det hele ud igen",
+  "sang": "Benny Jamz, Kesi – Tjep",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/fedtstift/",
+  "opskrift": "§BN",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/gul-streg.jpg",
+  "ogsaa": "gul streg fedtstift fedtstiften tusch tegnet tegning på foto sort-hvid benny jamz kesi tjep check checken vinger bus 5c jet yacht svane filmstrimmel notesbog drømme"
  }
 ]

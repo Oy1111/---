@@ -28,10 +28,10 @@ Svar altid på dansk, kort og konkret. Alt om videoerne ligger her: regler, huko
 | Grebene i referencerne med tider, tekst, overgange, rapperen, coverets fire roller | `references/reference-teknik.md` |
 | Hvilken referencevideo viser hvad, og tjeklisten for en ny idé | `references/reference-katalog.md` |
 | Idéer til 62 rigtige sange (12 med billede, kode og nummer) | `stile/ideer.json` (`--ideer`), `stile/12-nye-ideer.jpg`, `template/ide/README.md` |
-| Lodtrækning, look-tjek og alle 114 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
+| Lodtrækning, look-tjek og alle 116 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
 | 3D, når brugeren siger det | skillet **3d-lyric-stil** |
 | Koden til stile fra andre grene | `stile/arkiv/<navn>/` (`HERFRA.md` siger, hvor film og sang ligger) |
-| Opskrift på hver stil, scene for scene (§A til §BD) | `references/scene-opskrifter.md` |
+| Opskrift på hver stil, scene for scene (§A til §BN) | `references/scene-opskrifter.md` |
 | Rapperen som udklip, musikvideo, maske | `references/rapper-og-musikvideo.md` |
 | Ægte mærker, billeder af rapperen, penge, kreditering | `references/billeder-og-brands.md`, `stile/logo.py`, `stile/rapper.py` |
 | **Præcis som brugerens referencer:** tre motorer, der er målt og lagt side om side: `projektor/` (Gadepenge), `fotokopi/` (Top Boy), `lysbord/` (Holy Moly), hver med en hel video som eksempel. Værktøjerne til prøvebilleder, render og levering er `vaerktoej/` | `template/lys/projektor/README.md`, `template/lys/fotokopi/README.md`, `template/lys/lysbord/README.md` |
@@ -99,7 +99,7 @@ Reglerne ligger på arbejds-grenene, og en ny session starter ofte fra en gammel
 
 ## 2. Stil-kort (hvilket skill til hvad)
 
-Hele listen med 114 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes frem med `--brug "NAVN"`, også på ord som "ler", "ænder" eller "skak". Rækkerne mærket **3D** bruges kun, når brugeren siger det.
+Hele listen med 116 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes frem med `--brug "NAVN"`, også på ord som "ler", "ænder" eller "skak". Rækkerne mærket **3D** bruges kun, når brugeren siger det.
 
 | Stil | Referencer | Skill |
 |---|---|---|
@@ -140,6 +140,7 @@ Hele listen med 114 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes
 | **Klippet ud** (sort-hvide papirfotos fylder skærmen, en saks klipper de andre ud på ordet, og gennem hullerne ses farverne og rapperen; fotoet vendes om til sidst) | – | dette skill: `template/lys/klippet/` + opskrift §BK |
 | **Batteriet** (et nytårsbatteri med 32 skud, ét pr. takt: alt er mørkt, og hvert skud lyser rigtige ting op over våd asfalt og havn, med tæller og røg som overgang; 👎 på himlen er 👍 i vandet) | – | dette skill: `template/lys/fyr/` + opskrift §BL |
 | **Plænen** (en rigtig plæne set lige oppefra, strå for strå: rapperens foto, Danmark og en løvinde gror frem i gult græs, teksten er stribemaling, og fodspor, skygger og tusindfryd fortæller, hvem der mangler; døgnet går fra dag til nat) | – | dette skill: `template/lys/graes/` + opskrift §BM |
+| **Gul streg** (rigtige sort-hvide fotos, der hver mangler noget, og én gul fedtstift tegner det, sangen drømmer om; til sidst bliver tegningerne til farvefotos, og så løber det hele ud igen) | – | dette skill: `template/lys/fedtstift/` + opskrift §BN |
 | **Pilotbriller** (alt er sløret i røg, og kun gennem en guldbrille er verden skarp; hver linje er et par, ét motiv i hvert glas; ordene kommer i fokus) | – | dette skill: `template/lys/briller/` + opskrift §BF |
 | **23 Kilo** (en åben kuffert på check-in-vægten set lige oppefra; alt i sangen lander i den på ordet, og tallet stiger til 23.0; røntgen og bagagebånd) | – | dette skill: `template/lys/kuffert/` + opskrift §BD |
 | **Indlæser** (en bilannonce på en skærm i ægte pixels, hvor billedet loader hele sangen; vinduer popper op på ordet, og musen spiller linjen; ét kamera uden klip) | – | dette skill: `template/lys/skaerm/` + `bimmer-eller-benza/` + opskrift §BC |

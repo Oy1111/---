@@ -4,7 +4,8 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
-- **2026-12-28 (nyeste sang):** **TopGunn – Kongens Have**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Plænen*: hele videoen er plænen i parken set lige oppefra, hvor alt, de to nåede, står som aftryk i græsset, og hendes aftryk mangler. 55,4 s, fordi det er 24 hele takter, og omkvædet kommer igen præcis dér. Hele vers 2, "min mor"-stykket og omkvæd 2. Vers 1 er ikke med. Opskrift §BM, motor `template/lys/graes/`. **Mangler: brugerens svar.**
+- **2026-12-29 (nyeste sang):** **Benny Jamz, Kesi – Tjep**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Gul streg*: alt, han har, er et sort-hvidt foto, og alt, han drømmer om, bliver tegnet ovenpå med én gul fedtstift. 55,2 s = 92 slag. Omkvædet to gange, hele Benny Jamz' vers og omkvædet igen. KESIs vers er ikke med. Opskrift §BN, motor `template/lys/fedtstift/`. **Mangler: brugerens svar.**
+- **2026-12-28:** **TopGunn – Kongens Have**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Plænen*: hele videoen er plænen i parken set lige oppefra, hvor alt, de to nåede, står som aftryk i græsset, og hendes aftryk mangler. 55,4 s, fordi det er 24 hele takter, og omkvædet kommer igen præcis dér. Hele vers 2, "min mor"-stykket og omkvæd 2. Vers 1 er ikke med. Opskrift §BM, motor `template/lys/graes/`. **Mangler: brugerens svar.**
 - **2026-12-27:** **Shooter Gang – Stjerneskud**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Batteriet*: et nytårsbatteri med 32 skud, ét pr. takt, hvor hvert skud lyser linjen op i mørket. 54,1 s, fordi det er 32 hele takter, og omkvædet kommer igen præcis dér. Første omkvæd og hele vers 2. Vers 1 og Bellys vers er ikke med. Opskrift §BL, motor `template/lys/fyr/`. **Mangler: brugerens svar.**
 - **2026-12-26 om aftenen:** **Artigeardit, KESI – Er her**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Klippet ud*: hun har klippet alle de andre ud af sine billeder, og i hullet er han. 55,2 s = hele vers 1 og de første fire linjer af omkvædet. KESIs vers er ikke med, men han er i tre af billederne. Opskrift §BK, motor `template/lys/klippet/`. **Mangler: brugerens svar.**
 - **2026-12-26:** **ZK – Solskin**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Vejrudsigten*: ZK er vejrvært foran hele København med rigtige huse, og alle venter på solskin. 56,5 s, fordi det er 24 hele takter. Første 8 takter af vers 1 og hele vers 2 er ikke med. Opskrift §BJ, motor `template/lys/vejr/`. **Mangler: brugerens svar.**
@@ -536,6 +537,19 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Hurtig rap: hele linjen på tre rækker i ét billede.** Delt i to blokke stod seks ord under 0,2 s. `klippet/eksempel/ordtjek.py` (tid fra ordet til blokken er væk) finder dem på få sekunder.
 - **Loop gennem et hul:** det første billede ligger bagved og bliver regnet for tiden *t - T*, så lys og kamera fortsætter helt uden hop. Lyset fra hullet skal være slukket, når dykket er slut.
 
+## Lært af Gul streg (2026-12-29)
+
+- **Søg efter fotos, der mangler noget.** Tom hånd, tom bænk, fisker uden fisk, 12,50 kr. på kontoen. Så har tegningen et sted at være, og linjen fylder selv hullet. Et flot foto, der allerede viser det hele, er sværere at bruge.
+- **Når alt er sort-hvidt, er det første farvefoto et højdepunkt.** Gem farverne til det sidste omkvæd.
+- **Store fotos fra Pexels uden nøgle:** websøg "pexels <engelsk ord> black and white", tag tallet sidst i adressen, og hent `images.pexels.com/photos/ID/pexels-photo-ID.jpeg?auto=compress&cs=tinysrgb&w=2200`. Kør det roligt, ét ad gangen (`template/lys/fedtstift/eksempel/hent.py`).
+- **Et rigtigt foto kan blive til pennestrøg i den rigtige rækkefølge** (`fedtstift/traek.py`: stregtegning, skelet, strøg). Det ligner en hånd, der tegner, i stedet for et billede, der toner frem.
+- **Klip fri uden at løbe tør for hukommelse:** BiRefNet med `enable_cpu_mem_arena=False` og én proces pr. billede, cirka 20 sekunder hver.
+- **Alt i historien skal gå op bagefter.** Pengene fløj ud af mobilen, men millionen stod der stadig. Spørg ved hver joke: hvad står der på skærmen, når den er slut?
+- **Færre ting på slaget.** Ti sedler på *tjep* var rod. Én seddel pr. *tjep*, stor og på vej ud mod os, kunne ses på en mobil.
+- **Lange scener skal klippe på takten i samme foto.** Hunden og smilet stod 2-3 sekunder i samme udsnit og føltes døde. Total, tæt på, total på hvert andet slag gjorde det levende uden et nyt billede.
+- **Byg alle scener færdige i 6 fps-ark** (`select=not(mod(n,6))`, 14 × 5 små billeder), før filmen renderes sidste gang. Det tager sekunder, og man ser både rytmen, dækkede ord og scener, der står stille.
+- **`byg.sh` læser film.py, når hver del starter.** Ret ikke i filmen, mens den kører, medmindre scenen ligger i en del, der ikke er begyndt.
+
 ## Lært af Plænen (2026-12-28)
 
 - **Lad ét materiale være både lærred og historie.** Græsset kan vise et foto, bære teksten og fortælle, hvem der har været der. Så behøver videoen ingen klip: alt gror, visner, bliver trådt ned eller blæser væk.
@@ -561,6 +575,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Lavede videoer på denne gren
 
+- 2026-12-29: Benny Jamz, Kesi - Tjep · Gul streg (rigtige sort-hvide fotos fra Pexels og musikvideoerne, én gul fedtstift tegner det, der mangler; Danske Bank 12,50 kr.; bus 5C med vinger; filmstrimmel, hvor tegningerne bliver til farvefotos; helt nyt klip på næsten hver linje; ingen Blender; 55,2 s)
 - 2026-12-28: TopGunn - Kongens Have · Plænen (en rigtig plæne set lige oppefra, uden klip; portrættet, krammet, Danmark og en løvinde gror i græsset; hans fodspor og skygge er rigtige, hendes er stiplede og bliver fyldt med tusindfryd; to døgn i lys; Blender kun til plænen og fodbolden; 55,4 s = 24 takter ved 104 BPM, 1:18,0-2:13,4). RAPFRADK, "POV: du venter stadig på hende i parken", LIKE/FØLG/SKRIV på en huskeseddel. Motor: `template/lys/graes/`, noter: `kongens-have/`.
 - 2026-12-27: Shooter Gang - Stjerneskud · Batteriet (nytårsbatteri med 32 skud, ét pr. takt; rigtige fotos lyst op af gnister over våd asfalt og havn; Blender kun til kassen; tæller SKUD 01/32-32/32; 54,1 s = 32 takter ved 142 BPM, 0:40,7-1:34,7). RAPFRADK, "POV: 32 skud, og alle rammer teksten", LIKE/FØLG/SKRIV på tre batterier. Motor: `template/lys/fyr/`, noter: `stjerneskud/`.
 - 2026-12-26: Artigeardit, KESI - Er Her · Klippet ud (sort-hvide papirfotos, en saks klipper de andre ud på ordet, og han er i hullet; 24 scener; HER er selv huller, og kameraet dykker igennem til første billede; 55,2 s = 23 takter ved 100 BPM, 0:09,63-1:04,83). RAPFRADK, "POV: hun har klippet de andre ud", LIKE/FØLG/SKRIV på bagsiden af fotoet. Motor: `template/lys/klippet/`, noter: `er-her/`.

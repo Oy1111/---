@@ -1911,3 +1911,40 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 
 **Rettet undervejs:** ansigtet var for lille til at kunne genkendes i strå, malingen fulgte stråene og flossede teksten, papir og skilte kastede skygge på sig selv, telefonens beskeder var for små, titlen på coveret groede med i portrættet, kvindens omrids var et rod af stiplede linjer, farven var for kraftig, og linjer overlappede hinanden i skiftet.
 
+## §BN Gul streg (Benny Jamz, Kesi – Tjep, 2026-12-29)
+
+**Idéen i én sætning:** alt, han har, er et sort-hvidt foto, og alt, han drømmer om, bliver tegnet ovenpå med én hurtig gul streg.
+
+**Lodtrækning:** udseende *streg* (tegnet oven på rigtige fotos), form *fortælling*, coveret kun som *farverne* (gul og sort). Mediet *retstegning* blev til gul fedtstift på sort-hvide fotos, fordi sangen handler om at ville have noget, der ikke er der endnu.
+**Rammen:** 55,2 s = 92 slag ved 100 BPM, 1656 billeder. Udsnit fra 0:18 til 1:16: omkvædet to gange, hele Benny Jamz' vers og omkvædet igen. Én tom takt (1:03,5 til 1:05,9) er klippet ud. KESIs vers er ikke med. RAPFRADK, note "POV: drømmene er større end saldoen". Kode: `template/lys/fedtstift/`.
+
+| Tid | Tekst | Det, der sker |
+|---|---|---|
+| 0,0 | Bar' gi' mig den check | en tom hånd i mørket. Stregen tegner checken i den: *til: mig, 1.000.000,-*, underskrift og flueben |
+| 2,1 | Ind på kontoen, la' dem gå tjep | Danske Bank på mobilen: 12,50 kr., Netto, Shell, Flaskepant og Lidl. De 12,50 bliver streget ud til 1.000.000. På hvert *tjep* flyver en 1000-kr.-seddel ud mod os på sine egne vinger, og til sidst står der 12,50 igen |
+| 5,1 | Bar' gi' mig den check | en sort notesbog: jet, yacht og Mercedes, med et flueben på hvert *check* |
+| 6,9 | Ind på kontoen, la' dem gå tjep | gammelt kasseapparat, sedlen skal i skuffen. En løber får vinge på hælen og fartstreger |
+| 10,2 | Prøver lav' penge med min dag-ét'er | to venner om natten: krone, pengebundter og et ettal |
+| 12,0 | Ligemeget hvilken dato | alle dage bliver krydset ud, og den 30. får ringe |
+| 13,8 | Så meget is, at man ka' slalom | diamanterne glimter, og strengen kører videre som skisporet ned ad bakken med porte |
+| 15,9 | Hun sagd', hun ikk' ka' li' mig, hun er fan nu | hun er sur med tegnet røg. På *fan* får hun hjertebriller, smil og bøllehat |
+| 18,0 | Jeg vil bar' stabl' noget | én 50-kr.-seddel på bordet, og bundterne stables i streg ovenpå |
+| 19,2 | Ikk' tid til at ha' nogen dame på | klør dame i en ring. *NEJ*: hun bliver krydset over |
+| 21,3 | For det' seks cifre, Oli | kilometertælleren står på 86490. Stregen skriver et nul mere, så der er seks |
+| 23,1 | Store sedler, småpenge, det' for småligt | mønter i en hånd. Sedlen tegnes stor, og mønterne bliver kradset over |
+| 25,5 | En aften, ikk' en seng og vågn' op i | en tom bænk om natten. Lampen er tegnet, og bænken bliver til en seng med dyne, z'er og vækkeur |
+| 27,6 | Det' kun penge, der' min hobby | lystfiskeren uden fisk får en 1000-kr.-seddel på krogen |
+| 30,3 | De ved, jeg' ok, ved, jeg' en af drengene | filmstrimmel med rapperen fra musikvideoerne. Ringe om drengene |
+| 33,0 | Jeg betaler bar', jeg ser ikk' på regningen | bonen bliver kradset over |
+| 35,4 | Ta'r pengetræk, laver ikke et fejltrin | en skakbrik flyttes. En linedanser går på den gule streg |
+| 37,5 | Smiler altid, så længe der tikker skejs ind | smilet får et glimt, og hullerne i filmstrimlen bliver til mønter |
+| 39,9 | Vi har al' drøm' at jagt' | en hund jager en seddel med vinger. Total, tæt på, total, og så slipper sedlen væk |
+| 42,9 | Drømmer privatjet, drømmer yacht | bus 5C til Nørrebro får vinger og letter. En svanebåd får skrog, dæk og flag |
+| 45,9 | Bar' gi' mig den check | filmstrimlen: på hvert *check* bliver en tegning til et rigtigt farvefoto |
+| 47,7 | Ind på kontoen, la' dem gå tjep | mobilen igen, nu i farver: 1.000.000,00 og rigtige danske sedler, der flyver ud |
+| 50,7 | Bar' gi' mig den check, ind på kontoen | notesbogen: ☑ LIKE ☑ FØLG ☑ SKRIV på de tre *check* |
+| 54,0 | tjep | hånden igen. Det gule løber ud af den i tre ryk, og den er tom, som da vi begyndte |
+
+**Det, der bærer den:** hvert foto mangler præcis dét, sangen siger. Farverne kommer først, da drømmene bliver til virkelighed ved 45,9, og de forsvinder igen på *tjep*.
+
+**Rettet undervejs:** ti tegnede sedler på én gang blev til rod, millionen blev stående på kontoen, elleve ord var tændt i under 0,3 s, *CHECK* lå oven i linjen over sig, hundens bagkrop manglede i masken, og sceneafsnittene med smilet og hunden stod for stille, så de fik klip på takten.

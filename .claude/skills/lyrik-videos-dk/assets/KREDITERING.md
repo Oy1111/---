@@ -127,6 +127,15 @@
 | FUJIFILM-trykket på bagsiden, Adidas på kasketten | rigtige mærker | varemærker, tilhører firmaerne |
 | Artigeardit og KESI | pressefotos, covers og billeder fra deres egne musikvideoer | tilhører kunstner, fotograf og pladeselskab. Ligger ikke i repoet |
 
+## Gul streg (Benny Jamz, Kesi – Tjep, 2026-12-29)
+
+| Ting | Kilde | Licens |
+|---|---|---|
+| 23 fotos: hånd, mobil, notesbog, kasseapparat, venner, kalender, smykker, skiløber, kvinde, klør dame, kilometertæller, mønter, bænk, lystfisker, bon, linedanser, hund, bus, svanebåd, jet, yacht, skak, løber (numrene i `template/lys/fedtstift/eksempel/hent.py`) | Pexels | Pexels-licensen, gratis. Fotoene ligger ikke i repoet |
+| Benny Jamz, KESI og vennerne på filmstrimlen, og Mercedesen | billeder fra de officielle musikvideoer (Tjep, Woodstock, Ibiza, Hajde) | kunstnerne og pladeselskabet. Ligger ikke i repoet |
+| logoer: Danske Bank, Netto, Shell, Lidl, Rolex, Mercedes | `template/ting/` | varemærker, tilhører firmaerne |
+| strøgene i `template/lys/fedtstift/streger/` | tegnet af vores egen kode efter fotoene ovenfor | vores egne |
+
 ## Plænen (TopGunn – Kongens Have, 2026-12-28)
 
 | Ting | Kilde | Licens |

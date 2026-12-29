@@ -278,6 +278,13 @@ Brugt: plænen set lige oppefra, hvor alt, de to nåede, står som aftryk. To ny
 - **Garderobenummeret** (rigtigt foto, søgning) · til sange om byen, en aften og en, der gik for tidligt. En garderobe med hundrede jakker på stang. Kameraet kører langs dem, og hver jakkes lomme gemmer det, linjen siger: en bon, en nøgle, en læbestift, en taxakvittering. *På det vigtigste ord hænger der en tom bøjle med hendes nummer.* · stangen er en ring, så den første jakke kommer igen.
 - **Havnebadet** (vand set oppefra, afsløring) · til sommer, fortrydelse og "jeg var tæt på". Klart vand med fliser på bunden, og på bunden ligger det, sangen handler om. Hver gang nogen springer i, bliver billedet brudt i ringe, og når vandet falder til ro, ligger der noget andet. *På "du" er der ringe, men ingen, der er sprunget.* · det sidste ringslag er det første.
 
+## 3r. Efter Gul streg (2026-12-29)
+
+*Gul streg* viste, at **de bedste fotos mangler noget**. Søg efter det tomme (tom hånd, tom bænk, fisker uden fisk), og lad linjen fylde hullet. Og når alt er sort-hvidt, er det første farvefoto en begivenhed i sig selv.
+
+- **Pantbeviset** (tæt på tingen, tæller) · til penge, slid og "fra ingenting". En pantautomat i rigtigt lys: hver flaske, der ruller ind, er en linje, og tallet på skærmen stiger 1,00, 1,50, 3,00. *På "million" spytter den bonen ud, og den bliver ved, til den fylder hele butikken.* · bonen bliver revet af, og skærmen står på 0,00.
+- **Fingeraftrykket** (forvandling, søgning) · til gaden, sagen og "det var ikke mig". Et sort aftryk på hvidt papir, set så tæt på, at linjerne er veje, marker og bølger, som kameraet kører langs. *På et navn samler linjerne sig til et ansigt.* · kameraet trækker sig ud, og det er bare en finger på en rude igen.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |
