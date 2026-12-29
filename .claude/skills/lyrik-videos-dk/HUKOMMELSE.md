@@ -548,6 +548,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Pressefotoet på Deezer kan være en anden med samme navn.** Kundo findes flere gange. Kun billeder fra hans egen musikvideo er brugt.
 - **Look-tjekkets tal kan tage fejl af et gitter.** Vinduesrækker tæller som streger. Se på arket, og ret dét, der er uroligt for øjet.
 - **Frys koden, før renderen starter** (`cp -r template frys/`). Så kan README og eksempler rettes imens.
+- **Vinduer og korn fylder.** crf 24 gav 99 MB, og crf 28 gav 42 MB med de samme detaljer i ansigtet (`lever.sh navn lyd ud.mp4 28`). Hele renderen tog 16 minutter med fire processer.
 
 ## Lært af Ledningen (2026-12-29)
 
