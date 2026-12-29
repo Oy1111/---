@@ -160,3 +160,15 @@
 | flasken | producentens produktbillede fra baileys.com | varemærke, tilhører firmaet. Ligger ikke i repoet |
 | logoer: Mercedes, Baileys, DHL, Netto, iPhone | `template/ting/maerker/` og produktbillede | varemærker, tilhører firmaerne |
 | danske sedler | brugerens egne billeder (`assets/penge/`) | altid i bevægelse, aldrig en flad kopi |
+
+
+## Ledningen (Finn Askew – Music All Over Her Body, 2026-12-29)
+
+| Ting | Kilde | Licens |
+|---|---|---|
+| denim (`denmin_fabric_02`) | Poly Haven | CC0 |
+| danseren med hovedtelefoner (klip 4849) | Mixkit | Mixkit License. Klippet ligger ikke i repoet, kun numret i `template/lys/ledning/eksempel/hent.sh` |
+| friskæring af danseren | Robust Video Matting | GPL-3.0, kun brugt som værktøj |
+| pressefoto af Finn Askew og singlens cover | pladeselskabet | tilhører kunstneren. Ligger ikke i repoet |
+| iPod, propper, pære, ringe, knap og nitte | lavet selv i Blender | vores egne. iPod er et varemærke, der tilhører Apple |
+| logoer: Levi's, Nike, Zippo, Mercedes, BMW, Porsche | `template/ting/` | varemærker, tilhører firmaerne |

@@ -285,6 +285,13 @@ Brugt: plænen set lige oppefra, hvor alt, de to nåede, står som aftryk. To ny
 - **Pantbeviset** (tæt på tingen, tæller) · til penge, slid og "fra ingenting". En pantautomat i rigtigt lys: hver flaske, der ruller ind, er en linje, og tallet på skærmen stiger 1,00, 1,50, 3,00. *På "million" spytter den bonen ud, og den bliver ved, til den fylder hele butikken.* · bonen bliver revet af, og skærmen står på 0,00.
 - **Fingeraftrykket** (forvandling, søgning) · til gaden, sagen og "det var ikke mig". Et sort aftryk på hvidt papir, set så tæt på, at linjerne er veje, marker og bølger, som kameraet kører langs. *På et navn samler linjerne sig til et ansigt.* · kameraet trækker sig ud, og det er bare en finger på en rude igen.
 
+## 3s. Efter Ledningen (2026-12-29)
+
+*Ledningen* viste, at **én ting kan blive til alt**, når tingen selv kan bøjes: kablet er pære, hjerte, løve og hus. Og at **titlen kan tages helt bogstaveligt**: musikken ligger på hendes krop. To nye, der ikke er brugt:
+
+- **Røntgen i lufthavnen** (skærm i brug, afsløring) · til rejser, hemmeligheder og "du ved ikke, hvem jeg er". Kufferter kører gennem scanneren i orange, grøn og blå, og alt i sangen ligger indeni som gennemlyste ting. *På det ord, han skjuler, stopper båndet, og manden bag skærmen zoomer ind.* · båndet kører videre, og den første kuffert kommer igen.
+- **Pladerillen** (tæt på tingen, rejse) · til gamle minder, soul og kærlighed. Kameraet kører nede i rillen på en LP som i en slugt, støvkorn er store som sten, og nålen kommer som et skib. *På omkvædet hopper nålen, og vi lander i samme rille igen.* · rillen er en ring.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

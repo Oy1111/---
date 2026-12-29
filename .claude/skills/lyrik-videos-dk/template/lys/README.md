@@ -57,6 +57,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Enogtyvende sted, hele videoen:** `fedtstift/` er rigtige sort-hvide fotos, hvor én gul fedtstift tegner det, der mangler. Strøgene er voksede og levende, bliver tegnet i den rækkefølge en pen ville tage dem, kan følge omridset af et rigtigt foto og løbe væk igen. Der er 2,5D-kamera, lyslæk, filmstrimmel, Danske Bank på mobilen og færdige strøg til jet, yacht, Mercedes, Rolex og 1000-kr.-sedlen (Gul streg, Tjep, §BN). Kan også bære savn (den, der mangler, er tegnet ind), barndom, planer, løgne og alt, der er "næsten". Se `fedtstift/README.md`.
 
+**Toogtyvende sted, hele videoen:** `ledning/` er ét langt hvidt høretelefonkabel på rigtigt denim, set lige oppefra, der på ordet strammer sig til det, der bliver sunget: pære, flamme, hjerte, g-nøgle, løve, hus, bil, guitar. Der er broderi tråd for tråd, film, der bliver syet eller bleget ned i stoffet, en diskokugle med ægte spejlinger, en iPod med levende skærm og en rejse uden klip, der ender, hvor den begyndte (Ledningen, Music All Over Her Body, §BO). Kan også bære telefonopkald (spiralledning), strikketøj og garn, snørebånd, opladere, lænker og alt, der binder to sammen. Se `ledning/README.md`.
+
 ## I gang
 
 ```bash

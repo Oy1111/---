@@ -4,7 +4,8 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
-- **2026-12-29 (nyeste sang):** **Benny Jamz, Kesi – Tjep**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Gul streg*: alt, han har, er et sort-hvidt foto, og alt, han drømmer om, bliver tegnet ovenpå med én gul fedtstift. 55,2 s = 92 slag. Omkvædet to gange, hele Benny Jamz' vers og omkvædet igen. KESIs vers er ikke med. Opskrift §BN, motor `template/lys/fedtstift/`. **Mangler: brugerens svar.**
+- **2026-12-29 om aftenen (nyeste sang):** **Finn Askew – Music All Over Her Body**, med link og tekst først og mp3'en lige efter: **"Make it 55 sec Long"**. **Videoen er lavet og sendt samme aften** som *Ledningen*: ét langt høretelefonkabel hen over hendes jeans, der på ordet strammer sig til det, han synger. 55,7 s, fordi det er 18 hele takter. Vers 1, omkvædet, broen og sidste omkvæd. To takter gentagelse er klippet ud, og vers 2 er ikke med. Engelsk sang, så MUSICFRAMES og LIKE / FOLLOW / COMMENT. Linket var en andens lyric-video, så der er ikke brugt billeder fra den. Opskrift §BO, motor `template/lys/ledning/`. **Mangler: brugerens svar.**
+- **2026-12-29:** **Benny Jamz, Kesi – Tjep**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Gul streg*: alt, han har, er et sort-hvidt foto, og alt, han drømmer om, bliver tegnet ovenpå med én gul fedtstift. 55,2 s = 92 slag. Omkvædet to gange, hele Benny Jamz' vers og omkvædet igen. KESIs vers er ikke med. Opskrift §BN, motor `template/lys/fedtstift/`. **Mangler: brugerens svar.**
 - **2026-12-28:** **TopGunn – Kongens Have**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Plænen*: hele videoen er plænen i parken set lige oppefra, hvor alt, de to nåede, står som aftryk i græsset, og hendes aftryk mangler. 55,4 s, fordi det er 24 hele takter, og omkvædet kommer igen præcis dér. Hele vers 2, "min mor"-stykket og omkvæd 2. Vers 1 er ikke med. Opskrift §BM, motor `template/lys/graes/`. **Mangler: brugerens svar.**
 - **2026-12-27:** **Shooter Gang – Stjerneskud**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Batteriet*: et nytårsbatteri med 32 skud, ét pr. takt, hvor hvert skud lyser linjen op i mørket. 54,1 s, fordi det er 32 hele takter, og omkvædet kommer igen præcis dér. Første omkvæd og hele vers 2. Vers 1 og Bellys vers er ikke med. Opskrift §BL, motor `template/lys/fyr/`. **Mangler: brugerens svar.**
 - **2026-12-26 om aftenen:** **Artigeardit, KESI – Er her**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Klippet ud*: hun har klippet alle de andre ud af sine billeder, og i hullet er han. 55,2 s = hele vers 1 og de første fire linjer af omkvædet. KESIs vers er ikke med, men han er i tre af billederne. Opskrift §BK, motor `template/lys/klippet/`. **Mangler: brugerens svar.**
@@ -537,6 +538,17 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Hurtig rap: hele linjen på tre rækker i ét billede.** Delt i to blokke stod seks ord under 0,2 s. `klippet/eksempel/ordtjek.py` (tid fra ordet til blokken er væk) finder dem på få sekunder.
 - **Loop gennem et hul:** det første billede ligger bagved og bliver regnet for tiden *t - T*, så lys og kamera fortsætter helt uden hop. Lyset fra hullet skal være slukket, når dykket er slut.
 
+## Lært af Ledningen (2026-12-29)
+
+- **Tag titlen helt bogstaveligt først.** *Music all over her body* gav hele videoen: musikken ligger på hendes krop. Det er en stærkere idé end 20 gode enkeltbilleder.
+- **Én ting, der kan bøjes, kan være alt.** Kablet er pære, flamme, hjerte, løve og hus. Så er der altid ét stærkt billede ad gangen, og overgangen er tingen selv.
+- **Giv tingene et forhold.** L og R er de to i sangen. Fordi de er med hele vejen, bliver "I lost my love to the party" til en historie uden en eneste person.
+- **`link.py` kan tage fejl af en lyric-video.** Den sagde "musikvideo", men linket var en andens lyric-video. Se på de tre billeder, før de bruges.
+- **Tjek tempoet sample for sample, når sangen er lavet på maskine.** Bassen gentager sig efter to takter med 0,0 ms forskel, så gitteret er fast, og finjustering på vokalen gjorde det kun dårligere.
+- **Et rigtigt klip af en danser kan blive til stof og tråd** (`billedbroderi` og `bleg` i `template/lys/ledning/`). Rækkerne skal ligge fast på stoffet, ellers ligner det støj.
+- **`SK=.5` og `ark.sh` giver 48 prøvebilleder på 18 sekunder.** Hele filmen kan ses igennem i små billeder flere gange, før den bliver renderet.
+- **Læg skiftet mellem over og under bag en ting.** To halve kabler, der mødes frit, giver en skarp kant.
+
 ## Lært af Gul streg (2026-12-29)
 
 - **Søg efter fotos, der mangler noget.** Tom hånd, tom bænk, fisker uden fisk, 12,50 kr. på kontoen. Så har tegningen et sted at være, og linjen fylder selv hullet. Et flot foto, der allerede viser det hele, er sværere at bruge.
@@ -575,6 +587,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Lavede videoer på denne gren
 
+- 2026-12-29: Finn Askew - Music All Over Her Body · Ledningen (ét hvidt høretelefonkabel på rigtigt denim, set oppefra i én tagning; på ordet bliver det til pære, flamme, ringe, hjerte, g-nøgle, løve, hus, bil og guitar; danser fra en rigtig film, bleget og broderet; iPod med singlens cover; Blender kun til de små ting; 55,7 s = 18 takter ved 77,5 BPM). MUSICFRAMES, "POV: you gave her the left earbud"
 - 2026-12-29: Benny Jamz, Kesi - Tjep · Gul streg (rigtige sort-hvide fotos fra Pexels og musikvideoerne, én gul fedtstift tegner det, der mangler; Danske Bank 12,50 kr.; bus 5C med vinger; filmstrimmel, hvor tegningerne bliver til farvefotos; helt nyt klip på næsten hver linje; ingen Blender; 55,2 s)
 - 2026-12-28: TopGunn - Kongens Have · Plænen (en rigtig plæne set lige oppefra, uden klip; portrættet, krammet, Danmark og en løvinde gror i græsset; hans fodspor og skygge er rigtige, hendes er stiplede og bliver fyldt med tusindfryd; to døgn i lys; Blender kun til plænen og fodbolden; 55,4 s = 24 takter ved 104 BPM, 1:18,0-2:13,4). RAPFRADK, "POV: du venter stadig på hende i parken", LIKE/FØLG/SKRIV på en huskeseddel. Motor: `template/lys/graes/`, noter: `kongens-have/`.
 - 2026-12-27: Shooter Gang - Stjerneskud · Batteriet (nytårsbatteri med 32 skud, ét pr. takt; rigtige fotos lyst op af gnister over våd asfalt og havn; Blender kun til kassen; tæller SKUD 01/32-32/32; 54,1 s = 32 takter ved 142 BPM, 0:40,7-1:34,7). RAPFRADK, "POV: 32 skud, og alle rammer teksten", LIKE/FØLG/SKRIV på tre batterier. Motor: `template/lys/fyr/`, noter: `stjerneskud/`.

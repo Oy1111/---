@@ -1948,3 +1948,41 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 **Det, der bærer den:** hvert foto mangler præcis dét, sangen siger. Farverne kommer først, da drømmene bliver til virkelighed ved 45,9, og de forsvinder igen på *tjep*.
 
 **Rettet undervejs:** ti tegnede sedler på én gang blev til rod, millionen blev stående på kontoen, elleve ord var tændt i under 0,3 s, *CHECK* lå oven i linjen over sig, hundens bagkrop manglede i masken, og sceneafsnittene med smilet og hunden stod for stille, så de fik klip på takten.
+
+## §BO Ledningen (Finn Askew – Music All Over Her Body, 2026-12-29)
+
+**Idéen i én sætning:** musikken er bogstaveligt all over her body: ét langt høretelefonkabel fra en iPod løber hen over hendes jeans, og på hvert ord strammer det sig til det, han synger.
+
+**Lodtrækning:** scriptet trak lys, fyrværkeri og søgning, og det kunne ikke bære en sang om at høre musik sammen. Valgt i stedet: *rigtige ting i rigtigt lys*, form *rejse* (én tagning), coveret *som en ting* (på iPod'ens skærm).
+**Rammen:** 55,73 s = 18 takter ved 77,5 BPM, 1672 billeder. Udsnit fra 0:12,4 til 1:14,3. To takter midt i (gentagelsen af "I lost my love … music all over her body") er klippet ud, og vers 2 er ikke med. MUSICFRAMES, note "POV: you gave her the left earbud", LIKE / FOLLOW / COMMENT. Kode: `template/lys/ledning/`.
+
+| Tid | Tekst | Det, der sker |
+|---|---|---|
+| 0,0 | (body) | danseren er syet i tråd på bukserne og danser over iPod'en. Kablet er hendes omrids |
+| 0,6 | I like how she glow, light bulb | kablet løber ind i en pære og bliver til glødetråden. Den tændes på *glow*, og kameraet kører ind i lyset |
+| 3,7 | Attracted to her flame, 'cause it don't burn out | ud af lyset og ned i en Zippo. Flammen er kabel og gul tråd. På *burn* er den ved at gå ud, og så rejser den sig igen |
+| 6,9 | Pretty, pretty rings, white gold | to ringe glider ind på ledningen, en for hvert *pretty*, og griber fat i hinanden. De glimter i hvidguld |
+| 9,8 | There's something in the bass | ledningen er rullet op til en højttaler om en jeansknap. Stoffet buler ud på hvert bas-slag |
+| 12,5 | You and me | L rejser sig på *you*, R på *me* |
+| 14,3 | Don't it sound like destiny? | de to ledninger bliver til et hjerte, og det bliver syet rødt |
+| 17,5 | It's a super symphony | g-nøgle, fem linjer af syning og nitter som noder |
+| 22,2 | She got me like, she got me like | R alene, viklet ind. Knuden strammer på hvert *like* |
+| 25,4 | Trippin' | en Nike-sko snubler over ledningen |
+| 26,0 | But I never took no shroom | den tomme ledning, og så er den en svamp i skævt lys, og hele stoffet snor sig |
+| 28,7 | Recognize myself, I'm a damn fool | et håndspejl med dug. Finns pressefoto kommer frem på *myself*, og på *fool* får spejlet narrehat med bjælder |
+| 32,0 | I lost my love to the party | L og R ligger sammen. L ruller væk, og på *party* er der diskokugle |
+| 35,2 | Music all over her body | danseren bleget ned i denim med ledningen om sig og nodelinjer hen over hele kroppen |
+| 38,0 | If I had some pride | en løve med manke af kabel (*pride* er også en løveflok) |
+| 39,3 | I would go home | manken folder sig ud til et hus. Lyset tændes på *home* |
+| 40,8 | But I cannot relax on my damn own | R ligger alene på den store, tomme flade, og kameraet trækker sig væk |
+| 44,1 | Bass note | basnøglen |
+| 44,9 | Tryna take her home | bil med L og R i forruden og knapper som hjul |
+| 47,2 | Key change | bilnøglen skifter: Mercedes, BMW, Porsche |
+| 48,0 | Tryna rock her soul | guitaren, syet i orange, og strengene svinger |
+| 50,5 | I lost my love to the party | L løber rundt om kuglen, og R ligger udenfor |
+| 52,6 | (outro) | iPod'en i lommen med menuen Like / Follow / Comment |
+| 53,8 | Music all over her body | zoom ud: ledningen går op i den syede danser. *Now Playing*. Forfra |
+
+**Det, der bærer den:** L og R er de to. De bliver til et hjerte, L går til fest, og R bliver liggende. Den historie kan følges uden lyd.
+
+**Rettet undervejs:** stoffet var for lyst og groft, pæren var mælkehvid, iPod'en brændte ud, diskokuglen manglede i den anden fest, skoen stak ind i nabostedet, kablet blev skåret skarpt af ved ringene, og fem ord stod under 0,3 s.
