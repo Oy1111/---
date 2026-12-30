@@ -117,7 +117,7 @@ def skiven(R, t, al=1., blur=0., ekstra=1.):
     dt = 1 / 60; vis = []
     if t < 47.2 or t > SLUT + .3: vis.append(('dig', dig(t), abs(dig(t + dt) - dig(t - dt)), 128, 1 if t < 47.2 else d_(t, SLUT + .3, SLUT + .7)))
     vm = mig(t)
-    if t > 47.2: vm = vej(t, 214, (49.9, 218, 3, 'l'), (SLUT, 58 + 360, .9, 'b')); vis = [] if t < SLUT + .3 else [('dig', vej(t, 200, (SLUT + .3, 302, .62, 'u')), 0, 128, d_(t, SLUT + .3, SLUT + .55))]
+    if t > 47.2: vm = vej(t, 34, (49.9, 40, 3, 'l'), (SLUT, 58 - 360, .9, 'b')); vis = [] if t < SLUT + .3 else [('dig', vej(t, 200, (SLUT + .3, 302, .62, 'u')), 0, 128, d_(t, SLUT + .3, SLUT + .55))]
     gl = lambda v: min(26., v) if v > 1.6 else 0.
     for h in ('ham', 'hende'):
         if 17.5 < t < 26.1: v, z, a = anden(t, h); vis.insert(0, (h, v, 0, 200 if h == 'ham' else 296, a, z))
