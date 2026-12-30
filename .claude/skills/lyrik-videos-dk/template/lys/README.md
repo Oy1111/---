@@ -21,6 +21,8 @@ Brugeren har fået de seks som ét klip (36 s) med numre. Siger de "brug nummer 
 
 **Niende sted, hele videoen:** `magnet/` er 170.000 jernspåner på et sort bord med en rød magnet: fotos, biler, dyr og ord samler sig af spåner, og rigtige ting ligger ovenpå (Magneten, Come my Way, §AY). Der ligger også ting klippet fri til alle stile: håndjern, kromkranie, stopskilt, stilet, redningskrans, galakse, æsel og en galopperende hest. Se `magnet/README.md` og `magnet/oversigt.jpg`.
 
+**Tiende sted, hele videoen:** `rundt/` er runde ting i skarp sol lige oppefra, der ruller, vender og hældes over i hinanden (En omgang til, Søndagsbarn, §AZ). 37 ting ligger færdige i to slags lys: Rolex, Canon-linse, stråhat, parasol, Cadillac-fælg, vinglas, Moët, pandekager, Roomba, Jacuzzi, badeand, ring, vækkeur, diskokugle, buket m.m. Se `rundt/README.md`.
+
 ## I gang
 
 ```bash

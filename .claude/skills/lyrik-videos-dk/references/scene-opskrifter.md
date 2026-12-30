@@ -1339,3 +1339,42 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 ## AM. Træsnit-motor (klar, endnu ikke brugt i en video)
 
 Kode: `template/traesnit/` (`ts.py` = farver, streg og tryk på washi-papir; `fig/` = figurer og tøj fra Blender lavet om til streg). `press()` trykker flade farver (C) og sort stregblok (K) med årer, ujævn farve og forskudte plader. Brug den, når lodtrækningen giver `haandvaerk`, og sangen kan bære et gammelt japansk eller nordisk træsnit.
+
+## AZ. En omgang til: alt, Don Domingo bestiller, er rundt ("Suspekt feat. Lukas Graham – Søndagsbarn", ny idé, 2026-12-30)
+
+**Idéen i én sætning:** verset er én lang bestilling ("ti af hver, tak", "far ska' ha' lidt mer'"), så det bliver en *omgang*: en runde drinks og en tur rundt. Alt, teksten nævner, er noget rundt på præcis samme sted, og hver ting bliver til den næste uden et eneste klip.
+
+**Udsnit:** hele vers 2 og de to gange "Roder rundt" (96,42 → 152,42 i mp3'en) = 56,0 s = 28 takter ved 120 BPM. Brugeren bad om 55 s, men så ryger sidste ord. Omkvædet er ikke med.
+
+**Udseende:** rigtige materialer set lige oppefra i skarp sol fra venstre med lange skygger og palmeblade. Coverets to farver: gulvene er kun midnatsblå eller hvide, og gul er eneste accent. Ren Anton, creme på blåt og dyb blå på hvidt. Rapperne er med ét sted: som pressefotoet i et Canon-objektiv på *se mig*.
+
+| Tid | Linje | Den runde ting | Skiftet ind |
+|---|---|---|---|
+| 0,0 | Liderlig' kvinder | lommespejl med himmel, kys på glasset | skummet falder sammen (loopet) |
+| 1,0 | solen skinner, Don Domingos | Rolex Day-Date, dagen hopper SÁBADO → DOMINGO | solen i spejlet blænder |
+| 3,0 | fler' bohemer, poserer ned af stranden | parasoller, der slår op én for én | uret vender som en mønt |
+| 4,7 | så de nemmer' ka' se mig | Canon-linse, blænden åbner sig om Suspekt | kameraet kører hen ad stranden |
+| 6,0 | stråhat, dolk, søndagsproblemer | hatten er et solur, dolken er viseren, skyggen stopper ved SØN | hatten lander på linsen |
+| 8,0 | bruger ikk' kræfter, jeg er | Eleiko 20 kg | verden glider, skiven ruller ind |
+| 9,9 | far ska' ha' lidt mer', ti af hver, ti af hver slags | glas, der løber over → ti ens → ti forskellige | ind gennem hullet i skiven, glasset skrumper |
+| 14,8 | ti Nike Air Max | ti sko som eger i et hjul | drinksene slynges ud |
+| 17,0 | festaber, ude hele natten, de gamle bailer | abe i et koøje → diskokugle → månen → lommeur, der ruller hjem | ind i abens øje |
+| 20,0 | hvidvin på min Escalade | Cadillac-fælg med vin over | verden glider den anden vej |
+| 21,8 | vågner op, min sexede dame | vækkeur med SØNDAG, kys på glasset | øjenlåg |
+| 24,7 | skål i Pouilly Fumé | to glas mødes, proppens ende | to halvdele dug mødes i skålen |
+| 26,3 | proletar, jeg vasker gulv i Moët | moppe → champagnekapsel | moppen tørrer det gamle væk |
+| 28,0 | mousserende musiker, strålende bouquet | LP med bobler og coveret som etiket → buket | mønt, solstråler |
+| 30,0 | vi lever lige nu, åbne rosé'en | ur, hvor alle tal er NU → proppen lige i kameraet → rosé | urviser, uret skrumper til proppen |
+| 32,8 | morgensex, pandekager, hva' tror du jeg laver | dørhåndtag med VIL IKKE FORSTYRRES → pandekager, siruppen skriver ? | glasset løber over og ud, døren går op |
+| 38,1 | hvis du overnatter her | hotelbrik nr. 7, natlampen tændes | verden glider lodret |
+| 40,1 | roder rundt med stuepige | Roomba med stuepigekappe, der suger propper op | den suger billedet ind |
+| 41,9 | pi-pisser i jacuzzi'en | Jacuzzi med badeand, vandet bliver gult | ring i vandet |
+| 44,1 | kigger på den so | en gris i koøjet, trynen helt fremme på SO | afløb |
+| 45,6 | min kone gi'r mig hovedpine | vielsesring, der strammer → T-R-E-O i et glas vand | koøjet falder ud, vandet stiger |
+| 48,0 | gentagelsen | robotten med anden på, så jacuzzien, og kapslerne LIKE, FØLG, SKRIV; grisen med festhat; ringen; Treo bruser op | robotten kører over, næseboret |
+
+**Motoren:** `template/lys/rundt/` (README med alle ting, skift og fælder).
+
+**Rettet undervejs:** gulvene havde fire farver og for meget struktur (look-tjekket: farve 0,22 → 0,13, kanter 0,15 → 0,07); alle bobler var hvide klatter (alfa); lommeuret og dolken stod på højkant; anden lignede et æg; "GI'R MIG" stod med creme på hvidt, til linjen blev delt i to farver; LIKE, FØLG og SKRIV lå for lavt.
+
+**Valgt fra:** "Spørg' ikk' om din alder" (omkvædet) og vers 1 er ikke med. *Morgensex* og *liderlig'* bliver vist med et dørskilt og læbestift, aldrig med mennesker.

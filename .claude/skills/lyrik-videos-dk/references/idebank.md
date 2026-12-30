@@ -194,6 +194,13 @@ Brugt nu: **en magnet og jernspåner** (*Come my way* = alt kommer hans vej, §A
 - **Paternosteren** (rejse, én tagning, rigtigt lys) · Den gamle elevator uden døre på Københavns Rådhus, som aldrig stopper. *Hver etage glider forbi med linjens ting i lyset fra gangen, og den, der ikke når ud på ordet, må en tur mere.* · den kører rundt oppe og nede, så loopet er der af sig selv. Til sange om op- og nedture, penge og at blive hængende.
 - **Sikringsskabet** (rigtige ting i rigtigt lys, næsten ingenting) · Et gammelt eltavleskab med håndskrevne mærkater: HJERTET, GADEN, MOR, PENGE. *Hver linje slår en sikring til eller fra, og lyset falder på den ting, der hører til. På det værste ord springer hovedsikringen.* · én sikring bliver sat i igen. Til sange om at brænde ud, slukke for nogen eller få strøm på.
 
+## 3g. Efter En omgang til (2026-12-30)
+
+Brugt nu: **en omgang** (bestilling = alt er rundt, §AZ). Motoren `template/lys/rundt/` må gerne bruges igen, men så med en anden form end cirklen: alt er firkantet (kvitteringer, tern, spillekort) eller alt er lange, tynde ting.
+
+- **Regningen** (rigtige ting i rigtigt lys, tæller) · En kassebon, der bliver ved med at komme ud af maskinen. *Hver linje er en vare med pris, tingen lander oven på papiret, og summen nederst er sangens sidste ord.* · fest, penge, "far ska' ha' lidt mer'"
+- **Drejeskiven** (tæt på tingen, næsten ingenting) · En gammel sort telefon med drejeskive i ét lysspot. *Hvert ord er et tal, der bliver drejet, og i hullerne sidder små fotos i stedet for tal; når skiven løber tilbage, spoler sangen med.* · "ring til mig", savn, ekskærester
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

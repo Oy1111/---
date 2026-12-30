@@ -13,5 +13,8 @@
 | `template/look/eksempel/otte.jpg` og `stile/preview/otte-flade.jpg` (stills fra prøveklippet) | pressefotos af Gilli, Kesi, Sivas og Shakira og coveret til Shakiras "Grandes Exitos" | tilhører fotograferne og pladeselskaberne: kun små billeder til at vise stilarten. Fotofilerne ligger ikke i repoet | Deezer, se `template/look/eksempel/materiale.py` |
 | samme | tre stykker film: "Design for Dreaming" (1956, Prelinger) og "House on Haunted Hill" (1959) | står som frie (public domain) på Internet Archive | archive.org, se `materiale.py` |
 | samme | logoerne WhatsApp og Tango | tilhører firmaerne | `logoer.json` |
+| `template/lys/rundt/foto/abe.webp`, `gris.webp` | chimpanse (© Wairambar Rainforest) og gris (© Tim Johnson), klippet fri | CC BY | iNaturalist, observationerne 127958395 og 261545658 |
+| `template/lys/rundt/foto/maane.webp` | månens overflade | CC BY 4.0 | Solar System Scope |
+| `template/lys/rundt/sprite/*.webp` | 37 runde ting bygget i Blender (`studie.py`). Dolk, badeand, vækkeur og lommeur er modeller fra Poly Haven | CC0. Mærkerne tilhører deres ejere | egne billeder |
 
 **Rapperens billeder** (pressefoto, cover, musikvideo) tilhører fotografen og pladeselskabet. `stile/rapper.py` skriver kilderne i `kilder.txt`. Læg dem ikke i repoet, men i videoens arbejdsmappe, og skriv i leveringen, hvor de kommer fra.

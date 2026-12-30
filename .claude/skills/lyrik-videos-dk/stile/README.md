@@ -1,6 +1,6 @@
 # Stil-bibliotek
 
-Alle stile, der er lavet til lyrik-videoerne: 88 i alt. **Brugeren kan sige navnet på en af dem, så bliver den brugt** (brugeren 2026-12-24). Kilden er `kartotek.json`; tabellerne her er til at kigge i.
+Alle stile, der er lavet til lyrik-videoerne: 89 i alt. **Brugeren kan sige navnet på en af dem, så bliver den brugt** (brugeren 2026-12-24). Kilden er `kartotek.json`; tabellerne her er til at kigge i.
 
 | Vil du … | så kør (fra repoets rod) |
 |---|---|
@@ -89,6 +89,7 @@ Neonlys-film · Vaskekælderen · Andedammen · Bordet sejler · Piñataen · Gi
 | **Skyggehånden** | *Tag min hånd*: hele filmen er skyggerne af to hænder på en væg i solen. Lyset viser, hvor vi er (vindue, persienne, fly, kirke, vand, tremmer), og hænderne spiller hver linje: griber hinanden, bliver til en fugl, rider på bølger, bøjer tremmer, snakker, går. Skyggerne rører ved rigtige ting: iPhone, Rolex, stikkontakt, kalender, guldring, plaster. Teksten er sort maling på væggen med ét ord i coverets lyserøde. Overgangene sker i selve lyset. Kronen er den eneste ting fra Blender | Benny Jamz, Gilli, Kesi – Hajde | `hajde/` | §AW | ![](preview/skyggehaanden.jpg) |
 | **Opslaget** | ABG = *anybody can get it*: et opslag med 17 strimler på en mur om natten, som alle kan rive af. Ét kamera, ingen klip, og alt sker med papir: det vendes, brænder, krølles, glider, får huller, rives af, klistres til og blæses væk. Rapperen er fotokopier, som der bliver tegnet på med tusch. Kold mur, varm gadelampe, neongul og ren Anton. Strimlerne tæller de 17, og til sidst er opslaget fyldt op igen | Quando Rondo – ABG | `abg/` | §AX | ![](preview/opslaget.jpg) |
 | **Magneten** | *Come my way*: en rød magnet på et sort bord, og alt kommer dens vej. 170.000 jernspåner samler sig til Vc Barres foto, en Mercedes, et æsel, en galakse, Muybridges hest og titlen, og imellem ligger de rigtige ting: håndjern, Hennessy-etiket, AMG i krom, stopskilt, rød stilet, Rolex, danske sedler og mønter. To ens poler er *ingen besties*, og D1ma er *made in stars*. Feltlinjerne er ægte, og hvert ord skubber spånerne væk, når det lander. Én lampe, gråt og sort med rød som den eneste farve; magneten er den eneste ting fra Blender | D1ma, Vc Barre – Come my Way | `come-my-way/` | §AY | ![](preview/magneten.jpg) |
+| **En omgang til** | Don Domingos bestilling er en *omgang*: alt i teksten er en rund ting på præcis samme sted, set lige oppefra i skarp sol, og hver ting ruller, vender, skrumper eller hældes over i den næste uden et klip. Rolex, der hopper til DOMINGO, Canon-linse med Suspekt i glasset, stråhat med dolk som solur, ti drinks og ti Nike i hjul, abe med festhat, Cadillac-fælg, Moët-kapsel, NU-ur, pandekager med ? i sirup, Roomba med stuepigekappe, Jacuzzi, gris i koøje, vielsesring og T-R-E-O. Kun midnatsblå, hvid og gul. Tingene er fotograferet i Blender og sat ned på rigtige materialer | Suspekt feat. Lukas Graham – Søndagsbarn | `template/lys/rundt/` (i skillet) | §AZ | ![](preview/en-omgang-til.jpg) |
 
 Opskrifterne ligger i `.claude/skills/lyrik-videos-dk/references/scene-opskrifter.md`.
 
