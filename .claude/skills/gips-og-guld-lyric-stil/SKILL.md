@@ -21,7 +21,7 @@ Svar altid på dansk. Første video: King Von, Lil Durk - From The Hood (55,5 s 
 - Normale ord: Anton i creme (på mørkt) eller blæk (på lyst) med let relief. Småord: Playball-script i guld. På guld-revner skiftes script til creme, ellers forsvinder det.
 - Nøgleord er **ægte 3D-gips** (`kw.py`): skårene samles på ordet, guldet løber ud i revnerne, og ordet splintres igen. Hvert ord har sin egen opførsel (TEARS drypper, LOST bliver til aske, TRAPPIN' klapper sammen, TOP får et O der snurrer).
 - **Delt sort/hvid tekst** (`split=True` i `pages.py`): ordet er blæk over lys og creme over mørke, pixel for pixel. Bruges, når kameraet pisker hen over en lyskant.
-- **Outro og vandmærke** (`outro.py`): `SPROG='en'` til engelske sange og `'da'` til danske. `NAVN` er brugerens vandmærke: MUSICFRAMES på engelske sange, RAPFRADK på danske (2026-12-23). Det står småt på samme plads i hele filmen, vokser til guldordet i FOLLOW-rækken og går tilbage igen før loopet.
+- **Outro og vandmærke** (`outro.py`): `SPROG='en'` til engelske sange og `'da'` til danske. `NAVN` er brugerens vandmærke: MusicFrames på engelske sange, RapFraDK på danske (2026-12-23). Det står småt på samme plads i hele filmen, vokser til guldordet i FOLLOW-rækken og går tilbage igen før loopet.
 - Planlæg teksten FØR kameraet: hver indstilling skal have et roligt felt i y 0,08–0,30 af billedet. Flyt kameraet, ikke teksten.
 
 ## 3. Arbejdsgang

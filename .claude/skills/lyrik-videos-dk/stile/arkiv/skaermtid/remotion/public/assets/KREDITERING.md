@@ -25,4 +25,4 @@
 - **Ingen lydeffekter:** lyden er kun sangen.
 - **Skrift:** Inter (© 2016 The Inter Project Authors, hentet som npm-pakken @fontsource/inter 5.3.2) og Anton – begge SIL Open
   Font License 1.1 (`fonts/OFL-inter.txt`; Anton som i `traening/winwin/`).
-- **Vandmærke:** RAPFRADK (brugerens eget navn).
+- **Vandmærke:** RapFraDK (brugerens eget navn).

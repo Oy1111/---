@@ -219,7 +219,7 @@ def billede(t):
         if pov > 0: maerkat(c, 'POV: 8 nye stilarter, ingen 3D', 540, 148, 42, pov)
         if n < 7: maerkat(c, '%d. %s' % (n + 1, NAVNE[n]), 540, 1716, 44)
         else: u8 > 0 and maerkat(c, '8. ' + NAVNE[7], 540, 120, 44, u8); pov > 0 and maerkat(c, '1. ' + NAVNE[0], 540, 1716, 44, pov)
-        c.save(); tekst(c, 'RAPFRADK', 540, 992, 'halvsmal', 42, P('#000000', .22, streg=4), sp=.30); tekst(c, 'RAPFRADK', 540, 992, 'halvsmal', 42, P('#ffffff', .34), sp=.30); c.restore()
+        c.save(); tekst(c, 'RapFraDK', 540, 992, 'halvsmal', 42, P('#000000', .22, streg=4), sp=.30); tekst(c, 'RapFraDK', 540, 992, 'halvsmal', 42, P('#ffffff', .34), sp=.30); c.restore()
     return tegn(u, f)
 def stills():
     os.makedirs(MAT + 'ark', exist_ok=True)

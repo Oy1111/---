@@ -11,7 +11,7 @@
 // kunstnerens foto (coverets thumbnail, ikke fri: kun til brugerens egen fan-edit) som titel + outro.
 // Udsnit: sang 0,20-6,70 + 14,70-22,70 + 26,70-66,20 (vers 1 uden de gentagne linjer + hele omkvæd 1), præcis 27 takter.
 // LOOPER: titel/outro går ud, og et nyt ark papir med åbningsbilledet (uret) glider op -> sidste frame = første frame.
-// INGEN SFX: lyden er kun sangen. Brugerens eget vandmærke RAPFRADK er med.
+// INGEN SFX: lyden er kun sangen. Brugerens eget vandmærke RapFraDK er med.
 (function(){
 'use strict';
 const PI=Math.PI,TAU=PI*2;
@@ -453,7 +453,7 @@ function renderAt(t){t=Math.min(Math.max(t,0),TOTAL-1e-3);STEP=Math.floor(t*15+1
   x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.filter='none';x.globalCompositeOperation=p?'destination-in':'destination-out';x.drawImage(mask,0,0,W*SC,H*SC);x.globalCompositeOperation='source-over'}
  PAL=0;X=M;M.setTransform(1,0,0,1,0,0);M.globalAlpha=1;M.filter='none';M.drawImage(TL[0],0,0);M.drawImage(TL[1],0,0);
  M.setTransform(1,0,0,1,0,0);
- FIN.watermark(M,W*SC,H*SC,'RAPFRADK');FIN.grain(M,t,W*SC,H*SC,.06,.24,SC);FIN.dust(M,t,W*SC,H*SC,false,.8);M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over'}
+ FIN.watermark(M,W*SC,H*SC,'RapFraDK');FIN.grain(M,t,W*SC,H*SC,.06,.24,SC);FIN.dust(M,t,W*SC,H*SC,false,.8);M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over'}
 
 const FONTS=[['Anton','fonts/anton-latin-400-normal.woff2',{}],['Play','fonts/playfair-display-latin-400-italic.woff2',{style:'italic'}],['Play7','fonts/playfair-display-latin-700-italic.woff2',{style:'italic'}]];
 const fontsP=Promise.all(FONTS.map(([fam,src,desc])=>{const f=new FontFace(fam,`url(${BASE}${src})`,desc);document.fonts.add(f);return f.load().catch(()=>null)}));

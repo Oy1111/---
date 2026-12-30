@@ -15,7 +15,7 @@
 // lyser muren op; den våde gade spejler skiltene med krusninger; regn med parallakse; korn + vignet.
 // Teksten er selv neon: hele linjen står som slukkede glasrør og tænder ord for ord, nøgleord i egen farve, småord i skrift.
 // LOOPER: til sidst glider kameraet videre til den første facade (gaden er cirkulær), hvor alt igen er slukket = frame 0.
-// INGEN SFX: lyden er kun sangen. Brugerens eget vandmærke RAPFRADK er med.
+// INGEN SFX: lyden er kun sangen. Brugerens eget vandmærke RapFraDK er med.
 (function(){
 'use strict';
 const PI=Math.PI,TAU=PI*2;
@@ -399,7 +399,7 @@ function renderAt(t){t=Math.min(Math.max(t,0),TOTAL-1e-3);TN=t;STEP=Math.floor(t
  M.setTransform(SC,0,0,SC,tdx*SC,tdy*SC);G.setTransform(SC/4,0,0,SC/4,tdx*SC/4,tdy*SC/4);drawText(t);
  glow(GT,[[1.5,.9],[7,.55]]);
  M.setTransform(1,0,0,1,0,0);
- FIN.watermark(M,W*SC,H*SC,'RAPFRADK');FIN.grain(M,t,W*SC,H*SC,.05,.18,SC);
+ FIN.watermark(M,W*SC,H*SC,'RapFraDK');FIN.grain(M,t,W*SC,H*SC,.05,.18,SC);
  M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over'}
 
 // ================= forberedelse =================

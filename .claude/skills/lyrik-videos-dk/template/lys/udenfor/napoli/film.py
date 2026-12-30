@@ -240,7 +240,7 @@ def billede(n, tekst_=True):
     if tekst_:
         I = skrift(I, tekst.UD, t, skygge=.85, papir=.25, falm=.16)
         if t < .4: I = skrift(I, tekst.UD, t + T, skygge=.85, papir=.25, falm=.16)
-    maerkat(I, 'POV: hun er "i Italien" igen', t, 4.0, 1560); vandmaerke(I, y=1000, a=.30); return (np.clip(I, 0, 1)[..., ::-1] * 255 + .5).astype(np.uint8)
+    maerkat(I, 'POV: hun er "i Italien" igen', t, 4.0, 1560); vandmaerke(I); return (np.clip(I, 0, 1)[..., ::-1] * 255 + .5).astype(np.uint8)
 if __name__ == '__main__' and len(sys.argv) > 1:
     if sys.argv[1] == 'stil':
         b = int(os.environ.get('B', '300'))

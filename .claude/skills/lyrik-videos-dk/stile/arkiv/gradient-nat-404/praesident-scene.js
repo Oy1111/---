@@ -11,7 +11,7 @@
 // INGEN SFX: lyden er kun sangen. Kunstneren vises IKKE (ingen fotos, ingen ligheder): alle figurer er anonyme silhuetter.
 // Ingen våben eller stoffer: "varer", "trapper", "keys", "bando" og "squeeze" vises bogstaveligt (kasser, trapper, nøgler,
 // klaver, et tilnagglet hus) — aldrig som stoffer. Sedler er stiliserede, aldrig 1:1. Bilen har intet logo.
-// Brugerens eget vandmærke RAPFRADK er med.
+// Brugerens eget vandmærke RapFraDK er med.
 (function(){
 'use strict';
 const PI=Math.PI,TAU=PI*2;
@@ -487,7 +487,7 @@ function renderAt(t){t=Math.min(Math.max(t,0),TOTAL-1e-3);const ts=t;
  M.setTransform(SC,0,0,SC,0,0);M.translate(b.dx*.5+sh.dx*.35,b.dy*.5+sh.dy*.35);drawLines(t);
  M.setTransform(SC,0,0,SC,0,0);title(t);outro(t);
  M.setTransform(1,0,0,1,0,0);
- FIN.watermark(M,W*SC,H*SC,'RAPFRADK');FIN.grain(M,t,W*SC,H*SC,.035,.13,SC);FIN.dust(M,t,W*SC,H*SC,true,.2);M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over'}
+ FIN.watermark(M,W*SC,H*SC,'RapFraDK');FIN.grain(M,t,W*SC,H*SC,.035,.13,SC);FIN.dust(M,t,W*SC,H*SC,true,.2);M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over'}
 
 const FONTS=[['Anton','fonts/anton-latin-400-normal.woff2',{}],['Play','fonts/playfair-display-latin-400-italic.woff2',{style:'italic'}],['Play7','fonts/playfair-display-latin-700-italic.woff2',{style:'italic'}]];
 const fontsP=Promise.all(FONTS.map(([fam,src,desc])=>{const f=new FontFace(fam,`url(${BASE}${src})`,desc);document.fonts.add(f);return f.load().catch(()=>null)}));

@@ -81,7 +81,7 @@ R1 og R2 er Jamaika-videoen og profil-scrollen (se `aegte-3d-historie.md`). De n
   - `CAM`: nøglepunkter `[t, x, y, zoom, rot, ease]`. `TOP` holder tingen i fokus under teksten.
   - Whip med 6 delbilleder (motion blur).
   - `RYD()` rydder tavlen til sidst, så sidste frame = første frame (sømløst loop).
-  - Finish: spot + persienne + støv + vignet + `FIN.grain` + tekst + outro + RAPFRADK.
+  - Finish: spot + persienne + støv + vignet + `FIN.grain` + tekst + outro + RapFraDK.
 - **Assets:**
   - `assets/` har nokia.png (Commons, public domain, frilagt) og lidl.png (Commons, public domain).
   - tank, bord, netto, ur og betalt er rene renders fra `aegte-3d/index.html?ren=1`. `?ren=1` slår tekst, outro og vandmærke fra, så sættet kan bruges som "fotos".

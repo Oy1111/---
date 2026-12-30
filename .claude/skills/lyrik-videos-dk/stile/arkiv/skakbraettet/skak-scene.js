@@ -9,7 +9,7 @@
 // "burner" = billig klaptelefon, "udeby's" = kongen står uden for brættet, "Mysh"/"Selina" = kun navne på kort.
 // Ingen våben, ingen terror-billeder, ingen rigtige personer: "Bin Laden" og "nina" står kun som tekst. Skældsord er censureret.
 // Teksten øverst: Anton-versaler, nøgleord i rødt eller isblåt. LOOPER: til sidst smelter frosten, rekvisitterne forsvinder, og
-// kameraet lander på åbningsbilledet (kongen i spot + skakuret med titlen) = frame 0. INGEN SFX. Vandmærket RAPFRADK er med.
+// kameraet lander på åbningsbilledet (kongen i spot + skakuret med titlen) = frame 0. INGEN SFX. Vandmærket RapFraDK er med.
 (function(){
 'use strict';
 const PI=Math.PI,TAU=PI*2;
@@ -311,7 +311,7 @@ function renderAt(t){t=Math.min(Math.max(t,0),TOTAL-1e-3);
  {const k=lin(t,HV[3]-.03,HV[3]+.14);if(k>0){const out=lin(t,OUTX,OUTX+.12);M.save();M.globalAlpha=cl(k*2)*(1-out);M.translate(540,1748);M.scale(back(k),back(k));RR(M,-300,-44,600,88,44,'#c8102e');T(M,'og ønsk det næste nummer',0,13,36,800,'#fff','center');M.restore()}}
  // tekst
  M.setTransform(SC,0,0,SC,(b.dx*.35+sh.dx*.3)*SC,(b.dy*.35+sh.dy*.3)*SC);drawText(t);
- M.setTransform(1,0,0,1,0,0);FIN.watermark(M,W*SC,H*SC,'RAPFRADK');FIN.grain(M,t,W*SC,H*SC,.045,.16,SC);M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over'}
+ M.setTransform(1,0,0,1,0,0);FIN.watermark(M,W*SC,H*SC,'RapFraDK');FIN.grain(M,t,W*SC,H*SC,.045,.16,SC);M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over'}
 
 // ================= forberedelse =================
 const FONTS=[['Anton','fonts/anton-latin-400-normal.woff2','400'],['Inter','fonts/inter-latin-600-normal.woff2','600'],['Inter','fonts/inter-latin-800-normal.woff2','800']];

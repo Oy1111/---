@@ -16,4 +16,4 @@
 - **Kunstneren** vises kun på medarbejderkortet (det officielle cover-foto) og som tekst. Han er ikke kombineret med noget negativt.
 - **Ingen lydeffekter:** lyden er kun sangen.
 - **Skrift:** Anton og Playfair Display (SIL Open Font License).
-- **Vandmærke:** RAPFRADK (brugerens eget navn).
+- **Vandmærke:** RapFraDK (brugerens eget navn).

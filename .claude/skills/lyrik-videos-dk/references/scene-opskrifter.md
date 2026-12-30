@@ -1,5 +1,7 @@
 # Scene-opskrifter (kørende kode i template/)
 
+> **Vandmærket (brugeren 2026-12-30):** står der RAPFRADK eller MUSICFRAMES i en opskrift, så er det fra før. Nu hedder det **RapFraDK** og **MusicFrames** og sidder ved y 1445.
+
 Alle tider er i sekunder fra scenens start (`lt`), medmindre andet står. `stp(t)` = `FIN.step` (stop-motion på 2'ere, 15 fps). `eo` / `eio` / `backO` = ease-out / ease-in-out / overshoot. Hver scene tegner i sit eget lag (`drawLayer`), så push-overgange kan smøre to scener på én gang.
 
 ## A. FIN-biblioteket (template/fin.js)

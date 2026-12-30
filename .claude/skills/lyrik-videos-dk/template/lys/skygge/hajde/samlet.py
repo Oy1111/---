@@ -12,13 +12,13 @@ def fuld(i,t):
     if g: g(L,ls,t)
     elif rk: tekst(L,ls,t)
     return L
-def vm(I,s='RAPFRADK',y=978):
+def vm(I,s='RapFraDK',y=1445):
     """vandmaerket: lille, gennemsigtigt og samme sted. Moerkt paa muren, hvidt om natten"""
-    a=_vmlag(s);h,w=a.shape;x0,y0=(W-w)//2,y-45;U=I[y0:y0+h,x0:x0+w];m=np.clip((cv2.GaussianBlur(U.mean(2),(0,0),18)-.33)/.09,0,1);k=(a*(.25+.05*m))[...,None];U[:]=U*(1-k)+k*(1-.94*m)[...,None];return I
+    a=_vmlag(s);h,w=a.shape;x0,y0=(W-w)//2,y-35;U=I[y0:y0+h,x0:x0+w];m=np.clip((cv2.GaussianBlur(U.mean(2),(0,0),18)-.33)/.09,0,1);k=(a*(.25+.05*m))[...,None];U[:]=U*(1-k)+k*(1-.94*m)[...,None];return I
 @R_(1)
 def _vmlag(s):
-    f=skia.Font(skia.Typeface.MakeFromFile(TING+'/ttf/anton.ttf'),40);b=sum(f.measureText(c)+12 for c in s)-12;S_=skia.Surface(int(b)+20,70);c=S_.getCanvas();c.clear(0);x=10
-    for ch in s: c.drawString(ch,x,52,f,skia.Paint(AntiAlias=True,Color=0xFFFFFFFF));x+=f.measureText(ch)+12
+    f=skia.Font(skia.Typeface.MakeFromFile(TING+'/ttf/inter-600.ttf'),38);b=f.measureText(s);S_=skia.Surface(int(b)+20,70);c=S_.getCanvas();c.clear(0);x=10
+    c.drawString(s,x,49,f,skia.Paint(AntiAlias=True,Color=0xFFFFFFFF))
     return S_.toarray()[...,3].astype(f32)/255
 def raa(t):
     for i,(a,b,n) in enumerate(OV):

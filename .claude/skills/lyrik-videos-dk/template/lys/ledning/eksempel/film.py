@@ -391,7 +391,7 @@ def billede(n):
     if SK != 1: q = cv2.resize(q, (1080, 1920), interpolation=cv2.INTER_LINEAR)
     q = skriv_(q, t); 
     if t < .4: q = skriv_(q, t + DUR)
-    LY.vandmaerke(q, 'MUSICFRAMES'); LY.maerkat(q, TX.NOTE, t, 4.0); return (np.clip(q[..., ::-1], 0, 1) * 255 + .5).astype(np.uint8)
+    LY.vandmaerke(q, 'MusicFrames'); LY.maerkat(q, TX.NOTE, t, 4.0); return (np.clip(q[..., ::-1], 0, 1) * 255 + .5).astype(np.uint8)
 if __name__ == '__main__':
     m = sys.argv[1]
     if m == 'stil':

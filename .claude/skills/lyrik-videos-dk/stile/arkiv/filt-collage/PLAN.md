@@ -11,7 +11,7 @@ og der krydsfades ind i det fulde mix ved 20,1–20,4 s, hvor vokalen alligevel 
 
 **Stil:** N06 lys sommer-filt-collage (papir-collage-lyric-stil). Alt er filt/papir med blå-grå papirskygge,
 papirdukker med led, en sol af filt-ringe, sticker-tekst (sort Anton med hvid kant, nøgleord i orange/rød filt,
-småord i kursiv Playfair), stop-motion på toere, bob på beatet og rystelse på nøgleordene. Svag grain. Vandmærke RAPFRADK.
+småord i kursiv Playfair), stop-motion på toere, bob på beatet og rystelse på nøgleordene. Svag grain. Vandmærke RapFraDK.
 
 | # | linje | scene |
 |---|-------|-------|

@@ -17,7 +17,7 @@ HELE 3D-film bliver ALDRIG trukket, kun brugt på ordre (--brug "3d" eller stile
 IDÉEN kommer altid fra sangen selv. Lodtrækningen bestemmer, hvordan den ser ud, og hvordan den er bygget. Samme udseende kommer aldrig igen i de næste to videoer.
 FORM (brugeren 2026-12-24 kl. 09: "for hver ny edit laver du en ny stil og ny idé ligesom de her videoer"): de 16 referencer er bygget på ti forskellige måder. 9 af vores
 14 sidste var bygget ens (ét sted, hvor hvert ord bliver til en ting), og så føles de ens, også når farver og materiale er nye. Samme form kommer aldrig igen i de næste fem videoer.
-COVERET (brugeren 2026-12-23): slet ikke / kun farverne / som en ting / hele stilen. "Hele stilen" kun ca. hver 11. gang og aldrig, hvis en af de sidste 5 var det.
+COVERET (brugeren 2026-12-23): slet ikke / kun farverne / som en ting / hele stilen. "Hele stilen" ca. hver 6. gang fra 2026-12-30 (før hver 11.) og aldrig, hvis en af de sidste 3 var det.
 """
 import json,os,re,secrets,signal,sys,datetime,unicodedata
 signal.signal(signal.SIGPIPE,signal.SIG_DFL)
@@ -26,7 +26,7 @@ R=secrets.SystemRandom()
 GENBRUG=0.       # chance for en stil, der er brugt før. 0 fra 2026-12-25: "husk lav en ny stil og ny ide for hver ny edit". Gamle stile kommer kun, når brugeren siger navnet (--brug)
 PAUSE_UD=2       # samme udseende må ikke komme igen i de næste 2 videoer
 PAUSE_STIL=8     # en gammel stil skal have ligget stille i mindst 8 videoer
-PAUSE_COVER=5    # "hele stilen fra coveret" kun nogle få gange
+PAUSE_COVER=3    # "hele stilen fra coveret": ca. hver 6. video, aldrig to inden for 4 (brugeren 2026-12-30 sendte Molo – Udsigt: "så den laver stil fra sang coveret ligesom her")
 PAUSE_FORM=5     # samme opbygning må ikke komme igen i de næste 5 videoer
 PAUSE_STED=10    # "sted-med-ting" har vi brugt for meget: højst hver 11. video
 # HVORDAN DET SER UD: (vægt, beskrivelse, referencer). Vægtene er rettet 2026-12-24 kl. 09.48: rigtige billeder og rigtigt lys først, flade tegninger næsten aldrig
@@ -51,7 +51,7 @@ COVER={
  'slet ikke':(36,'coveret bruges ikke, videoen får sin helt egen verden'),
  'farverne':(28,'tag 2-3 farver fra coveret (link.py skriver dem). Idé, ting og sted er noget helt andet'),
  'som en ting':(20,'et billede af coveret er med ét eller to steder: plade, plakat, mobil, klistermærke, avis, dias, eller kun som første og sidste billede. Resten er sin egen verden'),
- 'hele stilen':(16,'coveret er blevet levende: samme teknik, farver, motiv og skrift, men en ny historie. Kun når linket er et cover (er det en musikvideo, så brug "farverne")'),
+ 'hele stilen':(42,'coveret bliver til HELE VERDENEN som i Molo – Udsigt: coverets ting er hovedpersonerne, coverets bund fylder hele skærmen, og ord og mærker bliver skrevet i coverets eget materiale. Opskrift og værktøj: template/lys/cover/README.md. Er linket en musikvideo, så hent singlens cover (Deezer). Er coveret kun et ansigt eller ren tekst uden ting, sted eller materiale, så brug "farverne"'),
 }
 # id: (udseende, beskrivelse). Puljen af materialer. Er den ved at være tom for et udseende, så skriv nye ind
 MEDIER={
@@ -249,7 +249,10 @@ LOOK-TJEK, før resten bygges: lav 3 færdige prøvebilleder, og kør  python3 s
 SMAA=set('jeg vil gerne bruge brug kan du lave lav den det de en et i paa og eller er som med der ikke noget nogen til fra for af at stil stilen stile skill skills igen video videoen edit ligesom find findes saa men har min din'.split())
 def vis_klar(q): print(f"{'STIL' if q['gruppe']=='lys' else 'FLAD STILART'} {q['nr']}: {q['navn']}   (ser ud som: {q['ud']}, materiale: {q['medie']})\n{q['kort']}\n{kodetekst(q)}\nNy sang = ny idé fra sangen. Reglerne i CLAUDE.md gælder stadig (loop, vandmærke, note, slutkort).")
 def brug(navn):
-    n0=norm(navn);flad=re.search(r'\bflade?\b',n0);t=re.search(r'\b(?:stil|stilart|stilarten|nr|nummer) ?(?:nr|nummer)? ?(\d{1,2})\b',n0) or re.fullmatch(r'(\d{1,2})',n0);idenr=re.search(r'\bide(?:en)? ?(?:nr|nummer)? ?(\d{1,2})\b',n0);tal=int(t.group(1)) if t and not idenr else 0;stil=bool(re.search(r'\bstil(?:art|arten)? ?(?:nr|nummer)? ?\d',n0))
+    n0=norm(navn)
+    if re.search(r'\b(cover|coveret|covers|molo|udsigt|jetski)\b',n0) and not any(norm(k['navn']) in n0 for k in kartotek()):
+        print('COVERET BLIVER HELE VERDENEN (som Molo – Udsigt, brugeren 2026-12-30): '+COVER['hele stilen'][1]+'\nPrøvebillede: .claude/skills/lyrik-videos-dk/template/lys/cover/proeve.jpg\nBagefter: --gem med cover-rollen "hele stilen".');return 0
+    flad=re.search(r'\bflade?\b',n0);t=re.search(r'\b(?:stil|stilart|stilarten|nr|nummer) ?(?:nr|nummer)? ?(\d{1,2})\b',n0) or re.fullmatch(r'(\d{1,2})',n0);idenr=re.search(r'\bide(?:en)? ?(?:nr|nummer)? ?(\d{1,2})\b',n0);tal=int(t.group(1)) if t and not idenr else 0;stil=bool(re.search(r'\bstil(?:art|arten)? ?(?:nr|nummer)? ?\d',n0))
     # Fem ark har numre. Det nyeste vinder: 1-16 er DE 16 (ét klip på 10 sekunder efter hver reference, 2026-12-25). "lys stil 3" er de tolv fra 2026-12-24, "idé 3" de 12 idéer, og "flad stil 3" de otte flade
     lys=re.search(r'\blys(?:et)?\b',n0);ny16=[q for q in kartotek() if tal and q.get('nr')==tal] if not (flad or lys) else []
     if ny16:

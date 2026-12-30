@@ -65,7 +65,7 @@ function compose(t) { // returnerer det færdige scene-lærred
 // VANDMÆRKE: brugerens navn, svagt og gennemsigtigt, centreret lige under noten – på HELE videoen.
 //   NYT: farven følger baggrunden (lys papir -> mørk blæk, mørk baggrund -> hvid), så det altid kan ses men aldrig larmer.
 const NOTE = { text: 'POV: you started with a dollar and turned it to eight', t0: .2, t1: 4.1, fadeIn: .4, fadeOut: .5, y: 1240, maxW: 820, px: 44 };
-const WATERMARK = { text: 'MUSICFRAMES', y: 1310, px: 36, a: .32 };
+const WATERMARK = { text: 'MusicFrames', y: 1310, px: 36, a: .32 };
 function drawNote(c, t) {
   if (!NOTE.text || t < NOTE.t0 || t >= NOTE.t1) return;
   const a = eio(Math.min(after(t, NOTE.t0, NOTE.fadeIn), 1 - after(t, NOTE.t1 - NOTE.fadeOut, NOTE.fadeOut)));

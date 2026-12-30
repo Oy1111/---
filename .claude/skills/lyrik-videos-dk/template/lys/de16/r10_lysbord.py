@@ -17,6 +17,6 @@ def billede(n):
     a = float(np.clip((T0 + 3.4 - t) / .2, 0, 1)); a = float(ss(F.T - .30, F.T - .05, t)) if t > F.T - .4 else a
     if a > 0: F.maerkat(c, 1462, ['POV: du finder kassen med', 'Brancos gamle billeder'], 41, a); F.maerkat(c, 1612, ['Branco', 'Ingen introduktion (4x4)'], 29, a)
     f = F.skrift('inter-900.ttf', 34); f.setSubpixel(True); x = W / 2 - 104
-    for b_ in 'RAPFRADK': c.drawString(b_, x, 1770, f, F.G(255, .20, 4)); c.drawString(b_, x, 1770, f, F.G(30, .30)); x += f.measureText(b_) + 5
+    for b_ in 'RapFraDK': c.drawString(b_, x, 1770, f, F.G(255, .20, 4)); c.drawString(b_, x, 1770, f, F.G(30, .30)); x += f.measureText(b_) + 5
     q = S.toarray(colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType).astype(F.f32) / 255; return F.ud8(B * (1 - q[..., 3:]) + q[..., :3] + F._korn(n % 4))[..., ::-1]
 if __name__ == '__main__': import f16; f16.koer(billede, N)

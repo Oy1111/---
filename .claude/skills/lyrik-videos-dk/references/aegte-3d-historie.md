@@ -75,7 +75,7 @@ Preview-ark (24 frames fra eksemplet): `references/aegte-3d-preview.jpg`.
 ## 3. Koden (template/aegte-3d/)
 
 - `index.html`: tidslinjen. `LINES` er tekst med `*nøgleord*` og `ord@tid`; `r` som farve giver rød glød. `CAM`-keys består af tid, position, mål eller {yaw,pitch}, fov, blænde, easing og fokus. Desuden `SHK` (rystelser), `pumpState(t)`, `updWorld(t)` og `poseHands(t)`.
-  - 2D-laget lægger tekst, sang-pille, outro, RAPFRADK-vandmærke, bloom, vignet og korn ovenpå.
+  - 2D-laget lægger tekst, sang-pille, outro, RapFraDK-vandmærke, bloom, vignet og korn ovenpå.
   - Kontrakt: `renderAt(t)` (async), `TOTAL`, `window.ready`, `?scale=`.
   - `?foto=assets/rapper.jpg` sætter rapperens foto i lyskassen (det bliver sort-hvidt med kontrast).
 - `world.js`: tankstation, Netto + Lidl over vejen og køkken (KX=60) i samme scene.

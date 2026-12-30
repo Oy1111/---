@@ -1,6 +1,6 @@
 # King Von, Lil Durk - From The Hood (55,5 s, 1080×1920, 24 fps, looper)
 
-Stil: **Gips & Guld** (se `../SKILL.md`). Udsnit: sangen 1:36–2:31. Kun sangen som lyd. Version 2 (2026-12-23): engelsk outro, vandmærket MUSICFRAMES og et sømløst loop.
+Stil: **Gips & Guld** (se `../SKILL.md`). Udsnit: sangen 1:36–2:31. Kun sangen som lyd. Version 2 (2026-12-23): engelsk outro, vandmærket MusicFrames og et sømløst loop.
 
 ## Sådan bygges den igen
 1. Python med `bpy`, `opencv-python-headless`, `pillow`, `OpenEXR`, `numpy` (et andet miljø: `PY=/sti/til/python`).

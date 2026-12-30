@@ -56,7 +56,7 @@ TikTok-tekst-note som i brugerens referencer: SORT afrundet label (rgba(0,0,0,.8
 
 ## Vandmærke (ALTID)
 - Farven følger baggrunden: hvid ~.32 på mørkt, mørk blæk ~.29 på lyst (mål lysheden bag det i den færdige frame, `measureWM()`).
-Brugerens navn **MUSICFRAMES** centreret lige under noten (y≈1310): hvid ~.3 alpha, TikTok Sans 700 ~36 px, letterSpacing 4 px, svag skygge. Står på hele videoen (også i outroen og når noten er væk), tegnes øverst over alt andet. Referencerne har deres eget navn samme sted ("MusikFraFloor") – brug ALDRIG andres navn.
+Brugerens navn **MusicFrames** centreret lige under noten (y≈1310): hvid ~.3 alpha, TikTok Sans 700 ~36 px, letterSpacing 4 px, svag skygge. Står på hele videoen (også i outroen og når noten er væk), tegnes øverst over alt andet. Referencerne har deres eget navn samme sted ("MusikFraFloor") – brug ALDRIG andres navn.
 
 ## Graverede verdener (pengeseddel, kobberstik, frimærke)
 - Tegn ALDRIG linjerne selv: tegn en blød tone (gradienter, ellipser, et foto) og lad `engravePass()` lave intaglio-linjer pr. pixel (`templates/graverings-motor/`). Så får alle scener samme håndværk.

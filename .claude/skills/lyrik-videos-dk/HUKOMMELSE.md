@@ -4,6 +4,9 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
+- **2026-12-30 om morgenen dansk tid (nyeste ønske), lige efter Napoli, med videoen Molo, Benny Jamz – Udsigt:** "Tilføj nu update til watermark, lav det lidt mere nede, også lav det ikke alt stort, bare 'RapFraDK'. Også add så den laver stil fra sang coveret ligesom her. Men det gør den allerede, men se den her video, add også det til hukommelsen."
+  - **Vandmærket:** RapFraDK (engelske sange: MusicFrames, efter samme regel), ren halvfed skrift, midt for ved y 1445. Det er præcis dér, det sidder i den video, brugeren sendte. Gælder alt fra nu af, og Napoli er sendt igen med det.
+  - **Coveret:** det kan blive hele verdenen som i Udsigt. Set billede for billede, målt og prøvet på Molos cover: `template/lys/cover/README.md`. Lodtrækningen er sat op fra hver 11. til ca. hver 6. video, for i de 14 videoer før var det slet ikke sket. Tallet er Claudes bud og sagt til brugeren. Resten af gangene er coveret stadig kun farver, en ting eller slet ikke med ("ikke hele tiden", 2026-12-23).
 - **2026-12-30 om natten dansk tid (nyeste sang):** **Maluda – Napoli**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme nat** som *Uden for billedet*: hver linje er en story fra Italien, og så trækker kameraet sig ud af telefonen og viser, hvordan den er lavet derhjemme. 54,5 s, fordi det er 30 hele takter. De sidste to linjer af omkvædet og hele vers 2. Vers 1 er ikke med. At det hele er falsk, og at Napoli også er pizzeriaet på hjørnet, er min tolkning, og det er sagt til brugeren. Opskrift §BQ, motor `template/lys/udenfor/`. **Mangler: brugerens svar.**
 - **2026-12-30 lige efter midnat dansk tid:** **Kundo – Shen Mao**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme nat** som *Hotelfacaden*: Shen Mao er et hotel med 6400 vinduer, og hvert vindue er en billedprik, der tænder på ordet. 56,5 s, fordi det er 28 hele takter. Anden halvdel af omkvædet, hele vers 2, broen og sidste omkvæd. Vers 1 er ikke med. At Shen Mao er et hotel, er min tolkning, og det er sagt til brugeren. Opskrift §BP, motor `template/lys/hotel/`. **Mangler: brugerens svar.**
 - **2026-12-29 om aftenen:** **Finn Askew – Music All Over Her Body**, med link og tekst først og mp3'en lige efter: **"Make it 55 sec Long"**. **Videoen er lavet og sendt samme aften** som *Ledningen*: ét langt høretelefonkabel hen over hendes jeans, der på ordet strammer sig til det, han synger. 55,7 s, fordi det er 18 hele takter. Vers 1, omkvædet, broen og sidste omkvæd. To takter gentagelse er klippet ud, og vers 2 er ikke med. Engelsk sang, så MUSICFRAMES og LIKE / FOLLOW / COMMENT. Linket var en andens lyric-video, så der er ikke brugt billeder fra den. Opskrift §BO, motor `template/lys/ledning/`. **Mangler: brugerens svar.**
@@ -78,7 +81,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
   4. Teksten bliver også skrevet på tingene i scenen (display, mærkat, dug, skilt).
   5. Outroen foregår i samme verden (skilte på pinde, lysbordet, bonen).
 - **2026-12-23:** Stilen trækkes tilfældigt (fra 25-12 altid en ny, aldrig en gammel). 3D kun, når brugeren siger det (24-12, se øverst). (Erstatter "2,5D/3D altid" fra 12-09.)
-- **2026-12-23:** Vandmærke: RAPFRADK til danske sange, MUSICFRAMES til engelske. (Erstatter "RAPFRADK altid" og "MUSICFRAMES altid".)
+- **2026-12-23, rettet 2026-12-30:** Vandmærke: RapFraDK til danske sange, MusicFrames til engelske, ikke alt med stort, ved y 1445.
 - **2026-12-23:** Altid loop i billede og lyd ("AND REMEMBER MAKING IT LOOP"). Outro på engelsk, når sangen er engelsk.
 - **2026-12-21:** Gambling-ord censureres på skærmen (L*TTO), fordi TikTok fjerner dem. Rapperen (foto/musikvideo) kun i nogle edits. Ikke samme medie to gange i træk.
 - **2026-12-20:** Ægte ting frem for symboler: sedler, regninger, butikslogoer og produkter skal ligne de rigtige.
@@ -548,7 +551,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Hukommelsen, ikke processoren, er grænsen ved mange fotolag.** Fire processer med alle verdener blev slået ihjel. Glem de verdener, der er færdige (`HUSK=2`), og del filmen i sammenhængende stykker.
 - **Render og fil:** 1636 billeder tog 20 minutter med fire processer (hurtige træk koster op til 12 delbilleder), og crf 26 gav 40 MB.
 - **Mål sløringen på kameraet selv.** Faste tre delbilleder gav dobbelte kanter i hurtige træk. Nu bestemmer farten antallet, 1 til 12.
-- **Flyt vigtig tekst uden om vandmærket**, før hele filmen bygges. Det ligger altid ved y = 1000.
+- **Flyt vigtig tekst uden om vandmærket**, før hele filmen bygges. Det ligger ved y = 1445 fra 2026-12-30 (før: 1000).
 - **Et kunstnernavn på Deezer kan være flere personer.** Fem af de 23 fundne billeder til Maluda var andre folk. Her er kun coveret brugt.
 
 ## Lært af Hotelfacaden (2026-12-29)
@@ -594,7 +597,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Det samme billede to gange er stærkere end to nye.** "Her med dig" i solen med tomme omrids og "her med mig" om natten med blomster i dem er pointen i hele videoen.
 - **Lav pladerne én gang, og regn resten i numpy.** Tre plader af plænen (stråene op, trådt til den ene side, trådt til den anden) tog 13 minutter i Blender. Bagefter koster hvert billede cirka ét sekund, også når alt ændrer sig.
 - **Rapperens foto i et andet materiale virker med det samme,** når ansigtet er mindst 600 px bredt, og lyset i fotoet er strakt fra helt mørkt til helt lyst. Under 400 px kan ingen se, hvem det er.
-- **Læg vandmærkets plads ind i planen fra begyndelsen** (y 945-985). Skilte og lister skal have luft dér, ellers står der to ting oven i hinanden.
+- **Læg vandmærkets plads ind i planen fra begyndelsen** (y 1415-1475 fra 2026-12-30). Skilte og lister skal have luft dér, ellers står der to ting oven i hinanden.
 - **Lodtrækningen må ændres på ét punkt, når sangen siger det:** et fyrtårn i mørke passer ikke til en sommerpark, og videoen før var også mørk. Skriv hvorfor.
 - **`skaerme.sms` og `opkald` har hver sit klokkeslæt.** Sæt det samme på begge.
 

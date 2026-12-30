@@ -143,7 +143,7 @@ function outro(t){if(t<21.45||t>26.3)return;const fo=1-lin(t,25.9,26.3);const ro
  rows.forEach((r_,i)=>{const t0=21.5+i*.25;if(t<t0)return;const a=clamp((t-t0)/.12)*fo,dx=(1-eo(clamp((t-t0)/.18)))*-40*k;const y=(1180+i*118)*k;X.save();X.globalAlpha=a;X.translate(dx,0);
   X.shadowColor='rgba(0,0,0,.7)';X.shadowBlur=16*k;icon(i,120*k,y-30*k,1.7*k);X.font=`${92*k}px Anton`;X.fillStyle='#fff';X.fillText(r_[0],178*k,y);const w=X.measureText(r_[0]).width;X.font=`500 ${36*k}px Inter`;X.fillText(r_[1],(190*k)+w,y-6*k);X.restore()});
  if(t>22.3){X.save();X.globalAlpha=clamp((t-22.3)/.15)*fo*.85;X.font=`500 ${30*k}px Inter`;X.fillStyle='#eee';X.shadowColor='rgba(0,0,0,.6)';X.shadowBlur=12*k;X.fillText('og ønsk det næste nummer',120*k,1500*k);X.restore()}}
-function watermark(){X.save();X.globalAlpha=.16;X.font=`${44*k}px Anton`;X.textAlign='center';X.fillStyle='#fff';X.letterSpacing=`${7*k}px`;X.fillText('RAPFRADK',540*k,975*k);X.restore()}
+function watermark(){X.save();X.globalAlpha=.16;X.font=`600 ${38*k}px Inter`;X.textAlign='center';X.fillStyle='#fff';X.letterSpacing='0px';X.fillText('RapFraDK',540*k,1459*k);X.restore()}
 // ---------- render én frame ----------
 const VIG=FIN.vig(W,H,{stops:[[0,1],[.4,1],[.62,.86],[.8,.68],[1,.5]]});
 const lag=M.mk(W,H),LX=lag.getContext('2d');

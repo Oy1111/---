@@ -25,7 +25,7 @@ def ik(k,s=92): return ikon(k,s)
 SPROG='en'        # 'en' eller 'da': brug samme sprog som sangen
 TEKST={'en':([('heart','LIKE','if it hit different'),('check','FOLLOW','for more'),('bubble','COMMENT','what you think')],'and request the next song','&'),
  'da':([('heart','LIKE','hvis den ramte'),('check','FØLG','for mere'),('bubble','SKRIV','hvad du synes')],'og ønsk det næste nummer','og')}
-ROWS,SUB,OG=TEKST[SPROG]; NAVN='MUSICFRAMES'      # NAVN: vandmærket
+ROWS,SUB,OG=TEKST[SPROG]; NAVN='MusicFrames'      # NAVN: vandmærket
 def out_(u): u=min(1,max(0,u)); v=u-1; return 1+v*v*(2.7*v+1.7)
 # ---------- layout ----------
 CAP=49; ICO=60; GA=17; YR=1408; DY=87; TD=54.42      # TD: her dykker kameraet, og rækkerne ryger forbi med vejen
@@ -68,7 +68,7 @@ def outro(t,sprite):
 VX,VY,VC=540,1486,31      # midte-x, grundlinje, versalhøjde
 @functools.lru_cache(None)
 def vm(sprite):
-    """MUSICFRAMES med billedramme-hjørner; (alfa, x0, y0) i forhold til midten af grundlinjen"""
+    """MusicFrames med billedramme-hjørner; (alfa, x0, y0) i forhold til midten af grundlinjen"""
     s=sprite(NAVN,'n',VC,'cream',.115); a=s['a'].copy(); h,w=a.shape; ss_=4; m=np.zeros((h*ss_,w*ss_),np.uint8); L=-s['x0']-17; Rr=-s['x0']+s['w']+17-.115*VC; T_=-s['y0']-VC-15; B=-s['y0']+15; e=13; th=2.7
     for x,y,dx,dy in((L,T_,1,1),(Rr,T_,-1,1),(L,B,1,-1),(Rr,B,-1,-1)):
         for (x1,y1),(x2,y2) in(((x,y),(x+dx*e,y+dy*th)),((x,y),(x+dx*th,y+dy*e))): cv2.rectangle(m,(round(min(x1,x2)*ss_),round(min(y1,y2)*ss_)),(round(max(x1,x2)*ss_),round(max(y1,y2)*ss_)),255,-1)

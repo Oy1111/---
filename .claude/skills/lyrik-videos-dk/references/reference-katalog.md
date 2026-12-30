@@ -215,3 +215,11 @@ Brugeren om de 12 flade idéer: "det er ikke den rigtige stil … det ligner ikk
 4. **Dybde:** noget helt tæt på er sløret, og kameraet glider lidt.
 5. **Teksten er ren:** Anton i creme, hvid eller sort. En lille linje på 95-135 px og ét nøgleord på ca. 225 px, mellem 13 og 31 % nede. Ordene tændes ét ad gangen, næste ord står svagt gråt, og den forrige linje falmer. Hvert bogstav står en anelse skævt.
 6. **Skift som et kamera:** whip-pan med sløring, lyset slukkes, eller noget kører tæt forbi.
+
+## Sæt Z: coveret bliver hele verdenen (brugeren 2026-12-30)
+
+| Video | Idéen i én sætning | Hvad den er lavet af | Det, vi tager |
+|---|---|---|---|
+| Molo, Benny Jamz – Udsigt (28 s) | coverets turkise hav, træbåd og jetskier er hele videoen, og kølvandet skriver ordene | havet oppefra fra coveret, fritlagte både, rigtige havfotos fra nye vinkler i samme farve, skum som skrift og logoer, ét rødt mærke | bund, ting, materiale og farver fra coveret; båden er I'et i UDSIGT; ny scene hvert 1,0-1,8 s; skum som overgang; begynder og slutter i coveret |
+
+Brugeren: "add også såen så den laver stil fra sang coveret ligesom her. Men det gør den allerede, men se den her video, add også det til hukommelsen". Set billede for billede og målt i `template/lys/cover/README.md`. I de 14 videoer før den var coveret ikke hele verdenen en eneste gang, så lodtrækningen er sat op fra hver 11. til hver 6. video.

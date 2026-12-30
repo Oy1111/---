@@ -244,7 +244,7 @@ def _maerkat():
     F = skrift(43, 'inter-600'); w = F.measureText(MAERKAT); S = skia.Surface(W, 110); c = S.getCanvas(); c.clear(0); c.drawRoundRect(skia.Rect.MakeXYWH(540 - w / 2 - 34, 8, w + 68, 88), 30, 30, P((14, 14, 14), .93)); c.drawString(MAERKAT, 540 - w / 2, 67, F, P((255, 255, 255))); return S.makeImageSnapshot()
 @B_
 def _vand():
-    F = skrift(31, 'inter-900'); s = 'RAPFRADK'; w = F.measureText(s) + 7 * 4; S = skia.Surface(W, 60); c = S.getCanvas(); c.clear(0xFF000000); X = 540 - w / 2
+    F = skrift(31, 'inter-900'); s = 'RapFraDK'; w = F.measureText(s) + 7 * 4; S = skia.Surface(W, 60); c = S.getCanvas(); c.clear(0xFF000000); X = 540 - w / 2
     for q in s: c.drawString(q, X, 42, F, P((255, 255, 255))); X += F.measureText(q) + 4
     return S.toarray()[..., :1].astype(f32) / 255
 def side(i, t, n):

@@ -15,7 +15,7 @@ direkte i forced alignment (MMS-FA på vokal-stemmen) i vinduer, der er klippet 
 **Stil:** glat 404-nat-gradient (N11/N14, gradient-nat-lyric-stil). Navy-gradient-himmel, måne med glød og lyskegle, København med
 varme vinduer og et kobbergrønt spir og en kuppel, bokeh og regn. Rim-light-silhuetter. Teksten er marmor-Anton med accent-ord i kursiv
 Playfair rød-pink (#ff5b6e) med glød, fader og skalerer ind på 1'ere. Kameraet laver langsom dolly-in, bob på beatet og rystelse,
-RGB-split og blitz på nøgleordene. Let korn, vignet og vandmærke RAPFRADK.
+RGB-split og blitz på nøgleordene. Let korn, vignet og vandmærke RapFraDK.
 
 **Indhold (sikkert):** ingen våben, ingen stoffer, ingen fotos. Sangens slang vises bogstaveligt:
 "varer" = flyttekasser, "trapper" = trapper (dansk ordspil), "keys" = nøgler på et klaver, "bando" = et tilnagglet hus,

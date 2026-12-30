@@ -13,4 +13,4 @@
 - **Ingen lydeffekter:** lyden er kun sangen (udsnit, 12 ms mikro-fade, limiter). Plaskene er kun billede.
 - **Skrift:** Fredoka (SIL Open Font License 1.1, `fonts/OFL-fredoka.txt`, "Copyright 2016 The Fredoka Project Authors") og
   Inter (SIL OFL 1.1, `fonts/OFL-inter.txt`), hentet via Fontsource (npm `@fontsource/fredoka` 5.3.1).
-- **Vandmærke:** RAPFRADK (brugerens eget navn). Ingen vandmærker, handles eller TikTok-logo fra referencerne.
+- **Vandmærke:** RapFraDK (brugerens eget navn). Ingen vandmærker, handles eller TikTok-logo fra referencerne.

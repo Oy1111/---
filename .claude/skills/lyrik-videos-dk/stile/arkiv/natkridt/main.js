@@ -49,7 +49,7 @@ function chalkTip(g, tp, t, cam) {
 
 // ---------- NOTE + VANDMÆRKE (brugerens faste regler) ----------
 const NOTE = { text: 'King Von told his whole childhood in one verse', t0: .2, t1: 4.1, fadeIn: .4, fadeOut: .5, y: 1240, maxW: 820, px: 44 };
-const WATERMARK = { text: 'MUSICFRAMES', y: 1310, px: 36, a: .32 };
+const WATERMARK = { text: 'MusicFrames', y: 1310, px: 36, a: .32 };
 function rrect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 function drawNote(c, t) {
   if (!NOTE.text || t < NOTE.t0 || t >= NOTE.t1) return;

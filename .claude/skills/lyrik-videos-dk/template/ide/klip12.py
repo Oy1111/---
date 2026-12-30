@@ -25,7 +25,7 @@ def billede(t):
         a = 1 - fra(t, 3.75, .15) if t < 12 else fra(t, TID - .17, .15)
         if a > 0: pille(c, 'POV: 12 nye idéer til danske sange', 540, 108, 42, 1., a)
         pille(c, 'NR. %d' % n, 540, 1873, 44, 1 + .16 * math.exp(-9 * q) * math.cos(q * 22))
-        tekst(c, 'RAPFRADK', 540, 992, 'halvsmal', 40, P('#000000', .20, streg=4), sp=.30); tekst(c, 'RAPFRADK', 540, 992, 'halvsmal', 40, P('#ffffff', .36), sp=.30)
+        tekst(c, 'RapFraDK', 540, 992, 'halvsmal', 40, P('#000000', .20, streg=4), sp=.30); tekst(c, 'RapFraDK', 540, 992, 'halvsmal', 40, P('#ffffff', .36), sp=.30)
     return tegn(u, f)
 if __name__ == '__main__':
     cv2.setNumThreads(int(os.environ.get('TR', 1))); v = sys.argv

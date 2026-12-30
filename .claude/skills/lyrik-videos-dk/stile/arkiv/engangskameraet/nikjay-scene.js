@@ -311,7 +311,7 @@ function renderAt(t){t=Math.min(Math.max(t,0),TOTAL-1e-3);
  if(k>=0){const d=t-PR[k].t;if(d<.3){const night=t>16&&t<40;M.fillStyle=`rgba(255,251,242,${(night?.62:.42)*Math.exp(-d*15)})`;M.fillRect(0,0,W,H)}}
  outro(M,t);
  M.setTransform(SC,0,0,SC,(b.dx*.35+sh0.dx*.3*gate)*SC,(b.dy*.35+sh0.dy*.3*gate)*SC);drawText(t);
- M.setTransform(1,0,0,1,0,0);M.globalAlpha=1;M.globalCompositeOperation='source-over';FIN.watermark(M,W*SC,H*SC,'RAPFRADK');FIN.grain(M,t,W*SC,H*SC,.045,.16,SC);M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over'}
+ M.setTransform(1,0,0,1,0,0);M.globalAlpha=1;M.globalCompositeOperation='source-over';FIN.watermark(M,W*SC,H*SC,'RapFraDK');FIN.grain(M,t,W*SC,H*SC,.045,.16,SC);M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over'}
 
 // ================= forberedelse =================
 const FONTS=[['Anton','fonts/anton-latin-400-normal.woff2',{weight:'400'}],['Inter','fonts/inter-latin-600-normal.woff2',{weight:'600'}],['Inter','fonts/inter-latin-800-normal.woff2',{weight:'800'}],

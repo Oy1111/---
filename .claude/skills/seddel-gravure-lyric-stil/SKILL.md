@@ -24,4 +24,4 @@ Svar på dansk. Motor og regler fra `lyric-video-ultimate` (fuldskærm, ord-sync
 - Mørke scener: teksten kræver papir-dis øverst; UV-scener kræver lys blækfarve.
 - 55 s render ≈ 7 min med concurrency 4.
 
-> **Nyeste regler går forud (2026-12-24):** repoets `CLAUDE.md` og skillet `lyrik-videos-dk` bestemmer over det, der står her: sømløst loop, vandmærke (RAPFRADK på danske sange, MUSICFRAMES på engelske), kort note de første 4 sekunder, kun sangens egen lyd, ægte logoer og danske penge, LIKE / FØLG / SKRIV til sidst, og en ny idé fra sangen hver gang.
+> **Nyeste regler går forud (2026-12-24):** repoets `CLAUDE.md` og skillet `lyrik-videos-dk` bestemmer over det, der står her: sømløst loop, vandmærke (RapFraDK på danske sange, MusicFrames på engelske, nederst midt for ved y 1445), kort note de første 4 sekunder, kun sangens egen lyd, ægte logoer og danske penge, LIKE / FØLG / SKRIV til sidst, og en ny idé fra sangen hver gang.

@@ -291,8 +291,8 @@ def kamera(I,f,t):
     return zoom(I,z,*c) if z>1.0008 else I
 @functools.lru_cache(1)
 def _vm():
-    q=lav(560,90,lambda c:skriv(c,'MUSICFRAMES',280,62,'anton',38,pn((1,1,1)),0,12))[...,3].astype(f32); q=q/max(q.max(),1e-6); return q[...,None],cv2.GaussianBlur(np.minimum(1,cv2.GaussianBlur(q,(0,0),7)*2.4),(0,0),3)[...,None]
-def vandm(I,y=992):
+    q=lav(560,90,lambda c:skriv(c,'MusicFrames',280,62,'inter-600',38,pn((1,1,1)),0,0))[...,3].astype(f32); q=q/max(q.max(),1e-6); return q[...,None],cv2.GaussianBlur(np.minimum(1,cv2.GaussianBlur(q,(0,0),7)*2.4),(0,0),3)[...,None]
+def vandm(I,y=1397):
     """vandmaerket: hvidt med en bloed skygge paa moerkt, moerkt uden skygge paa lyst, saa det kan laeses overalt"""
     q,s=_vm(); h,w=q.shape[:2]; x=(I.shape[1]-w)//2; U=I[y:y+h,x:x+w]; l=cv2.GaussianBlur(U.mean(2),(0,0),15)[...,None]; b=np.clip((l-.46)/.16,0,1); U[:]=U*(1-.34*s*(1-b)); k=q*(.40+.06*b); U[:]=U*(1-k)+k*(1-.92*b)
 def billede(t,ren=False):

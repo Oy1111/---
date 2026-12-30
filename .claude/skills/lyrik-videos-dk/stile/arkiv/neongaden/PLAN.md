@@ -11,7 +11,7 @@ med flimmer. Nøgleord har egen farve, småord er små og lyserøde.
   regn og vandkrusninger er periodiske over 54 s.
 - **Lys:** slukket rør = mørkt glas med højlys; tændt rør = farvet kant + hvidglødende kerne + bloom (kvart opløsning, blur 2/9/30 px,
   'lighter'), som også lyser murstenene op. Den våde gade spejler de nederste 740 px (vendt, krusninger i 36 striber).
-- **Finish:** regn i to parallakse-lag + plask-ringe, korn, vignet, RAPFRADK midt i billedet. **Ingen SFX.**
+- **Finish:** regn i to parallakse-lag + plask-ringe, korn, vignet, RapFraDK midt i billedet. **Ingen SFX.**
 
 | facade | tid | linjer | skilt / handling |
 |---|---|---|---|

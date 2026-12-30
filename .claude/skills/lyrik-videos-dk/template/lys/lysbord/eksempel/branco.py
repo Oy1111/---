@@ -98,7 +98,7 @@ def billede(n):
     if t > T - .4: a = float(ss(T - .30, T - .05, t))
     if a > 0: maerkat(c, 1150, ['POV: du finder kassen med', 'Brancos gamle billeder'], 41, a); maerkat(c, 1316, ['Branco', 'Ingen introduktion (4x4)'], 29, a)
     f = skrift('inter-900.ttf', 34); f.setSubpixel(True); x = W / 2 - 104
-    for i, b_ in enumerate('RAPFRADK'): c.drawString(b_, x, 1770, f, G(255, .20, 4)); c.drawString(b_, x, 1770, f, G(30, .30)); x += f.measureText(b_) + 5
+    for i, b_ in enumerate('RapFraDK'): c.drawString(b_, x, 1770, f, G(255, .20, 4)); c.drawString(b_, x, 1770, f, G(30, .30)); x += f.measureText(b_) + 5
     q = S.toarray(colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType).astype(f32) / 255; O_ = B * (1 - q[..., 3:]) + q[..., :3]; return ud8(O_ + _korn(n % 4))[..., ::-1]
 if __name__ == '__main__':
     import subprocess

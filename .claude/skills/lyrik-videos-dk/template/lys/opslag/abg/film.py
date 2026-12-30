@@ -318,7 +318,7 @@ def billede(t, tekst_=True):
     L = s.lys(la, hi, ef, ke); p = ((t - BE) % SLAG) / SLAG; z = 1.014 + .007 * math.exp(-5 * p); x, y = ryst(t); u = 2 * math.pi * (t - S0) / SL; x += 3 * math.sin(7 * u); y += 3 * math.sin(11 * u + 1); M = f32([[z, 0, 540 - z * 540 + x], [0, z, 960 - z * 960 + y]]); L = cv2.warpAffine(L, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     n = (t - S0) % SL; I = fremkald(L, n, eks=1.18, gloed=.09, vig=.85, tone=((.0, .006, .018), (.012, .0, -.012)))
     if tekst_: tekst_paa(I, t); maerkat(I, 'POV: anybody can take one', t - S0, til=4., y=1516, fra=.12)
-    return vandmaerke(I, 'MUSICFRAMES')
+    return vandmaerke(I, 'MusicFrames')
 u8 = lambda I: (np.clip(I, 0, 1) * 255 + .5).astype(np.uint8)[..., ::-1]
 if __name__ == '__main__':
     A = sys.argv[1:]

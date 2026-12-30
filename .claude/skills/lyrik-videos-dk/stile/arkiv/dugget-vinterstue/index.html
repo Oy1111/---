@@ -4,7 +4,7 @@
      bogstaverne ser man den ÆGTE nat udenfor (Open Images-fotos, CC BY 2.0, ét pr. linje). Dråber løber ned fra stregerne,
      ånde dugger ruden til mellem linjerne, og på "Velkommen winter season" vokser rimfrosten ind fra kanterne.
      Stearinlys og telefon på vindueskarmen. Loop: en sidste ånde dugger alt til, og Tivoli står bag duggen som i frame 0.
-     Vandmærke RAPFRADK. Kontrakt: #c, renderAt(t), TOTAL, window.ready, ?scale= -->
+     Vandmærke RapFraDK. Kontrakt: #c, renderAt(t), TOTAL, window.ready, ?scale= -->
 <style>
 @font-face{font-family:GH;src:url(fonts/gochi-hand-latin-400-normal.woff2)}
 @font-face{font-family:Kalam;font-weight:700;src:url(fonts/kalam-latin-700-normal.woff2)}
@@ -133,7 +133,7 @@ function renderAt(t){T=t;
  // 4. kamera (håndholdt), korn, vignet, støv, vandmærke
  reset(M);M.fillStyle='#0b0b0d';M.fillRect(0,0,CW,CH);const cm=camAt(t);M.setTransform(SC,0,0,SC,0,0);M.translate(540+cm.dx,960+cm.dy);M.rotate(cm.rot);M.scale(cm.s,cm.s);M.translate(-540,-960);M.imageSmoothingQuality='high';M.drawImage(OUT,0,0,W,H);
  reset(M);M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);reset(M);FIN.grain(M,t,CW,CH,.04,.16);FIN.dust(M,t,CW,CH,false,.5);
- reset(M);M.save();M.setTransform(SC,0,0,SC,0,0);M.globalAlpha=.3;M.font='40px Anton';M.letterSpacing='12px';M.textAlign='center';M.lineJoin='round';M.lineWidth=3.5;M.strokeStyle='rgba(28,20,12,.95)';M.strokeText('RAPFRADK',540,978);M.shadowColor='rgba(0,0,0,.5)';M.shadowBlur=5*SC;M.fillStyle='#ffffff';M.fillText('RAPFRADK',540,978);M.restore()}
+ reset(M);M.save();M.setTransform(SC,0,0,SC,0,0);M.globalAlpha=.3;M.font='40px Anton';M.letterSpacing='12px';M.textAlign='center';M.lineJoin='round';M.lineWidth=3.5;M.strokeStyle='rgba(28,20,12,.95)';M.strokeText('RapFraDK',540,978);M.shadowColor='rgba(0,0,0,.5)';M.shadowBlur=5*SC;M.fillStyle='#ffffff';M.fillText('RapFraDK',540,978);M.restore()}
 Promise.all([...['40px GH','700 40px Kalam','40px Anton','40px "DejaVu Sans"'].map(f=>document.fonts.load(f,'حبيبتي abc')),
  ...IMGN.map(k=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{IMG[k]=im;ok()};im.onerror=()=>no(new Error('billede '+k));im.src='assets/'+k+'.jpg'}))]).then(()=>{
  buildTextures();buildFrost();buildSnow();VIG=FIN.vig(CW,CH,{stops:[[0,1],[.4,1],[.62,.92],[.78,.8],[.9,.68],[1,.6]]});

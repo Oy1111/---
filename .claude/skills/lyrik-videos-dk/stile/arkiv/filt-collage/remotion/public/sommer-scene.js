@@ -10,7 +10,7 @@
 // Udsnit: sang 18,5–73,37 s (præcis 24 takter) = vers 1 + omkvæd ×2. LOOPER: sidste frame = første frame, beatet fortsætter rent.
 // INGEN SFX: lyden er kun sangen. Producer-tagget før verset er fjernet (instrumental-stem de første 2 s).
 // Kunstneren vises IKKE (ingen fotos). Navne (Zeppy, Loke Lund, Anker) står kun som tekst. Ingen alkohol, ingen logoer.
-// Sedler er stiliserede filt-sedler, aldrig 1:1. Brugerens eget vandmærke RAPFRADK er med.
+// Sedler er stiliserede filt-sedler, aldrig 1:1. Brugerens eget vandmærke RapFraDK er med.
 (function(){
 'use strict';
 const PI=Math.PI,TAU=PI*2;
@@ -468,7 +468,7 @@ function renderAt(t){t=Math.min(Math.max(t,0),TOTAL-1e-3);const ts=step(t);TS=ts
  M.setTransform(SC,0,0,SC,0,0);M.translate(b.dx*.5+sh.dx*.35,b.dy*.5+sh.dy*.35);drawLines(t);introTitle(t);
  M.setTransform(SC,0,0,SC,0,0);title(t);outro(t);
  M.setTransform(1,0,0,1,0,0);
- FIN.watermark(M,W*SC,H*SC,'RAPFRADK');FIN.grain(M,t,W*SC,H*SC,.04,.15,SC);FIN.dust(M,t,W*SC,H*SC,false,.35);M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over'}
+ FIN.watermark(M,W*SC,H*SC,'RapFraDK');FIN.grain(M,t,W*SC,H*SC,.04,.15,SC);FIN.dust(M,t,W*SC,H*SC,false,.35);M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over'}
 
 const FONTS=[['Anton','fonts/anton-latin-400-normal.woff2',{}],['Play','fonts/playfair-display-latin-400-italic.woff2',{style:'italic'}],['Play7','fonts/playfair-display-latin-700-italic.woff2',{style:'italic'}]];
 const fontsP=Promise.all(FONTS.map(([fam,src,desc])=>{const f=new FontFace(fam,`url(${BASE}${src})`,desc);document.fonts.add(f);return f.load().catch(()=>null)}));

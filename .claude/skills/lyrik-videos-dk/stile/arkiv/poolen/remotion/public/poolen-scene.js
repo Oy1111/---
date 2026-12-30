@@ -283,7 +283,7 @@ function renderAt(t){t=Math.min(Math.max(t,0),TOTAL-1e-3);
  // top-skygge bag teksten (dyb ende)
  M.setTransform(SC,0,0,SC,0,0);const sg=M.createLinearGradient(0,0,0,720);sg.addColorStop(0,'rgba(4,30,50,.42)');sg.addColorStop(1,'rgba(4,30,50,0)');M.fillStyle=sg;M.fillRect(0,0,W,720);
  M.setTransform(SC,0,0,SC,(b.dx*.35+sh0.dx*.3*gate)*SC,(b.dy*.35+sh0.dy*.3*gate)*SC);drawText(M,t);
- M.setTransform(1,0,0,1,0,0);M.globalAlpha=1;M.globalCompositeOperation='source-over';FIN.watermark(M,W*SC,H*SC,'RAPFRADK');FIN.grain(M,t,W*SC,H*SC,.04,.14,SC);M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over'}
+ M.setTransform(1,0,0,1,0,0);M.globalAlpha=1;M.globalCompositeOperation='source-over';FIN.watermark(M,W*SC,H*SC,'RapFraDK');FIN.grain(M,t,W*SC,H*SC,.04,.14,SC);M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over'}
 
 // ================= forberedelse =================
 const FONTS=[['Fredoka','fonts/fredoka-latin-500-normal.woff2','500'],['Fredoka','fonts/fredoka-latin-600-normal.woff2','600'],['Fredoka','fonts/fredoka-latin-700-normal.woff2','700'],['Inter','fonts/inter-latin-800-normal.woff2','800']];

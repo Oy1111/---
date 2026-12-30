@@ -126,7 +126,7 @@ def billede(t):
     if abs(ry) > .4: o = cv2.warpAffine(o, np.float32([[1.016, 0, -.008 * W + ry * .5], [0, 1.016, -.008 * H + ry]]), (W, H), borderMode=cv2.BORDER_REFLECT)
     a = finish(o.astype(np.float32) / 255, t, korn=.026, vignet=.16); S = skia.Image.fromarray(np.ascontiguousarray((np.dstack([a, np.ones((H, W), np.float32)]) * 255 + .5).astype(np.uint8)), colorType=skia.kRGBA_8888_ColorType); F = skia.Surface(W, H); c = F.getCanvas(); c.drawImage(S, 0, 0)
     if t < 4.: al = blod(del_(t, .02, .22)) * (1 - blod(del_(t, 3.75, 3.98))); s = 'PRØVE: ordene bliver til ting'; w = bredde(s, 'let', 42) + 76; c.drawRoundRect(rekt(540 - w / 2, 140, w, 84), 24, 24, P((.03, .03, .04), .92 * al)); tekst(c, s, 540, 197, 'let', 42, P((1, 1, 1), al))
-    tekst(c, 'RAPFRADK', 540, 1838, 'halvsmal', 40, P((1, 1, 1), .42), .12); return F.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[..., :3]
+    tekst(c, 'RapFraDK', 540, 1838, 'halvsmal', 40, P((1, 1, 1), .42), .12); return F.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[..., :3]
 def _del(a):
     import subprocess; i0, i1, ud_ = a; p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'veryfast', '-threads', '1', '-pix_fmt', 'yuv420p', ud_], stdin=subprocess.PIPE)
     for i in range(i0, i1): p.stdin.write(np.ascontiguousarray(billede(i / FPS)).tobytes())

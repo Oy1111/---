@@ -14,7 +14,7 @@
 // sovende -> instinkt-lyn -> op, øjet igen, og til sidst titlen som revne fotostrimler + outro.
 // Udsnit: sang 29,823-83,823 (omkvæd 2. halvdel + vers 1 + omkvæd), præcis 36 takter. Akkorderne ved sømmen matcher (chroma 0,99).
 // LOOPER: titel/outro går ud, og åbningsbilledet (øjet med det sorte låg) glider ind som revne strimler -> sidste frame = første frame.
-// INGEN SFX: lyden er kun sangen. Brugerens eget vandmærke RAPFRADK er med.
+// INGEN SFX: lyden er kun sangen. Brugerens eget vandmærke RapFraDK er med.
 (function(){
 'use strict';
 const PI=Math.PI,TAU=PI*2;
@@ -620,7 +620,7 @@ function renderAt(t){t=Math.min(Math.max(t,0),TOTAL-1e-3);STEP=Math.floor(t*15+1
   x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.filter='none';x.globalCompositeOperation=p?'destination-in':'destination-out';x.drawImage(mask,0,0,W*SC,H*SC);x.globalCompositeOperation='source-over'}
  PAL=0;X=M;M.setTransform(1,0,0,1,0,0);M.globalAlpha=1;M.filter='none';M.drawImage(TL[0],0,0);M.drawImage(TL[1],0,0);
  M.setTransform(1,0,0,1,0,0);
- FIN.watermark(M,W*SC,H*SC,'RAPFRADK');FIN.grain(M,t,W*SC,H*SC,.07,.26,SC);FIN.dust(M,t,W*SC,H*SC,true,1.1);FIN.film(M,t,W*SC,H*SC,{dark:true,flicker:.03,scratch:.35});
+ FIN.watermark(M,W*SC,H*SC,'RapFraDK');FIN.grain(M,t,W*SC,H*SC,.07,.26,SC);FIN.dust(M,t,W*SC,H*SC,true,1.1);FIN.film(M,t,W*SC,H*SC,{dark:true,flicker:.03,scratch:.35});
  M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over'}
 
 const FONTS=[['Anton','fonts/anton-latin-400-normal.woff2',{}],['Play','fonts/playfair-display-latin-400-italic.woff2',{style:'italic'}],['Play7','fonts/playfair-display-latin-700-italic.woff2',{style:'italic'}]];

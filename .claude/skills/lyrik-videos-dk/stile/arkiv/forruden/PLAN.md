@@ -8,7 +8,7 @@ lygterne ligger udenfor. Ruden **dugger til** (fingerskrift i duggen, dryp), **f
   spejling, biler og skilte sorteret efter dybde) → regndråber på ruden → frost → ting på ruden udefra (p-bøder, avis) →
   viskere → **dug indefra** (sløret, lysnet kopi af billedet maskeret af en dug-tæthed; fingerstreger skærer dugget væk) →
   kabinen (loft, solskærme, A-stolper, instrumentbræt med ure, bakspejl, telefon i holder, rat, sele) → undertekst → outro →
-  RAPFRADK → korn → vignet.
+  RapFraDK → korn → vignet.
 - **Fart og loop:** strækningen er integralet af farten og skaleret, så den ender på et helt antal lygte-afstande (30 m). Rat,
   kurve og panorering er 0 i begge ender, og ingen biler eller skilte er i nærheden af sømmen. Regndråber, der er fejet væk,
   kommer igen efter 0,3–3,8 s.

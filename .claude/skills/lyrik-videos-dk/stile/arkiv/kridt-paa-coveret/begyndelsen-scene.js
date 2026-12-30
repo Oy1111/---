@@ -9,7 +9,7 @@
 //    sure ansigter, kulørte blade, sladderblad, mikrofoner + blitz). Én accentfarve: sikkerhedslysets rød.
 //  • slut: coverfotoet kommer tilbage midt i blitzregnen, titel + LIKE/FØLG/SKRIV, så videoen looper.
 // Udsnit: sang 40,75–95,75 s = vers-linje 1–18. Linjerne med n-ordet, stoffer, "kælling" og bordeller er IKKE med.
-// Våben og stoffer tegnes ALDRIG. Ingen logoer, handles eller watermarks fra referencer. Brugerens eget vandmærke RAPFRADK er med.
+// Våben og stoffer tegnes ALDRIG. Ingen logoer, handles eller watermarks fra referencer. Brugerens eget vandmærke RapFraDK er med.
 (function(){
 'use strict';
 const PI=Math.PI,TAU=PI*2,D2R=PI/180;
@@ -464,7 +464,7 @@ function renderAt(t){t=Math.min(Math.max(t,0),TOTAL-1e-3);TN=t;const ts=Math.flo
  M.translate(b.dx*.6+sh.dx*.4,b.dy*.6+sh.dy*.4);drawLines(t);introTitle(t);
  M.setTransform(SC,0,0,SC,0,0);outro(t);title(t);
  M.setTransform(1,0,0,1,0,0);FIN.film(M,t,W*SC,H*SC,{dark:true,flicker:.03,scratch:.4});
- FIN.watermark(M,W*SC,H*SC,'RAPFRADK');FIN.grain(M,t,W*SC,H*SC,.06,.3,SC);FIN.dust(M,t,W*SC,H*SC,true,.7);M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over'}
+ FIN.watermark(M,W*SC,H*SC,'RapFraDK');FIN.grain(M,t,W*SC,H*SC,.06,.3,SC);FIN.dust(M,t,W*SC,H*SC,true,.7);M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over'}
 
 function makeBG(){const c=mk(W*SC,H*SC),x=c.getContext('2d');x.drawImage(FIN.paper(W*SC,H*SC,{col:'#4b4a46',dark:true,seed:5,mott:1.7,fib:500,specks:240}),0,0);x.setTransform(SC,0,0,SC,0,0);
  let g=x.createRadialGradient(540,880,60,540,920,1180);g.addColorStop(0,'rgba(160,158,152,.42)');g.addColorStop(.5,'rgba(90,89,85,.1)');g.addColorStop(1,'rgba(6,6,6,.72)');x.fillStyle=g;x.fillRect(0,0,W,H);

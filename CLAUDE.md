@@ -17,11 +17,12 @@
 ## Linket og coveret (brugeren 2026-12-23 kl. 19.23)
 
 - **Kig altid på det YouTube-link, brugeren sender:** `python3 stile/link.py LINK mappe`. Den henter coveret og tre billeder fra selve videoen og siger, hvad det er. (YouTube selv er blokeret her, men billederne kan hentes.)
-- **Coveret styrer kun nogle få gange hele stilen** ("du skal ikke hele tiden bruge coveret til at lave en stil … det skal du kun gøre nogle få gange"). `vaelg_stil.py` trækker coverets rolle hver gang:
+- **Coveret må gerne blive til hele verdenen, ca. hver 6. gang** (brugeren 2026-12-30, nyeste, med videoen Molo, Benny Jamz – Udsigt: "så den laver stil fra sang coveret ligesom her"; hvor tit er Claudes bud, brugeren har ikke sagt et tal). Coverets ting er hovedpersonerne, coverets bund fylder skærmen, og ord og mærker bliver skrevet i coverets eget materiale, som skummet efter jetskierne. Opskrift, mål og værktøj: skillets `template/lys/cover/README.md`. Siger brugeren "brug coveret" eller "som Molo": `python3 stile/vaelg_stil.py --brug "coveret"`.
+- **Resten af gangene styrer coveret ikke stilen** ("du skal ikke hele tiden bruge coveret til at lave en stil … det skal du kun gøre nogle få gange", 2026-12-23). `vaelg_stil.py` trækker coverets rolle hver gang:
   - **slet ikke:** videoen har sin egen verden;
   - **farverne:** 2-3 farver fra coveret og en helt anden idé;
   - **som en ting:** et billede af coveret er med i videoen, fx som plade, plakat, mobil, klistermærke eller første og sidste billede;
-  - **hele stilen:** coveret bliver levende. Ca. hver 11. video, og aldrig hvis en af de sidste 5 var det.
+  - **hele stilen:** coveret bliver hele verdenen som i Udsigt. Ca. hver 6. video, og aldrig hvis en af de sidste 3 var det.
 - **Er linket en rigtig musikvideo, må billeder af rapperen fra den bruges, men kun nogle gange**, ikke i hver edit. Er tre billeder ikke nok, så bed brugeren sende et klip eller 2-3 fotos sammen med sangen.
 - Ansigt, krop og handling på rigtige mennesker ændres ikke realistisk. Masker, kroner og lignende tegnes tydeligt som tegning, strik eller papir ovenpå. Våben og stoffer aldrig i hånden på en rigtig person.
 
@@ -79,7 +80,7 @@
 
 ## Faste ønsker i hver video
 
-- vandmærket, lille og gennemsigtigt, samme sted hele vejen: **RAPFRADK til danske sange, MUSICFRAMES til engelske sange** (brugeren 2026-12-23);
+- vandmærket, lille og gennemsigtigt, samme sted hele vejen: **RapFraDK til danske sange, MusicFrames til engelske sange**, ikke alt med stort, og nede ved y 1445 (brugeren 2026-12-30, nyeste);
 - sømløst loop på et helt antal slag, i både billede og lyd;
 - kun brugerens sang, ingen SFX;
 - en kort note de første ca. 4 sekunder (sort, afrundet label med hvid tekst, fx "POV: …"), på sangens sprog;

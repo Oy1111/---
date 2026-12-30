@@ -36,4 +36,4 @@ delt tekst (lys på mørkt, mørk på lyst), overgange som revne strimler der gl
 
 **Outro:** ♥ LIKE "hvis den ramte" · ⊕ FØLG "for mere" · 💬 SKRIV "hvad du synes" + "og ønsk det næste nummer" (51,30/51,55/51,80/52,05),
 ikoner tegnet med paths. **LOOP:** titel og outro går ud ved 53,29, og åbningsbilledet (øjet med det sorte låg) glider ind som
-fire revne strimler 53,36–53,84 → sidste frame = første frame. Kamera-zoom ender på 1,045 som i frame 0. RAPFRADK i midten.
+fire revne strimler 53,36–53,84 → sidste frame = første frame. Kamera-zoom ender på 1,045 som i frame 0. RapFraDK i midten.

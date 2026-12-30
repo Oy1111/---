@@ -15,7 +15,7 @@ går ud over brættets kant, "intet i gang" = modstanderens skakur står på 0:0
 - **Loop:** frame 0 er åbningen (kongen + skakuret "S1 | BIN LADEN" uden tekst). Outroen går ud ved 56,12 s, og kameraet glider
   tilbage til åbnings-posen (samme værdier som frame 0), mens åbningens rekvisitter toner ind. Sidste frame = første frame.
 - **Lyd:** kun sangen (udsnit med 12 ms mikro-fade + limiter 0,82). **Ingen SFX.**
-- **Finish:** støv i lyskeglen, korn, vignet, kamera-bob og shake på nøgleord, og **RAPFRADK** midt i billedet.
+- **Finish:** støv i lyskeglen, korn, vignet, kamera-bob og shake på nøgleord, og **RapFraDK** midt i billedet.
 
 | # | tid | linje | træk på brættet |
 |---|---|---|---|

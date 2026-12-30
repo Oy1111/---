@@ -10,4 +10,4 @@ Videoen på linket er en "cover-video" (det samme stillbillede hele vejen), så 
 Coveret er det eneste foto. Alt andet (kridt-tegninger, jordklode, figurer, blade, plade, neon) er tegnet i koden.
 Personerne på coveret navngives ikke og får ingen mund-sync: det vides ikke, hvem af dem der rapper.
 "Se og Hør" er tegnet som et blad i videoens egen stil (ikke bladets logo) og er ikke præsenteret som sponsoreret.
-Ingen logoer, watermarks eller handles fra andre er med. Det eneste vandmærke er brugerens eget: RAPFRADK.
+Ingen logoer, watermarks eller handles fra andre er med. Det eneste vandmærke er brugerens eget: RapFraDK.

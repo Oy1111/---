@@ -15,7 +15,7 @@ takten efter omkvædet → sømmen fortsætter takten. Kun 12 ms mikro-fade. **L
 med bløde skygger. Stop-motion på 2'ere, beat-bounce på figuren, kamera-bob på hvert slag, drop-shake på hver landing,
 push-overgange med lodret smear. Tekst: Anton + kursiv Playfair, nøgleord slammes med spøgelses-smear, gamle linjer bliver grå,
 slørede og glider op. **Delt tekst (N21):** teksten tegnes i to paletter og deles af en luminans-maske af billedet, så ord over
-mørke bygninger/dragten bliver lyse og resten mørke. Korn, støv, vignet og vandmærke RAPFRADK.
+mørke bygninger/dragten bliver lyse og resten mørke. Korn, støv, vignet og vandmærke RapFraDK.
 
 | tid | linje | scene | overgang ind | på beatet |
 |---|---|---|---|---|

@@ -205,11 +205,13 @@ def maerkat(I, s, t, til=4., y=1535, fra=0.):
     a = d_(t, fra, fra + .25) * (1 - d_(t, til - .3, til))
     if a <= 0: return I
     f = skia.Font(_tf('inter-600'), 40); b = f.measureText(s); S = skia.Surface(int(b) + 88, 96); c = S.getCanvas(); c.clear(0); c.drawRoundRect(skia.Rect.MakeXYWH(4, 6, b + 80, 84), 22, 22, skia.Paint(AntiAlias=True, Color=0xE8101010)); c.drawString(s, 44, 62, f, skia.Paint(AntiAlias=True, Color=0xFFF6F6F6)); q = _rgba(S); x, y = int(W / 2 - q.shape[1] / 2), int(y + 24 * (1 - ud(a))); U = I[y:y + 96, x:x + q.shape[1]]; k = q[..., 3:] * a; U[:] = U * (1 - k) + q[..., :3] / np.maximum(q[..., 3:], 1e-3) * k; return I
-def vandmaerke(I, s='RAPFRADK', a=.24, y=978):
-    """lille og gennemsigtigt, samme sted hele vejen. Hvidt på mørkt og mørkt på lyst, så det altid kan ses"""
-    f = skia.Font(_tf('anton'), 40); b = sum(f.measureText(c) + 12 for c in s) - 12; S = skia.Surface(int(b) + 20, 70); c = S.getCanvas(); c.clear(0); x = 10
-    for ch in s: c.drawString(ch, x, 52, f, skia.Paint(AntiAlias=True, Color=0xFFFFFFFF)); x += f.measureText(ch) + 12
-    q = _rgba(S)[..., 3]; x, y = int(W / 2 - q.shape[1] / 2), y - 45; U = I[y:y + 70, x:x + q.shape[1]]; m = np.clip((cv2.GaussianBlur(U.mean(2), (0, 0), 16) - .52) / .16, 0, 1); k = (q * (a + .10 * m))[..., None]; U[:] = U * (1 - k) + k * (1 - .92 * m)[..., None]; return I
+def vandmaerke(I, s='RapFraDK', a=.22, y=1445, st=38):
+    """lille og gennemsigtigt, samme sted hele vejen (brugeren 2026-12-30: længere nede og ikke alt med stort). y er midten af bogstaverne.
+    Målt på brugerens reference (Molo – Udsigt): ren halvfed skrift, midt for, y 1445. Engelske sange: s='MusicFrames'. Hvidt på mørkt og mørkt på lyst"""
+    q = _vm(s, st); x, y = int(W / 2 - q.shape[1] / 2), y - 35; U = I[y:y + 70, x:x + q.shape[1]]; m = np.clip((cv2.GaussianBlur(U.mean(2), (0, 0), 16) - .52) / .16, 0, 1); k = (q * (a + .12 * m))[..., None]; U[:] = U * (1 - k) + k * (1 - .92 * m)[..., None]; return I
+@functools.lru_cache(4)
+def _vm(s, st):
+    f = skia.Font(_tf('inter-600'), st); f.setSubpixel(True); S = skia.Surface(int(f.measureText(s)) + 20, 70); c = S.getCanvas(); c.clear(0); c.drawString(s, 10, 35 + st * .365, f, skia.Paint(AntiAlias=True, Color=0xFFFFFFFF)); return _rgba(S)[..., 3]
 def nummer(I, n, titel, t, y=1742):
     """lille skilt nederst: nummeret på prøven og sangen, på en mørk plade, så det kan læses på alt"""
     f1, f2 = skia.Font(_tf('anton'), 54), skia.Font(_tf('inter-600'), 31); b1, b2 = f1.measureText(str(n)), f2.measureText(titel); b = b1 + b2 + 104; S = skia.Surface(int(b) + 8, 92); c = S.getCanvas(); c.clear(0); c.drawRoundRect(skia.Rect.MakeXYWH(2, 2, b, 88), 44, 44, skia.Paint(AntiAlias=True, Color=0x9E0B0B0C)); c.drawCircle(46, 46, 36, skia.Paint(AntiAlias=True, Color=0xFFF1EBDC)); c.drawString(str(n), 46 - b1 / 2, 67, f1, skia.Paint(AntiAlias=True, Color=0xFF141414)); c.drawString(titel, 98, 57, f2, skia.Paint(AntiAlias=True, Color=0xFFF1ECE2)); q = _rgba(S); x = int(W / 2 - q.shape[1] / 2); U = I[y:y + q.shape[0], x:x + q.shape[1]]; k = q[..., 3:]; U[:] = U * (1 - k) + q[..., :3] / np.maximum(q[..., 3:], 1e-3) * k; return I

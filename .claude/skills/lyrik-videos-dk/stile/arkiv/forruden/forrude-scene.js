@@ -9,7 +9,7 @@
 // kommer frem, "13" i duggen, "V12" = omdrejningstæller i rødt + fartstriber, "tar' den" = vi overhaler, "en halv mil'" = GPS'en,
 // "udeby's" = byskiltet med rød streg (slut på byzone), "avis" der klasker på ruden, "beviser" = kørekort-kort med stempel INTET.
 // Ingen våben, ingen terror-billeder, ingen rigtige personer: navne står kun som tekst. Politiet kører forbi i modsat retning.
-// LOOPER: til sidst dugger ruden til igen, og titlen "S1 / BIN LADEN" skrives med fingeren = frame 0. INGEN SFX. Vandmærke RAPFRADK.
+// LOOPER: til sidst dugger ruden til igen, og titlen "S1 / BIN LADEN" skrives med fingeren = frame 0. INGEN SFX. Vandmærke RapFraDK.
 (function(){
 'use strict';
 const PI=Math.PI,TAU=PI*2;
@@ -500,7 +500,7 @@ function renderAt(t){t=Math.min(Math.max(t,0),TOTAL-1e-3);
  lightSweep(M,t);mirror(M,t);visorR(M,t);ambient(M,t);cluster(M,t);phone(M,t);burner(M,t);wheel(M,t,st,vk);belt(M,t);dms(M,t);
  M.setTransform(SC,0,0,SC,0,0);outro(M,t);
  M.setTransform(SC,0,0,SC,(b.dx*.35+sh.dx*.3)*SC,(b.dy*.35+sh.dy*.3)*SC);drawText(t);
- M.setTransform(1,0,0,1,0,0);M.globalAlpha=1;M.globalCompositeOperation='source-over';FIN.watermark(M,W*SC,H*SC,'RAPFRADK');FIN.grain(M,t,W*SC,H*SC,.045,.16,SC);M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over'}
+ M.setTransform(1,0,0,1,0,0);M.globalAlpha=1;M.globalCompositeOperation='source-over';FIN.watermark(M,W*SC,H*SC,'RapFraDK');FIN.grain(M,t,W*SC,H*SC,.045,.16,SC);M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over'}
 
 // ================= forberedelse =================
 const FONTS=[['Anton','fonts/anton-latin-400-normal.woff2','400'],['Inter','fonts/inter-latin-600-normal.woff2','600'],['Inter','fonts/inter-latin-800-normal.woff2','800']];

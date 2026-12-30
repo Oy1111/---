@@ -22,7 +22,7 @@ bash $S/template/lys/vaerktoej/klip.sh $D/r13_natlejlighed.py r13 r13/lyd.wav "k
 |---|---|
 | `laes(k)` | ordene med tider, antal billeder og længden fra `klip.json` |
 | `Fraser(ord, [([rækker], slut, {y, x, max, just, cap, luft})])` | teksten i rækker, der passer til bredden. `*ord*` er nøgleordet, `_ord_` kursiv, `¤` skriver en rigtig stjerne (C¤SINO), `~` er en fast række |
-| `note`, `vand`, `slut` | noten, RAPFRADK og LIKE/FØLG/SKRIV i klippets farver |
+| `note`, `vand`, `slut` | noten, RapFraDK og LIKE/FØLG/SKRIV i klippets farver |
 | `fri(fil)` | person klippet fri fra et foto (gemmes, så det kun tager tid første gang) |
 | `flade`, `oven`, `til_skia`, `saet` | tegn i skia, læg lag sammen, og flyt mellem numpy og skia (0-1 og ganget med alfa) |
 | `korn`, `vig`, `pust`, `sloer`, `flyt` | korn, mørke kanter, glød, slør og kamera |

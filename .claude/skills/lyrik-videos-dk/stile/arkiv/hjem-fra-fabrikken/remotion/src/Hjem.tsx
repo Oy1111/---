@@ -1,6 +1,6 @@
 // Andreas Odbjerg – "Hjem fra fabrikken" (54,0 s loop-edit = vers 1 uden de gentagne linjer + hele omkvæd 1, præcis 27 takter) i Remotion.
 // Hele billedet tegnes af ../hjem-scene.js (samme fil som hjem.html): piktogram på creme-papir med koboltblå accent fra coverets
-// kedeldragt, én bogstavelig scene pr. linje, delt tekst over lyskanter, medarbejderkortet som titel, outro og RAPFRADK-vandmærket.
+// kedeldragt, én bogstavelig scene pr. linje, delt tekst over lyskanter, medarbejderkortet som titel, outro og RapFraDK-vandmærket.
 // Ret dér, `npm run sync` kopierer. Lyden er kun sang-uddraget, ingen SFX.
 import React from "react";
 import { Audio } from "@remotion/media";

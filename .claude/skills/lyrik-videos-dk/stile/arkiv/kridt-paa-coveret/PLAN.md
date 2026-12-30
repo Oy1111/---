@@ -44,7 +44,7 @@
 ## Finish
 
 - Filmflimmer og ridser (FIN.film, mørk).
-- Vandmærket **RAPFRADK** (FIN.watermark), lille og gennemsigtigt midt i billedet.
+- Vandmærket **RapFraDK** (FIN.watermark), lille og gennemsigtigt midt i billedet.
 - Grain for hver frame.
 - Støv.
 - Vignet.

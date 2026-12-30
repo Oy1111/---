@@ -113,7 +113,7 @@ function shake(t,ev){let dx=0,dy=0,ro=0;for(const [te,a] of ev){const d=t-te;if(
 // ---- BEAT-BOUNCE: squash/stretch der toppes på hvert slag (brug på 2'ere). Returnerer {sx,sy}
 function bounce(t,beat,amt=.03){const p=((t%beat)+beat)%beat,e=Math.exp(-p*9);return{sx:1-amt*.6*e,sy:1+amt*e}}
 // brugerens eget vandmærke (ALTID på brugerens videoer): lille, gennemsigtigt, midt i billedet. Kald det lige før grain(), så kornet ligger over.
-function watermark(X,w,h,txt='RAPFRADK',o={}){const k=w/1080,sp=(o.spacing??9)*k,y=h*(o.y??.5);X.save();X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.globalCompositeOperation='source-over';X.filter='none';X.shadowColor='transparent';
+function watermark(X,w,h,txt='RapFraDK',o={}){const k=w/1080,sp=(o.spacing??9)*k,y=h*(o.y??.5);X.save();X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.globalCompositeOperation='source-over';X.filter='none';X.shadowColor='transparent';
  X.font=`${(o.size||40)*k}px Anton, Impact, sans-serif`;X.textAlign='center';X.textBaseline='middle';if('letterSpacing' in X)X.letterSpacing=`${sp}px`;
  X.lineWidth=2*k;X.strokeStyle=`rgba(0,0,0,${o.shadow??.16})`;X.strokeText(txt,w/2+sp/2,y);X.fillStyle=`rgba(255,255,255,${o.a??.28})`;X.fillText(txt,w/2+sp/2,y);X.restore()}
 return {R,mk,noise,paper,vig,grain,dust,step,bob,cut,rp,halftone,brush,smear,tex,film,weave,resample,alignOff,rot,morph,plume,lumMask,shake,bounce,watermark}})();

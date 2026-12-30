@@ -19,7 +19,7 @@
 //   titel = "Afspiller nu" på låseskærmen, outro = notifikationer (LIKE · FØLG · SKRIV).
 // Klistermærker med hvid kant springer ud af skærmen og hober sig op (glorie, kompas, studenterhue, guldramme, handsker …).
 // Teksten øverst: Anton-versaler, hvide, nøgleord i rødt. LOOPER: telefonen går i dvale og vågner på låseskærmen 07:00 = frame 0.
-// INGEN SFX. Brugerens eget vandmærke RAPFRADK er med.
+// INGEN SFX. Brugerens eget vandmærke RapFraDK er med.
 (function(){
 'use strict';
 const PI=Math.PI,TAU=PI*2;
@@ -583,7 +583,7 @@ function renderAt(t){t=Math.min(Math.max(t,0),TOTAL-1e-3);
  for(const[ft,a,d]of FL){if(t>=ft&&t<ft+d){M.setTransform(1,0,0,1,0,0);M.fillStyle=`rgba(255,250,240,${a*(1-eo(lin(t,ft,ft+d)))})`;M.fillRect(0,0,W*SC,H*SC)}}
  // tekst (fast i billedet, følger kameraet en smule)
  M.setTransform(SC,0,0,SC,(b.dx*.4+sh.dx*.3)*SC,(b.dy*.4+sh.dy*.3)*SC);drawText(t);
- M.setTransform(1,0,0,1,0,0);FIN.watermark(M,W*SC,H*SC,'RAPFRADK');FIN.grain(M,t,W*SC,H*SC,.04,.14,SC);M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over'}
+ M.setTransform(1,0,0,1,0,0);FIN.watermark(M,W*SC,H*SC,'RapFraDK');FIN.grain(M,t,W*SC,H*SC,.04,.14,SC);M.globalCompositeOperation='multiply';M.drawImage(VIG,0,0);M.globalCompositeOperation='source-over'}
 
 // ================= forberedelse =================
 const FONTS=[['Anton','fonts/anton-latin-400-normal.woff2','400'],['Inter','fonts/inter-latin-400-normal.woff2','400'],['Inter','fonts/inter-latin-600-normal.woff2','600'],['Inter','fonts/inter-latin-700-normal.woff2','700'],['Inter','fonts/inter-latin-800-normal.woff2','800']];

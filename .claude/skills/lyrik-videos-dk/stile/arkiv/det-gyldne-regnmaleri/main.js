@@ -52,7 +52,7 @@ function composeBase(t) {
 // NOTE: SORT afrundet label med hvid fed TikTok Sans, centreret ved y≈0,645 H, KUN i starten – toner ind og ud (på sangens sprog).
 // VANDMÆRKE: brugerens navn, svagt og gennemsigtigt, centreret lige under noten – på HELE videoen.
 const NOTE = { text: 'POV: you went from friends to lovers', t0: .2, t1: 4.1, fadeIn: .4, fadeOut: .5, y: 1240, maxW: 820, px: 44 };
-const WATERMARK = { text: 'MUSICFRAMES', y: 1310, px: 36, a: .32 };
+const WATERMARK = { text: 'MusicFrames', y: 1310, px: 36, a: .32 };
 function rrect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 function drawNote(c, t) {
   if (!NOTE.text || t < NOTE.t0 || t >= NOTE.t1) return;

@@ -39,4 +39,4 @@ Håndklædets lys følger dagen: eftermiddag → solnedgang → bålnat (flimren
 **Tekst:** nøgleord i Anton 150 px (orange/pink/guld/havblå/hvid), resten i Playfair Display kursiv. Øverste zone 78–548.
 **Bevægelse:** blitz + overeksponeret fremkaldelse på hvert nyt foto, drop fra 1,13 med drej, shake på landing og
 nøgleord, FIN.bob på hvert andet beat, langsom push-in pr. foto, kameraet bouncer på beatet og tælleren tæller ned.
-**Finish:** RAPFRADK-vandmærke, korn, vignet. **Loop:** sidste frame = frame 0 (tjekket med still 0 og 55,533).
+**Finish:** RapFraDK-vandmærke, korn, vignet. **Loop:** sidste frame = frame 0 (tjekket med still 0 og 55,533).

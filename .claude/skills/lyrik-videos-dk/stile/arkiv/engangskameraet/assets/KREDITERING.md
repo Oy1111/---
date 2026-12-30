@@ -19,4 +19,4 @@
 - **Ingen lydeffekter:** lyden er kun sangen (udsnit, 12 ms mikro-fade, limiter).
 - **Skrift:** Anton og Playfair Display (SIL Open Font License 1.1, `fonts/OFL-anton-playfair.txt`) og Inter (SIL OFL 1.1,
   `fonts/OFL-inter.txt`), hentet via Fontsource. Tuschskriften er skillets håndtegnede enkeltstregs-glyffer.
-- **Vandmærke:** RAPFRADK (brugerens eget navn). Ingen vandmærker, handles eller TikTok-logo fra referencerne.
+- **Vandmærke:** RapFraDK (brugerens eget navn). Ingen vandmærker, handles eller TikTok-logo fra referencerne.

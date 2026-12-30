@@ -15,7 +15,7 @@ måne, studenterhue, ¡ÓRALE!, Dannebrog, boksehandsker, 2200-skilt, B.O-notifi
 - 54,0 s = 1620 frames = 144 beats (36 takter) ved 160,003 BPM. Samme lyd og udsnit som `traening/winwin/`.
 - **Loop:** frame 0 er låseskærmen 07:00 (torsdag 18. december). Til sidst går telefonen i dvale (sort) efter outroen, og
   låseskærmen 07:00 tænder igen = frame 0. Drift og baggrund er periodiske over 54 s, bob-amplitude er 0 i begge ender.
-- **Finish:** korn, vignet, RAPFRADK midt i billedet. **Ingen SFX:** lyden er kun sangen.
+- **Finish:** korn, vignet, RapFraDK midt i billedet. **Ingen SFX:** lyden er kun sangen.
 
 | scene | tid | linjer | skærm → pointe | klistermærker |
 |---|---|---|---|---|

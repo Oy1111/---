@@ -218,7 +218,7 @@ def polaroid_():
 def _t(c, s, x, y, st): f = skia.Font(skia.Typeface.MakeFromFile(f'{HER}/../../../ting/ttf/caveat-700.ttf'), st); c.drawString(s, x - f.measureText(s) / 2, y, f, skia.Paint(AntiAlias=True, Color=skia.Color(30, 44, 96)))
 def slut(I, t, li):
     """LIKE, FØLG og SKRIV: tre prismaerker paa snore"""
-    for i, (o, h, f) in enumerate((('LIKE', '1', 'GRATIS'), ('FØLG', '2', 'RAPFRADK'), ('SKRIV', '3', 'EN SANG'))):
+    for i, (o, h, f) in enumerate((('LIKE', '1', 'GRATIS'), ('FØLG', '2', 'RapFraDK'), ('SKRIV', '3', 'EN SANG'))):
         t0 = 52.46 + SL / 2 * i
         if t < t0 - .05: continue
         a = fj(t, t0 - .03, 1.7, 4.4); ud = tr(t, 53.92 + .05 * i, 54.28 + .04 * i); x, y = (250, 540, 830)[i], 440 - 760 * (1 - a) - 800 * ud; r = 12 * math.exp(-2.4 * (t - t0)) * sin(2 * pi * 1.4 * (t - t0) + i) + 1.5 * sin(3 * t + i); snor_f(I, x, -40, x, y - 140, 3, .8); d = maerke(o, 'NR. ' + h, f); saet(I, np.dstack([np.zeros_like(d[..., :3]), d[..., 3] * .5]), x + 14, y + 20, 262, r, 1., 10); saet(I, d, x, y, 262, r, 1., lys=.95)

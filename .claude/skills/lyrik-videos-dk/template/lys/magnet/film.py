@@ -218,7 +218,7 @@ def raa(t):
     return L
 TXT=[]
 SKRUB=[]
-def vm(I,s='RAPFRADK',y=978): return vandmaerke(I,s,.20,y)
+def vm(I,s='RapFraDK',y=1445): return vandmaerke(I,s,.20,y)
 POV='POV: alt kommer din vej'
 def film_(t,tekst=True):
     t=t%UD_;L=raa(t);I=fremkald(L,t,eks=1.32,vig=.66,korn=.034,gloed=.07,tone=((.0,.003,.010),(.010,.0,-.010)))

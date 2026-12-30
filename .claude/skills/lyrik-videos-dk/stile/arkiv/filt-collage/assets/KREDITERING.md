@@ -10,4 +10,4 @@
 - **Sedler** ("skejserne") er stiliserede filt-sedler med "KR" – ingen kopi af rigtige pengesedler.
 - **Ingen lydeffekter:** lyden er kun sangen.
 - **Skrift:** Anton og Playfair Display (SIL Open Font License).
-- **Vandmærke:** RAPFRADK (brugerens eget navn).
+- **Vandmærke:** RapFraDK (brugerens eget navn).

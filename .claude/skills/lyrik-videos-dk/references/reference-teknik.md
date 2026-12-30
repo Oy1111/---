@@ -185,15 +185,15 @@ Hver linje: hvad der sker → tiderne → hvad det kan bruges til.
 
 **Hvor kommer billederne fra:** `python3 stile/link.py LINK mappe` (tre billeder fra musikvideoen), rapperens covers i høj opløsning (Deezer/iTunes), eller brugerens egne klip. Se `rapper-og-musikvideo.md`.
 
-## 6. Coveret: fire roller (brugeren 2026-12-23, nyeste)
+## 6. Coveret: fire roller (brugeren 2026-12-23, rettet 2026-12-30)
 
-`python3 stile/vaelg_stil.py` trækker rollen. Coveret styrer **kun nogle få gange** det hele.
+`python3 stile/vaelg_stil.py` trækker rollen. Coveret styrer det hele **ca. hver 6. gang** (brugeren 2026-12-30 med Molo – Udsigt: "så den laver stil fra sang coveret ligesom her"), og resten af gangene ikke.
 
 | Rolle | Sådan |
 |---|---|
 | **Slet ikke** | Videoen har sin egen verden. Coveret bruges ikke, eller kun til at finde rapperen. |
 | **Farverne** | Tag 2-3 farver fra coveret (`link.py` skriver dem), og lad idéen være en helt anden. |
 | **Coveret som en ting** | Et billede af coveret er med ét eller to steder: som plade i en jukebox, plakat på muren, notifikation på mobilen, klistermærke på bilen, forside på en avis, dias på lysbordet. Eller kun som første og sidste billede (S6 Never Sober gør præcis det). |
-| **Hele stilen** | Coveret er blevet levende (Den røde tråd, Knoglefolket). Ca. hver 11. video, og aldrig hvis en af de sidste 5 var det. |
+| **Hele stilen** | Coveret bliver til hele verdenen: dets ting er hovedpersonerne, dets bund fylder skærmen, og ordene bliver skrevet i dets eget materiale. Ca. hver 6. video, og aldrig hvis en af de sidste 3 var det. **Opskrift, mål og værktøj: `template/lys/cover/README.md`.** (Ældre eksempler: Den røde tråd, Knoglefolket.) |
 
 Viser coveret en nøgen person, vises det aldrig råt.

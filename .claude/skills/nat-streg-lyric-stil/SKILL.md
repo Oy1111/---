@@ -125,5 +125,5 @@ Use this loop idea (morning → white-out → night flashback → white-out → 
 - **Flood transition:** the water level rises from the floor up over the room in 0.5 s (a wavy LINE surface); once it passes the top, cut to the underwater set.
 - **Coral glow on a key word:** blur by drawing the word 6–8 times at small offsets in CORAL at alpha 0.12 before the cream word.
 
-> **Nyeste regler går forud (2026-12-24):** repoets `CLAUDE.md` og skillet `lyrik-videos-dk` bestemmer over det, der står her: sømløst loop, vandmærke (RAPFRADK på danske sange, MUSICFRAMES på engelske), kort note de første 4 sekunder, kun sangens egen lyd, ægte logoer og danske penge, LIKE / FØLG / SKRIV til sidst, og en ny idé fra sangen hver gang.
+> **Nyeste regler går forud (2026-12-24):** repoets `CLAUDE.md` og skillet `lyrik-videos-dk` bestemmer over det, der står her: sømløst loop, vandmærke (RapFraDK på danske sange, MusicFrames på engelske, nederst midt for ved y 1445), kort note de første 4 sekunder, kun sangens egen lyd, ægte logoer og danske penge, LIKE / FØLG / SKRIV til sidst, og en ny idé fra sangen hver gang.
 - **Outlined title:** text_path, fill NAVY_T, then stroke LINE at width 4 with a miter join.

@@ -25,7 +25,7 @@ Sådan genbruges en stil:
 1. Kopiér stilens mappe til en ny mappe (uden mp4-filen). Ligger den i `arkiv/`, så står det i `HERFRA.md`, hvilken gren film og sang ligger på.
 2. Lav nye ordtider til den nye sang (`timing-tools/` → `timing.js`, se `.claude/skills/lyrik-videos-dk/template/timing/README.md`).
 3. Behold motoren, rekvisitterne og stilens regler. Skriv scenerne om ud fra en **ny idé fra den nye sang** (én bogstavelig scene pr. linje). Samme stil er ikke samme video.
-4. Regler, der altid gælder: sømløst loop, vandmærke i midten (RAPFRADK på danske sange, MUSICFRAMES på engelske), kun sangens egen lyd, ægte mærker, LIKE / FØLG / SKRIV-outro.
+4. Regler, der altid gælder: sømløst loop, vandmærke nederst midt for, y 1445 (RapFraDK på danske sange, MusicFrames på engelske), kun sangens egen lyd, ægte mærker, LIKE / FØLG / SKRIV-outro.
 
 ## De 16: ét klip efter hver af brugerens referencer (nyeste, begynd her)
 

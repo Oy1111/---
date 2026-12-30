@@ -18,4 +18,4 @@
 - **Ingen lydeffekter:** lyden er kun sangen.
 - **Skrift:** Tilt Neon (© 2019 The Tilt Project Authors), Neonderthaw (© 2014-2021 The Neonderthaw Project Authors) og Anton –
   alle SIL Open Font License 1.1 (`fonts/OFL-*.txt`), hentet som npm-pakkerne @fontsource/tilt-neon og @fontsource/neonderthaw.
-- **Vandmærke:** RAPFRADK (brugerens eget navn).
+- **Vandmærke:** RapFraDK (brugerens eget navn).

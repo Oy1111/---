@@ -82,7 +82,7 @@ def note(c, t, tekst, lille=None, y=1240, til=3.6, fra=0., st=40, bund=(16, 16, 
     L = tekst.split('\n'); b = max(bred(l, st, 'inter-600') for l in L); h = st * 1.28 * len(L); c.drawRRect(RR(x - b / 2 - 30, y - 20, x + b / 2 + 30, y + h + 16, 22), P(bund, .88 * a)); [txt(c, l, x, y + st * (1.02 + 1.28 * i), st, (255, 255, 255), 'inter-600', a) for i, l in enumerate(L)]
     if lille:
         L2 = lille.split('\n'); y2 = y + h + 34; b = max(bred(l, st * .6, 'inter-600') for l in L2); h2 = st * .8 * len(L2); c.drawRRect(RR(x - b / 2 - 20, y2 - 10, x + b / 2 + 20, y2 + h2 + 12, 14), P(bund, .8 * a)); [txt(c, l, x, y2 + st * (.62 + .8 * i), st * .6, (255, 255, 255), 'inter-600', a) for i, l in enumerate(L2)]
-def vand(c, y=1500, f=(255, 255, 255), a=.22, st=30, x=540, kant=None): kant and txt(c, 'RAPFRADK', x, y, st, sp=7, p=P(kant, a * .9, 3.), n='inter-900'); txt(c, 'RAPFRADK', x, y, st, f, 'inter-900', a, sp=7)
+def vand(c, y=1458, f=(255, 255, 255), a=.22, st=38, x=540, kant=None): kant and txt(c, 'RapFraDK', x, y, st, p=P(kant, a * .9, 3.), n='inter-600'); txt(c, 'RapFraDK', x, y, st, f, 'inter-600', a)
 def hjerte(c, x, y, r, p): q = skia.Path(); q.moveTo(x, y + r * .9); q.cubicTo(x - r * 1.7, y - r * .1, x - r * .95, y - r * 1.25, x, y - r * .4); q.cubicTo(x + r * .95, y - r * 1.25, x + r * 1.7, y - r * .1, x, y + r * .9); q.close(); c.drawPath(q, p)
 def slut(c, t, t0, x=300, y=1330, f=(17, 17, 17), roed=(200, 28, 38), dt=.30, s=1., t1=99., fyld=None, bagc=None):
     """LIKE hvis den ramte / FØLG for mere / SKRIV hvad du synes, én ad gangen. Hjertet fyldes og plusset bliver til et flueben"""

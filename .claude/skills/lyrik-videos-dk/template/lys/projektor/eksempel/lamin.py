@@ -203,8 +203,8 @@ def _maerkat():
     f = HER + '/../../../ting/ttf/'; c0 = [q for q in os.listdir(f) if 'inter' in q.lower() and 'bold' in q.lower()] or [q for q in os.listdir(f) if 'inter' in q.lower()]; F = skia.Font(skia.Typeface.MakeFromFile(f + sorted(c0)[0]), 43); F.setSubpixel(True); w = F.measureText(MAERKAT); S = skia.Surface(W, 110); c = S.getCanvas(); c.clear(0); c.drawRoundRect(skia.Rect.MakeXYWH(540 - w / 2 - 34, 8, w + 68, 88), 30, 30, skia.Paint(Color=0xE0101010, AntiAlias=True)); c.drawString(MAERKAT, 540 - w / 2, 67, F, skia.Paint(Color=0xFFFFFFFF, AntiAlias=True)); a = S.toarray().astype(f32) / 255; return a[..., :3], a[..., 3:]
 @B_
 def _vand():
-    S = skia.Surface(W, H); c = S.getCanvas(); c.clear(0xFF000000); F = skia.Font(_t(75.), 33); w = sum(F.measureText(q) + 7 for q in 'RAPFRADK') - 7; x = 540 - w / 2
-    for q in 'RAPFRADK': c.drawString(q, x, 1600, F, skia.Paint(Color=0xFFFFFFFF, AntiAlias=True)); x += F.measureText(q) + 7
+    S = skia.Surface(W, H); c = S.getCanvas(); c.clear(0xFF000000); F = skia.Font(_t(75.), 33); w = sum(F.measureText(q) + 7 for q in 'RapFraDK') - 7; x = 540 - w / 2
+    for q in 'RapFraDK': c.drawString(q, x, 1600, F, skia.Paint(Color=0xFFFFFFFF, AntiAlias=True)); x += F.measureText(q) + 7
     return S.toarray()[..., 0].astype(f32) / 255
 def billede(n):
     t = (n % N) / 30 + 1e-4; i = max(j for j, (a, _) in enumerate(SC) if a <= t); a, f = SC[i]; L, o, px, hk = f(t); u = t - a; z = SC[i + 1][0] if i + 1 < len(SC) else T; hurtig = z - a < .4 or (i and a - SC[i - 1][0] < .4)

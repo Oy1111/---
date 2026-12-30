@@ -347,5 +347,5 @@ The title is a historical term, so it appears only as caption/title text. **Neve
 - **Head profile:** one reusable side-view head path (forehead, nose, lips, chin, neck), filled INK or RED. Clip to it to put a spiral, a door or a keyhole inside.
 - **Spiral:** an Archimedean spiral stroked RED at width 22 on a white disk, rotating at about 2 rad/s.
 
-> **Nyeste regler går forud (2026-12-24):** repoets `CLAUDE.md` og skillet `lyrik-videos-dk` bestemmer over det, der står her: sømløst loop, vandmærke (RAPFRADK på danske sange, MUSICFRAMES på engelske), kort note de første 4 sekunder, kun sangens egen lyd, ægte logoer og danske penge, LIKE / FØLG / SKRIV til sidst, og en ny idé fra sangen hver gang.
+> **Nyeste regler går forud (2026-12-24):** repoets `CLAUDE.md` og skillet `lyrik-videos-dk` bestemmer over det, der står her: sømløst loop, vandmærke (RapFraDK på danske sange, MusicFrames på engelske, nederst midt for ved y 1445), kort note de første 4 sekunder, kun sangens egen lyd, ægte logoer og danske penge, LIKE / FØLG / SKRIV til sidst, og en ny idé fra sangen hver gang.
 - **Title with red letter:** draw each title glyph separately. Drop them in with a random rotation ±20° settling to 0. Colour the chosen letter RED.
