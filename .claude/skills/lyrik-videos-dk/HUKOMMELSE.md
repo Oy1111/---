@@ -546,6 +546,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Slutningen må gerne have et hjerte.** Vittighederne bærer det meste, men det, man husker, er sedlen fra mor.
 - **Kør en tekst-kontrol før renderen:** alle ord talt op mod sangen, og hvor længe de står. Den fandt otte ord, der var forsvundet ved en rettelse (`udenfor/napoli/tjek_ord.py`).
 - **Hukommelsen, ikke processoren, er grænsen ved mange fotolag.** Fire processer med alle verdener blev slået ihjel. Glem de verdener, der er færdige (`HUSK=2`), og del filmen i sammenhængende stykker.
+- **Render og fil:** 1636 billeder tog 20 minutter med fire processer (hurtige træk koster op til 12 delbilleder), og crf 26 gav 40 MB.
 - **Mål sløringen på kameraet selv.** Faste tre delbilleder gav dobbelte kanter i hurtige træk. Nu bestemmer farten antallet, 1 til 12.
 - **Flyt vigtig tekst uden om vandmærket**, før hele filmen bygges. Det ligger altid ved y = 1000.
 - **Et kunstnernavn på Deezer kan være flere personer.** Fem af de 23 fundne billeder til Maluda var andre folk. Her er kun coveret brugt.
