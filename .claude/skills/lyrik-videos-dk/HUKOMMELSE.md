@@ -57,7 +57,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
   - Navnene på kunstnerne blev slået op bagefter, og 4 af 12 manglede en rapper. Slå dem altid op (Deezer: `api.deezer.com/track/ID`, feltet `contributors`), før et navn står på skærmen.
 - **2026-12-24, kl. 08.02 dansk tid:** "Men gem 3D-stilen, så hvis jeg vil bruge den, så er den gemt i skillet og i hukommelsen, så skal jeg bare sige, jeg vil bruge den … du skal bare gemme 3D-skills og alle skills."
   - Alle 11 3D-stile ligger i skillet `3d-lyric-stil` med kode, opsætning, render-tid og fælder: Neonlys-film, Vaskekælderen, Andedammen, Bordet sejler, Piñataen, Gips & Guld, Modellervoks, 3D-gården, Skakbrættet, Ægte 3D-gade og Fuld Tank. Alle er bygget igen fra de gemte filer og sammenlignet med den færdige film.
-  - Alle 86 stile står i `stile/kartotek.json`. **Siger brugeren et navn eller en beskrivelse** ("brug 3D", "brug Piñataen", "den med ænderne"): `python3 stile/vaelg_stil.py --brug "NAVN"`. Samme stil, men altid en ny idé fra den nye sang.
+  - Alle stile (122 lige nu) står i `stile/kartotek.json`. **Siger brugeren et navn eller en beskrivelse** ("brug 3D", "brug Piñataen", "den med ænderne"): `python3 stile/vaelg_stil.py --brug "NAVN"`. Samme stil, men altid en ny idé fra den nye sang.
   - Koden til 33 stile fra andre grene og fra den anden konto er hentet ind i `stile/arkiv/`, og de stil-skills, der kun lå på kontoen, ligger nu i `.claude/skills/`.
 - **2026-12-24, kl. 07.59 dansk tid (15 referencer og 1 billede, sæt W):** "Du skal huske altid at lave en ny stil og ny idé for hver edit. Jeg føler lige nu, du laver bare 3D hele tiden … du skal lave sådan forskellige type nye idéer og stil ligesom de her."
   - Brugeren havde ret: 5 af de 10 seneste videoer *så* 3D ud (Neonlys-film, Vaskekælderen, Andedammen, Bordet sejler, Piñataen), og de to sidste kom lige efter hinanden. Fejlen var, at reglen talte teknikken ("bygget af udklip, altså ikke 3D") og ikke det, man ser.
@@ -638,8 +638,18 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Kun de berørte dele skal renderes om.** En rettelse midt i renderingen: stop de dele, der er ramt, behold resten, og saml de 12 bidder til sidst.
 - **NASA's billedarkiv (`images-api.nasa.gov`) er offentlig ejendom og virker her:** rumdragt, månen, skibe, raketter i stor størrelse.
 
+## Lært af En omgang til (2026-12-30)
+
+- **Tag gulvene ned til coverets to farver, før scenerne bygges.** Rigtige gulve i hver sin farve (sand, trælameller, turkise fliser, parket) ser flotte ud enkeltvis, men sammen er de dobbelt så farvede som referencerne. To farver og én accent samlede hele filmen på fem minutter.
+- **Match-cut på form i stedet for klip:** når hovedtingen altid er samme størrelse på samme sted, kan alle skift ske i selve tingen. 29 skift, ingen gentaget to gange i træk.
+- **Små fotostudie-billeder slår fulde 3D-scener.** 37 ting blev fotograferet i to slags lys på 20-60 s hver, og så er hele filmen 2D-sammensætning på 0,3 s pr. billede. Ting, der drejer, skal have solen fra fire sider.
+- **Tjek hvert skift indeni med fire billeder.** Halvgennemsigtige overblændinger afslører sig som spøgelser: to ringe, to koøjer. Lad den nye ting vente, til den gamle står på kant.
+- **Skias `toarray()` er ikke ganget med alfa.** (Hvide klatter i stedet for bobler.)
+- **iNaturalist har dyr i høj opløsning med CC BY** (`api.inaturalist.org/v1/observations?photo_license=cc-by&taxon_name=…`), når Openverse og Wikimedia svarer 429.
+
 ## Lavede videoer på denne gren
 
+- 2026-12-30: Suspekt, Lukas Graham - Søndagsbarn · En omgang til (Don Domingos bestilling er en *omgang*: alt i teksten er en rund ting på samme sted i skarp sol, og hver ting bliver til den næste uden klip; 32 scener, 29 skift, 56,00 s = 28 takter ved 120 BPM, looper: hele vers 2 og de to "Roder rundt"). Bedt om 55 s; 56 for ikke at skære sidste ord over. Omkvædet er ikke med. Coverets to farver (midnatsblå og hvid) og gul. Suspekts pressefoto er med i en Canon-linse på *se mig*, og coveret er etiketten på LP'en. Brugeren har ikke svaret endnu. Motor og film: `template/lys/rundt/`, opskrift §BT.
 - 2026-12-30: D1MA - I Know · Løgnedetektoren (papiret kører op af en gammel løgnedetektor set oppefra, spørgsmål og svar, nålespor af rigtige fotos, SANDT og LØGN i lamperne, SPORT og COMFORT som knapper, stjernehimmel gennem huller i papiret, blindtryk på *uden spor*, ind gennem døren; 54,7 s = 104 slag ved 114 BPM). Projekt: `template/lys/loegn/`, §BS.
 - 2026-12-30: Noah Carter - Vis dit hjerte · Uroen (ét ur i ægte metal, Noah på skiven, viserne DIG og MIG, tælleren går mod *hun vågner*, låge i brystet og ned i værket; 54,6 s = 33 takter ved 145,17 BPM, alt spoler baglæns til billede 0). Projekt: `template/lys/uro/`.
 - 2026-12-30: Maluda - Napoli · Uden for billedet (hver linje er en flot story fra Italien, og kameraet trækker sig ud af telefonen til toiletbræt, pizzeria, stueplante og rod; varmt lys inde, koldt udenfor, kun rødt har farve; mor og far skriver, 0 likes, seddel på køleskabet; 54,5 s = 30 takter ved 132 BPM, looper gennem flyvinduet). Projekt: `template/lys/udenfor/napoli/`, §BQ.

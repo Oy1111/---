@@ -63,6 +63,9 @@
 | geden, gaden, hættetrøjen, klatreren, lynene, dvd-bordene | StockSnap | CC0 |
 | forstærker, hammer, pokal, sko, basketbane, dj, klub, OPEN, blokke | Burst (Shopify) | Burst-licensen, fri brug |
 | DVD-logoet og Prada | `template/ting/maerker/` | varemærker, tilhører DVD FLLC og Prada |
+| `template/lys/rundt/foto/abe.webp`, `gris.webp` | chimpanse (© Wairambar Rainforest) og gris (© Tim Johnson), klippet fri | CC BY | iNaturalist, observationerne 127958395 og 261545658 |
+| `template/lys/rundt/foto/maane.webp` | månens overflade | CC BY 4.0 | Solar System Scope |
+| `template/lys/rundt/sprite/*.webp` | 37 runde ting bygget i Blender (`studie.py`). Dolk, badeand, vækkeur og lommeur er modeller fra Poly Haven | CC0. Mærkerne tilhører deres ejere | egne billeder |
 
 **Rapperens billeder** (pressefoto, cover, musikvideo) tilhører fotografen og pladeselskabet. `stile/rapper.py` skriver kilderne i `kilder.txt`. Læg dem ikke i repoet, men i videoens arbejdsmappe, og skriv i leveringen, hvor de kommer fra.
 

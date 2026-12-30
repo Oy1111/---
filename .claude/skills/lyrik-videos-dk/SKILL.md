@@ -28,10 +28,10 @@ Svar altid på dansk, kort og konkret. Alt om videoerne ligger her: regler, huko
 | Grebene i referencerne med tider, tekst, overgange, rapperen, coverets fire roller | `references/reference-teknik.md` |
 | Hvilken referencevideo viser hvad, og tjeklisten for en ny idé | `references/reference-katalog.md` |
 | Idéer til 62 rigtige sange (12 med billede, kode og nummer) | `stile/ideer.json` (`--ideer`), `stile/12-nye-ideer.jpg`, `template/ide/README.md` |
-| Lodtrækning, look-tjek og alle 121 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
+| Lodtrækning, look-tjek og alle 122 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
 | 3D, når brugeren siger det | skillet **3d-lyric-stil** |
 | Koden til stile fra andre grene | `stile/arkiv/<navn>/` (`HERFRA.md` siger, hvor film og sang ligger) |
-| Opskrift på hver stil, scene for scene (§A til §BQ) | `references/scene-opskrifter.md` |
+| Opskrift på hver stil, scene for scene (§A til §BT) | `references/scene-opskrifter.md` |
 | Rapperen som udklip, musikvideo, maske | `references/rapper-og-musikvideo.md` |
 | Ægte mærker, billeder af rapperen, penge, kreditering | `references/billeder-og-brands.md`, `stile/logo.py`, `stile/rapper.py` |
 | **Præcis som brugerens referencer:** tre motorer, der er målt og lagt side om side: `projektor/` (Gadepenge), `fotokopi/` (Top Boy), `lysbord/` (Holy Moly), hver med en hel video som eksempel. Værktøjerne til prøvebilleder, render og levering er `vaerktoej/` | `template/lys/projektor/README.md`, `template/lys/fotokopi/README.md`, `template/lys/lysbord/README.md` |
@@ -100,7 +100,7 @@ Reglerne ligger på arbejds-grenene, og en ny session starter ofte fra en gammel
 
 ## 2. Stil-kort (hvilket skill til hvad)
 
-Hele listen med 121 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes frem med `--brug "NAVN"`, også på ord som "ler", "ænder" eller "skak". Rækkerne mærket **3D** bruges kun, når brugeren siger det.
+Hele listen med 122 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes frem med `--brug "NAVN"`, også på ord som "ler", "ænder" eller "skak". Rækkerne mærket **3D** bruges kun, når brugeren siger det.
 
 | Stil | Referencer | Skill |
 |---|---|---|
@@ -153,6 +153,7 @@ Hele listen med 121 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes
 | **Opslaget** (et opslag med 17 riv-strimler på en mur om natten; alt sker med papir i ét kamera) | – | dette skill: `template/lys/opslag/` + `abg/` + opskrift §AX |
 | **De 16** (1 Plakaten · 2 Neonbyen · 3 Duggen · 4 Tanken · 5 YouTube 2012 · 6 Billedbogen · 7 Muren · 8 Projektoren · 9 Persiennen · 10 Lysbordet · 11 Navy streg · 12 To telefoner · 13 Natlejligheden · 14 Revet fotokopi · 15 Grøn ild · 16 Bagruden) | alle 16 | dette skill: `template/lys/de16/` + opskrift §BA og `references/de-16.md` |
 | **Magneten** (jernspåner på et sort bord samler sig til ansigter, biler og ord om en rød magnet; rigtige ting ligger ovenpå) | – | dette skill: `template/lys/magnet/` + `come-my-way/` + opskrift §BB |
+| **En omgang til** (alt i teksten er en rund ting på samme sted i skarp sol oppefra, og hver ting ruller, vender eller hældes over i den næste uden klip; midnatsblå, hvid og gul) | – | dette skill: `template/lys/rundt/` + opskrift §BT |
 | **Bordet sejler** (**3D**, værtshusbord som skib på natligt hav, set lige oppefra; ord skåret i træet og fyldt med øl og vin, skumskrift på vandet) | – | dette skill: `mand-over-bord/` + opskrift §AT |
 | **Piñataen** (**3D**, alt, sangen nævner, hænger i en snor og bliver slået i stykker på slaget; ordene er skåret i papirflag hen over en malet gård, dag til aften; fest, sommer, spansk) | – | dette skill: `rica/` + opskrift §AU |
 | **Mørkekammeret · Køleskabet · TV-muren · Vandpytten · Sandet · Søgelyset · Fotoautomaten · Overheaden · Vaskemærket · Forstærkeren · Skrivemaskinen · Dråbebrevet** (rigtige billeder og rigtigt lys, numrene 1-12; prøvet som korte scener, klar til hele videoer) | – | dette skill: `template/lys/` + opskrift §AV og §AY |

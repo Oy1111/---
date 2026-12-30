@@ -320,6 +320,13 @@ Brugt: plænen set lige oppefra, hvor alt, de to nåede, står som aftryk. To ny
 - **Tolken** (portræt, afsløring) · til flirt, undskyldninger og "det var ikke sådan, jeg mente det". En konference med høretelefoner og et lille display: øverst det, han synger, nederst det, det betyder. *På "jeg er på vej" står der "jeg er stadig i seng".* · displayet skifter sprog og er tilbage ved det første ord.
 - **Bagagescanneren** (søgning, tæt på tingen) · til ture, hemmeligheder og "du ved ikke, hvad jeg går med". Kufferten kører gennem røntgen, og hver linje er en ting, man kun kan se dér, i orange, grøn og blå. *På "hjerte" stopper båndet, og vagten bakker det tilbage.* · samme kuffert kommer ind igen.
 
+## 3g. Efter En omgang til (2026-12-30)
+
+Brugt nu: **en omgang** (bestilling = alt er rundt, §BT). Motoren `template/lys/rundt/` må gerne bruges igen, men så med en anden form end cirklen: alt er firkantet (kvitteringer, tern, spillekort) eller alt er lange, tynde ting.
+
+- **Regningen** (rigtige ting i rigtigt lys, tæller) · En kassebon, der bliver ved med at komme ud af maskinen. *Hver linje er en vare med pris, tingen lander oven på papiret, og summen nederst er sangens sidste ord.* · fest, penge, "far ska' ha' lidt mer'"
+- **Drejeskiven** (tæt på tingen, næsten ingenting) · En gammel sort telefon med drejeskive i ét lysspot. *Hvert ord er et tal, der bliver drejet, og i hullerne sidder små fotos i stedet for tal; når skiven løber tilbage, spoler sangen med.* · "ring til mig", savn, ekskærester
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

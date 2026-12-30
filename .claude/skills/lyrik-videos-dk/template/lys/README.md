@@ -69,6 +69,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Coveret som sted (2026-12-30):** `cover/` tager tingene ud af sangens cover, laver coverets bund til en hel 9:16-flade og skriver ord og mærker i coverets eget materiale. Bygget efter brugerens reference Molo – Udsigt og prøvet på det cover. Se `cover/README.md`.
 
+**Tiende sted, hele videoen:** `rundt/` er runde ting i skarp sol lige oppefra, der ruller, vender og hældes over i hinanden (En omgang til, Søndagsbarn, §BT). 37 ting ligger færdige i to slags lys: Rolex, Canon-linse, stråhat, parasol, Cadillac-fælg, vinglas, Moët, pandekager, Roomba, Jacuzzi, badeand, ring, vækkeur, diskokugle, buket m.m. Se `rundt/README.md`.
+
 ## I gang
 
 ```bash
