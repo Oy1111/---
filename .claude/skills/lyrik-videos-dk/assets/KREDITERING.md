@@ -197,3 +197,9 @@
 | IKEA, Coca-Cola og sko | `template/ting/` og fotos | varemærker, tilhører firmaerne |
 | danske sedler | brugerens egne billeder (`assets/penge/`) | altid i bevægelse, aldrig en flad kopi |
 | pizzeriaet *Napoli*, menukortet, beskeder, afstemning og samlevejledning | tegnet i kode | vores egne |
+
+## Coveret som verden, prøvebillede (2026-12-30)
+
+| Ting | Kilde | Licens |
+|---|---|---|
+| havet, båden og jetskien i `template/lys/cover/proeve.jpg` | coveret til Molo, *M.O.L.O.* (Deezer) | tilhører kunstneren og pladeselskabet. Kun som lille prøve af værktøjet, coveret selv ligger ikke i repoet |
