@@ -72,9 +72,9 @@ def inn(c, t, T):
     spm(c, 2, 'Hvor var du i lørdags?'); raek(c, t, 240, 104, [W_(10, 0, 'ENDER'), W_(10, 1, "IND'"), W_(10, 2, 'I')]); raek(c, t, 440, 192, [W_(10, 3, 'HOLIDAY')]); raek(c, t, 618, 172, [W_(10, 4, 'INN')]); k = land(t, o(10, 3), .30); q = ud(d_(t, o(10, 4) - .1, o(10, 4) + .35)); T.laeg(noeglekort(), 560 + 900 * (1 - k) - 20 * q, 905, 640, -7 + 22 * (1 - k) + 3 * q, 12 + 20 * (1 - k))
 @side(9.66, 0.26, 20.)
 def vaagen(c, t, T):
-    raek(c, t, 214, 104, [W_(11, 0, 'SIGER,'), W_(11, 1, 'HUN'), W_(11, 2, 'HOLDER'), W_(11, 3, 'SIG')]); raek(c, t, 456, 212, [W_(11, 4, 'VÅGEN', ROED)]); raek(c, t, 584, 104, [W_(11, 5, 'FOR'), W_(11, 6, 'MIG')])
-    aa = .02 + .98 * ud(d_(t, o(11, 4) - .06, o(11, 4) + .30)); bl = t - 11.86; aa *= 1 - .92 * math.exp(-((bl) / .055) ** 2); cy = 900.
-    q = skia.Path(); h = 262 * aa; q.moveTo(110, cy); q.cubicTo(270, cy - h * 1.32, 760, cy - h * 1.32, 980, cy - 6); q.cubicTo(790, cy + h * 1.2, 300, cy + h * 1.2, 110, cy); q.close(); c.save(); c.clipPath(q, True); c.drawImageRect(spor('oeje'), skia.Rect(90, 595, 990, 1216), LIN); c.restore(); c.drawPath(q, pnt(BLAEK, .95, style=skia.Paint.kStroke_Style, strokeWidth=7, strokeJoin=skia.Paint.kRound_Join))
+    raek(c, t, 206, 104, [W_(11, 0, 'SIGER,'), W_(11, 1, 'HUN'), W_(11, 2, 'HOLDER'), W_(11, 3, 'SIG')]); raek(c, t, 480, 200, [W_(11, 4, 'VÅGEN', ROED)]); raek(c, t, 598, 100, [W_(11, 5, 'FOR'), W_(11, 6, 'MIG')])
+    aa = .02 + .98 * ud(d_(t, o(11, 4) - .06, o(11, 4) + .30)); bl = t - 11.86; aa *= 1 - .92 * math.exp(-((bl) / .055) ** 2); cy = 957.
+    q = skia.Path(); h = 244 * aa; q.moveTo(110, cy); q.cubicTo(270, cy - h * 1.32, 760, cy - h * 1.32, 980, cy - 6); q.cubicTo(790, cy + h * 1.2, 300, cy + h * 1.2, 110, cy); q.close(); c.save(); c.clipPath(q, True); c.drawImageRect(spor('oeje'), skia.Rect(90, 652, 990, 1273), LIN); c.restore(); c.drawPath(q, pnt(BLAEK, .95, style=skia.Paint.kStroke_Style, strokeWidth=7, strokeJoin=skia.Paint.kRound_Join))
     for i in range(13): u = i / 12; x = 170 + 740 * u; b = 4 * u * (1 - u); y = cy - h * .97 * b - 4; v = -1.05 + 1.0 * (u - .1) * 1.0; l = 46 + 30 * b; ax = math.sin(-1.0 + 2.0 * u) * l; ay = -math.cos(-1.0 + 2.0 * u) * l * (aa * 1.5 - .5); c.drawLine(x, y, x + ax, y + ay, pnt(BLAEK, .95, strokeWidth=6, strokeCap=skia.Paint.kRound_Cap))
 @side(12.15, 0.24, 0.)
 def ventet(c, t, T):
