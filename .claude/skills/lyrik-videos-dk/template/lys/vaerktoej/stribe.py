@@ -8,6 +8,6 @@ def en(ns):
     return R
 if __name__ == '__main__':
     ns = list(range(0, N, T)); k = -(-len(ns) // 4)
-    with mp.get_context('spawn').Pool(4) as p: R = [x for r in p.map(en, [ns[i:i + k] for i in range(0, len(ns), k)]) for x in r]
+    with mp.get_context('fork').Pool(4) as p: R = [x for r in p.map(en, [ns[i:i + k] for i in range(0, len(ns), k)]) for x in r]
     for navn, j, c in (('stribe', 1, 8), ('hele', 2, 18)):
         L = [r[j] for r in R]; L += [L[0] * 0] * (-len(L) % c); cv2.imwrite(f'{ROD}/{navn}.jpg', np.vstack([np.hstack(L[i:i + c]) for i in range(0, len(L), c)])); print(f'{ROD}/{navn}.jpg')
