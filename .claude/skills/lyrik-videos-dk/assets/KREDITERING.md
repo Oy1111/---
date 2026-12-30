@@ -185,3 +185,15 @@
 | hotel, skilte, tv, stol, gondol og sten | lavet selv i Blender | vores egne |
 | logoer og produkter: Mercedes, BMW, Nike, Nokia, Coca-Cola, Jack Daniel's m.fl. | `template/ting/` | varemærker, tilhører firmaerne |
 | danske sedler | brugerens egne billeder (`assets/penge/`) | altid i bevægelse, aldrig en flad kopi |
+
+## Uden for billedet (Maluda – Napoli, 2026-12-30)
+
+| Ting | Kilde | Licens |
+|---|---|---|
+| steder, rum, mad, tøj, ringen, løberen, hånden med telefonen m.m. (numrene i `template/lys/udenfor/napoli/hent.sh`; hånden er Pexels 8217475) | Pexels | Pexels' egen fri licens |
+| flyvingen og sengen | StockSnap | CC0 |
+| terrazzo, fliser og trægulv (`Terrazzo003`, `Tiles074`, `WoodFloor051`) og puds (`white_plaster_02`) | ambientCG og Poly Haven | CC0 |
+| coveret til *Napoli* | sangens eget cover, som et lille billede | tilhører Maluda og pladeselskabet. Ligger ikke i repoet |
+| IKEA, Coca-Cola og sko | `template/ting/` og fotos | varemærker, tilhører firmaerne |
+| danske sedler | brugerens egne billeder (`assets/penge/`) | altid i bevægelse, aldrig en flad kopi |
+| pizzeriaet *Napoli*, menukortet, beskeder, afstemning og samlevejledning | tegnet i kode | vores egne |

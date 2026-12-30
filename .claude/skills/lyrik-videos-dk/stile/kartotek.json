@@ -1197,5 +1197,15 @@
   "opskrift": "§BP",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/hotelfacaden.jpg",
   "ogsaa": "hotel hotellet hotelfacaden facade vinduer vinduerne højhus skilt neonskilt tagskilt værelser banner gondol vinduespudser meteor jordklode motorvej tiger telefon penthouse street lights kundo shen mao"
+ },
+ {
+  "navn": "Uden for billedet",
+  "ud": "skaerm",
+  "kort": "Hver linje er en flot story fra Italien. Så trækker kameraet sig ud af telefonen, og man ser, hvordan den er lavet derhjemme: flyvinduet er et toiletbræt, udsigten er en plakat på pizzeriaet Napoli, og stranden er en stueplante. Varmt lys inde, koldt lys og rod udenfor, kun rødt har farve",
+  "sang": "Maluda – Napoli",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/udenfor/",
+  "opskrift": "§BQ",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/uden-for-billedet.jpg",
+  "ogsaa": "uden for billedet udenfor story stories instagram telefon hånd facade falsk fake løgn toiletbræt flyvindue pizzeria neonskilt napoli italien paris venedig milano maluda likes set af køleskab magneter seddel fra mor walk of fame stjerne ikea fremtid"
  }
 ]

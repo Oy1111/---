@@ -2026,3 +2026,39 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 **Det, der bærer den:** man vil hele tiden vide, hvad huset bliver til bagefter, og hver tur helt tæt på minder om, at det er rigtige værelser.
 
 **Rettet undervejs:** neonrørene havde pigge (nu tegnet af et afstandskort), gaden lignede sand, månen lå foran huset, portrættet med foldede hænder blev et kranie og er nu et banner, FØLG lå bag HOTEL-skiltet, figuren var et piktogram uden krop, og de faldende ting druknede i oplyste værelser.
+
+## §BQ Uden for billedet (Maluda – Napoli, 2026-12-30)
+
+**Idéen i én sætning:** hver linje er en story fra "Italien", og så trækker kameraet sig ud af telefonen og viser, hvordan den er lavet derhjemme: *Napoli* er pizzeriaet på hjørnet.
+
+**Lodtrækning:** skærm, form *afsløring*, coveret som *farver*, rolig klipning. Det trukne medie (Tekst-TV) kunne ikke bære sangen: den handler om *stories*, *likes* og om at poste fra et hotel, når man er hjemme. Derfor en telefon. Kasketten på coveret er rød, og rød er den eneste farve uden for telefonen.
+**Rammen:** 54,5 s = 30 takter ved 132 slag i minuttet, 1636 billeder. Udsnit 1:44,6 til 2:39,1: de sidste to linjer af omkvædet og hele vers 2. Vers 1 og de andre omkvæd er ikke med. RAPFRADK, note "POV: hun er "i Italien" igen", LIKE / FØLG / SKRIV som klistermærker i storyen. Kode: `template/lys/udenfor/`.
+
+| Tid | Tekst | Storyen | Uden for billedet |
+|---|---|---|---|
+| 0,0 | Italien, Napoli igen | flyvinduet "over Alperne" | et toiletbræt foran en plakat |
+| 3,4 | Hun vil til Italien, Napoli igen | udsigten over bugten | en plakat på pizzeriaet, og neonskiltet *Napoli* er selv ordet |
+| 7,2 | Hun vil gerne være rig | en vifte af 1000-kr.-sedler | |
+| 8,4 | men ikke married | ringen, og afstemningen *Gift?* NEJ 100 % | |
+| 9,4 | tage til fashionweek i Paris | Eiffeltårnet i aftenrødt | en souvenir på radiatoren |
+| 12,4 | Og når hun kommer hjem | | lejligheden, som den er: tøj, pizza og cola |
+| 14,6 | poster hun stadig stories | telefonen leder efter det ene pæne hjørne | "Deler story" |
+| 17,0 | fra sit hotel | svaner af håndklæder | hendes egen seng |
+| 19,1 | mad struggles med sin mor og far | drinken i solnedgang | køkkenet. Mor: *Er du hjemme?* Far: *Ring til os* |
+| 22,1 | så store planer for sin fremtid | samlevejledningen FREMTID fra IKEA, tegning for tegning | papskiver og værktøj. 214 dele mangler |
+| 26,1 | Ude er godt, men hjemme' bedst | stranden | en stueplante foran en plakat, og broderiet på væggen |
+| 27,6 | Har du nogensinde hørt den? | musikmærket NAPOLI, Maluda, og ind i coverets sorte stjerne | |
+| 29,4 | Det her liv det bare en test, regner med at blive kendt | MIG på Walk of Fame | folie på stuegulvet, hendes egne sko, og en blitz på *kendt* |
+| 32,9 | Hvad er det, du vil gemme væk | palmen i sollys | alt rodet skubbes ud til siderne, lige uden for billedet |
+| 36,7 | Tjekker hele tiden sine likes | 0 likes, set af mor, far og Maluda | sengen kl. 02:14 |
+| 40,9 | Paris, Venedig, Milano | tre storyer på en terning | tre postkort på køleskabet |
+| 43,2 | svært ved at finde hjem | | sedlen: *Kommer du hjem og spiser? Kh. mor* |
+| 44,6 | Svært ved at holde på mennesker | tre skygger, "alle mine venner" | frakker og hatte på en knage. På *mindes* går lyset ud |
+| 48,1 | Klubtøj med borde og flasker | champagne og lametta | badeværelset og vaskemaskinen |
+| 50,9 | hvor ryger de penge hen? | sedlerne blæser ud af telefonen | |
+| 51,7 | Baby, det her liv, det løber | løb langs havet, LIKE FØLG SKRIV | et løbebånd foran en væg |
+| 53,7 | ingen vegne | næste story er flyvinduet igen | (loop) kameraet kører ind i den |
+
+**Det, der bærer den:** man lærer reglen på to sekunder, og så glæder man sig til at se, hvad det næste flotte billede i virkeligheden er. Og historien vender til sidst: dem, der ser hendes stories, er mor og far.
+
+**Rettet undervejs:** toilettet var rustent og er formet om, plakaten på ledige vægge blev spejlet i kanten, køkkenbeskeden var for lille, vejledningens titel stod der før ordet, vandmærket lå oven i fire vigtige tekster, SKRIV stod under TikToks knapper, og sedlerne forsvandt i klippet i stedet for at flyve videre.

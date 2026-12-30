@@ -4,7 +4,8 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
-- **2026-12-30 lige efter midnat dansk tid (nyeste sang):** **Kundo – Shen Mao**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme nat** som *Hotelfacaden*: Shen Mao er et hotel med 6400 vinduer, og hvert vindue er en billedprik, der tænder på ordet. 56,5 s, fordi det er 28 hele takter. Anden halvdel af omkvædet, hele vers 2, broen og sidste omkvæd. Vers 1 er ikke med. At Shen Mao er et hotel, er min tolkning, og det er sagt til brugeren. Opskrift §BP, motor `template/lys/hotel/`. **Mangler: brugerens svar.**
+- **2026-12-30 om natten dansk tid (nyeste sang):** **Maluda – Napoli**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme nat** som *Uden for billedet*: hver linje er en story fra Italien, og så trækker kameraet sig ud af telefonen og viser, hvordan den er lavet derhjemme. 54,5 s, fordi det er 30 hele takter. De sidste to linjer af omkvædet og hele vers 2. Vers 1 er ikke med. At det hele er falsk, og at Napoli også er pizzeriaet på hjørnet, er min tolkning, og det er sagt til brugeren. Opskrift §BQ, motor `template/lys/udenfor/`. **Mangler: brugerens svar.**
+- **2026-12-30 lige efter midnat dansk tid:** **Kundo – Shen Mao**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme nat** som *Hotelfacaden*: Shen Mao er et hotel med 6400 vinduer, og hvert vindue er en billedprik, der tænder på ordet. 56,5 s, fordi det er 28 hele takter. Anden halvdel af omkvædet, hele vers 2, broen og sidste omkvæd. Vers 1 er ikke med. At Shen Mao er et hotel, er min tolkning, og det er sagt til brugeren. Opskrift §BP, motor `template/lys/hotel/`. **Mangler: brugerens svar.**
 - **2026-12-29 om aftenen:** **Finn Askew – Music All Over Her Body**, med link og tekst først og mp3'en lige efter: **"Make it 55 sec Long"**. **Videoen er lavet og sendt samme aften** som *Ledningen*: ét langt høretelefonkabel hen over hendes jeans, der på ordet strammer sig til det, han synger. 55,7 s, fordi det er 18 hele takter. Vers 1, omkvædet, broen og sidste omkvæd. To takter gentagelse er klippet ud, og vers 2 er ikke med. Engelsk sang, så MUSICFRAMES og LIKE / FOLLOW / COMMENT. Linket var en andens lyric-video, så der er ikke brugt billeder fra den. Opskrift §BO, motor `template/lys/ledning/`. **Mangler: brugerens svar.**
 - **2026-12-29:** **Benny Jamz, Kesi – Tjep**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Gul streg*: alt, han har, er et sort-hvidt foto, og alt, han drømmer om, bliver tegnet ovenpå med én gul fedtstift. 55,2 s = 92 slag. Omkvædet to gange, hele Benny Jamz' vers og omkvædet igen. KESIs vers er ikke med. Opskrift §BN, motor `template/lys/fedtstift/`. **Mangler: brugerens svar.**
 - **2026-12-28:** **TopGunn – Kongens Have**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Plænen*: hele videoen er plænen i parken set lige oppefra, hvor alt, de to nåede, står som aftryk i græsset, og hendes aftryk mangler. 55,4 s, fordi det er 24 hele takter, og omkvædet kommer igen præcis dér. Hele vers 2, "min mor"-stykket og omkvæd 2. Vers 1 er ikke med. Opskrift §BM, motor `template/lys/graes/`. **Mangler: brugerens svar.**
@@ -539,6 +540,16 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Hurtig rap: hele linjen på tre rækker i ét billede.** Delt i to blokke stod seks ord under 0,2 s. `klippet/eksempel/ordtjek.py` (tid fra ordet til blokken er væk) finder dem på få sekunder.
 - **Loop gennem et hul:** det første billede ligger bagved og bliver regnet for tiden *t - T*, så lys og kamera fortsætter helt uden hop. Lyset fra hullet skal være slukket, når dykket er slut.
 
+## Lært af Uden for billedet (2026-12-30)
+
+- **Handler sangen om noget falsk, så vis begge sider i samme kamera.** Først det flotte, så sandheden udenom. Reglen er lært på to sekunder, og svaret er nyt hver gang.
+- **Slutningen må gerne have et hjerte.** Vittighederne bærer det meste, men det, man husker, er sedlen fra mor.
+- **Kør en tekst-kontrol før renderen:** alle ord talt op mod sangen, og hvor længe de står. Den fandt otte ord, der var forsvundet ved en rettelse (`udenfor/napoli/tjek_ord.py`).
+- **Hukommelsen, ikke processoren, er grænsen ved mange fotolag.** Fire processer med alle verdener blev slået ihjel. Glem de verdener, der er færdige (`HUSK=2`), og del filmen i sammenhængende stykker.
+- **Mål sløringen på kameraet selv.** Faste tre delbilleder gav dobbelte kanter i hurtige træk. Nu bestemmer farten antallet, 1 til 12.
+- **Flyt vigtig tekst uden om vandmærket**, før hele filmen bygges. Det ligger altid ved y = 1000.
+- **Et kunstnernavn på Deezer kan være flere personer.** Fem af de 23 fundne billeder til Maluda var andre folk. Her er kun coveret brugt.
+
 ## Lært af Hotelfacaden (2026-12-29)
 
 - **Et ord, ingen kender, må gerne få en verden.** Linjen før *Shen Mao* er *hotel*, så det er navnet på skiltet. Sig til brugeren, at det er en tolkning.
@@ -547,7 +558,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Rapperens ansigt i grove prikker skal beskæres tæt**, og der må ikke være hænder eller briller foran. Kan han ikke kendes på et halvt sekund, så brug et rigtigt trykt foto (her et banner, der ruller ned og blafrer).
 - **Pressefotoet på Deezer kan være en anden med samme navn.** Kundo findes flere gange. Kun billeder fra hans egen musikvideo er brugt.
 - **Look-tjekkets tal kan tage fejl af et gitter.** Vinduesrækker tæller som streger. Se på arket, og ret dét, der er uroligt for øjet.
-- **Frys koden, før renderen starter** (`cp -r template frys/`). Så kan README og eksempler rettes imens.
+- **Frys koden, før renderen starter** (`cp -r template frys/ && ln -s $PWD/assets frys/assets`: sedlerne ligger i `assets/`, og uden dem går delen ned). Så kan README og eksempler rettes imens.
 - **Vinduer og korn fylder.** crf 24 gav 99 MB, og crf 28 gav 42 MB med de samme detaljer i ansigtet (`lever.sh navn lyd ud.mp4 28`). Hele renderen tog 16 minutter med fire processer.
 
 ## Lært af Ledningen (2026-12-29)
@@ -601,6 +612,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Lavede videoer på denne gren
 
+- 2026-12-30: Maluda - Napoli · Uden for billedet (hver linje er en flot story fra Italien, og kameraet trækker sig ud af telefonen til toiletbræt, pizzeria, stueplante og rod; varmt lys inde, koldt udenfor, kun rødt har farve; mor og far skriver, 0 likes, seddel på køleskabet; 54,5 s = 30 takter ved 132 BPM, looper gennem flyvinduet). Projekt: `template/lys/udenfor/napoli/`, §BQ.
 - 2026-12-29: Kundo - Shen Mao · Hotelfacaden (ét hotel om natten med 6400 vinduer, der hver er en billedprik og tæt på et rigtigt værelse; Kundos smil i vinduerne og på et banner; én flyvetur uden klip; Blender til skilte, tv, stol, gondol og meteor; 56,5 s = 28 takter ved 118,96 BPM, 0:57,4-1:55,9 med én takt klippet ud). RAPFRADK, "POV: du har booket et værelse på Hotel Shen Mao", LIKE/FØLG/SKRIV i vinduerne. Motor: `template/lys/hotel/`, noter: `shen-mao/`.
 - 2026-12-29: Finn Askew - Music All Over Her Body · Ledningen (ét hvidt høretelefonkabel på rigtigt denim, set oppefra i én tagning; på ordet bliver det til pære, flamme, ringe, hjerte, g-nøgle, løve, hus, bil og guitar; danser fra en rigtig film, bleget og broderet; iPod med singlens cover; Blender kun til de små ting; 55,7 s = 18 takter ved 77,5 BPM). MUSICFRAMES, "POV: you gave her the left earbud"
 - 2026-12-29: Benny Jamz, Kesi - Tjep · Gul streg (rigtige sort-hvide fotos fra Pexels og musikvideoerne, én gul fedtstift tegner det, der mangler; Danske Bank 12,50 kr.; bus 5C med vinger; filmstrimmel, hvor tegningerne bliver til farvefotos; helt nyt klip på næsten hver linje; ingen Blender; 55,2 s)

@@ -131,6 +131,7 @@ MEDIER={
  'vandfarve':('tryk-papir','vandfarve på groft papir, farven løber ud og tørrer foran dig'),
  'ascii':('skaerm','terminal: alt er bygget af tegn og bogstaver'),
  'afgangstavle':('skaerm','afgangstavlen i lufthavnen: bogstaverne klapper om til ordene'),
+ 'story-udenfor':('skaerm','en story på en telefon i en hånd: kameraet trækker sig ud og viser, hvordan billedet er lavet'),
  'tekst-tv':('skaerm','Tekst-TV: sidetal, klodset grafik og otte farver'),
  'gammel-iphone':('skaerm','den første iPhone: opkald, sms, kort og alarm i det gamle design'),
  'censureret-sag':('skaerm','et maskinskrevet dokument, hvor de sorte bjælker bliver fjernet, når ordet synges'),

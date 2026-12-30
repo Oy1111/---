@@ -299,6 +299,13 @@ Brugt: plænen set lige oppefra, hvor alt, de to nåede, står som aftryk. To ny
 - **Tribunen** (forvandling, afsløring) · til stolthed, hold, by og "alle kender mig". Titusind tilskuere med hver sit farvede ark, set fra den anden side af banen. På ordet vender de arket, og tribunen er et ansigt, et flag eller ét ord. *På "ingen" sidder de alle med ryggen til, og ét menneske rejser sig.* · bølgen går hele stadion rundt og er tilbage ved den første.
 - **Parkeringshuset** (rejse, tæller) · til biler, natten og at komme op fra bunden. Et kamera kører rampen op, etage for etage, og hver etage er en linje i sit eget lys. *På "toppen" kører vi ud på taget, og hele byen ligger der.* · rampen er en spiral, og næste etage er den nederste.
 
+## 3u. Efter Uden for billedet (2026-12-30)
+
+*Uden for billedet* viste, at **én regel, der gentager sig, er spændende**, når svaret er nyt hver gang: først det flotte, så sandheden. Og at **det sted, en linje nævner, også kan være noget lokalt med samme navn**: *Napoli* er en by og et pizzeria. To nye, der ikke er brugt:
+
+- **Bag kulissen** (forvandling, rejse) · til at spille en rolle, brud og "alt er fint". Et teater set fra siden: foran er scenen med lys og publikum, bagved er der planker, reb og folk, der venter. *På "ærlig" drejer drejescenen, og bagsiden bliver til forsiden.* · scenen drejer hele vejen rundt.
+- **Prøverummet** (tæt på tingen, tæller) · til tøj, mærker og "hvem er jeg". Et prøverum med tre spejle og et forhæng. Hvert ryk i forhænget er et nyt sæt tøj på bøjlen med mærkerne fra teksten, og prismærket tæller op. *På det ord, der gør ondt, er der kun bøjlen tilbage.* · forhænget trækkes for og åbner på det første sæt.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |
