@@ -250,7 +250,7 @@ SMAA=set('jeg vil gerne bruge brug kan du lave lav den det de en et i paa og ell
 def vis_klar(q): print(f"{'STIL' if q['gruppe']=='lys' else 'FLAD STILART'} {q['nr']}: {q['navn']}   (ser ud som: {q['ud']}, materiale: {q['medie']})\n{q['kort']}\n{kodetekst(q)}\nNy sang = ny idé fra sangen. Reglerne i CLAUDE.md gælder stadig (loop, vandmærke, note, slutkort).")
 def brug(navn):
     n0=norm(navn)
-    if re.search(r'\b(cover|coveret|covers|molo|udsigt|jetski)\b',n0) and not any(norm(k['navn']) in n0 for k in kartotek()):
+    if re.search(r'\b(cover|coveret|covers|molo|udsigt|jetski)\b',n0) and 'kridt' not in n0:
         print('COVERET BLIVER HELE VERDENEN (som Molo – Udsigt, brugeren 2026-12-30): '+COVER['hele stilen'][1]+'\nPrøvebillede: .claude/skills/lyrik-videos-dk/template/lys/cover/proeve.jpg\nBagefter: --gem med cover-rollen "hele stilen".');return 0
     flad=re.search(r'\bflade?\b',n0);t=re.search(r'\b(?:stil|stilart|stilarten|nr|nummer) ?(?:nr|nummer)? ?(\d{1,2})\b',n0) or re.fullmatch(r'(\d{1,2})',n0);idenr=re.search(r'\bide(?:en)? ?(?:nr|nummer)? ?(\d{1,2})\b',n0);tal=int(t.group(1)) if t and not idenr else 0;stil=bool(re.search(r'\bstil(?:art|arten)? ?(?:nr|nummer)? ?\d',n0))
     # Fem ark har numre. Det nyeste vinder: 1-16 er DE 16 (ét klip på 10 sekunder efter hver reference, 2026-12-25). "lys stil 3" er de tolv fra 2026-12-24, "idé 3" de 12 idéer, og "flad stil 3" de otte flade

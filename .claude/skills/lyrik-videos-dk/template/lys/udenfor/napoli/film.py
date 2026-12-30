@@ -100,7 +100,7 @@ def a_napoli(t):
     if t > 6.72: kt = bane(t, (6.72, K(640, 2700, .55, .22)), (7.16, HEL, blod)); return skud('napoli', k, kt, t, lambda q: fortael('rig', q, t, 2, 0))
     return skud('napoli', k, ned(k, n), t, lambda q: fortael('napoli', q, t, 1, (t - 3.4) / 3.3, st))
 def a_rig(t): return fortael('rig', HEL, t, 2, (t - 7.16) / 1.23, kam=K(540, 960, 1.0 + .05 * (t - 7.16)))
-def a_ring(t): return fortael('ring', HEL, t, 3, (t - 8.39) / 1.05, lambda c: ui.afstemning(c, 1330, d_(t, 8.98, 9.22), t=t, k0=d_(t, 8.44, 8.62)), kam=K(540, 960, 1.02 + .07 * (t - 8.39)))
+def a_ring(t): return fortael('ring', HEL, t, 3, (t - 8.39) / 1.05, lambda c: ui.afstemning(c, 1190, d_(t, 8.98, 9.22), t=t, k0=d_(t, 8.44, 8.62)), kam=K(540, 960, 1.02 + .07 * (t - 8.39)))
 def a_paris(t):
     k1 = K(540, 1150, .40); k = bane(t, (9.44, HEL), (10.68, K(540, 985, 1.05), lambda q: q), (11.32, k1, ovr), (12.4, k1.flyt(-20, 0, .95))); k = ryst(k, t, d_(t, 10.7, 11.2)); n = s_(t, 11.55, 11.92); return skud('paris', k, ned(k, n), t, lambda q: fortael('paris', q, t, 4, (t - 9.44) / 2.6, lambda c: ui.sted(c, 'FASHIONWEEK', 1330, d_(t, 9.98, 10.2))))
 def a_hjem(t):
@@ -111,11 +111,11 @@ def a_hjem(t):
         else: kt = bane(t, (15.84, k), (15.95, k), (16.27, HEL, blod))
     if kt is not None and t < 15.84: return skud('lejlighed', k, kt, t, lambda q: live(q, k, t))
     if t > 15.84: k = kt
-    return skud('lejlighed', k, kt, t, lambda q: fortael('lejlighed', q, t, 5, 0, lambda c: (ui.sted(c, 'GRAND HOTEL NAPOLI', 1300, d_(t, 16.02, 16.2)), ui.deler(c, 1480, t, 16.27, 16.86)), tid='nu'))
+    return skud('lejlighed', k, kt, t, lambda q: fortael('lejlighed', q, t, 5, 0, lambda c: (ui.sted(c, 'GRAND HOTEL NAPOLI', 1300, d_(t, 16.02, 16.2)), ui.deler(c, 1535, t, 16.27, 16.86)), tid='nu'))
 def live(q, k, t):
     """telefonen er i kameraet: den viser det, der er bag den"""
     L = story(v('lejlighed')[1].tegn(k, t), **INDE['lejlighed']) * klip(q)[..., None]; S, c = nyt(); sort(c); status(c); c.drawCircle(540, TOP + 1740, 92, P(HV, Style=skia.Paint.kStroke_Style, StrokeWidth=12)); c.drawCircle(540, TOP + 1740, 72, P()); return laeg_paa(L, Lag(rgba(S), 0, UIY), q)
-def a_poster(t): return fortael('lejlighed', HEL, t, 5, (t - 16.27) / .75, lambda c: (ui.sted(c, 'GRAND HOTEL NAPOLI', 1300, 1), ui.deler(c, 1480, t, 16.27, 16.80)), tid='nu', kam=K(540, 960, 1 + .03 * (t - 16.27)))
+def a_poster(t): return fortael('lejlighed', HEL, t, 5, (t - 16.27) / .75, lambda c: (ui.sted(c, 'GRAND HOTEL NAPOLI', 1300, 1), ui.deler(c, 1535, t, 16.27, 16.80)), tid='nu', kam=K(540, 960, 1 + .03 * (t - 16.27)))
 def a_hotel(t):
     k1 = K(520, 1140, .42); k = bane(t, (17.0, HEL), (17.90, K(540, 975, 1.05), lambda q: q), (18.50, k1, ovr), (19.1, k1.flyt(0, 0, .97))); k = ryst(k, t, d_(t, 17.9, 18.5)); kt = k
     if t > 18.74: kt = bane(t, (18.74, k), (19.10, HEL, blod)); p = s_(t, 18.70, 19.02); return skud('hotel', kt, kt, t, lambda q: skub(fortael('hotel', q, t, 6, 1), fortael('koekken', q, t, 7, 0), q, p))
@@ -136,7 +136,7 @@ def a_koekken(t):
         return L
     b = .10 * max(math.exp(-9 * (t - a)) * abs(math.sin(60 * (t - a))) if t > a else 0 for a in (21.46, 21.76)); k = k.flyt(60 * b * math.sin(130 * t), 0, 1, .05 * b * math.sin(110 * t)); return skud('koekken', k, k, t, ind_)
 def a_plan(t):
-    k1 = K(540, 1160, .40); k = bane(t, (22.12, K(540, 960, 1.0)), (24.10, K(540, 966, 1.03), lambda q: q), (24.74, k1, ovr), (26.1, k1.flyt(0, 0, .95))); k = ryst(k, t, d_(t, 24.1, 24.7)); n = s_(t, 24.90, 25.26); fald = math.exp(-8 * (t - 25.51)) * math.sin(70 * (t - 25.51)) if t > 25.51 else 0; k = k.flyt(9 * fald, 15 * fald, 1, .006 * fald); u = K(540 + 0 * t, 960, 1.)
+    k1 = K(540, 1215, .40); k = bane(t, (22.12, K(540, 960, 1.0)), (24.10, K(540, 966, 1.03), lambda q: q), (24.74, k1, ovr), (26.1, k1.flyt(0, 0, .95))); k = ryst(k, t, d_(t, 24.1, 24.7)); n = s_(t, 24.90, 25.26); fald = math.exp(-8 * (t - 25.51)) * math.sin(70 * (t - 25.51)) if t > 25.51 else 0; k = k.flyt(9 * fald, 15 * fald, 1, .006 * fald); u = K(540 + 0 * t, 960, 1.)
     if t > 25.70: kt = bane(t, (25.70, K(640, 2700, .55, .22)), (26.12, HEL, blod)); return skud('plan', k, kt, t, lambda q: fortael('palme', q, t, 1, 0))
     return skud('plan', k, ned(k, n), t, lambda q: fortael('plan', q, t, 0, (t - 22.1) / 3., kam=u))
 def a_palme(t):
@@ -160,7 +160,7 @@ def a_perfekt(t):
     return skud('perfekt', k, kt, t, lambda q: fortael('perfekt', q, t, 3, (t - 35.2) / 1.5, hj))
 def a_likes(t):
     if t > 40.34: kt = bane(t, (40.34, K(640, 2600, .55, .22)), (40.86, HEL, blod)); return TL.saet(SENG() * .3, fortael('koel', kt, t, 4, 0, kam=kort(0, 1.012)), kt, t=t, lys=(.34, .40, .52))
-    k0 = K(540, 1375, .50); kt = bane(t, (36.64, K(540, 2700, .60, .1)), (36.92, k0, ovr), (39.4, k0.flyt(0, 0, 1.04)), (39.55, k0.flyt(0, 10, 1.04)), (39.86, k0.flyt(40, 1500, .9, .3), ind)); kt = ryst(kt, t, 1.); s = max([math.exp(-14 * abs(t - a)) for a in (36.90, 37.54, 38.08)]); kt = kt.flyt(0, 12 * s)
+    k0 = K(540, 1325, .50); kt = bane(t, (36.64, K(540, 2700, .60, .1)), (36.92, k0, ovr), (39.4, k0.flyt(0, 0, 1.04)), (39.55, k0.flyt(0, 10, 1.04)), (39.86, k0.flyt(40, 1500, .9, .3), ind)); kt = ryst(kt, t, 1.); s = max([math.exp(-14 * abs(t - a)) for a in (36.90, 37.54, 38.08)]); kt = kt.flyt(0, 12 * s)
     B = SENG().copy(); r = 0 if t < 39.60 else d_(t, 39.60, 39.84); B *= mix(1, .30, r) * (1 + .05 * math.sin(W2 * 60 * t)); return TL.saet(B, fortael('seere', kt, t), kt, t=t, lys=(.34, .40, .52), skygge=.6, skaerm=.95) if kt.y - 1300 * kt.s < H else B
 @functools.lru_cache(1)
 def SENG(): G = foto('dyne'); G = daekke(np.rot90(G).copy(), W, H, .5, .5); G = bloed(G, 5); g = (G @ LU)[..., None]; G = g * f32((.62, .82, 1.15)); y, x = gitter(); l = np.exp(-(((x - 540) / 520) ** 2 + ((y - 1250) / 640) ** 2)); return (G * (.05 + .42 * l)[..., None]).astype(f32)
