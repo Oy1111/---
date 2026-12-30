@@ -2192,3 +2192,44 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 **Rettet undervejs:** gulvene havde fire farver og for meget struktur (look-tjekket: farve 0,22 → 0,13, kanter 0,15 → 0,07); alle bobler var hvide klatter (alfa); lommeuret og dolken stod på højkant; anden lignede et æg; "GI'R MIG" stod med creme på hvidt, til linjen blev delt i to farver; LIKE, FØLG og SKRIV lå for lavt.
 
 **Valgt fra:** "Spørg' ikk' om din alder" (omkvædet) og vers 1 er ikke med. *Morgensex* og *liderlig'* bliver vist med et dørskilt og læbestift, aldrig med mennesker.
+
+## §BU Oplysningsfilmen (Shooter Gang – Hverdagsting, 2026-12-30)
+
+**Idéen i én sætning:** hele videoen er en oplysningsfilm fra 1950'erne om en gangsters hverdag, og alt det, der ikke er normalt, får klistret den samme lille røde mærkat på: HVERDAGSTING.
+
+**Lodtrækning:** film, stumfilm, coveret *som en ting*, form *sted med ting*, næsten hvidt med sort tekst og én farve, ingen rapper. Bygget som *billedserie*, for hver linje er et nyt filmklip. Der er ca. 45 skift på 56,7 s, altså flere end de 20-30 i minuttet, der blev trukket, fordi vokalen er så hurtig.
+**Rammen:** 56,73 s = 104 slag = 26 takter ved 110 slag i minuttet, 1702 billeder. Udsnit fra 17,515 s: hele omkvædet, hele vers 1 og tre fjerdedele af omkvæd 2. Vers 2 er ikke med. RapFraDK, note "POV: din hverdag er blevet en oplysningsfilm fra 1954". Kode: `template/lys/oplysning/`.
+
+| Tid | Tekst | Filmklippet | Overgangen ind |
+|---|---|---|---|
+| 0,0 | Står op, tænker f*ck det hele | vækkeur på 7, mand i stribet pyjamas på sengekanten | billedet hopper i filmporten |
+| 1,9 | Hver dag det samme, ja, kald det en **hverdagsting** | samme tandbørstning på fem rækker: MAN, TIR, ONS, TOR, FRE | rækkerne kommer én ad gangen |
+| 4,6 | Chaufføren han har lige sagt op | chaufføren råber ud ad ruden og går så sin vej | skråt, lysglimt |
+| 7,6 | så vi stresser om en ny, ja. Kald det en **hverdagsting** | rattet uden chauffør | blænden lukker og åbner |
+| 9,2 | Fang mig på torvet | menneskemylder på torvet set oppefra | urviser |
+| 10,1 | med en brumbasse i munden | cigar i mundvigen, og en ægte humlebi lander på den | lup |
+| 11,1 | og nogen klip klapper på. Det er en **hverdagsting** | kasseapparat, og bundter af tusindkronesedler lander | glimt, røg |
+| 13,4 | Normalt vi overtræder loven | betjenten løfter hånden | filmen brænder over |
+| 15,0 | gir' en f*ck for en straf, ja. Kald det en **hverdagsting** | dommeren slår i bordet, forbryderfoto fra Terminal Island | persienne, blitz |
+| 17,7 | Sent om natten ind' i studiet | San Francisco om natten, ON AIR-skiltet tændes | lyset går, lyset tændes |
+| 19,0 | med en Jack D | glasset og flasken med det ægte mærke | pisk |
+| 19,6 | skriver poesi, hvert rim har jeg gennemtænkt | hånden, der skriver | glider ned |
+| 21,8 | f*ck en topline, jeg har bars | pladen bliver skåret, et gitter (*bars* = tremmer) | viser, tremmer |
+| 23,1 | jeg vil indspille meget på mit hjert', så de ord kommer lige til | mand i studiet, så et bankende hjerte | dør, negativ |
+| 26,4 | Ka' ikk' længer' gi' en f*ck for de folk, de er fake | mannequindukker, og hovedet drejer på *fake* | slag |
+| 28,5 | Nu er jeg fuld fokuseret | et øje, der bliver skarpt på ordet | øjenlåg |
+| 29,9 | på kun at get paid | coverets seddeltæller i et fjernsyn fra 1961 med rødt 100, og sedlerne flyver ud | ind i pupillen |
+| 30,7 | (Onsdag) Kommer ud af barbershoppen med en frisk ny fade | nedtællingscirklen med ONSDAG, barberpælen, maskinen i nakken, og filmen *fader* | glimt, striber |
+| 33,0 | Har et møde klokken seks, men jeg kommer nok late | uret spoler frem til seks, manden sover | hvidt, hop |
+| 35,2 | (Torsdag) F*ck det hate og deres jalousi | sladder i øret, kvinden, der kigger ondt | lup, dør |
+| 37,2 | ka' mærk' loyaliteten er blevet ironi | hunden sidder trofast og går sin vej på *ironi* | pisk |
+| 39,6 | Ders' brormands ord har ikk' nogen garanti | to venner, og GARANTIBEVIS på brormands ord rives midt over | vendt blad |
+| 41,5 | for nogen gange er venner virkelig din enemies | fire venner om et bord, så slås de | klip på slaget |
+| 43,6 | (Fredag) hele omkvædet igen | samme klip, men nu sidder mærkaterne der allerede, og der kommer flere | blænden åbner |
+| 53,0 | (slut) | LIKE, FØLG, SKRIV som tre små mærkater | toner ud i hvidt og ind i vækkeuret |
+
+**Det, der bærer den:** mærkaten er vittigheden. I første omkvæd bliver den sat på én ting ad gangen, og i andet omkvæd er alt mærket på forhånd, fordi det nu er hverdag.
+
+**Rettet undervejs:** en kant ved y 545, hvor det hvide begyndte; humlen svævede over cigaren; ON AIR var skåret af; JD-etiketten var for lys; hjertet, tremmerne og vennerne blev byttet til tydeligere film; hjertefilmens titel blinkede i negativ; kornet var så groft, at look-tjekket faldt på det; "Sent om natten" lå 0,2-0,6 s for tidligt i vokalen (mixet og spektrogrammet gav de rigtige tider); fire mærkater rørte vandmærket; 31 ord stod for kort til at blive læst (`laesbar`).
+
+**Min tolkning, sagt til brugeren:** *klip* er bundter af sedler, *brumbasse* er en humlebi, og *bars* er både rim og tremmer.

@@ -231,3 +231,14 @@
 | skriften Special Elite (`template/lys/loegn/font/`) | Astigmatic, Google Fonts | Apache 2.0 |
 | Holiday Inn, Norwegian, McLaren, Rolls-Royce, Tom Ford, Skattestyrelsen | logoerne tilhører firmaerne og bruges kun, fordi sangen nævner dem | `logoer.json` |
 | maskinen, bilagene, blækket, stemplerne | lavet i kode og Blender (`template/lys/loegn/`) | vores egne |
+
+## Oplysningsfilmen (Shooter Gang – Hverdagsting, 2026-12-30)
+
+| Ting | Kilde | Licens |
+|---|---|---|
+| alle filmklip | Internet Archive, Prelinger-samlingen: `Sleepfor1950`, `BodyCare1948`, `WeDriver1936`, `ToMarket1942`, `Tobaccoa1954`, `WhatIsMo1947`, `LawandSo1949`, `WhyVanda1955`, `BoyinCou1940`, `0617_Vista_Stock_Shots_San_Francisco…`, `HearandN1958`, `0851_Time_Out_for_Trouble…`, `YourThri1948`, `CommandP1942`, `6137_Action_of_the_Human_Heart…`, `Operatio1955`, `StoryofT1956`, `Televisi1961`, `Barbers1959`, `Conquerb1943`, `Gossip1953`, `Jealousy1954`, `frank_and_his_dog`, `WhatAbou1955`, `BullyThe1952` | public domain ifølge arkivet |
+| humlebien (`template/lys/oplysning/eksempel/bi.png`) | iNaturalist, foto 716505768, (c) William Harland, klippet fri | CC BY 4.0 |
+| seddeltælleren i fjernsynet | coveret til *Hverdagsting* | tilhører kunstneren og pladeselskabet. Kun i videoen og i det lille preview |
+| opskaleringen | Real-ESRGAN `realesr-general-x4v3` | BSD-3 |
+| Jack Daniel's | logoet tilhører firmaet og bruges kun, fordi sangen nævner det | `logoer.json` |
+| mærkaten, garantibeviset, nedtællingen, sedlerne | lavet i kode | vores egne |

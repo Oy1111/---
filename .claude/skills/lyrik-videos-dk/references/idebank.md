@@ -327,6 +327,13 @@ Brugt nu: **en omgang** (bestilling = alt er rundt, §BT). Motoren `template/lys
 - **Regningen** (rigtige ting i rigtigt lys, tæller) · En kassebon, der bliver ved med at komme ud af maskinen. *Hver linje er en vare med pris, tingen lander oven på papiret, og summen nederst er sangens sidste ord.* · fest, penge, "far ska' ha' lidt mer'"
 - **Drejeskiven** (tæt på tingen, næsten ingenting) · En gammel sort telefon med drejeskive i ét lysspot. *Hvert ord er et tal, der bliver drejet, og i hullerne sidder små fotos i stedet for tal; når skiven løber tilbage, spoler sangen med.* · "ring til mig", savn, ekskærester
 
+## 3x. Efter Oplysningsfilmen (2026-12-30)
+
+*Oplysningsfilmen* viste, at **et ord, der kommer igen, kan være en ting, man sætter på alt det andet**: i første omkvæd er det sjovt, i andet sidder det der allerede. Og at **gammel, ægte film er flottere end noget, vi selv tegner**, når billedet kun skal vise linjen. Brugt nu: oplysningsfilm og mærkat. To nye, der ikke er brugt:
+
+- **Naturfilmen** (billedserie, portræt) · til byture, flirt og drengerøve. Rigtige dyreoptagelser, og linjerne står som underteksten i et naturprogram. *På "jeg skrider" går flokken, på "min type" står én flamingo alene.* · samme dyr kigger op i kameraet igen.
+- **Prismærket** (tæt på tingen, tæller) · til sange om, hvad noget koster. En prispistol sætter en gul pris på alt, sangen nævner, også på det, man ikke kan købe. *På "min tid" er prisen streget over, på "min mor" sidder der ingen.* · pistolen er tom, og rullen begynder forfra.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

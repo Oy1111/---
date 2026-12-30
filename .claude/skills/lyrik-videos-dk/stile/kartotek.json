@@ -1237,5 +1237,15 @@
   "opskrift": "§BT",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/en-omgang-til.jpg",
   "ogsaa": "omgang runde ting rund cirkel cirkler sol parasol stråhat rolex pandekager roomba stuepige jacuzzi badeand gris moët drinks søndag søndagsbarn don domingo"
+ },
+ {
+  "navn": "Oplysningsfilmen",
+  "ud": "film",
+  "kort": "En ægte oplysningsfilm fra 1950'erne om en gangsters hverdag. Hver linje er et nyt sort-hvidt filmklip, og alt det, der ikke er normalt, får klistret den samme røde mærkat på: HVERDAGSTING",
+  "sang": "Shooter Gang – Hverdagsting",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/oplysning/",
+  "opskrift": "§BU",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/oplysningsfilmen.jpg",
+  "ogsaa": "oplysningsfilmen oplysningsfilm undervisningsfilm gammel film sort-hvid 1950 1954 halvtredserne prelinger stumfilm mærkat mærkater dymo label rød strimmel hverdagsting hverdag shooter gang vækkeur cigar humlebi brumbasse garantibevis onsdag fredag barbershop"
  }
 ]

@@ -71,6 +71,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Tiende sted, hele videoen:** `rundt/` er runde ting i skarp sol lige oppefra, der ruller, vender og hældes over i hinanden (En omgang til, Søndagsbarn, §BT). 37 ting ligger færdige i to slags lys: Rolex, Canon-linse, stråhat, parasol, Cadillac-fælg, vinglas, Moët, pandekager, Roomba, Jacuzzi, badeand, ring, vækkeur, diskokugle, buket m.m. Se `rundt/README.md`.
 
+**Syvogtyvende sted, hele videoen:** `oplysning/` er ægte oplysningsfilm fra 1950'erne i 9:16: et 4:3-klip fra Internet Archive bliver gjort skarpt og løber ud i overbelyst hvidt, så teksten har ro, og én rød Dymo-mærkat er den eneste farve (Oplysningsfilmen, Hverdagsting, §BU). Der er 25 overgange i film (billedet hopper i porten, filmen brænder, negativ, ind i pupillen), nedtællingscirkel med ugedag, garantibevis, der rives over, og et værktøj til at finde, hente og opskalere gamle film. Se `oplysning/README.md`.
+
 ## I gang
 
 ```bash
