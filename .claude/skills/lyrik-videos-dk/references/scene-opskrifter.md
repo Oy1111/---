@@ -2064,3 +2064,47 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 **Det, der bærer den:** man lærer reglen på to sekunder, og så glæder man sig til at se, hvad det næste flotte billede i virkeligheden er. Og historien vender til sidst: dem, der ser hendes stories, er mor og far.
 
 **Rettet undervejs:** toilettet var rustent og er formet om, plakaten på ledige vægge blev spejlet i kanten, køkkenbeskeden var for lille, vejledningens titel stod der før ordet, vandmærket lå oven i fire vigtige tekster, SKRIV stod under TikToks knapper, og sedlerne forsvandt i klippet i stedet for at flyve videre.
+
+## §BR Uroen (Noah Carter – Vis dit hjerte, 2026-12-30)
+
+**Idéen i én sætning:** hjertet i et ur hedder *uroen*, så hele videoen er ét ur: han er skiven, viserne er DIG og MIG, og hjertet sidder bag en låge på hans bryst.
+
+**Lodtrækning:** foto-ting, medie *værksted*, form *tæller*, coveret *slet ikke*, én tagning med kameraet fremad. Urmagerens værksted blev til selve uret. Tælleren er vinduet *Hun vågner om*, der går fra 7.08 til 0.00.
+**Rammen:** 54,6 s = 33 takter ved 145,17 slag i minuttet, 1637 billeder. Udsnit 0:12,5 til 1:05,4 og takten lige før: hele vers 1 og hele omkvædet. Vers 2, broen og sidste omkvæd er ikke med. RapFraDK, note "POV: hjertet i et ur hedder uroen". Kode: `template/lys/uro/`.
+
+| Tid | Tekst | Uret | Kameraet |
+|---|---|---|---|
+| 0,9 | Elsker dig så højt | viserne slår sammen ved kl. 12 | ind på ansigtet |
+| 2,0 | kan aldrig elske nogen igen | de skilles | ud |
+| 3,9 | Kan man dø af at være forelsket | alt går i stå, og lyset går ud. Så tikker det igen | tæt på ansigtet |
+| 5,3 | bare venner | viserne peger hver sin vej | hele uret |
+| 7,5 | Verden ved mine fødder | måneskiven drejer, og jordkloden kommer op under ham | ned til ruden |
+| 8,6 | hvorfor du ikk' i mine arm' | viserne er armene, og de er tomme | ud |
+| 10,7 | tage det hel' tilbage | viserne spoler baglæns og fejer to ældre fotos frem, og tælleren går op | uret drejer med |
+| 12,8 | hvis jeg bare ku' | alt snapper tilbage | ansigtet |
+| 13,9 | Du elsker mig så højt | hendes viser rejser sig | følger skiltet |
+| 15,1 | du siger du dør | hendes viser falder slapt ned og svinger ud | falder med |
+| 17,1 | sammen med andre | to stålvisere mere: HAM og HENDE | ud |
+| 18,6 | beg' to bedre steder | hvert par i sit lys | delt skærm |
+| 20,8 | Hr. og Fru Hov | viserne støder sammen, og glasset revner | slag |
+| 21,7 | fuck skal man gøre | reparationssedlen: *Hr. og Fru Hov, uroen er løs* | |
+| 23,2 | mennesker | et fingeraftryk på glasset | nærbillede |
+| 24,0 | Ses med dem der er ligeglade | HAM og HENDE er der igen | ud |
+| 25,6 | tag hjem til dem vi elsker | huset i ruden tænder lys | ned til ruden |
+| 27,2 | Vis dit hjerte | lågen på brystet flækker i zigzag | |
+| 28,1 | frem | kameraet kører ned gennem hullet, og uroen svinger om et guldhjerte | dyk |
+| 29,7 | Før du glemmer mig | HUSK MIG bliver slebet væk | |
+| 31,9 | tanken som der tæller | tælleren suser ned | |
+| 33,3 | Jeg' væk | medaljonen med hans foto vender: *GIK KL. 06.58* | |
+| 34,6 | når du vågner | tælleren er 0, hammeren slår, og det bliver morgen | kvart omgang |
+| 36,7 | Så nyd mig mens du kan | gangreserven: HELE NATTEN, EN TIME, ET KYS, TOM | |
+| 39,7 | Vi' ustoppelige sammen | to tandhjul griber fat, og alt drejer | |
+| 42,6 | en sårbar kamp | en tand knækker, gnister, og alt står stille | |
+| 46,5 | For du er væk | hendes hjul er væk. Kun rubinen er tilbage | |
+| 48,0 | når jeg vågner | op gennem hullet til koldt morgenlys. Kun én viser | op |
+| 50,0 | var du nogensinde her | fingeraftrykket, det eneste bevis, fordamper på *her* | nærbillede |
+| 52,7 | LIKE, FØLG, SKRIV | alt spoler baglæns til billede 0: revnerne heler, og hun kommer tilbage | ud |
+
+**Det, der bærer den:** ét billede, alle forstår (to visere, der leder efter hinanden), og et hjerte, man først ser, når *hjerte* bliver sunget. Slutningen spørger, om hun var der, og det sidste bevis forsvinder.
+
+**Rettet undervejs:** første halvdel viste hele uret hele tiden og fik nye udsnit til hver linje. Slibningen og det blå blev dæmpet efter look-tjekket. Medaljonen var sort, delelinjen lå på tværs, og fem skilte lå bag teksten.

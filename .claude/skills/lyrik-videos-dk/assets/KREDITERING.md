@@ -198,6 +198,17 @@
 | danske sedler | brugerens egne billeder (`assets/penge/`) | altid i bevægelse, aldrig en flad kopi |
 | pizzeriaet *Napoli*, menukortet, beskeder, afstemning og samlevejledning | tegnet i kode | vores egne |
 
+## Uroen (Noah Carter – Vis dit hjerte, 2026-12-30)
+
+| Ting | Kilde | Licens |
+|---|---|---|
+| skiven (Noah Carter forfra) | stillbillede fra DR P3, *Get ready med Noah Carter på NorthSide 2024!* (YouTube 1JRDqos1LXU) | tilhører DR. Kun i videoen, ikke i repoet |
+| de to ældre billeder på *tilbage* | musikvideoerne *winwin* (LidQR7otedo) og *B.O* (zlZFYMmnW8E) | tilhører kunstneren og pladeselskabet |
+| medaljonen | musikvideoen *Storebror* (2gKzA7CvUWQ) | tilhører kunstneren og pladeselskabet |
+| månen og jorden | Solar System Scope, 2k-kort | CC BY 4.0 |
+| læderet under uret | Poly Haven, `fabric_leather_02` | CC0 |
+| uret, værket, skiltene, sedlen, glasset | lavet i kode (`template/lys/uro/`) | vores egne |
+
 ## Coveret som verden, prøvebillede (2026-12-30)
 
 | Ting | Kilde | Licens |

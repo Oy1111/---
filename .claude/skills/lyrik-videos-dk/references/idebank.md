@@ -306,6 +306,13 @@ Brugt: plænen set lige oppefra, hvor alt, de to nåede, står som aftryk. To ny
 - **Bag kulissen** (forvandling, rejse) · til at spille en rolle, brud og "alt er fint". Et teater set fra siden: foran er scenen med lys og publikum, bagved er der planker, reb og folk, der venter. *På "ærlig" drejer drejescenen, og bagsiden bliver til forsiden.* · scenen drejer hele vejen rundt.
 - **Prøverummet** (tæt på tingen, tæller) · til tøj, mærker og "hvem er jeg". Et prøverum med tre spejle og et forhæng. Hvert ryk i forhænget er et nyt sæt tøj på bøjlen med mærkerne fra teksten, og prismærket tæller op. *På det ord, der gør ondt, er der kun bøjlen tilbage.* · forhænget trækkes for og åbner på det første sæt.
 
+## 3v. Efter Uroen (2026-12-30)
+
+*Uroen* viste, at **et fagord kan være hele idéen**: hjertet i et ur hedder *uroen*, og det er både urmagerens ord og sangens følelse. Slå fagordene op for den ting, du vælger. Og at **to mennesker kan være to dele af samme ting** (viserne), så alt, de gør, kan ses uden figurer. To nye, der ikke er brugt:
+
+- **Klaveret indefra** (tæt på tingen, forvandling) · til savn, familie og "vi lyder ikke ens mere". Et klaver uden låg set oppefra: hamre, filt og strenge. Hvert ord slår sin egen streng an, og støvet hopper. *På "stille" lægger dæmperen sig, og én streng ryster alene videre.* · den sidste hammer er den første.
+- **Låsesmeden** (afsløring, søgning) · til tillid, hemmeligheder og "du har stadig min nøgle". En cylinderlås skåret over på langs: stifterne er linjerne, og nøglen kører ind tand for tand. *På "kender mig" står alle stifter lige, og den drejer. På "væk" er nøglen knækket af i låsen.* · nøglen trækkes ud og er på vej ind igen.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

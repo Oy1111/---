@@ -63,6 +63,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Fireogtyvende sted, hele videoen:** `udenfor/` er en verden set gennem en telefon. Først er storyen hele skærmen, og så trækker kameraet sig ud, til man ser hånden, telefonen og hvordan billedet er lavet: flyvinduet er et toiletbræt, stranden er en plakat. Der er varmt lys i storyen og koldt lys udenfor, og kun rødt beholder farven. Storyens knapper, afstemning, musikmærke, beskeder og "Set af 3" er med (Uden for billedet, Napoli, §BQ). Kan også bære løgne, facade, savn ("se, hvor glad jeg er"), berømmelse, rejser og alt, der ser anderledes ud end det er. Se `udenfor/README.md`.
 
+**Femogtyvende sted, hele videoen:** `uro/` er ét ur i ægte metal, lavet uden Blender: dele med højde, børstning og blanke kanter, der bliver lyst op af lamper og en spejlet softboks. Skiven er rapperens foto, viserne har skilte og gør, hvad linjen siger, og der er tæller, billedrude, glas med revner og fingeraftryk, en låge i brystet og et helt værk nedenunder med tandhjul, uro, medaljon, klokke og gangreserve. Kameraet går fra hele uret til nærbilleder og ned gennem hullet uden klip (Uroen, Vis dit hjerte, §BR). Kan også bære ventetid, alder, løfter, luksusure, "for sent", hemmeligheder og alt, der skal passe sammen. Se `uro/README.md`.
+
 **Coveret som sted (2026-12-30):** `cover/` tager tingene ud af sangens cover, laver coverets bund til en hel 9:16-flade og skriver ord og mærker i coverets eget materiale. Bygget efter brugerens reference Molo – Udsigt og prøvet på det cover. Se `cover/README.md`.
 
 ## I gang
