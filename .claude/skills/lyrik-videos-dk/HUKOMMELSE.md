@@ -4,7 +4,8 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
-- **2026-12-30 (nyeste sang):** **Noah Carter – Vis dit hjerte**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Uroen*: hjertet i et ur hedder uroen, så hele videoen er ét ur med Noah på skiven og viserne DIG og MIG. 54,6 s, fordi det er 33 hele takter. Hele vers 1 og hele omkvædet. Vers 2, broen og sidste omkvæd er ikke med. Opskrift §BR, motor `template/lys/uro/`. **Mangler: brugerens svar.**
+- **2026-12-30 (nyeste sang), om eftermiddagen dansk tid:** **D1MA – I Know**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er bygget og renderes nu (ikke sendt endnu)** som *Løgnedetektoren*: hendes kæreste har sat D1MA i en løgnedetektor, spørgsmålene står på papiret, og sangen er svarene. 54,7 s = 104 slag. Hele omkvædet og de to linjer før. Starten af vers 1 og vers 2 er ikke med. At det er et forhør, er min tolkning, og det er sagt til brugeren. D1MA er maskeret, og det bliver han ved med: kun billeder med maske, bagfra eller som silhuet. Opskrift §BS, motor `template/lys/loegn/`. **Mangler: brugerens svar.**
+- **2026-12-30:** **Noah Carter – Vis dit hjerte**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Uroen*: hjertet i et ur hedder uroen, så hele videoen er ét ur med Noah på skiven og viserne DIG og MIG. 54,6 s, fordi det er 33 hele takter. Hele vers 1 og hele omkvædet. Vers 2, broen og sidste omkvæd er ikke med. Opskrift §BR, motor `template/lys/uro/`. **Mangler: brugerens svar.**
 - **2026-12-30 om morgenen dansk tid (nyeste ønske til reglerne), lige efter Napoli, med videoen Molo, Benny Jamz – Udsigt:** "Tilføj nu update til watermark, lav det lidt mere nede, også lav det ikke alt stort, bare 'RapFraDK'. Også add så den laver stil fra sang coveret ligesom her. Men det gør den allerede, men se den her video, add også det til hukommelsen."
   - **Vandmærket:** RapFraDK (engelske sange: MusicFrames, efter samme regel), ren halvfed skrift, midt for ved y 1445. Det er præcis dér, det sidder i den video, brugeren sendte. Gælder alt fra nu af, og Napoli er sendt igen med det. **Se en stribe af y 1360-1530 for hele filmen, før du renderer** (`crop=540:170:270:1360`, hvert 20. billede i ét ark): i Napoli ramte mærket fire tekster på den nye plads, og de blev flyttet.
   - **Coveret:** det kan blive hele verdenen som i Udsigt. Set billede for billede, målt og prøvet på Molos cover: `template/lys/cover/README.md`. Lodtrækningen er sat op fra hver 11. til ca. hver 6. video, for i de 14 videoer før var det slet ikke sket. Tallet er Claudes bud og sagt til brugeren. Resten af gangene er coveret stadig kun farver, en ting eller slet ikke med ("ikke hele tiden", 2026-12-23).
@@ -544,6 +545,17 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Hurtig rap: hele linjen på tre rækker i ét billede.** Delt i to blokke stod seks ord under 0,2 s. `klippet/eksempel/ordtjek.py` (tid fra ordet til blokken er væk) finder dem på få sekunder.
 - **Loop gennem et hul:** det første billede ligger bagved og bliver regnet for tiden *t - T*, så lys og kamera fortsætter helt uden hop. Lyset fra hullet skal være slukket, når dykket er slut.
 
+## Lært af Løgnedetektoren (2026-12-30)
+
+- **Skriv spørgsmålet over linjen.** En almindelig linje bliver sjov, når den er et svar: *Har du følelser for hende?* / *I don't catch feelings* / LØGN.
+- **Én Blender-ting renderet én gang pr. lampe** giver frit lys i hele filmen: lampe, rød, hvid, blå, orange og strejflys lægges sammen i koden. Lyspladerne fylder kun 4 MB i `pak.py`s format, så gem dem i skillet.
+- **Render først de grove plader, og byg hele filmen på dem.** De fine tog længst tid af alt. 9-12 prøver er nok, når støjfilteret er slået til. Nye prøvebilleder bruger de fine, så snart de er færdige.
+- **Mål læsetiden, før du renderer.** `loegn/ordtjek.py` fandt 35 ord under 0,3 s. Sæt sideskiftet tættere på næste ord og gør rykket kortere (0,13-0,25 s), så er det løst uden at flytte et ord.
+- **Skia gemmer farver ganget med gennemsigtigheden.** Læs fladen med `alphaType=kPremul`, ellers bliver blege ting lysere end papiret.
+- **Et foto som bølgelinjer** (`loegn/sving.py`) er stærkt til masker, øjne og profiler. Træk lys fra huden før omsætningen, ellers bliver ansigtet en grå flade.
+- **Når kameraet kører ned på knapper og skilte, så se vandmærkets stribe for hvert andet billede i bevægelsen**, ikke kun hvert 25.: flyt til siden først og op bagefter, så lyset går uden om mærket.
+- **En kunstner med maske skal blive ved med at have den på.** Vælg billeder med maske, bagfra eller silhuet.
+
 ## Lært af Uroen (2026-12-30)
 
 - **Fagordet for en ting kan være hele idéen.** Hjertet i et ur hedder *uroen*. Slå delene op i et leksikon, før idéen vælges.
@@ -627,6 +639,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Lavede videoer på denne gren
 
+- 2026-12-30: D1MA - I Know · Løgnedetektoren (papiret kører op af en gammel løgnedetektor set oppefra, spørgsmål og svar, nålespor af rigtige fotos, SANDT og LØGN i lamperne, SPORT og COMFORT som knapper, stjernehimmel gennem huller i papiret, blindtryk på *uden spor*, ind gennem døren; 54,7 s = 104 slag ved 114 BPM). Projekt: `template/lys/loegn/`, §BS.
 - 2026-12-30: Noah Carter - Vis dit hjerte · Uroen (ét ur i ægte metal, Noah på skiven, viserne DIG og MIG, tælleren går mod *hun vågner*, låge i brystet og ned i værket; 54,6 s = 33 takter ved 145,17 BPM, alt spoler baglæns til billede 0). Projekt: `template/lys/uro/`.
 - 2026-12-30: Maluda - Napoli · Uden for billedet (hver linje er en flot story fra Italien, og kameraet trækker sig ud af telefonen til toiletbræt, pizzeria, stueplante og rod; varmt lys inde, koldt udenfor, kun rødt har farve; mor og far skriver, 0 likes, seddel på køleskabet; 54,5 s = 30 takter ved 132 BPM, looper gennem flyvinduet). Projekt: `template/lys/udenfor/napoli/`, §BQ.
 - 2026-12-29: Kundo - Shen Mao · Hotelfacaden (ét hotel om natten med 6400 vinduer, der hver er en billedprik og tæt på et rigtigt værelse; Kundos smil i vinduerne og på et banner; én flyvetur uden klip; Blender til skilte, tv, stol, gondol og meteor; 56,5 s = 28 takter ved 118,96 BPM, 0:57,4-1:55,9 med én takt klippet ud). RAPFRADK, "POV: du har booket et værelse på Hotel Shen Mao", LIKE/FØLG/SKRIV i vinduerne. Motor: `template/lys/hotel/`, noter: `shen-mao/`.

@@ -65,6 +65,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Femogtyvende sted, hele videoen:** `uro/` er ét ur i ægte metal, lavet uden Blender: dele med højde, børstning og blanke kanter, der bliver lyst op af lamper og en spejlet softboks. Skiven er rapperens foto, viserne har skilte og gør, hvad linjen siger, og der er tæller, billedrude, glas med revner og fingeraftryk, en låge i brystet og et helt værk nedenunder med tandhjul, uro, medaljon, klokke og gangreserve. Kameraet går fra hele uret til nærbilleder og ned gennem hullet uden klip (Uroen, Vis dit hjerte, §BR). Kan også bære ventetid, alder, løfter, luksusure, "for sent", hemmeligheder og alt, der skal passe sammen. Se `uro/README.md`.
 
+**Seksogtyvende sted, hele videoen:** `loegn/` er en løgnedetektor set lige oppefra. Maskinen er den ene Blender-ting, renderet én gang pr. lampe, så lyset kan skifte uden en ny render. På papiret ligger rigtige fotos, rigtige ting og blæk, der bliver skrevet på ordet, og siderne rykker op på slaget. Der er stempel, blindtryk i strejflys, huller med lys bag, en dør man kører ind gennem, og papir, der bliver flået af (Løgnedetektoren, I Know, §BS). Kan også bære jalousi, forhør, hemmeligheder, hjertebanken, jordskælv og alt, der kan måles. Lyspladerne ligger klar, så Blender er ikke nødvendig. Se `loegn/README.md`.
+
 **Coveret som sted (2026-12-30):** `cover/` tager tingene ud af sangens cover, laver coverets bund til en hel 9:16-flade og skriver ord og mærker i coverets eget materiale. Bygget efter brugerens reference Molo – Udsigt og prøvet på det cover. Se `cover/README.md`.
 
 ## I gang

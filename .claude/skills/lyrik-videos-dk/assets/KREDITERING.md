@@ -214,3 +214,17 @@
 | Ting | Kilde | Licens |
 |---|---|---|
 | havet, båden og jetskien i `template/lys/cover/proeve.jpg` | coveret til Molo, *M.O.L.O.* (Deezer) | tilhører kunstneren og pladeselskabet. Kun som lille prøve af værktøjet, coveret selv ligger ikke i repoet |
+
+## Løgnedetektoren (D1MA – I Know, 2026-12-30)
+
+| Ting | Kilde | Licens |
+|---|---|---|
+| D1MA ved mikrofonen og bilag C | musikvideoen *Kenti Hayati (Live på Roskilde Festival 2023)*, YouTube MWOkoeWNxgk | tilhører kunstneren, filmholdet og pladeselskabet. Kun i videoen, og som lille preview |
+| bilag A (finger på læben) | musikvideoen *I Know*, YouTube 7A3gSrxT2Q4 | samme |
+| *heavy guarded* og manden, der sætter sig ind | stillbilleder fra hans kanal, YouTube BKcS1qJFvnQ og vi5qkRaNqvY | samme |
+| øjet, latteren, basketballen | StockSnap ATX4KHFRHK, PC5SPXIGCQ, XREEJO0CPH | CC0 |
+| læbestiftkysset, den røde McLaren, Rolls-Royce Wraith, roserne | Pexels 37943354, 9582704, 16052837, 5331263 | Pexels-licens (fri til brug) |
+| papir og træ | ambientCG Paper001 og Paper004, Poly Haven `wood_table_001` og `dark_wooden_planks` | CC0 |
+| skriften Special Elite (`template/lys/loegn/font/`) | Astigmatic, Google Fonts | Apache 2.0 |
+| Holiday Inn, Norwegian, McLaren, Rolls-Royce, Tom Ford, Skattestyrelsen | logoerne tilhører firmaerne og bruges kun, fordi sangen nævner dem | `logoer.json` |
+| maskinen, bilagene, blækket, stemplerne | lavet i kode og Blender (`template/lys/loegn/`) | vores egne |

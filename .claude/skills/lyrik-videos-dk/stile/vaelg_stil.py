@@ -150,6 +150,7 @@ MEDIER={
  'kassebaand':('foto-ting','kassebåndet i supermarkedet eller bagagebåndet i lufthavnen: tingene fra teksten kører forbi'),
  'bagrude':('foto-ting','bagruden på en bil set tæt på: regn, by og ting bag glasset, og et foto foran'),
  'vaerksted':('foto-ting','et værktøjsbord under én lampe, set lige oppefra, hvor hænder og værktøj skiller tingen ad'),
+ 'loegnedetektor':('foto-ting','en måler på papir set lige oppefra: løgnedetektor, seismograf eller hjertemåler, hvor nålene skriver og lamperne svarer'),
  'terning-sand':('foto-ting','ting halvt begravet i sand eller sne med lav sol og meget lange skygger'),
  'vaskemaerke':('foto-ting','mærket i tøjet helt tæt på: vævet tekst, sting og broderi med nål og tråd i skråt lys'),
  'forstaerker':('foto-ting','en gammel forstærker i mørke: varme visere, der følger sangens rigtige lyd, en stor drejet knap og lys i knapperne'),

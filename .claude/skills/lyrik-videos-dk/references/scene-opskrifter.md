@@ -2108,3 +2108,48 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 **Det, der bærer den:** ét billede, alle forstår (to visere, der leder efter hinanden), og et hjerte, man først ser, når *hjerte* bliver sunget. Slutningen spørger, om hun var der, og det sidste bevis forsvinder.
 
 **Rettet undervejs:** første halvdel viste hele uret hele tiden og fik nye udsnit til hver linje. Slibningen og det blå blev dæmpet efter look-tjekket. Medaljonen var sort, delelinjen lå på tværs, og fem skilte lå bag teksten.
+
+## §BS Løgnedetektoren (D1MA – I Know, 2026-12-30)
+
+**Idéen i én sætning:** hendes kæreste har sat D1MA i en løgnedetektor: spørgsmålene står på papiret, sangen er svarene, og maskinen siger SANDT eller LØGN.
+
+**Lodtrækning:** rapper-foto, form *næsten ingenting*, coveret *farverne*, langsomt fremad i én tagning, ordene ligger der på forhånd. Fotos af rapperen er med fem gange, men maskinen er hovedpersonen, så den er skrevet ned som foto-ting og *tæt på tingen*. Orange og creme er fra coveret.
+**Rammen:** 54,7 s = 104 slag ved 114 slag i minuttet, 1642 billeder. Udsnit 0:31,7 til 1:26,5: hele omkvædet og de to linjer, der fører ind i det. Starten af vers 1 og hele vers 2 er ikke med. RapFraDK, note "POV: hendes kæreste har en løgnedetektor". Kode: `template/lys/loegn/`.
+
+| Tid | Tekst | Papiret | Maskinen og kameraet |
+|---|---|---|---|
+| 0,0 | At du f*cker med en smooth operator | nålene har tegnet D1MA som bølgelinjer | HAM og HENDE skriver i hver sin side |
+| 1,9 | Hun siger: "Oh, well | hendes pen svinger ud og skriver det selv | |
+| 3,2 | I can only kiss you, if you don't tell | *Spørgsmål 1: Har du kysset min kæreste?* Et læbestiftkys og bilag A: finger på læben | |
+| 5,3 | Lay low, meet me at the hotel | LAY LOW ligger ned, dørhænger: *Forstyr ikke* | lampen bliver dæmpet |
+| 7,0 | Ender ind' i Holiday Inn | *Hvor var du i lørdags?* Nøglekortet til værelse 114 | |
+| 9,7 | holder sig vågen for mig | pennen tegner et øje, der åbner sig, og nålene fylder det ud | |
+| 12,2 | Har ventet på jeg svared' | pennene står stille, og blækket løber ud i klatter | tæt på nålene |
+| 14,2 | jeg ta'r herfra med hende | tre spor. HAM og HENDE går over i hinanden og ud, DIG bliver tilbage alene | |
+| 17,2 | I don't catch feelings, girl | *Har du følelser for hende?* Stempel: **LØGN** | rød lampe |
+| 18,5 | I catch flights | boardingpas CPH til RAK. Stempel: SANDT | |
+| 19,5 | Brrp i den whip, tryk sport | | ned til knappen SPORT, der bliver trykket ind og lyser |
+| 20,9 | butterfly doors | rød McLaren, hvor dørene går op på ordet | |
+| 22,5 | get the f*ck out my face | siden bliver flået af | slag |
+| 23,6 | B*tch, I'm ballin' of course | basketbold, der hopper hen over siden | |
+| 25,1 | headline tour | bilag C: ham på scenen | |
+| 26,7 | lacag comin' my way | danske sedler kører op af maskinen | |
+| 27,9 | business off-shore | visitkortet glider ud over kanten | |
+| 29,3 | Skatte-far scorer | brevet fra SKAT | |
+| 32,0 | Hvor'n sku' jeg kende hende? Oh Lord | *Kender du hende?* Alle tre penne går amok | alt bliver rødt |
+| 33,5 | min ven i Tom Ford | labelen | |
+| 35,1 | heavy guarded | tre af ham bagfra, skulder ved skulder | |
+| 36,3 | comfort | | ned til knappen COMFORT, blåt lys |
+| 37,6 | suicide doors, når jeg sætter mig ind | lampen går ud. Lyset kommer gennem prikker i papiret: stjernehimmel, Rolls-Royce Wraith og logoet | mørkt |
+| 40,5 | Vi forsvinder uden spor | nålen er tør. FORSVINDER falmer, og UDEN SPOR er kun trykket ned i papiret | strejflys fra siden |
+| 41,9 | Og hun griner af alt | hendes latter i orange bølgelinjer | |
+| 43,0 | hva' du gjorde for hende | kærestens liste: *hentede hende kl. 04, lavede lasagne …* Hendes pen skriver *ha!* | |
+| 44,6 | du sørgede for hende | bilag F: roser, 24 stk. | |
+| 46,7 | Du åbnede døren for hende | en dør i papiret går op, og i døren står D1MA | kameraet kører ind gennem døren og ud i lyset |
+| 48,9 | så'n jeg vidst' | *Hvordan vidste du det?* Stempel: **SANDT** | hvid lampe |
+| 50,4 | trust no b*tch, 'cause I know | LIKE, FØLG og SKRIV er tre felter, der får flueben | rød lampe, så hvid på *know* |
+| 52,9 | (loop) | papiret rykker om til portrættet igen, og *At du* bliver sunget | |
+
+**Det, der bærer den:** maskinen har en mening. Man venter på, om den siger LØGN, og på *I know* siger den for første gang SANDT med hele lampen.
+
+**Rettet undervejs:** 35 ord stod for kort, fordi papiret rykkede, før ordet var læst. Gitteret og de blege ord var væk, fordi gennemsigtigheden blev læst forkert. Sedlerne dækkede teksten, silhuetten i døren manglede hovedet, og maskinens navneskilt kørte ind i vandmærket.

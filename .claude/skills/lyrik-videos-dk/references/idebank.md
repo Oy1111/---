@@ -313,6 +313,13 @@ Brugt: plænen set lige oppefra, hvor alt, de to nåede, står som aftryk. To ny
 - **Klaveret indefra** (tæt på tingen, forvandling) · til savn, familie og "vi lyder ikke ens mere". Et klaver uden låg set oppefra: hamre, filt og strenge. Hvert ord slår sin egen streng an, og støvet hopper. *På "stille" lægger dæmperen sig, og én streng ryster alene videre.* · den sidste hammer er den første.
 - **Låsesmeden** (afsløring, søgning) · til tillid, hemmeligheder og "du har stadig min nøgle". En cylinderlås skåret over på langs: stifterne er linjerne, og nøglen kører ind tand for tand. *På "kender mig" står alle stifter lige, og den drejer. På "væk" er nøglen knækket af i låsen.* · nøglen trækkes ud og er på vej ind igen.
 
+## 3w. Efter Løgnedetektoren (2026-12-30)
+
+*Løgnedetektoren* viste, at **en sang kan være svarene på nogle spørgsmål, man ikke hører**. Skriv spørgsmålet over linjen, så bliver en helt almindelig linje til et svar, der kan være sandt eller løgn. Og at **maskinen må have en mening**: lamperne siger SANDT eller LØGN, og det er dér, det bliver sjovt. To nye, der ikke er brugt:
+
+- **Tolken** (portræt, afsløring) · til flirt, undskyldninger og "det var ikke sådan, jeg mente det". En konference med høretelefoner og et lille display: øverst det, han synger, nederst det, det betyder. *På "jeg er på vej" står der "jeg er stadig i seng".* · displayet skifter sprog og er tilbage ved det første ord.
+- **Bagagescanneren** (søgning, tæt på tingen) · til ture, hemmeligheder og "du ved ikke, hvad jeg går med". Kufferten kører gennem røntgen, og hver linje er en ting, man kun kan se dér, i orange, grøn og blå. *På "hjerte" stopper båndet, og vagten bakker det tilbage.* · samme kuffert kommer ind igen.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

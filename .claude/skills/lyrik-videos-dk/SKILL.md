@@ -28,7 +28,7 @@ Svar altid på dansk, kort og konkret. Alt om videoerne ligger her: regler, huko
 | Grebene i referencerne med tider, tekst, overgange, rapperen, coverets fire roller | `references/reference-teknik.md` |
 | Hvilken referencevideo viser hvad, og tjeklisten for en ny idé | `references/reference-katalog.md` |
 | Idéer til 62 rigtige sange (12 med billede, kode og nummer) | `stile/ideer.json` (`--ideer`), `stile/12-nye-ideer.jpg`, `template/ide/README.md` |
-| Lodtrækning, look-tjek og alle 120 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
+| Lodtrækning, look-tjek og alle 121 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
 | 3D, når brugeren siger det | skillet **3d-lyric-stil** |
 | Koden til stile fra andre grene | `stile/arkiv/<navn>/` (`HERFRA.md` siger, hvor film og sang ligger) |
 | Opskrift på hver stil, scene for scene (§A til §BQ) | `references/scene-opskrifter.md` |
@@ -100,7 +100,7 @@ Reglerne ligger på arbejds-grenene, og en ny session starter ofte fra en gammel
 
 ## 2. Stil-kort (hvilket skill til hvad)
 
-Hele listen med 120 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes frem med `--brug "NAVN"`, også på ord som "ler", "ænder" eller "skak". Rækkerne mærket **3D** bruges kun, når brugeren siger det.
+Hele listen med 121 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes frem med `--brug "NAVN"`, også på ord som "ler", "ænder" eller "skak". Rækkerne mærket **3D** bruges kun, når brugeren siger det.
 
 | Stil | Referencer | Skill |
 |---|---|---|
@@ -144,6 +144,7 @@ Hele listen med 120 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes
 | **Ledningen** (ét langt hvidt høretelefonkabel på rigtigt denim, set oppefra, der på ordet strammer sig til det, der bliver sunget; broderi, diskokugle og iPod; én tagning uden klip) | – | dette skill: `template/lys/ledning/` + opskrift §BO |
 | **Hotelfacaden** (ét hotel om natten, hvor hvert af de 6400 vinduer er en billedprik: rapperens ansigt, motorvej, sol, jordklode, øl og tiger; tæt på er der rigtige værelser med folk; banner, tagskilt og gade med Mercedes; én flyvetur uden klip) | – | dette skill: `template/lys/hotel/` + opskrift §BP |
 | **Uden for billedet** (en story fylder skærmen, og så trækker kameraet sig ud af telefonen og viser, hvordan den er lavet derhjemme; varmt lys inde, koldt lys og rod udenfor, kun rødt har farve) | – | dette skill: `template/lys/udenfor/` + opskrift §BQ |
+| **Løgnedetektoren** (en gammel løgnedetektor set oppefra: papiret kører, spørgsmålene står på det, nålene tegner fotos som bølgelinjer, og lamperne siger SANDT eller LØGN; én Blender-maskine i syv slags lys, resten er rigtige fotos og papir) | – | dette skill: `template/lys/loegn/` + opskrift §BS |
 | **Uroen** (ét ur i ægte metal: rapperen er skiven, viserne er DIG og MIG, en tæller går ned, og på ordet hjerte åbner en låge på brystet, så kameraet kører ned mellem tandhjulene; navy, guld og rubinrød) | – | dette skill: `template/lys/uro/` + opskrift §BR |
 | **Gul streg** (rigtige sort-hvide fotos, der hver mangler noget, og én gul fedtstift tegner det, sangen drømmer om; til sidst bliver tegningerne til farvefotos, og så løber det hele ud igen) | – | dette skill: `template/lys/fedtstift/` + opskrift §BN |
 | **Pilotbriller** (alt er sløret i røg, og kun gennem en guldbrille er verden skarp; hver linje er et par, ét motiv i hvert glas; ordene kommer i fokus) | – | dette skill: `template/lys/briller/` + opskrift §BF |
