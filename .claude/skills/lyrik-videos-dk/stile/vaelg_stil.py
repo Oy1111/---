@@ -34,7 +34,7 @@ UD={
  'rapper-foto':(34,'RAPPERENS RIGTIGE FOTO eller klip bærer videoen: stort udklip i midten, print, skærm, plakat, projektor, spejlbillede, halvtone. Han er altid et BILLEDE i scenen, og scenen har lys, skygger og korn. Billederne: python3 stile/rapper.py "Navn" mappe --link LINK','Carmon 47, Gadepenge, Top Boy, Knokler hårdt, Muren, Holy Moly'),
  'foto-ting':(28,'RIGTIGE TING I RIGTIGT LYS: ægte materialer (asfalt, beton, sand, vand, metal, stof) og 1-3 rigtige ting under én lampe, med lange skygger, dybdesløring og korn. Rapperen er gerne med som print eller på en skærm. Højst ÉN ting er lavet i Blender. Motoren: template/lys/','Jalousi, To telefoner, Blændet af Penge, Højhuset'),
  'lys':(9,'ÉT LYS I MØRKET bærer det hele: flamme, lygte, projektor, skærm, neon. Kun det, lyset rammer, kan ses. Flammen eller lampen må være Blender-tingen','Frk. Escobar, Gadepenge'),
- 'film':(9,'RIGTIGE FILMKLIP i videoens egne farver: Internet Archive (Prelinger), brugerens klip eller musikvideoen. Klippet efter ordets betydning, med korn, undertekster, masker og delt skærm','Holy Moly, Muren'),
+ 'film':(18,'RIGTIGE FILMKLIP i videoens egne farver: sangens musikvideo (stile/musikvideo.py) og AI-klip til det, den ikke viser (stile/ai_video.py). ALDRIG gamle arkivfilm af dig selv: brugeren sagde nej 2026-12-31. Klippet efter ordets betydning, med korn, masker og delt skærm','Holy Moly, Muren'),
  'tryk-papir':(8,'RIGTIGT PAPIR I RIGTIGT LYS: fotokopi, revet papir, plakat, avis, stof. Fotos er trykt på det, kanterne kaster skygge, og lyset falder skævt hen over','Top Boy, 60\'s, Alright'),
  'skaerm':(6,'EN SKÆRM ELLER ET DOKUMENT fra hverdagen: app, hjemmeside, spil, tekst-tv, formular. Ligner et rigtigt skærmbillede, gerne filmet af med genskin og støv på glasset','YouTube 2012'),
  'streg':(4,'TEGNET STREG oven på rigtige fotos eller rigtig film (rotoskop, duotone, navy-by). Aldrig kun streg på en tom flade','For Livet, Hele Dagen, Feelings'),
@@ -42,6 +42,7 @@ UD={
 }
 FLADE=('flad-grafik','streg','tryk-papir')   # idéer i ideer.json med de udseender blev tegnet fladt på arket, og den udgave sagde brugeren nej til
 # er rapperen med som rigtigt foto? 9 af de 16 referencer. Altid som et billede i scenen, aldrig sat realistisk ind i et sted eller en handling
+# har sangen sin egen musikvideo, er han altid med (brugeren 2026-12-31). Findes den ikke, gælder de her vægte
 RAPPER={'ja, som hovedbilledet (stort udklip, print eller skærm, der er med det meste af tiden)':30,'ja, som en ting i scenen (print, plakat, mobil, klistermærke, id-kort, spejlbillede)':28,'nej, kun rigtige ting og lys':42}
 BLENDER=.18      # chance for "én ting må være lavet i Blender" (som tændstikken i Frk. Escobar)
 ARBEJDSGREN='claude/wizardly-keller-wr68uf'   # her ligger alle videoernes mapper. Standardgrenen har kun regler, hukommelse og skills
@@ -75,7 +76,7 @@ MEDIER={
  'stearinlys':('lys','et bord med stearinlys: hver linje tænder eller puster et ud, og skyggerne fortæller resten'),
  'svejsning':('lys','et værksted i mørke, hvor kun glimtene fra svejsningen viser tingen, og ordet bliver svejset i metal'),
  'dashcam':('film','dashcam i en rigtig bil om natten: dato, fart og GPS i hjørnet, og linjen sker ude på vejen'),
- 'dvd-menu':('film','menuen på en gammel DVD: baggrundsklip i ring, kapitler, sprog og undertekster, der fortæller linjen'),
+ 'dvd-menu':('film','menuen på DVD\'en til musikvideoen: klip fra den i ring, kapitler, sprog og undertekster, der fortæller linjen'),
  'moerkekammer':('rapper-foto','mørkekammeret i rødt lys: fotoet kommer langsomt frem i væsken, og negativ bliver til positiv på ordet'),
  'fotoautomat':('rapper-foto','automatens stålfront: strimler med fire billeder af rapperen falder ned i lommen på slaget, posen skifter, og blitzen lyser'),
  'tv-mur':('rapper-foto','en mur af gamle fjernsyn: hver skærm sit klip, og på nøgleordet er de ét stort billede'),
@@ -109,12 +110,15 @@ MEDIER={
  'retstegning':('streg','tegninger fra retssalen: hurtig fedtstift og kul, og tegneren følger med'),
  'tavlekridt':('streg','kridttavlen i klasselokalet: skrives, viskes ud og efterlader spor'),
  'flipbog':('streg','en flipbog: siderne slippes på slaget, og figuren løber'),
- 'stumfilm':('film','stumfilm med mellemtekster, blændeåbning, der lukker sig, og ujævn fart'),
- 'telenovela':('film','gammel tv-serie med dramatisk zoom og gule undertekster, der ikke passer til det, de siger'),
- 'delt-skaerm':('film','to til seks rigtige klip på skærmen ad gangen, og de spiller sammen på slaget'),
- 'undervisningsfilm':('film','undervisningsfilm fra 1950\'erne, der forklarer sangens ord helt alvorligt'),
- 'super8':('film','familiens smalfilm: varm, rystende, med lyslæk og datoer'),
- 'overspillet-vhs':('film','et VHS-bånd, der er optaget oven i noget andet: den gamle optagelse titter frem mellem linjerne og svarer på dem'),
+ 'stumfilm':('film','musikvideoen som stumfilm med mellemtekster, blændeåbning, der lukker sig, og ujævn fart'),
+ 'telenovela':('film','musikvideoen klippet som en tv-serie med dramatisk zoom og gule undertekster, der ikke passer til det, de siger'),
+ 'delt-skaerm':('film','to til seks klip på skærmen ad gangen, rapperen fra musikvideoen ved siden af AI-klip af det, han siger, og de spiller sammen på slaget'),
+ 'spejl-film':('film','musikvideoen ses kun som spejling: i en solbrille, en bilrude, en vandpyt og en fælg, og hver linje skifter det, den spejler sig i'),
+ 'ai-dobbelt':('film','hver linje to gange: først rapperen fra musikvideoen, så det, han siger, som et AI-klip i samme lys og samme farver, klippet på samme bevægelse'),
+ 'gavl-projektion':('film','musikvideoen kastet op på gavle, broer og tog om natten som AI-klip af byen: billedet lægger sig ovenpå muren og flytter med kameraet'),
+ 'fryse-klip':('film','klippet fra musikvideoen fryser på nøgleordet, personen bliver klippet fri, og baggrunden skifter til det, linjen siger'),
+ 'super8':('film','musikvideoen og AI-klip som familiens smalfilm: varm, rystende, med lyslæk og datoer'),
+ 'overspillet-vhs':('film','et VHS-bånd med musikvideoen optaget oven i noget andet: det andet titter frem mellem linjerne og svarer på dem'),
  'raafilm':('film','ufærdige optagelser fra en filmdag: klaptræ med linjen på, omtagninger, mikrofonen i billedet og instruktørens kryds på det bedste'),
  'risograph':('tryk-papir','risograph i 2-3 stærke farver med forskudte lag og korn'),
  'avis':('tryk-papir','forsiden af en avis, hvor fotos og overskrifter lever'),
@@ -204,6 +208,16 @@ def klar(gruppe=None): return [q for q in json.load(open(os.path.join(D,'klar.js
 def kodetekst(q):
     if q['gruppe']=='lys': return f"FÆRDIG KODE (den rigtige stil: rigtige billeder og rigtigt lys): {q['kode']}\n   Eksempel at kopiere: template/lys/{'eksempel2' if q['nr']>6 else 'eksempel'}/{q['scene']}.py, motoren er template/lys/lys.py (læs template/lys/README.md). Billede: stile/{'seks-stile-7-12' if q['nr']>6 else 'seks-nye-stile'}.jpg (nr. {q['nr']}, {q['navn']}). Brug materialet, lyset og skriften til en ny idé, ikke en kopi af eksemplet"
     return f"FÆRDIG KODE (prøvet): template/look/look.py -> {q['kode']}\n   Eksempel at kopiere: funktionen {q['scene']} i template/look/eksempel/otte.py. Billede: template/look/eksempel/otte.jpg (nr. {q['nr']}, {q['navn']}). Flad er ikke stilen i sig selv: giv den en lampe, skygger og korn (template/lys/lys.py), og brug den til en ny idé"
+KLIPREGEL='''KLIP (brugeren 2026-12-31: "så den bruger også videoer fra musikvideoen" og "generere videoer, hvis den har brug for det"):
+   1. rapperen og stemningen: klip fra musikvideoen, sat ind som et billede i videoens verden
+   2. en ting, et sted eller en hændelse, som hverken musikvideoen eller et foto viser: AI-klip, 3-8 i en hel video.  python3 stile/ai_video.py plan.json mappe   (start det i baggrunden med det samme, ca. 2 minutter pr. klip)
+   3. aldrig AI af rapperen selv eller andre rigtige mennesker, og aldrig gamle arkivfilm, medmindre brugeren siger "Oplysningsfilmen" eller beder om dem. Reglerne: references/ai-video.md'''
+def musikvideo(sang):
+    """har sangen en musikvideo? Spørger Apple. Uden net: ingen besked, og trækningen er som før"""
+    try:
+        sys.path.insert(0,D);import musikvideo as m;f=m.find(sang)
+        return ('egen' if f[0][0]>=3 else 'andre',[f"{x['artistName']} - {x['trackName']}" for _,x in f[:4]]) if f else ('ingen',[])
+    except Exception as e: return ('ukendt',[str(e)[:80]])
 def ideer(): return json.load(open(os.path.join(D,'ideer.json')))      # idéer til rigtige titler. Dem med nr har kode i template/ide/
 def ideer_til(tekst_):
     """idéer, hvor titlen (og helst kunstneren) står i teksten. Den længste titel først"""
@@ -334,7 +348,10 @@ if __name__=='__main__':
         fund=ideer_til(' '.join(a)) if a else [];sidst={q.get('ud') for q in h[-PAUSE_UD:]}
         for q in fund: print(ideblok(q)+('\n   OBS: det udseende er brugt i en af de to seneste videoer. Lav idéen i det udseende, der er trukket nedenfor.' if q['ud'] in sidst else '')+'\n')
         if fund: print('Idéen er fundet ud fra titlen. Brug dens form. Udseendet er det, der er trukket nedenfor, medmindre idéen selv står som rigtige billeder, og ret den til, når teksten er læst.\n')
-        x=traek(h);print('Sidste videoer:',', '.join(f"{q['stil']} ({q.get('ud')}, {q.get('form')})" for q in h[-5:]))
+        mv=musikvideo(' '.join(a)) if a else ('ukendt',[]);x=traek(h)
+        if mv[0]=='egen' and x['rapperen'].startswith('nej'): x['rapperen']=R.choices(list(RAPPER)[:2],list(RAPPER.values())[:2])[0]
+        if a: print('MUSIKVIDEO: '+{'egen':f'JA, sangen har sin egen. Brug klip fra den i videoen:  python3 stile/musikvideo.py "{" ".join(a)}" mappe','andre':f'ikke til den her sang, men kunstneren har andre ({"; ".join(mv[1])}). Tjek, at det er den rigtige, og brug dem til billeder af rapperen:  python3 stile/musikvideo.py "{" ".join(a)}" mappe','ingen':'ingen hos Apple. Brug billederne fra link.py og rapper.py. Brugeren må gerne sende videoen som fil (musikvideo.py --fil)','ukendt':'kunne ikke tjekkes lige nu. Kør  python3 stile/musikvideo.py "Kunstner - Titel" mappe'}[mv[0]]);print(KLIPREGEL+'\n')
+        print('Sidste videoer:',', '.join(f"{q['stil']} ({q.get('ud')}, {q.get('form')})" for q in h[-5:]))
         for k,v in x.items():
             if k=='greb': print('greb, du kan bygge ind:',*v,sep='\n  - ')
             elif k=='medie' and any(q['medie']==v for q in klar()): print(f'medie: {v}\n   '+kodetekst(next(q for q in klar() if q['medie']==v)))

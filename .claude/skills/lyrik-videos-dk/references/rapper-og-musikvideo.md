@@ -1,5 +1,7 @@
 # Rapperen i videoen: fotos fra nettet, elefanthue og musikvideo-klip (N31, N32)
 
+**Nyeste (brugeren 2026-12-31):** har sangen en musikvideo, så er klip fra den med hver gang. De hentes med `python3 stile/musikvideo.py "Kunstner - Titel" mappe`. Hvad man tager hvornår, står i `ai-video.md`.
+
 Brugerens ønske (2026-12-16): videoerne skal **nogle gange** bruge billeder fra internettet, også af rapperen selv. Det skal ske ligesom i referencerne:
 - N31 Wesmo – Top Boy: rapperens foto som halftone-udklip, hvor en elefanthue trækkes ned over ansigtet.
 - N32 DC ft. Jamaika: rigtige klip fra musikvideoen bag en mur.

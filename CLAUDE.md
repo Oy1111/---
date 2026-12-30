@@ -9,10 +9,19 @@
 
 - **Brug altid de rigtige logoer og mærker, på alle ting og i alle stile:** Mercedes-stjernen, BMW- og Audi-mærket sidder på selve bilen, Rolex på uret, Gucci, Louis Vuitton og Nike på tøjet, og Netto, Lidl, 7-Eleven, MobilePay, Instagram og Spotify ser ud som i virkeligheden. 248 logoer ligger klar i `template/ting/maerker.py`. Mangler et: `python3 stile/logo.py find "navn"`. Tegn aldrig et opdigtet mærke, når der findes et ægte.
 - **Danske penge og en dansk automat:** rigtige 1000-, 500-, 200-, 100- og 50-kr.-sedler (`seddel.py`), mønter (`udklip.moent`) og Danske Banks hæveautomat med kort ind, pinkode og sedler ud (`automat.py`). Sedler er altid i bevægelse, skrå eller buede, aldrig en flad kopi.
-- **Find billeder af rapperen:** `python3 stile/rapper.py "Navn" mappe --link YOUTUBE`. Den henter pressefoto, covers og billeder fra musikvideoen, finder ansigterne og kan klippe personen fri. Vis rapperen som et billede i videoen (plakat, klistermærke, projektor, halvtone, papirklip), og kun nogle gange.
+- **Find billeder af rapperen:** `python3 stile/rapper.py "Navn" mappe --link YOUTUBE`. Den henter pressefoto, covers og billeder fra musikvideoen, finder ansigterne og kan klippe personen fri. Vis rapperen som et billede i videoen (plakat, klistermærke, projektor, halvtone, papirklip).
 - **3D er i orden på enkelte ting i alle stile:** et logo, der drejer, en mønt, en seddel, en telefon. En hel video må kun ligne 3D, når brugeren selv siger det (se længere nede).
 - **Siger teksten Nørrebro, så skal det ses på ordet:** bus 5C med "5C NØRREBRO" i ruden, S-togsskiltet, gadeskiltet Nørrebrogade eller det gule byskilt (`bil.tegn(..., visning='bus')`, `skilte.station`, `gadeskilt`, `byskilt`). Det samme med andre bydele og byer.
 - De rigtige ting fra brugerens billeder (Mercedes, BMW, Rolex, Nokia 3310, iPhone, hævekort, girokort, mønter, maske) ligger klippet ud i `template/ting/maerker/foto/`. Oversigten med eksempler er skillets `template/ting/README.md`.
+
+## Klip fra musikvideoen og AI-video (brugeren 2026-12-31 lige efter midnat, nyeste, med fem referencer)
+
+- Brugeren: **"kan du ikke gøre så den også kan generare ai videoer … så den altid generere videoer hvis den har brug for det … gør så den ikke bruger såën videor men så den bruger også videoer fra musikvideoen hvis sangen har musikvideo"**.
+- **Har sangen en musikvideo, så brug klip fra den i videoen, hver gang:** `python3 stile/musikvideo.py "Kunstner - Titel" mappe`. Den finder den selv og henter 30 sekunder i 1080p. Findes den ikke, så brug billeder af rapperen (`stile/rapper.py`). Klippene er et billede i videoens verden, i samme farver og korn.
+- **Skal en linje vise noget, som hverken musikvideoen eller et foto har, så lav et AI-klip, uden at spørge:** `python3 stile/ai_video.py plan.json mappe`. Det sker her på maskinen, gratis og uden konto. Start det i baggrunden, så snart scene-planen er skrevet. 3-8 klip i en hel video.
+- **Aldrig AI af rapperen selv eller andre rigtige mennesker.** Tekst, logoer og penge er altid vores egne, aldrig AI.
+- **Ingen gamle arkivfilm** som i Hverdagsting, medmindre brugeren siger "Oplysningsfilmen" eller beder om gammel film.
+- Er der AI-klip i, så sig til brugeren, at "AI-genereret indhold" skal slås til i TikTok. Alt om det: skillets `references/ai-video.md`.
 
 ## Linket og coveret (brugeren 2026-12-23 kl. 19.23)
 
@@ -23,7 +32,7 @@
   - **farverne:** 2-3 farver fra coveret og en helt anden idé;
   - **som en ting:** et billede af coveret er med i videoen, fx som plade, plakat, mobil, klistermærke eller første og sidste billede;
   - **hele stilen:** coveret bliver hele verdenen som i Udsigt. Ca. hver 6. video, og aldrig hvis en af de sidste 3 var det.
-- **Er linket en rigtig musikvideo, må billeder af rapperen fra den bruges, men kun nogle gange**, ikke i hver edit. Er tre billeder ikke nok, så bed brugeren sende et klip eller 2-3 fotos sammen med sangen.
+- **Er der en rigtig musikvideo, så brug klip fra den** (brugeren 2026-12-31, nyeste; før var det "kun nogle gange"). Hvordan de er brugt, skifter fra video til video. Er de 30 sekunder ikke nok, må brugeren gerne sende videoen som fil.
 - Ansigt, krop og handling på rigtige mennesker ændres ikke realistisk. Masker, kroner og lignende tegnes tydeligt som tegning, strik eller papir ovenpå. Våben og stoffer aldrig i hånden på en rigtig person.
 
 ## Ordet kommer op som tingen selv (brugeren 2026-12-23: "behold som du gør nu, men tilføj noget mere")

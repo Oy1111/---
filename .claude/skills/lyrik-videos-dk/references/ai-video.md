@@ -1,0 +1,79 @@
+# Klip i videoen: musikvideoen først, AI-video til resten
+
+Brugeren 2026-12-31 lige efter midnat, med fem referencer (Oke, Mocro Maniacs, Udsigt, Frk. Escobar, Top Boy):
+
+> "kan du ikke gøre så den også kan generare ai videoer … så den altid generere videoer hvis den har brug for det … gør så den ikke bruger såën videor men så den bruger også videoer fra musikvideoen hvis sangen har musikvideo ligesom på de her så har han sendt fx et billede af rapperen"
+
+"Såën videor" er læst som de gamle arkivfilm i *Hverdagsting*, som blev sendt lige før. Det er en tolkning, og den er sagt til brugeren.
+
+## 1. Hvad tager man hvornår
+
+| Linjen skal vise | Tag |
+|---|---|
+| Rapperen, holdet, stemningen | **klip fra sangens musikvideo** (§2). Ellers pressefoto og covers (`stile/rapper.py`) |
+| En ting med et mærke (Rolex, Mercedes, Netto) | den ægte ting fra `template/ting/`, eventuelt som **startbillede** til et AI-klip |
+| Et sted, vejr, en bil, der kører, ild, røg, vand, en by oppefra | **AI-klip** (§3) |
+| Noget, der ikke findes i virkeligheden | AI-klip eller en Blender-ting |
+| Danske penge | `seddel.py` og `moent()`. Aldrig AI: modellen digter sedlerne |
+| Ord, tal, logoer, skilte | altid egen skrift og `maerker.py` ovenpå. AI skriver volapyk |
+| Gamle arkivfilm | **kun** når brugeren siger "Oplysningsfilmen" eller selv beder om gammel film |
+
+I en hel video på 55 s: 3-6 steder med rapperen fra musikvideoen (når den findes) og **3-8 AI-klip på 1-3 s**, dér hvor de gør en linje stærkere. Skal ingen linje bruge et, så lav ingen. Alt får samme farver, korn og lys, så man ikke kan se, hvor det ene holder op.
+
+## 2. Rigtige klip fra musikvideoen
+
+```
+python3 stile/musikvideo.py "Kunstner - Titel" mappe      # finder selv sangens video, ellers kunstnerens andre
+python3 stile/musikvideo.py --fil video.mp4 mappe         # når brugeren har sendt den
+```
+
+- Det er Apples officielle smagsprøve: **30 sekunder i op til 1080p**, uden login. `mv1_ark.jpg` har ét billede pr. klip med tiden på, `mv1_klip.json` har start, slut, bevægelse og lys.
+- Prøvet 2026-12-31: Branco & Gilli, Shooter Gang, Benny Jamz, Lamin, Noah Carter og Node har musikvideoer dér. D1MA gav ingen. Apple svarer 403, når man spørger for hurtigt, så vent lidt og prøv igen.
+- YouTube beder om login herfra. Gå ikke uden om det. Er de 30 sekunder ikke nok, må brugeren gerne sende videoen som fil.
+- **9:16 af 16:9:** find ansigtet (`rapper.ansigter`) og beskær om det, klip personen fri (`rapper.fri`), eller læg hele billedet ind i en ting: et tv, en bagrude, et spejl, en plakat, en filmstrimmel.
+- **Vis det som et billede i videoens verden**, ikke som et råt klip oven på: samme tofarvede tone, korn og kant.
+- Slørede og maskerede ansigter forbliver slørede og maskerede. Klip med våben eller stoffer bruges ikke sammen med en rigtig persons ansigt.
+- Filerne ligger i scratchpad og lægges aldrig i repoet. Rettighederne er kunstnerens og selskabets: sig det i én linje, når videoen sendes.
+
+## 3. AI-video, lavet på maskinen
+
+```
+python3 stile/ai_video.py plan.json mappe        # i BAGGRUNDEN, så snart scene-planen er skrevet
+```
+
+Modellen er LTX-Video 2B 0.9.8 (åbne vægte). Den er gratis og kræver ingen konto. Værktøjet henter alt selv, gør klippet skarpt til 1080x1920 i 30 billeder/s og lægger et ark ved siden af hvert klip.
+
+%MAAL%
+
+**Prompten** er på engelsk og siger i den rækkefølge: hvad der er i billedet, hvad der sker, stedet, lyset, kameraet, "cinematic, realistic, 35mm film". 50-80 ord. Én handling og én kamerabevægelse. Samme lys og farver i alle klip i videoen.
+
+**Det kan den:** biler, gader, blokke, regn, våd asfalt, neon, røg, tåge, tunneler, skov, hav, ting på et bord, langsomme kamerature.
+**Det kan den ikke:** mennesker tæt på, hænder, dans, tekst, tal, sedler, hurtige bevægelser. En "kvinde af grøn ild" blev en nøgen mannequin og røg ud. Figurer af ild laves i egen motor (skillet groen-ild-lyric-stil), og mennesker højst langt væk, bagfra eller som silhuet.
+
+**Startbillede** er det stærkeste greb: giv den et rigtigt foto af tingen eller stedet i videoens lys, så er mærket ægte i første billede. Hold øje med logoet: det kan flyde ud efter et sekund. Så læg det ægte logo på igen, eller brug kun de første billeder.
+
+**Faste grænser**
+- Aldrig AI-klip af rapperen eller andre rigtige mennesker, heller ikke med deres foto som startbillede. Ansigt, krop og handling på rigtige mennesker ændres ikke.
+- Aldrig nøgne eller sexede billeder. Aldrig våben eller stoffer i hånden på en rigtig person.
+- Se hvert ark i stor størrelse. Er formen forkert, så skift `seed` eller prompt. Et halvgodt AI-klip er værre end et godt foto.
+- **Sig det til brugeren, når videoen sendes:** "Der er AI-klip i, så slå *AI-genereret indhold* til i TikTok, når du lægger den op." TikTok kræver det for realistiske AI-klip, og modellens licens kræver, at det bliver sagt.
+
+## 4. Endnu flottere AI-klip: Higgsfield (kræver, at brugeren selv slår det til)
+
+- Brugeren har en gratis konto med 10 credits (2026-12-30). Den forbindelse, der er her, kan kun læse. Den fulde lægges til af brugeren selv på https://higgsfield.ai/mcp?tab=claude
+- Kig efter et værktøj, der kan generere video, i starten af hver video. **Findes det:** tjek saldoen først, og brug det til de 1-3 vigtigste klip (start- og slutbillede, 9:16, uden lyd). Resten laves på maskinen. **Findes det ikke:** lav dem alle på maskinen, og nævn det ikke igen.
+- Køb aldrig credits, og bed aldrig om nøgler i chatten.
+
+## 5. Hvad der er AI i de fem referencer
+
+Det kan ikke bevises ud fra billederne, så det her er, hvad de ligner:
+
+| Video | Ser ud til at være AI | Rigtigt | Egen grafik |
+|---|---|---|---|
+| JOSVA, Omar – Oke | hele billedet: en fyr bagfra foran et koncertpublikum. Ét billede i lag, som kameraet kører ind og ud i | – | trøjens tekst, lyskegler, der følger slagene, og lyset, der går ud på "ensomheden" |
+| L.O.C. – Frk. Escobar | tændstikken, kvinden af grøn ild, manden af kul og gløder, spejlgulvet | – | skriften |
+| Molo – Udsigt | jetskier forfra, under vand og i luften | havet og båden fra coveret | skummet, mærkerne, skriften |
+| Ski Euro – Mocro Maniacs | hænder, løver og figurer i papirklip | fotoet af rapperen i starten | den røde tråd, 1000-kr.-sedlen, skriften |
+| Wesmo – Top Boy | – | rapperens foto, måske også mikrofonen og pladespilleren | halvtone, revet papir, masken |
+
+**Grebet at tage med:** ét stærkt billede bærer længe, når det ligger i lag. *Oke* er ét billede i 35 sekunder: personen, publikum og lyset er hver sit lag, kameraet kører, og lyset spiller sangen.

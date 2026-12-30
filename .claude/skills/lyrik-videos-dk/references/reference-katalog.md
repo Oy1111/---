@@ -223,3 +223,15 @@ Brugeren om de 12 flade idéer: "det er ikke den rigtige stil … det ligner ikk
 | Molo, Benny Jamz – Udsigt (28 s) | coverets turkise hav, træbåd og jetskier er hele videoen, og kølvandet skriver ordene | havet oppefra fra coveret, fritlagte både, rigtige havfotos fra nye vinkler i samme farve, skum som skrift og logoer, ét rødt mærke | bund, ting, materiale og farver fra coveret; båden er I'et i UDSIGT; ny scene hvert 1,0-1,8 s; skum som overgang; begynder og slutter i coveret |
 
 Brugeren: "add også såen så den laver stil fra sang coveret ligesom her. Men det gør den allerede, men se den her video, add også det til hukommelsen". Set billede for billede og målt i `template/lys/cover/README.md`. I de 14 videoer før den var coveret ikke hele verdenen en eneste gang, så lodtrækningen er sat op fra hver 11. til hver 6. video.
+
+## Sæt Æ: musikvideo og AI-video sammen (brugeren 2026-12-31 lige efter midnat)
+
+| Video | Idéen i én sætning | Hvad den er lavet af | Det, vi tager |
+|---|---|---|---|
+| JOSVA, Omar – Oke (35,5 s) | én fyr set bagfra foran et kæmpe publikum, og lyset spiller sangen | ét AI-lignende billede i tre lag: person, publikum, lys. #FREEREMONGHIDE på trøjen | ét billede bærer 35 sekunder; kameraet kører ud og ind; lyset går helt ud på "ensomheden"; Anton i creme lige over hovedet |
+| Ski Euro x ORIO – Mocro Maniacs (33,9 s) | én rød tråd trækker alle ned og binder scenerne sammen | rapperens rigtige foto først, så papirklip i sort, creme og rød | tråden er hejs, løvesnor, klatretov, fiskesnøre om 1000-kr.-sedlen og til sidst faldet; "vi løver" er løver |
+| Molo, Benny Jamz – Udsigt (28,0 s) | coverets hav er hele verdenen | se sæt Z | samme video som før, sendt igen som eksempel på AI-klip |
+| L.O.C. – Frk. Escobar (41,8 s) | hun er grøn ild, og han er kul, der brænder op | AI- eller 3D-lignende figurer, spejlgulv, glød | samme video som i sæt X, sendt igen som eksempel på AI-klip |
+| Wesmo – Top Boy (31,1 s) | fotokopi af rapperen, der får masken på | rigtigt foto i halvtone, neongul | samme video som N31, sendt igen som eksempel på et foto af rapperen |
+
+Hvad der ser ud til at være AI, og hvad der er rigtigt: `ai-video.md` §5.

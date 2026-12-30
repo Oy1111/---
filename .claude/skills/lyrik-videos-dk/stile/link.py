@@ -2,7 +2,7 @@
 Henter coveret og tre billeder fra selve videoen (i.ytimg.com virker, ogsaa naar YouTube selv er blokeret), og siger, om det er et COVER eller en MUSIKVIDEO.
 COVER      -> coveret styrer KUN NOGLE FAA GANGE hele stilen (brugeren 2026-12-23, kl. 19.23). vaelg_stil.py traekker rollen:
               slet ikke / kun farverne / som en ting i videoen (plade, plakat, mobil) / hele stilen
-MUSIKVIDEO -> billederne af rapperen maa bruges i editten, men kun nogle gange
+MUSIKVIDEO -> brug klip fra den i editten (brugeren 2026-12-31): python3 stile/musikvideo.py "Kunstner - Titel" mappe
 Skriver cover.jpg, v1-v3.jpg og ark.jpg i mappen og viser coverets farver"""
 import sys,re,os,subprocess,numpy as np,cv2
 def hent(u,f):

@@ -10,11 +10,12 @@ Svar altid på dansk, kort og konkret. Alt om videoerne ligger her: regler, huko
 ## 0. Fra sang til færdig video (følg det hver gang, uden at spørge undervejs)
 
 1. **Find de nyeste regler** (§0b), og læs toppen af `HUKOMMELSE.md`.
-2. **Kig på linket:** `python3 stile/link.py LINK mappe`.
+2. **Kig på linket:** `python3 stile/link.py LINK mappe`. **Hent musikvideoen:** `python3 stile/musikvideo.py "Kunstner - Titel" mappe` (30 sekunder i 1080p, delt i klip). Har sangen en, så er klip fra den med i videoen (brugeren 2026-12-31).
 3. **Træk udseende og opbygning:** `python3 stile/vaelg_stil.py "Kunstner - Titel"`. Den giver udseende, materiale, farver, **form** (hvordan videoen er bygget), skrift, kamera, klipperytme, coverets rolle og tre greb. Har sangen en færdig idé (`stile/ideer.json`, 62 titler), så kommer den øverst. **Har brugeren nævnt en stil** ("brug 3D", "brug Piñataen", "den med tatoveringerne"), så kør `--brug "NAVN"` i stedet. Hele 3D-film bliver aldrig trukket, kun brugt på ordre (skillet **3d-lyric-stil**).
 4. **Find idéen i sangen** med `references/idebank.md` (§1 opskriften, §2 ord med to betydninger), og byg den i den form, der er trukket. "Hvert ord bliver til en ting på samme sted" er vores vane og ikke en idé (9 af 14 videoer var bygget sådan, 2026-12-24). Tjek den: `python3 stile/vaelg_stil.py --ide "tingen stedet grebet"`. Skriv idéen til brugeren i én sætning, og gå i gang.
 5. **Lyd og ordtider** (§1.1), udsnit på et helt antal slag, og loop-lyd.
 6. **Scene-plan:** én bogstavelig hændelse pr. linje, præcis på ordet (§3). Brug 4-6 greb fra `references/reference-teknik.md`.
+   **Skriv samtidig listen over AI-klip:** hver linje, som hverken musikvideoen, et foto eller en færdig ting kan vise, får et klip. Start dem i baggrunden: `python3 stile/ai_video.py plan.json mappe` (3-8 klip, ca. 2-3 minutter pr. klip, gratis og uden konto). Prompts, grænser og Higgsfield: `references/ai-video.md`. Aldrig AI af rapperen, og ingen gamle arkivfilm af dig selv.
 7. **Byg.** Begynd i **`template/lys/README.md`**: motoren til den rigtige stil (rigtige materialer, lampe, skygge, korn, ren skrift, vand, Blender-ting som lag) med en startfil og tolv eksempler, som brugeren har set. Er udseendet et af de otte flade (Blækfilm, Dørspion, Kæmpeprikker, Én farve, Afgangstavle, Telenovela, Fotokopi, Kontaktark), så ligger de i `template/look/README.md`, men giv dem lys, skygge og korn. Tingene ligger færdige i `template/ting/README.md`: ægte logoer, biler, penge, automat, telefoner, ur, skilte, papirer og overgange ligger færdige. **Alle mærker i videoen er de rigtige** (brugeren 2026-12-23 kl. 21.32). Find rapperen med `python3 stile/rapper.py "Navn" mappe --link LINK`, og find manglende logoer med `python3 stile/logo.py find "navn"`.
 8. **Look-tjek, før resten bygges** (brugeren 2026-12-24): tre færdige prøvebilleder → `python3 stile/look_tjek.py a.png b.png c.png`. Se på arket. Ligner det flade tegninger, en hel 3D-film eller en af de seneste seks videoer, så lav udseendet om, ikke detaljerne.
 9. **Se det hele på kontaktark**, ret, render, og mål loop og ordtider (§5).
@@ -32,6 +33,7 @@ Svar altid på dansk, kort og konkret. Alt om videoerne ligger her: regler, huko
 | 3D, når brugeren siger det | skillet **3d-lyric-stil** |
 | Koden til stile fra andre grene | `stile/arkiv/<navn>/` (`HERFRA.md` siger, hvor film og sang ligger) |
 | Opskrift på hver stil, scene for scene (§A til §BT) | `references/scene-opskrifter.md` |
+| **Klip fra musikvideoen og AI-video** (hvad man tager hvornår, prompts, grænser) | `references/ai-video.md`, `stile/musikvideo.py`, `stile/ai_video.py` |
 | Rapperen som udklip, musikvideo, maske | `references/rapper-og-musikvideo.md` |
 | Ægte mærker, billeder af rapperen, penge, kreditering | `references/billeder-og-brands.md`, `stile/logo.py`, `stile/rapper.py` |
 | **Præcis som brugerens referencer:** tre motorer, der er målt og lagt side om side: `projektor/` (Gadepenge), `fotokopi/` (Top Boy), `lysbord/` (Holy Moly), hver med en hel video som eksempel. Værktøjerne til prøvebilleder, render og levering er `vaerktoej/` | `template/lys/projektor/README.md`, `template/lys/fotokopi/README.md`, `template/lys/lysbord/README.md` |
@@ -82,9 +84,9 @@ Reglerne ligger på arbejds-grenene, og en ny session starter ofte fra en gammel
    - Eller brug `template/timing/`. **Bedst: `ctc_align.py`** (forced alignment af den kendte tekst med omnilingual 1B CTC, på både vokal og mix). Whisper turbo (`fine.py`/`ver.py`) bruges kun til at afgøre usikre ord. Resultatet skrives i markup-filen `tekst.txt` → `gen.py` → `timing.js`. Se README'en og lyric-video-cinematic §8.
    - BPM: autokorrelation af onset-envelopen, ikke `librosa.beat.beat_track` (gav 125 i stedet for 94 BPM på drill).
    - Uden lyd: lav et beat med `template/beat6.py` som skabelon (kun numpy, 90 BPM, SFX på hver hændelse).
-2. **Kig på YouTube-linket først: `python3 stile/link.py LINK mappe`** (brugeren 2026-12-23: "kig altid på det link, jeg sender"). MUSIKVIDEO = billeder af rapperen må bruges, men kun nogle gange. COVER = coveret bliver til **hele verdenen ca. hver 6. gang** (brugeren 2026-12-30 med Molo – Udsigt, opskrift i `template/lys/cover/README.md`); ellers bruges kun farverne, eller et billede af coveret er med som en ting. Lodtrækningen siger hvilken. Siger brugeren "brug coveret", så er det altid hele verdenen.
+2. **Kig på YouTube-linket først: `python3 stile/link.py LINK mappe`** (brugeren 2026-12-23: "kig altid på det link, jeg sender"). MUSIKVIDEO = brug klip fra den (`stile/musikvideo.py`, brugeren 2026-12-31). COVER = coveret bliver til **hele verdenen ca. hver 6. gang** (brugeren 2026-12-30 med Molo – Udsigt, opskrift i `template/lys/cover/README.md`); ellers bruges kun farverne, eller et billede af coveret er med som en ting. Lodtrækningen siger hvilken. Siger brugeren "brug coveret", så er det altid hele verdenen.
    **Træk udseendet: `python3 stile/vaelg_stil.py`** (tilfældigt, altid et nyt materiale, aldrig en gammel stil og aldrig 3D af sig selv; brugeren 2026-12-25: "husk lav en ny stil og ny ide for hver ny edit"). **En NY hver gang** (brugerens ønske 2026-12-19: "lav ny stil hver edit og gem alle styles"). Se `stile/README.md` for alle stile, der allerede er brugt, og vælg en, der ikke står der, medmindre brugeren beder om en bestemt stil ved navn. Når videoen er færdig: tilføj stilen i `stile/README.md` (navn, udseende, sang, mappe, opskrift) og et preview (`stile/preview/<navn>.jpg`, 8 frames side om side), og skriv en opskrift i `scene-opskrifter.md`.
-   **Skift også medie (brugerens rettelse 2026-12-21):** ikke ægte fotos hver gang. Vælg mellem fx helt tegnet/illustreret, glød/partikler, tekstil, tryk, spil, fotocollage, rapperens foto eller musikvideo-frames, og brug ikke samme medie to videoer i træk. Penge kan være én seddel i 3D, tegnet i stilens udtryk. Rapperen (foto/musikvideo) kun i nogle edits. Se sæt R til W i `references/reference-katalog.md`.
+   **Skift også medie (brugerens rettelse 2026-12-21):** ikke ægte fotos hver gang. Vælg mellem fx helt tegnet/illustreret, glød/partikler, tekstil, tryk, spil, fotocollage, rapperens foto eller musikvideo-frames, og brug ikke samme medie to videoer i træk. Penge kan være én seddel i 3D, tegnet i stilens udtryk. Har sangen en musikvideo, er rapperen med (brugeren 2026-12-31). Se sæt R til W i `references/reference-katalog.md`.
 3. **Scene-plan: én bogstavelig scene pr. linje.**
    - Overgangene skal være *morph eller match-cut*, ikke bare klip. Det, der slutter en scene, bliver til det, der starter den næste.
    - Skriv planen som en tabel: tid, tekst, motiv, overgang ind, hvad lander på beatet.
@@ -189,7 +191,7 @@ Hele listen med 123 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes
     3. en tegnet silhuet med navnet på et skilt.
   - Skriv kilden i `assets/KREDITERING.md`. Billederne tilhører fotografen og pladeselskabet, så sig det i én linje, når videoen bliver sendt.
   - Ansigt, krop og handling ændres ikke realistisk. Sæt ikke personen realistisk ind på et bestemt sted, sammen med andre eller med våben eller stoffer. Brug ikke covers med nøgne personer.
-- **Ægte fotos skal klippes UD (brugerens krav 2026-12-21):** aldrig et rektangulært foto lagt oven på scenen. Fjern baggrunden (`spor-6/tools/udklip.py`, rembg/ISNet), giv udklippet sakse-kant og skygge, og animér det i stilen. Brug rapperens foto/musikvideo-frames, når brugeren sender dem (YouTube er blokeret her). Se `billeder-og-brands.md` §1b.
+- **Ægte fotos skal klippes UD (brugerens krav 2026-12-21):** aldrig et rektangulært foto lagt oven på scenen. Fjern baggrunden (`spor-6/tools/udklip.py`, rembg/ISNet), giv udklippet sakse-kant og skygge, og animér det i stilen. Brug klip fra musikvideoen (`stile/musikvideo.py`) og brugerens egne filer (YouTube beder om login herfra). Se `billeder-og-brands.md` §1b.
 - **Penge / kroner / "lapper"**: brug BRUGERENS EGNE billeder af danske sedler og mønter i `assets/penge/` (sendt 2026-12-21, se `assets/penge/README.md`): udklippede 1000/500/200/100/50-sedler og 9 mønter, der regner, stables, tælles og triller. Altid i bevægelse/perspektiv, aldrig en flad printbar 1:1-kopi.
   - Lav aldrig en 1:1 printbar kopi af en rigtig seddel: altid stiliseret, skæv eller i perspektiv.
 - **Hæve penge, automat, kort, konto**: `automat.haev(...)` (Danske Bank: kort ind, pinkode, beløb, sedler ud, eller AFVIST), `udklip.kort(...)` og `skaerme.mobilepay(...)`. Regninger: `papirer.giro(...)` og `papirer.rykker(...)`.
@@ -267,6 +269,8 @@ De seneste otte videoer er bygget sådan, og hele filmen renderer på 5-20 minut
   - lyric-video-ultimate, viral-lyric-edit, stil-overgange;
   - HyperFrames-metoden: `skills/_downloadet/hyperframes`.
 - **Foreslået til installation:** plugin **animation-studio** (kode-tegnede, håndanimerede 9:16-shorts).
+- **AI-video:** `stile/ai_video.py` (LTX-Video på maskinen, 2026-12-31). Higgsfield er kun læsbar, til brugeren selv slår den fulde til.
+- **Musikvideo:** `stile/musikvideo.py` (Apples smagsprøve).
 - **Billeder:**
   - Openverse API (`template/hent_billede.py`): gratis og uden nøgle, men giver 429 i stød, så vent og prøv igen.
   - Wikimedia Commons: 429 fra den delte proxy.
