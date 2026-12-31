@@ -22,7 +22,7 @@ def rul(n, M, L, p, v=0., slab=.15):
     if abs(v) * c > 4: B = cv2.blur(B, (1, min(int(abs(v) * c * .8), 900) | 1), borderType=cv2.BORDER_REFLECT)
     O = np.zeros((H, W, 3), f32); X, Y = int(x0) - 3, int(y0) - 3; xa, xb, ya, yb = max(X, 0), min(X + b, W), max(Y, 0), min(Y + h, H); O[ya:yb, xa:xb] = B[ya - Y:yb - Y, xa - X:xb - X]; return O
 # ---------------------------------------------------------------- panelet
-PAN = dict(panel_k=([265, 503], [560, 700, 840, 980, 1120], 52), panel_g=([265, 503], [560, 700, 840, 980, 1120], 52))          # knappernes midter i pladens mål, og deres radius
+PAN = dict(panel_k=([256, 531.5], [286, 442, 592, 767, 921.5, 1096.5], 67), panel_g=([265, 503], [560, 700, 840, 980, 1120], 52))          # knappernes midter i pladens mål, og deres radius
 def knap(n, i): X, Y, r = PAN[n]; return X[i % 2], Y[i // 2], r
 def ikon(c, s, x, y, r, f):
     if s == 'pause': [c.drawRRect(RR(x + d - r * .13, y - r * .42, x + d + r * .13, y + r * .42, r * .05), P(f)) for d in (-r * .25, r * .25)]
@@ -44,7 +44,7 @@ def panel(n, M, navne, t, taend=(), mork=(22, 22, 24), uden=(), lys=1., f=ROED):
             for i, a in taend: x, y, r = knap(n, i); c.saveLayerAlpha(None, int(255 * a)); ikon(c, navne[i], x, y, r, f); c.restore()
         q = iplade(M, e); q2 = iplade(M, e2); L = q[..., :3] + q2[..., :3]; O = O * (1 - np.clip(q[..., 3:] + q2[..., 3:], 0, 1) * .7) + L * 1.15 + sloer(L, 26, 6) * 1.5 + sloer(L, 70, 10) * 1.3
     return O
-def papskilt(c, x, y, b, rot, linjer, st=.30, tape=True):
+def papskilt(c, x, y, b, rot, linjer, st=.265, tape=True):
     """et papirskilt sat fast med rød tape, i pladens mål"""
     h = b * (.20 + .27 * len(linjer)); c.save(); c.translate(x, y); c.rotate(rot); [c.drawRect(R(-b / 2 + d, -h / 2 + d * 1.4, b / 2 + d, h / 2 + d * 1.4), P((0, 0, 0), .16, sloer=3. + d)) for d in (2, 5)]; c.drawRect(R(-b / 2, -h / 2, b / 2, h / 2), Sh(lin_((-b / 2, -h / 2), (b / 2, h / 2), [(238, 234, 222), (205, 200, 186)])))
     for i, l in enumerate(linjer): s = min(b * st, b * .86 / bred(l, 100) * 100); txt(c, l, 0, -h / 2 + b * .14 + (i + .78) * b * .265, s, (18, 18, 20) if i or len(linjer) == 1 else (18, 18, 20))
@@ -56,11 +56,13 @@ def s_land(t):
     """elevatoren er lige landet i kælderen: lyset blinker, dørene hopper"""
     x, y, r = ryst(t, [(-.01, 34)]); M = cam(1.10 - .06 * ud(max(t, 0) / .5), .5, .47, r, 540 + x, 960 + y, 'el_k'); li = 1.0 - .55 * math.exp(-7 * max(t, 0)) * (math.sin(47 * t + 3.4) > 0); k = .05 * math.exp(-9 * max(t, 0)) * abs(math.sin(24 * t)); O = doer('el_k', M, k, np.full((H, W, 3), .55, f32) * np.array([1., .93, .8], f32), lys=li); return display(O, 'el_k', M, 'K', None, t)
 def s_pause(t):
-    p = w('pause'); k = knap('panel_k', 3); x, y, r = ryst(t, [(p, 16)]); z = bl(1.0, 1.10, bld(t, .3, 1.8)) + .10 * ud(d_(t, p, p + .12)); M = cam(z, .5, .5, r - .8, 540 + x, 960 + y, 'panel_k'); L = [(8, .9)]; b = (math.sin(t * 31) > -.2) * (t < p)
-    O = panel('panel_k', M, PK, t, L + ([(3, .85)] if b else []))
-    if t > p - .10: u = d_(t, p - .10, p); O = oven(O, iplade(M, lambda c: papskilt(c, k[0] - 6, k[1] + (1 - u) * -46, 205 * (1 + .9 * (1 - u)), -7 + 16 * (1 - u), ['UDE AF', 'DRIFT'])), min(1, u * 2))
+    p = w('pause'); k = knap('panel_k', 5); x, y, r = ryst(t, [(p, 16)]); z = bl(1.0, 1.10, bld(t, .3, 1.8)) + .10 * ud(d_(t, p, p + .12)); M = cam(z, .5, .5, r - .8, 540 + x, 960 + y, 'panel_k'); L = [(10, .9)]; b = (math.sin(t * 31) > -.2) * (t < p)
+    O = panel('panel_k', M, PK, t, L + ([(5, .85)] if b else []))
+    O = daempet(O)
+    if t > p - .10: u = d_(t, p - .10, p); O = oven(O, iplade(M, lambda c: papskilt(c, k[0] - 10, k[1] + 8 + (1 - u) * -46, 224 * (1 + .9 * (1 - u)), -7 + 16 * (1 - u), ['UDE AF', 'DRIFT'])), min(1, u * 2))
     return T_PAUSE.paa(O, t)
-PK = ['8', '9', '6', 'pause', '4', '5', '2', '3', 'K', '1']
+PK = ['10', '11', '8', '9', '6', 'pause', '4', '5', '2', '3', 'K', '1']
+def daempet(O, y0=560, y1=780, k=.58): return O * (1 - k * (1 - ss(y0, y1, YY)))[..., None]          # ro bag teksten
 T_TRAVLT = T2("ALL'SAMM' HAR", [w('all'), w('samm'), w('har')], 'TRAVLT', [w('travlt')], 3.0)
 def s_travlt(t):
     x, y, r = ryst(t, [(2.10, 14), (2.98, 16)]); M = cam(bl(1.02, 1.16, bld(t, 1.85, 2.95)), .5, .50, r, 540 + x, 960 + y, 'el_k'); k = aaben(t, 2.12, 2.98); B = bag_i('el_k', M, klip('stk/crowd', (t - 1.8), 1.7), 1.0, .62, .5) if k > .001 else None
