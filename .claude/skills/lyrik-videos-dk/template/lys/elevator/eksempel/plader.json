@@ -1,0 +1,106 @@
+[
+ {
+  "navn": "el_k",
+  "prompt": "Perfectly frontal and symmetrical photo from inside an elevator cabin, camera at chest height looking straight at the closed elevator doors. Two tall door leaves meet in one thin vertical seam in the exact centre of the picture. A wide plain wall area above the doors fills the upper quarter of the picture, with one small black glass display rectangle centred above the doors. Old worn freight elevator in a basement: scratched, dented, dirty brushed stainless steel doors and walls, scuff marks, worn steel checker plate floor. One cold flickering fluorescent tube in the ceiling, grey-green desaturated light, dark corners. Realistic documentary photograph shot on a Sony A7S III, sharp detail, natural imperfections, 35mm film grain, vertical composition, no people, no text, no letters, no numbers, no logos."
+ },
+ {
+  "navn": "el_g",
+  "prompt": "Perfectly frontal and symmetrical photo from inside an elevator cabin, camera at chest height looking straight at the closed elevator doors. Two tall door leaves meet in one thin vertical seam in the exact centre of the picture. A wide plain wall area above the doors fills the upper quarter of the picture, with one small black glass display rectangle centred above the doors. Luxury penthouse elevator: polished brushed gold brass doors with subtle vertical grain, dark walnut and black marble walls, thin warm light strips along the edges, black marble floor with reflections. Warm golden low light, dark elegant mood. Realistic documentary photograph shot on a Sony A7S III, sharp detail, natural imperfections, 35mm film grain, vertical composition, no people, no text, no letters, no numbers, no logos."
+ },
+ {
+  "navn": "el_s",
+  "prompt": "Perfectly frontal and symmetrical photo from inside an elevator cabin, camera at chest height looking straight at the closed elevator doors. Two tall door leaves meet in one thin vertical seam in the exact centre of the picture. A wide plain wall area above the doors fills the upper quarter of the picture, with one small black glass display rectangle centred above the doors. Modern clean office elevator: smooth brushed stainless steel doors and walls, steel handrails left and right, dark grey stone floor. Cool white downlights from the ceiling make soft vertical gradients on the steel, dark corners, neutral desaturated colour. Realistic documentary photograph shot on a Sony A7S III, sharp detail, natural imperfections, 35mm film grain, vertical composition, no people, no text, no letters, no numbers, no logos."
+ },
+ {
+  "navn": "spejl",
+  "prompt": "Perfectly frontal photo inside a modern steel elevator looking straight at the back wall. The back wall has one very large rectangular mirror from waist height to the ceiling with a thin polished steel frame. The entire mirror surface is a flat solid pure chroma green. Below the mirror a round steel handrail and a brushed steel panel. Brushed steel side walls, cool white downlights, dark corners. Realistic documentary photograph shot on a Sony A7S III, sharp detail, natural imperfections, 35mm film grain, vertical composition, no people, no text, no letters, no numbers, no logos."
+ },
+ {
+  "navn": "b_kaelder",
+  "b": 640,
+  "h": 1120,
+  "prompt": "Straight view down a long narrow basement corridor under an old Danish apartment block: raw concrete walls, pipes along the low ceiling, wooden storage cages with padlocks on both sides, one bare light bulb, wet concrete floor, an old bicycle leaning against the wall. Cold grey-green light, dark, dirty. Realistic documentary photograph shot on a Sony A7S III, sharp detail, natural imperfections, 35mm film grain, vertical composition, no people, no text, no letters, no numbers, no logos."
+ },
+ {
+  "navn": "b_jord",
+  "b": 640,
+  "h": 1120,
+  "prompt": "Straight frontal cross-section of deep dark soil seen like a cut wall: layers of brown earth, stones and thin roots, grass far up at the top edge. In the middle of the soil a black leather duffel bag lies buried and half exposed, stuffed full. Hard cold light from the front, dark edges, crumbling dirt. Realistic documentary photograph shot on a Sony A7S III, sharp detail, natural imperfections, 35mm film grain, vertical composition, no people, no text, no letters, no numbers, no logos."
+ },
+ {
+  "navn": "b_pent",
+  "b": 640,
+  "h": 1120,
+  "prompt": "Straight view into a huge luxury penthouse living room at night: floor-to-ceiling windows with a glittering city skyline far below, black marble floor with reflections, low designer sofa, one warm floor lamp, a rooftop terrace outside. Warm golden light, dark blue sky. Realistic documentary photograph shot on a Sony A7S III, sharp detail, natural imperfections, 35mm film grain, vertical composition, no people, no text, no letters, no numbers, no logos."
+ },
+ {
+  "navn": "b_politi",
+  "b": 640,
+  "h": 1120,
+  "prompt": "A dark concrete corridor filled with haze. Far down the corridor two police officers are running towards the camera, only black silhouettes with caps, strongly backlit by flashing blue light, their long shadows reach towards the camera on the wet floor. Faces not visible. Realistic cinematic photograph, 35mm film grain, vertical composition, no text, no letters, no logos."
+ },
+ {
+  "navn": "mad1",
+  "b": 640,
+  "h": 1120,
+  "prompt": "A giant Danish durum shawarma wrap in foil standing upright, cut open, full of kebab meat, salad, red cabbage and white dressing dripping, on a dark table, dark background. Hard flash light from the front, appetizing, close-up, centred. Realistic documentary photograph shot on a Sony A7S III, sharp detail, natural imperfections, 35mm film grain, vertical composition, no people, no text, no letters, no numbers, no logos."
+ },
+ {
+  "navn": "mad2",
+  "b": 640,
+  "h": 1120,
+  "prompt": "A giant thick juicy double cheeseburger with melting cheese, bacon and sauce dripping, centred, close-up from the front, dark background, hard light from above, steam rising, appetizing. Realistic documentary photograph shot on a Sony A7S III, sharp detail, natural imperfections, 35mm film grain, vertical composition, no people, no text, no letters, no numbers, no logos."
+ },
+ {
+  "navn": "mad3",
+  "b": 640,
+  "h": 1120,
+  "prompt": "A huge red cooked lobster on a silver platter with lemon and caviar, gold leaf, standing tall towards the camera, centred, close-up, dark background, warm golden hard light, luxurious, steam. Realistic documentary photograph shot on a Sony A7S III, sharp detail, natural imperfections, 35mm film grain, vertical composition, no people, no text, no letters, no numbers, no logos."
+ },
+ {
+  "navn": "skakt_op",
+  "prompt": "Photo taken standing on the roof of an elevator looking straight up the inside of a very tall concrete elevator shaft. Four thick taut steel wire cables run from the bottom centre up towards a tiny bright light far above in the vanishing point. Steel guide rails, rows of small work lamps on both sides getting smaller, concrete walls, dust in the air. Symmetrical one-point perspective, cold dark light. Realistic documentary photograph shot on a Sony A7S III, sharp detail, natural imperfections, 35mm film grain, vertical composition, no people, no text, no letters, no numbers, no logos."
+ },
+ {
+  "navn": "skakt_ned",
+  "prompt": "Photo looking straight down into a very deep dark concrete elevator shaft from the top floor. One-point perspective, vanishing point in the exact centre, steel guide rails and rows of small warm lamps on the walls getting smaller, thin steel cables hanging down, black darkness at the bottom. Realistic documentary photograph shot on a Sony A7S III, sharp detail, natural imperfections, 35mm film grain, vertical composition, no people, no text, no letters, no numbers, no logos."
+ },
+ {
+  "navn": "cctv",
+  "b": 640,
+  "h": 1120,
+  "prompt": "Security camera picture from the upper corner of the ceiling inside an EMPTY elevator cabin, wide angle fisheye lens looking down at the floor and the closed steel doors, nobody inside, only a pair of white sneakers left alone on the floor. Low quality surveillance still, monochrome. Realistic documentary photograph shot on a Sony A7S III, natural imperfections, 35mm film grain, vertical composition, no people, no text, no letters, no numbers, no logos."
+ },
+ {
+  "navn": "panel_k",
+  "prompt": "Perfectly frontal close-up photo of an elevator control panel that fills the whole picture: a tall flat metal plate with exactly two columns and five rows of large round flat push buttons, evenly spaced and aligned, all ten buttons identical and completely blank with no symbols, each button with a thin dark ring around it. The upper third of the plate above the buttons is plain empty metal. Old scratched dirty brushed stainless steel, scuff marks, small dents, old screws in the corners, cold grey-green fluorescent light from above, dark vignette. Realistic documentary photograph shot on a Sony A7S III, sharp detail, natural imperfections, 35mm film grain, vertical composition, no people, no text, no letters, no numbers, no logos."
+ },
+ {
+  "navn": "panel_g",
+  "prompt": "Perfectly frontal close-up photo of an elevator control panel that fills the whole picture: a tall flat metal plate with exactly two columns and five rows of large round flat push buttons, evenly spaced and aligned, all ten buttons identical and completely blank with no symbols, each button with a thin dark ring around it. The upper third of the plate above the buttons is plain empty metal. Luxury polished brushed gold brass plate with fine horizontal grain, elegant black screws in the corners, warm golden low light from above, soft reflections, dark vignette. Realistic documentary photograph shot on a Sony A7S III, sharp detail, natural imperfections, 35mm film grain, vertical composition, no people, no text, no letters, no numbers, no logos."
+ },
+ {
+  "navn": "ramme",
+  "prompt": "Perfectly frontal photo of one ornate antique gold picture frame hanging straight on a brushed stainless steel elevator wall, the whole canvas inside the frame is a flat solid pure chroma green. The frame is wide landscape format, in the middle of the picture. Below the frame a small blank polished brass name plate. A small brass picture lamp above the frame shines warm light down on it. The upper third is plain dark brushed steel. Realistic documentary photograph shot on a Sony A7S III, sharp detail, natural imperfections, 35mm film grain, vertical composition, no people, no text, no letters, no numbers, no logos."
+ },
+ {
+  "navn": "monitor",
+  "prompt": "Frontal close-up photo of one old square security CRT monitor on a desk in a dark guard room, dark grey plastic casing, the whole glass screen is a flat solid pure chroma green. A cold cup of coffee and a half eaten donut beside it, tangled cables behind, faint cold light. The upper third of the picture is black darkness. Realistic documentary photograph shot on a Sony A7S III, sharp detail, natural imperfections, 35mm film grain, vertical composition, no people, no text, no letters, no numbers, no logos."
+ },
+ {
+  "navn": "poser",
+  "b": 1024,
+  "h": 768,
+  "prompt": "Product photo of four blank luxury paper shopping bags with rope handles standing side by side in a row, seen straight from the front at floor level: one glossy orange-brown bag, one matte white bag, one matte black bag, one dark green bag. Completely blank without any print. The whole background and floor is flat solid pure chroma green. Soft studio light, realistic paper creases, no text, no logos."
+ },
+ {
+  "navn": "gulv",
+  "prompt": "Photo looking straight down at the floor of a luxury elevator from above: one rectangular thick black velvet carpet with a woven gold border fills almost the whole picture, a brass door threshold strip with grooves across the top edge, black marble visible around the carpet. The carpet is completely blank. Warm golden low light from the upper left with soft shadows. Realistic documentary photograph shot on a Sony A7S III, sharp detail, natural imperfections, 35mm film grain, vertical composition, no people, no text, no letters, no numbers, no logos."
+ },
+ {
+  "navn": "taske",
+  "b": 768,
+  "h": 768,
+  "prompt": "Product photo of one full black nylon duffel bag with black handles and a black shoulder strap, zipped closed, seen diagonally from above. The bag is complete inside the picture with margin on all sides. The whole background is flat solid pure chroma green. Soft studio light, realistic fabric wrinkles, no text, no logos, no people."
+ }
+]
