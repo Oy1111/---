@@ -29,7 +29,7 @@ Svar altid på dansk, kort og konkret. Alt om videoerne ligger her: regler, huko
 | Grebene i referencerne med tider, tekst, overgange, rapperen, coverets fire roller | `references/reference-teknik.md` |
 | Hvilken referencevideo viser hvad, og tjeklisten for en ny idé | `references/reference-katalog.md` |
 | Idéer til 62 rigtige sange (12 med billede, kode og nummer) | `stile/ideer.json` (`--ideer`), `stile/12-nye-ideer.jpg`, `template/ide/README.md` |
-| Lodtrækning, look-tjek og alle 127 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
+| Lodtrækning, look-tjek og alle 128 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
 | 3D, når brugeren siger det | skillet **3d-lyric-stil** |
 | Koden til stile fra andre grene | `stile/arkiv/<navn>/` (`HERFRA.md` siger, hvor film og sang ligger) |
 | Opskrift på hver stil, scene for scene (§A til §BX) | `references/scene-opskrifter.md` |
@@ -103,7 +103,7 @@ Reglerne ligger på arbejds-grenene, og en ny session starter ofte fra en gammel
 
 ## 2. Stil-kort (hvilket skill til hvad)
 
-Hele listen med 127 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes frem med `--brug "NAVN"`, også på ord som "ler", "ænder" eller "skak". Rækkerne mærket **3D** bruges kun, når brugeren siger det.
+Hele listen med 128 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes frem med `--brug "NAVN"`, også på ord som "ler", "ænder" eller "skak". Rækkerne mærket **3D** bruges kun, når brugeren siger det.
 
 | Stil | Referencer | Skill |
 |---|---|---|
@@ -161,6 +161,7 @@ Hele listen med 127 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes
 | **Elevatoren** (hele sangen er én elevatortur fra kælder til penthouse; fotografiske døre, der går op på ordet med musikvideo, optagelser og AI-steder bag, LED-display, knappanel, frit fald som loop) | – | dette skill: `template/lys/elevator/` + opskrift §BW |
 | **Tændstikkerne** (parret er to tændstikker, der kun er varme, når hovederne rører hinanden; makrofoto med flammen som eneste lampe, termometer der tæller hele vejen, 13.000 svovlhoveder bliver til coveret) | – | dette skill: `template/lys/taendstik/` + opskrift §BX |
 | **Spar es** (coverets spillekort er hele verdenen: sort ark oven på hvidt, og alt, der krydser stregen, skifter farve; rapperens foto i sort-hvidt tryk, rødt som eneste farve, guld på krone og plader; stregen drejer, bliver til horisont og brænder; viften til sidst er filmens egne billeder) | – | dette skill: `template/lys/spar_es/` + opskrift §BY |
+| **Vejmanden** (manden på skiltet for vejarbejde går på arbejde i et nyt dansk vejskilt på hver linje: STOP, tog, P-skive, rundkørsel, motorvej; ægte skilte med refleksfolie foran uskarpe optagelser, undertavlen kommenterer linjen, og skiltet drejer om stolpen og er det næste) | – | dette skill: `template/lys/vejmand/` + opskrift §BZ |
 | **Oplysningsfilmen** (ægte sort-hvide film fra 1950'erne, overbelyst op i hvidt, og én rød Dymo-mærkat, der bliver klistret på alt det, sangens ord handler om; 25 filmovergange) | – | dette skill: `template/lys/oplysning/` + opskrift §BU |
 | **Bordet sejler** (**3D**, værtshusbord som skib på natligt hav, set lige oppefra; ord skåret i træet og fyldt med øl og vin, skumskrift på vandet) | – | dette skill: `mand-over-bord/` + opskrift §AT |
 | **Piñataen** (**3D**, alt, sangen nævner, hænger i en snor og bliver slået i stykker på slaget; ordene er skåret i papirflag hen over en malet gård, dag til aften; fest, sommer, spansk) | – | dette skill: `rica/` + opskrift §AU |

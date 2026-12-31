@@ -4,7 +4,13 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
-- **2026-12-31, om morgenen dansk tid (nyeste sang):** **Jamaika – Bandolero**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Spar es*: coveret er et spar es, og hele filmen er det ene kort, hvor alt, der krydser stregen i midten, skifter farve. 55,2 s = 92 slag. Hele verset, hele andet omkvæd og to runder af "Messi". Introen, første omkvæd og de sidste gentagelser er ikke med. Opskrift §BY, motor `template/lys/spar_es/`. **Mangler: brugerens svar.**
+- **2026-12-31, om formiddagen dansk tid (nyeste sang):** **Ukendt Kunstner – Hele dagen**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Vejmanden*: den lille mand på skiltet for vejarbejde har gravet hele dagen, og i hver linje er han på arbejde i et nyt dansk vejskilt. 54,3 s, fordi det er 19 hele takter. Hele vers 1 og tre takter af omkvædet. Vers 2 og resten af omkvædet er ikke med. Opskrift §BZ, motor `template/lys/vejmand/`. **Mangler: brugerens svar.**
+  - Linket er kun lyden med coveret, og Apple har **ingen musikvideo** til sangen. Duoen er med gennem deres pressefoto, som ses i trafikspejlet på *bakspejl*.
+  - Ingen AI-klip og ingen AI-billeder, så der skal ikke slås noget til i TikTok.
+  - De rigtige ting er Ipren-pakken (den danske), Cillit Bang-flasken, 20-kronen, Moët, Netto og DSB.
+  - **Et ord kan være et skilt.** Danske vejskilte er kendt af alle og kan læses på et halvt sekund. Brug dem på ord som *stop*, *tog*, *hjem*, *tilbage*, *toppen* og bynavne, også i andre stile.
+
+- **2026-12-31, om morgenen dansk tid:** **Jamaika – Bandolero**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Spar es*: coveret er et spar es, og hele filmen er det ene kort, hvor alt, der krydser stregen i midten, skifter farve. 55,2 s = 92 slag. Hele verset, hele andet omkvæd og to runder af "Messi". Introen, første omkvæd og de sidste gentagelser er ikke med. Opskrift §BY, motor `template/lys/spar_es/`. **Mangler: brugerens svar.**
   - Linket er kun lyden med coveret. Apple svarede ikke, så det er **ikke afgjort, om sangen har en musikvideo**. Jamaika er med gennem sit pressefoto.
   - I teksten stod der **(?)** to steder i de linjer, der er med. De er ikke vist, og det er sagt til brugeren.
   - Syv ting er AI-billeder (kronen, flasken, sablen, kælderen, trøjen, sjakalen og mærket i nakken). Aldrig rapperen.
@@ -729,6 +735,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 ## Lavede videoer på denne gren
 
 - 2026-12-31: Jamaika - Bandolero · Spar es (coverets spillekort er hele verdenen, sort ark oven på hvidt; pressefoto, rigtige fotos og syv AI-ting trykt på papiret, 22 scener uden klip, 55,20 s = 92 slag ved 100 BPM, looper). Projekt: `bandolero/`, motor `template/lys/spar_es/`.
+- 2026-12-31: Ukendt Kunstner - Hele dagen · Vejmanden (manden på A39-skiltet arbejder i 27 danske vejskilte med refleksfolie foran 16 rigtige optagelser, undertavler, 25 skift, 54,30 s = 76 slag ved 84 BPM, looper). Projekt: `hele-dagen/`, motor `template/lys/vejmand/`
 - 2026-12-31: Benny Jamz - Vi varme · Tændstikkerne (to tændstikker er parret, termometeret tæller, og 13.000 svovlhoveder er coveret; alt i numpy og numba, 21 scener med 15 slags overgange, 54,27 s = 26 takter ved 115 BPM, looper). Projekt: `vi-varme/`, motor `template/lys/taendstik/`.
 - 2026-12-31: Shooter Gang - Hverdagsting (anden udgave) · Uden chauffør (hele hverdagen fra bagsædet af en Mercedes-AMG, der kører sig selv; brugerens foto gjort til nat, AI-billeder med grønne ruder, AI-klip, Safeman og Stjerneskud i spejl og ruder, duftetræ på *hverdagsting*, fartkameraet FØRER: INGEN, nikkehund på *ironi*, en ny chauffør i omkvæd 2; 56,73 s = 26 takter ved 110 BPM). Bedt om igen med fem referencer. Projekt: `template/lys/chauffoer/`, §BV.
 - 2026-12-30: Shooter Gang - Hverdagsting · Oplysningsfilmen (ægte oplysningsfilm fra 1950'erne, 35 klip fra 25 film, én rød Dymo-mærkat på alt det unormale, humlebi på cigaren, garantibevis på brormands ord, coverets seddeltæller i et fjernsyn fra 1961; ca. 45 skift, 56,73 s = 26 takter ved 110 BPM, looper gennem hvidt lys). Bedt om 55 s. Projekt: `template/lys/oplysning/`, §BU.

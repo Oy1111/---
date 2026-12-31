@@ -81,6 +81,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Enogtredivte sted, hele videoen:** `spar_es/` er to ark papir, et sort oven på et hvidt, hvor alt, der krydser stregen, skifter farve (Spar es, Bandolero, §BY). Passer til alle covers og idéer med to halvdele. Her er også: foto trykt på papir, guld- og platinplader, bundter af tusindlapper, en rullende fodbold, der bliver til en mønt, papir der brænder væk, ild af et foto, og en vifte af filmens egne billeder. Se `spar_es/README.md` og `spar_es/start.py`.
 
+**Toogtredivte sted, hele videoen:** `vejmand/` er ægte danske vejskilte i ægte lys og en lille mand med led, der bor på dem (Vejmanden, Hele dagen, §BZ). Metalplader med refleksfolie, der kaster forlygter tilbage, buler, snavs, stolpe og undertavle. Et enkelt skilt kan lægges ind i alle andre stile, når teksten siger *stop*, *tog*, *hjem*, *vej* eller en by. Se `vejmand/README.md` og `vejmand/start.py`.
+
 ## I gang
 
 ```bash

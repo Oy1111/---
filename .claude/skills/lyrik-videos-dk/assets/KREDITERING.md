@@ -295,3 +295,17 @@
 | Gucci, Louis Vuitton, Dior, Prada, Versace, Chanel, Fendi, Burberry, Givenchy, Moncler, Armani | logoerne tilhører firmaerne | `logoer.json` |
 | tusindlapperne og tyveren | brugerens egne fotos (`assets/penge`) | – |
 | fodbolden, pladerne, bundterne, kortene | lavet i kode | vores egne |
+
+**Vejmanden (Ukendt Kunstner – Hele dagen, 2026-12-31)**
+
+| Hvad | Kilde | Licens |
+|---|---|---|
+| 16 baggrunde: tankstation, hede, landevej, tog, byen om natten, mark, vejkryds, aftenhimmel, billygter, nat med lys, solopgang, allé, park, højhus, motorvej, vej om natten | Pexels 12118343, 6479700, 3010841, 854761, 7168423, 5727675, 6269483, 4814489, 13643105, 18361464, 18310308, 15238831, 4428701, 5801020, 8996085, 17675043 | Pexels' licens (fri til brug). Ligger ikke i repoet |
+| Ukendt Kunstner i trafikspejlet | duoens pressefoto fra musiktjenesterne | tilhører fotografen og pladeselskabet. Ligger ikke i repoet |
+| Ipren 200 mg og Cillit Bang | produktfotos fra butikker på nettet | tilhører firmaerne. Ligger ikke i repoet |
+| 20-kronen | brugerens egne fotos (`template/ting/maerker/foto`) | – |
+| Moët & Chandon, Netto, DSB | logoerne tilhører firmaerne | `logoer.json` |
+| skiltenes ridser og smuds, aluminium på bagsiden | ambientCG (Metal036, Scratches004, SurfaceImperfections012) | CC0 |
+| Danmarkskortet | Natural Earth, 1:10m | frit (public domain) |
+| skriften på skiltene | Overpass (Red Hat), `ting/ttf/overpass-800.ttf` | SIL OFL 1.1 |
+| skiltene, manden, toget, lagkagen, champagnen | lavet i kode efter de danske færdselstavler | vores egne |

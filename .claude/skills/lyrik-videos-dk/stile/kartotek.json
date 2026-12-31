@@ -1287,5 +1287,15 @@
   "opskrift": "§BY",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/spar-es.jpg",
   "ogsaa": "spar es ace of spades spillekort kort kortet sort hvid sort-hvid halvt streg stregen krone konge dame knægt bandolero jamaika papir guldplade platin skorpion sjakal messi fodbold tunnel ringe vifte"
+ },
+ {
+  "navn": "Vejmanden",
+  "ud": "film",
+  "kort": "Den lille mand på skiltet for vejarbejde går på arbejde i et nyt dansk vejskilt på hver linje: STOP, tog, P-skive, rundkørsel, hold tilbage, motorvejstavle. Ægte skilte med refleksfolie, buler og snavs foran uskarpe optagelser, og undertavlen kommenterer linjen. Skiltet drejer om stolpen og er det næste",
+  "sang": "Ukendt Kunstner – Hele dagen",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/vejmand/",
+  "opskrift": "§BZ",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/vejmanden.jpg",
+  "ogsaa": "vejmanden vejskilt vejskilte skilt skiltet manden på skiltet vejarbejde pictogram piktogram a39 stop tog rundkørsel p-skive parkering motorvej skovl grave knokle arbejde hele dagen ukendt kunstner undertavle refleks trafikspejl cillit bang ipren kage"
  }
 ]

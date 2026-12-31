@@ -362,6 +362,13 @@ Brugt nu: **en omgang** (bestilling = alt er rundt, §BT). Motoren `template/lys
 - **Negativet** (forvandling, afsløring) · til sange om at være en anden udadtil. Hele videoen er en strimmel negativer på et lysbord: hvid er sort, og sort er hvid. *Kun når en lup går hen over, ser man, hvordan det rigtigt er.* · luppen lander på det første billede.
 - **Dørsprækken** (afsløring, portræt) · til sange om hemmeligheder, svigt og politi. Der er kun en smal, lodret stribe lys i billedet, og hver linje er det, man lige når at se i den. *På omkvædet går døren op i 0,3 sekund.* · den lukker, og striben er den første igen.
 
+## 3å. Efter Vejmanden (2026-12-31)
+
+*Vejmanden* viste, at **en figur, alle har set tusind gange, kan spille hovedrollen**: ingen lægger mærke til manden på vejarbejde-skiltet, men han har arbejdet hele dagen. Og at **et system af tegn (vejskilte) giver et nyt sted til hver linje uden at skifte verden**. Se efter andre systemer, alle kender: vaskeanvisninger, sikkerhedsfoldere, spillebrikker, emojier. Brugt nu: danske vejskilte, undertavler, stolpen som omdrejning.
+
+- **Nødudgangen** (rejse, forvandling) · til sange om at komme væk, om natteliv og om at blive jagtet. Den grønne mand på EXIT-skiltet løber gennem alle lysskilte i et tomt storcenter om natten. *På nøgleordet løber han ud af skiltet og efterlader et hvidt hul.* · han løber ind i det første skilt igen.
+- **Sikkerhedsfolderen** (skærm i brug, fortælling) · til sange om fly, fald, kærlighed og risiko. Folderen i flysædets lomme viser linjerne trin for trin med pile og numre. *På omkvædet begynder kabinen omkring den at ryste, og masken falder ned foran billedet.* · folderen bliver foldet sammen og åbnet igen.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

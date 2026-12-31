@@ -2439,3 +2439,61 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - **Mønterne var blege.** Fotoet er lagt over på den samme guldkurve som pladerne.
 - **Biblioteket havde kun B'et fra Balenciaga.** Navnetrækket er tegnet af fra ejerens side og ligger nu som `balenciaga-ord`.
 - **Fodboldtrøjen var hvid på hvide striber.** Navn og nummer er nu røde med hvid kant.
+
+## §BZ Vejmanden (Ukendt Kunstner – Hele dagen, 2026-12-31)
+
+**Idéen i én sætning:** den lille mand på skiltet for vejarbejde har gravet hele dagen, og i hver linje er han på arbejde i et nyt dansk vejskilt.
+
+**Hvorfor den virker:** "jeg har knoklet hele dagen" er sangens omkvæd i verset, og der er kun én, der altid knokler: manden på A39. Næsten hver linje har sit eget rigtige skilt: *stopper* er STOP, *tog* er jernbaneoverskæringen, *holde tilbage* er hold tilbage-trekanten, *se tilbage* er u-vending forbudt, *toppen* er stigning 10 %, *Lolland til Skagen* er motorvejstavlen, og *guld og diamanter* er hovedvejsskiltet, som er en gylden diamant.
+
+**Lodtrækningen** gav *film* og formen *sted med ting*, som var brugt for tit. Formen blev **fortælling** (et døgn fra nat til nat). Mediet (overspillet VHS) blev ikke brugt, for sangen har ingen musikvideo.
+
+**Udsnittet:** 84 slag i minuttet. Sangen 22,945-68,661 (hele vers 1) + 80,090-88,662 (tre takter af omkvædet) = 54,3 s = 19 takter = 76 slag = 1629 billeder. Vers 2 og resten af omkvædet er ikke med. Trommerne holder pause fra "selv min doktor" og kommer igen på "står på toppen".
+
+**Udseendet:** rigtige skilte med refleksfolie foran 16 rigtige optagelser, der er meget uskarpe. Omgivelserne er næsten uden farve, så skiltets gule, røde og blå er det eneste, der lyser. Look-tjek: farve 0,12, kanter 0,08, lys 0,17 (ok). "Rolige flader" gav 0,17 mod 0,42, fordi optagelserne har struktur. Accepteret med øjnene: der er ét skilt ad gangen.
+
+| Tid | Linje | Skilt og hændelse | Skift |
+|---|---|---|---|
+| 0,4 | Det' godt at være **tilbage** | A39 er tom, manden kommer gående med skovlen på nakken og graver | – |
+| 1,8 | ka' ikk' **klage** | han graver, og forlygter fejer hen over folien | – |
+| 3,0 | har **klaus-** | vognbredde-skiltet klemmer ham fra 2,0 m til 0,4 m | drejer om stolpen |
+| 4,7 | jeg' i **boksen** hele dagen | blåt skilt: høretelefoner og mikrofon. Undertavle HELE DAGEN | drejer |
+| 6,0 | jeg **bokser** med de ord | han slår på slagene, og der kommer buler i skiltet | Netto-lastbil |
+| 7,4 | fuckin' **Floyd May** | undertavle 50 - 0 | – |
+| 8,9 | jeg **stopper** ikk' i dag | han skubber bogstaverne STOP ud over kanten, så de falder | slået rundt |
+| 10,5 | jeg har **knoklet** hele dagen | A39 falder ned på stolpen med en større bunke | nedefra og op |
+| 11,7 | selv i går **tog** jeg på job | damplokomotivet kører ind, og et rigtigt tog kører bagved. JOB →, så ← HJEM | whip |
+| 14,5 | popped' en **Ipren** | hjemzone-skiltet og den rigtige pakke. Tabletterne flyver op | whip |
+| 16,3 | i **kanen** | salto i hotel-sengen, og lyset slukkes | drejer |
+| 17,4 | klokken **fire** … lidt i **tre** | P-skiven: han skubber viseren rundt, og himlen bliver dag | lyset tændes |
+| 20,3 | det det **sam'** | rundkørslen, han løber i ring | slået rundt |
+| 21,9 | det koster jo at **tjene** | skiltet er en 20-krone, der snurrer | drejer |
+| 23,1 | selv min **doktor** | LÆGE-tavlen | op ad stolpen |
+| 24,6 | holde lidt **tilbage** | lægen trækker i ham i hold tilbage-trekanten. 12 TIMERS HVILE | drejer |
+| 25,8 | ikk' med **bakspejl** | duoen i trafikspejlet, som falder af | DSB kører forbi |
+| 27,4 | se **tilbage** | u-vending, og stregen bliver slået over på ordet | drejer op |
+| 28,7 | med at **knokle** | A39 om natten, undertavle 0 - 24 | drejer |
+| 30,4 | bobler nede i **'pagnen** | en flaske Moët skyder op af bunken | champagnen fylder billedet |
+| 31,7 | **'pagnen?** Ja, til der' bobler i **spaen** | to i et boblebad. Den ene spørger, den anden svarer | champagnen løber væk |
+| 34,4 | står på **toppen**, kom tilbage | han står oven på 10 %-skiltet i solopgang og rutsjer ned igen | kameraet op |
+| 36,1 | ikk' en del af **planen** | omkørsel, pilen tager en anden vej | drejer |
+| 37,4 | gjorde **rent bord** | rasteplads fuld af mudder, han fejer bordet | mudder |
+| 39,3 | lig'som **Cillit Bang** | den rigtige flaske, ét sprøjt, og skiltet er rent | – |
+| 40,3 | fordobler min **kage** | lagkagen er 1, 2, 4 og 8 lag og vokser ud af skiltet. 1000 KR. PR. LAG | et glimt |
+| 41,9 | til **ottende** etage | lagene har numre som etager | kameraet op |
+| 43,1 | fra Lolland op til **Skagen** | motorvejstavlen med Danmark, han løber turen | op |
+| 44,7 | knoklet **hele dagen** | A39 med et bjerg, der er højere end skiltet | zoom |
+| 45,7 | gi'r hende **guld** og diamanter | gangsti-skiltet: han går på knæ, og ruden vokser til hovedvejsskiltet | blitz |
+| 48,6 | gu-gu-gu- | trykluftbor, en klump guld på hvert *gu* | drejer |
+| 51,4 | guld og diamanter | LIKE, FØLG og SKRIV drejer ind på stolpen, ét pr. slag | whip |
+| 54,1 | – | skiltene drejer, og A39 er tom igen | loop |
+
+**Min tolkning, sagt til brugeren:** at han er manden på skiltet. *50 - 0* er Mayweathers rekord. *Klaus-* er klaustrofobi, som teksten selv klipper af.
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Tredje tekstlinje ramte skiltets spids.** Alle skilte står nu med foden ved 1402 og er højst 705 px høje, og zoomets fodpunkt er foden.
+- **Han stod skævt, når han stod stille.** Brug `forfra()`: skuldrene ud og lige ben som på gangsti-skiltet.
+- **Den gamle linje lå under den næste.** `_linjer()` sørger selv for, at den er væk først.
+- **Boblerne var flade prikker.** Champagnen er nu en gylden væske med tynde perler og skum i kanten.
+- **Mudderet lignede leopardskind.** Lys på en blød højde gjorde det vådt.
+
