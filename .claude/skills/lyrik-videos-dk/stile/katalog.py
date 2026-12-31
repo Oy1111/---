@@ -5,7 +5,7 @@
 import json,os,skia
 D=os.path.dirname(os.path.realpath(__file__));ROD=os.path.abspath(os.path.join(D,'..','..','..','..'));TT=os.path.join(D,'..','template','ting','ttf')
 K=json.load(open(D+'/kartotek.json',encoding='utf-8'));K=K if isinstance(K,list) else K['stile']
-UD=[('rapper-foto','Rapperens foto'),('flad-grafik','Flad grafik'),('streg','Tegnet streg'),('film','Rigtige filmklip'),('tryk-papir','Tryk og papir'),('skaerm','Skærm'),('lys','Lys på sort'),('foto-ting','Foto af en ting'),('3d','3D (kun når du siger det)')]
+UD=[('rapper-foto','Rapperens foto'),('papirklip','Papirklip'),('flad-grafik','Flad grafik'),('streg','Tegnet streg'),('film','Rigtige filmklip'),('tryk-papir','Tryk og papir'),('skaerm','Skærm'),('lys','Lys på sort'),('foto-ting','Foto af en ting'),('3d','3D (kun når du siger det)')]
 A=skia.Typeface.MakeFromFile(TT+'/anton.ttf');B=skia.Typeface.MakeFromFile(TT+'/inter-600.ttf')
 B_,RK,H=1080,8,320                                   # bredde, luft, højde på previewet
 def billede(x):

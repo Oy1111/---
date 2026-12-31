@@ -11,10 +11,11 @@
   python3 stile/vaelg_stil.py --test 20000         mål chancerne
 
 FØRST: python3 stile/link.py LINK (kig altid på linket).
+PAPIRKLIP er sit eget udseende fra 2026-12-31 (brugeren med fem videoer: "nogen er papercut og andre er noget helt andet"): kraftigt papir i lag med skygge og korn. Det er ikke den flade tegning, brugeren sagde nej til.
 STILEN ER RIGTIGE BILLEDER OG RIGTIGT LYS (brugeren 2026-12-24 kl. 09.48 om de flade idéer: "det er ikke den rigtige stil … nogle gange er det lidt 3D-agtigt … men ikke hele videoen, kun én ting").
 Rapperens foto eller klip er med i 9 af de 16 referencer, og lys, skygger og korn er med i alle. Flade tegninger uden lys bliver kun trukket sjældent.
 HELE 3D-film bliver ALDRIG trukket, kun brugt på ordre (--brug "3d" eller stilens navn). Én ting lavet i Blender i en ellers fotografisk video er i orden.
-IDÉEN kommer altid fra sangen selv. Lodtrækningen bestemmer, hvordan den ser ud, og hvordan den er bygget. Samme udseende kommer aldrig igen i de næste to videoer.
+IDÉEN kommer altid fra sangen selv. Lodtrækningen bestemmer, hvordan den ser ud, og hvordan den er bygget. Samme udseende kommer aldrig igen i de næste tre videoer.
 FORM (brugeren 2026-12-24 kl. 09: "for hver ny edit laver du en ny stil og ny idé ligesom de her videoer"): de 16 referencer er bygget på ti forskellige måder. 9 af vores
 14 sidste var bygget ens (ét sted, hvor hvert ord bliver til en ting), og så føles de ens, også når farver og materiale er nye. Samme form kommer aldrig igen i de næste fem videoer.
 COVERET (brugeren 2026-12-23): slet ikke / kun farverne / som en ting / hele stilen. "Hele stilen" ca. hver 6. gang fra 2026-12-30 (før hver 11.) og aldrig, hvis en af de sidste 3 var det.
@@ -24,7 +25,8 @@ signal.signal(signal.SIGPIPE,signal.SIG_DFL)
 D=os.path.dirname(os.path.realpath(__file__));H=os.path.join(D,'historik.json');SK=os.path.dirname(D);ROD=os.path.abspath(os.path.join(SK,'..','..','..'))
 R=secrets.SystemRandom()
 GENBRUG=0.       # chance for en stil, der er brugt før. 0 fra 2026-12-25: "husk lav en ny stil og ny ide for hver ny edit". Gamle stile kommer kun, når brugeren siger navnet (--brug)
-PAUSE_UD=2       # samme udseende må ikke komme igen i de næste 2 videoer
+PAUSE_UD=3       # samme udseende må ikke komme igen i de næste 3 videoer (2 indtil 2026-12-31: "for hver video såen forskellige nye ideer")
+PAPIR_SENEST=6   # har de sidste 6 videoer ikke været papirklip, er chancen for det tredoblet (brugeren 2026-12-31: "nogen er papercut og andre er noget helt andet")
 PAUSE_STIL=8     # en gammel stil skal have ligget stille i mindst 8 videoer
 PAUSE_COVER=3    # "hele stilen fra coveret": ca. hver 6. video, aldrig to inden for 4 (brugeren 2026-12-30 sendte Molo – Udsigt: "så den laver stil fra sang coveret ligesom her")
 PAUSE_FORM=5     # samme opbygning må ikke komme igen i de næste 5 videoer
@@ -35,6 +37,7 @@ UD={
  'foto-ting':(28,'RIGTIGE TING I RIGTIGT LYS: ægte materialer (asfalt, beton, sand, vand, metal, stof) og 1-3 rigtige ting under én lampe, med lange skygger, dybdesløring og korn. Rapperen er gerne med som print eller på en skærm. Højst ÉN ting er lavet i Blender. Motoren: template/lys/','Jalousi, To telefoner, Blændet af Penge, Højhuset'),
  'lys':(9,'ÉT LYS I MØRKET bærer det hele: flamme, lygte, projektor, skærm, neon. Kun det, lyset rammer, kan ses. Flammen eller lampen må være Blender-tingen','Frk. Escobar, Gadepenge'),
  'film':(18,'RIGTIGE FILMKLIP i videoens egne farver: sangens musikvideo (stile/musikvideo.py) og AI-klip til det, den ikke viser (stile/ai_video.py). ALDRIG gamle arkivfilm af dig selv: brugeren sagde nej 2026-12-31. Klippet efter ordets betydning, med korn, masker og delt skærm','Holy Moly, Muren'),
+ 'papirklip':(16,'PAPIRKLIP I LAG: alt er klippet i kraftigt papir og ligger i lag under én lampe. Sort, creme og 2-3 grå og ÉN farve, som kun den gennemgående ting har. Hver flade er klippet med få lige snit og har svagt papirkorn, en smal grå kant af tykkelse og en skygge ned mod højre, og bogstaverne er klippet ud ét for ét og står lidt skævt. Rapperen er et rigtigt foto i raster med hvid klippekant, og sedler og mærker er de ægte. Mål: references/reference-katalog.md sæt Ø. Kode at begynde med: template/lys/lys.py (lampe, skygge, korn), template/lys/de16/r06_billedbogen.py (papir og figurer) og template/lys/fotokopi/ (klippede fotos). ALDRIG ensfarvede flader uden skygge og korn','Mocro Maniacs, RamDenMil, Branco Cypher'),
  'tryk-papir':(8,'RIGTIGT PAPIR I RIGTIGT LYS: fotokopi, revet papir, plakat, avis, stof. Fotos er trykt på det, kanterne kaster skygge, og lyset falder skævt hen over','Top Boy, 60\'s, Alright'),
  'skaerm':(6,'EN SKÆRM ELLER ET DOKUMENT fra hverdagen: app, hjemmeside, spil, tekst-tv, formular. Ligner et rigtigt skærmbillede, gerne filmet af med genskin og støv på glasset','YouTube 2012'),
  'streg':(4,'TEGNET STREG oven på rigtige fotos eller rigtig film (rotoskop, duotone, navy-by). Aldrig kun streg på en tom flade','For Livet, Hele Dagen, Feelings'),
@@ -99,6 +102,18 @@ MEDIER={
  'sejlfaerge':('flad-grafik','plakat fra et gammelt færgeselskab: skibssiden med koøjne, havet i tre farver, trykkorn og en lyskegle fra broen'),        # 'nattog' er taget ud: brugt som Ekstratoget 2026-12-26
  'skilteverden':('flad-grafik','hele historien fortalt med piktogrammer og advarselsskilte, som ændrer sig'),
  'tegneserie-noir':('flad-grafik','sort, creme og én farve med hårde skygger, som et stillbillede fra en graphic novel'),
+ # papirklip, skrevet ind 2026-12-31. Find altid den gennemgaaende ting i sangen selv
+ 'papir-maskine':('papirklip','et hus, en bil eller en bygning fra sangen er bygget om til en maskine i papir med hjul, håndtag, låger og en skuffe, og maskinen svarer på hver linje'),
+ 'papir-snor':('papirklip','én ting i videoens eneste farve går gennem alle billeder og skifter arbejde på hver linje. Ikke en rød tråd (det er Mocro Maniacs): en røgstribe, en vej, en ledning, et bånd eller en flod fra sangen'),
+ 'pop-op-bog':('papirklip','en pop-op-bog under en lampe: siden slås op på slaget, og linjens sted rejser sig og folder sammen igen'),
+ 'paaklaedningsdukke':('papirklip','påklædningsdukken på karton: tøj med små flige og ægte mærker bliver klippet ud og sat på for hver linje'),
+ 'silkepapir':('papirklip','silkepapir i lag på en lysplade: hvor to farver ligger oven på hinanden, kommer ordet eller tingen frem'),
+ 'papirfoldning':('papirklip','ét ark papir folder sig om til linjens ting: fly, hjerte, bil, seddel, og foldes ud igen med folderne synlige'),
+ 'papkassen':('papirklip','byen er skåret ud i bølgepap med lys i vinduerne: snittet, tapen og kassens tryk kan ses, og låget åbnes på nøgleordet'),
+ 'tilbudsavisen':('papirklip','alt er klippet ud af tilbudsaviser og blade og limet på ensfarvet karton, med priser, raster og bagsiden af papiret'),
+ 'nittefigurer':('papirklip','figurer i karton med nitter i leddene, der går, slås og danser i hak foran kulisser på pinde'),
+ 'papirby-oppefra':('papirklip','byen set lige oppefra i lag af papir: tage, veje og skygger, og kameraet falder ned mod det, linjen siger'),
+ 'titteskab':('papirklip','et titteskab af karton i syv lag: hver linje skubber et nyt lag ind fra siden, og lampen flytter skyggerne'),
  'papirsilhuet':('flad-grafik','sorte silhuetter i profil mod store rolige farveflader, i takt med dansen'),
  'billedbog':('flad-grafik','gammel billedbog i tre farver: enkle figurer, store former, lidt forskudt tryk'),
  'spillekort-flad':('flad-grafik','spillekort og lotterikort tegnet fladt, hver linje er et kort med navn og nummer'),
@@ -110,6 +125,7 @@ MEDIER={
  'retstegning':('streg','tegninger fra retssalen: hurtig fedtstift og kul, og tegneren følger med'),
  'tavlekridt':('streg','kridttavlen i klasselokalet: skrives, viskes ud og efterlader spor'),
  'flipbog':('streg','en flipbog: siderne slippes på slaget, og figuren løber'),
+ 'scenelys':('film','rapperne skåret fri af musikvideoen på en mørk scene: tåge, lamper bagved og et blankt gulv, der spejler dem. Én rigtig ting pr. linje står forrest, og i omkvædet skifter alt lyset farve'),
  'stumfilm':('film','musikvideoen som stumfilm med mellemtekster, blændeåbning, der lukker sig, og ujævn fart'),
  'telenovela':('film','musikvideoen klippet som en tv-serie med dramatisk zoom og gule undertekster, der ikke passer til det, de siger'),
  'delt-skaerm':('film','to til seks klip på skærmen ad gangen, rapperen fra musikvideoen ved siden af AI-klip af det, han siger, og de spiller sammen på slaget'),
@@ -172,17 +188,17 @@ MEDIER={
 }
 # HVORDAN IDÉEN ER BYGGET: (vægt, hvad videoen er, hvad der sker på hver linje, referencer, udseender der passer). Vægtene følger de 16 referencer
 FORM={
- 'portraet':(3,'Rapperen (foto eller tegnet figur) står stille midt i billedet HELE vejen','verden bag dem skifter, eller noget kommer ind foran dem','Carmon 47, Muren, Never Sober',('rapper-foto','flad-grafik','streg','tryk-papir')),
- 'billedserie':(3,'Hver linje er et helt nyt, stort billede i samme tryk. Der er intet sted og ingen gennemgående ting','billedet skifter lige på slaget, og det nye er større, tættere på eller vendt om','Gadepenge, 2 Steppers, Top Boy',('rapper-foto','flad-grafik','tryk-papir','film')),
- 'fortaelling':(3,'Én person, vi følger gennem hele historien fra scene til scene','personen gør det, linjen siger, og slutningen af én scene er starten på den næste','Branco Cypher, For Livet, Højhuset',('flad-grafik','streg','film')),
+ 'portraet':(3,'Rapperen (foto eller tegnet figur) står stille midt i billedet HELE vejen','verden bag dem skifter, eller noget kommer ind foran dem','Carmon 47, Muren, Never Sober',('rapper-foto','flad-grafik','streg','tryk-papir','papirklip')),
+ 'billedserie':(3,'Hver linje er et helt nyt, stort billede i samme tryk. Der er intet sted og ingen gennemgående ting','billedet skifter lige på slaget, og det nye er større, tættere på eller vendt om','Gadepenge, 2 Steppers, Top Boy',('rapper-foto','flad-grafik','tryk-papir','film','papirklip')),
+ 'fortaelling':(3,'Én person, vi følger gennem hele historien fra scene til scene','personen gør det, linjen siger, og slutningen af én scene er starten på den næste','Branco Cypher, For Livet, Højhuset',('flad-grafik','streg','film','papirklip')),
  'skaermbrug':(1.5,'Nogen bruger en skærm, en side eller en app, og vi ser kun skærmen','der bliver klikket, rullet, skrevet og slettet, og svarene er teksten','Ukronede Konger',('skaerm',)),
- 'naesten-ingenting':(1.5,'Et tomt billede med ét lys, én skygge eller én lille ting. Teksten er alene','kun lyset, skyggen eller den ene ting flytter sig','Jalousi',('foto-ting','lys','flad-grafik','rapper-foto')),
- 'forvandling':(1.5,'Én form midt i billedet bliver til det næste ord uden klip','samme streg eller form bøjer sig om til det nye','Frk. Escobar',('streg','lys','flad-grafik','tryk-papir')),
- 'afsloering':(1.5,'Billedet er der fra starten, men er dækket til','hver linje åbner et nyt stykke (tørrer, river, trækker lynlåsen, tænder)','Knokler hårdt',('rapper-foto','tryk-papir','foto-ting','skaerm')),
+ 'naesten-ingenting':(1.5,'Et tomt billede med ét lys, én skygge eller én lille ting. Teksten er alene','kun lyset, skyggen eller den ene ting flytter sig','Jalousi',('foto-ting','lys','flad-grafik','rapper-foto','papirklip')),
+ 'forvandling':(1.5,'Én form midt i billedet bliver til det næste ord uden klip','samme streg eller form bøjer sig om til det nye','Frk. Escobar',('streg','lys','flad-grafik','tryk-papir','papirklip')),
+ 'afsloering':(1.5,'Billedet er der fra starten, men er dækket til','hver linje åbner et nyt stykke (tørrer, river, trækker lynlåsen, tænder)','Knokler hårdt',('rapper-foto','tryk-papir','foto-ting','skaerm','papirklip')),
  'soegning':(1.5,'En lup, en lygte eller et kamera leder hen over ét kæmpestort billede','der bliver fundet en ny detalje, og den bliver ringet ind','Holy Moly',('rapper-foto','foto-ting','tryk-papir','lys','skaerm')),
- 'taeller':(1.5,'Ét tal, én måler eller én stak vokser eller falder hele vejen og styrer det hele','tallet løber videre til det, linjen siger','Blændet af Penge',('skaerm','flad-grafik','tryk-papir','foto-ting')),
- 'taet-paa-tingen':(1.5,'Én eller to ting fylder hele billedet, og alt foregår PÅ dem (i glasset, på skærmen, på mærkaten)','tingen svarer på linjen: ringer, lyser, drejer, går i stykker','To telefoner',('foto-ting','flad-grafik','skaerm','rapper-foto','tryk-papir')),
- 'rejse':(1,'Ét spor i én tagning: ned, op eller hen ad noget, der aldrig stopper','det, linjen siger, kommer forbi på vejen','Natkørsel, Én tagning',('streg','flad-grafik','film','skaerm')),
+ 'taeller':(1.5,'Ét tal, én måler eller én stak vokser eller falder hele vejen og styrer det hele','tallet løber videre til det, linjen siger','Blændet af Penge',('skaerm','flad-grafik','tryk-papir','foto-ting','papirklip')),
+ 'taet-paa-tingen':(1.5,'Én eller to ting fylder hele billedet, og alt foregår PÅ dem (i glasset, på skærmen, på mærkaten)','tingen svarer på linjen: ringer, lyser, drejer, går i stykker','To telefoner',('foto-ting','flad-grafik','skaerm','rapper-foto','tryk-papir','papirklip')),
+ 'rejse':(1,'Ét spor i én tagning: ned, op eller hen ad noget, der aldrig stopper','det, linjen siger, kommer forbi på vejen','Natkørsel, Én tagning',('streg','flad-grafik','film','skaerm','papirklip')),
  'sted-med-ting':(.8,'Ét sted eller én flade, hvor hvert ord bliver til en ting. BRUGT FOR MEGET: 9 af vores 14 seneste var sådan','tingen lander, flytter sig eller går i stykker','ingen af de 16 er kun det',('rapper-foto','flad-grafik','streg','film','tryk-papir','skaerm','lys','foto-ting')),
 }
 KAMERA=['stille: kun det, der er i billedet, bevæger sig','langsomt fremad i én tagning','sidelæns kørsel','ind gennem ét motiv til det næste','håndholdt og tæt på','trækker sig ud hele videoen, så helheden først ses til sidst','hårde klip lige på slaget']
@@ -250,7 +266,7 @@ def _traek(h):
     brugt={q.get('medie') for q in h}|{q['medie'] for q in klar()}      # også dem, brugeren kun har set som korte klip, er brugt
     fri={a:[m for m,(f,_) in MEDIER.items() if f==a and m not in brugt] for a in UD};u=[a for a in UD if a not in sidst and fri[a]] or [a for a in UD if fri[a]]
     if not u: sys.exit('PULJEN ER TOM: skriv nye materialer ind i MEDIER, og træk igen.')
-    ud=R.choices(u,[UD[a][0] for a in u])[0];m=R.choice(fri[ud])
+    sidst_p='papirklip' in {q.get('ud') for q in h[-PAPIR_SENEST:]};ud=R.choices(u,[UD[a][0]*(3 if a=='papirklip' and not sidst_p else 1) for a in u])[0];m=R.choice(fri[ud])
     if len(fri[ud])<4 and '--test' not in sys.argv: print(f'OBS: kun {len(fri[ud])} nye materialer tilbage i {ud}. Skriv mindst fem nye ind i MEDIER, når videoen er gemt.')
     return dict(type='ny idé',ud=ud,medie=m,medie_beskrivelse=MEDIER[m][1],farver=R.choice(FARVER))
 IDE='''

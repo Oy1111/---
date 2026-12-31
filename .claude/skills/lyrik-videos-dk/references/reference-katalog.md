@@ -235,3 +235,29 @@ Brugeren: "add også såen så den laver stil fra sang coveret ligesom her. Men 
 | Wesmo – Top Boy (31,1 s) | fotokopi af rapperen, der får masken på | rigtigt foto i halvtone, neongul | samme video som N31, sendt igen som eksempel på et foto af rapperen |
 
 Hvad der ser ud til at være AI, og hvad der er rigtigt: `ai-video.md` §5.
+
+## Sæt Ø: hver video er sin egen verden, og nogle er papirklip (brugeren 2026-12-31 om formiddagen)
+
+Brugeren: "Vi enig om du laver for hver video såen forskellige nye ideer og såen ligesom har nogen er papercut og andre er noget helt andet forstår du". Sekunderne er uden TikToks slutkort. *Skift* er store spring i billedet pr. minut. I Mocro Maniacs er en del af dem store bevægelser og ikke klip.
+
+| Video | Idéen i én sætning | Hvad den er lavet af | Målt | Det, vi tager |
+|---|---|---|---|---|
+| Ski Euro x ORIO – Mocro Maniacs (29,4 s) | én rød snor trækker alle ned og binder scenerne sammen | **papirklip** i sort, creme og grå. Rapperens foto med hvid klippekant de første to sekunder | lys 0,41, farve 0,05, 165 skift | bunden skifter mellem sort og creme fra scene til scene. Snoren er bloddråbe, hejs, hængelås, spiral i øjet, fiskesnøre om sedlen, snørebånd og fald |
+| Molo, Benny Jamz – Udsigt (27,4 s) | coverets hav er hele verdenen | se sæt Z | lys 0,41, farve 0,25, 103 skift | sendt for tredje gang. Den eneste af de fem med en stærk farve i hele billedet |
+| Izzy ft. Danni – RamDenMil (30,4 s) | boligblokken i Avedøre er en spilleautomat, og hjulene stopper ét ad gangen, til der står 1.000.000 | **papirklip**: blokken er klippet i creme og grå, de to rappere er rigtige fotos i raster foran, og sedlerne er ægte | lys 0,43, farve 0,06, 36 skift, 27 % af billederne står helt stille | én bygning hele vejen, og kameraet kører ind på hjulene og ud igen. Nederste 36 % er sort karton med teksten, og en tynd rød streg skiller. Vinduerne bliver røde, når millionen er der, og skuffen fyldes. *Kage* er en lagkage af seddelbundter |
+| JOSVA, Omar – Oke (34,9 s) | én mand set bagfra foran et kæmpe publikum | ét billede i lag, se sæt Æ | lys 0,18, farve 0,09, 0 skift | ingen klip i 35 sekunder: kameraet og lyset gør det hele |
+| QLF – Hvadsaa (44,4 s) | de to rappere står på en mørk scene, og hver ting i teksten bliver sat foran dem | rapperne **skåret fri af deres egen musikvideo**, tåge, lamper bagved og et blankt gulv, der spejler dem | lys 0,20, farve 0,11, 0 hårde skift | én rigtig ting pr. linje forrest: flasken, rosen, diamanten, seddelrullen. Alt er blåt, til omkvædet skifter lys og nøgleord til lilla |
+
+**Papirklip, sådan er det lavet (set i fuld størrelse):**
+- **Farverne (målt):** sort (24,22,20), creme (230-238,225-233,215-225), mørkere creme (200,194,185), to grå (163,159,151) og (120,113,108) og én rød (176,41,38). Sort fylder omkring 70 % i Mocro Maniacs' mørke scener. Den røde er dyb og ikke knaldrød.
+- **Snittet:** alt er klippet med få, lange, lige snit. Et O er en kant med 12-16 sider og ikke en cirkel. Kanterne er skæve, men skarpe.
+- **Tykkelsen:** hver form har en smal grå kant forneden og til højre, 4-5 px på de store bogstaver. Den gør, at det ligner karton.
+- **Skyggen:** tæt og blød ned mod højre, kort under bogstaver og længere under de store lag. På sort bund ses den næsten ikke, så dér er det tykkelsen, der bærer.
+- **Bogstaverne:** bred, fed skrift (Archivo Black-agtig) i Mocro Maniacs og smal (Anton-agtig) i RamDenMil. De er klippet ud ét for ét, står lidt skævt og har hver sin lidt varme eller kolde hvide.
+- **Papiret:** næsten glat, med svagt korn. I RamDenMil er kornet og pletterne tydeligere.
+- **Bevægelsen (målt):** Mocro Maniacs er for det meste glat, med et ophold på et eller to billeder nu og da. RamDenMil går i hak på 2-3 billeder omkring halvdelen af tiden. Ting klappes op, skydes ind og drejer om et punkt.
+- **Det ægte i papiret:** foto af rapperen, 1000-kr.-sedlen og bynavnet. De er trykt og klippet ud ligesom resten.
+
+**Den korte tekst i starten** er i ingen af de fem en POV. Den siger noget, man husker eller mærker: "Stadig Avedøres nationalsang", "Dengang alle råbte jetski", "Afrotrap sommeren 2016", "Rammer anderledes klokken 3 om natten", "De hiver dig altid ned igen". Skift mellem den slags og POV.
+
+**Det, de fem viser sammen:** 165 skift i minuttet i den ene og ingen klip i den anden. Tempo, sted og materiale er nyt hver gang, og kun skriften i øverste tredjedel og den ene stærke farve går igen.

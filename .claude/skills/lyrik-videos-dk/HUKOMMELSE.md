@@ -4,6 +4,11 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
+- **2026-12-31, om formiddagen dansk tid (nyeste ønske til reglerne), lige efter Hele dagen, med fem videoer (Mocro Maniacs, Udsigt, RamDenMil, Oke, Hvadsaa):** "Vi enig om du laver for hver video såen forskellige nye ideer og såen ligesom har nogen er papercut og andre er noget helt andet forstår du".
+  - Der var ingen sang med, så der er ikke lavet en video. Svaret er ja, og det er sat ind i lodtrækningen.
+  - **Det var ikke rigtigt før:** papirklip havde ikke sit eget udseende og lå under *flad-grafik* med 2,9 % chance. Ingen af de lange videoer siden juleaften er papirklip, og 10 af de sidste 26 var *foto-ting*. Nu er papirklip sit eget udseende (15,9 % målt over 20.000 træk, 62 % for den næste video), der er 11 nye papir-materialer, og samme udseende er spærret i tre videoer i stedet for to.
+  - Tre af de fem var sendt før (sæt Z og Æ). De to nye er RamDenMil og Hvadsaa. Alle fem er målt i `references/reference-katalog.md`, sæt Ø. **Mangler: brugerens svar og en sang.**
+
 - **2026-12-31, om formiddagen dansk tid (nyeste sang):** **Ukendt Kunstner – Hele dagen**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Vejmanden*: den lille mand på skiltet for vejarbejde har gravet hele dagen, og i hver linje er han på arbejde i et nyt dansk vejskilt. 54,3 s, fordi det er 19 hele takter. Hele vers 1 og tre takter af omkvædet. Vers 2 og resten af omkvædet er ikke med. Opskrift §BZ, motor `template/lys/vejmand/`. **Mangler: brugerens svar.**
   - Linket er kun lyden med coveret, og Apple har **ingen musikvideo** til sangen. Duoen er med gennem deres pressefoto, som ses i trafikspejlet på *bakspejl*.
   - Ingen AI-klip og ingen AI-billeder, så der skal ikke slås noget til i TikTok.

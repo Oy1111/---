@@ -201,7 +201,7 @@
  },
  {
   "navn": "Blå time",
-  "ud": "flad-grafik",
+  "ud": "papirklip",
   "kort": "Papirklip i blåt og guld: himmel, limousine, planeter og København",
   "sang": "Kesi, Hans Philip – Blå himmel",
   "mappe": "blaa-himmel",
@@ -581,7 +581,7 @@
  },
  {
   "navn": "Filt-collage",
-  "ud": "tryk-papir",
+  "ud": "papirklip",
   "kort": "Lys sommer klippet i filt og papir med dukkefigurer på tur",
   "sang": "Jakob Theander – Sommer",
   "mappe": ".claude/skills/lyrik-videos-dk/stile/arkiv/filt-collage",
@@ -591,7 +591,7 @@
  },
  {
   "navn": "Mørkt papirklip",
-  "ud": "tryk-papir",
+  "ud": "papirklip",
   "kort": "Sort karton, lysegrå bogstaver og filt i grå, blågrå og ét rødt",
   "sang": "(skill)",
   "mappe": ".claude/skills/papirklip-moerk-lyric-stil",
@@ -973,7 +973,7 @@
  {
   "navn": "Billedbogen",
   "nr": 6,
-  "ud": "flad-grafik",
+  "ud": "papirklip",
   "kort": "Papirklip i sort, creme og rødt med lyskegler og en dreng, der ser det hele. Ordene skifter farve, hvor lyset rammer",
   "sang": "ZK – Drama i gården",
   "mappe": ".claude/skills/lyrik-videos-dk/template/lys/de16/r06_billedbogen.py",
