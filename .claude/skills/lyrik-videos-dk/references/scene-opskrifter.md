@@ -2333,3 +2333,57 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 **Det, der bærer den:** andet omkvæd siger det samme som første, men elevatoren er blevet til guld, og hver ting er blevet værre: pauseknappen er ikke bare i stykker, den falder af.
 
 **Min tolkning, sagt til brugeren:** *kursen* er en aktiekurs, *fis* er et skilt i en elevator, *trækker tråde* er elevatorens wirer, og *yahri* er skrevet alene, fordi ordene før stod som [?] i teksten.
+
+## §BX Tændstikkerne (Benny Jamz – Vi varme, 2026-12-31)
+
+**Idéen i én sætning:** *Vi varme*: to tændstikker er parret. Hver for sig er de bare træ, og når hovederne rører hinanden, er de varme.
+
+**Hvorfor den virker:** sangen er én lang modsætning mellem *varm* og *væk*, og en tændstik har netop de to tilstande. Alt i teksten kan en tændstik gøre uden at blive til noget andet: ligge i seng (æsken), danse, hænge med hovedet, blive til et hjerte, holde om en anden og blive pustet ud. Termometeret i siden siger, hvor varmt det er lige nu, og er svaret på formen *tæller*.
+
+**Hvorfor ikke det trukne:** lodtrækningen gav Motorhjelmen, en gammel stil. Der må ikke trækkes gamle stile mere (brugeren 2026-12-25), så kun udseendet (rigtige ting i rigtigt lys), formen (tæller) og coverets rolle (som en ting) blev beholdt.
+
+**Udsnittet:** 26 takter ved 115 slag i minuttet = 54,27 s = 1628 billeder. Fra "Når vi læg' os i seng" til "vi' varm', når vi'", og så er det "Når vi læg' os i seng" igen, så sangen selv lukker loopet. Resten af teksten er ikke med. Sangen har ingen musikvideo (tjekket hos Apple), så Benny Jamz er med tre gange gennem coveret.
+
+**Udseendet:** makrofoto. Mørkt egebord, asketræ, svovl med korn, koldt teal i baggrunden og flammen som den eneste varme farve. Coverets egne to farver er de to hoveder: himlen er ham, det røde er hende. Creme Anton, og kun ordene om varme er orange.
+
+| Tid | Linje | Billede | Skift |
+|---|---|---|---|
+| 0,0 | (coveret) | æskens etiket er coveret. Den glider op, og æsken er en seng | loop |
+| 0,3 | Når vi læg' os i **seng** | to tændstikker på en pude, og den ternede dyne trækkes op | – |
+| 1,4 | er det langt fra en lur | hovederne mødes, og det gnistrer | – |
+| 2,5 | Det' kogende herind', ja, det' **varm** | termometeret i siden vokser op midt i billedet og koger | termometeret vokser |
+| 4,6 | Den måde hun bevæg' sig | hun danser med ild i håret | fokus skifter |
+| 5,6 | det fremmer **naturen** | han får blade på | – |
+| 6,7 | Kun kigger mig i **øjnene** | hun går hen foran coveret og lyser ham i øjnene. På *sværger* bliver flammen større | whip til siden |
+| 8,9 | Sværg at du' ked, at de ting som du **gjorde** | en bunke udbrændte, og han hænger med hovedet. Én mere falder på *gjorde* | ild forbi linsen |
+| 10,9 | jeg gi' dig mit **ord** | ORD bliver lagt af tændstikker og går ild i | whip ned |
+| 12,8 | det hele, hel' **verden**, og mer' | en jordklode af svovlhoveder, som ilden løber ud over fra Danmark, og månen kommer på *mer'* | papirbrand |
+| 15,2 | Alt der ikk' har **tid** | uret er tolv tændstikker, og de brænder ud én for én | klode bliver til ur |
+| 17,0 | For du' min **baby** | der står pludselig en lille lilla imellem dem | urviser |
+| 18,1 | ikk' stress, ikk' tænk | hans hoved ryger | – |
+| 19,1 | bar' **smil** det væk | en sur mund bøjer sig til et smil og blæser væk | røg |
+| 21,2 | la' mig **kys'** dig lidt | to hoveder støder sammen fra hver sin side, og det blusser | ryk til siden |
+| 22,7 | tryl' din **bikini** væk | bikinien hænger på en snor mellem dem. En tryllestav, puf, og der er kun røg og klemmer | ild |
+| 25,4 | hold mig **væk**, langt væk | han hopper længere og længere ud i mørket. Termometeret falder til minus 8 | røg |
+| 28,0 | og ikk' kom' **tæt** | skiltet HOLDES VÆK FRA VARME med det rigtige faresymbol smækkes ned | – |
+| 29,1 | hvorfor sig' det? Når du si'r det **sam'** | han bliver til to, fire, ti ens | æsken skydes forbi |
+| 31,3 | hva' ska' jeg brug' det **til**? | alle ti bøjer sig til spørgsmålstegn, og hvert ord er et nyt | – |
+| 33,2 | Ikk' send mig en **drøm** | hun er gået. Han er slukket, og røgen skriver DRØM | mørke |
+| 35,4 | det' dét sam', jeg lover hende | streger på en betonvæg, fem ad gangen, én pr. ord | tændstik tæt på linsen |
+| 37,0 | hver evig eneste **gang** | rækkerne løber ud over hele væggen, og på slagene bagefter går de alle ild i | – |
+| 41,3 | Men når vi endelig er **sammen** | de to bøjer sig til et hjerte, og to flammer bliver til én | whip op |
+| 43,2 | Hun hold om mig | hun snor sig om ham | dyk ind i flammen |
+| 45,1 | som om at det' **sidste gang** | flammen blafrer og bliver pustet ud | – |
+| 47,0 | (pause) | en tændstik stryges, og LIKE, FØLG og SKRIV er tre æsker | mørke |
+| 49,3 | For du ved godt at | tæt på: to hoveder blandt tusinder, og det gløder mellem dem | dyk |
+| 51,2 | vi' **varm'**, vi' **varm'** | de rører hinanden. Ilden løber ud, kameraet kører væk, og 13.000 hoveder er Benny Jamz | ét zoom |
+| 53,7 | når vi' | etiketten falder ned over det hele | loop |
+
+**Min tolkning, sagt til brugeren:** at parret er to tændstikker, at *baby* er et barn, og at *det samme* er streger på en væg.
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Reglerne var blevet nyere, mens der blev bygget.** Den første hentning af grenene så ikke dem fra 30-31/12, og det blev først opdaget under renderen: vandmærket var flyttet, og musikvideoen skulle tjekkes. Kør `git for-each-ref --sort=-committerdate refs/remotes/origin | head -3` igen lige før render.
+- **"Varm'" stod orange på gult** i det øjeblik, alt blussede op. Scenen dæmpes nu bag teksten i et halvt sekund.
+- **Stregerne lå bag fire linjer tekst.** De øverste rækker kommer nu først, når teksten er væk.
+- **Svovlet var pixels helt tæt på.** Kornet læses nu blødt.
+- **Røgen lignede en pensel** med hårde spidser. Mere spredning, mere sløring og en blød front.

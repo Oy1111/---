@@ -77,6 +77,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Niogtyvende sted, hele videoen:** `elevator/` er tre fotografiske elevatorer (slidt, stål, guld), hvor dørene går op og i på ordet med video, foto eller et andet billede bag, så lyset falder ind i kabinen. Der er LED-display med kurve og tal, knappanel med ringe, der tænder, etager, der suser forbi åbne døre, prislapper, penge, der vælter ud, overvågningsskærm og frit fald (Elevatoren, AMG, §BW). Pladerne ligger færdige, og alt med to døre kan bruge samme motor: tog, garage, pengeskab, varevogn, saloon. Se `elevator/README.md`.
 
+**Tredivte sted, hele videoen:** `taendstik/` er tændstikker, ild og røg i makro: en tændstik langs enhver kurve (den kan danse, blive til et hjerte eller sno sig om en anden), flammer, der selv er lampen, røg, der skriver ord, og et felt af 13.000 svovlhoveder, der viser et foto (Tændstikkerne, Vi varme, §BX). Flammen, røgen og gnisterne kan lægges ind i alle andre stile. Se `taendstik/README.md` og `taendstik/start.py`.
+
 ## I gang
 
 ```bash

@@ -4,6 +4,8 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
+- **2026-12-31, om morgenen dansk tid (nyeste sang):** **Benny Jamz – Vi varme**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Tændstikkerne*: parret er to tændstikker, der kun er varme, når de rører hinanden, og et termometer tæller hele vejen. 54,3 s, fordi det er 26 hele takter. Fra "Når vi læg' os i seng" til "vi' varm', når vi'". Resten af teksten er ikke med. Linket er et cover, og sangen har ingen musikvideo, så Benny Jamz er med gennem coveret. Opskrift §BX, motor `template/lys/taendstik/`. **Mangler: brugerens svar.**
+
 - **2026-12-31 om natten dansk tid (nyeste sang):** **MellemFingaMuzik – AMG**, med mp3, link og tekst: **"Lav den 55 sec lange"**. **Videoen er lavet og sendt samme nat** som *Elevatoren*: "stadig fra en kælder til en fucking penthouse" er én elevatortur, og dørene går op på hvert ord. 53,9 s = 22 takter. Hele omkvæd 1, hele vers 1 og hele omkvæd 2. Vers 2, broen og outroen er ikke med. Opskrift §BW, motor `template/lys/elevator/`. **Mangler: brugerens svar.**
   - Musikvideoen er med i 12 scener, og 21 AI-billeder er steder og ting, aldrig rapperne.
   - I teksten stod der **[?] yahri**. Modellen kunne heller ikke høre det, så kun YAHRI står på skærmen. Ord, man ikke kan høre, digter man ikke. Det er sagt til brugeren.
@@ -684,6 +686,16 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Mål, hvor længe hvert ord står, før du renderer.** I hurtig rap stod 31 ord under 0,34 s, mest rimordene (*BARS* 0,16 s). `laesbar()` i `oplysning/eksempel/film.py` lader linjen stå, til den næste begynder, og rykker de sidste ord højst 0,2 s frem. Bagefter står alle i mindst 0,3 s.
 - **`rev` går i ring på æøå her.** Brug python til at klippe slutningen af linjer.
 
+## Lært af Tændstikkerne (2026-12-31)
+
+- **Tjek grenene igen lige før render.** Reglerne kan være blevet nyere, mens der bygges. Her var vandmærket flyttet, og det blev set 3 minutter inde i renderen.
+- **Giv to ens ting hver sit lille kendetegn.** Guldbriller (fra coveret) og øreringe var nok til, at to tændstikker er et par i 16 scener.
+- **Coverets farver kan være rollerne.** Himlen blev til ham og det røde til hende, og derfor kunne de samme to slags hoveder tegne coveret til sidst.
+- **Slutbilledet er det samme, som begynder:** tæt på er det to hoveder, langt fra er det rapperen. Ét zoom på 1,5 sekund bærer hele finalen.
+- **Et måleinstrument i siden** (termometeret) giver alle scener en fælles historie uden at fylde: 32 px bredt, og tallet hopper, når linjen gør.
+- **Lyset skal komme fra tingen.** Hver flamme har sin egen lampe i regnestykket, så skygger og træ flytter sig, når den blafrer.
+- **Mål læsbarheden på det lyseste billede** og ikke på et pænt et. Kontaktarket med ét billede pr. 0,4 s fandt de tre steder, hvor teksten druknede.
+
 ## Lært af Uden chauffør (2026-12-31)
 
 - **AI-billeder med grønne ruder er den hurtigste vej til referencernes udseende.** 20 plader på 768x1344, og alt det, der bevæger sig (gaden, musikvideoen, skærmen, rattet, lyset), ligger bag eller ovenpå. Fem ud af fem på look-tjekket.
@@ -700,6 +712,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Lavede videoer på denne gren
 
+- 2026-12-31: Benny Jamz - Vi varme · Tændstikkerne (to tændstikker er parret, termometeret tæller, og 13.000 svovlhoveder er coveret; alt i numpy og numba, 17 scener og 17 forskellige overgange, 54,27 s = 26 takter ved 115 BPM, looper). Projekt: `vi-varme/`, motor `template/lys/taendstik/`.
 - 2026-12-31: Shooter Gang - Hverdagsting (anden udgave) · Uden chauffør (hele hverdagen fra bagsædet af en Mercedes-AMG, der kører sig selv; brugerens foto gjort til nat, AI-billeder med grønne ruder, AI-klip, Safeman og Stjerneskud i spejl og ruder, duftetræ på *hverdagsting*, fartkameraet FØRER: INGEN, nikkehund på *ironi*, en ny chauffør i omkvæd 2; 56,73 s = 26 takter ved 110 BPM). Bedt om igen med fem referencer. Projekt: `template/lys/chauffoer/`, §BV.
 - 2026-12-30: Shooter Gang - Hverdagsting · Oplysningsfilmen (ægte oplysningsfilm fra 1950'erne, 35 klip fra 25 film, én rød Dymo-mærkat på alt det unormale, humlebi på cigaren, garantibevis på brormands ord, coverets seddeltæller i et fjernsyn fra 1961; ca. 45 skift, 56,73 s = 26 takter ved 110 BPM, looper gennem hvidt lys). Bedt om 55 s. Projekt: `template/lys/oplysning/`, §BU.
 - 2026-12-30: Suspekt, Lukas Graham - Søndagsbarn · En omgang til (Don Domingos bestilling er en *omgang*: alt i teksten er en rund ting på samme sted i skarp sol, og hver ting bliver til den næste uden klip; 32 scener, 29 skift, 56,00 s = 28 takter ved 120 BPM, looper: hele vers 2 og de to "Roder rundt"). Bedt om 55 s; 56 for ikke at skære sidste ord over. Omkvædet er ikke med. Coverets to farver (midnatsblå og hvid) og gul. Suspekts pressefoto er med i en Canon-linse på *se mig*, og coveret er etiketten på LP'en. Brugeren har ikke svaret endnu. Motor og film: `template/lys/rundt/`, opskrift §BT.

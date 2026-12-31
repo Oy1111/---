@@ -348,6 +348,13 @@ Brugt nu: **en omgang** (bestilling = alt er rundt, §BT). Motoren `template/lys
 - **Røntgenbåndet** (afsløring, rejse) · til sange om at skjule noget, rejser og kufferter. Alt, sangen nævner, kører gennem lufthavnens scanner. *Udenpå er det en kuffert, på skærmen ser man, hvad der er i den.* · båndet kører baglæns, og den første kuffert kommer igen.
 - **Tyverialarmen** (søgning, tæller) · til sange om at tage noget: hjertet, pladsen, penge. En butiksport ved udgangen, og hver linje er en ny, der går igennem. *Den bipper kun på det, man ikke kan købe.* · lyset går ud, og gitteret ruller ned og op igen.
 
+## 3æ. Efter Tændstikkerne (2026-12-31)
+
+*Tændstikkerne* viste, at **titlens tillægsord er en tilstand, og tilstanden skal have en ting**: *varm* er en tændstik med ild, og *væk* er den samme tændstik uden. Se efter kold, våd, tom, tung, høj, blind og stille i titlen, og find den ting, der kan være begge dele. Og at **to ens ting med hver sit lille kendetegn (briller, øreringe) er nok til et helt parforhold**. Brugt nu: tændstikker, svovl, termometer i siden, streger på en væg. To nye, der ikke er brugt:
+
+- **Isterningen** (forvandling, næsten ingenting) · til sange om at være kold, om at give slip, om nogen, der smelter. Én isterning på et varmt bord med noget frosset inde i: ringen, nøglen, fotoet. *Hver linje smelter den lidt, og på nøgleordet falder tingen ud.* · vandet løber sammen og fryser igen.
+- **Sikkerhedssnoren** (tæt på tingen, rejse) · til sange om tillid, venner og fald. En klatrers reb helt tæt på, hvor hver tråd er en ting fra teksten. *På det værste ord springer en tråd, og på det bedste holder den sidste.* · rebet løber gennem hånden og begynder forfra.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

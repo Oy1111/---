@@ -267,3 +267,13 @@
 | Santorini, havet der suser forbi | Pexels, foto 1010657 og 2909241 | Pexels-licens (fri til brug) |
 | AMG, Maserati, Louis Vuitton, Dior, Gucci, Prada | logoerne tilhører firmaerne | `logoer.json` |
 | displayet, prislapperne, skiltene, sedlerne | lavet i kode | vores egne |
+
+**Tændstikkerne (Benny Jamz – Vi varme, 2026-12-31)**
+
+| Hvad | Kilde | Licens |
+|---|---|---|
+| Benny Jamz (øjnene, etiketten og portrættet af svovlhoveder) | coveret til "Vi varme", hentet fra brugerens link | tilhører fotografen og pladeselskabet. Ligger ikke i repoet |
+| asketræ, eg, linned, ternet stof, beton | Poly Haven (ash_veneer, black_oak_veneer, rough_linen, gingham_check, concrete_wall_008) | CC0 |
+| blade | ambientCG (LeafSet014) | CC0 |
+| kontinenterne på kloden | Natural Earth, 1:110m land | frit (public domain) |
+| faresymbolet for brandfarligt | GHS02, FN's officielle symbol | frit |
