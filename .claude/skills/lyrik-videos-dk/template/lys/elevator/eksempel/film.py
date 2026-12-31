@@ -22,7 +22,7 @@ def rul(n, M, L, p, v=0., slab=.15):
     if abs(v) * c > 4: B = cv2.blur(B, (1, min(int(abs(v) * c * .8), 900) | 1), borderType=cv2.BORDER_REFLECT)
     O = np.zeros((H, W, 3), f32); X, Y = int(x0) - 3, int(y0) - 3; xa, xb, ya, yb = max(X, 0), min(X + b, W), max(Y, 0), min(Y + h, H); O[ya:yb, xa:xb] = B[ya - Y:yb - Y, xa - X:xb - X]; return O
 # ---------------------------------------------------------------- panelet
-PAN = dict(panel_k=([256, 531.5], [286, 442, 592, 767, 921.5, 1096.5], 67), panel_g=([265, 503], [560, 700, 840, 980, 1120], 52))          # knappernes midter i pladens mål, og deres radius
+PAN = dict(panel_k=([256, 531.5], [286, 442, 592, 767, 921.5, 1096.5], 67), panel_g=([256, 526], [306, 460, 614.5, 773, 931, 1090], 65))          # knappernes midter i pladens mål, og deres radius
 def knap(n, i): X, Y, r = PAN[n]; return X[i % 2], Y[i // 2], r
 def ikon(c, s, x, y, r, f):
     if s == 'pause': [c.drawRRect(RR(x + d - r * .13, y - r * .42, x + d + r * .13, y + r * .42, r * .05), P(f)) for d in (-r * .25, r * .25)]
@@ -39,10 +39,12 @@ def panel(n, M, navne, t, taend=(), mork=(22, 22, 24), uden=(), lys=1., f=ROED):
     q = iplade(M, g); O = O * (1 - q[..., 3:] * .92) + q[..., :3] * .92 * np.clip(.35 + (O @ LUM)[..., None] * 1.1, 0, 1)
     if taend:
         def e(c):
-            for i, a in taend: x, y, r = knap(n, i); c.drawCircle(x, y, r * .97, P(f, a, 5)); ikon(c, navne[i], x, y, r, tuple(int(z * a) for z in f)) if False else None
+            for i, a in taend: x, y, r = knap(n, i); c.drawCircle(x, y, r * .97, P(f, a, 5)); navne[i] in ('hjerte', 'plus', 'taleboble') and c.drawCircle(x, y, r * .95, P(tuple(int(z * .80) for z in f), .80 * a))
         def e2(c):
-            for i, a in taend: x, y, r = knap(n, i); c.saveLayerAlpha(None, int(255 * a)); ikon(c, navne[i], x, y, r, f); c.restore()
-        q = iplade(M, e); q2 = iplade(M, e2); L = q[..., :3] + q2[..., :3]; O = O * (1 - np.clip(q[..., 3:] + q2[..., 3:], 0, 1) * .7) + L * 1.15 + sloer(L, 26, 6) * 1.5 + sloer(L, 70, 10) * 1.3
+            for i, a in taend: x, y, r = knap(n, i); c.saveLayerAlpha(None, int(255 * a)); ikon(c, navne[i], x, y, r, f if navne[i] not in ('hjerte', 'plus', 'taleboble') else (255, 236, 226)); c.restore()
+        q = iplade(M, e); q2 = iplade(M, e2)
+        if any(navne[i] in ('hjerte', 'plus', 'taleboble') for i, _ in taend): l = (O @ LUM)[..., None]; L = q[..., :3]; return oven(O * (1 - q[..., 3:]) + L * (.55 + .9 * l), q2) + sloer(L, 22, 6) * .45 + sloer(L, 80, 10) * .55
+        L = q[..., :3] + q2[..., :3]; O = O * (1 - np.clip(q[..., 3:] + q2[..., 3:], 0, 1) * .7) + L * 1.15 + sloer(L, 26, 6) * 1.5 + sloer(L, 70, 10) * 1.3
     return O
 def papskilt(c, x, y, b, rot, linjer, st=.265, tape=True):
     """et papirskilt sat fast med rød tape, i pladens mål"""
@@ -62,7 +64,7 @@ def s_pause(t):
     if t > p - .10: u = d_(t, p - .10, p); O = oven(O, iplade(M, lambda c: papskilt(c, k[0] - 10, k[1] + 8 + (1 - u) * -46, 224 * (1 + .9 * (1 - u)), -7 + 16 * (1 - u), ['UDE AF', 'DRIFT'])), min(1, u * 2))
     return T_PAUSE.paa(O, t)
 PK = ['10', '11', '8', '9', '6', 'pause', '4', '5', '2', '3', 'K', '1']
-def daempet(O, y0=560, y1=780, k=.58): return O * (1 - k * (1 - ss(y0, y1, YY)))[..., None]          # ro bag teksten
+def daempet(O, y0=380, y1=900, k=.60): return O * (1 - k * (1 - ss(y0, y1, YY)))[..., None]          # ro bag teksten
 T_TRAVLT = T2("ALL'SAMM' HAR", [w('all'), w('samm'), w('har')], 'TRAVLT', [w('travlt')], 3.0)
 def s_travlt(t):
     x, y, r = ryst(t, [(2.10, 14), (2.98, 16)]); M = cam(bl(1.02, 1.16, bld(t, 1.85, 2.95)), .5, .50, r, 540 + x, 960 + y, 'el_k'); k = aaben(t, 2.12, 2.98); B = bag_i('el_k', M, klip('stk/crowd', (t - 1.8), 1.7), 1.0, .62, .5) if k > .001 else None
@@ -173,11 +175,11 @@ T_POL = T2("FUCK OGS' THE", [w('fuck'), w('også'), w('the')], 'POLICE', [w('pol
 def s_politi(t):
     """de løber efter elevatoren, og dørene lukker for næsen af dem"""
     x, y, r = ryst(t, [(22.36, 18)]); M = cam(1.06 + .06 * bld(t, 21.4, 22.4), .5, .52, r, 540 + x, 960 + y, 'el_s'); k = aaben(t, None, 22.36, hl=.62) if t < 22.36 else .016; z = 1.0 + .55 * bld(t, 21.2, 22.5); u = (t - 21.4) * 9; B = bag_i('el_s', M, plade('b_politi'), 1.04 * z, .5, .62, dy=10 * abs(math.sin(u)), dx=6 * math.sin(u * .5)); s = .5 + .5 * math.sin(slag(t) * math.pi); B = B * (.55 + .5 * s) + np.array([.02, .07, .30], f32) * (1 - s) * .9 + (B @ LUM)[..., None] * np.array([.1, .3, 1.], f32) * .7; return T_POL.paa(display(doer('el_s', M, k, B * (1 if t < 22.36 else 2.2), 1.3, .7), 'el_s', M, '2', None, t), t)
-T_FAED = Tx([(84, 262, 'ØKONOMISK', [w('økonomisk')]), (230, 382, 'FÆDRE', [w('fædre')]), (84, 644, 'PARTNER', [w('partner')])], 23.86)
-SKILTP = (384, 1010, 190, 34)          # messingskiltet under rammen: midten, bredden og versalhøjden i pladens mål
+T_FAED = Tx([(84, 150, 'ØKONOMISK', [w('økonomisk')]), (210, 264, 'FÆDRE', [w('fædre')]), (84, 506, 'PARTNER', [w('partner')])], 23.86)
+SKILTP = (384, 1066, 98, 24)          # messingskiltet under rammen: midten, bredden og versalhøjden i pladens mål
 def s_ramme(t):
     """stifterne hænger i guldramme på væggen i elevatoren"""
-    M = cam(1.04 + .10 * bld(t, 22.6, 23.9), .5, .56, -.3, 540, 960, 'ramme'); q = vis(groen('ramme'), M); x0, y0, x1, y1 = groenkasse('ramme') if 'ramme' in har() else (150, 600, 620, 860); (a, b), (c, d) = pt(M, x0, y0), pt(M, x1, y1); I = klip('mvk/to', .15 + (t - 22.6) * .35); B = laeg(I, (a + c) / 2, (b + d) / 2, max(c - a, (d - b) * 1920 / 816) * 1.04, .5, .5, 0., 1.25); B = tone(B, (1.10, .96, .76), .45); y, x = YY - b, XX - a; B = B * np.clip(.35 + np.minimum(np.minimum(x, c - XX), np.minimum(y, d - YY)) / 34, .35, 1)[..., None]; O = q[..., :3] + B * (1 - q[..., 3:]); X, Y, br, h = SKILTP; O = oven(O, iplade(M, lambda c: (txt(c, 'ØKONOMISKE FÆDRE', X + .7, Y + h * .5 + .9, min(h, br * .84 / bred('ØKONOMISKE FÆDRE', 100, 'barlow-condensed-800') * 100), (255, 236, 180), 'barlow-condensed-800', .8), txt(c, 'ØKONOMISKE FÆDRE', X, Y + h * .5, min(h, br * .84 / bred('ØKONOMISKE FÆDRE', 100, 'barlow-condensed-800') * 100), (50, 34, 12), 'barlow-condensed-800')))); return T_FAED.paa(O, t)
+    M = cam(1.03 + .08 * bld(t, 22.6, 23.9), .5, .54, -.3, 540, 960 + ryst(t, [(w('partner'), 14)])[1], 'ramme'); q = vis(groen('ramme'), M); x0, y0, x1, y1 = groenkasse('ramme') if 'ramme' in har() else (150, 600, 620, 860); (a, b), (c, d) = pt(M, x0, y0), pt(M, x1, y1); I = klip('mvk/to', .05 + (t - 22.6) * .35); B = laeg(I, (a + c) / 2, (b + d) / 2, max(c - a, (d - b) * 1920 / 816) * 1.04, .315 if t < w('partner') else .80, .5, 0., 1.35); B = tone(B, (1.10, .96, .76), .45); y, x = YY - b, XX - a; B = B * np.clip(.35 + np.minimum(np.minimum(x, c - XX), np.minimum(y, d - YY)) / 34, .35, 1)[..., None]; O = q[..., :3] + B * (1 - q[..., 3:]); X, Y, br, h = SKILTP; O = oven(O, iplade(M, lambda c: (txt(c, 'STIFTERNE', X + .7, Y + h * .5 + .9, min(h, br * .84 / bred('STIFTERNE', 100, 'barlow-condensed-800') * 100), (255, 236, 180), 'barlow-condensed-800', .8), txt(c, 'STIFTERNE', X, Y + h * .5, min(h, br * .84 / bred('STIFTERNE', 100, 'barlow-condensed-800') * 100), (50, 34, 12), 'barlow-condensed-800')))); return T_FAED.paa(O, t)
 # ---------------------------------------------------------------- alting har sin pris
 def prismaerke(c, x, y, b, rot, navn, pris, k=1., gul=False):
     """en prislap fra en prispistol: hvid eller gul, med stregkode, i pladens mål"""
@@ -246,12 +248,12 @@ def _kamera(med):
     if med: Z = np.zeros((H, W, 3), f32); Z[:750, :1000] = I; I = sprite(Z, 'taske', 560, 330, 390, -8, lys=1.1, sk=(20, 28, 14, .6))[:750, :1000]
     return I
 def s_bevis(t):
-    p = w('bevis'); M = cam(1.05 + .09 * bld(t, 29.6, 31.1), .5, .56, .4, 540, 960, 'monitor'); q = vis(groen('monitor'), M); x0, y0, x1, y1 = groenkasse('monitor') if 'monitor' in har() else (180, 620, 590, 940); (a, b), (c, d) = pt(M, x0, y0), pt(M, x1, y1); g = d_(t, p - .10, p) * (1 - d_(t, p + .06, p + .22)); r = np.random.default_rng(int(t * 30)); I = _kamera(t < p).copy(); l = (I @ LUM)[..., None]; I = np.repeat(np.clip((l - .04) * 1.35, 0, 1), 3, 2) * np.array([.86, 1.0, .94], f32)
+    p = w('bevis'); M = cam(1.05 + .09 * bld(t, 29.6, 31.1), .5, .56, .4, 540, 960, 'monitor'); q = vis(groen('monitor'), M); x0, y0, x1, y1 = groenkasse('monitor') if 'monitor' in har() else (180, 620, 590, 940); (a, b), (c, d) = pt(M, x0, y0), pt(M, x1, y1); g = d_(t, p - .10, p) * (1 - d_(t, p + .06, p + .22)); r = np.random.default_rng(int(t * 30)); I = _kamera(t < p).copy(); l = (I @ LUM)[..., None]; I = np.repeat(np.clip(l * .88, 0, 1) ** 1.2, 3, 2) * np.array([.86, 1.0, .94], f32)
     if g > 0:
         for _ in range(14): y, h = r.integers(0, 700), r.integers(8, 60); I[y:y + h] = np.roll(I[y:y + h], int(r.normal(0, 130) * g), 1)
         I = I * (1 - .5 * g) + r.uniform(0, 1, (750, 1000, 1)).astype(f32) * .55 * g
-    s = int(t * 30) % 30; u = flade(lambda c: (txt(c, 'KAM 04  ELEVATOR', 40, 74, 52, (235, 245, 238), 'barlow-condensed-800', just='v'), txt(c, f'03:14:{int(t) % 60:02d}:{s:02d}', 960, 74, 52, (235, 245, 238), 'barlow-condensed-800', just='h'), (int(t * 2) % 2 == 0) and c.drawCircle(60, 694, 15, P((255, 40, 40))), txt(c, 'REC', 90, 712, 52, (235, 245, 238), 'barlow-condensed-800', just='v'), (t > p + .16) and txt(c, 'INGENTING AT SE', 960, 712, 52, (235, 245, 238), 'barlow-condensed-800', just='h')), 1000, 750); I = oven(I, u); yy = np.arange(750)[:, None, None]; I = I * (.86 + .14 * np.sin(yy * 2.1)) * (1 + .10 * np.exp(-(((yy - (t * 330) % 900) / 60.) ** 2))) + r.normal(0, .03, (750, 1000, 1)).astype(f32); v, h_ = (np.linspace(-1, 1, 750)[:, None], np.linspace(-1, 1, 1000)[None]); I = np.clip(I * (1 - .35 * (v ** 2 + h_ ** 2) / 1.4)[..., None], 0, 1)
-    m = 14; T_ = cv2.getPerspectiveTransform(np.float32([[0, 0], [1000, 0], [1000, 750], [0, 750]]), np.float32([(a - m, b - m), (c + m, b - m), (c + m, d + m), (a - m, d + m)])); B = cv2.warpPerspective(I.astype(f32), T_, (W, H), flags=cv2.INTER_AREA); B = B * (1 - q[..., 3:]); O = q[..., :3] + B * 1.12 + sloer(B, 60, 10) * .5; return T_BEV.paa(O, t)
+    s = int(t * 30) % 30; u = flade(lambda c: (txt(c, 'KAM 04  ELEVATOR', 92, 104, 52, (235, 245, 238), 'barlow-condensed-800', just='v'), txt(c, f'03:14:{int(t) % 60:02d}:{s:02d}', 908, 104, 52, (235, 245, 238), 'barlow-condensed-800', just='h'), (int(t * 2) % 2 == 0) and c.drawCircle(106, 656, 15, P((255, 40, 40))), txt(c, 'REC', 136, 674, 52, (235, 245, 238), 'barlow-condensed-800', just='v'), (t > p + .16) and txt(c, 'INGENTING AT SE', 908, 674, 52, (235, 245, 238), 'barlow-condensed-800', just='h')), 1000, 750); I = oven(I, u); yy = np.arange(750)[:, None, None]; I = I * (.86 + .14 * np.sin(yy * 2.1)) * (1 + .10 * np.exp(-(((yy - (t * 330) % 900) / 60.) ** 2))) + r.normal(0, .03, (750, 1000, 1)).astype(f32); v, h_ = (np.linspace(-1, 1, 750)[:, None], np.linspace(-1, 1, 1000)[None]); I = np.clip(I * (1 - .35 * (v ** 2 + h_ ** 2) / 1.4)[..., None], 0, 1)
+    m = 14; T_ = cv2.getPerspectiveTransform(np.float32([[0, 0], [1000, 0], [1000, 750], [0, 750]]), np.float32([(a - m, b - m), (c + m, b - m), (c + m, d + m), (a - m, d + m)])); B = cv2.warpPerspective(I.astype(f32), T_, (W, H), flags=cv2.INTER_AREA); B = B * (1 - q[..., 3:]); O = q[..., :3] + B * 1.05 + sloer(B, 60, 10) * .35; return T_BEV.paa(O, t)
 # ---------------------------------------------------------------- båden, tasken og farvel
 T_BAAD = T2('J-JUMP OP I', [w('jump'), w('op', 2), w('i', 4)], 'BÅDEN', [w('båden')], 32.14)
 def s_baad(t):
@@ -264,16 +266,18 @@ def s_task(t):
     p, q = w('vi'), w('ses'); x, y, r = ryst(t, [(q + .03, 26)]); M = cam(1.05 + .06 * bld(t, 32.1, 32.9), .5, .52, r, 540 + x, 960 + y + 5 * math.sin(t * 80) * bld(t, 33.5, 33.8), 'el_s'); k = aaben(t, None, q + .03, hl=.34); B = bag_i('el_s', M, klip('mvk/bag', (t - 32.1) * .80 + .10), 1.05, .67, .5, g=1.35) if k > .001 else None; O = doer('el_s', M, k, B, .8, .4, ekstra=vises); O = display(O, 'el_s', M, 'PH' if t < 33.4 else str(int(bl(61, 99, d_(t, 33.4, 34.3)))), t > 33.4 or None, t, lys=1); return T_TASK.paa(O, t)
 # ---------------------------------------------------------------- omkvæd 2: guld
 T_PAU2 = Tx([(84, 262, "DER' IKK' NOGEN", [w('der', 3), w('ikk', 3), w('nogen', 2)]), (270, 384, 'PAUSE', [w('pause', 2)])], 36.08)
-PG = ['like', 'x', 'PH', '99', '60', 'pause', '20', '30', 'K', '10']
-PGN = ['88', '90', 'PH', '75', '40', 'pause', '20', '30', 'K', '10']
+PGN = ['PH', '90', '75', '80', '50', 'pause', '30', '40', '10', '20', 'K', '1']
 @lru(None)
 def _knap(n, i):
     x, y, r = [int(q * 2) for q in knap(n, i)]; r = int(r * 1.16); q = plade(n)[y - r:y + r, x - r:x + r].astype(f32) / 255; Y, X = np.mgrid[-r:r, -r:r]; a = 1 - ss(r - 3, r - .5, np.hypot(X, Y)); f = flade(lambda c: ikon(c, 'pause', r, r, r * .86, (30, 22, 8)), 2 * r, 2 * r); q = oven(q, f, .9); return np.dstack([q * a[..., None], a]).astype(f32)
+def hullet(O, M, n, t):
+    """der, hvor pauseknappen sad: et sort hul med to løse ledninger"""
+    X, Y, rr = knap(n, 5); return oven(O, iplade(M, lambda c: (c.drawCircle(X, Y, rr * 1.10, Sh(rad_(X, Y, rr * 1.1, [(4, 4, 5), (10, 8, 6), (30, 22, 12)], [0, .8, 1.]))), [c.drawPath(blod([(X + d, Y - 22), (X + d * 2.2 + 3 * math.sin(t * 9 + d), Y + 16), (X + d * .6 + 6 * math.sin(t * 7 + d), Y + 50)], False), P(f, 1., 5.)) for d, f in ((-11, (190, 34, 30)), (8, (40, 80, 170)))])))
 def s_paus2(t):
     """pauseknappen falder af"""
-    n = 'panel_g'; p = w('pause', 2); x, y, r = ryst(t, [(p, 14)]); M = cam(1.0 + .12 * bld(t, 34.4, 36.0), .5, .5, r + .8, 540 + x, 960 + y, n); af = t > p; O = panel(n, M, PGN, t, [(2, .5 + .5 * puls(t))], (44, 30, 8), (5,), f=(255, 196, 92)); X, Y, rr = knap(n, 5); fl = d_(t, p, p + .9)
+    n = 'panel_g'; p = w('pause', 2); x, y, r = ryst(t, [(p, 14)]); M = cam(1.0 + .12 * bld(t, 34.4, 36.0), .5, .5, r + .8, 540 + x, 960 + y, n); af = t > p; O = panel(n, M, PGN, t, [(10, .6 + .4 * puls(t))], (44, 30, 8), (5,), f=(255, 236, 190)); O = daempet(O); X, Y, rr = knap(n, 5); fl = d_(t, p, p + .9)
     if af:
-        O = oven(O, iplade(M, lambda c: (c.drawCircle(X, Y, rr * 1.10, Sh(rad_(X, Y, rr * 1.1, [(4, 4, 5), (10, 8, 6), (30, 22, 12)], [0, .8, 1.]))), [c.drawPath(blod([(X + d, Y - 12), (X + d * 2.2 + 3 * math.sin(t * 9 + d), Y + 20), (X + d * .6 + 6 * math.sin(t * 7 + d), Y + 48)], False), P(f, 1., 3.4)) for d, f in ((-9, (190, 34, 30)), (6, (40, 80, 170)))])))
+        O = hullet(O, M, n, t)
     q = _knap(n, 5); h = q.shape[0]; k = M[0, 0]; a = t - p; wob = 0 if af else 3.0 * math.sin(t * 60) * bld(t, 34.9, p); cx, cy = pt(M, X, Y); xx, yy = cx + (60 * a if af else wob * .3), cy + (120 * a * -1 + 2600 * a * a if af else 0); G = cv2.getRotationMatrix2D((h / 2, h / 2), -420 * a if af else wob, k * (1 + .5 * a if af else 1)); G[0, 2] += xx - h / 2; G[1, 2] += yy - h / 2; z = cv2.warpAffine(q, G, (W, H)); s = cv2.warpAffine(z[..., 3], np.float32([[1, 0, 10 + 60 * a if af else 3], [0, 1, 14 + 60 * a if af else 4]]), (W, H)); O = O * (1 - .55 * cv2.GaussianBlur(s, (0, 0), 9 if af else 3)[..., None]); O = O * (1 - z[..., 3:]) + z[..., :3]; return T_PAU2.paa(O, t)
 T_TRA2 = Tx([(84, 500, "ALL'SAMM' HAR", [w('all', 2), w('samm', 2), w('har', 5)]), (250, 622, 'TRAVLT', [w('travlt', 2)])], 37.30)
 def s_tre(t):
@@ -313,7 +317,7 @@ T_KAE2 = Tx([(84, 262, 'STADIG FRA EN', [w('stadig', 3), w('fra', 2), w('en', 3)
 T_PEN2 = Tx([(84, 262, 'TIL EN FUCKING', [w('til', 2), w('en', 4), w('fucking', 2)]), (220, 384, 'PENTHOUSE', [w('penthouse', 2)])], 44.66)
 def s_op(t):
     """knapperne tænder én for én fra K til PH, og kameraet kører med op"""
-    n = 'panel_g'; a, b = w('til', 2), w('penthouse', 2); u = d_(t, a, b - .05); e = u * u * (3 - 2 * u); y0 = knap(n, 8)[1] / 1344; y1 = knap(n, 2)[1] / 1344; M = cam(1.62, .5, bl(y0, y1, e), .8 - 1.6 * e, 540, bl(1130, 1010, e), n); O_ = [8, 9, 6, 7, 4, 3, 2]; i = u * (len(O_) - 1); L = [(j, float(np.clip(1.2 - abs(i - q) * .75, .10 if q < i else 0, 1))) for q, j in enumerate(O_)]; L = [(j, k * (.75 + .25 * puls(t))) for j, k in L if k > .02]; v = abs(bld(t + .017, a, b - .05) - bld(t - .017, a, b - .05)) * (y0 - y1) * H * 1.62; O = ned(panel(n, M, PGN, t, L, (44, 30, 8), (5,), f=(255, 196, 92)), v * .7); return T_PEN2.paa(T_KAE2.paa(O, t), t)
+    n = 'panel_g'; a, b = w('til', 2), w('penthouse', 2); u = d_(t, a, b - .05); e = u * u * (3 - 2 * u); y0 = knap(n, 10)[1] / 1344; y1 = knap(n, 0)[1] / 1344; M = cam(1.62, .5, bl(y0, y1, e), .8 - 1.6 * e, 540, bl(1130, 1010, e), n); O_ = [10, 11, 8, 9, 6, 7, 4, 2, 3, 1, 0]; i = u * (len(O_) - 1); L = [(j, float(np.clip(1.2 - abs(i - q) * .75, .10 if q < i else 0, 1))) for q, j in enumerate(O_)]; L = [(j, k * (.75 + .25 * puls(t))) for j, k in L if k > .02]; v = abs(bld(t + .017, a, b - .05) - bld(t - .017, a, b - .05)) * (y0 - y1) * H * 1.62; O = ned(hullet(panel(n, M, PGN, t, L, (44, 30, 8), (5,), f=(255, 236, 190)), M, n, t), v * .7); O = daempet(O); return T_PEN2.paa(T_KAE2.paa(O, t), t)
 def s_pool(t):
     p = w('penthouse', 2); x, y, r = ryst(t, [(p, 18)]); M = cam(1.0 + .22 * bld(t, p - .1, 44.7), .5, .54, r, 540 + x, 960 + y, 'el_g'); B = bag_i('el_g', M, klip('mvk/pool', (t - p + .1) * .85), 1.05, .46, .5, g=1.22); return T_PEN2.paa(display(doer('el_g', M, aaben(t, p + .02, h=.12), B, 1.0, .6), 'el_g', M, 'PH', None, t), t)
 T_AMG3 = Tx([(200, 262, 'SOUND', [w('sound', 5)])], 46.22)
@@ -325,10 +329,10 @@ def s_gulv(t):
     n = 'gulv'; p, q = w('amg', 4), w('sound', 5); x, y, r = ryst(t, [(p, 14), (q, 14)]); b = bas(t); M = cam(1.05 + .10 * bld(t, 44.6, 46.2) + .02 * b, .5, .54, r - 2 + 3 * bld(t, 44.6, 46.2), 540 + x, 960 + y, n); O = vis(plade(n), M); L = _maatte(); im = til_skia(np.dstack([L[..., :3], L[..., 3]]) * 255, True); X, Y, br = MAAT; k = ud(d_(t, p - .05, p + .10)); g = iplade(M, lambda c: saet(c, im, X, Y, br, a=k)); l = np.clip(.45 + (O @ LUM)[..., None] * 2.2, 0, 1.3); O = O * (1 - g[..., 3:]) + g[..., :3] * l * .95; d = ud(d_(t, 44.66, 44.95)); s = np.exp(-(np.maximum(np.abs(XX - 540 - (YY - 960) * .06) - 640 * d, 0) / 60) ** 2)[..., None]; O = O * (.30 + .95 * s * (.8 + .35 * b)); return T_AMG3.paa(O, t)
 # ---------------------------------------------------------------- like, følg, skriv
 LFS = [('hjerte', 'LIKE', st(76)), ('plus', 'FØLG', st(77)), ('taleboble', 'SKRIV', st(78))]
-PL = ['88', '90', 'hjerte', '75', 'plus', '40', 'taleboble', '30', 'K', '10']
+PL = ['PH', '90', 'hjerte', '75', 'plus', '50', 'taleboble', '40', '10', '20', 'K', '1']
 T_LFS = [Tx([(270, 210, s, [tt])], LFS[i + 1][2] - .02 if i < 2 else 49.45) for i, (_, s, tt) in enumerate(LFS)]
 def s_like(t):
-    n = 'panel_g'; i = max(bisect([q[2] for q in LFS], t) - 1, 0); a = [q[2] for q in LFS]; Y = [knap(n, j)[1] / 1344 for j in (2, 4, 6)]; f = np.interp(t, [a[0] - .3, a[1] - .14, a[1] + .06, a[2] - .14, a[2] + .06, 50], [Y[0], Y[0], Y[1], Y[1], Y[2], Y[2]]); x, y, r = ryst(t, [(q, 9) for q in a]); M = cam(1.95 - .40 * bld(t, a[2] - .1, a[2] + .5), .5, f, r - 1.2, 540 + x, 1130 + y, n); L = [(j, (.95 if i == q or t > a[2] + .55 else .30) if t > a[q] else .0) for q, j in enumerate((2, 4, 6))]; L = [(j, k * (.8 + .2 * puls(t))) for j, k in L if k > 0]; O = panel(n, M, PL, t, L, (44, 30, 8), f=(255, 70, 60)); O = T_LFS[i].paa(O, t); return O
+    n = 'panel_g'; i = max(bisect([q[2] for q in LFS], t) - 1, 0); a = [q[2] for q in LFS]; Y = [knap(n, j)[1] / 1344 for j in (2, 4, 6)]; f = np.interp(t, [a[0] - .3, a[1] - .14, a[1] + .06, a[2] - .14, a[2] + .06, 50], [Y[0], Y[0], Y[1], Y[1], Y[2], Y[2]]); x, y, r = ryst(t, [(q, 9) for q in a]); M = cam(1.95 - .15 * bld(t, a[2] - .1, a[2] + .5), .42, f, r - .8, 540 + x, 1228 + y, n); L = [(j, (.95 if i == q or t > a[2] + .55 else .70) if t > a[q] else .0) for q, j in enumerate((2, 4, 6))]; L = [(j, k * (.8 + .2 * puls(t))) for j, k in L if k > 0]; O = panel(n, M, PL, t, L, (44, 30, 8), f=(255, 70, 60)); O = daempet(O, 250, 850, .55); O = T_LFS[i].paa(O, t); return O
 T_MAS2 = Tx([(196, 262, 'MASERATI', [w('maserati', 2)]), (150, 494, 'SOUND', [w('sound', 6)])], 51.0)
 def s_abe(t):
     p, q = w('maserati', 2), w('sound', 6); b = bas(t); x, y, r = ryst(t, [(p, 16), (q, 18)]); M = cam(1.05 + (.25 + .03 * b) * ud(d_(t, p - .02, p + .5)), .5, .56, r, 540 + x, 960 + y, 'el_g'); k = aaben(t, p + .02, 51.10, h=.15); B = bag_i('el_g', M, klip('mvk/abe', (t - p + .1) * .72), 1.06, .49, .55, g=1.40) if k > .001 else None; return T_MAS2.paa(display(doer('el_g', M, k, B, .9, .6), 'el_g', M, 'PH', None, t), t)

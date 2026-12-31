@@ -26,10 +26,13 @@ def plade(n):
             I = cv2.imread(ROD + m + n + e)
             if I is not None: return (I if m == 'pl2/' else cv2.resize(I, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC))[..., ::-1].copy()
     I = np.full((2688, 1536, 3), 40, np.uint8); cv2.putText(I, n, (200, 1300), 0, 6, (120, 120, 120), 12); return I
+RUDE = {'monitor', 'ramme', 'spejl'}
 @lru(None)
 def groen(n):
     """RGBA float, ganget med alfa, og det grønne skåret væk"""
-    I = plade(n).astype(f32) / 255; m = np.maximum(I[..., 0], I[..., 2]); g = I[..., 1] - m; a = 1 - ss(.05, .17, g); a = cv2.GaussianBlur(cv2.erode(a.astype(f32), np.ones((3, 3), np.uint8)), (0, 0), 1.); I = I.copy(); I[..., 1] = np.minimum(I[..., 1], m * 1.02); return np.dstack([I * a[..., None], a]).astype(f32)
+    I = plade(n).astype(f32) / 255; m = np.maximum(I[..., 0], I[..., 2]); g = I[..., 1] - m; a = 1 - ss(.05, .17, g);
+    if n in RUDE: q, l, st_, _ = cv2.connectedComponentsWithStats((a < .5).astype(np.uint8)); i = 1 + int(np.argmax(st_[1:, 4])); a = np.where(cv2.dilate((l == i).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0, a, 1.)          # kun selve ruden, ikke det grønne genskin på bordet
+    a = cv2.GaussianBlur(cv2.erode(a.astype(f32), np.ones((3, 3), np.uint8)), (0, 0), 1.); I = I.copy(); I[..., 1] = np.minimum(I[..., 1], m * 1.02); return np.dstack([I * a[..., None], a]).astype(f32)
 @lru(None)
 def groenkasse(n): a = groen(n)[..., 3] < .5; a = cv2.morphologyEx(a.astype(np.uint8), cv2.MORPH_OPEN, np.ones((15, 15), np.uint8)); y, x = np.nonzero(a); return x.min() / 2, y.min() / 2, x.max() / 2, y.max() / 2
 def cam(s=1., fx=.5, fy=.5, rot=0., tx=540., ty=960., n='el_k', frit=False):
