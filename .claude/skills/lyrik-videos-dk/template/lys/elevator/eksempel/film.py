@@ -323,13 +323,13 @@ def s_op(t):
     n = 'panel_g'; a, b = w('til', 2), w('penthouse', 2); u = d_(t, a, b - .05); e = u * u * (3 - 2 * u); y0 = knap(n, 10)[1] / 1344; y1 = knap(n, 0)[1] / 1344; M = cam(1.62, .5, bl(y0, y1, e), .8 - 1.6 * e, 540, bl(1130, 1010, e), n); O_ = [10, 11, 8, 9, 6, 7, 4, 2, 3, 1, 0]; i = u * (len(O_) - 1); L = [(j, float(np.clip(1.2 - abs(i - q) * .75, .10 if q < i else 0, 1))) for q, j in enumerate(O_)]; L = [(j, k * (.75 + .25 * puls(t))) for j, k in L if k > .02]; v = abs(bld(t + .017, a, b - .05) - bld(t - .017, a, b - .05)) * (y0 - y1) * H * 1.62; O = ned(hullet(panel(n, M, PGN, t, L, (44, 30, 8), (5,), f=(255, 236, 190)), M, n, t), v * .7); O = daempet(O); return T_PEN2.paa(T_KAE2.paa(O, t), t)
 def s_pool(t):
     p = w('penthouse', 2); x, y, r = ryst(t, [(p, 18)]); M = cam(1.0 + .22 * bld(t, p - .1, 44.7), .5, .54, r, 540 + x, 960 + y, 'el_g'); B = bag_i('el_g', M, klip('mvk/pool', (t - p + .1) * .85), 1.05, .46, .5, g=1.22); return T_PEN2.paa(display(doer('el_g', M, aaben(t, p + .02, h=.12), B, 1.0, .6), 'el_g', M, 'PH', None, t), t)
-T_AMG3 = Tx([(200, 262, 'SOUND', [w('sound', 5)])], 46.22)
+T_AMG3 = Tx([(230, 560, 'SOUND', [w('sound', 5)])], 46.22)
 @lru(None)
-def _maatte(): return flade(lambda c: maerker.logo(c, 'amg', 540, 540, 940, 'broderi', skygge=None), 1080, 1080)
-MAAT = (384, 700, 420)          # måttens midte og hvor bredt mærket er, i pladens mål
+def _maatte(): return flade(lambda c: maerker.logo(c, 'amg', 540, 540, 1000, 'broderi', farve='#d2ab54', skygge=None), 1080, 1080)
+MAAT = (389, 735, 440)          # måttens midte og hvor bredt mærket er, i pladens mål
 def s_gulv(t):
     """dørmåtten i elevatoren: AMG vævet ind, og lyset fra dørene falder hen over"""
-    n = 'gulv'; p, q = w('amg', 4), w('sound', 5); x, y, r = ryst(t, [(p, 14), (q, 14)]); b = bas(t); M = cam(1.05 + .10 * bld(t, 44.6, 46.2) + .02 * b, .5, .54, r - 2 + 3 * bld(t, 44.6, 46.2), 540 + x, 960 + y, n); O = vis(plade(n), M); L = _maatte(); im = til_skia(np.dstack([L[..., :3], L[..., 3]]) * 255, True); X, Y, br = MAAT; k = ud(d_(t, p - .05, p + .10)); g = iplade(M, lambda c: saet(c, im, X, Y, br, a=k)); l = np.clip(.45 + (O @ LUM)[..., None] * 2.2, 0, 1.3); O = O * (1 - g[..., 3:]) + g[..., :3] * l * .95; d = ud(d_(t, 44.66, 44.95)); s = np.exp(-(np.maximum(np.abs(XX - 540 - (YY - 960) * .06) - 640 * d, 0) / 60) ** 2)[..., None]; O = O * (.30 + .95 * s * (.8 + .35 * b)); return T_AMG3.paa(O, t)
+    n = 'gulv'; p, q = w('amg', 4), w('sound', 5); x, y, r = ryst(t, [(p, 14), (q, 14)]); b = bas(t); M = cam(1.05 + .10 * bld(t, 44.6, 46.2) + .02 * b, .5, .54, r - 2 + 3 * bld(t, 44.6, 46.2), 540 + x, 960 + y, n); O = vis(plade(n), M); L = _maatte(); im = til_skia(np.dstack([L[..., :3], L[..., 3]]) * 255, True); X, Y, br = MAAT; k = ud(d_(t, p - .05, p + .10)); g = iplade(M, lambda c: saet(c, im, X, Y, br, a=k)); l = np.clip(.92 + (O @ LUM)[..., None] * 1.2, 0, 1.3); O = O * (1 - g[..., 3:]) + g[..., :3] * l * .95; d = ud(d_(t, 44.66, 44.95)); s = np.exp(-(np.maximum(np.abs(XX - 540 - (YY - 960) * .06) - 640 * d, 0) / 60) ** 2)[..., None]; O = O * (.34 + 1.05 * s * (.85 + .35 * b)); return T_AMG3.paa(O, t)
 # ---------------------------------------------------------------- like, følg, skriv
 LFS = [('hjerte', 'LIKE', st(76)), ('plus', 'FØLG', st(77)), ('taleboble', 'SKRIV', st(78))]
 PL = ['PH', '90', 'hjerte', '75', 'plus', '50', 'taleboble', '40', '10', '20', 'K', '1']
