@@ -50,7 +50,7 @@ def ui_soeg(t):
     return g
 def ui_moede(t, t0):
     def g(c):
-        c.drawRect(R(0, 0, 1200, 700), P(SB)); k = ud((t - t0) / .22); txt(c, '18:00', 600, 330, 330, SH, 'barlow-condensed-800'); c.save(); c.translate(0, 260 * (1 - k)); c.drawRRect(RR(150, 420, 1050, 610, 40), P((40, 38, 50))); c.drawRRect(RR(178, 448, 206, 582, 14), P(SM)); txt(c, 'MØDE', 250, 548, 96, SH, 'barlow-condensed-800', just='v'); txt(c, 'KLOKKEN 18', 1010, 546, 84, SG, 'barlow-condensed-600', just='h'); c.restore()
+        c.drawRect(R(0, 0, 1200, 700), P(SB)); k = ud((t - t0) / .22); txt(c, '18:00', 600, 330, 330, SH, 'barlow-condensed-800'); c.saveLayerAlpha(None, int(255 * min(1, max(k, 0)))); c.translate(600, 505); c.scale(.80 + .20 * k, .80 + .20 * k); c.translate(-600, -505); c.drawRRect(RR(150, 410, 1050, 600, 40), P((40, 38, 50))); c.drawRRect(RR(178, 438, 206, 572, 14), P(SM)); txt(c, 'MØDE', 250, 538, 96, SH, 'barlow-condensed-800', just='v'); txt(c, 'KLOKKEN 18', 1010, 536, 84, SG, 'barlow-condensed-600', just='h'); c.restore()
     return g
 def ui_bars(t, slam=0.):
     r = np.random.default_rng(int(t * 15)); p = puls(t, 4)
@@ -320,6 +320,6 @@ def billede(n):
     if t > 55.76: I = fald(t, MT[6], 540, 620, 520, 6, I=I, ud=56.46, v0=10) if t < 56.72 else I
     if t > 52.8: I = outro(I, t)
     I = tekst(np.ascontiguousarray(I), t); I = finish(I, n, t)
-    if t < 3.7: I = lag(I, None, lambda c: F16.note(c, t, 'POV: chaufføren har sagt op', y=1290, til=3.6, st=44))
+    if t < 3.7: na = ss(-.02, .20, t); I = I * (1 - na) + lag(I, None, lambda c: F16.note(c, t, 'POV: chaufføren har sagt op', y=1290, til=3.6, st=44)) * na          # toner blødt ind, så loopet ikke hopper
     I = lag(I, None, lambda c: F16.vand(c, 1445, (255, 255, 255), .34, 38, kant=(0, 0, 0))); return (np.clip(I, 0, 1)[..., ::-1] * 255 + .5).astype(np.uint8)
 if __name__ == '__main__': F16.koer(billede, N)
