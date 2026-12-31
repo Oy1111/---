@@ -2658,4 +2658,4 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - **Sommerfuglens gamle omrids** stod tilbage på blomsten. Tag motivet helt væk, før det flyver.
 - **Genkendelige folk fra gaden** med sorte hjerter i en linje om dårlige mennesker. Nu er de beskåret ved halsen.
 - **Smilet kunne ikke ses.** Lyse ansigter skal have lokal kontrast først (`klar()`).
-- **135 MB** ved crf 24. Blyant og korn skal have crf 31.
+- **135 MB** ved crf 24. Blyant og korn skal have crf 28,5 og `preset medium` (40 MB).

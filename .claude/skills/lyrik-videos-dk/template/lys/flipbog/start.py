@@ -237,7 +237,7 @@ def jorden(p, t):
 def storm(p, t):
     k = blod(u_(t, 37.10, 37.72)); s = 8.2 + (t - 36.2) * 1.3; z = 3.0; g = film('kl/storm1.mp4', s, 640, 372, z, 540, 1060, kant='spejl'); x, y = gitter(); ro = cv2.resize(cv2.GaussianBlur(g, (0, 0), 60), (W, H)); g2 = .60 - .10 * d_(y, 1060, 1900) + .05 * np.sin(y / (6 + .03 * np.clip(y - 1060, 0, None)) + 2 * np.sin(x / 200)) * (y > 1080); g = g * (1 - k) + g2 * k; D = bleg(moerke(g, .18, .62, 1.), 480, 760); regn = np.clip(np.sin((x * .92 + y * .39) / 7.5 + 6 * stoej(W, H, 60, 3 + p % 5, 2)) * 1.6 - .9, 0, 1) * stoej(W, H, 90, 13 + p % 4, 2); D = np.maximum(D, regn * .9 * (1 - k) * (y > 300))
     r = np.random.default_rng(3); X, Y = _hg(); xx = np.arange(HW) * 2.; am = 1 - k; b = sum(a * np.sin(xx / l + f + t * w) for a, l, f, w in ((60, 90, 0, 9), (34, 41, 2, 13), (18, 17, 4, 21), (10, 9, 1, 27))) * am; b = b - 30 * np.abs(np.sin(xx / 70 + t * 5)) * am; hul = (np.abs(Y - 1060 - b[None]) - (6 + 5 * k)) / 2; ha = u_(t, 37.98, 38.12)
-    return dict(D=D, g=g, hul=hul.astype(f32), rk=To(o(15, 5, 6), o(15, 7), 330, til=37.05, til1=37.05) + [Rk(o(15, 8, 9), Y1, 98, 37.97), Rk(o(15, 10, 11), Y1 + 300, 330, 38.12)] + [Rk(o(16, 1), Y1, 98)], lys=.8 + .35 * k + .1 * puls(t), amb=.86 + .14 * k)
+    return dict(D=D, g=g, hul=hul.astype(f32), rk=To(o(15, 5, 6), o(15, 7), 330, til=37.12, til1=37.12) + [Rk(o(15, 8, 9), Y1, 98, 37.97), Rk(o(15, 10, 11), Y1 + 300, 330, 38.12)] + [Rk(o(16, 1), Y1, 98)], lys=.8 + .35 * k + .1 * puls(t), amb=.86 + .14 * k)
 # ---------------------------------------------------------------- 16 JALOUSIEN
 @scene
 def slidser(p, t):
@@ -271,7 +271,7 @@ def kheir(p, t):
 @scene
 def blodsugere(p, t):
     z = 1.04 + .08 * u_(t, 47.4, 50.4); g = saet(foto('myg1.jpg'), 1069, 499, z, 560, 1130, kant='spejl'); D = moerke(lys2(g, .85), .04, .66, .95); D = bleg(D, 420, 860); k = ud(u_(t, 47.5, 48.7)); X, Y = _hg(); hul = (np.hypot((X - 560), (Y - 1130) * 1.12) - (18 + 74 * k + 6 * puls(t))) / 2
-    return dict(D=D, g=g, hul=hul.astype(f32), rk=[Rk(o(19, 6), 706, 110, 47.62)] * 0 + [Rk(o(20, 1), Y1 + 90, 330, 48.70, max=930), Rk(o(20, 2), Y1 + 240, 150, 48.70)] + To(o(20, 3, 4), o(20, 5), 330, til=49.42, til1=49.27) + [Rk(o(20, 6, 9), Y1, 98), Rk(o(20, 10), Y1 + 260, 250), Rk(o(20, 11, 12), Y1 + 420, 150)], lys=(.8 + .35 * k + .2 * puls(t)) * (1 - .7 * u_(t, 49.1, 50.2)))
+    return dict(D=D, g=g, hul=hul.astype(f32), rk=[Rk(o(19, 6), 706, 110, 47.62)] * 0 + [Rk(o(20, 1), Y1 + 90, 330, 48.70, max=930), Rk(o(20, 2), Y1 + 240, 150, 48.70)] + To(o(20, 3, 4), o(20, 5), 330, til=49.58, til1=49.27) + [Rk(o(20, 6, 9), Y1, 98), Rk(o(20, 10), Y1 + 260, 250), Rk(o(20, 11, 12), Y1 + 420, 150)], lys=(.8 + .35 * k + .2 * puls(t)) * (1 - .7 * u_(t, 49.1, 50.2)))
 # ---------------------------------------------------------------- 21 GUD / SMIL / TRØST
 @scene
 def smil(p, t):

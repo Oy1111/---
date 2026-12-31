@@ -34,7 +34,7 @@ ROD=mappe ../vaerktoej/byg.sh start.py navn 1672                 # hele filmen, 
 
 ## Fælder
 
-- **Komprimering:** blyant og korn fylder meget. crf 24 gav 135 MB. Brug crf 31 med `preset medium`, så er den under 50 MB og ser ens ud.
+- **Komprimering:** blyant og korn fylder meget. crf 24 med `preset fast` gav 135 MB. Brug crf 28,5 med `preset medium`, så fylder den 40 MB og ser ens ud.
 - **To tekster oven i hinanden:** `til` er tiden for det *næste* ord. Rækken forsvinder på den side, hvor det næste ord begynder, og kladden vises kun, når pladsen er tom.
 - **Et hul må aldrig ligge bag et ord i blyant.** `Side` lukker selv hullet omkring teksten.
 - **Lyse flader:** helt lyst papir får ingen streger. Ellers bliver hele siden urolig (look-tjekket slog ud på ro).
