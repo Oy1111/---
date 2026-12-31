@@ -69,7 +69,7 @@ def T2():
         k = max(ud(A(t, 3.35, 3.9)) * .35, .35 + .65 * ind(A(t, 4.0, 4.30))) if t > 3.9 else ud(A(t, 3.35, 3.9)) * .35; w = mix(250, 62, k); r = 3 * math.sin(60 * t) * A(t, 4.25, 4.35)
         mand(c, r, 172, 330, forfra((-mix(16, 11, k), -46), (mix(16, 11, k), -46), 0, mix(6.5, 5, k)), spejl=mix(1, .56, k))
         for s in (-1, 1): q = mm._sti((s * w, 0), (s * (w + 88), -74), (s * (w + 88), 74)); q.close(); c.drawPath(q, P(SORT)); c.drawPath(q, P(SORT, 1, 6)); c.drawLine(s * (w + 80), 0, s * (w + 150), 0, P(SORT, 1, 34, False)) if w + 120 < 300 else None
-        tekst(c, '%.1f m' % mix(2., .4, k), 0, 262, 92)
+        tekst(c, ('%.1f m' % mix(2., .4, k)).replace('.', ','), 0, 262, 92)
     return Plade('c41', 770, 770, rund(385), b, f, seed=3, snavs=.30)
 @tavle
 def T2b():
@@ -82,13 +82,14 @@ def T2b():
 def s2(t): K = kam(t, 1.0, 1.05, 3, 4.7, stoed=[(4.29, .8)]); ly = DIS; return hovedskilt(bag('hede', t - 2.9, K), T2(), t, ly, K, yaw=4)
 def s2b(t): K = kam(t, 1.05, 1.13, 4.7, 6.0, y=10); L = hovedskilt(bag('hede', t - 2.9, K), T2b(), t, DIS, K, yaw=-3); undertavle(L, 'HELE DAGEN', t, 5.44, DIS, K); return L
 # ============================================================ 3. BOKSER
-SL = [6.44, b_(10), b_(11), b_(12)]
+SL = [6.44, b_(10), b_(11), b_(12)]                              # de tunge slag, der laver buler
+ALLE = sorted(SL + [6.79, 7.50, 7.68, 8.19, 8.38, 8.76])          # og de små imellem
 @tavle
 def T3():
     def f(c, t):
-        n = max([i for i, s in enumerate(SL) if t >= s - .13], default=-1); x = -40
+        n = max([i for i, s in enumerate(ALLE) if t >= s - .10], default=-1); x = -40
         if n < 0: p = boks_vent(t)
-        else: s = SL[n]; p = bland(boks_vent(t), boks(0, n % 2), ind(A(t, s - .13, s))) if t < s else boks(min(.99, (t - s) / .6), n % 2)
+        else: s = ALLE[n]; f0 = boks_vent(t) if n == 0 or s - ALLE[n - 1] > .5 else boks(min(.75, (s - .10 - ALLE[n - 1]) / .5), (n - 1) % 2); p = bland(f0, boks(0, n % 2), ind(A(t, s - .10, s))) if t < s else boks(min(.75, (t - s) / .5), n % 2)
         mand(c, x, 262, 300, p, for_=lambda c, q: c.drawCircle(*q['hr'], 8.2, P(ROED)), bag=lambda c, q: c.drawCircle(*q['hl'], 8.2, P(ROED)))
     p = _T('box', advarsel(False), f, seed=7, snavs=.36)
     p.bule = lambda t: [((60, 150, 96, 70)[i], (30, 120, -60, 60)[i], (44, 50, 54, 96)[i], (.8, .9, 1., 1.5)[i] * min(1, (t - s) / .04)) for i, s in enumerate(SL) if t >= s]
@@ -113,7 +114,7 @@ def s4(t): K = kam(t, 1.02, 1.06, 8.8, 10.4, stoed=[(8.95, .5)]); return hovedsk
 def s4b(t):
     K = kam(t, 1.06, 1.12, 10.4, 11.7, stoed=[(10.71, 1.)]); L = bag('vej', t - 5.8, K); k = ind(A(t, 10.45, 10.71)); 
     if t < 10.71: hovedskilt(L, T4(), t, DAG, K, dy=700 * ind(A(t, 10.56, 10.71)), yaw=-4)
-    hovedskilt(L, T4b(), t, DAG, K, dy=mix(-1500, 0, k), yaw=3, rul=3 * math.exp(-7 * max(0, t - 10.71)) * math.sin(30 * max(0, t - 10.71)), st=t > 10.6); undertavle(L, 'HELE DAGEN', t, 11.18, DAG, K); return L
+    hovedskilt(L, T4b(), t, DAG, K, dy=mix(-1500, 0, k), yaw=3, rul=3 * math.exp(-7 * max(0, t - 10.71)) * math.sin(30 * max(0, t - 10.71)), st=t >= 10.71); undertavle(L, 'HELE DAGEN', t, 11.18, DAG, K); return L
 # ============================================================ 5. TOG
 def lokomotiv(c, x, y, k, t, f=SORT):
     """det gamle damplokomotiv fra A75"""
