@@ -390,6 +390,13 @@ Brugt nu: **en omgang** (bestilling = alt er rundt, §BT). Motoren `template/lys
 - **Kvitteringsrullen** (tæller, næsten ingenting) · til sange om penge, gæld og hvad noget koster. Én lang kvittering løber ud af maskinen på slaget, og hver linje er en vare med pris, i rigtigt lys og krøllet papir. *På nøgleordet kommer der en vare, som koster 0,00.* · totalen bliver revet af, og rullen begynder igen.
 - **Røntgenbilledet** (afsløring, tæt på tingen) · til sange om at skjule noget, om smerte og om hvad der er indeni. Hver ting ligger i et lyspanel og bliver gennemlyst: en jakke, en kuffert, en hånd, et hjerte. *På nøgleordet ser man den ene ting, der ikke skulle være der.* · panelet blinker, og den første ting ligger der igen.
 
+## 3ab. Efter Modlyset (2026-12-31)
+
+*Modlyset* viste, at **ét lys og ét publikum er nok til 30 scener**, når hver linje kun er én ting i silhuet. Brugt nu: publikum foran scenelys, telefonlygter, møl i lampen, LYS → LYST, formørkelse (DAG/NAT), sedler i en tunnel, hjertehænder, crowdsurfer, telefonen der filmer.
+
+- **Garderobenummeret** (søgning, tæt på tingen) · til sange om at gå i byen, om at miste nogen og om at vente. En garderobe med rækker af jakker og små røde papnumre i rigtigt lys, og hver linje er en ting, der ligger i en lomme. *På nøgleordet hænger der kun én jakke tilbage, og nummeret passer.* · nummeret bliver revet af igen.
+- **Stemplet på hånden** (næsten ingenting, forvandling) · til sange om natten før og dagen efter. En hånd tæt på under sort lys, hvor alle ord er stempler, der kun kan ses i det violette lys. *På nøgleordet bliver lyset tændt, og alt er væk.* · hånden bliver stemplet igen.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

@@ -4,12 +4,15 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
+- **2026-12-31, sent om aftenen dansk tid (nyeste sang):** **Anton Westerlin, Lamin, Ozzy – Entré**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Modlyset*: coveret er hele verdenen, et publikum i rød røg foran ét scenelys, og ordene er selve lyset. 55,6 s = vers 1 og hele det dobbelte omkvæd i ét stræk. Vers 2 og resten er ikke med. Opskrift §CD, motor `template/lys/modlys/`. **Mangler: brugerens svar.**
+  - Linket er kun coveret, og der er ingen musikvideo. Lamin, Ozzy og Anton er med som billeder på storskærmen i røgen, fra deres egne videoer på YouTube. Hvem der synger hvilke linjer, er ikke bekræftet, og det er sagt til brugeren.
+  - Ingen AI-klip og ingen AI-billeder, så der skal ikke slås noget til i TikTok.
 - **2026-12-31, om formiddagen dansk tid (nyeste ønske til reglerne), lige efter Hele dagen, med fem videoer (Mocro Maniacs, Udsigt, RamDenMil, Oke, Hvadsaa):** "Vi enig om du laver for hver video såen forskellige nye ideer og såen ligesom har nogen er papercut og andre er noget helt andet forstår du".
   - Der var ingen sang med, så der er ikke lavet en video. Svaret er ja, og det er sat ind i lodtrækningen.
   - **Det var ikke rigtigt før:** papirklip havde ikke sit eget udseende og lå under *flad-grafik* med 2,9 % chance. Ingen af de lange videoer siden juleaften er papirklip, og 10 af de sidste 26 var *foto-ting*. Nu er papirklip sit eget udseende (15,9 % målt over 20.000 træk, 62 % for den næste video), der er 11 nye papir-materialer, og samme udseende er spærret i tre videoer i stedet for to.
   - Tre af de fem var sendt før (sæt Z og Æ). De to nye er RamDenMil og Hvadsaa. Alle fem er målt i `references/reference-katalog.md`, sæt Ø. **Mangler: brugerens svar og en sang.**
 
-- **2026-12-31, om aftenen dansk tid (nyeste sang):** **D1ma – Losses**, med mp3, link og tekst: **"Lav den 55 sec lang"**, sendt to gange (anden gang efter en afbrydelse, og det betød: gør den færdig). **Videoen er lavet og sendt samme dag** som *Flipbogen*: en flipbog tegnet med blyant efter rigtig film, hvor lyset kommer ind gennem huller i papiret. 55,7 s. Hook 2 og de sidste ti takter af verset. Hook 1, starten af verset og hook 3 er ikke med. Opskrift §CC, motor `template/lys/flipbog/`. **Mangler: brugerens svar.**
+- **2026-12-31, om aftenen dansk tid (næstnyeste sang):** **D1ma – Losses**, med mp3, link og tekst: **"Lav den 55 sec lang"**, sendt to gange (anden gang efter en afbrydelse, og det betød: gør den færdig). **Videoen er lavet og sendt samme dag** som *Flipbogen*: en flipbog tegnet med blyant efter rigtig film, hvor lyset kommer ind gennem huller i papiret. 55,7 s. Hook 2 og de sidste ti takter af verset. Hook 1, starten af verset og hook 3 er ikke med. Opskrift §CC, motor `template/lys/flipbog/`. **Mangler: brugerens svar.**
   - Losses har ingen musikvideo. D1ma er med to gange fra *Bellevue* (Tobias Rahim feat. D1MA), tegnet om med blyant. Det er en antagelse, at den maskerede i klippet er D1ma, og det er sagt til brugeren.
   - Alle ord er skrevet ud på ordet, for sangens historie ligger i linjerne.
 - **2026-12-31, sidst på eftermiddagen dansk tid:** **Benny Jamz, Gilli – Orange Freestyle**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Det orange ark*: ét ark orange papir blæser fra Strøget til Roskilde, får nyt arbejde på hvert sted og ender som Orange Scene. 53,8 s, fordi det er hele takter hen over et temposkift (135 til 149 slag). Hook 2, skiftet og vers 2 til Kenny. Vers 1, første hook og slutningen af vers 2 er ikke med. Opskrift §CB, motor `template/lys/papir/`. **Mangler: brugerens svar.**
@@ -755,8 +758,19 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Noten toner ind på 0,2 s,** så loopet ikke hopper.
 - **Mørk pletten bag vandmærket,** når det står på noget lyst og stribet (kølergitteret), i stedet for at flytte det.
 
+## Lært af Modlyset (2026-12-31)
+
+- **Lav alt om til lysstyrke, og giv det farve til sidst med coverets egen farvekurve.** Et foto, en optagelse, en 3D-hånd, en seddel og et bogstav hører sammen med det samme, fordi de har det samme lys og de samme farver. Det er den hurtigste vej til "hele stilen" fra et cover med ét stærkt lys.
+- **Silhuetter fra rigtige optagelser:** del billedet med lyset i nabolaget (`matte()` i `modlys/forbered.py`), så er kun omridset tilbage, og vores eget lys kan stå bag.
+- **Et ord som lampe skal have et skarpt bogstav og et blødt mørke bag.** Uden mørket drukner det. Med en hård kasse ligner det undertekster.
+- **Rødt lys skal dø ud i mørkerødt.** Ganges alle tre farver ens ned, bliver det gråt i hver overgang (`daemp()` i `modlys/overgang.py`).
+- **Mål, hvor længe hvert ord står tændt, før du renderer.** Kør scenerne uden at tegne, saml ordtiderne, og skriv alle ord under 0,24 s. Det fandt ti ord, som ingen ville have set på et ark.
+- **Et ord, der bliver til et andet, når ét bogstav tænder** (LYS → LYST), er stærkere end et billede ved siden af.
+- **Tjek altid `byg.log` for MANGLER.** To dele stoppede på et navn (`p`), der blev brugt to gange, og prøvebillederne kunne ikke vise det, for fejlen lå i den del af koden, der kun kører ved render.
+
 ## Lavede videoer på denne gren
 
+- 2026-12-31: Anton Westerlin, Lamin, Ozzy - Entré · Modlyset (coveret er hele verdenen: publikum i silhuet i rød røg foran ét scenelys, ordene er lyset, seks optagelser, fem fotos og rapperne på storskærm, 30 scener og 14 slags overgange, 55,57 s = 25 takter ved 108 BPM, looper). Motor `template/lys/modlys/`
 - 2026-12-31: Jamaika - Bandolero · Spar es (coverets spillekort er hele verdenen, sort ark oven på hvidt; pressefoto, rigtige fotos og syv AI-ting trykt på papiret, 22 scener uden klip, 55,20 s = 92 slag ved 100 BPM, looper). Projekt: `bandolero/`, motor `template/lys/spar_es/`.
 - 2026-12-31: ZK - Udsigt · Møntkikkerten (alt set gennem en møntkikkert til 20 kr., 19 fotos, 8 optagelser og ZK's egne videoer bag samme glas, kikkerten er et foto i lag med ansigt, 42 scener, 57,03 s = 24 takter ved 101 BPM, looper). Projekt: `udsigt/`, motor `template/lys/moentkikkert/`
 - 2026-12-31: D1ma - Losses · Flipbogen (rigtig film og fotos tegnet om med blyant, ti sider i sekundet, koldt papir og ét varmt lys gennem huller i siden, 33 scener og 12 slags sideskift, 55,73 s = 36 takter ved 155 BPM, looper). Motor `template/lys/flipbog/`

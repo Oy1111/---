@@ -344,3 +344,14 @@
 | الحمد لله | skriften Amiri | SIL Open Font License |
 | 20-kronen | `template/ting/maerker/foto/` | – |
 | timeglasset, lynlåsen, kompasset, månen, fuglene, persiennen og al blyant | lavet i kode | vores egne |
+
+**Modlyset (Anton Westerlin, Lamin, Ozzy – Entré, 2026-12-31)**
+
+| Hvad | Kilde | Licens |
+|---|---|---|
+| optagelser: publikum ved koncert (fire) og ild (to) | Mixkit 14084, 14106, 48507, 48509, 52284, 52304 | Mixkits frie licens. Ligger ikke i repoet |
+| fotos: telefon i to hænder, publikum, hænder, crowdsurfer | Pexels 17964711, 1763075, 5191480, 5935412, 2417726 | Pexels' licens. Ligger ikke i repoet |
+| coveret (farver, låseskærm og ét billede) | sangens cover fra linket | tilhører kunstnerne og pladeselskabet. Ligger ikke i repoet |
+| Lamin, Ozzy og Anton Westerlin | billeder fra deres egne videoer på YouTube | tilhører kunstnerne og pladeselskaberne. Ligger ikke i repoet |
+| ur, bil, sedler og logoer | `template/ting/` | mærkerne tilhører deres ejere |
+| møllet, røgen, tårnene, flasken, kruset og uret med tal | lavet i kode | vores egne |

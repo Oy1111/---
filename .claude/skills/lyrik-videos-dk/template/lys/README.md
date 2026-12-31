@@ -89,6 +89,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Seksogtredivte sted, hele videoen:** `flipbog/` er **rigtig film og fotos tegnet om med blyant** på koldt papir, og et varmt lys, der kun kommer ind gennem huller i siden (Flipbogen, Losses, §CC). `blyant()` gør ethvert klip til en tegning, der lever, `Side()` skærer hullet og lader lyset løbe ud på papiret, og `blad()` vender siden. Der er 12 slags sideskift. **Begynd her, når lodtrækningen giver streg.** Se `flipbog/README.md` og `flipbog/start.py`.
 
+**Syvogtredivte sted, hele videoen:** `modlys/` er **alt som ren lysstyrke med coverets egne farver til sidst** (Modlyset, Entré, §CD): publikum og hænder i silhuet foran ét scenelys i røg, ord, der tænder som lamper med stråler, rapperen på en LED-væg, og 14 overgange lavet af lys, røg og hænder. **Begynd her, når coveret har ét stærkt lys, eller når sangen er en koncert, en nat eller en fest.** `ordlys()` og `forbered.py` (optagelse → silhuet) kan bruges i andre stile. Se `modlys/README.md` og `modlys/start.py`.
+
 ## I gang
 
 ```bash

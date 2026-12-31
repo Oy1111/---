@@ -1327,5 +1327,15 @@
   "opskrift": "§CC",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/flipbogen.jpg",
   "ogsaa": "flipbogen flipbog blyant tegning tegnet skitse rotoskop hul i papiret huller lys bag papiret losses d1ma notesblok bladre sider revet papir sommerfugl solopgang bøn alhamdulillah kompas måne smil"
+ },
+ {
+  "navn": "Modlyset",
+  "ud": "foto-ting",
+  "kort": "Coveret er hele verdenen: et publikum i silhuet i rød og orange røg foran ét blændende scenelys. Hænderne holder linjens ting op i lyset, og ordene er selve scenelyset, der tænder ét ord ad gangen. Rapperne står på storskærmen i røgen",
+  "sang": "Anton Westerlin, Lamin, Ozzy – Entré",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/modlys/",
+  "opskrift": "§CD",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/modlyset.jpg",
+  "ogsaa": "modlyset modlys entre entré koncert publikum hænder silhuet scenelys rød røg orange coveret storskærm festival møl lampe ild lygter anton westerlin lamin ozzy"
  }
 ]

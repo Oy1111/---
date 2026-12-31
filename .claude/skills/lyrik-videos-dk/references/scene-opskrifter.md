@@ -2659,3 +2659,55 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - **Genkendelige folk fra gaden** med sorte hjerter i en linje om dårlige mennesker. Nu er de beskåret ved halsen.
 - **Smilet kunne ikke ses.** Lyse ansigter skal have lokal kontrast først (`klar()`).
 - **135 MB** ved crf 24. Blyant og korn skal have crf 28,5 og `preset medium` (40 MB).
+
+## §CD Modlyset (Anton Westerlin, Lamin, Ozzy – Entré, 2026-12-31)
+
+**Idéen i én sætning:** coveret bliver til hele verdenen, publikum i rød røg foran ét blændende scenelys, og ordene er selve lyset.
+
+**Hvorfor den virker:** en *entré* er både døren ind og det øjeblik, hvor nogen træder frem i lyset. Linkets cover viser netop det, så verdenen var givet. Når alt er silhuet foran det samme lys, kan hver linje være én ting, der bliver holdt op, og der er ro, selv om der er 30 scener.
+
+**Lodtrækningen** gav *foto-ting*, medie *cover*, cover-rolle *hele stilen* og form *næsten ingenting*. Der er ingen musikvideo (linket er kun coveret), så de tre er med som pressefotos på storskærmen i røgen.
+
+**Udsnittet:** 108 slag, 25 takter = 55,57 s = 1667 billeder, fra 8,72 s i sangen: vers 1 og hele det dobbelte omkvæd i ét stræk uden klip i lyden.
+
+| Sangens tid | Stikord | Det, man ser | Ind med |
+|---|---|---|---|
+| 8,7 | NOTIFIKATIONER | telefonen i to hænder foran scenen, beskederne kommer op på ordet: Snapchat, WhatsApp | – |
+| 11,4 | OPLADT | ordet fyldes nedefra, og 46 telefonlygter tænder i publikum | ind gennem lyset |
+| 12,8 | VARM D / GODT FAT | en hånd foran ilden griber til | ild |
+| 15,2 | KONTANT | 1000-kr.-seddel i en hånd | hånd foran linsen |
+| 16,2 | DAG / NAT | solen med DAG i sort. En skive glider for, og NAT lyser i formørkelsen | hvidt glimt |
+| 18,6 | LANDET LIGGER | Københavns tårne i silhuet, og publikum er bakken | op |
+| 19,9 | ALT / OMSAT | hænderne stiger, og sedlerne regner ned | spring, drejning |
+| 22,6 | FINERE TING | Rolex på en knytnæve, Louis Vuitton i røgen | stråle |
+| 25,1 | HUSTLER | Lamin på storskærmen | dobbelteksponering |
+| 26,8 | KRUS / BÆL' | der bliver hældt op, og kruset bliver tømt | røg |
+| 29,1 | FLOUS / UENDELIGHED | en tunnel af 1000-kr.-sedler ind mod lyset | ind gennem lyset |
+| 31,1 | SELVTILLID | Anton alene foran lyset | slukket |
+| 33,3 | SOLEN / GÅR NED | en BMW kører mod solen, og solen går ned | iris |
+| 35,9 | LYS → LYST | alt er slukket, kun LYS står der, og så kommer T'et | lamperne går ud |
+| 38,1 | MERE | Ozzy synger på storskærmen | hvidt glimt |
+| 40,2 | GENERT / PLADS TIL JER | én hånd vokser sig modig, og flere kommer til | ned |
+| 42,4 | RING | opkald fra Entré | hånd foran linsen |
+| 44,6 | ENTRÉ | ordet er sort i det helt hvide lys | hvidt glimt |
+| 45,3 | KOMMER FLYVENDE HERIND / BRÆNDT AF | et møl flyver ind i lampen og brænder, og lampen går ud | røg |
+| 47,5 | INGENTING / BEKENDT | sort skærm med ét ord, og så går coveret selv op bag det | dobbelteksponering |
+| 49,7 | SENT | uret går fra 04:51 til 04:52 på ordet | slukket |
+| 50,9 | ENES | to hænder mødes i en trekant | iris |
+| 53,3 | ENTRÉ | Anton i lyskeglerne på den rigtige scene | spring |
+| 54,1 | FLYVENDE / BRÆNDT AF | en bliver båret oven på publikum | drejning |
+| 56,4 | INGENTING / BEKENDT | bogstaverne går ud ét for ét. Telefonen filmer det ENTRÉ, vi så før | lamperne går ud |
+| 58,6 | SENT / ENES | Anton med kasket, og to hænder bliver til et hjerte | stråle |
+| 61,8 | LIKE / FØLG / SKRIV | knapperne på telefonen, og så er det låseskærmen fra første billede | ind gennem lyset |
+
+**Greb, der kan bruges igen:** alt som ren lysstyrke med coverets farvekurve til sidst, et ord, der bliver til et andet, når ét bogstav tændes (LYS → LYST), møllet i lampen, den sorte skærm med ét ord på *ingenting*, telefonen, der filmer en scene, vi har set, og bogstaver, der går ud ét for ét.
+
+**Det, der blev rettet undervejs**
+- **Ordene flød ud i lyset.** Bogstavet er nu skarpt, og bag hver række ligger et blødt mørke. En hård mørk kasse lignede en undertekst, så kanten følger røgen.
+- **Tredje linje druknede i det hvide.** `staa()` stabler rækkerne, og lyset er flyttet ned under dem.
+- **Overgangene blev grå.** Når rødt lys bare ganges ned, bliver det gråbrunt. `daemp()` tager grøn og blå hurtigere end rød.
+- **Hvidt glimt over sort blev brunt.** Det hvide skal være kort (`f ** 5`), og kun det røde må blive hængende. De 30 billeder blev lavet om for sig og sat ind i den færdige fil i stedet for at køre alt igen.
+- **De sidste ord nåede ikke at stå tændt.** Et script målte hvert ord. Ord under 0,24 s fik klippet rykket lidt eller blev tændt op til 0,2 s før.
+- **To linjer stod oven i hinanden**, når linjen skiftede midt i en scene. Den gamle er nu væk på 0,055 s.
+- **Tallet i filnavnet er ikke nok:** to af de tolv dele stoppede, fordi `p` både var hånden og ffmpeg. Kald aldrig en global `p` i en film, der importerer `han` og `p`.
+- **100 MB ved crf 26:** korn i rødt og sort fylder. Den sendte fil er crf 28,5 (59 MB).
