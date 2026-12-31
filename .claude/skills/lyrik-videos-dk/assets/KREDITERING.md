@@ -263,7 +263,7 @@
 | elevatorerne, panelerne, kælderen, jorden, penthousen, betjentene, maden, skakten, skærmen, rammen, poserne, måtten og tasken | FLUX.2 klein 4B, lavet på maskinen (`template/lys/elevator/eksempel/plader.json`) | Apache 2.0. AI skal siges højt: slå "AI-genereret indhold" til |
 | opskaleringen | Real-ESRGAN `realesr-general-x4v3` | BSD-3 |
 | AMG'en, Maseratien, aben, poolen, uret, kæden, tasken, de to rappere | Apples smagsprøve af musikvideoen til *AMG* | tilhører kunstnerne og pladeselskabet. Kun i videoen, ikke i repoet |
-| banegården, krydset, Eiffeltårnet, speedbåden | Mixkit, video 4180, 4401, 4145, 48487 | Mixkits licens (fri til brug) |
-| Santorini, båden set fra oven | Pexels, foto 1010657 og 2909241 | Pexels-licens (fri til brug) |
+| banegården, krydset, Eiffeltårnet, speedbåden | Mixkit, video 4180, 4401, 4145, 17271 | Mixkits licens (fri til brug) |
+| Santorini, havet der suser forbi | Pexels, foto 1010657 og 2909241 | Pexels-licens (fri til brug) |
 | AMG, Maserati, Louis Vuitton, Dior, Gucci, Prada | logoerne tilhører firmaerne | `logoer.json` |
 | displayet, prislapperne, skiltene, sedlerne | lavet i kode | vores egne |

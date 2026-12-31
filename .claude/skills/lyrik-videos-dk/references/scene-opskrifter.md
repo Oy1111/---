@@ -2315,7 +2315,7 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 | 27,2 | det bare **spis spis spis** | dørene er en mund: durum, burger, hummer. Displayet siger NAM | dørene |
 | 28,7 | t-t-trækker stadig **tråde** | skakten nedefra, og ordet hænger i wirerne | klip |
 | 29,7 | de har ikk' noget **bevis** | overvågningsskærmen: tasken med pengene er der, signalet hopper, INGENTING AT SE | ned |
-| 31,1 | j-jump op i **båden** | speedbåd i solnedgang, og kabinen gynger | klip |
+| 31,1 | j-jump op i **båden** | en hvid speedbåd set lige fra oven skyder op gennem døren, og kabinen gynger | klip |
 | 32,1 | hent **tasken**, vi ses | Gucci-tasken i bagagerummet (musikvideoen), og VI SES samles, når dørene lukker | dørene |
 | 34,4 | der' ikk' nogen **pause** | guldpanelet: pauseknappen falder af og efterlader to ledninger | etage op |
 | 36,1 | all'samm' har **travlt** | lobbyen: kameraet farer forbi tre elevatorer: telefonen, uret, kæden | side |

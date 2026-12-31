@@ -21,10 +21,10 @@ bas = lambda t: float(_env()[0][int(round(t * 30)) % TAKT['N']]); styrke = lambd
 DOER = dict(el_k=(145, 402, 628, 1160, 388, (298, 252, 490, 342)))          # åbningen (x0, y0, x1, y1), sømmen og displayet i pladens egne 768 x 1344. Fyldes op i film.py
 @lru(None)
 def plade(n):
-    for m in ('pl2/', 'pl/'):
+    for m in (ROD + 'pl2/', ROD + 'pl/', os.path.dirname(os.path.abspath(__file__)) + '/plader/'):          # til sidst skillets egne færdige plader
         for e in ('.png', '.jpg'):
-            I = cv2.imread(ROD + m + n + e)
-            if I is not None: return (I if m == 'pl2/' else cv2.resize(I, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC))[..., ::-1].copy()
+            I = cv2.imread(m + n + e)
+            if I is not None: return (I if m.endswith('pl2/') else cv2.resize(I, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC))[..., ::-1].copy()
     I = np.full((2688, 1536, 3), 40, np.uint8); cv2.putText(I, n, (200, 1300), 0, 6, (120, 120, 120), 12); return I
 RUDE = {'monitor', 'ramme', 'spejl'}
 @lru(None)

@@ -3,7 +3,7 @@ import sys, os; H_ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = 
 N = TAKT['N']; SEK = N / 30
 DOER.update(el_k=(145, 402, 628, 1160, 388, (298, 252, 490, 342)), el_s=(151, 379, 618, 1208, 384.5, (283, 247, 490, 317)), el_g=(143, 380, 627, 1160, 385, (294, 105, 481, 220)))
 def w(o, n=1): return [q[1] for q in TAKT['ord'] if q[0] == o][n - 1]          # hvornår ordet bliver sagt, n = hvilken gang
-def T2(l, tl, s, ts, slut, y=612, cl=84, cs=230, **k): y -= 44 * ('Å' in s); cs_ = 44 * ('Å' in s); return Tx([(cl, y, l, tl), (cs, y + cl + 36 + cs_, s, ts)], slut, **k)
+def T2(l, tl, s, ts, slut, y=612, cl=84, cs=230, **k): y -= 60 * ('Å' in s); cs_ = 74 * ('Å' in s); return Tx([(cl, y, l, tl), (cs, y + cl + 36 + cs_, s, ts)], slut, **k)
 FARV = lambda I, m=.86: dug(I, m)
 foto = lambda n: jpg(ROD + 'foto/' + n + '.jpg')
 def cel(I, t, hz=.7, a=.03): return I * (1 + a * math.sin(6.28 * hz * t))
@@ -267,13 +267,13 @@ def s_bevis(t):
 # ---------------------------------------------------------------- båden, tasken og farvel
 T_BAAD = T2('J-JUMP OP I', [w('jump'), w('op', 2), w('i', 4)], 'BÅDEN', [w('båden')], 32.14)
 def s_baad(t):
-    x, y, r = ryst(t, [(31.24, 14)]); r += 2.6 * math.sin((t - 31.2) * 6.0) * bld(t, 31.2, 31.5); M = cam(1.10 + .14 * bld(t, 31.2, 32.1), .5, .54, r, 540 + x, 960 + y + 14 * math.sin((t - 31.2) * 7), 'el_s'); k = aaben(t, 31.26, h=.14); B = bag_i('el_s', M, klip('stk/baad', (t - 31.1) * 1.3), 1.30, .36, .5, dy=175, g=.70); B = FARV(B, .92) * .92; O = doer('el_s', M, k, B, .6, .7); return T_BAAD.paa(display(O, 'el_s', M, 'H2O', None, t), t)
+    x, y, r = ryst(t, [(31.24, 14)]); r += 2.6 * math.sin((t - 31.2) * 6.0) * bld(t, 31.2, 31.5); M = cam(1.10 + .14 * bld(t, 31.2, 32.1), .5, .54, r, 540 + x, 960 + y + 14 * math.sin((t - 31.2) * 7), 'el_s'); k = aaben(t, 31.26, h=.14); B = bag_i('el_s', M, klip('stk/speed', (t - 31.1) * 1.3), 1.06 + .10 * bld(t, 31.2, 32.1), .5, .5, dy=bl(420, 60, 1 - (1 - d_(t, 31.12, 31.75)) ** 3), g=1.15); O = doer('el_s', M, k, B, .6, .7); return T_BAAD.paa(display(O, 'el_s', M, 'H2O', None, t), t)
 T_TASK = T2('HENT', [w('hent')], 'TASKEN', [w('tasken')], 32.80, cl=100)
 def vises(c):
     """VI SES malet på dørene: ordene mødes, når dørene lukker"""
     s = 150 / CAP; txt(c, 'VI', 374, 640 + 150, s, CREME, just='h'); txt(c, 'SES', 398, 640 + 150, s, CREME, just='v')
-def s_task(t):
-    p, q = w('vi'), w('ses'); x, y, r = ryst(t, [(q + .03, 26)]); M = cam(1.05 + .06 * bld(t, 32.1, 32.9), .5, .52, r, 540 + x, 960 + y + 5 * math.sin(t * 80) * bld(t, 33.5, 33.8), 'el_s'); k = aaben(t, None, q + .03, hl=.34); B = bag_i('el_s', M, klip('mvk/bag', (t - 32.1) * .80 + .10), 1.05, .67, .5, g=1.35) if k > .001 else None; O = doer('el_s', M, k, B, .8, .4, ekstra=vises); O = display(O, 'el_s', M, 'PH' if t < 33.4 else str(int(bl(61, 99, d_(t, 33.4, 34.3)))), t > 33.4 or None, t, lys=1); return T_TASK.paa(O, t)
+def s_task(t):          # mvk/bagl = klippet uden de sorte blink, musikvideoen selv har
+    p, q = w('vi'), w('ses'); x, y, r = ryst(t, [(q + .03, 26)]); M = cam(1.05 + .06 * bld(t, 32.1, 32.9), .5, .52, r, 540 + x, 960 + y + 5 * math.sin(t * 80) * bld(t, 33.5, 33.8), 'el_s'); k = aaben(t, None, q + .03, hl=.34); B = bag_i('el_s', M, klip('mvk/bagl', (t - 32.1) * .52), 1.05, bl(.665, .60, d_(t, 32.3, 33.1)), .5, g=1.45) if k > .001 else None; O = doer('el_s', M, k, B, .8, .4, ekstra=vises); O = display(O, 'el_s', M, 'PH' if t < 33.4 else str(int(bl(61, 99, d_(t, 33.4, 34.3)))), t > 33.4 or None, t, lys=1); return T_TASK.paa(O, t)
 # ---------------------------------------------------------------- omkvæd 2: guld
 T_PAU2 = Tx([(84, 262, "DER' IKK' NOGEN", [w('der', 3), w('ikk', 3), w('nogen', 2)]), (270, 384, 'PAUSE', [w('pause', 2)])], 36.08)
 PGN = ['PH', '90', '75', '80', '50', 'pause', '30', '40', '10', '20', 'K', '1']

@@ -12,7 +12,7 @@ python3 $D/../chauffoer/plader.py $ROD/pl $ROD/pl2              # dobbelt så st
 ROD=$ROD bash $D/../vaerktoej/byg.sh $D/eksempel/film.py navn 1616
 ```
 
-**De tre elevatorer og resten af de færdige plader ligger i `plader/`** (jpg, 768 x 1344), så en ny video ikke skal vente på dem: `for f in $D/plader/*.jpg; do convert $f $ROD/pl/$(basename ${f%.jpg}).png; done`, og kør så `chauffoer/plader.py` for den dobbelte størrelse. `cctv_tom` er overvågningsbilledet, hvor AI'ens sko er malet væk.
+**De tre elevatorer og resten af de færdige plader ligger i `plader/`** (jpg, 768 x 1344), så en ny video ikke skal vente på dem. Motoren bruger dem af sig selv, når de ikke ligger i `$ROD`. Skal de være skarpere, så læg dem i `$ROD/pl` som png, og kør `chauffoer/plader.py`. `cctv_tom` er overvågningsbilledet, hvor AI'ens sko er malet væk.
 
 | I `motor.py` | |
 |---|---|
@@ -49,3 +49,6 @@ ROD=$ROD bash $D/../vaerktoej/byg.sh $D/eksempel/film.py navn 1616
 - Tekst oven på et knappanel kan ikke læses. `daempet` gør panelet mørkt bag ordet.
 - Er tasken på pladen **åben og tom**, så fyld den (`fyldt`): sedler i åbningen med skygge langs kanten.
 - AI'en skriver falske navne på skærme og måtter. Kig efter dem i 1:1, og mal dem væk, eller læg det ægte mærke ovenpå.
+- En **silhuet af en båd i solnedgang** kunne ingen se var en båd på 0,9 sekund. Vælg optagelsen, der læses på et øjeblik: her en hvid båd lige fra oven, drejet 54 grader, så den skyder opad i den høje døråbning (`stk/speed`).
+- **Musikvideoen kan selv have sorte blink.** Mål lysstyrken på hvert billede i et klip, før det bruges, og spring de sorte over (`mvk/bagl`). Ellers blinker døren sort midt i ordet.
+- Skriv aldrig en `#`-kommentar midt i en af de lange linjer: resten af linjen forsvinder.
