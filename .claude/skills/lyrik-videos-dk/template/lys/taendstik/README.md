@@ -36,14 +36,14 @@ python3 lyd.py sang.mp3 $LYS_ROD/loop.wav
 | `Scene().rum(t, lamper, skygger=[(x, bredde, højde, fod-y)])`, så `.genskin(L)` | mørkt bord set forfra. Den fjerde i skyggen er foden, så dem længere bagude ikke svæver |
 | `lampe(x, y, z, farve, styrke, fald)` | flammen er lampen: læg den midt i flammen, og gang styrken med `flak(t)` |
 
-I `vi_varme/`: `vv.py` har pynten (`han`, `hun`), termometeret (`termo`), coveret som æskeetiket (`etiket`) og bordet set oppefra (`bord`, `oppe`, `felt`). `sc_c.py` har finalen: `_felt` tegner 13.000 svovlhoveder ét pr. punkt i coveret, fra tæt på (to hoveder fylder skærmen) til hele portrættet, i ét zoom uden klip. `samlet.py` har 17 overgange: ild, der fejer forbi linsen, papirbrand, klode til ur, urviser som visker, røg, æske, tændstik tæt på linsen, og dyk ind i flammen.
+I `vi_varme/`: `vv.py` har pynten (`han`, `hun`), termometeret (`termo`), coveret som æskeetiket (`etiket`) og bordet set oppefra (`bord`, `oppe`, `felt`). `sc_c.py` har finalen: `_felt` tegner 13.000 svovlhoveder ét pr. punkt i coveret, fra tæt på (to hoveder fylder skærmen) til hele portrættet, i ét zoom uden klip. `samlet.py` har 15 slags overgange: ild, der fejer forbi linsen, papirbrand, klode til ur, urviser som visker, røg, æske, tændstik tæt på linsen, og dyk ind i flammen.
 
 ## Gør det rigtigt fra starten
 
 - **Flammen er lampen.** Hver flamme skal have sin `lampe` samme sted, og `skaer` omkring sig. Uden dem ligner ilden et klistermærke.
 - **`t` skal være et almindeligt tal.** `np.arange` giver `np.float64`, og så siger `cv2.remap` stop (map1.type() == CV_32FC1). `samlet.billede` laver det om.
 - **Teksten på ild:** creme på gul flamme kan ikke læses. Dæmp scenen til 15 % bag tekstzonen i det halve sekund, det blusser (`s17`).
-- **Rækker af ting hører til under teksten**, til linjen er sunget. Først derefter må de fylde toppen (`_pladser`: `j < -1` kommer sidst).
+- **Rækker af ting hører til under teksten**, til linjen er sunget. Først derefter må de fylde toppen (`_pladser`: rækkerne med `j < 0` kommer sidst).
 - **Røg er bløde skyer og ikke tråde:** stor spredning og sløring, og styrken skal vokse fra nul i fronten. Ellers ligner den en pensel.
 - **Støj skal foldes ved kanten** (`BORDER_REFLECT`), aldrig med `%`: rest-division giver en synlig søm.
 - **Tæt på skal kornet læses blødt** (mellem fire punkter), ellers bliver svovlet til pixels.

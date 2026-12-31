@@ -10,9 +10,9 @@ def s13(t):
     han(L, B, b, ly, hoedt=1, gloed=gl, braendt=70); skaer(L, h[0], h[1], 90, .10 * gl, (1, .3, .06)); return S.genskin(L)
 # stregerne: fem ad gangen, som på en cellevæg
 def _pladser():
-    G = [(i, j) for j in range(-3, 6) for i in range(-3, 3)]; G.sort(key=lambda q: (q[1] < -1, abs(q[0] + .3) * 1.0 + abs(q[1]) * .9, q[1], q[0])); return G
+    G = [(i, j) for j in range(-3, 6) for i in range(-3, 3)]; G.sort(key=lambda q: (q[1] < -1, q[1] < 0, abs(q[0] + .3) * 1.0 + abs(q[1]) * .9, q[1], q[0])); return G
 PL = _pladser(); TAL = [35.37, 35.51, 35.69, 35.83, 35.97, 36.27, 36.47, 36.75, 36.87]; TAL = [35.37, 35.51, 35.69, 35.83, 35.96, 36.27, 36.47, 36.62, 36.75, 36.86]
-for a, e, n in ((36.98, 37.22, 15), (37.28, 37.62, 25), (37.72, 38.0, 35), (38.06, 38.36, 55), (38.62, 39.42, 70), (39.52, 40.35, 60)): TAL += [a + (e - a) * i / n for i in range(n)]
+for a, e, n in ((36.98, 37.22, 15), (37.28, 37.62, 25), (37.72, 38.0, 35), (38.06, 38.36, 55), (38.62, 39.42, 70), (39.74, 40.44, 60)): TAL += [a + (e - a) * i / n for i in range(n)]
 TAL = TAL[:len(PL) * 5]
 def s14(t):
     """DÉT SAMME, JEG LOVER HENDE HVER EVIG ENESTE GANG: en streg for hver gang. Kameraet kører ud, og der er alt for mange"""
