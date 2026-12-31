@@ -5,7 +5,7 @@
 plan.json:  [{"navn":"bil", "prompt":"A black Mercedes …", "sek":1.9, "seed":7, "start":"foto.jpg", "slut":"foto2.jpg"}, …]     alt efter prompt er frivilligt
   start/slut: et billede af en TING eller et STED, som klippet begynder eller ender på (så er bilen, gaden og farverne de rigtige). ALDRIG et foto af rapperen eller andre rigtige mennesker
 Skriver navn.mp4 (1080x1920, 30 billeder/s, uden lyd) og navn.jpg (seks billeder) for hvert klip. Klip, der findes, springes over, så den kan startes igen.
-Tid på 4 kerner: første gang ca. 1 minut til at hente modellen (16 GB, LTX-Video 2B 0.9.8), derefter ca. 2-3 minutter pr. klip på 1,9 s. Regler, prompts og fælder: references/ai-video.md"""
+Tid på 4 kerner: første gang ca. 1 minut til at hente modellen (16 GB, LTX-Video 2B 0.9.8), derefter knap 3 minutter pr. klip på 1,9 s. Regler, prompts og fælder: references/ai-video.md"""
 import sys,os,json,time,subprocess,re
 CA=os.path.join(os.environ.get('XDG_CACHE_HOME',os.path.expanduser('~/.cache')),'lyrik-videos-dk','ai'); W,H,FPS=480,832,30
 LT,T5='Lightricks/LTX-Video','city96/t5-v1_1-xxl-encoder-bf16'; CK='ltxv-2b-0.9.8-distilled.safetensors'
@@ -35,17 +35,23 @@ def tekster(P,mappe):                                 # egen proces: tekst-model
 def beskaer(f):
     from PIL import Image,ImageOps; I=ImageOps.exif_transpose(Image.open(f)).convert('RGB'); return ImageOps.fit(I,(W,H),Image.LANCZOS)
 def opskaler(V,ud):
-    """til 1080x1920 med realesr (fire gange op og ned igen), og så lidt korn, så billedet ikke er plastikglat"""
+    """til 1080x1920 med realesr (fire gange op og ned igen). Kornet lægges på i videoens egen motor"""
     import torch,torch.nn as nn,numpy as np,cv2; L=[nn.Conv2d(3,64,3,1,1),nn.PReLU(64)]
     for _ in range(32): L+=[nn.Conv2d(64,64,3,1,1),nn.PReLU(64)]
     n=nn.Module(); n.body=nn.ModuleList(L+[nn.Conv2d(64,48,3,1,1)]); n.load_state_dict(torch.load(CA+'/realesr-general-x4v3.pth',map_location='cpu')['params']); n.eval().to(memory_format=torch.channels_last); ps=nn.PixelShuffle(4)
-    b=round(H*9/16/2)*2; x0=(W-b)//2
-    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r',str(FPS),'-i','-','-c:v','libx264','-crf','14','-preset','fast','-pix_fmt','yuv420p',ud],stdin=subprocess.PIPE)
-    with torch.inference_mode(),torch.autocast('cpu',torch.bfloat16):
-        for I in V:
-            x=torch.from_numpy(np.ascontiguousarray(I[:,x0:x0+b])).permute(2,0,1)[None].float().div(255).to(memory_format=torch.channels_last); o=x
+    n.to(torch.bfloat16); b=round(H*9/16/2)*2; x0=(W-b)//2; from concurrent.futures import ThreadPoolExecutor as T        # ren bf16 og fire billeder ad gangen er en tredjedel hurtigere end autocast
+    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r',str(FPS),'-i','-','-c:v','libx264','-crf','14','-preset','veryfast','-pix_fmt','yuv420p',ud],stdin=subprocess.PIPE)
+    def ud_(R):
+        for o in R: p.stdin.write((cv2.resize(o,(1080,1920),interpolation=cv2.INTER_AREA)*255+.5).astype(np.uint8).tobytes())
+    with torch.inference_mode(),T(1) as ex:
+        k=None
+        for i in range(0,len(V),4):
+            x=torch.from_numpy(np.ascontiguousarray(V[i:i+4,:,x0:x0+b])).permute(0,3,1,2).float().div(255); o=x.to(torch.bfloat16).contiguous(memory_format=torch.channels_last)
             for l in n.body: o=l(o)
-            o=(ps(o.float())+nn.functional.interpolate(x,scale_factor=4,mode='nearest'))[0].clamp(0,1).permute(1,2,0).numpy(); p.stdin.write((cv2.resize(o,(1080,1920),interpolation=cv2.INTER_AREA)*255+.5).astype(np.uint8).tobytes())
+            R=(ps(o.float())+nn.functional.interpolate(x,scale_factor=4,mode='nearest')).clamp(0,1).permute(0,2,3,1).contiguous().numpy()
+            if k: k.result()
+            k=ex.submit(ud_,R)
+        k.result()
     p.stdin.close(); assert p.wait()==0,'ffmpeg fejlede'
 def lav(P,mappe):
     import torch,numpy as np,cv2; from diffusers import LTXConditionPipeline,LTXVideoTransformer3DModel,AutoencoderKLLTXVideo,FlowMatchEulerDiscreteScheduler; from diffusers.pipelines.ltx.pipeline_ltx_condition import LTXVideoCondition
@@ -68,6 +74,6 @@ if __name__=='__main__':
     if d: sys.exit('Nøgne eller sexede billeder laves ikke. Ret prompten: '+', '.join(d))
     os.makedirs(mappe,exist_ok=True); P=[q for q in P if not os.path.exists(f"{mappe}/{q['navn']}.mp4")]
     if not P: sys.exit('Alle klip findes allerede')
-    print(f'{len(P)} klip, ca. {2.5*len(P):.0f} minutter',flush=True); klargoer(); f=mappe+'/.plan.json'; json.dump(P,open(f,'w'))
+    print(f'{len(P)} klip, ca. {3*len(P):.0f} minutter',flush=True); klargoer(); f=mappe+'/.plan.json'; json.dump(P,open(f,'w'))
     for trin in('tekst','film'): subprocess.run([sys.executable,os.path.abspath(__file__),'--trin',trin,f,mappe],check=True,env={**os.environ,'TRANSFORMERS_VERBOSITY':'error','HF_HUB_DISABLE_PROGRESS_BARS':'1','PYTHONWARNINGS':'ignore'})
     os.remove(f); print('FÆRDIG. Se hvert .jpg-ark: forkert form, skrift, hænder eller en krop uden tøj = nyt seed eller ny prompt, aldrig i videoen')

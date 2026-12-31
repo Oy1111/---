@@ -12,7 +12,7 @@ python3 stile/rapper.py "Gilli" billeder/gilli --link https://youtu.be/...   # p
 python3 stile/rapper.py --klip foto.jpg        # klipper personen fri af baggrunden (ca. 2 s)
 ```
 
-- **Sådan må rapperens billede bruges:** som et billede i videoen (plakat, avis, klistermærke, projektor, mobil, halvtone, strik, papirklip) og kun nogle gange. Ansigt, krop og handling ændres ikke realistisk. Personen sættes ikke realistisk ind på et bestemt sted, sammen med andre eller med våben eller stoffer. Spring covers med nøgne personer over.
+- **Sådan må rapperens billede bruges:** som et billede i videoen (plakat, avis, klistermærke, projektor, mobil, halvtone, strik, papirklip). Har sangen en musikvideo, er klip fra den med hver gang (brugeren 2026-12-31, `stile/musikvideo.py`). Ansigt, krop og handling ændres ikke realistisk. Personen sættes ikke realistisk ind på et bestemt sted, sammen med andre eller med våben eller stoffer. Spring covers med nøgne personer over.
 - **Tjek, at det er den rigtige.** Der er tit flere kunstnere med samme navn (Tessa, D1MA). Scriptet skriver det, og kontaktarket viser ansigterne.
 - **Rettigheder:** pressefotos og covers tilhører fotografen og pladeselskabet, og logoerne tilhører firmaerne. Skriv kilden i `assets/KREDITERING.md`, og sig det i én linje, når videoen bliver sendt. Det er brugeren, der lægger op.
 

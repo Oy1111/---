@@ -210,12 +210,12 @@ def kodetekst(q):
     return f"FÆRDIG KODE (prøvet): template/look/look.py -> {q['kode']}\n   Eksempel at kopiere: funktionen {q['scene']} i template/look/eksempel/otte.py. Billede: template/look/eksempel/otte.jpg (nr. {q['nr']}, {q['navn']}). Flad er ikke stilen i sig selv: giv den en lampe, skygger og korn (template/lys/lys.py), og brug den til en ny idé"
 KLIPREGEL='''KLIP (brugeren 2026-12-31: "så den bruger også videoer fra musikvideoen" og "generere videoer, hvis den har brug for det"):
    1. rapperen og stemningen: klip fra musikvideoen, sat ind som et billede i videoens verden
-   2. en ting, et sted eller en hændelse, som hverken musikvideoen eller et foto viser: AI-klip, 3-8 i en hel video.  python3 stile/ai_video.py plan.json mappe   (start det i baggrunden med det samme, ca. 2 minutter pr. klip)
+   2. en ting, et sted eller en hændelse, som hverken musikvideoen eller et foto viser: AI-klip, 3-8 i en hel video.  python3 stile/ai_video.py plan.json mappe   (start det i baggrunden med det samme, ca. 3 minutter pr. klip)
    3. aldrig AI af rapperen selv eller andre rigtige mennesker, og aldrig gamle arkivfilm, medmindre brugeren siger "Oplysningsfilmen" eller beder om dem. Reglerne: references/ai-video.md'''
 def musikvideo(sang):
     """har sangen en musikvideo? Spørger Apple. Uden net: ingen besked, og trækningen er som før"""
     try:
-        sys.path.insert(0,D);import musikvideo as m;f=m.find(sang)
+        sys.path.insert(0,D);import musikvideo as m;m.VENT=(0,3);f=m.find(sang)
         return ('egen' if f[0][0]>=3 else 'andre',[f"{x['artistName']} - {x['trackName']}" for _,x in f[:4]]) if f else ('ingen',[])
     except Exception as e: return ('ukendt',[str(e)[:80]])
 def ideer(): return json.load(open(os.path.join(D,'ideer.json')))      # idéer til rigtige titler. Dem med nr har kode i template/ide/
@@ -350,7 +350,7 @@ if __name__=='__main__':
         if fund: print('Idéen er fundet ud fra titlen. Brug dens form. Udseendet er det, der er trukket nedenfor, medmindre idéen selv står som rigtige billeder, og ret den til, når teksten er læst.\n')
         mv=musikvideo(' '.join(a)) if a else ('ukendt',[]);x=traek(h)
         if mv[0]=='egen' and x['rapperen'].startswith('nej'): x['rapperen']=R.choices(list(RAPPER)[:2],list(RAPPER.values())[:2])[0]
-        if a: print('MUSIKVIDEO: '+{'egen':f'JA, sangen har sin egen. Brug klip fra den i videoen:  python3 stile/musikvideo.py "{" ".join(a)}" mappe','andre':f'ikke til den her sang, men kunstneren har andre ({"; ".join(mv[1])}). Tjek, at det er den rigtige, og brug dem til billeder af rapperen:  python3 stile/musikvideo.py "{" ".join(a)}" mappe','ingen':'ingen hos Apple. Brug billederne fra link.py og rapper.py. Brugeren må gerne sende videoen som fil (musikvideo.py --fil)','ukendt':'kunne ikke tjekkes lige nu. Kør  python3 stile/musikvideo.py "Kunstner - Titel" mappe'}[mv[0]]);print(KLIPREGEL+'\n')
+        if a: print('MUSIKVIDEO: '+{'egen':f'JA, sangen har sin egen. Brug klip fra den i videoen:  python3 stile/musikvideo.py "{" ".join(a)}" mappe','andre':f'ikke til den her sang, men kunstneren har andre ({"; ".join(mv[1])}). Tjek, at det er den rigtige, og brug dem til billeder af rapperen:  python3 stile/musikvideo.py "{" ".join(a)}" mappe','ingen':'ingen hos Apple. Brug billederne fra link.py og rapper.py. Brugeren må gerne sende videoen som fil (musikvideo.py --fil)','ukendt':'Apple svarer ikke lige nu, så det vides ikke. Kør om et par minutter  python3 stile/musikvideo.py "Kunstner - Titel" mappe'}[mv[0]]);print(KLIPREGEL+'\n')
         print('Sidste videoer:',', '.join(f"{q['stil']} ({q.get('ud')}, {q.get('form')})" for q in h[-5:]))
         for k,v in x.items():
             if k=='greb': print('greb, du kan bygge ind:',*v,sep='\n  - ')

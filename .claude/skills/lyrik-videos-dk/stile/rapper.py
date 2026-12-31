@@ -2,7 +2,7 @@
 Henter pressefotoet (Deezer), alle covers (Deezer og iTunes) og med --link tre billeder fra musikvideoen, finder ansigterne og laver et kontaktark, hvor billederne med ansigt ligger først.
     python3 stile/rapper.py --klip foto.jpg [flere ...]     klipper personen fri af baggrunden -> foto_fri.png (gennemsigtig). Også biler, sko og andre ting
 I koden:  sys.path.insert(0, 'stile'); import rapper; rapper.find('Gilli', 'billeder/gilli'); rgba = rapper.fri(cv2.imread('foto.jpg'))
-BRUG DEM SÅDAN: som et billede i videoen (plakat, avis, mobil, projektor, klistermærke, halvtone, strik, papirklip) og kun nogle gange. Personens ansigt, krop og handling ændres ikke realistisk, og
+BRUG DEM SÅDAN: som et billede i videoen (plakat, avis, mobil, projektor, klistermærke, halvtone, strik, papirklip). Klip i bevægelse: stile/musikvideo.py. Personens ansigt, krop og handling ændres ikke realistisk, og
 personen sættes ikke realistisk ind på et bestemt sted, sammen med andre eller med våben og stoffer. Kilderne står i kilder.txt. Rettighederne er fotografens og pladeselskabets."""
 import sys, os, re, json, subprocess, unicodedata, difflib, numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); MOD = os.path.join(os.environ.get('XDG_CACHE_HOME', os.path.expanduser('~/.cache')), 'lyrik-videos-dk')

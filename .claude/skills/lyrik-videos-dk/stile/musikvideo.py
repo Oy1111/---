@@ -7,13 +7,15 @@ Finder alle klip i videoen og skriver  mappe/mv1.m4v, mv1_klip.json (start, slut
 SE på arket: er det den rigtige kunstner? Er ansigter slørede eller maskerede i videoen, så bliver de ved med det."""
 import sys,os,re,json,time,unicodedata,subprocess,urllib.request,urllib.parse,numpy as np,cv2
 def norm(s): return re.sub(r'[^a-z0-9]+',' ',unicodedata.normalize('NFKD',s.lower().replace('æ','ae').replace('ø','oe').replace('å','aa')).encode('ascii','ignore').decode()).strip()
+class Optaget(Exception): pass      # Apple svarede ikke. Det er IKKE det samme som, at der ingen musikvideo er
+VENT=(0,6,15,30)
 def soeg(q,land):
     u='https://itunes.apple.com/search?'+urllib.parse.urlencode(dict(term=q,entity='musicVideo',country=land,limit=50))
-    for v in (0,4,9):                                    # Apple siger 403, når man spørger for hurtigt
+    for v in VENT:                                       # Apple siger 403, når der er spurgt for meget (ca. 20 gange i minuttet). Så venter vi
         time.sleep(v)
         try: return json.load(urllib.request.urlopen(u,timeout=20))['results']
         except Exception as e: fejl=e
-    print('  Apple svarer ikke lige nu:',fejl); return []
+    raise Optaget(f'Apple svarer ikke lige nu ({fejl})')
 def find(navn):
     k,_,t=navn.partition(' - '); ks=[norm(x) for x in re.split(r',|&| x | feat\.? | ft\.? ',k) if x.strip()]; t=norm(re.sub(r'\(.*?\)','',t)); R=[]; set_=set()
     for q in dict.fromkeys([(ks[0]+' '+t).strip(),k.split(',')[0].strip()]):
@@ -48,7 +50,10 @@ if __name__=='__main__':
     a=sys.argv[1:]
     if len(a)<2: sys.exit(__doc__)
     if a[0]=='--fil': os.makedirs(a[2],exist_ok=True); klip(a[1],a[2]+'/mv1'); sys.exit()
-    os.makedirs(a[1],exist_ok=True); R=find(a[0]); n=int(a[2]) if len(a)>2 else 2
+    os.makedirs(a[1],exist_ok=True)
+    try: R=find(a[0])
+    except Optaget as e: sys.exit(f'{e}. Det betyder IKKE, at sangen ingen musikvideo har. Byg videre, og kør den igen om et par minutter.')
+    n=int(a[2]) if len(a)>2 else 2
     if not R: sys.exit('INGEN MUSIKVIDEO hos Apple. Brug billeder fra link.py og rapper.py, eller bed brugeren sende musikvideoen som fil (og kør --fil).')
     egen=R[0][0]>=3; print('SANGENS EGEN MUSIKVIDEO:' if egen else 'Sangen har ingen musikvideo hos Apple. Kunstnerens andre videoer (tjek, at det er den rigtige kunstner):')
     for i,(p,x) in enumerate(R[:8]): print(f"  {'*' if i<(1 if egen else n) else ' '} {x['artistName']} - {x['trackName']} ({x.get('releaseDate','')[:4]})")

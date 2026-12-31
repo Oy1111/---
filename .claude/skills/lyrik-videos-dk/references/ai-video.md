@@ -43,14 +43,21 @@ python3 stile/ai_video.py plan.json mappe        # i BAGGRUNDEN, så snart scene
 
 Modellen er LTX-Video 2B 0.9.8 (åbne vægte). Den er gratis og kræver ingen konto. Værktøjet henter alt selv, gør klippet skarpt til 1080x1920 i 30 billeder/s og lægger et ark ved siden af hvert klip.
 
-%MAAL%
+**Målt 2026-12-31 på 4 kerner:** modellen hentet på 29 s (16 GB, skal have 18 GB ledig plads). Et klip på 1,9 s tager 116 s at lave og 54 s at gøre skarpt, altså knap 3 minutter. Seks klip er ca. 17 minutter i baggrunden. Kør kun ét ad gangen: den bruger alle kerner og 11 GB hukommelse, så lav prøvebilleder imens, og vent med hele filmens render. Wan 2.2 5B er prøvet: over 7 minutter for ét klip på 2 s, så den er valgt fra. Ingen lyd i klippene.
 
 **Prompten** er på engelsk og siger i den rækkefølge: hvad der er i billedet, hvad der sker, stedet, lyset, kameraet, "cinematic, realistic, 35mm film". 50-80 ord. Én handling og én kamerabevægelse. Samme lys og farver i alle klip i videoen.
 
 **Det kan den:** biler, gader, blokke, regn, våd asfalt, neon, røg, tåge, tunneler, skov, hav, ting på et bord, langsomme kamerature.
+Prøverne (øverst en bil fra ren tekst, midt et rigtigt gadefoto gjort levende, nederst en blok fra ren tekst): `ai-video-proeve.jpg`.
+**Den gør ikke altid det, man beder om:** "vinduerne tænder ét ad gangen" blev til en blok, der bare stod der. Det, der skal ske præcis på ordet, laver vi selv ovenpå.
 **Det kan den ikke:** mennesker tæt på, hænder, dans, tekst, tal, sedler, hurtige bevægelser. En "kvinde af grøn ild" blev en nøgen mannequin og røg ud. Figurer af ild laves i egen motor (skillet groen-ild-lyric-stil), og mennesker højst langt væk, bagfra eller som silhuet.
 
-**Startbillede** er det stærkeste greb: giv den et rigtigt foto af tingen eller stedet i videoens lys, så er mærket ægte i første billede. Hold øje med logoet: det kan flyde ud efter et sekund. Så læg det ægte logo på igen, eller brug kun de første billeder.
+**Ret det altid bagefter, i egen motor:**
+- logoet på bilen er næsten rigtigt, men skævt. Læg det ægte ovenpå fra `maerker.py`, og følg det med `cv2.calcOpticalFlowPyrLK`;
+- nummerplader, skilte og al skrift er volapyk. Dæk dem med egen plade (`bil.py`), egen skrift, eller beskær dem væk;
+- fladerne bliver lidt glatte. Videoens eget korn (`lys.py`) ovenpå skjuler det og binder klippet sammen med resten.
+
+**Det bedste greb: gør et rigtigt foto af et sted levende.** Gadefotoet `template/ting/billeder/gade-nat.jpg` som `start` blev til en rigtig optagelse: kameraet gled frem, en bil kørte, og en mand gik over pladsen, og huset holdt sin form. Så er Nørrebrogade den rigtige Nørrebrogade. Hent fotoet, og sæt det ind. Startbilledet skal have dybde og lys. Et fladt produktfoto er ikke godt: et Rolex på sort gav næsten ingen bevægelse, der voksede orange visere frem, og den lille skrift flød ud. Ting med mærker bliver i egen motor (`udklip.ting`, `maerker.drej`).
 
 **Faste grænser**
 - Aldrig AI-klip af rapperen eller andre rigtige mennesker, heller ikke med deres foto som startbillede. Ansigt, krop og handling på rigtige mennesker ændres ikke.
