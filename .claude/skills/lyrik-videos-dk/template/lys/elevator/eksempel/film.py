@@ -215,7 +215,7 @@ def s_spis(t):
     B = bag_i('el_s', M, plade(f'mad{i + 1}'), 1.04 + .10 * (t - p), .5, .62) if k > .001 else None; O = doer('el_s', M, k, B, .9, .5); O = T_DET.paa(display(O, 'el_s', M, 'NAM' if t > SP[0] else '4', None, t), t); return T_SPIS[i].paa(O, t)
 def bisect(L, t): return sum(t >= a for a in L)
 # ---------------------------------------------------------------- tråde og bevis
-T_TRA0 = Tx([(84, 450, 'T-T-TRÆKKER STADIG', [w('trækker'), w('stadig', 2)])], 29.70); T_TRAA = Tx([(240, 644, 'T R Å D E', [w('tråde') + .025 * i for i in range(5)])], 29.70, mellem=.05)
+T_TRA0 = Tx([(84, 400, 'T-T-TRÆKKER STADIG', [w('trækker'), w('stadig', 2)])], 29.70); T_TRAA = Tx([(250, 640, 'T R Å D E', [w('tråde') + .025 * i for i in range(5)])], 29.70, mellem=.05)
 def s_traad(t):
     """elevatorskakten nedefra: ordet hænger i wirerne"""
     n = 'skakt_op'; M = cam(1.12 + .10 * bld(t, 28.6, 29.8), .5, .5, -3 + 5 * bld(t, 28.6, 29.8), 540, 960, n); O = vis(plade(n), M); p = w('tråde'); sv = lambda i, tt: (0, 0, 1, 0) if T_TRAA.O[i]['h'] < 120 else (0, (1 - ud(d_(tt, T_TRAA.O[i]['t'] - .03, T_TRAA.O[i]['t'] + .14))) * -420 + 12 * math.exp(-5 * max(tt - T_TRAA.O[i]['t'], 0)) * math.sin(26 * (tt - T_TRAA.O[i]['t'])), 1, 3.0 * math.sin(5.2 * (tt - p) + i * 1.3) * math.exp(-1.2 * max(tt - p, 0)))
@@ -240,8 +240,8 @@ def sprite(O, n, x, y, b, rot=0., a=1., lys=1., sk=None, slr=0.):
 @lru(None)
 def _kamera(med):
     """overvågningsbilledet i 1000 x 750: elevatoren med tasken, og uden"""
-    I = celle(plade('cctv'), 1000, 750, .5, .62)
-    if med: Z = np.zeros((H, W, 3), f32); Z[:750, :1000] = I; I = sprite(Z, 'taske', 520, 520, 330, -8, lys=.75, sk=(18, 26, 14, .6))[:750, :1000]
+    I = celle(plade('cctv' if med else 'cctv_tom'), 1000, 750, .5, .90)
+    if med: Z = np.zeros((H, W, 3), f32); Z[:750, :1000] = I; I = sprite(Z, 'taske', 560, 330, 390, -8, lys=1.1, sk=(20, 28, 14, .6))[:750, :1000]
     return I
 def s_bevis(t):
     p = w('bevis'); M = cam(1.05 + .09 * bld(t, 29.6, 31.1), .5, .56, .4, 540, 960, 'monitor'); q = vis(groen('monitor'), M); x0, y0, x1, y1 = groenkasse('monitor') if 'monitor' in har() else (180, 620, 590, 940); (a, b), (c, d) = pt(M, x0, y0), pt(M, x1, y1); g = d_(t, p - .10, p) * (1 - d_(t, p + .06, p + .22)); r = np.random.default_rng(int(t * 30)); I = _kamera(t < p).copy(); l = (I @ LUM)[..., None]; I = np.repeat(np.clip((l - .04) * 1.35, 0, 1), 3, 2) * np.array([.86, 1.0, .94], f32)
@@ -304,8 +304,8 @@ def s_boom2(t):
 T_BEG2 = Tx([(84, 262, 'MEN TING SKAL', [w('men', 3), w('ting', 2), w('skal', 2)]), (236, 384, 'BEGRAVES', [w('begraves', 2)])], 42.18)
 def s_ned(t):
     """tasken forsvinder ned i skakten"""
-    n = 'skakt_ned'; p = w('begraves', 2); M = cam(1.08 + .12 * bld(t, 40.8, 42.2), .5, .5, 4 - 7 * bld(t, 40.8, 42.2), 540, 960, n); O = vis(plade(n), M); u = d_(t, 40.86, p + .08); z = 1 / (1 + 7.5 * u ** 1.6); x, y = bl(560, 540, u), bl(1180, 985, 1 - z); O = sprite(O, 'taske', x, y, 860 * z, 20 + 210 * u, 1 if u < 1 else 0, lys=bl(1.0, .45, u), sk=(30 * z, 60 * z, 26 * z + 2, .5), slr=2.5 * u) if u < 1 else O
-    if u >= 1: v = t - p - .08; R_ = np.hypot(XX - 540, (YY - 985) * 1.1); O = O + (.42 * math.exp(-4 * v) * np.exp(-((R_ - 60 - 520 * ud(v / .7)) / (50 + 160 * v)) ** 2))[..., None] * np.array([.8, .74, .62], f32) * .6
+    n = 'skakt_ned'; p = w('begraves', 2); M = cam(1.08 + .12 * bld(t, 40.8, 42.2), .5, .5, 4 - 7 * bld(t, 40.8, 42.2), 540, 960, n); O = vis(plade(n), M); u = d_(t, 40.86, p + .08); z = 1 / (1 + 7.5 * u ** 1.6); x, y = bl(600, 548, u ** .6), bl(1000, 1290, u ** .8); O = sprite(O, 'taske', x, y, 860 * z, 20 + 210 * u, 1 - .55 * u ** 3, lys=bl(1.5, .9, u), sk=(30 * z, 60 * z, 26 * z + 2, .5), slr=2.5 * u) if u < 1 else O
+    if u >= 1: v = t - p - .08; R_ = np.hypot(XX - 548, (YY - 1290) * 1.1); O = O + (.30 * math.exp(-4 * v) * np.exp(-((R_ - 60 - 520 * ud(v / .7)) / (50 + 160 * v)) ** 2))[..., None] * np.array([.8, .74, .62], f32) * .6
     return T_BEG2.paa(O, t)
 T_KAE2 = Tx([(84, 262, 'STADIG FRA EN', [w('stadig', 3), w('fra', 2), w('en', 3)]), (250, 384, 'KÆLDER', [w('kælder', 2)])], 43.14)
 T_PEN2 = Tx([(84, 262, 'TIL EN FUCKING', [w('til', 2), w('en', 4), w('fucking', 2)]), (220, 384, 'PENTHOUSE', [w('penthouse', 2)])], 44.66)
