@@ -87,6 +87,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Femogtredivte sted, hele videoen:** `papir/` er **papirklip med rigtigt lys** (Det orange ark, Orange Freestyle, §CB): hver form får en højde over bordet, og lampen regner selv skyggerne ud. Bogstaver klippet med få snit, papirfolk med led, ting der klapper op, løse ark i vind, dag og nat, og et panorama, der er en ring. **Begynd her, når lodtrækningen giver papirklip.** Se `papir/README.md` og `papir/start.py`.
 
+**Seksogtredivte sted, hele videoen:** `flipbog/` er **rigtig film og fotos tegnet om med blyant** på koldt papir, og et varmt lys, der kun kommer ind gennem huller i siden (Flipbogen, Losses, §CC). `blyant()` gør ethvert klip til en tegning, der lever, `Side()` skærer hullet og lader lyset løbe ud på papiret, og `blad()` vender siden. Der er 12 slags sideskift. **Begynd her, når lodtrækningen giver streg.** Se `flipbog/README.md` og `flipbog/start.py`.
+
 ## I gang
 
 ```bash

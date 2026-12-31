@@ -2609,3 +2609,53 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - **LØGN kunne kun læses i stumper,** fordi kameraet kørte for hurtigt. Et ord på en kørende bane skal kunne ses helt i mindst 0,4 s.
 - **Bornholm manglede** på kortet. Den ligger nu i sin egen ramme.
 - **Stederne blev stille, når de var bygget færdige.** Der kom folk på gaden, en bus, fugle, papirdrys og bogstaver, der vipper på slaget.
+
+## §CC Flipbogen (D1ma – Losses, 2026-12-31)
+
+**Idéen i én sætning:** livet er en flipbog tegnet med blyant, hvert tab er et hul i papiret, og det er gennem hullerne, at lyset kommer ind.
+
+**Hvorfor den virker:** sangen siger det samme på 22 måder: det dårlige bliver vendt til noget godt. Et hul i papiret er både et tab og et vindue, så ét greb kan bære hver linje. Der er kun to farver i hele filmen, koldt papir og varmt lys, og øjet ser derfor altid på hullet.
+
+**Lodtrækningen** gav *streg* (tegnet streg oven på rigtig film), *flipbog*, kolde farver med ét varmt lys, cover *slet ikke* og form *forvandling*. Losses har ingen musikvideo, så D1ma er med to gange fra Tobias Rahims Bellevue, hvor han er med: med armene ude i åbningen og tæt på ved *alt i min' ord*. Han er maskeret i klippet og forbliver det.
+
+**Udsnittet:** 155 slag, 18 dobbelttakter = 55,73 s = 1672 billeder. Hook 2 (kilde 48,5-73,5 s) og de sidste ti takter af verset (92,1-122,8 s). Samlingen ligger på en takt, hvor kun musikken spiller. Hook 1, starten af verset og hook 3 er ikke med.
+
+| Tid | Stikord | Det, man ser | Hullet er |
+|---|---|---|---|
+| 0,0 | STOLT | D1ma breder armene ud på taget | solen bag ham |
+| 2,6 | ÆNDRET | en monark letter fra blomsten | felterne i vingerne |
+| 4,0 | VENDT | kurven falder, siden bliver vendt om, og fra bagsiden stiger den | kurven |
+| 6,1 | OP FRA LOSSES | LOSSES står som en by ved vandet, og O'et letter | O'et, der bliver til solen |
+| 8,0 | TJENT' / DELT | en 20-krone bliver gnedet frem med blyant, og siden rives over | kanten rundt om mønten |
+| 10,1 | KENDT' / SET | et øje åbner sig i flængen | pupillen, og kameraet går ind gennem den |
+| 12,3 | SOLSKIN / MORGENSTUND | solen over marken, og et smil med én guldtand (morgenstund har guld i mund) | solen, tanden |
+| 14,0 | ELSKER | fire venner bagfra med armene om hinanden | et hjerte på hver ryg, ét pr. slag |
+| 16,5 | VENDT | bogen bliver drejet 180°, og sandet løber igen | sandet i timeglasset |
+| 18,7 | OP / ALHAMDULILLAH | solen kommer op bag minareten med الحمد لله foran | solen |
+| 21,8 | OVERLEVE | asfalten revner, og en spire kommer op | revnen, bladene |
+| 24,3 | – | hele bogen suser baglæns gennem alt det, vi har set | – |
+| 25,4 | TIDE / GÅR OP / LÆRER | vækkeuret, en lynlås der går op, et barns første skridt | viserne, lynlåsen, fodsporene |
+| 28,4 | VÆRSTE / OVERLEVET | bokseren i hjørnet bag en flad linje, der begynder at slå | pulsen, og siden rives over langs den |
+| 31,1 | ALT I MIN' ORD | hjertet, sommerfuglen og kurven falder ned i ordet ORD oven på det håndskrevne vers | tingene og bogstaverne |
+| 34,4 | TAK' DIG | to åbne hænder | lyset i dem |
+| 35,1 | JORDEN | panden mod jorden | stregen, hvor panden rører |
+| 36,4 | STORMEN / LAGT SIG | havet i storm, der lægger sig | horisonten, der bliver helt flad |
+| 38,1 | SOVE / JALOUSIEN | horisonten bliver til persienner, og en mand kigger ud | sprækkerne |
+| 40,9 | VELSIGNELSER | vand ned i to hænder | dråberne |
+| 44,4 | CAREFREE | gyngen foran solen | solen |
+| 45,9 | KHEIR | folk uden ansigter | hjerter uden lys, det eneste sted i filmen |
+| 47,5 | BLODSUGERE / TAGE | myggen fylder sig, og siden bliver revet af stykke for stykke | myggens krop |
+| 50,4 | GUD / SMIL | natten bag siden, og månen lægger sig ned og bliver et smil | stjerner og måne |
+| 52,8 | TRØST | et kram | et hjerte bag dem |
+| 53,6 | ØST | kompasset med LIKE, FØLG og SKRIV i de andre retninger | nålen og fuglene. Solen står op i øst, og der begynder filmen igen |
+
+**Greb, der kan bruges igen:** hullet, der er det eneste varme, bogstavet, der bliver til solen, siden, der er spejlet fra bagsiden, hele bunken baglæns i et hul i sangen, pulsen, som siden rives langs, horisonten, der bliver til persienner, og siden, der bliver plukket væk, til natten bagved er alene.
+
+**Det, der blev rettet undervejs**
+- **To tekster stod oven i hinanden** på den side, hvor linjen skiftede. En række forsvinder nu på samme side, som den næste begynder.
+- **Lyset skar gennem ordene** (vandet i VELSIGNELSER). Hullet lukker sig nu omkring teksten.
+- **Himlen var fuld af streger.** Lyst papir får nu ingen, og så er der ro om ordet.
+- **Sommerfuglens gamle omrids** stod tilbage på blomsten. Tag motivet helt væk, før det flyver.
+- **Genkendelige folk fra gaden** med sorte hjerter i en linje om dårlige mennesker. Nu er de beskåret ved halsen.
+- **Smilet kunne ikke ses.** Lyse ansigter skal have lokal kontrast først (`klar()`).
+- **135 MB** ved crf 24. Blyant og korn skal have crf 31.

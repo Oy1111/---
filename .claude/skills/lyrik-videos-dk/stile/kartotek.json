@@ -1317,5 +1317,15 @@
   "opskrift": "§CB",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/det-orange-ark.jpg",
   "ogsaa": "det orange ark orange papir papirklip papercut karton pap orange scene roskilde strøget panorama rejse uden klip papirdukker papirflyver pop op-bog danmarkskort maskine tog kattegat færge skat stempel le hætte kenny"
+ },
+ {
+  "navn": "Flipbogen",
+  "ud": "streg",
+  "kort": "Hele videoen er en flipbog tegnet med blyant efter rigtig film og rigtige fotos. Papiret er koldt og blågråt, og det eneste varme er lyset, der kommer ind gennem hullerne i siden: O'et i LOSSES bliver til solen, flængen bliver til et øje, og på VENDT bliver siden vendt, så den faldende kurve stiger",
+  "sang": "D1ma – Losses",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/flipbog/",
+  "opskrift": "§CC",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/flipbogen.jpg",
+  "ogsaa": "flipbogen flipbog blyant tegning tegnet skitse rotoskop hul i papiret huller lys bag papiret losses d1ma notesblok bladre sider revet papir sommerfugl solopgang bøn alhamdulillah kompas måne smil"
  }
 ]

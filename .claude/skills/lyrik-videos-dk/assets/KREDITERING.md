@@ -331,3 +331,16 @@
 | Louis Vuitton, Nike, Skat, DSB | logoerne tilhører firmaerne | `logoer.json` |
 | 1000-, 500- og 200-kronesedlerne | `template/ting/seddel.py` | – |
 | husene, figurerne, toget, færgen, maskinen, scenen og bogstaverne | lavet i kode | vores egne |
+
+**Flipbogen (D1ma – Losses, 2026-12-31)**
+
+| Hvad | Kilde | Licens |
+|---|---|---|
+| optagelser: øje, bøn, storm, gade, bokser, sol, kram, barnets skridt | Pexels 12041905, 1879456, 12699538, 9944602, 4831582, 4801939, 7218706 | Pexels' licens. Ligger ikke i repoet |
+| fotos: persienne, vand i hænder, myg, venner, gynge, smil, åbne hænder, bøn | Pexels 8571687, 68262, 12972048, 4453153, 4300115, 12474261, 2258248, 34154599 | Pexels' licens. Ligger ikke i repoet |
+| fotos: monark, vækkeur, revnet asfalt, spire, by ved vandet | StockSnap WTHI8VSLLF, 1HDO9I6J22, EAH4L9KSFE, EIQTJEJYF6, SC8D1GTUNJ | CC0. Ligger ikke i repoet |
+| D1ma | musikvideoen *Bellevue* (Tobias Rahim feat. D1MA), 30 sekunders forhåndsvisning fra musiktjenesten | tilhører kunstnerne og pladeselskabet. Ligger ikke i repoet |
+| papirets relief | ambientCG (Paper001) | CC0. Ligger ikke i repoet |
+| الحمد لله | skriften Amiri | SIL Open Font License |
+| 20-kronen | `template/ting/maerker/foto/` | – |
+| timeglasset, lynlåsen, kompasset, månen, fuglene, persiennen og al blyant | lavet i kode | vores egne |

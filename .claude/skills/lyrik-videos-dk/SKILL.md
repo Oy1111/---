@@ -29,7 +29,7 @@ Svar altid på dansk, kort og konkret. Alt om videoerne ligger her: regler, huko
 | Grebene i referencerne med tider, tekst, overgange, rapperen, coverets fire roller | `references/reference-teknik.md` |
 | Hvilken referencevideo viser hvad, og tjeklisten for en ny idé | `references/reference-katalog.md` |
 | Idéer til 62 rigtige sange (12 med billede, kode og nummer) | `stile/ideer.json` (`--ideer`), `stile/12-nye-ideer.jpg`, `template/ide/README.md` |
-| Lodtrækning, look-tjek og alle 130 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
+| Lodtrækning, look-tjek og alle 131 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
 | 3D, når brugeren siger det | skillet **3d-lyric-stil** |
 | Koden til stile fra andre grene | `stile/arkiv/<navn>/` (`HERFRA.md` siger, hvor film og sang ligger) |
 | Opskrift på hver stil, scene for scene (§A til §CB) | `references/scene-opskrifter.md` |
@@ -103,7 +103,7 @@ Reglerne ligger på arbejds-grenene, og en ny session starter ofte fra en gammel
 
 ## 2. Stil-kort (hvilket skill til hvad)
 
-Hele listen med 130 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes frem med `--brug "NAVN"`, også på ord som "ler", "ænder" eller "skak". Rækkerne mærket **3D** bruges kun, når brugeren siger det.
+Hele listen med 131 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes frem med `--brug "NAVN"`, også på ord som "ler", "ænder" eller "skak". Rækkerne mærket **3D** bruges kun, når brugeren siger det.
 
 | Stil | Referencer | Skill |
 |---|---|---|
@@ -164,6 +164,7 @@ Hele listen med 130 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes
 | **Vejmanden** (manden på skiltet for vejarbejde går på arbejde i et nyt dansk vejskilt på hver linje: STOP, tog, P-skive, rundkørsel, motorvej; ægte skilte med refleksfolie foran uskarpe optagelser, undertavlen kommenterer linjen, og skiltet drejer om stolpen og er det næste) | – | dette skill: `template/lys/vejmand/` + opskrift §BZ |
 | **Møntkikkerten** (hele sangen er set gennem en møntkikkert til 20 kr.: hjemme er gråt, drømmen er guld og rosa; kikkerten er et rigtigt foto i lag, der nikker, blinker og får en ven; rigtige fotos, optagelser og rapperens egne videoer bag samme støvede glas, dobbeltsyn, metalblad der falder ned, når tiden er gået) | – | dette skill: `template/lys/moentkikkert/` + opskrift §CA |
 | **Det orange ark** (papirklip med rigtige skygger: ét orange ark blæser fra Strøget til Roskilde og får nyt arbejde på hvert sted, til det lander som Orange Scene; ét kamera uden klip langs et papirpanorama, der er en ring; dag bliver til nat, når beatet skifter) | – | dette skill: `template/lys/papir/` + opskrift §CB |
+| **Flipbogen** (rigtig film og fotos tegnet om med blyant, side for side på koldt papir; det eneste varme er lyset gennem huller i siden, og hullet skifter form fra ord til ord; bladre, rive, vende og blæse siden væk som overgange) | – | dette skill: `template/lys/flipbog/` + opskrift §CC |
 | **Oplysningsfilmen** (ægte sort-hvide film fra 1950'erne, overbelyst op i hvidt, og én rød Dymo-mærkat, der bliver klistret på alt det, sangens ord handler om; 25 filmovergange) | – | dette skill: `template/lys/oplysning/` + opskrift §BU |
 | **Bordet sejler** (**3D**, værtshusbord som skib på natligt hav, set lige oppefra; ord skåret i træet og fyldt med øl og vin, skumskrift på vandet) | – | dette skill: `mand-over-bord/` + opskrift §AT |
 | **Piñataen** (**3D**, alt, sangen nævner, hænger i en snor og bliver slået i stykker på slaget; ordene er skåret i papirflag hen over en malet gård, dag til aften; fest, sommer, spansk) | – | dette skill: `rica/` + opskrift §AU |

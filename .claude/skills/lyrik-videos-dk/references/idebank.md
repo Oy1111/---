@@ -383,6 +383,13 @@ Brugt nu: **en omgang** (bestilling = alt er rundt, §BT). Motoren `template/lys
 - **Kludetæppet** (billedserie, forvandling) · til sange om familie, opvækst og sammenhold. Hver linje er en lap stof fra et bestemt sted: en trøje, et gardin, en håndboldtrøje, en pude. *På omkvædet bliver lapperne syet sammen, og kameraet ser, at tæppet ligger over en, der sover.* · den første lap bliver klippet igen.
 - **Teatret i skoæsken** (sted med ting, afsløring) · til sange om at spille en rolle, om falske venner og om berømmelse. Et lille teater i en skoæske med kulisser på pinde og en lommelygte som spot. *På nøgleordet falder bagvæggen, og man ser hænderne, der flytter det hele.* · tæppet går op igen.
 
+## 3aa. Efter Flipbogen (2026-12-31)
+
+*Flipbogen* viste, at **ét lys kan bære en hel sang**: når kun hullet er varmt, kan alt andet være gråt, og man ser alligevel altid det rigtige sted. Og at en sang med mange ord kan holdes samlet af *måden*, den er tegnet på. Brugt nu: flipbog, blyant, hul i papiret, O der bliver til solen, timeglas, puls som flænge, måne der bliver til et smil.
+
+- **Kvitteringsrullen** (tæller, næsten ingenting) · til sange om penge, gæld og hvad noget koster. Én lang kvittering løber ud af maskinen på slaget, og hver linje er en vare med pris, i rigtigt lys og krøllet papir. *På nøgleordet kommer der en vare, som koster 0,00.* · totalen bliver revet af, og rullen begynder igen.
+- **Røntgenbilledet** (afsløring, tæt på tingen) · til sange om at skjule noget, om smerte og om hvad der er indeni. Hver ting ligger i et lyspanel og bliver gennemlyst: en jakke, en kuffert, en hånd, et hjerte. *På nøgleordet ser man den ene ting, der ikke skulle være der.* · panelet blinker, og den første ting ligger der igen.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |
