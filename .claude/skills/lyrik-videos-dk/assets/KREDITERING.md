@@ -309,3 +309,15 @@
 | Danmarkskortet | Natural Earth, 1:10m | frit (public domain) |
 | skriften på skiltene | Overpass (Red Hat), `ting/ttf/overpass-800.ttf` | SIL OFL 1.1 |
 | skiltene, manden, toget, lagkagen, champagnen | lavet i kode efter de danske færdselstavler | vores egne |
+
+**Møntkikkerten (ZK – Udsigt, 2026-12-31)**
+
+| Hvad | Kilde | Licens |
+|---|---|---|
+| møntkikkerten | Pexels 14749287 | Pexels' licens (fri til brug). Ligger ikke i repoet |
+| fotografier: Rotterdam, mølle, Christiansborg, blok med tændte vinduer, betonblok, blok i sne, havnen i Marbella, sejlskib, yacht i solnedgang, megayacht, to venner bagfra, to måger, surikater, to katte, fly | Pexels 5402027, 6470641, 14677240, 17572911, 7245551, 30079891, 2405648, 18168023, 34053333, 27628884, 38375466, 28186125, 19050681, 14423668, 33384361, 18384349, 19046666, 9623271 | Pexels' licens. Ligger ikke i repoet |
+| optagelser: København, bjerg, tåge, vinduer om natten, solopgang, kælder, ur, champagne | Pexels 7750611, 2109907, 2818558, 9431644, 12976938, 19217898, 7033607, 8967914 | Pexels' licens. Ligger ikke i repoet |
+| ZK | hans egne musikvideoer *Solskin* og *Po Po* (forhåndsvisninger fra musiktjenesterne) | tilhører ZK og pladeselskabet. Ligger ikke i repoet |
+| Rolex Datejust, dankortet, 20-kronen og sedlerne | `template/ting/` | mærkerne tilhører firmaerne |
+| Danske Bank | logoet tilhører banken | `logoer.json` |
+| linsen, støvet, navneskiltet, solstrålerne | lavet i kode | vores egne |

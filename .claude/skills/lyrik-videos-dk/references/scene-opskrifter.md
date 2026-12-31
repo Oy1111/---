@@ -2497,3 +2497,69 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - **Boblerne var flade prikker.** Champagnen er nu en gylden væske med tynde perler og skum i kanten.
 - **Mudderet lignede leopardskind.** Lys på en blød højde gjorde det vådt.
 
+## §CA Møntkikkerten (ZK – Udsigt, 2026-12-31)
+
+**Idéen i én sætning:** det koster 20 kr. at se udsigten, så hele sangen bliver set gennem en møntkikkert.
+
+**Hvorfor den virker:** sangen hedder *Udsigt* og handler om at drømme sig væk fra et sted uden penge. En møntkikkert er netop udsigt mod betaling, og når tiden er gået, bliver det sort. *Tiden er penge* er dens regel. Hjemme ses i gråt, drømmen i guld og rosa, så farven fortæller, hvor vi er.
+
+**Hvad der bærer den:** kikkerten på fotoet har et ansigt. Den nikker, når den svarer, blinker med ét øje på *du forstår, hvad jeg mener*, får en ven på *gahba* og stirrer igen, når *Danske Bank* spørger.
+
+**Lodtrækningen** gav *lys*, lommelygte, sort-hvid med én farve, cover *slet ikke*, form *søgning* og ord, der ligger der på forhånd. Lommelygten blev til linsen, for den er også en rund plet i mørket, og sangen handler om at se langt, ikke om at lede tæt på.
+
+**Udsnittet:** 101 slag i minuttet. Takt 4-23 (hook, "penge, magt", hele vers 1 til "tiden er penge, ja") + takt 52-55 (broen "jeg vil bare gerne fortælle dig") = 24 takter = 57,03 s = 1711 billeder. Hooken går lige over i broen, og broens "synger med mig" går lige over i "vi drømmer alle". Vers 2 og de sidste omkvæd er ikke med.
+
+**Udseendet:** 19 rigtige fotos, 8 optagelser og 5 klip fra ZK's egne to musikvideoer, alle bag det samme glas med støv, fnug og en mørk rund kant. Look-tjek: farve 0,093 (referencerne 0,093), kanter 0,073 (0,075), lys og skygge 0,40 (0,42). "Rolige flader" gav 0,11 på grund af kornet. Accepteret med øjnene.
+
+| Tid | Linje | Det, man ser | Skift |
+|---|---|---|---|
+| 0,0 | – | en 20-krone falder i slidsen, og øjnene går op | – |
+| 0,4 | Vi drømmer alle om at komme **væk** | den grå blok i sne | ind gennem øjet |
+| 2,2 | **herfra** | flyet letter hen over ordet, der er skrevet på himlen | sving op |
+| 2,9 | **Hollanda** | møllen drejer foran ordet | sving |
+| 4,1 | **Rotterdam** | ordet står bag Erasmusbroen | sving |
+| 5,2 | **udsigt** | København i solnedgang | fokus |
+| 5,7 | **champagne** | den bliver skænket på slaget | bladet klapper |
+| 6,9 | med min **gahba** | to venner set bagfra i aftensol | sving |
+| 8,1 | med min **gahba** (to gange) | kikkerten får en ven, og de nikker i takt | ud gennem øjet |
+| 10,2 | **penge** | danske sedler regner over byen | ind |
+| 10,6 | **magt** | spiret på Christiansborg | sving op |
+| 10,9 | **kokaina** | et snebjerg, og et dankort skraber i sneen | zoom |
+| 12,5 | du forstår, hvad jeg **mener** | kikkerten blinker med ét øje foran vinduer om natten | hvid |
+| 14,9 | penge, magt, **kokaina** | sedler, spiret, og flyets hvide stribe | ind, sving, klap |
+| 17,3 | De vil bare have noget **finere** | et gammelt sejlskib, så en megayacht | sving |
+| 19,4 | **khoya khoya** | en måge kigger | fokus |
+| 20,9 | alt for meget **larm** | mågen skriger ind i linsen | zoom |
+| 21,6 | vi havde ikke **noget** | kun tåge | hvid |
+| 22,6 | tiderne var **stramme** | blænden strammer til et lille hul | – |
+| 23,8 | **Danske Bank**, spørg hvor jeg har pengene fra | bankens egen kikkert kigger igen og kommer tættere på | klap |
+| 25,9 | jeg siger **slap af** | katten gaber | sving |
+| 27,1 | jeg skal nok **forklare** | ZK på taget (hans egen video) | fokus |
+| 28,7 | navnet er **Zaman** … bedre kendt som **ZK** | navneskiltet på kikkerten vender, og han står foran ZK | ud og ind |
+| 31,1 | om natten er vi **på** | vinduerne tænder på ordet | klap |
+| 32,0 | om morgenen er vi **ædru** | solopgang, så champagne | hvid |
+| 33,3 | der, hvor jeg kommer fra, er alt **lay low** | vinduerne slukker et for et | klap |
+| 35,7 | **flasher** du for meget | Rolex med et glimt | klip |
+| 36,6 | er du langt fra at være **tæt på** | yachten langt væk, så helt tæt på uret | zoom |
+| 38,2 | de går i **chok** | surikaterne vender sig | zoom |
+| 39,0 | når jeg **vælter ind** | ZK til hest (hans egen video) | sving |
+| 40,4 | de kan ikke tåle at **se** … **skinne** | han står på taget, linsen får solbriller, og han bliver til modlys | fokus |
+| 42,8 | hallo, **slap af** | en anden kat strækker sig | hvid |
+| 43,7 | lad mig gøre **min ting** | ZK i liften | sving |
+| 45,4 | tiden er **smart** | uret, og blænden er ved at lukke | klap |
+| 46,4 | tiden er **penge**, ja | klokken bliver til en 20-krone, den falder i, og kikkerten åbner igen | sort |
+| 48,5 | jeg vil bare gerne **fortælle dig** | kikkerten foran vinduerne | nat |
+| 50,8 | om de dage nede i **kælder** | den tomme kælder | ind |
+| 52,5 | nu står jeg **helt stiv** | havnen i Marbella med dobbeltsyn | klap |
+| 53,6 | her i **Marbella** | agterspejlet, hvor der står MARBELLA | – |
+| 55,6 | og min gahba **synger med mig** | de to kikkerter med LIKE, FØLG og SKRIV, og mønten er på vej | ud, loop |
+
+**Min tolkning, sagt til brugeren:** *stiv* er dobbeltsyn, *kokaina* er sne og en hvid stribe på himlen, og *Danske Bank* er en kikkert, der kigger igen.
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Ansigtet stod to gange i øjet,** fordi kanten blev spejlet. Billedet fylder nu altid hele øjet.
+- **Ord stod kun 0,1 s.** `_tider()` lader linjen stå, til den næste begynder. Hører to linjer sammen, så lad dem stå sammen (*de kan ikke tåle at se / en perker skinne*).
+- **HERFRA forsvandt i tågen.** Optagelsen af flyet var for svag, så det blev en silhuet af et rigtigt fly.
+- **Mønten lignede en stak tallerkener,** da den drejede inde i sin egen sløring.
+- **FORKLARE dækkede ZK's ansigt.** Står rapperen højt i sit eget klip, så læg linjen på benene (y 1020) i stedet for øverst.
+- **To stykker af filmen manglede efter renderingen,** fordi flyets stribe gav et ganske lille negativt tal opløftet i 0,8. Tæl stykkerne, før de bliver samlet.

@@ -1297,5 +1297,15 @@
   "opskrift": "§BZ",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/vejmanden.jpg",
   "ogsaa": "vejmanden vejskilt vejskilte skilt skiltet manden på skiltet vejarbejde pictogram piktogram a39 stop tog rundkørsel p-skive parkering motorvej skovl grave knokle arbejde hele dagen ukendt kunstner undertavle refleks trafikspejl cillit bang ipren kage"
+ },
+ {
+  "navn": "Møntkikkerten",
+  "ud": "lys",
+  "kort": "Hele sangen er set gennem en møntkikkert, der koster 20 kr.: hjemme er gråt, drømmen er guld og rosa. Kikkerten er et rigtigt foto i lag med et ansigt, der nikker, blinker og får en ven. Fotos, optagelser og rapperens egne videoer ligger bag det samme støvede glas, og bladet falder ned, når tiden er gået",
+  "sang": "ZK – Udsigt",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/moentkikkert/",
+  "opskrift": "§CA",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/moentkikkerten.jpg",
+  "ogsaa": "møntkikkerten kikkert kikkerten møntkikkert udsigt zk linse linsen øje øjne briller udsigtspunkt mønt 20 kr tid er penge drøm rejse hollanda rotterdam marbella blænde rundt billede støv på glasset måge surikat"
  }
 ]

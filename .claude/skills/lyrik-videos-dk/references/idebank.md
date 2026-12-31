@@ -369,6 +369,13 @@ Brugt nu: **en omgang** (bestilling = alt er rundt, §BT). Motoren `template/lys
 - **Nødudgangen** (rejse, forvandling) · til sange om at komme væk, om natteliv og om at blive jagtet. Den grønne mand på EXIT-skiltet løber gennem alle lysskilte i et tomt storcenter om natten. *På nøgleordet løber han ud af skiltet og efterlader et hvidt hul.* · han løber ind i det første skilt igen.
 - **Sikkerhedsfolderen** (skærm i brug, fortælling) · til sange om fly, fald, kærlighed og risiko. Folderen i flysædets lomme viser linjerne trin for trin med pile og numre. *På omkvædet begynder kabinen omkring den at ryste, og masken falder ned foran billedet.* · folderen bliver foldet sammen og åbnet igen.
 
+## 3æ. Efter Møntkikkerten (2026-12-31)
+
+*Møntkikkerten* viste, at **en ting med et ansigt kan spille hovedrollen uden at være tegnet**: to linser og en hals er nok til, at den kan nikke, blinke og blive forbavset. Og at **ét glas foran alt gør billeder fra tyve steder til den samme film**. Se efter andre ting med ansigt: stikkontakter, parkometre, vaskemaskiner, biler forfra, hængelåse. Brugt nu: kikkert, linse, mønt, blænde, der lukker.
+
+- **Dørtelefonen** (portræt, søgning) · til sange om at komme på besøg, om falske venner og om at være hjemme alene. Alle linjer er folk, der ringer på: et navn på knappen, en lille fisheye-skærm og en summer. *På nøgleordet bliver der trykket på alle knapper på én gang, og hele opgangen svarer.* · den første knap lyser igen.
+- **Parkometret** (tæller, afsløring) · til sange om tid, penge og et forhold, der er ved at løbe ud. Ruden tæller ned, og hver mønt er et minde, der giver ti minutter mere. *På omkvædet er der ikke flere mønter, og bøden kommer op bag viskeren.* · den første mønt falder i.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

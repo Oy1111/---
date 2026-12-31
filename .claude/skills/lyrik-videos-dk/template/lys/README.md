@@ -83,6 +83,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Toogtredivte sted, hele videoen:** `vejmand/` er ægte danske vejskilte i ægte lys og en lille mand med led, der bor på dem (Vejmanden, Hele dagen, §BZ). Metalplader med refleksfolie, der kaster forlygter tilbage, buler, snavs, stolpe og undertavle. Et enkelt skilt kan lægges ind i alle andre stile, når teksten siger *stop*, *tog*, *hjem*, *vej* eller en by. Se `vejmand/README.md` og `vejmand/start.py`.
 
+**Fireogtredivte sted, hele videoen:** `moentkikkert/` er en kikkert med ansigt og et glas, som hele verden bliver set igennem (Møntkikkerten, Udsigt, §CA). Rund blænde med fordrejning, farvekant, støv og fnug, dobbeltsyn og et metalblad, der falder ned. `linse()` kan lægges foran alt i de andre stile, når teksten siger *se*, *langt væk* eller *spotter*. Se `moentkikkert/README.md` og `moentkikkert/start.py`.
+
 ## I gang
 
 ```bash
