@@ -234,9 +234,16 @@ def s_traad(t):
         q = flade(g); O = oven(O, q)
     return T_TRA0.paa(T_TRAA.paa(O, t, lambda i, o, tt: sv(i, tt)), t)
 T_BEV = Tx([(84, 262, "MEN DE HAR IKK' NOGET", [w('men', 2), w('de'), w('har', 4), w('ikk', 2), w('noget')]), (270, 384, 'BEVIS', [w('bevis')])], 31.12)
+def fyldt(q):
+    """tasken er åben, så den bliver fyldt med penge: krøllede sedler i åbningen med skygge langs kanten"""
+    h, w_ = q.shape[:2]; r = np.random.default_rng(6); PO = [(.215, .275), (.30, .385), (.40, .475), (.50, .555), (.615, .632), (.655, .575), (.735, .485), (.775, .405), (.62, .30), (.48, .205), (.38, .155), (.29, .19), (.24, .225)]; pl = sti([(x * w_, y * h) for x, y in PO])
+    def g(c):
+        c.clipPath(pl, skia.ClipOp.kIntersect, True)
+        for i in range(34): u, v = r.uniform(.0, 1), r.uniform(-1, 1); x, y = bl(.28, .70, u), bl(.24, .53, u); seddel.en(c, (x + v * .085) * w_, (y - v * .10) * h, r.uniform(.27, .34) * w_, (1000, 1000, 500, 1000, 200)[i % 5], rz=38 + r.uniform(-40, 40), rx=r.uniform(-45, 45), ry=r.uniform(-45, 45), boej=r.uniform(.05, .1), fase=r.uniform(0, 6), n=(12, 3), amb=.55, skygge=(4, 8, 9, .6))
+    m = flade(lambda c: c.drawPath(pl, P((255, 255, 255))), w_, h)[..., 3]; k = flade(g, w_, h); d = np.clip(cv2.distanceTransform((m > .5).astype(np.uint8), cv2.DIST_L2, 5) / 95, .12, 1)[..., None]; o = q.copy(); o[..., :3] = o[..., :3] * (1 - k[..., 3:]) + k[..., :3] * d * .78; Y, X = np.mgrid[0:h, 0:w_]; v = ((Y > .845 * h) & (X > .56 * w_)).astype(f32); o *= (1 - cv2.GaussianBlur(v, (0, 0), 3))[..., None]; return o.astype(f32)
 @lru(None)
 def _sprite(n):
-    q = groen(n); a = q[..., 3] > .5; y, x = np.nonzero(cv2.morphologyEx(a.astype(np.uint8), cv2.MORPH_OPEN, np.ones((9, 9), np.uint8))); return q[y.min():y.max() + 1, x.min():x.max() + 1] if len(y) else q[:40, :40] * 0
+    q = groen(n); a = q[..., 3] > .5; y, x = np.nonzero(cv2.morphologyEx(a.astype(np.uint8), cv2.MORPH_OPEN, np.ones((9, 9), np.uint8))); q = q[y.min():y.max() + 1, x.min():x.max() + 1] if len(y) else q[:40, :40] * 0; return fyldt(q) if n == 'taske' and len(y) else q
 def sprite(O, n, x, y, b, rot=0., a=1., lys=1., sk=None, slr=0.):
     q = _sprite(n); h, w_ = q.shape[:2]; k = b / w_
     if k < .5: s = min(.5 / k, 8); q = cv2.resize(q, None, fx=1 / s, fy=1 / s, interpolation=cv2.INTER_AREA); h, w_ = q.shape[:2]; k = b / w_
