@@ -31,6 +31,7 @@ ROD=$ROD bash $D/../vaerktoej/byg.sh $D/eksempel/film.py navn 1702
 | `kabine(t, bag, …, sving, skaerm_, lk)` | kabinen med rattet som eget lag, stemningslyset i instrumentbrættet, rapperen i bakspejlet og byen bag ruden |
 | `forrude`, `siderude`, `spejl` | de tre andre pladser i bilen med en video bag |
 | `visker`, `sedler_rude`, `persienne`, `fake`, `dug`, `nik`, `sidespejl`, `blitzfoto`, `bi`, `bokeh` | hændelserne: viskeren gør ruden skarp, tusindlapper på ruden, persiennen klapper i, neon på ruden, skrift i duggen, nikkehunden, fjender i sidespejlet, fartkameraet, humlen på spejlet, byens lys ude af fokus |
+| `ny_chauffoer(t, t0)` med `ny.py` | et foto-ægte menneske bag rattet: billede af AI, rigtig optagelse af gaden bag ruden, den ægte stjerne på rattet, og hoved, skuldre og hænder, der bevæger sig (`references/ai-video.md` §3c) |
 | `WHIP`, `ZOOM`, `BLINK` | overgangene: kameraet drejer hovedet, går tæt på, eller lyset slår |
 
 **Et rigtigt foto bliver til en plade med lag** (`amg.py`): 1) foto → AI med `ref`: "the same car interior at night in a tall vertical picture"; 2) udsnit af rattet → AI: "remove the steering wheel, keep everything else identical"; 3) ruder og rat tegnes op som polygoner efter et gitter på billedet; 4) mærket tages fra det rigtige foto. Det samme kan gøres med en butik, et værelse, et tog eller et fly.

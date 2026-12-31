@@ -21,6 +21,7 @@
 - **Skal en linje vise noget, som hverken musikvideoen eller et foto har, så lav et AI-klip, uden at spørge:** `python3 stile/ai_video.py plan.json mappe`. Det sker her på maskinen, gratis og uden konto. Start det i baggrunden, så snart scene-planen er skrevet. 3-8 klip i en hel video.
 - **AI-billeder til plader og startbilleder:** `python3 stile/ai_billede.py plan.json mappe`. En rude, et spejl eller en skærm laves grøn og skæres ud, og en video lægges bag. Den kan også rette i et foto (`ref`).
 - **Se efter mærkerne på hvert AI-billede** (brugeren 2026-12-31 om natten: "KAN DU SE BIL LOGOEDE HER DU SKAL LAVE TIL MERCEDES / LIGESOM HER"). AI finder på falske logoer. Brug et rigtigt foto af den rigtige bil som plade, eller læg det ægte mærke ovenpå.
+- **Et menneske eller dyr tæt på må ikke ligne AI** (brugeren 2026-12-31 om hunden bag rattet: "lav det så det er en releastisk chafør … så det ikke ligner ai"). Brug ét foto-ægte billede, en rigtig optagelse bagved og vores egen bevægelse, aldrig et AI-klip: skillets `references/ai-video.md` §3c.
 - **Aldrig AI af rapperen selv eller andre rigtige mennesker.** Tekst, logoer og penge er altid vores egne, aldrig AI.
 - **Ingen gamle arkivfilm** som i Hverdagsting, medmindre brugeren siger "Oplysningsfilmen" eller beder om gammel film.
 - Er der AI-klip i, så sig til brugeren, at "AI-genereret indhold" skal slås til i TikTok. Alt om det: skillets `references/ai-video.md`.

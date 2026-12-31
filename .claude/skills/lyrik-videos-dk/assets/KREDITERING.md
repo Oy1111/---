@@ -251,6 +251,7 @@
 | de andre billeder | FLUX.2 klein 4B, lavet på maskinen | Apache 2.0 |
 | AI-klippene | LTX-Video 2B 0.9.8 distilled, lavet på maskinen | LTX-Videos licens. AI skal siges højt: slå "AI-genereret indhold" til |
 | rapperen, banden, koncerten | Apples smagsprøver af *Safeman* og *Stjerneskud* | tilhører kunstnerne og pladeselskabet. Kun i videoen, ikke i repoet |
+| gaden bag den nye chauffør | Pexels, video 3554563 | Pexels-licens (fri til brug) |
 | humlebien | iNaturalist, foto 716505768, (c) William Harland, klippet fri | CC BY 4.0 |
 | Mercedes-Benz, AMG, Jack Daniel's | logoerne tilhører firmaerne | `logoer.json` |
 | duftetræet, brevet, skærmene, sedlerne | lavet i kode og AI, eget tryk | vores egne |

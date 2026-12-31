@@ -132,7 +132,7 @@ def brev(c, nr):
     """selve ordene på arket (900 x 640)"""
     f = (24, 26, 44); n = 'caveat-700'
     if nr == 1: txt(c, 'JEG SIGER OP', 460, 300, 150, f, n); txt(c, 'Kør selv.', 60, 480, 104, f, n, just='v'); txt(c, 'Chaufføren', 850, 590, 120, f, 'reenie', just='h'); c.drawPath(sti([(500, 606), (640, 598), (860, 612)], False), P(f, .8, 5))
-    else: txt(c, 'JEG SIGER', 40, 250, 168, f, n, just='v'); txt(c, 'OGSÅ OP', 40, 420, 168, f, n, just='v'); txt(c, 'Vov.', 40, 570, 110, f, n, just='v'); [c.drawOval(R(600 + x * 1.35, 330 + y * 1.35, 600 + (x + w) * 1.35, 330 + (y + h) * 1.35), P((52, 34, 26), .92)) for x, y, w, h in ((30, 80, 130, 104), (-22, 20, 50, 72), (40, -26, 52, 78), (104, -26, 52, 78), (164, 22, 50, 72))]
+    else: g = (120, 22, 30); txt(c, 'JEG SIGER', 60, 250, 172, g, 'reenie', just='v'); txt(c, 'OGSÅ OP', 60, 420, 200, g, 'reenie', just='v'); txt(c, 'Den nye', 850, 575, 120, g, 'reenie', just='h'); c.drawPath(sti([(560, 596), (700, 588), (866, 600)], False), P(g, .8, 5))
 @lru(None)
 def _bi(): return til_skia(cv2.cvtColor(cv2.imread(ROD + 'bi.png', -1), cv2.COLOR_BGRA2RGBA))
 def bi(I, t, t0, x, y, b=250):
@@ -222,8 +222,8 @@ def scene(t):
     if t < 39.56: return lys(nik(t, 37.24, 38.55), t, ROED if t > 38.7 else MAG, GULD, .30, 1.05, .25, .5)
     if t < 41.52: M = matr('instrument', 1.08 + .08 * (t - 39.56), .5, .56, 0, 540, 1005); q = vis('instrument', M); u, a = skaerm(None, 'instrument', M, 1400, 560, ui_garanti(t, 40.94)); O = lys(q[0], t, GULD, GULD if t < 40.94 else ROED, .55, 1.05); return O * (1 - a) + u * a + sloer(u * a, 44, 6) * .55
     if t < 43.92: return sidespejl(t, 41.52)
-    # ---- omkvæd 2: hunden kører, og så siger den også op
-    if t < 45.44: I = klip('hundkoer', t - 43.92); return fuld(t, I, .5, .5, 1.02 + .03 * (t - 43.92), 1.0, k=.12)
+    # ---- omkvæd 2: der er kommet en ny chauffør, og så siger han også op
+    if t < 45.44: return lys(ny_chauffoer(t, 43.92), t, MAG, GULD, .05, 1.0, .12, .2)
     if t < 47.26: return s_samme(t, ['FREDAG', 'LØRDAG', 'SØNDAG', 'MANDAG'], 45.44, 'morgen')
     if t < 48.26: O, M = kabine(t, klip('morgen', t - 47.26), 1.24, .5, .50, lk=(ROED, GULD, .45)); O = smaa(O, t, M, 4, *SPK, 62, 58); return fald(t, MT[4], 560, 505, 590, 4, I=O, ud=48.12)
     if t < 49.94: O, M = s_saede(t, 48.26, 2); m = 1 - .90 * (ss(49.64, 49.69, t)) * (1 - ss(49.84, 49.91, t)); return O * m
@@ -234,6 +234,26 @@ def scene(t):
     if t < 54.84: O, M = spejl(t, klip('maske', t - 53.76), 1.0, .52, .73, 1.10 + .08 * (t - 53.76), .5, .505, 0., 1.0, flip=False); O = lys(O, t, k=.25, slag=.22, lampe=.4); x, y = pt(M, 384, 690); return bi(O, t, 54.00, x + 20, y + 6, 235)
     if t < 55.76: O, M = s_saede2(t, 54.84); return penge(O, t, [54.92, 55.08, 55.21, 55.34, 55.50, 55.68], 540, 960, (270, 210), 500, 5)
     return s_start(t)
+def _boej(X, Y, cx, cy, rx, ry, gr, dx=0., dy=0., p=2.2):
+    """et blødt område af billedet drejes gr grader og flyttes (dx, dy). Udenfor er alt stille"""
+    m = np.exp(-(((X - cx) / rx) ** 2 + ((Y - cy) / ry) ** 2) ** p); return m, math.radians(gr), dx, dy
+@lru(None)
+def _nyp():
+    P_ = cv2.imread(ROD + 'npl/ny.png', -1); G_ = cv2.imread(ROD + 'npl/ny_glas.jpg'); return P_[..., [2, 1, 0, 3]].copy(), G_[..., ::-1].copy()
+def ny_chauffoer(t, t0):
+    """den nye chauffør: ægte billede, ægte gade. Han retter rattet, trækker vejret og lader hovedet falde på FUCK"""
+    u = t - t0; P_, G_ = _nyp(); s = 1.075 + .030 * u; k = W / 704 * s; rx = 1.6 * math.sin(t * 9.1) + 1.0 * math.sin(t * 15.7); ry = 1.8 * math.sin(t * 7.3 + 1) + 1.1 * math.sin(t * 17.9); ox = 540 - 366 * k + rx; oy = 960 - 628 * k + ry + 58; X = (XX - ox) / k; Y = (YY - oy) / k          # billedets sted i pladen, med en håndholdt rystelse
+    fald_ = ss(44.52, 44.86, t) + .22 * math.exp(-(t - 44.86) * 7) * math.sin((t - 44.86) * 20) * (t > 44.86); suk = ss(43.95, 44.40, t) - 1.5 * ss(44.46, 44.90, t); rat = 2.6 * math.sin(u * 3.3 + .4) + .5 * math.sin(u * 9.)
+    mx, my = X.copy(), Y.copy()
+    for (m, a, dx, dy), (px, py) in ((_boej(X, Y, 200, 520, 215, 235, 3.1 * fald_, 1.0 * fald_, 3.0 * fald_), (178, 735)), (_boej(X, Y, 545, 800, 150, 150, rat, p=3.), (545, 800)), (_boej(X, Y, 190, 900, 330, 190, 0, 0, -2.6 * suk, p=1.6), (0, 0))):
+        vx, vy = X - px, Y - py; c, s_ = math.cos(-a), math.sin(-a); mx += m * (vx * c - vy * s_ - vx - dx); my += m * (vx * s_ + vy * c - vy - dy)
+    q = cv2.remap(P_, mx * 2, my * 2, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(f32) / 255; g = cv2.remap(G_, X * 2, Y * 2, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(f32) / 255
+    b = klip('lygter', u + .1); x, y = ox + 512 * k, oy + 585 * k; B = laeg(b, x + rx * .6, y + ry * .6, 500 * k, .5, .54); a = q[..., 3:]
+    # gadelygterne stryger hen over ham, forfra og bagud, som når bilen kører under dem
+    L = np.zeros((H, W, 1), f32)
+    for i in range(-1, 4): f = (u - .05 - i * .5454) / .62; x_ = 1250 - 1500 * f; L += (np.exp(-((XX + .35 * (YY - 960) - x_) / 210) ** 2) * (1. if 0 < f < 1 else 0) * min(1, max(0, f) * 6) * min(1, max(0, 1 - f) * 6))[..., None]
+    I = q[..., :3]; l = (I @ LUM)[..., None]; I = np.power(np.clip(I, 0, 1), 1.22) * (.66 + .74 * L * np.array([1.0, .84, .62], f32)); l = (I @ LUM)[..., None]; I = I * .86 + .14 * l; I = I / (1 + .30 * np.maximum(I - .45, 0) * 2); O = I + (B * 1.15 + g * (.55 + .5 * L)) * (1 - a); O = O + sloer(B * (1 - a), 34, 6) * .30
+    d = ss(120, 620, YY)[..., None]; return O * (.22 + .78 * d) * (1 - .35 * ss(1560, 1900, YY))[..., None]
 OEJ = dict(bag2=(.735, .385, 1.55), bag3=(.735, .435, 1.55))
 def fuld(t, I, fx, fy, s, g=1., v=MAG, h=GULD, k=.45):
     """et klip i hele skærmen, i bilens farver"""

@@ -81,6 +81,18 @@ FLUX.2 klein 4B (Apache 2.0, gratis, ingen konto). **Et stillbillede er tit bedr
 - Skriv samme lys i alle prompts ("faint magenta light from the left and warm golden light from the right, very dark, 35mm film grain"), så hører billederne sammen. Slagene og farveskiftene lægges på bagefter (`lys()`).
 - Pladerne gøres dobbelt så store med realesr (`plader.py`, 4-5 s stykket), så kameraet kan gå tæt på.
 
+## 3c. Et menneske, der ikke ligner AI (brugeren 2026-12-31: "så det ikke ligner ai")
+
+En AI-video af et menneske eller et dyr tæt på kan altid ses. Det her kunne ikke:
+
+1. **Ét billede med `ai_billede.py`, set bagfra eller fra siden.** Prompten er skrevet som et dokumentarfoto: "Candid documentary photograph shot on a Sony A7S III with a 35mm f/1.8 lens at ISO 6400, available light only, natural skin with pores and stubble, real fabric creases and lint, slight sensor noise, no retouching". Giv `ref` med pladen, så bilen er den samme. Lav to eller tre, og tag den, hvor hænderne er rigtige (134 s pr. stk. på 704x1232 med `ref`). Personen er opdigtet, aldrig en rigtig.
+2. **Skær ruderne ud, og læg en RIGTIG optagelse bag.** Pexels har dem gratis: websøg "pexels video …", tag tallet sidst i adressen, og hent `https://videos.pexels.com/video-files/ID/ID-hd_1920_1080_30fps.mp4` (eller 25, 24, 50, 60 fps og 1080_1920). Gør den uskarp med en rund kerne på det lineære lys, så lygterne bliver til runde pletter som i et rigtigt objektiv.
+3. **Bevægelsen er vores egen, på fotoet** (`_boej` og `ny_chauffoer` i `chauffoer/eksempel/film.py`): hovedet synker 3 grader på ordet, skuldrene løftes 3 px, hænderne retter rattet 2-3 grader, kameraet ryster 2 px, og gadelygterne stryger hen over ham forfra og bagud.
+4. **Hold det mørkt.** For meget lys på huden gav den glatte AI-hud. Fjern kun støj i mørket, og lad porer og skægstubbe være.
+5. **Mærket på rattet er altid opdigtet.** Læg det ægte fra fotoet ovenpå, i rattets vinkel.
+
+Hele fotos af rigtige chauffører findes også, men i andre biler og forfra, så de passede ikke ind i brugerens Mercedes.
+
 ## 4. Endnu flottere AI-klip: Higgsfield (kræver, at brugeren selv slår det til)
 
 - Brugeren har en gratis konto med 10 credits (2026-12-30). Den forbindelse, der er her, kan kun læse. Den fulde lægges til af brugeren selv på https://higgsfield.ai/mcp?tab=claude

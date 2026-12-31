@@ -170,5 +170,13 @@
   "seed": 7,
   "ref": "ROD/nat_rat.png",
   "prompt": "Remove the steering wheel completely so the digital instrument cluster, the dashboard and the dark footwell behind it are fully visible. Keep everything else in the photo exactly identical, same dark night lighting."
+ },
+ {
+  "navn": "ch_b",
+  "b": 704,
+  "h": 1232,
+  "seed": 23,
+  "ref": "ROD/amg_nat_ref.png",
+  "prompt": "Photo taken from the back seat of this same Mercedes-AMG car at night, looking forward: a human chauffeur, a man in his fifties, sits in the driver's seat on the left, seen from behind and slightly from the side so only his ear, cheek and the back of his neck are visible. He wears a plain black peaked chauffeur cap, a black wool suit jacket and a white shirt collar, short grey hair at the neck. His right hand in a thin black leather glove rests on top of the red leather steering wheel. The red leather backrest and headrest of his seat are between the camera and him. The windshield glass is a flat solid pure chroma green surface. Faint magenta light from the left and warm golden street light from the right on his cap and shoulder. Vertical composition, the upper third is only the dark car ceiling. Candid documentary photograph shot on a Sony A7S III with a 35mm f/1.8 lens at ISO 6400, available light only, natural skin with pores and stubble, real fabric creases and lint, slight sensor noise, no retouching, not CGI, not a render."
  }
 ]
