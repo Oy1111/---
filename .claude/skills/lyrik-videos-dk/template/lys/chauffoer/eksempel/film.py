@@ -96,13 +96,20 @@ def studiebag(t, t1=18.50):
     if B is None: return klip('studie', t - 17.7)
     B = B.astype(f32) / 255; h, w = B.shape[:2]; k = w / 640; on = (1. if (t - t1) > .09 or .02 < (t - t1) < .05 else .25) if t > t1 else 0.; q = flade(lambda c: (c.scale(k, k), c.drawRect(R(238, 244, 409, 320), P((18, 10, 12))), c.drawRect(R(243, 249, 404, 315), P((232, 22, 34) if on else (58, 26, 30))), txt(c, 'STUDIET', 323.5, 303, 58, (255, 240, 232) if on else (120, 84, 84), 'anton')), w, h); O = B * (.30 + .75 * on); O = O * (1 - q[..., 3:]) + q[..., :3] * (1 if on == 0 else .5 + .6 * on); y, x = np.mgrid[0:h, 0:w].astype(f32) / k; O = O + on * .38 * np.exp(-((x - 323) / 150) ** 2 - ((y - 285) / 95) ** 2)[..., None] * np.array([1., .10, .12], f32); return (np.clip(O, 0, 1) * 255).astype(np.uint8)
 def dunkel(I, g=1.6, k=.92): return (np.power(I / 255., g) * k * 255).astype(np.uint8)          # mindre dis, mørkere nat
+def glat(n, k):
+    """billede nr. k i klippet, også mellem to billeder: til langsom gengivelse"""
+    i = int(k); a = k - i; A, B = _jpg(ROD + f'vf/{n}/{i + 1:04d}.jpg'), _jpg(ROD + f'vf/{n}/{i + 2:04d}.jpg'); return cv2.addWeighted(A, 1 - a, B, a, 0)
+def gade_ren(u, fra=1, v=5.2, u0=1.05):
+    """gaden i første og sidste billede: kun den rolige del af klippet, før AI'ens egen visker kommer, og et kamera, der kører fremad hen over loopet"""
+    B = glat('gade', fra + (u + u0) * v); h, w = B.shape[:2]; z = 1 + .055 * (u + u0); return cv2.warpAffine(B, np.float32([[z, 0, w * .5 * (1 - z)], [0, z, h * .52 * (1 - z)]]), (w, h))
+def gade_regn(u): return gade_ren(u, 75, 7.4, 0.)          # slutningen af klippet: samme gade med dråber i luften
 def gade(t, d=0.): return klip('gade', t + d)
 def s_start(t):
     """bilen vågner: rattet drejer selv. Kameraet ligger ens i første og sidste billede"""
-    u = t if t < 28 else t - SEK; s = 1.0 + (.10 * ss(0, 2.0, u) if u >= 0 else .10 * ss(0, 1.2, -u)); return kabine(t, gade(u if u >= 0 else 2.6 + u), s, .5, .50, .35 * math.sin(u * 1.3), sving=20 * math.sin(u * 2.4))[0]
+    u = t if t < 28 else t - SEK; s = 1.0 + (.10 * ss(0, 2.0, u) if u >= 0 else .10 * ss(0, 1.2, -u)); return kabine(t, gade_ren(u), s, .5, .50, .35 * math.sin(u * 1.3), sving=20 * math.sin(u * 2.4))[0]
 def s_samme(t, dage, t0, bag='gade'):
     """den samme gade om og om igen: hvert slag springer tilbage til det samme billede, og kun dagen skifter"""
-    i = int((t - t0) / .54545); d = (t - t0) % .54545; return kabine(t, klip(bag, .30 + d * 1.25), 1.36 + .05 * d, .46, .56, 0., sving=16 - 44 * d, skaerm_=ui_dage(dage[min(i, len(dage) - 1)], 'DET SAMME'), lk=(MAG, GULD, .38) if bag == 'gade' else (ROED, GULD, .38), ty=1040.)[0]
+    i = int((t - t0) / .54545); d = (t - t0) % .54545; return kabine(t, klip(bag, .05 + d * .85), 1.36 + .05 * d, .46, .56, 0., sving=16 - 44 * d, skaerm_=ui_dage(dage[min(i, len(dage) - 1)], 'DET SAMME'), lk=(MAG, GULD, .38) if bag == 'gade' else (ROED, GULD, .38), ty=1040.)[0]
 def s_trae(t, i, M0=None):
     """hverdagsting: bakspejlet med rapperen, og træet falder ned foran"""
 def ansigt(t, b=1.0, fy=.36, n='bag2', d=0., fx=.80): return klip(n, max(t, 0) + d)
@@ -186,7 +193,7 @@ def scene(t):
     if t < 6.92: b = klip('bag1', t - 6.30 + .15); return fuld(t, b, .40, .52, 1.06 + .06 * (t - 6.3), 2.0)
     if t < 7.62: M = matr('skaerm', 1.10 + .10 * (t - 6.92), .5, .56, 0, 540, 1035); q = vis('skaerm', M); u, a = skaerm(None, 'skaerm', M, 1200, 700, ui_soeg(t)); O = lys(q[0], t); return O * (1 - a) + u * a + sloer(u * a, 40, 6) * .5
     if t < 9.25:
-        O, M = kabine(t, gade(t, 1.), 1.24 - .05 * (t - 7.62), .5, .50); O = smaa(O, t, M, 1, *SPK, 62, 58); return fald(t, MT[1], 560, 505, 590, 1, I=O, ud=9.08, v0=-12)
+        O, M = kabine(t, gade_regn(t - 7.62), 1.24 - .05 * (t - 7.62), .5, .50); O = smaa(O, t, M, 1, *SPK, 62, 58); return fald(t, MT[1], 560, 505, 590, 1, I=O, ud=9.08, v0=-12)
     if t < 10.13: O, M = forrude(t, klip('torv', t - 9.25), 1.02 + .05 * (t - 9.25), .5, .5, 0., 1.0, .52, g=1.0); O = lys(O * np.array([.86, .88, 1.0], f32), t, k=.14, slag=.20, lampe=.5); O = smaa(O, t, M, 2, 520, 200, 112, 470, .7); return lag(O, None, lambda c: nav(c, 'TORVET', '0 M', y=1262))
     if t < 11.18: O, M = spejl(t, klip('maske', t - 10.13), 1.0, .52, .73, 1.10 + .08 * (t - 10.13), .5, .505, 0., 1.0, flip=False); O = lys(O, t, k=.25, slag=.22, lampe=.4); x, y = pt(M, 384, 690); return bi(O, t, 10.36, x + 20, y + 6, 235)
     if t < 13.46:
@@ -203,9 +210,9 @@ def scene(t):
     if t < 23.12: M = matr('skaerm', 1.10 + .10 * (t - 21.86), .5, .56, 0, 540, 1035); q = vis('skaerm', M); u, a = skaerm(None, 'skaerm', M, 1200, 700, ui_bars(t, math.exp(-4 * abs(t - 22.93)) if t > 22.8 else 0)); O = lys(q[0], t, slag=.5); return O * (1 - a) + u * a + sloer(u * a, 40, 6) * .7
     if t < 25.00: M = matr('instrument', 1.08 + .09 * (t - 23.12), .5, .56, 0, 540, 1005); q = vis('instrument', M); u, a = skaerm(None, 'instrument', M, 1400, 560, ui_hjerte(t)); O = lys(q[0], t, ROED, MAG, .7, 1.1, .55); return O * (1 - a) + u * a + sloer(u * a, 44, 6) * .7
     if t < 26.42: O, M = forrude(t, klip('scene2', (t - 25.0) * .5), 1.02 + .13 * (t - 25.0), .5, .5, 0., 1.0, .5, g=1.0); O = lys(O, t, GULD, GULD, .12, 1.05, .40, .4); return smaa(O, t, M, 4, 520, 200, 112, 470, .7)
-    if t < 28.50: O, M = siderude(t, (klip('fake', t - 26.42) * .80).astype(np.uint8), 1.02 + .02 * (t - 26.4), .5, .5, b=1.12, bfy=.44, dx=90 - 85 * (t - 26.42)); O = lys(O, t, TEAL, MAG, .22, 1., .22, .5); return fake(O, t, M)
-    if t < 29.72: k = ss(29.06, 29.26, t); O, M = forrude(t, gade(t - 28.5, .4), 1.03 + .04 * (t - 28.5)); return visker(lys(O, t, k=.14, slag=.18, lampe=.5), t, 29.02, 29.30, M)
-    if t < 30.86: O, M = forrude(t, gade(t - 29.72, 1.4), 1.05); mk = 1 - vis('forrude', M)[1]; B = sedler_rude(np.zeros((H, W, 3), f32), t, [29.90, 30.03, 30.17, 30.30, 30.42, 30.54, 30.66], 1.); q = flade_sedler(t, [29.90, 30.03, 30.17, 30.30, 30.42, 30.54, 30.66]); O = O * (1 - q[..., 3:] * mk) + q[..., :3] * mk * .85; O = lys(O, t, k=.12, slag=.25, lampe=.4); return O
+    if t < 28.50: O, M = siderude(t, (klip('fake', t - 26.42) * .80).astype(np.uint8), 1.02 + .02 * (t - 26.4), .5, .5, b=1.12, bfy=.44 + .10 * float(np.clip((t - 26.42) / 1.25, 0, 1)), dx=90 - 85 * (t - 26.42)); O = lys(O, t, TEAL, MAG, .22, 1., .22, .5); return fake(O, t, M)
+    if t < 29.72: k = ss(29.06, 29.26, t); O, M = forrude(t, gade_ren(t - 28.5, 1, 11, 0.), 1.03 + .04 * (t - 28.5)); return visker(lys(O, t, k=.14, slag=.18, lampe=.5), t, 29.02, 29.30, M)
+    if t < 30.86: O, M = forrude(t, gade_regn(t - 29.72), 1.05); mk = 1 - vis('forrude', M)[1]; B = sedler_rude(np.zeros((H, W, 3), f32), t, [29.90, 30.03, 30.17, 30.30, 30.42, 30.54, 30.66], 1.); q = flade_sedler(t, [29.90, 30.03, 30.17, 30.30, 30.42, 30.54, 30.66]); O = O * (1 - q[..., 3:] * mk) + q[..., :3] * mk * .85; O = lys(O, t, k=.12, slag=.25, lampe=.4); return O
     if t < 32.02: O, M = siderude(t, klip('barber', t - 30.86), 1.02 + .05 * (t - 30.86), .5, .5, b=1.12); return lys(O, t, ROED, BLAA, .20, 1., .25, .4)
     if t < 33.02:
         O, M = siderude(t, klip('barber', t - 30.86), 1.08 + .06 * (t - 32.02), .5, .5, b=1.25); O = lys(O, t, ROED, BLAA, .20, 1., .2, .4); k = ss(32.30, 32.95, t); y = bl(1.35, -.35, k); f = ss(y - .30, y + .30, YY / H)[..., None]; return O * (1 - f * .97)          # en ny fade: billedet fader nedefra som siderne på en frisk klipning
@@ -222,8 +229,8 @@ def scene(t):
     if t < 49.94: O, M = s_saede(t, 48.26, 2); m = 1 - .90 * (ss(49.64, 49.69, t)) * (1 - ss(49.84, 49.91, t)); return O * m
     if t < 50.60: return fuld(t, klip('bag1', t - 49.94 + 1.6), .42, .52, 1.10 + .06 * (t - 49.94), 2.0)
     if t < 51.26: M = matr('skaerm', 1.12 + .10 * (t - 50.6), .5, .56, 0, 540, 1035); q = vis('skaerm', M); u, a = skaerm(None, 'skaerm', M, 1200, 700, ui_soeg(t)); O = lys(q[0], t, VIOL, GULD); return O * (1 - a) + u * a + sloer(u * a, 40, 6) * .5
-    if t < 52.88: O, M = kabine(t, gade(t - 51.26, .8), 1.24 - .05 * (t - 51.26), .5, .50); O = smaa(O, t, M, 5, *SPK, 62, 58); return fald(t, MT[5], 560, 505, 590, 5, I=O, ud=52.72, v0=-12)
-    if t < 53.76: O, M = forrude(t, klip('torv2', t - 52.88), 1.02 + .05 * (t - 52.88), .5, .5, 0., 1.0, .52, g=1.0); O = lys(O * np.array([.86, .88, 1.0], f32), t, k=.14, slag=.20, lampe=.5); return lag(O, None, lambda c: nav(c, 'TORVET', 'IGEN', y=1262))
+    if t < 52.88: O, M = kabine(t, gade_regn(t - 51.26), 1.24 - .05 * (t - 51.26), .5, .50); O = smaa(O, t, M, 5, *SPK, 62, 58); return fald(t, MT[5], 560, 505, 590, 5, I=O, ud=52.72, v0=-12)
+    if t < 53.76: O, M = forrude(t, klip('torv2', t - 52.88), 1.02 + .05 * (t - 52.88), .5, .5, 0., 1.0, .52, g=1.0); O = lys(O * np.array([.86, .88, 1.0], f32), t, k=.14, slag=.20, lampe=.5); return O
     if t < 54.84: O, M = spejl(t, klip('maske', t - 53.76), 1.0, .52, .73, 1.10 + .08 * (t - 53.76), .5, .505, 0., 1.0, flip=False); O = lys(O, t, k=.25, slag=.22, lampe=.4); x, y = pt(M, 384, 690); return bi(O, t, 54.00, x + 20, y + 6, 235)
     if t < 55.76: O, M = s_saede2(t, 54.84); return penge(O, t, [54.92, 55.08, 55.21, 55.34, 55.50, 55.68], 540, 960, (270, 210), 500, 5)
     return s_start(t)
