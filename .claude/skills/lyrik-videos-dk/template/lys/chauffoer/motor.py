@@ -125,6 +125,6 @@ def smaa(I, t, M, n, x, y, b, l, spred=1., nr=None):
 # ---------- fælles finish
 @lru(None)
 def _vg(): r = np.hypot((XX - 540) / 820, (YY - 940) / 1260); return (1 - .42 * ss(.42, 1.12, r)).astype(f32)[..., None]
-def finish(I, n, t, korn_=.030):
+def finish(I, n, t, korn_=.017):
     l = np.clip(I @ LUM, 0, 1); z = cv2.resize(I, (W // 6, H // 6), interpolation=cv2.INTER_AREA); z = cv2.GaussianBlur(np.maximum(z - .52, 0), (0, 0), 9); I = I + cv2.resize(z, (W, H)) * .75          # lysene bløder lidt ud
     I = I * _vg(); I = I / (1 + .10 * np.maximum(I, 0)) * 1.075; g = F16._korn()[(n * 3) % 5]; g = g if n % 2 else g[:, ::-1]; I = I + g * korn_ * (.42 + 1.5 * l * (1 - l))[..., None]; return np.clip(I + .012 * (1 - l)[..., None] * np.array([1.1, .9, 1.25], f32), 0, 1)
