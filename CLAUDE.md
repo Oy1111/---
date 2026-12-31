@@ -19,6 +19,8 @@
 - Brugeren: **"kan du ikke gøre så den også kan generare ai videoer … så den altid generere videoer hvis den har brug for det … gør så den ikke bruger såën videor men så den bruger også videoer fra musikvideoen hvis sangen har musikvideo"**.
 - **Har sangen en musikvideo, så brug klip fra den i videoen, hver gang:** `python3 stile/musikvideo.py "Kunstner - Titel" mappe`. Den finder den selv og henter 30 sekunder i 1080p. Findes den ikke, så brug billeder af rapperen (`stile/rapper.py`). Klippene er et billede i videoens verden, i samme farver og korn.
 - **Skal en linje vise noget, som hverken musikvideoen eller et foto har, så lav et AI-klip, uden at spørge:** `python3 stile/ai_video.py plan.json mappe`. Det sker her på maskinen, gratis og uden konto. Start det i baggrunden, så snart scene-planen er skrevet. 3-8 klip i en hel video.
+- **AI-billeder til plader og startbilleder:** `python3 stile/ai_billede.py plan.json mappe`. En rude, et spejl eller en skærm laves grøn og skæres ud, og en video lægges bag. Den kan også rette i et foto (`ref`).
+- **Se efter mærkerne på hvert AI-billede** (brugeren 2026-12-31 om natten: "KAN DU SE BIL LOGOEDE HER DU SKAL LAVE TIL MERCEDES / LIGESOM HER"). AI finder på falske logoer. Brug et rigtigt foto af den rigtige bil som plade, eller læg det ægte mærke ovenpå.
 - **Aldrig AI af rapperen selv eller andre rigtige mennesker.** Tekst, logoer og penge er altid vores egne, aldrig AI.
 - **Ingen gamle arkivfilm** som i Hverdagsting, medmindre brugeren siger "Oplysningsfilmen" eller beder om gammel film.
 - Er der AI-klip i, så sig til brugeren, at "AI-genereret indhold" skal slås til i TikTok. Alt om det: skillets `references/ai-video.md`.

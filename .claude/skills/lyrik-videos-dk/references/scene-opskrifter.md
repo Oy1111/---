@@ -2233,3 +2233,46 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 **Rettet undervejs:** en kant ved y 545, hvor det hvide begyndte; humlen svævede over cigaren; ON AIR var skåret af; JD-etiketten var for lys; hjertet, tremmerne og vennerne blev byttet til tydeligere film; hjertefilmens titel blinkede i negativ; kornet var så groft, at look-tjekket faldt på det; "Sent om natten" lå 0,2-0,6 s for tidligt i vokalen (mixet og spektrogrammet gav de rigtige tider); fire mærkater rørte vandmærket; 31 ord stod for kort til at blive læst (`laesbar`).
 
 **Min tolkning, sagt til brugeren:** *klip* er bundter af sedler, *brumbasse* er en humlebi, og *bars* er både rim og tremmer.
+
+## §BV Uden chauffør (Shooter Gang – Hverdagsting, anden udgave, 2026-12-31)
+
+**Idéen i én sætning:** *Chaufføren han har lige sagt op*, så bilen kører selv, og hele hverdagen bliver set fra bagsædet af en Mercedes uden nogen bag rattet.
+
+**Hvorfor:** brugeren sendte fem referencer med AI-billeder og klip fra musikvideoer og sagde "også lav hverdagsting om også lav den nu". Undervejs kom et foto af en Mercedes-AMG-kabine: "KAN DU SE BIL LOGOEDE HER DU SKAL LAVE TIL MERCEDES / LIGESOM HER".
+
+**Udseendet:** *Oke*: næsten sort, magenta fra venstre og guld fra højre, lys der slår på slagene og går helt ud på "sagt op", og creme Anton på en rolig, mørk flade i øverste tredjedel.
+
+**Vittigheden, der går igen:** et duftetræ med HVERDAGSTING falder ned foran kameraet, hver gang ordet bliver sunget. Hver gang en ny farve og en ny dag: duft af mandag, tirsdag, onsdag … De gamle bliver hængende i spejlet. Slutkortet er tre duftetræer: LIKE, FØLG, SKRIV.
+
+| Tid | Linje | Billede | Skift |
+|---|---|---|---|
+| 0,0 | Står op, tænker f*ck det hele | kabinen, rattet drejer selv, rapperen sidder i bakspejlet | – |
+| 1,8 | hver dag det samme | den samme gade springer tilbage på hvert slag, og kun dagen på skærmen skifter | går tæt på |
+| 3,6 | kald det en **hverdagsting** | bakspejlet, træ 1 | klip |
+| 4,6 | Chaufføren han har lige sagt op | kasket og opsigelse på sædet, kameraet drejer ind på brevet, lyset går ud på *op* | blink |
+| 6,3 | så vi stresser om en ny | rapperen slår ud med armene på bagsædet (musikvideoen), så skærmen: SØGER NY CHAUFFØR, INGEN I NÆRHEDEN | hovedet drejer |
+| 7,6 | **hverdagsting** | kabinen, træ 2 | blink |
+| 9,3 | Fang mig på torvet | banden går mod bilen (musikvideoen gennem forruden), navigation: TORVET 0 M | klip |
+| 10,1 | med en brumbasse i munden | kraniemasken i bakspejlet, og en humle lander på glasset | hovedet drejer |
+| 11,2 | nogen klip klapper på, **hverdagsting** | tusindlapper klasker ned på sædet, træ 3 | går tæt på |
+| 13,5 | overtræder loven | speedometeret løber fra 50 til 130, og blåt lys fylder bilen | blink |
+| 15,8 | gir' en f*ck for en straf | fartkameraets billede: FØRER: INGEN | blitz |
+| 16,6 | **hverdagsting** | bakspejlet, træ 4 | klip |
+| 17,7 | sent om natten ind' i studiet | baggyden med det røde lys | hovedet drejer |
+| 18,9 | med en Jack D | flasken i kopholderen med det ægte mærke | klip |
+| 19,6 | skriver poesi, hvert rim gennemtænkt | en finger skriver i duggen på ruden | går tæt på |
+| 21,9 | f*ck en topline, jeg har bars | søjlerne på bilens skærm slår i bund | blink |
+| 23,1 | indspille meget på mit hjert' | hjertelampen banker i instrumentet, REC | klip |
+| 25,0 | så de ord kommer lige til | koncerten (musikvideoen) lige foran forruden | går tæt på |
+| 26,4 | de folk, de er fake | mannequiner i et butiksvindue, neon: FAKE | hovedet drejer |
+| 28,5 | fuld fokuseret | ruden er sløret af regn, og viskeren gør den skarp på ordet | klip |
+| 29,7 | get paid | tusindlapper blæser mod forruden | blink |
+| 30,9 | barbershoppen, frisk ny fade | barberpælen gennem sideruden, og billedet *fader* nedefra | hovedet drejer |
+| 33,0 | møde klokken seks, men jeg kommer nok late | 18:00 på skærmen, så en kø af røde lygter: ANKOMST 18:47 | går tæt på |
+| 35,6 | hate og deres jalousi | øjne bag en persienne, som klapper i på ordet (jalousi er også en persienne) | hovedet drejer |
+| 37,2 | loyaliteten er blevet ironi | nikkehunden nikker ja og ryster så på hovedet | hovedet drejer |
+| 39,6 | brormands ord har ikk' nogen garanti | instrumentet: GARANTI UDLØBET | blink |
+| 41,5 | venner, virkelig din enemies | sidespejlet: VENNER I SPEJLET KAN VÆRE FJENDER, lygterne kommer nærmere og bliver røde | går tæt på |
+| 43,9 | omkvædet igen | en hund med kasket har fået jobbet, morgenlys. Så siger den også op, med poteaftryk | blink |
+| 52,9 | torvet, brumbasse, klip, **hverdagsting** | det hele igen, og LIKE, FØLG og SKRIV falder ned som træer. De rykkes op, og bilen er tilbage, hvor den startede | loop |
+

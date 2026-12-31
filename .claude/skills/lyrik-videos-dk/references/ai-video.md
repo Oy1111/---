@@ -65,6 +65,22 @@ Prøverne (øverst en bil fra ren tekst, midt et rigtigt gadefoto gjort levende,
 - Se hvert ark i stor størrelse. Er formen forkert, så skift `seed` eller prompt. Et halvgodt AI-klip er værre end et godt foto.
 - **Sig det til brugeren, når videoen sendes:** "Der er AI-klip i, så slå *AI-genereret indhold* til i TikTok, når du lægger den op." TikTok kræver det for realistiske AI-klip, og modellens licens kræver, at det bliver sagt.
 
+## 3b. AI-billeder, lavet på maskinen (plader, lag og startbilleder)
+
+```
+python3 stile/ai_billede.py plan.json mappe      # [{"navn","prompt","b","h","seed","ref"}], i baggrunden
+```
+
+FLUX.2 klein 4B (Apache 2.0, gratis, ingen konto). **Et stillbillede er tit bedre end et AI-klip:** det er skarpt, holder formen, og kameraet, lyset og alt det, der sker på ordet, laver vi selv ovenpå. Hele *Uden chauffør* er bygget sådan: 20 plader og 6-7 klip.
+
+- **Målt på 4 kerner:** 768x1344 tager 90 s + 14 s, 640x1120 50 s + 9 s. Med et `ref`-billede 150-170 s. Teksten regnes ud én gang (2-4 s pr. prompt). Modellen fylder 16 GB. Alt andet, der regner samtidig, gør den dobbelt så langsom.
+- **Grøn rude.** Skriv "the windshield glass is a flat solid pure chroma green surface" (eller spejlet, skærmen, displayet, ruden). Så skæres den ud af sig selv (`plade()` i `template/lys/chauffoer/motor.py`), og en gade, et musikvideoklip eller et tegnet skærmbillede lægges bag med rigtigt perspektiv. I meget mørke billeder bliver det grønne for mørkt til at finde. Så tegnes ruden som en polygon (`amg.py`).
+- **Ret i et rigtigt foto med `ref`.** "Remove the steering wheel completely … keep everything else exactly identical" gav brugerens egen Mercedes uden rat, med instrumentet malet færdigt bagved og resten på pixel. "The same car interior, now at night in a tall vertical picture" gav den samme kabine i 9:16 om natten. Så er rattet et lag, der kan dreje.
+- **Mærker er altid falske eller skæve.** AI'en gav rattet en opdigtet stjerne, og det så brugeren med det samme (2026-12-31). Begynd med et foto af den rigtige ting som `ref`, og læg det ægte mærke ovenpå fra fotoet eller `maerker.py`. Se hvert billede igennem for mærker: rat, kasket, flaske, gitter, skilte.
+- **Lad den øverste tredjedel være mørk** ("vertical composition, the upper third is dark ceiling"), så står teksten altid rent.
+- Skriv samme lys i alle prompts ("faint magenta light from the left and warm golden light from the right, very dark, 35mm film grain"), så hører billederne sammen. Slagene og farveskiftene lægges på bagefter (`lys()`).
+- Pladerne gøres dobbelt så store med realesr (`plader.py`, 4-5 s stykket), så kameraet kan gå tæt på.
+
 ## 4. Endnu flottere AI-klip: Higgsfield (kræver, at brugeren selv slår det til)
 
 - Brugeren har en gratis konto med 10 credits (2026-12-30). Den forbindelse, der er her, kan kun læse. Den fulde lægges til af brugeren selv på https://higgsfield.ai/mcp?tab=claude
