@@ -4,6 +4,11 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
+- **2026-12-31 om natten dansk tid (nyeste sang):** **MellemFingaMuzik – AMG**, med mp3, link og tekst: **"Lav den 55 sec lange"**. **Videoen er lavet og sendt samme nat** som *Elevatoren*: "stadig fra en kælder til en fucking penthouse" er én elevatortur, og dørene går op på hvert ord. 53,9 s = 22 takter. Hele omkvæd 1, hele vers 1 og hele omkvæd 2. Vers 2, broen og outroen er ikke med. Opskrift §BW, motor `template/lys/elevator/`. **Mangler: brugerens svar.**
+  - Musikvideoen er med i 12 scener, og 21 AI-billeder er steder og ting, aldrig rapperne.
+  - I teksten stod der **[?] yahri**. Modellen kunne heller ikke høre det, så kun YAHRI står på skærmen. Ord, man ikke kan høre, digter man ikke. Det er sagt til brugeren.
+  - Lodtrækningen gav en isblok. Den blev byttet til elevatoren, fordi linjen er en rejse mellem to steder.
+
 - **2026-12-31 om natten dansk tid (nyeste), lige efter at Uden chauffør var sendt, med et billede af hunden bag rattet:** "istedet for det en hund så lav det så det er en releastisk chafør der sidder der så det ikke ligner ai men gør så godt du kan".
   - **Mennesker og dyr i videoen skal se ægte ud, ikke som AI.** Hunden var et AI-klip (LTX), og det kunne ses. Nu sidder der en chauffør i jakke, kasket og handsker. Sedlen bagefter er fra "Den nye" og ikke fra hunden. **Sendt samme nat. Mangler: brugerens svar.**
   - **Sådan bliver et menneske ægte:** ét foto-ægte AI-billede, en rigtig optagelse bag ruden og bevægelsen lavet af os selv. Aldrig AI-video af et menneske tæt på. Opskriften er `references/ai-video.md` §3c, og koden er `template/lys/chauffoer/ny.py`.

@@ -196,7 +196,7 @@ Brugt nu: **et opslag med riv-strimler på en mur** (*anybody can get it* = alle
 Brugt nu (se `references/de-16.md`): plakat med kæmpe sko, maskeret figur i neonby, dugget glasvæg, benzinstander, YouTube 2012, papirteater, udklip bag en mur, projektor, persienne, lysbord med lup, navy streg-by, to telefoner oppefra, natlejlighed, revet fotokopi, grøn ild og bagrude. De må komme igen, når brugeren siger navnet. Ellers er det nye ting herfra:
 
 - **Isblokken** (rigtig ting, afsløring) · En klar isblok på sort metal med koldt lys bagfra. Tingene fra teksten er frosset inde i den. *På hvert nøgleord smelter eller springer et stykke, og næste ting kommer frem. Rapperens foto ligger inderst.* · vandet fryser til igen. Til sange om kulde, hjerte og at holde noget inde.
-- **Elevatoren** (rigtigt metal, rejse) · Knappanelet og dørene i en gammel opgang. Tallet over døren er linjens tal, og hver gang dørene går op, er der en ny etage af hans liv. *Den stopper mellem to etager, når noget går galt.* · dørene lukker, og den er i stuen igen. Til sange om op ad stigen, status og blokken.
+- ~~**Elevatoren**~~ (brugt 2026-12-31, AMG, §BW) (rigtigt metal, rejse) · Knappanelet og dørene i en gammel opgang. Tallet over døren er linjens tal, og hver gang dørene går op, er der en ny etage af hans liv. *Den stopper mellem to etager, når noget går galt.* · dørene lukker, og den er i stuen igen. Til sange om op ad stigen, status og blokken.
 - **Vaskehallen** (lys og vand, næsten ingenting) · Bilen står stille i vaskehallen, set indefra. Børster, skum og blæser er scenerne, og ordene bliver skrevet i skummet og skyllet af. *Skyllet til sidst viser, hvad der var bag skummet.* · døren går op, og næste vask begynder. Til sange om at blive ren, starte forfra og biler.
 
 ## 3g. Efter Magneten (2026-12-24)
@@ -338,8 +338,15 @@ Brugt nu: **en omgang** (bestilling = alt er rundt, §BT). Motoren `template/lys
 
 *Uden chauffør* viste, at **én linje i omkvædet kan bestemme, hvor hele videoen foregår**: "chaufføren har lige sagt op" blev til en bil uden chauffør. Og at **en ramme med ruder løser alt**: alt, sangen nævner, kan ligge bag en rude, i et spejl eller på en skærm, uden at stedet skifter. Brugt nu: bilen, duftetræet, bakspejlet. To nye, der ikke er brugt:
 
-- **Elevatoren** (søgning, sted) · til sange om at komme op. Dørene åbner på hvert slag, og bag dem er en ny etage: fest, blok, bank, seng. *Tallet over døren er årstallet, prisen eller hans alder.* Panelet, spejlet og skærmen er grønne ruder. · nederste knap lyser igen, og dørene lukker.
+- ~~**Elevatoren**~~ (brugt 2026-12-31, AMG, §BW) (søgning, sted) · til sange om at komme op. Dørene åbner på hvert slag, og bag dem er en ny etage: fest, blok, bank, seng. *Tallet over døren er årstallet, prisen eller hans alder.* Panelet, spejlet og skærmen er grønne ruder. · nederste knap lyser igen, og dørene lukker.
 - **Dørtelefonen** (portræt, søgning) · til kærlighed og uvenner. Hele videoen er det lille kamera ved gadedøren. *Hver linje er en ny, der ringer på: hende, politiet, pizzabuddet, ham selv i går.* Navnene på knapperne er ordene. · skærmen går ud og tænder på den samme tomme opgang.
+
+## 3z. Efter Elevatoren (2026-12-31)
+
+*Elevatoren* viste, at **to steder i samme linje er en rejse**: "fra en kælder til en penthouse" gav både stedet, retningen, materialet (slidt til guld) og loopet (den falder ned igen). Se efter *fra … til*, *op*, *ned*, *ind*, *ud* i omkvædet, før du vælger ting. Og at **det samme sted kan bære to omkvæd, når det er blevet rigere anden gang**. Brugt nu: elevator, dørene, knappanelet, børskursen, prislapperne (*Prismærket* fra 3x er kun brugt som én scene). To nye, der ikke er brugt:
+
+- **Røntgenbåndet** (afsløring, rejse) · til sange om at skjule noget, rejser og kufferter. Alt, sangen nævner, kører gennem lufthavnens scanner. *Udenpå er det en kuffert, på skærmen ser man, hvad der er i den.* · båndet kører baglæns, og den første kuffert kommer igen.
+- **Tyverialarmen** (søgning, tæller) · til sange om at tage noget: hjertet, pladsen, penge. En butiksport ved udgangen, og hver linje er en ny, der går igennem. *Den bipper kun på det, man ikke kan købe.* · lyset går ud, og gitteret ruller ned og op igen.
 
 ## 4. Når sangen siger …
 

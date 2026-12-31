@@ -12,7 +12,7 @@ python3 $D/../chauffoer/plader.py $ROD/pl $ROD/pl2              # dobbelt så st
 ROD=$ROD bash $D/../vaerktoej/byg.sh $D/eksempel/film.py navn 1616
 ```
 
-**De tre elevatorer og resten af de færdige plader ligger i `plader/`** (jpg, 768 x 1344), så en ny video ikke skal vente på dem: gem dem som png i `$ROD/pl`.
+**De tre elevatorer og resten af de færdige plader ligger i `plader/`** (jpg, 768 x 1344), så en ny video ikke skal vente på dem: `for f in $D/plader/*.jpg; do convert $f $ROD/pl/$(basename ${f%.jpg}).png; done`, og kør så `chauffoer/plader.py` for den dobbelte størrelse. `cctv_tom` er overvågningsbilledet, hvor AI'ens sko er malet væk.
 
 | I `motor.py` | |
 |---|---|
@@ -43,3 +43,9 @@ ROD=$ROD bash $D/../vaerktoej/byg.sh $D/eksempel/film.py navn 1616
 - Sedler bag dørene ligner konfetti, hvis de er lyse og ens. De skal krølle, ligge i fem lag og være mørke imellem.
 - I spejlet ligger pladens loft oven på det grønne: skub personen ned, ellers forsvinder hovedet.
 - Skriv **"perfectly frontal"** og **"closed doors"** i prompten. Så er dørene lige, og åbningen er et rektangel.
+- En **grøn skærm kaster grønt lys** på bordet og koppen, og det bliver også skåret ud. Sæt navnet i `RUDE`, så kun den største grønne flade tæller, og mål resten af skæret væk.
+- En **mørkegrøn pose på grøn baggrund** kan ikke skæres på farven, kun på lyset (`poser_`).
+- Knappernes midter passer aldrig efter prompten: AI'en lavede 6 rækker i stedet for 5. **Mål pladen, og ret `PAN`, `PGN` og `PL`.**
+- Tekst oven på et knappanel kan ikke læses. `daempet` gør panelet mørkt bag ordet.
+- Er tasken på pladen **åben og tom**, så fyld den (`fyldt`): sedler i åbningen med skygge langs kanten.
+- AI'en skriver falske navne på skærme og måtter. Kig efter dem i 1:1, og mal dem væk, eller læg det ægte mærke ovenpå.

@@ -2279,3 +2279,57 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 **Rettet undervejs i Uden chauffør:** den opdigtede stjerne på AI-rattet (brugeren så den) blev til brugerens egen Mercedes med ægte mærker; Jack Daniel's-etiketten blev hvid, fordi logoet har sin egen sorte bund (klip det til, og farv det ikke); teksten ramte dyserne, så skærmen blev flyttet ned; den mærkelige figur på vejen i køen blev malet over; kornet blev halveret for look-tjekket; brevets spids rørte vandmærket.
 
 **Min tolkning, sagt til brugeren:** *klip* er bundter af sedler, *brumbasse* er en humlebi, *bars* er søjlerne på skærmen, og *jalousi* er også en persienne.
+
+## §BW Elevatoren (MellemFingaMuzik – AMG, 2026-12-31)
+
+**Idéen i én sætning:** *Stadig fra en kælder til en fucking penthouse*: hele sangen er én elevatortur, og hver linje er noget, der sker i en elevator.
+
+**Hvorfor ikke det trukne:** lodtrækningen gav en isblok og formen *søgning*. En isblok kan ikke gå fra en kælder til en penthouse, så mediet blev elevatoren (stod ubrugt i idébanken) og formen *afsløring*: dørene.
+
+**Udsnittet:** 22 takter ved 98 BPM = 53,9 s = 1616 billeder. Hele omkvæd 1, AMG sound og Maserati sound, hele vers 1, hele omkvæd 2 med halen. To takter i halen, der er ren gentagelse, er klippet ud (`eksempel/lyd.py`).
+
+**Udseendet:** fotografisk ægte metal, næsten ingen farve, og rødt LED som accent. Første omkvæd er en slidt vareelevator i koldt grågrønt lys, verset er børstet stål, og andet omkvæd er guld og sort marmor. Creme Anton: en lille linje og ét kæmpe ord.
+
+| Tid | Linje | Billede | Skift |
+|---|---|---|---|
+| 0,0 | (nedslag) | elevatoren lander i kælderen, lyset blinker, display K | loop |
+| 0,4 | Der' ikk' nogen **pause** | knappanelet: pauseknappen får skiltet UDE AF DRIFT klasket på | ned |
+| 1,9 | all'samm' har **travlt** | dørene springer op til en banegård i myldretiden | side |
+| 3,0 | hop ind i **bilen** | den sorte AMG bagfra (musikvideoen) | dørene |
+| 4,3 | **AMG** sound | mærket tæt på, ryster med bassen (musikvideoen) | klip |
+| 5,3 | forretningen **boomer** | dørene buler, og tusindlapper vælter ud | klip |
+| 6,5 | men ting skal **begraves** | displayet falder til -6, og bag dørene er der jord med en taske i | zoom |
+| 7,9 | stadig fra en **kælder** | kældergang med blinkende pære | klip |
+| 8,9 | til en fucking **penthouse** | dørene står åbne, og otte etager suser forbi, til den rammer PH på ordet | dørene |
+| 10,4 | AMG **sound** | hullerne i højttaleren danner AMG og lyser med sangens egen bas | zoom |
+| 12,3 | **Maserati** sound | treforken på rød lak, så gitteret (musikvideoen) | etage op |
+| 14,7 | kursen den er **steget**, sahbe | displayet er en børskurs | etage op |
+| 16,5 | dobbel op i **pris** | 500 løber op til 1000, X2 | – |
+| 17,5 | solo **Santorini** | dørene går op til de blå kupler | dørene |
+| 18,6 | og lidt **shopping** i Paris | elevatoren kører en etage op til Eiffeltårnet, og LV, Dior, Gucci og Prada lander på gulvet | etage |
+| 20,0 | (…) **yahri** | rapperen i elevatorens spejl | etage op |
+| 21,4 | fuck ogs' the **police** | to betjente løber mod dørene, og de lukker for næsen af dem | klip |
+| 22,7 | økonomisk **fædre**, partner | de to i guldramme på væggen | etage op |
+| 23,9 | alting har sin **pris** (x2) | prislapper på dør, luft, tavshed og ekko. VENNER koster 0,- | side |
+| 26,1 | der' ik' så meget **fis** | emaljeskilt: INGEN FIS I ELEVATOREN | ned |
+| 27,2 | det bare **spis spis spis** | dørene er en mund: durum, burger, hummer. Displayet siger NAM | dørene |
+| 28,7 | t-t-trækker stadig **tråde** | skakten nedefra, og ordet hænger i wirerne | klip |
+| 29,7 | de har ikk' noget **bevis** | overvågningsskærmen: tasken med pengene er der, signalet hopper, INGENTING AT SE | ned |
+| 31,1 | j-jump op i **båden** | speedbåd i solnedgang, og kabinen gynger | klip |
+| 32,1 | hent **tasken**, vi ses | Gucci-tasken i bagagerummet (musikvideoen), og VI SES samles, når dørene lukker | dørene |
+| 34,4 | der' ikk' nogen **pause** | guldpanelet: pauseknappen falder af og efterlader to ledninger | etage op |
+| 36,1 | all'samm' har **travlt** | lobbyen: kameraet farer forbi tre elevatorer: telefonen, uret, kæden | side |
+| 37,3 | hop ind i **bilen** | den røde Maserati med lygterne tændt | klip |
+| 38,6 | AMG **sound** | AMG i krom på gulddørene, der deler mærket | klip |
+| 39,6 | forretningen **boomer** | 1 elevator bliver til 4 og 9, alle fulde af penge | hop på slaget |
+| 40,8 | men ting skal **begraves** | tasken fuld af penge falder ned i skakten og slår støv op | zoom |
+| 42,2 | stadig fra en **kælder** | knapperne tænder fra K og op | side |
+| 43,7 | **penthouse** | poolen (musikvideoen) bag gulddørene | klip |
+| 44,7 | AMG **sound** | måtten i elevatoren med AMG vævet ind | ned |
+| 46,2 | (hale) | LIKE, FØLG og SKRIV som tre knapper, der tænder på slagene | etage op |
+| 49,5 | **Maserati** sound | aben foran gitteret (musikvideoen) | side |
+| 51,1 | (hale) | wiren ryger: hele turen baglæns i frit fald, fra guld over stål til kælderen | loop |
+
+**Det, der bærer den:** andet omkvæd siger det samme som første, men elevatoren er blevet til guld, og hver ting er blevet værre: pauseknappen er ikke bare i stykker, den falder af.
+
+**Min tolkning, sagt til brugeren:** *kursen* er en aktiekurs, *fis* er et skilt i en elevator, *trækker tråde* er elevatorens wirer, og *yahri* er skrevet alene, fordi ordene før stod som [?] i teksten.

@@ -75,6 +75,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Otteogtyvende sted, hele videoen:** `chauffoer/` er en bil om natten set fra bagsædet: AI-plader, hvor ruder, spejle og skærme er skåret ud, med video bagved, og lys i to farver, der slår på slagene (Uden chauffør, Hverdagsting, §BV). Motoren kan bruges til ethvert sted med ruder eller skærme: tog, fly, butik, værelse, elevator. Se `chauffoer/README.md`.
 
+**Niogtyvende sted, hele videoen:** `elevator/` er tre fotografiske elevatorer (slidt, stål, guld), hvor dørene går op og i på ordet med video, foto eller et andet billede bag, så lyset falder ind i kabinen. Der er LED-display med kurve og tal, knappanel med ringe, der tænder, etager, der suser forbi åbne døre, prislapper, penge, der vælter ud, overvågningsskærm og frit fald (Elevatoren, AMG, §BW). Pladerne ligger færdige, og alt med to døre kan bruge samme motor: tog, garage, pengeskab, varevogn, saloon. Se `elevator/README.md`.
+
 ## I gang
 
 ```bash
