@@ -1247,5 +1247,15 @@
   "opskrift": "§BU",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/oplysningsfilmen.jpg",
   "ogsaa": "oplysningsfilmen oplysningsfilm undervisningsfilm gammel film sort-hvid 1950 1954 halvtredserne prelinger stumfilm mærkat mærkater dymo label rød strimmel hverdagsting hverdag shooter gang vækkeur cigar humlebi brumbasse garantibevis onsdag fredag barbershop"
+ },
+ {
+  "navn": "Uden chauffør",
+  "ud": "film",
+  "kort": "Hele videoen set fra bagsædet af en Mercedes-AMG om natten, og der sidder ingen bag rattet. AI-billeder og AI-klip i magenta og guld, rapperen fra musikvideoen i bakspejlet, og et duftetræ med HVERDAGSTING falder ned, hver gang ordet kommer",
+  "sang": "Shooter Gang – Hverdagsting (anden udgave)",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/chauffoer/",
+  "opskrift": "§BV",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/uden-chauffoer.jpg",
+  "ogsaa": "uden chauffør chaufføren bilen mercedes amg kabine bagsæde bakspejl duftetræ wunderbaum rat kører selv selvkørende nat neon magenta guld oke ai ai-video ai-billeder shooter gang hverdagsting ny hund bag rattet nikkehund"
  }
 ]

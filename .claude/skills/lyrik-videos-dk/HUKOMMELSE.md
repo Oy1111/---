@@ -676,8 +676,20 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Mål, hvor længe hvert ord står, før du renderer.** I hurtig rap stod 31 ord under 0,34 s, mest rimordene (*BARS* 0,16 s). `laesbar()` i `oplysning/eksempel/film.py` lader linjen stå, til den næste begynder, og rykker de sidste ord højst 0,2 s frem. Bagefter står alle i mindst 0,3 s.
 - **`rev` går i ring på æøå her.** Brug python til at klippe slutningen af linjer.
 
+## Lært af Uden chauffør (2026-12-31)
+
+- **AI-billeder med grønne ruder er den hurtigste vej til referencernes udseende.** 20 plader på 768x1344, og alt det, der bevæger sig (gaden, musikvideoen, skærmen, rattet, lyset), ligger bag eller ovenpå. Fem ud af fem på look-tjekket.
+- **Se efter mærker på hvert AI-billede, før det bruges.** Brugeren så den opdigtede stjerne på rattet, før videoen var færdig. Med et foto af den rigtige bil som `ref` fik de næste billeder den rigtige stjerne af sig selv.
+- **Et rigtigt foto kan skilles ad i lag:** bed AI'en om at fjerne én ting og lade resten være. Forskydningen var 0,2 px, så lagene passer oven på hinanden.
+- **Skriv, at øverste tredjedel er mørkt loft,** så står teksten rent i alle skud.
+- **Se efter små mærkelige figurer i AI-billeder.** I køen gik en person med vinger midt på vejen. Den blev malet over, før billedet blev til et klip.
+- **Kornet igen:** 0,030 gav for lidt ro på look-tjekket (0,23), 0,017 gav 0,32.
+- **Et ord, der kommer igen, må gerne være en ting, der falder ned:** duftetræet kom syv gange, hver gang med en ny farve og en ny dag, og de gamle blev hængende i spejlet.
+- **Mørk pletten bag vandmærket,** når det står på noget lyst og stribet (kølergitteret), i stedet for at flytte det.
+
 ## Lavede videoer på denne gren
 
+- 2026-12-31: Shooter Gang - Hverdagsting (anden udgave) · Uden chauffør (hele hverdagen fra bagsædet af en Mercedes-AMG, der kører sig selv; brugerens foto gjort til nat, AI-billeder med grønne ruder, AI-klip, Safeman og Stjerneskud i spejl og ruder, duftetræ på *hverdagsting*, fartkameraet FØRER: INGEN, nikkehund på *ironi*, hund som chauffør; 56,73 s = 26 takter ved 110 BPM). Bedt om igen med fem referencer. Projekt: `template/lys/chauffoer/`, §BV.
 - 2026-12-30: Shooter Gang - Hverdagsting · Oplysningsfilmen (ægte oplysningsfilm fra 1950'erne, 35 klip fra 25 film, én rød Dymo-mærkat på alt det unormale, humlebi på cigaren, garantibevis på brormands ord, coverets seddeltæller i et fjernsyn fra 1961; ca. 45 skift, 56,73 s = 26 takter ved 110 BPM, looper gennem hvidt lys). Bedt om 55 s. Projekt: `template/lys/oplysning/`, §BU.
 - 2026-12-30: Suspekt, Lukas Graham - Søndagsbarn · En omgang til (Don Domingos bestilling er en *omgang*: alt i teksten er en rund ting på samme sted i skarp sol, og hver ting bliver til den næste uden klip; 32 scener, 29 skift, 56,00 s = 28 takter ved 120 BPM, looper: hele vers 2 og de to "Roder rundt"). Bedt om 55 s; 56 for ikke at skære sidste ord over. Omkvædet er ikke med. Coverets to farver (midnatsblå og hvid) og gul. Suspekts pressefoto er med i en Canon-linse på *se mig*, og coveret er etiketten på LP'en. Brugeren har ikke svaret endnu. Motor og film: `template/lys/rundt/`, opskrift §BT.
 - 2026-12-30: D1MA - I Know · Løgnedetektoren (papiret kører op af en gammel løgnedetektor set oppefra, spørgsmål og svar, nålespor af rigtige fotos, SANDT og LØGN i lamperne, SPORT og COMFORT som knapper, stjernehimmel gennem huller i papiret, blindtryk på *uden spor*, ind gennem døren; 54,7 s = 104 slag ved 114 BPM). Projekt: `template/lys/loegn/`, §BS.

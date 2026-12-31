@@ -1,0 +1,38 @@
+[
+ {
+  "navn": "gade",
+  "start": "ROD/pl/o_gade.png",
+  "sek": 2.95,
+  "prompt": "View through the front of a moving car driving steadily forward along a wide wet Copenhagen street at night. The camera moves straight ahead, buildings and street lamps glide past on both sides, neon reflections stretch on the asphalt, light rain. Smooth forward motion, cinematic, realistic, 35mm film."
+ },
+ {
+  "navn": "morgen",
+  "start": "ROD/pl/o_morgen.png",
+  "sek": 2.95,
+  "prompt": "View through the front of a moving car driving steadily forward along an empty wide street at dawn toward the low golden sun, buildings glide past on both sides, mist glows, sun reflections on the wet asphalt. Smooth forward motion, cinematic, realistic, 35mm film."
+ },
+ {
+  "navn": "hundkoer",
+  "start": "ROD/pl/chauffoerhund.png",
+  "sek": 2.4,
+  "prompt": "A german shepherd dog wearing a chauffeur's cap sits in the driver's seat of a car at night and calmly turns its head to look ahead, ears twitch, the paws rest on the steering wheel, city lights pass by outside the windshield. The camera is still inside the car. Cinematic, realistic, 35mm film."
+ },
+ {
+  "navn": "barber",
+  "start": "ROD/pl/o_barber.png",
+  "sek": 1.9,
+  "prompt": "A red, white and blue barber pole rotates and glows beside the door of an old barbershop at night, rain falls, the camera glides slowly closer. Cinematic, realistic, 35mm film."
+ },
+ {
+  "navn": "fake",
+  "start": "ROD/pl/o_fake.png",
+  "sek": 1.9,
+  "prompt": "White faceless mannequins in black puffer jackets stand perfectly still in a bright shop window in the rain, raindrops fall in front of the glass, the camera glides slowly past from left to right. Cinematic, realistic, 35mm film."
+ },
+ {
+  "navn": "koe",
+  "start": "ROD/pl/o_koe.png",
+  "sek": 1.65,
+  "prompt": "A traffic jam in heavy rain at night, rows of red tail lights glow and flicker, exhaust smoke drifts, rain falls, cars creep forward very slowly. Cinematic, realistic, 35mm film."
+ }
+]

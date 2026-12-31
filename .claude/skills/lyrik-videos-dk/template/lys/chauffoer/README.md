@@ -6,10 +6,13 @@ Lavet 2026-12-31. Hele videoen er set fra bagsædet af en Mercedes-AMG om natten
 export ROD=/sti/til/arbejdsmappe                           # pl/ pl2/ npl/ v/ vf/ mv/ kommer til at ligge her (ligger ikke i repoet)
 D=.claude/skills/lyrik-videos-dk/template/lys/chauffoer
 cp $D/eksempel/{ord.json,bi.png} $ROD/; cp FOTO_AF_KABINEN $ROD/pl/amg.png
-python3 stile/ai_billede.py $D/eksempel/plader.json $ROD/pl    # pladerne (ret stien i "ref" først). 25-30 minutter i baggrunden
+sed "s#ROD/#$ROD/#g" $D/eksempel/plader.json > $ROD/plader.json; sed "s#ROD/#$ROD/#g" $D/eksempel/klip.json > $ROD/klip.json
+python3 stile/ai_billede.py $ROD/plader.json $ROD/pl            # pladerne. 25-30 minutter i baggrunden
+# eller tag dem, der ligger færdige i chauffoer/plader/ (gem dem som png i $ROD/pl). Kabinen fra fotoet skal altid laves selv
+# ref: amg768.png = fotoet i 768x768, amg_rat.png = udsnittet omkring rattet, nat_rat.png = amg_nat skåret til x 0-480, y 540-920 og sat op til 768x608
 python3 $D/plader.py $ROD/pl $ROD/pl2                      # dobbelt så store
 ROD=$ROD python3 $D/amg.py                                 # kabinen i lag: ruder ud, rattet fri, den ægte stjerne på
-python3 stile/ai_video.py $D/eksempel/klip.json $ROD/v     # AI-klippene, og så ffmpeg -i v/x.mp4 vf/x/%04d.jpg
+python3 stile/ai_video.py $ROD/klip.json $ROD/v     # AI-klippene, og så ffmpeg -i v/x.mp4 vf/x/%04d.jpg
 ROD=$ROD python3 $D/eksempel/film.py stor $ROD/p_ 6 80     # prøvebilleder
 ROD=$ROD bash $D/../vaerktoej/byg.sh $D/eksempel/film.py navn 1702
 ```

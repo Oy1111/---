@@ -2256,9 +2256,9 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 | 10,1 | med en brumbasse i munden | kraniemasken i bakspejlet, og en humle lander på glasset | hovedet drejer |
 | 11,2 | nogen klip klapper på, **hverdagsting** | tusindlapper klasker ned på sædet, træ 3 | går tæt på |
 | 13,5 | overtræder loven | speedometeret løber fra 50 til 130, og blåt lys fylder bilen | blink |
-| 15,8 | gir' en f*ck for en straf | fartkameraets billede: FØRER: INGEN | blitz |
+| 15,8 | gir' en f*ck for en straf | fartkameraets sort-hvide billede af bilen, nummerplade HVERDAG, rød ramme om det tomme sæde: FØRER: INGEN | blitz |
 | 16,6 | **hverdagsting** | bakspejlet, træ 4 | klip |
-| 17,7 | sent om natten ind' i studiet | baggyden med det røde lys | hovedet drejer |
+| 17,7 | sent om natten ind' i studiet | baggyden: skiltet STUDIET tænder rødt på ordet | hovedet drejer |
 | 18,9 | med en Jack D | flasken i kopholderen med det ægte mærke | klip |
 | 19,6 | skriver poesi, hvert rim gennemtænkt | en finger skriver i duggen på ruden | går tæt på |
 | 21,9 | f*ck en topline, jeg har bars | søjlerne på bilens skærm slår i bund | blink |
@@ -2276,3 +2276,6 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 | 43,9 | omkvædet igen | en hund med kasket har fået jobbet, morgenlys. Så siger den også op, med poteaftryk | blink |
 | 52,9 | torvet, brumbasse, klip, **hverdagsting** | det hele igen, og LIKE, FØLG og SKRIV falder ned som træer. De rykkes op, og bilen er tilbage, hvor den startede | loop |
 
+**Rettet undervejs i Uden chauffør:** den opdigtede stjerne på AI-rattet (brugeren så den) blev til brugerens egen Mercedes med ægte mærker; Jack Daniel's-etiketten blev hvid, fordi logoet har sin egen sorte bund (klip det til, og farv det ikke); teksten ramte dyserne, så skærmen blev flyttet ned; den mærkelige figur på vejen i køen blev malet over; kornet blev halveret for look-tjekket; brevets spids rørte vandmærket.
+
+**Min tolkning, sagt til brugeren:** *klip* er bundter af sedler, *brumbasse* er en humlebi, *bars* er søjlerne på skærmen, og *jalousi* er også en persienne.

@@ -87,6 +87,18 @@ FLUX.2 klein 4B (Apache 2.0, gratis, ingen konto). **Et stillbillede er tit bedr
 - Kig efter et værktøj, der kan generere video, i starten af hver video. **Findes det:** tjek saldoen først, og brug det til de 1-3 vigtigste klip (start- og slutbillede, 9:16, uden lyd). Resten laves på maskinen. **Findes det ikke:** lav dem alle på maskinen, og nævn det ikke igen.
 - Køb aldrig credits, og bed aldrig om nøgler i chatten.
 
+## 4b. Sådan laves hver af de fem (brugeren spurgte "så nu kan den lave såen noget?" 2026-12-31)
+
+| Reference | Her ligger det | Rapperen |
+|---|---|---|
+| JOSVA, Omar – Oke | `template/lys/chauffoer/`: AI-plade i lag, lys i to farver på slagene, lyset ud på nøgleordet | bakspejl, rude, eller et foto i lag |
+| Mocro Maniacs | `template/lys/de16/r06_billedbogen.py` med AI-billeder som sider | klip fra musikvideoen |
+| Molo, Benny Jamz – Udsigt | `template/lys/cover/` | coverets egne ting |
+| Frk. Escobar | `template/lys/de16/r15_groenild.py`. Ild og mennesker tegnes selv, ikke med AI | silhuet i ild |
+| Node – Pull Up (Top Boy) | `template/lys/fotokopi/` | pressefoto og musikvideo som revet fotokopi |
+
+Målt på *Oke* og brugt i *Uden chauffør*: billedet er næsten sort (gennemsnit omkring 0,1), magenta kommer fra venstre og guld fra højre, lyset slår på hvert slag og bytter side, det går helt ud på det vigtigste ord, og teksten er en lille linje og så ét kæmpe nøgleord i creme Anton i øverste fjerdedel.
+
 ## 5. Hvad der er AI i de fem referencer
 
 Det kan ikke bevises ud fra billederne, så det her er, hvad de ligner:

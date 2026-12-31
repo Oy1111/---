@@ -73,6 +73,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Syvogtyvende sted, hele videoen:** (KUN når brugeren siger navnet, brugeren 2026-12-31) `oplysning/` er ægte oplysningsfilm fra 1950'erne i 9:16: et 4:3-klip fra Internet Archive bliver gjort skarpt og løber ud i overbelyst hvidt, så teksten har ro, og én rød Dymo-mærkat er den eneste farve (Oplysningsfilmen, Hverdagsting, §BU). Der er 25 overgange i film (billedet hopper i porten, filmen brænder, negativ, ind i pupillen), nedtællingscirkel med ugedag, garantibevis, der rives over, og et værktøj til at finde, hente og opskalere gamle film. Se `oplysning/README.md`.
 
+**Otteogtyvende sted, hele videoen:** `chauffoer/` er en bil om natten set fra bagsædet: AI-plader, hvor ruder, spejle og skærme er skåret ud, med video bagved, og lys i to farver, der slår på slagene (Uden chauffør, Hverdagsting, §BV). Motoren kan bruges til ethvert sted med ruder eller skærme: tog, fly, butik, værelse, elevator. Se `chauffoer/README.md`.
+
 ## I gang
 
 ```bash

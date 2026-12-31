@@ -334,6 +334,13 @@ Brugt nu: **en omgang** (bestilling = alt er rundt, §BT). Motoren `template/lys
 - **Naturfilmen** (billedserie, portræt) · til byture, flirt og drengerøve. Rigtige dyreoptagelser, og linjerne står som underteksten i et naturprogram. *På "jeg skrider" går flokken, på "min type" står én flamingo alene.* · samme dyr kigger op i kameraet igen.
 - **Prismærket** (tæt på tingen, tæller) · til sange om, hvad noget koster. En prispistol sætter en gul pris på alt, sangen nævner, også på det, man ikke kan købe. *På "min tid" er prisen streget over, på "min mor" sidder der ingen.* · pistolen er tom, og rullen begynder forfra.
 
+## 3y. Efter Uden chauffør (2026-12-31)
+
+*Uden chauffør* viste, at **én linje i omkvædet kan bestemme, hvor hele videoen foregår**: "chaufføren har lige sagt op" blev til en bil uden chauffør. Og at **en ramme med ruder løser alt**: alt, sangen nævner, kan ligge bag en rude, i et spejl eller på en skærm, uden at stedet skifter. Brugt nu: bilen, duftetræet, bakspejlet. To nye, der ikke er brugt:
+
+- **Elevatoren** (søgning, sted) · til sange om at komme op. Dørene åbner på hvert slag, og bag dem er en ny etage: fest, blok, bank, seng. *Tallet over døren er årstallet, prisen eller hans alder.* Panelet, spejlet og skærmen er grønne ruder. · nederste knap lyser igen, og dørene lukker.
+- **Dørtelefonen** (portræt, søgning) · til kærlighed og uvenner. Hele videoen er det lille kamera ved gadedøren. *Hver linje er en ny, der ringer på: hende, politiet, pizzabuddet, ham selv i går.* Navnene på knapperne er ordene. · skærmen går ud og tænder på den samme tomme opgang.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

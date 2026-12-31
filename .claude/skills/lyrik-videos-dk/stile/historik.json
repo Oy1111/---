@@ -494,5 +494,14 @@
   "ud": "film",
   "cover": "som en ting",
   "form": "billedserie"
+ },
+ {
+  "dato": "2026-12-31",
+  "sang": "Shooter Gang - Hverdagsting (anden udgave)",
+  "stil": "Uden chauffør",
+  "medie": "bil-om-natten",
+  "ud": "film",
+  "cover": "slet ikke",
+  "form": "rejse"
  }
 ]

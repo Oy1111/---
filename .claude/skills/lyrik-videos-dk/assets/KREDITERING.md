@@ -242,3 +242,15 @@
 | opskaleringen | Real-ESRGAN `realesr-general-x4v3` | BSD-3 |
 | Jack Daniel's | logoet tilhører firmaet og bruges kun, fordi sangen nævner det | `logoer.json` |
 | mærkaten, garantibeviset, nedtællingen, sedlerne | lavet i kode | vores egne |
+
+## Uden chauffør (Shooter Gang – Hverdagsting, anden udgave, 2026-12-31)
+
+| Ting | Kilde | Licens |
+|---|---|---|
+| kabinen | brugerens foto af en Mercedes-AMG (pressefoto fra Mercedes-Benz), gjort til nat med FLUX.2 klein | fotoet tilhører Mercedes-Benz. Ligger ikke i repoet |
+| de andre billeder | FLUX.2 klein 4B, lavet på maskinen | Apache 2.0 |
+| AI-klippene | LTX-Video 2B 0.9.8 distilled, lavet på maskinen | LTX-Videos licens. AI skal siges højt: slå "AI-genereret indhold" til |
+| rapperen, banden, koncerten | Apples smagsprøver af *Safeman* og *Stjerneskud* | tilhører kunstnerne og pladeselskabet. Kun i videoen, ikke i repoet |
+| humlebien | iNaturalist, foto 716505768, (c) William Harland, klippet fri | CC BY 4.0 |
+| Mercedes-Benz, AMG, Jack Daniel's | logoerne tilhører firmaerne | `logoer.json` |
+| duftetræet, brevet, skærmene, sedlerne | lavet i kode og AI, eget tryk | vores egne |

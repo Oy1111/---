@@ -1,5 +1,5 @@
 """Shooter Gang – Hverdagsting, anden udgave: UDEN CHAUFFØR. Hele hverdagen set fra bagsædet af en bil, der kører sig selv, fordi chaufføren lige har sagt op."""
-import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from motor import *; from motor import _sider, _jpg
+import sys, os; H_ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H_, os.path.dirname(H_)]; from motor import *; from motor import _sider, _jpg
 N = 1702; SEK = N / 30; ORD = json.load(open(ROD + 'ord.json')); MT = [t for w, t in ORD if w.lower().startswith('hverdagsting')]
 SPK = (447., 524.)          # under bakspejlet i kabinen: her hænger træerne
 B0 = (.06 - 17.515) % .54545          # det første slag i filmen
@@ -90,6 +90,11 @@ def nav(c, a, b, x=540, y=1240, w=560):
     c.drawRRect(RR(x - w / 2, y, x + w / 2, y + 118, 26), P((14, 13, 18), .86)); c.drawPath(sti([(x - w / 2 + 38, y + 84), (x - w / 2 + 62, y + 28), (x - w / 2 + 86, y + 84), (x - w / 2 + 62, y + 70)]), P(SG)); txt(c, a, x - w / 2 + 116, y + 82, 66, SH, 'barlow-condensed-800', just='v'); txt(c, b, x + w / 2 - 34, y + 80, 52, SG, 'barlow-condensed-600', just='h')
 # ---------- skuddene
 def tint(I, f, k): l = (I @ LUM)[..., None]; return I * (1 - k) + l * np.array(f, f32) * 1.25 * k
+def studiebag(t, t1=18.50):
+    """baggyden: skiltet over døren er slukket og tænder rødt med STUDIET præcis på ordet"""
+    B = _jpg(ROD + 'pl2/o_studie.png')
+    if B is None: return klip('studie', t - 17.7)
+    B = B.astype(f32) / 255; h, w = B.shape[:2]; k = w / 640; on = (1. if (t - t1) > .09 or .02 < (t - t1) < .05 else .25) if t > t1 else 0.; q = flade(lambda c: (c.scale(k, k), c.drawRect(R(238, 244, 409, 320), P((18, 10, 12))), c.drawRect(R(243, 249, 404, 315), P((232, 22, 34) if on else (58, 26, 30))), txt(c, 'STUDIET', 323.5, 303, 58, (255, 240, 232) if on else (120, 84, 84), 'anton')), w, h); O = B * (.30 + .75 * on); O = O * (1 - q[..., 3:]) + q[..., :3] * (1 if on == 0 else .5 + .6 * on); y, x = np.mgrid[0:h, 0:w].astype(f32) / k; O = O + on * .38 * np.exp(-((x - 323) / 150) ** 2 - ((y - 285) / 95) ** 2)[..., None] * np.array([1., .10, .12], f32); return (np.clip(O, 0, 1) * 255).astype(np.uint8)
 def dunkel(I, g=1.6, k=.92): return (np.power(I / 255., g) * k * 255).astype(np.uint8)          # mindre dis, mørkere nat
 def gade(t, d=0.): return klip('gade', t + d)
 def s_start(t):
@@ -115,7 +120,7 @@ def saede(M, t, nr=1):
 def s_saede(t, t0, nr=1):
     """opsigelsen på det tomme sæde: først kasketten, og så drejer kameraet ind på brevet"""
     u = t - t0; k = ss(.10, .62, u); s = 1.16 + .04 * u + .62 * k; M = matr('saede', s, bl(.54, .605, k), bl(.60, .655, k), -42 * k, 540, bl(990, 1120, k), frit=True); return lys(saede(M, t, nr), t, k=.20, styrke=.92, slag=.26, lampe=.35) * oppe(), M
-def s_saede2(t, t0): u = t - t0; M = matr('saede', 1.12 + .05 * u, .5, .60, 1.2 * math.sin(t)); return lys(saede(M, t), t, k=.24, styrke=.95, slag=.30, lampe=.35) * oppe(), M
+def s_saede2(t, t0): u = t - t0; M = matr('saede', 1.12 + .05 * u, .5, .60, 1.2 * math.sin(t), 540, 890); return lys(saede(M, t), t, k=.24, styrke=.95, slag=.30, lampe=.35) * oppe(), M
 def brev(c, nr):
     """selve ordene på arket (900 x 640)"""
     f = (24, 26, 44); n = 'caveat-700'
@@ -192,7 +197,7 @@ def scene(t):
     if t < 15.80: w = .5 + .5 * math.sin(t * 2 * math.pi * 3.67); O, M = kabine(t, klip('blaa', t - 15.02), 1.36 + .06 * (t - 15.02), .47, .52, sving=34 * math.sin(t * 9), lk=(BLAA * 1.8 * w, BLAA * 1.8 * (1 - w), .85)); return O + (.14 * w * (1 - XX / W) + .14 * (1 - w) * XX / W)[..., None] * np.array([.1, .25, 1.], f32)
     if t < 16.62: O = blitzfoto(t, 15.80); return O + (1 - O) * np.clip(1.15 * math.exp(-(t - 15.80) * 9), 0, 1)
     if t < 17.70: O, M = s_spejl(t, 16.62, 'bag3', .20, *OEJ['bag3']); return fald(t, MT[3], 372, 505, 590, 3, I=O, ud=17.54, v0=-11)
-    if t < 18.86: O, M = siderude(t, klip('studie', t - 17.70), 1.03 + .05 * (t - 17.7), .5, .5, dx=60 - 100 * (t - 17.7)); O = lys(O, t, ROED, MAG, .35, 1., .30, .5); return O
+    if t < 18.86: tn = ss(18.5, 18.56, t); O, M = siderude(t, studiebag(t), 1.03 + .05 * (t - 17.7), .5, .5, dx=40 - 70 * (t - 17.7), b=1.12, bfy=.325); return lys(O, t, ROED, MAG, .16 + .16 * tn, 1., .2, .5)
     if t < 19.62: M = matr('kop', 1.16 + .14 * (t - 18.86), KOP['f'][0], KOP['f'][1], 0, 540, 1080); O = lys(vis('kop', M)[0], t, k=.25); return lag(O, M, etiket)
     if t < 21.86: return dug(t, 19.62, 21.50)
     if t < 23.12: M = matr('skaerm', 1.10 + .10 * (t - 21.86), .5, .56, 0, 540, 1035); q = vis('skaerm', M); u, a = skaerm(None, 'skaerm', M, 1200, 700, ui_bars(t, math.exp(-4 * abs(t - 22.93)) if t > 22.8 else 0)); O = lys(q[0], t, slag=.5); return O * (1 - a) + u * a + sloer(u * a, 40, 6) * .7
@@ -255,7 +260,7 @@ def persienne(t, t0):
     """jalousi er også persienner: de klapper i på ordet, og øjnene er væk"""
     B = _jpg(ROD + 'pl2/o_persienne.png'); B = klip('persienne', t - t0) if B is None else B; O, M = siderude(t, B, 1.04 + .04 * (t - t0), .5, .5, b=1.22 + .10 * (t - t0), bfy=.55); O = lys(O, t, GULD, TEAL, .22, 1., .2, .4); k = ss(36.50, 36.58, t)
     if k > 0:
-        q = 1 - vis('siderude', M)[1]; n = 46; f = ((YY + 6) % n) / n; l = .30 + .55 * np.sin(np.pi * np.clip(f * 1.08, 0, 1)) ** .7; sk = np.where(f > .93, .05, l); L_ = (sk * (.62 + .25 * puls(t)))[..., None] * np.array([1.0, .86, .62], f32); y = bl(500, 1500, k); m = (YY < y)[..., None] * q; m = m * (1 - .0); O = O * (1 - m) + L_ * m
+        q = 1 - vis('siderude', M)[1]; n = 46; f = ((YY + 6) % n) / n; l = .30 + .55 * np.maximum(np.sin(np.pi * np.clip(f * 1.08, 0, 1)), 0) ** .7; sk = np.where(f > .93, .05, l); L_ = (sk * (.62 + .25 * puls(t)))[..., None] * np.array([1.0, .86, .62], f32); y = bl(500, 1500, k); m = (YY < y)[..., None] * q; m = m * (1 - .0); O = O * (1 - m) + L_ * m
     return O
 def sidespejl(t, t0):
     """venner i spejlet kan være fjender: lygterne kommer nærmere for hvert slag, og på ordet bliver alt rødt"""

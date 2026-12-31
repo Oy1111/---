@@ -1,0 +1,174 @@
+[
+ {
+  "navn": "kabine",
+  "prompt": "Photo from inside a black luxury sedan at night, taken from the middle of the back seat looking forward. Vertical composition. The dark fabric ceiling fills the whole upper third of the picture. Below it hangs the interior rear-view mirror in the centre top of the windshield. Two empty black leather front seats with headrests left and right, NO people, nobody in the driver's seat. Steering wheel with a star emblem on the left, wide dashboard with two dark digital screens, centre console between the seats. The entire windshield is a flat solid pure chroma green surface. The glass of the rear-view mirror is also flat solid pure chroma green. Faint magenta light from the left and warm golden light from the right outline the seats and the dashboard. Realistic photograph, 24mm lens, very dark, film grain."
+ },
+ {
+  "navn": "spejl",
+  "prompt": "Extreme close-up photo of the interior rear-view mirror of a black car at night, seen from the back seat, horizontal mirror in the centre of a vertical picture, black glossy frame, mounted on the windshield. The glass surface of the mirror is a flat solid pure chroma green. Behind it the wet windshield with raindrops and big soft out-of-focus magenta and golden city lights. The dark fabric ceiling fills the upper third. Realistic photograph, 85mm lens, shallow depth of field."
+ },
+ {
+  "navn": "forrude",
+  "prompt": "Photo from between the front seats of a luxury car at night, camera close to the windshield looking straight out. The huge windshield fills almost the whole picture and the glass is a flat solid pure chroma green surface. A low black leather dashboard runs along the bottom edge, thin black pillars at both sides, a dark ceiling edge with a small black rear-view mirror at the top. Vertical composition. Faint magenta light from the left and warm golden light from the right. Realistic photograph, very dark, 35mm film grain.",
+  "b": 768,
+  "h": 1344,
+  "seed": 7
+ },
+ {
+  "navn": "siderude",
+  "prompt": "Photo from inside the back seat of a black luxury car at night looking straight out of the closed side window. The large side window with rounded corners fills the middle of the picture and the glass is a flat solid pure chroma green surface. Black leather door panel with armrest and window switch at the bottom, dark ceiling with a grab handle at the top. Vertical composition, the upper quarter is dark ceiling. Faint magenta light from the left and warm golden light from the right. Realistic photograph, very dark, 35mm film grain.",
+  "b": 768,
+  "h": 1344,
+  "seed": 7
+ },
+ {
+  "navn": "o_gade",
+  "prompt": "View through the front of a moving car, from the middle of an empty wide city street in Copenhagen at night after rain. Old five-storey brick apartment buildings on both sides with lit shop windows, street lamps hanging on wires, Realistic photograph, cinematic night, wet asphalt, magenta and golden neon reflections, light haze, 35mm film grain, vertical composition.",
+  "b": 640,
+  "h": 1120,
+  "seed": 7
+ },
+ {
+  "navn": "trae",
+  "prompt": "Product photo of one blank cardboard car air freshener shaped like a simple pine tree with stepped edges and a small trunk base, pure white matte cardboard with no text, hanging straight down from a thin white elastic string at the top. Seen straight from the front. The background is flat solid pure chroma green. Soft even studio light.",
+  "b": 768,
+  "h": 1024,
+  "seed": 7
+ },
+ {
+  "navn": "saede",
+  "b": 768,
+  "h": 1344,
+  "ref": "ROD/amg768.png",
+  "prompt": "Close-up of the EMPTY red leather driver's seat with diamond stitching from this same Mercedes-AMG car, at night, seen from above and behind. A black chauffeur's cap with a shiny black visor lies on the seat, and a blank white sheet of paper lies beside it, slightly tilted and facing the camera. Nobody in the car. Vertical composition, the upper third is dark. Faint magenta light from the left and warm golden light from the right. Realistic photograph, very dark, 35mm film grain."
+ },
+ {
+  "navn": "o_fake",
+  "prompt": "A luxury clothing store window at night seen from the street in the rain: five white faceless mannequins in expensive black puffer jackets standing in a row looking at the street, bright light inside, raindrops, Realistic photograph, cinematic night, wet asphalt, magenta and golden neon reflections, light haze, 35mm film grain, vertical composition.",
+  "b": 640,
+  "h": 1120,
+  "seed": 7
+ },
+ {
+  "navn": "o_barber",
+  "prompt": "An old barbershop on a street corner at night seen from a car: a glowing red, white and blue striped barber pole beside the door, a warm lit window with an empty barber chair inside, Realistic photograph, cinematic night, wet asphalt, magenta and golden neon reflections, light haze, 35mm film grain, vertical composition.",
+  "b": 640,
+  "h": 1120,
+  "seed": 7
+ },
+ {
+  "navn": "sidespejl",
+  "prompt": "Close-up photo through the open side window of a black car driving at night in rain: the door side mirror, black glossy housing with raindrops. The mirror glass is a flat solid pure chroma green surface. Out-of-focus wet street with magenta and golden lights behind it. Vertical composition, the upper third is dark sky. Realistic photograph, 85mm lens, 35mm film grain.",
+  "b": 704,
+  "h": 1232,
+  "seed": 7
+ },
+ {
+  "navn": "instrument",
+  "prompt": "Extreme close-up at night of the wide digital instrument cluster behind this same red leather Mercedes-AMG steering wheel, seen straight from the front, the red leather top arc of the steering wheel in the foreground. The wide rectangular display is a flat solid pure chroma green surface with no text. Everything around is nearly black, the upper third of the vertical picture is dark. Faint magenta light from the left and warm golden light from the right. Realistic photograph, very dark, 35mm film grain.",
+  "b": 704,
+  "h": 1232,
+  "seed": 7,
+  "ref": "ROD/amg_rat.png"
+ },
+ {
+  "navn": "dug",
+  "prompt": "Close-up photo from inside a car at night: the rear side window is completely fogged with thick grey condensation, a few drops running down, big soft out-of-focus magenta, golden and teal city lights glow through the fogged glass. Dark door panel at the bottom. Vertical composition. Realistic photograph, 35mm film grain.",
+  "b": 640,
+  "h": 1120,
+  "seed": 7
+ },
+ {
+  "navn": "skaerm",
+  "prompt": "Close-up photo at night of a very large tablet-like touchscreen in the centre console of a Mercedes-AMG luxury car with red leather interior, round turbine-shaped metal air vents above it, a thin line of magenta ambient light in the dashboard. The touchscreen is a flat solid pure chroma green surface with no text. Vertical composition, the upper third is dark. Faint magenta light from the left and warm golden light from the right. Realistic photograph, very dark, 35mm film grain.",
+  "b": 704,
+  "h": 1232,
+  "seed": 7
+ },
+ {
+  "navn": "kop",
+  "prompt": "Close-up photo of the centre console of a black luxury car at night: a square whiskey bottle with a completely blank black label stands in the cup holder, amber whiskey inside, next to a low glass with whiskey and ice. Soft out-of-focus city lights behind. Vertical composition, upper third is dark. Faint magenta light from the left and warm golden light from the right. Realistic photograph, very dark, 35mm film grain.",
+  "b": 640,
+  "h": 1120,
+  "seed": 7
+ },
+ {
+  "navn": "chauffoerhund",
+  "prompt": "Photo from the back seat of this same Mercedes-AMG car at night looking forward: a large german shepherd dog sits upright in the driver's seat wearing a black chauffeur's cap, both front paws on this same red leather steering wheel with the Mercedes star, seen from behind and slightly from the side. Red leather seats. City lights through the windshield. Vertical composition, the upper third is dark ceiling. Faint magenta light from the left and warm golden light from the right. Realistic photograph, very dark, 35mm film grain.",
+  "b": 704,
+  "h": 1232,
+  "seed": 7,
+  "ref": "ROD/amg_rat.png"
+ },
+ {
+  "navn": "atk",
+  "prompt": "Black and white traffic enforcement camera photo at night: a black Mercedes S-Class limousine photographed from the front and slightly above on a wet road, harsh flash light, the windshield is clearly visible and the driver's seat behind the steering wheel is EMPTY, nobody in the car. Grainy, high contrast, blank licence plate. Vertical composition with dark sky in the upper third.",
+  "b": 640,
+  "h": 1120,
+  "seed": 7
+ },
+ {
+  "navn": "hund",
+  "prompt": "Photo of a small vintage nodding dog figurine, a brown bulldog with a flocked surface and big sad eyes, standing on the black leather rear shelf inside a car at night, seen from the front. Rear window with raindrops and soft out-of-focus red and golden lights behind it. The dog is in the lower half of the vertical picture, the upper third is dark. Realistic photograph, 85mm lens, shallow depth of field, film grain.",
+  "b": 640,
+  "h": 1120,
+  "seed": 7
+ },
+ {
+  "navn": "o_koe",
+  "prompt": "A long traffic jam on a city street in heavy rain at night seen from inside the queue, dozens of red tail lights stretching far into the distance, exhaust haze, red reflections on the asphalt, Realistic photograph, cinematic night, wet asphalt, magenta and golden neon reflections, light haze, 35mm film grain, vertical composition.",
+  "b": 640,
+  "h": 1120,
+  "seed": 7
+ },
+ {
+  "navn": "o_morgen",
+  "prompt": "View through the front of a car on an empty wide Copenhagen street at dawn, low golden sun straight ahead between brick apartment buildings, pink sky, wet asphalt shining gold, long shadows, light mist, realistic photograph, vertical composition, 35mm film grain.",
+  "b": 640,
+  "h": 1120,
+  "seed": 7
+ },
+ {
+  "navn": "o_persienne",
+  "prompt": "Close-up of a dark apartment window at night seen from outside: white venetian blinds, warm light behind them, two fingers push two slats apart and a pair of suspicious eyes looks out through the gap. Realistic photograph, cinematic, 35mm film grain, vertical composition, the upper third is dark wall.",
+  "b": 640,
+  "h": 1120,
+  "seed": 7
+ },
+ {
+  "navn": "o_studie",
+  "prompt": "A narrow back alley at night with a heavy black steel door, one blank glowing red rectangular light box above the door, cables, brick walls, a parked bicycle, puddles, Realistic photograph, cinematic night, wet asphalt, magenta and golden neon reflections, light haze, 35mm film grain, vertical composition.",
+  "b": 640,
+  "h": 1120,
+  "seed": 7
+ },
+ {
+  "navn": "o_blaa",
+  "prompt": "A dark suburban road at night seen through the front of a car, a police car with bright flashing blue lights parked at the roadside ahead, blue light on wet asphalt and trees, haze, realistic photograph, vertical composition, 35mm film grain.",
+  "b": 640,
+  "h": 1120,
+  "seed": 7
+ },
+ {
+  "navn": "uden_rat",
+  "b": 768,
+  "h": 768,
+  "ref": "ROD/amg768.png",
+  "prompt": "Remove the steering wheel completely so the round digital instrument cluster, the dashboard and the footwell behind it are fully visible. Keep everything else in the photo exactly identical."
+ },
+ {
+  "navn": "amg_nat",
+  "b": 768,
+  "h": 1344,
+  "ref": "ROD/amg768.png",
+  "prompt": "The same Mercedes-AMG car interior with the same red leather seats, red steering wheel with the Mercedes star, round air vents and portrait touchscreen, now photographed at night in a tall vertical picture. The car is completely dark with a black roof lining filling the upper third of the picture. The windshield glass is a flat solid pure chroma green surface. Faint magenta light from the left and warm golden light from the right. Realistic photograph, very dark, 35mm film grain."
+ },
+ {
+  "navn": "nat_uden_rat",
+  "b": 768,
+  "h": 608,
+  "seed": 7,
+  "ref": "ROD/nat_rat.png",
+  "prompt": "Remove the steering wheel completely so the digital instrument cluster, the dashboard and the dark footwell behind it are fully visible. Keep everything else in the photo exactly identical, same dark night lighting."
+ }
+]
