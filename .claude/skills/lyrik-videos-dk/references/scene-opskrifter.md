@@ -2563,3 +2563,49 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - **Mønten lignede en stak tallerkener,** da den drejede inde i sin egen sløring.
 - **FORKLARE dækkede ZK's ansigt.** Står rapperen højt i sit eget klip, så læg linjen på benene (y 1020) i stedet for øverst.
 - **To stykker af filmen manglede efter renderingen,** fordi flyets stribe gav et ganske lille negativt tal opløftet i 0,8. Tæl stykkerne, før de bliver samlet.
+
+## §CB Det orange ark (Benny Jamz, Gilli – Orange Freestyle, 2026-12-31)
+
+**Idéen i én sætning:** ét ark orange papir blæser ned ad Strøget og får nyt arbejde på hvert sted, til det lander som Orange Scene i Roskilde.
+
+**Hvorfor den virker:** titlen er en farve, og historien i vers 2 ender på scenen i Roskilde. Når arket er det eneste orange i en verden af sort, creme og gråt, er det både rejsen og målet. Man kan følge det uden lyd.
+
+**Lodtrækningen** gav *papirklip*, papir-maskine, cover *farverne*, form *rejse*, sidelæns kørsel og ingen klip. Maskinen er blevet til ét af stederne (landet, der spiser sedler og spytter regninger ud).
+
+**Udsnittet:** sangen skifter tempo midt i. Del A er 135 slag i minuttet, del B er 149. Klippet går fra lige før hook 2, over skiftet og til Kenny i vers 2: 56,88-110,70 s = 53,8 s = 1615 billeder. Vers 1, første hook og slutningen af vers 2 er ikke med.
+
+**Teksten er ikke skrevet ud.** Hver linje er en ting og ét stort stikord. Rapperne er to papirmænd med orange tørklæder, for der var ingen musikvideo, vi måtte bruge.
+
+| Tid | Stikord | Det, man ser | Det orange ark er |
+|---|---|---|---|
+| 0,5 | STRØGET | butikken med kasket-manden i døren | på vej ind ad døren |
+| 2,4 | 3 PAR | tre skoæsker lander i favnen på slaget, og STRØGET falder ned | æskerne |
+| 5,4 | SKAT | ansøgning om fradrag kommer op af kuverten | stemplet AFVIST |
+| 7,5 | LARM | fire hoveder snakker, og en hånd skubber dem ud | ærmet |
+| 11,7 | KØBENHAVN | tårnene klapper op ét for ét, og bus 5C kører forbi | solen |
+| 14,7 | VARMT | termometeret sprænger, isen smelter og griner | kviksølv og is |
+| 18,6 | 35 GRADER | fire hop i havnebadet, et på hvert slag | badebukser og svømmering |
+| 22,6 | LARM, RO | bogstaverne falder i skraldespanden, og låget smækker | låget |
+| 25,6 | K B H | tre huse formet som bogstaver, solen går ned bagved | solen |
+| 28,2 | (beatet skifter) | natten er trukket ned som et forhæng i tre ryk, og vinduerne i KBH spiller som en equalizer | vinduerne |
+| 30,2 | BITTER | appelsinen bliver skrællet i en spiral og skærer ansigt | skrællen |
+| 31,1 | LØGN | en mand i slips får en næse gennem hele billedet | næsen |
+| 32,4 | HISTORIER | pop op-bogen slås op med slot, ulv og en, der råber | slottet |
+| 34,3 | REGNINGEN | Danmark er en maskine: sedler ned, regninger ud, tre knapper | RENTER, GEBYR, GÆLD |
+| 37,5 | (pris) | prisskiltet tæller op | skiltet |
+| 38,0 | KATTEGAT | færgen, og skorstenen skyder konfetti | skorsten og konfetti |
+| 40,7 | VALBY, ROSKILDE | toget kører, og domkirken klapper op | striben på toget |
+| 42,0 | – | papirflyveren over publikum | flyveren |
+| 43,9 | ORANGE | sejlet folder sig ud, og de to får tørklæde på | **Orange Scene** |
+| 45,5 | HÆTTE | manden med leen og en i orange hætte svinger på hvert slag, og leen skærer ordet midt over | hætten |
+| 47,9 | K-E-N-N-Y | saksen klipper, og kæden af dukker folder en ud pr. gentagelse; kameraet trækker sig ud | dukkerne |
+| 50,5 | – | publikum holder LIKE, FØLG og SKRIV | sejlet, der letter, og loop |
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Et billede tog 4-14 s,** fordi hver ny farve byggede sin egen papirtekstur. Nu er der ét fælles strukturlag: 0,1 s.
+- **Ting fra det forrige sted hang ved** (LARM over KØBENHAVN, vandet i nabostederne, toget gennem færgen). Lad dem falde ud, og luk vandet med en kaj.
+- **KBH blev til KRH,** fordi buskene skjulte bunden af B.
+- **Solen lå oven på vejen,** da den gik ned. Klip den af ved jorden.
+- **LØGN kunne kun læses i stumper,** fordi kameraet kørte for hurtigt. Et ord på en kørende bane skal kunne ses helt i mindst 0,4 s.
+- **Bornholm manglede** på kortet. Den ligger nu i sin egen ramme.
+- **Stederne blev stille, når de var bygget færdige.** Der kom folk på gaden, en bus, fugle, papirdrys og bogstaver, der vipper på slaget.

@@ -321,3 +321,13 @@
 | Rolex Datejust, dankortet, 20-kronen og sedlerne | `template/ting/` | mærkerne tilhører firmaerne |
 | Danske Bank | logoet tilhører banken | `logoer.json` |
 | linsen, støvet, navneskiltet, solstrålerne | lavet i kode | vores egne |
+
+**Det orange ark (Benny Jamz, Gilli – Orange Freestyle, 2026-12-31)**
+
+| Hvad | Kilde | Licens |
+|---|---|---|
+| papirets struktur | ambientCG (Paper001, Paper002, Paper003) | CC0. Ligger ikke i repoet |
+| Danmarkskortet (`template/lys/papir/dk.json`) | Natural Earth, 1:10m, gennem world-atlas | frit (public domain) |
+| Louis Vuitton, Nike, Skat, DSB | logoerne tilhører firmaerne | `logoer.json` |
+| 1000-, 500- og 200-kronesedlerne | `template/ting/seddel.py` | – |
+| husene, figurerne, toget, færgen, maskinen, scenen og bogstaverne | lavet i kode | vores egne |

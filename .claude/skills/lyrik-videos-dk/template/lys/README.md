@@ -85,6 +85,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Fireogtredivte sted, hele videoen:** `moentkikkert/` er en kikkert med ansigt og et glas, som hele verden bliver set igennem (Møntkikkerten, Udsigt, §CA). Rund blænde med fordrejning, farvekant, støv og fnug, dobbeltsyn og et metalblad, der falder ned. `linse()` kan lægges foran alt i de andre stile, når teksten siger *se*, *langt væk* eller *spotter*. Se `moentkikkert/README.md` og `moentkikkert/start.py`.
 
+**Femogtredivte sted, hele videoen:** `papir/` er **papirklip med rigtigt lys** (Det orange ark, Orange Freestyle, §CB): hver form får en højde over bordet, og lampen regner selv skyggerne ud. Bogstaver klippet med få snit, papirfolk med led, ting der klapper op, løse ark i vind, dag og nat, og et panorama, der er en ring. **Begynd her, når lodtrækningen giver papirklip.** Se `papir/README.md` og `papir/start.py`.
+
 ## I gang
 
 ```bash

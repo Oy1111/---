@@ -376,6 +376,13 @@ Brugt nu: **en omgang** (bestilling = alt er rundt, §BT). Motoren `template/lys
 - **Dørtelefonen** (portræt, søgning) · til sange om at komme på besøg, om falske venner og om at være hjemme alene. Alle linjer er folk, der ringer på: et navn på knappen, en lille fisheye-skærm og en summer. *På nøgleordet bliver der trykket på alle knapper på én gang, og hele opgangen svarer.* · den første knap lyser igen.
 - **Parkometret** (tæller, afsløring) · til sange om tid, penge og et forhold, der er ved at løbe ud. Ruden tæller ned, og hver mønt er et minde, der giver ti minutter mere. *På omkvædet er der ikke flere mønter, og bøden kommer op bag viskeren.* · den første mønt falder i.
 
+## 3ø. Efter Det orange ark (2026-12-31)
+
+*Det orange ark* viste, at **en farve i titlen kan være hovedpersonen**: når kun én ting har farve, følger øjet den hele vejen, også når den skifter form. Og at **et beat-skift er en scene i sig selv** (her blev det nat). Lyt efter skiftet, før idéen vælges. Brugt nu: orange, Strøget, Roskilde, papirflyver, papirdukker, panorama som en ring.
+
+- **Kludetæppet** (billedserie, forvandling) · til sange om familie, opvækst og sammenhold. Hver linje er en lap stof fra et bestemt sted: en trøje, et gardin, en håndboldtrøje, en pude. *På omkvædet bliver lapperne syet sammen, og kameraet ser, at tæppet ligger over en, der sover.* · den første lap bliver klippet igen.
+- **Teatret i skoæsken** (sted med ting, afsløring) · til sange om at spille en rolle, om falske venner og om berømmelse. Et lille teater i en skoæske med kulisser på pinde og en lommelygte som spot. *På nøgleordet falder bagvæggen, og man ser hænderne, der flytter det hele.* · tæppet går op igen.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |
