@@ -277,3 +277,21 @@
 | blade | ambientCG (LeafSet014) | CC0 |
 | kontinenterne på kloden | Natural Earth, 1:110m land | frit (public domain) |
 | faresymbolet for brandfarligt | GHS02, FN's officielle symbol | frit |
+
+**Spar es (Jamaika – Bandolero, 2026-12-31)**
+
+| Hvad | Kilde | Licens |
+|---|---|---|
+| papiret, hovedet, sparen | coveret *Dedikeret*, hentet fra brugerens link | tilhører fotografen og pladeselskabet. Ligger ikke i repoet |
+| Jamaika | hans pressefoto fra musiktjenesterne | tilhører fotografen og pladeselskabet. Ligger ikke i repoet |
+| skorpionen | coveret til *Trip Nok* | tilhører fotografen og pladeselskabet. Ligger ikke i repoet |
+| Don Omar | hans kunstnerbillede på Deezer | tilhører fotografen og pladeselskabet. Ligger ikke i repoet |
+| manden med esset, kvinden med blomsten, flammerne | StockSnap TPHNM3KWZJ, BU5E9XJKGC, GAYVKR05EB | CC0 |
+| boligblokkene, skyen | Burst (Shopify): two-apartment-buildings, puffy-cloud | Bursts licens (fri til brug) |
+| Christiansborg | Giorgio Galeotti, Wikimedia Commons, "Christiansborg Slot - Copenhagen, Denmark - August 14, 2021" | CC BY 4.0 |
+| kronen, flasken, sablen, kælderen, trøjen, sjakalen, mærkatet | FLUX.2 klein 4B, lavet på maskinen (`template/lys/spar_es/bandolero/ai_plan.json`) | Apache 2.0 |
+| opskaleringen | Real-ESRGAN `realesr-general-x4v3` | BSD-3 |
+| Balenciagas navnetræk | Kerings egen side, tegnet af som `balenciaga-ord` | tilhører firmaet |
+| Gucci, Louis Vuitton, Dior, Prada, Versace, Chanel, Fendi, Burberry, Givenchy, Moncler, Armani | logoerne tilhører firmaerne | `logoer.json` |
+| tusindlapperne og tyveren | brugerens egne fotos (`assets/penge`) | – |
+| fodbolden, pladerne, bundterne, kortene | lavet i kode | vores egne |

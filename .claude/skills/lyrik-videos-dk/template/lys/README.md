@@ -79,6 +79,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Tredivte sted, hele videoen:** `taendstik/` er tændstikker, ild og røg i makro: en tændstik langs enhver kurve (den kan danse, blive til et hjerte eller sno sig om en anden), flammer, der selv er lampen, røg, der skriver ord, og et felt af 13.000 svovlhoveder, der viser et foto (Tændstikkerne, Vi varme, §BX). Flammen, røgen og gnisterne kan lægges ind i alle andre stile. Se `taendstik/README.md` og `taendstik/start.py`.
 
+**Enogtredivte sted, hele videoen:** `spar_es/` er to ark papir, et sort oven på et hvidt, hvor alt, der krydser stregen, skifter farve (Spar es, Bandolero, §BY). Passer til alle covers og idéer med to halvdele. Her er også: foto trykt på papir, guld- og platinplader, bundter af tusindlapper, en rullende fodbold, der bliver til en mønt, papir der brænder væk, ild af et foto, og en vifte af filmens egne billeder. Se `spar_es/README.md` og `spar_es/start.py`.
+
 ## I gang
 
 ```bash

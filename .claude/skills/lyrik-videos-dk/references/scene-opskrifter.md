@@ -2387,3 +2387,55 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - **Stregerne lå bag fire linjer tekst.** De øverste rækker kommer nu først, når teksten er væk.
 - **Svovlet var pixels helt tæt på.** Kornet læses nu blødt.
 - **Røgen lignede en pensel** med hårde spidser. Mere spredning, mere sløring og en blød front.
+
+## §BY Spar es (Jamaika – Bandolero, 2026-12-31)
+
+**Idéen i én sætning:** coveret er et spar es, halvt hvidt og halvt sort, og hele filmen er det ene kort: alt, der krydser stregen i midten, skifter farve.
+
+**Hvorfor den virker:** teksten er et sæt kort af sig selv. *Ace* er esset (han er også tatoveret med det), *kongekroner* er kongen, *habibti* er damen, *bandolero* er knægten, og *Messi* er ti'eren. I outroen trækker kameraet ud, og viften er de fem billeder, man lige har set.
+
+**Lodtrækningen** gav "coveret bliver levende", formen *portræt* (hovedet bliver stående i midten, verden skifter) og coveret som hele stilen. Det blev brugt, som det var. Sidste video i historikken med coveret som hele stilen var Moonlight (coverversionen). **Hold afstand til *Alt er kort* (Kold Sport) og *All-in*:** her er der ét kort, der er verdenen, og ikke mange kort på et bord, og ingen jetoner eller filt.
+
+**Udsnittet:** 100,0 slag i minuttet. Sangen 49,5-102,3 (hele verset og hele andet omkvæd) + 104,7-107,1 (én "Messi, jeg' lago" mere) = 55,2 s = 92 slag = 1656 billeder. Introen, første omkvæd og de sidste gentagelser er ikke med. Efter "uh-uh, ja" kommer *Dalé* i forvejen, så loopet er sangens eget.
+
+**Udseendet:** coverets eget papir (`cover.py bund`), rigtig skygge i kanten af det sorte ark, foto trykt i sort-hvid. Rødt er den eneste farve. Guld kun på krone, plader, flaske og mønter. Look-tjek på tre billeder fra den færdige film: farve 0,080, kanter 0,084 og lys 0,446, alt sammen tæt på referencerne. "Rolige flader" gav kun 0,006 mod 0,420, fordi papiret har korn overalt. Det er accepteret med øjnene: der er 1-2 ting ad gangen.
+
+| Tid | Linje | Billede | Skift |
+|---|---|---|---|
+| 0,1 | **Dalé**, don **dalé** | coveret vender 180 grader på hvert *dalé* | loop |
+| 0,9 | det' ligesom **Don Omar** | det sorte ark dækker det hele, og Don Omar griner ud af det | stregen kører ud til siden |
+| 2,3 | **Ace** han snakker | en stor spar springer op bag Jamaika | stregen tilbage |
+| 3,1 | født til ha' **kongekroner** | kronen lander på huen, og hjørnet skifter fra A til K | – |
+| 4,6 | Stabler skejser, ligesom **millioner** | bundter af tusindlapper bygger en mur op foran ham, til kun øjnene og kronen er fri | – |
+| 7,6 | **Dudu**, dudu, dudu, ind' i **zoner** | en papirring på hvert *dudu*, og så kører vi ind i tunnelen, hvor han står inderst | ringene |
+| 9,4 | A-**akrapa** har en lang ting med en **sabel** | hans egen skorpion fra *Trip Nok* kravler hen over stregen, og sablen skærer kortet skråt over | sablen drejer stregen |
+| 12,4 | for **sjakal** er **radikabel** | en sjakal kommer ud af det sorte, og øjnene bliver røde | – |
+| 14,5 | Hele **staten** prøver' få os væk, men vi **tales** | Christiansborg rykker ind på det hvide ark og skubber ham ud. Så er han tilbage | stregen skubber |
+| 16,9 | Den er **millioner**, den bli'r lavet til et **stabel** | tusindlapper flyver ind fra alle sider og bliver til én stabel | – |
+| 19,1 | **Guldplader**, platinplader, bar' flash dem | én plade, guld på det hvide og platin på det sorte, og en blitz | pladen triller ud |
+| 21,3 | Om jeg vil, det' **flasken** | flasken er først et hul i papiret, og så guld med en spar på (Armand de Brignac) | – |
+| 23,6 | Jeg kom fra **ghetto** | to blokke bag ham, dag på hvidt og nat på sort | – |
+| 24,4 | men min stil, den er **fashion** | stregen fejer hen over, og alt er modehusenes logoer | stregen fejer |
+| 25,8 | **Habibti**, helwa, jeg' **pop** den, jeg' **nasty** | hjerter dame med røde læber og حبيبتي, hjerterne springer, og læberne kommer stort | kortet vender |
+| 27,8 | Jeg' **bandolero** | en mand i hætte med spar es for ansigtet | det sorte ark dækker |
+| 28,6 | med min' drømm', min **bror** | der er to af dem, én på hver side | stregen tilbage |
+| 30,4 | Ligesom **Don Omar**, har jeg ogs' **dreams** | et billedkort: Don Omar den ene vej og Jamaika den anden. Det vender, og skyerne vokser frem | stregen drejer |
+| 32,8 | Gemmer, gemmer **guldplader**, bror | pladerne glider ind under det sorte ark, og guldlyset siver ud af sprækken | – |
+| 35,2 | Hel' min' **kælder**, resten gemmer **platin** | stregen bliver til gulvet, og nedenunder er en kælder fuld af plader | stregen lægger sig ned |
+| 37,3 | Brormand, ligesom **Don** … har jeg **suego** | stregen gløder som en lunte, det hvide ark brænder væk, og der er ild bag ham | papirbrand |
+| 40,9 | Har den til dig, Messi **lago** | ti'eren bliver delt lige op i kameraet. De ti fodbolde bliver til tyvere | nyt hvidt ark |
+| 43,3 | Ligger **Messi**, ja, jeg **lago** | bolden ligger på stregen, snurrer og er en tyver | stregen er græsset |
+| 45,7 | **Balenciaga**, jeg' **walaalo** | mærket i nakken, og så bliver hovedet til syv brødre | – |
+| 48,2 | **Messi**, ja, Messi, jeg' **lago** | trøjen med 10 og mønter ned over det hele. Så ti bolde i bane om ham, der bliver til penge | – |
+| 51,9 | uh-uh, ja … | kameraet trækker ud: 10, J, Q, K, A er filmens egne billeder. ♥ LIKE, ♠ FØLG, ♦ SKRIV | hele billedet er et kort |
+| 54,7 | uh-uh, ja | ind i esset | loop |
+
+**Min tolkning, sagt til brugeren:** *lago* er penge (somali: lacag), *suego* er ild (spansk: fuego), *akrapa* er skorpion (arabisk: aqrab), *walaalo* er brødre (somali), og Messi er 10. To steder i teksten stod der **(?)**. De er ikke gættet og ikke vist.
+
+**Rettet under kontrollen (gør det rigtigt fra starten):**
+- **Ilden lå hen over ansigtet og var lyserød på det hvide papir.** Nu brænder det hvide ark væk først, og ilden er bag ham på sort.
+- **Flere scener forsvandt midt i billedet,** fordi den næste tog over, før de var ude. Udgangen slutter nu præcis, når den næste begynder.
+- **Bundterne dækkede hele ansigtet.** Én række færre, så øjnene er fri.
+- **Mønterne var blege.** Fotoet er lagt over på den samme guldkurve som pladerne.
+- **Biblioteket havde kun B'et fra Balenciaga.** Navnetrækket er tegnet af fra ejerens side og ligger nu som `balenciaga-ord`.
+- **Fodboldtrøjen var hvid på hvide striber.** Navn og nummer er nu røde med hvid kant.

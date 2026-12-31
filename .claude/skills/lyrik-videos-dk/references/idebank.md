@@ -355,6 +355,13 @@ Brugt nu: **en omgang** (bestilling = alt er rundt, §BT). Motoren `template/lys
 - **Isterningen** (forvandling, næsten ingenting) · til sange om at være kold, om at give slip, om nogen, der smelter. Én isterning på et varmt bord med noget frosset inde i: ringen, nøglen, fotoet. *Hver linje smelter den lidt, og på nøgleordet falder tingen ud.* · vandet løber sammen og fryser igen.
 - **Sikkerhedssnoren** (tæt på tingen, rejse) · til sange om tillid, venner og fald. En klatrers reb helt tæt på, hvor hver tråd er en ting fra teksten. *På det værste ord springer en tråd, og på det bedste holder den sidste.* · rebet løber gennem hånden og begynder forfra.
 
+## 3ø. Efter Spar es (2026-12-31)
+
+*Spar es* viste, at **et cover med to halvdele er en regel og ikke kun et billede**: alt, der krydser stregen, skifter farve. Så behøver hver scene kun én ting, og den har altid to sider: guld og platin, dag og nat, ham og broren, ghetto og fashion. Se efter covers med en streg, et spejl, en fold eller en skygge. Og at **teksten kan være et helt sæt af noget**: her var fem ord fem kort, og slutbilledet er sættet. Brugt nu: spillekort delt i to, papirring-tunnel, brændende streg.
+
+- **Negativet** (forvandling, afsløring) · til sange om at være en anden udadtil. Hele videoen er en strimmel negativer på et lysbord: hvid er sort, og sort er hvid. *Kun når en lup går hen over, ser man, hvordan det rigtigt er.* · luppen lander på det første billede.
+- **Dørsprækken** (afsløring, portræt) · til sange om hemmeligheder, svigt og politi. Der er kun en smal, lodret stribe lys i billedet, og hver linje er det, man lige når at se i den. *På omkvædet går døren op i 0,3 sekund.* · den lukker, og striben er den første igen.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

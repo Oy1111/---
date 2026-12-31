@@ -4,7 +4,12 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
-- **2026-12-31, om morgenen dansk tid (nyeste sang):** **Benny Jamz – Vi varme**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Tændstikkerne*: parret er to tændstikker, der kun er varme, når de rører hinanden, og et termometer tæller hele vejen. 54,3 s, fordi det er 26 hele takter. Fra "Når vi læg' os i seng" til "vi' varm', når vi'". Resten af teksten er ikke med. Linket er et cover, og sangen har ingen musikvideo, så Benny Jamz er med gennem coveret. Opskrift §BX, motor `template/lys/taendstik/`. **Mangler: brugerens svar.**
+- **2026-12-31, om morgenen dansk tid (nyeste sang):** **Jamaika – Bandolero**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Spar es*: coveret er et spar es, og hele filmen er det ene kort, hvor alt, der krydser stregen i midten, skifter farve. 55,2 s = 92 slag. Hele verset, hele andet omkvæd og to runder af "Messi". Introen, første omkvæd og de sidste gentagelser er ikke med. Opskrift §BY, motor `template/lys/spar_es/`. **Mangler: brugerens svar.**
+  - Linket er kun lyden med coveret. Apple svarede ikke, så det er **ikke afgjort, om sangen har en musikvideo**. Jamaika er med gennem sit pressefoto.
+  - I teksten stod der **(?)** to steder i de linjer, der er med. De er ikke vist, og det er sagt til brugeren.
+  - Syv ting er AI-billeder (kronen, flasken, sablen, kælderen, trøjen, sjakalen og mærket i nakken). Aldrig rapperen.
+
+- **2026-12-31, om morgenen dansk tid:** **Benny Jamz – Vi varme**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Tændstikkerne*: parret er to tændstikker, der kun er varme, når de rører hinanden, og et termometer tæller hele vejen. 54,3 s, fordi det er 26 hele takter. Fra "Når vi læg' os i seng" til "vi' varm', når vi'". Resten af teksten er ikke med. Linket er et cover, og sangen har ingen musikvideo, så Benny Jamz er med gennem coveret. Opskrift §BX, motor `template/lys/taendstik/`. **Mangler: brugerens svar.**
 
 - **2026-12-31 om natten dansk tid (nyeste sang):** **MellemFingaMuzik – AMG**, med mp3, link og tekst: **"Lav den 55 sec lange"**. **Videoen er lavet og sendt samme nat** som *Elevatoren*: "stadig fra en kælder til en fucking penthouse" er én elevatortur, og dørene går op på hvert ord. 53,9 s = 22 takter. Hele omkvæd 1, hele vers 1 og hele omkvæd 2. Vers 2, broen og outroen er ikke med. Opskrift §BW, motor `template/lys/elevator/`. **Mangler: brugerens svar.**
   - Musikvideoen er med i 12 scener, og 21 AI-billeder er steder og ting, aldrig rapperne.
@@ -686,6 +691,17 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 - **Mål, hvor længe hvert ord står, før du renderer.** I hurtig rap stod 31 ord under 0,34 s, mest rimordene (*BARS* 0,16 s). `laesbar()` i `oplysning/eksempel/film.py` lader linjen stå, til den næste begynder, og rykker de sidste ord højst 0,2 s frem. Bagefter står alle i mindst 0,3 s.
 - **`rev` går i ring på æøå her.** Brug python til at klippe slutningen af linjer.
 
+## Lært af Spar es (2026-12-31)
+
+- **Når coveret er hele stilen, så find dets regel.** Her er det "alt skifter farve ved stregen". Én maske og XOR gav 22 scener, der alle ligner coveret.
+- **Teksten må være skåret i den modsatte farve af det, den ligger på.** Så kan den læses overalt, også mens stregen drejer.
+- **Læg et foto som tryk på papiret:** på hvidt bliver lyst til bart papir, på sort bliver mørkt til bart papir. Så hører pressefoto, arkivfoto og AI-billeder sammen i ét udseende, og AI kan ikke ses.
+- **En person, der er for svær at klippe ud, kan klippes med GrabCut** ud fra en grov hætte og skuldre (manden med esset).
+- **Udgangen skal være slut, når den næste scene begynder.** Lav et ark med seks billeder før og fem efter hvert skift. Det viste med det samme, hvor noget forsvandt for tidligt.
+- **Ild hører til på sort, og bag personen.**
+- **Gem et stort billede af hver nøglescene i lineært lys,** så er outroens kort filmens egne billeder uden ekstra arbejde.
+- **Slå fremmede ord op** (somali, arabisk, spansk), før scenen vælges. *Lago*, *akrapa*, *walaalo* og *suego* gav fire af de bedste billeder.
+
 ## Lært af Tændstikkerne (2026-12-31)
 
 - **Tjek grenene igen lige før render.** Reglerne kan være blevet nyere, mens der bygges. Her var vandmærket flyttet, og det blev set 3 minutter inde i renderen.
@@ -712,6 +728,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Lavede videoer på denne gren
 
+- 2026-12-31: Jamaika - Bandolero · Spar es (coverets spillekort er hele verdenen, sort ark oven på hvidt; pressefoto, rigtige fotos og syv AI-ting trykt på papiret, 22 scener uden klip, 55,20 s = 92 slag ved 100 BPM, looper). Projekt: `bandolero/`, motor `template/lys/spar_es/`.
 - 2026-12-31: Benny Jamz - Vi varme · Tændstikkerne (to tændstikker er parret, termometeret tæller, og 13.000 svovlhoveder er coveret; alt i numpy og numba, 21 scener med 15 slags overgange, 54,27 s = 26 takter ved 115 BPM, looper). Projekt: `vi-varme/`, motor `template/lys/taendstik/`.
 - 2026-12-31: Shooter Gang - Hverdagsting (anden udgave) · Uden chauffør (hele hverdagen fra bagsædet af en Mercedes-AMG, der kører sig selv; brugerens foto gjort til nat, AI-billeder med grønne ruder, AI-klip, Safeman og Stjerneskud i spejl og ruder, duftetræ på *hverdagsting*, fartkameraet FØRER: INGEN, nikkehund på *ironi*, en ny chauffør i omkvæd 2; 56,73 s = 26 takter ved 110 BPM). Bedt om igen med fem referencer. Projekt: `template/lys/chauffoer/`, §BV.
 - 2026-12-30: Shooter Gang - Hverdagsting · Oplysningsfilmen (ægte oplysningsfilm fra 1950'erne, 35 klip fra 25 film, én rød Dymo-mærkat på alt det unormale, humlebi på cigaren, garantibevis på brormands ord, coverets seddeltæller i et fjernsyn fra 1961; ca. 45 skift, 56,73 s = 26 takter ved 110 BPM, looper gennem hvidt lys). Bedt om 55 s. Projekt: `template/lys/oplysning/`, §BU.

@@ -1,0 +1,58 @@
+[
+ {
+  "navn": "krone",
+  "b": 896,
+  "h": 896,
+  "seed": 11,
+  "prompt": "Black and white studio product photograph of one ornate royal king's crown seen straight from the front at eye level, polished metal with arches, pearls, cut gemstones and a small orb on top, crisp highlights and deep shadows, fine engraved detail, centered, isolated on a plain seamless light grey background, soft shadow, medium format camera, sharp focus, no text"
+ },
+ {
+  "navn": "flaske",
+  "b": 640,
+  "h": 1216,
+  "seed": 5,
+  "prompt": "Studio product photograph of one champagne bottle completely covered in shiny polished gold metal, standing upright, seen straight from the front, tall elegant shape with gold foil neck, completely blank with no label and no text, strong vertical softbox reflections, centered, isolated on a plain seamless light grey background, medium format camera, sharp focus"
+ },
+ {
+  "navn": "sabel",
+  "b": 1216,
+  "h": 512,
+  "seed": 3,
+  "prompt": "Black and white museum catalogue photograph of one antique curved cavalry sabre without scabbard, lying perfectly horizontal, full length visible from the tip on the right to the ornate metal hilt with knuckle guard on the left, polished steel blade with bright highlights, isolated on a plain seamless light grey background, sharp focus, no text"
+ },
+ {
+  "navn": "kaelder",
+  "b": 768,
+  "h": 1344,
+  "seed": 21,
+  "prompt": "Black and white photograph, vertical composition, looking straight down a long narrow old concrete basement corridor in symmetrical one point perspective, both walls covered from floor to ceiling with shelves packed with framed shiny metal vinyl record awards, one bare light bulb hanging from the ceiling in the middle, very dark and moody, the upper third is dark ceiling with pipes, wet floor reflections, cinematic, 35mm film grain, no people, no text"
+ },
+ {
+  "navn": "troeje",
+  "b": 896,
+  "h": 1088,
+  "seed": 8,
+  "prompt": "Black and white studio photograph of the back of a football jersey with wide vertical light and white stripes and a dark round collar, laid flat, seen straight from above, completely blank with no number, no name and no logo, realistic fabric folds and stitching, isolated on a plain seamless mid grey background, sharp focus"
+ },
+ {
+  "navn": "sjakal",
+  "b": 896,
+  "h": 896,
+  "seed": 14,
+  "prompt": "Black and white wildlife photograph of a golden jackal's head seen exactly from the front, symmetrical, staring into the camera, snarling with sharp white teeth showing, wet nose, every hair sharp, dramatic side light, isolated against a pure black background, 200mm lens, sharp focus"
+ },
+ {
+  "navn": "label",
+  "b": 1024,
+  "h": 768,
+  "seed": 6,
+  "prompt": "Macro photograph of one blank black woven satin clothing label sewn with white stitches at the corners onto thick white cotton fleece fabric, the label is wide and completely blank without any text, seen straight from above, visible weave and threads, soft side light from the left, sharp focus"
+ },
+ {
+  "navn": "hat",
+  "b": 1024,
+  "h": 704,
+  "seed": 9,
+  "prompt": "Black and white studio product photograph of one black felt hat with a wide flat brim and a flat crown with a dark ribbon, traditional Spanish cordobes hat, seen straight from the front at eye level, centered, isolated on a plain seamless light grey background, sharp focus, no person, no text"
+ }
+]
