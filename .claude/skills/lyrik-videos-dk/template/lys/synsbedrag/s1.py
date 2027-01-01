@@ -34,7 +34,7 @@ def mobil(s,th,ekstra=0.,vis=1.,vend=lambda i:0.,bagpaa=None,zoom=1.):
         if abs(cs)<.03:cs=.03
         im=sedler()[n]
         if bagpaa is not None and cs<0:im=bagpaa[i]
-        dyb=kl(.5-Z_/2600,0,1);lysn=(.34+.66*dyb)*(.55+.45*abs(cs));pa=skia.Paint(AntiAlias=True,Color4f=skia.Color4f(.62*lysn,.64*lysn,.68*lysn,.8),StrokeWidth=1.3+1.2*dyb,Style=skia.Paint.kStroke_Style)
+        dyb=kl(.5-Z_/2600,0,1);lysn=(.44+.70*dyb)*(.66+.34*abs(cs));pa=skia.Paint(AntiAlias=True,Color4f=skia.Color4f(.62*lysn,.64*lysn,.68*lysn,.8),StrokeWidth=1.3+1.2*dyb,Style=skia.Paint.kStroke_Style)
         c.drawLine(x,-10,x,y-70*b*1.5,pa)
         for q,m in ((c,0),(d,1)):
             q.save();q.translate(x+(70 if m else 0),y+(90 if m else 0));q.rotate(rot);q.scale(b*cs,b)
@@ -49,8 +49,8 @@ def vaeg():
     q=stoej(W,H,340,8,5)*.5+.5*stoej(W,H,14,9,3);return (.10+.035*(q-.5)).astype(f32)
 def s_penge(s):
     k=haard(s,15.2,16.60);th=mix(1.02,0,k)+.035*math.sin((s-16.6)*1.4)*d_(s,16.6,17)-1.0*ind(d_(s,17.55,18.12))+.10*(d_(s,S0,15.9)-1);C,a,h=mobil(s,th)
-    varm=haard(s,16.35,16.75)*(1-d_(s,17.6,18.0));L=(vaeg()*1.1+.0)[...,None]*KOLD*(.35+1.9*spot(540,900,760)[...,None]);L=L*(1-.72*h[...,None]);L=L+(spot(540,980,430)*varm*.085)[...,None]*VARM
-    C=kold(C,.38+.55*varm)*(1.35+.25*pu(s));return over(L,C,a)
+    varm=haard(s,16.35,16.75)*(1-d_(s,17.6,18.0));L=(vaeg()*.62)[...,None]*KOLD*(.35+1.9*spot(540,900,760)[...,None]);L=L*(1-.72*h[...,None]);L=L+(spot(540,980,430)*varm*.085)[...,None]*VARM
+    C=kold(C,.72+.28*varm)*(1.45+.25*pu(s));return over(L,C,a)
 tx(178,dict(ord=[('PENGE',15.94),('FØR',16.245)],st=150,til=18.0),dict(ord=[('KÆRLIGHED',16.56)],st=300,til=18.0,ind='slag',venter=0))
 # ---------- S3
 @functools.lru_cache(1)

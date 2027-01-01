@@ -74,8 +74,8 @@ def s_slut(s):
     th=mix(th,1.02-.10,e)
     def vend(i):return math.pi*(1-haard(s,69.02+.0035*(i*37%92),69.34+.0035*(i*37%92)))
     lille=mix(900,0,ank)
-    C,a,h=s1.mobil(s,th,lille,vend=vend,bagpaa=stykker());varm=blod(d_(s,68.0,68.35))*(1-blod(d_(s,69.1,69.6)));L=(s1.vaeg()*1.1)[...,None]*KOLD*(.35+1.9*spot(540,900,760)[...,None]);L=L*(1-.72*h[...,None]);L=L+(spot(540,980,430)*varm*.085)[...,None]*VARM
-    ens=blod(d_(s,69.05,69.5));fv=.38+.55*varm;C=kold(C,mix(1.,.38,ens))*(1.35+.25*pu(s))*mix(1.05,1.,ens);L=over(L,C,a);return skilte(L,s)
+    C,a,h=s1.mobil(s,th,lille,vend=vend,bagpaa=stykker());varm=blod(d_(s,68.0,68.35))*(1-blod(d_(s,69.1,69.6)));L=(s1.vaeg()*.62)[...,None]*KOLD*(.35+1.9*spot(540,900,760)[...,None]);L=L*(1-.72*h[...,None]);L=L+(spot(540,980,430)*varm*.085)[...,None]*VARM
+    ens=blod(d_(s,69.05,69.5));C=kold(C,mix(1.,.72,ens))*(mix(1.35,1.45,ens)+.25*pu(s));L=over(L,C,a);return skilte(L,s)
 def skilte(L,s):
     """LIKE, FOELG og SKRIV haenger i hver sin snor"""
     for i,(o,x,t0) in enumerate((('LIKE',215,68.02),('FØLG',540,68.14),('SKRIV',865,68.26))):

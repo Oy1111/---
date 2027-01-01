@@ -2795,3 +2795,55 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 **Det, der blev rettet:** papiret lignede læder (relief og glans ned til en tredjedel), figurernes hår lå hen over bogstaverne (de bliver nu skåret væk omkring ordene), Å ramte linjen over, bunden manglede under fyrretræet (spejlet vand), stregerne på coveret forvred ansigterne (de er næsten væk igen, så de to ligner sig selv), og ansigterne sluttede midt i billedet (større). Til sidst: en hvid maskekant ved ræven, en rest af himlen i månen over hvirvlen, og MÅNEN ER blev samlet på én linje over FULD, så ordene læses i rigtig rækkefølge.
 
 **Tal til næste gang:** `look_tjek` gav 0,02 i ro på grund af papir og korn, og 0,22 efter at begge dele var sat ned. Referencerne ligger på 0,42, så gå endnu længere ned med penselstriberne næste gang.
+
+---
+
+## §CG Synsbedraget (Kundo – Bedrag, 2027-01-01)
+
+**Idéen i én sætning:** *bedrag* er et synsbedrag, så **hver linje i sangen er et rigtigt, kendt synsbedrag, der afslører sig præcis på ordet**. Verdenen er kold og sort-hvid. Det eneste varme er det, der er ægte.
+
+**Hvorfor den passer:** sangen handler om at være ærlig i en verden, der ikke er det. Hver scene har derfor to trin: først ser man forkert, og så ser man rigtigt. Kundo er med i begyndelsen, midten og slutningen som sit eget, ægte coverfoto.
+
+**Lodtrækningen** trak *film / fryse-klip / fortælling*. Den er fraveget, og det er skrevet ned: sangen har ingen musikvideo at fryse, og titlen gav en stærkere idé. Brugt i stedet: *rapper-foto*, form *afsløring*, coveret giver farverne og profilen. Kolde farver med ét varmt lys og hurtige klip på slaget er beholdt.
+
+**Udsnittet:** 90 slag à 0,61225 s = 55,10 s = 1653 billeder, fra 14,73 s i sangen: fra *Penge før kærlighed* til og med hele det første hook. De første to linjer og vers 2 er ikke med.
+
+| Sangens tid | Stikord | Synsbedraget | Afsløringen | Skift derfra |
+|---|---|---|---|---|
+| 14,73 | PENGE FØR KÆRLIGHED | sedler på snore, set fra siden er de rod | fra én vinkel er de et hjerte | kameraet hvirvler videre |
+| 18,1 | SLIK FØR BROCCOLI | en skov i tåge med en lysende bamse | det er en tallerken broccoli og en vingummibamse | lampen slukker |
+| 20,7 | SKRØBELIG SOM PORCELÆN / BLANK SOM ET VINDUE | Rubins vase: to gange Kundos profil fra coveret | mellemrummet bliver til en blåmalet vase, og et vindue spejler sig i glasuren | vasen brydes til fliser |
+| 23,05 | JEG' LIGE, HVA' JEG ER | cafévæggen: linjerne ser skæve ud | et vaterpas viser, at de er lige | ind i fliserne |
+| 24,2 | IKK' BANGE FOR AT SE NU | det sorte hul, der ser ud til at vokse | hullet er en pupil | øjet blinker |
+| 26,6 | BANGE FOR AT SIGE DET | streger som en stregkode | kameraet lægger sig ned, og der står SIGE DET | arket bliver skubbet op |
+| 28,7 | ANSVAR FOR DET HELE | en kugle mellem to fingre | det er Jorden | ned i havet |
+| 30,74 | ALDRIG / LYVE / BEDRAG | **ordene findes kun i bevægelse**, hvert på sit eget slag. Fryser billedet, er der kun prikker | to gange fryser filmen selv, og ordet er væk. Til sidst lyser BEDRAG varmt | søjler falder ned |
+| 33,7 | ANDRE STÅR OG LYTTER | hvide søjler | mellemrummene er mennesker, og de åbner øjnene | ind mellem to søjler |
+| 35,5 | JEG' IKK' ET BARN | korridoren: én ligner et barn, én en kæmpe | de stiller sig på række og er lige store | loftslampen åbner sig |
+| 38,5 | DE INVITERER | fire pizzaer, der mangler en fjerdedel (Kanizsa) | drejer de rigtigt, ligger der et kort, som ikke findes | hele bordet drejer |
+| 40,9 | DE IMITERER | Kundos profil | mellemrummene er også ham, i det uendelige. Kun én er varm | op |
+| 42,9 | LÆNGERE END DIT HJERT' BEGÆRER | to togskinner (Jastrow): den ene ser længst ud | de bytter plads, og så passer de oven på hinanden | klip |
+| 45,3 | BAREN ER SAT LAVT | en bar | den er mindre end en sko | lyset går ud |
+| 46,6 | SANDHED ER IKK' NOGET / DE VIL BÆRE | en grå farveprøve | SAND/HED står der kun, så længe der er farve. Fem bamser bærer den væk | bamserne trækker den næste scene med sig |
+| 49,9 | WHY, WHY, WHY? | **én træklods**, der er W, H og Y fra tre sider | drejer på hvert ord | drejer ud |
+| 51,45 | KONSEKVENSER / BARE MIG | én dominobrik | bagved står 45, og de vælter | tågen ruller ind |
+| 53,7 | VENTER PÅ DEM 110 | lygtepæl, mand og stationsur | det er tallet 110 | gennem nullet |
+| 56,2 | SNAK' FOR MEGET | danske stikkontakter er glade ansigter, der snakker | nogen sætter et stik i | strømmen går |
+| 58,7 | ÆGTE LIGESOM MIG, MIG, MIG | *ingen*. Det er hans rigtige foto | én lampe og én skygge pr. *mig* | spiralen åbner sig i midten |
+| 61,2 | LIGE FRA STARTEN | en spiral | en varm prik kører rundt og ender, hvor den startede: det er cirkler | ind i midten |
+| 63,7 | HVORDAN JEG VIRKELIG HAR DET | et ansigt i gips, der følger dig | kameraet går rundt: ansigtet er hult | videre til siden |
+| 66,1 | ENDER I ET MARERIDT | en kvinde ved et spejl (*All Is Vanity*, 1892) | det er et kranie | lyset går ud |
+| 67,9 | BARE MIG ×4, LIKE / FØLG / SKRIV | hjertet hænger der igen, og det er ham | stykkerne vender sig og er penge: første billede | **loop** |
+
+**Forklaringen på bunden:** en lille sort label siger sandheden i 2-6 ord, når man har nået at tage fejl (*De er lige store*, *Kortet findes ikke*, *Tryk pause: så er ordet væk*). Den er grunden til, at folk ser videoen igen.
+
+**Motoren:** `template/lys/synsbedrag/`. Ca. 1,5 sekund pr. billede pr. kerne, plus 191 billeder i Blender.
+
+**Tal, der virker**
+- *Ordet i bevægelse:* prikker på 10 px, baggrunden 5 px ned og ordet 5 px op pr. billede. Er masken ikke flyttet med halve prikker, kan man se ordet på et stillbillede. Tjek det: `oejet.py` lægger bevægelsen oven på hinanden og viser, hvad øjet ser.
+- *Farveprøven:* samme lysstyrke i begge farver, og ingen luft langs bogstaverne, ellers kan ordet ses i gråt. Korte ord i to rækker, åben skrift (Inter), ikke Anton.
+- *Klodsen:* `klods.py` prøver alle måder at vende tre bogstaver på. Bogstaverne skal være tegnet i 5x5.
+- *Hjertet:* læg først sedler langs kanten, og fyld så op. Ellers er det en klump.
+- *Det hule ansigt:* vend dybden (`d = y0 - y`), lys nedefra, og lad kameraet svinge 30 grader, før det går rundt.
+
+**Det, der blev rettet:** hjertet var en klump, teksten over prikkerne kunne ikke læses (mørkt felt bag), farveprøven viste ordet også i gråt, mændene svævede, hvid kant om Kundos hoved (farven i kanten hentes nu inde fra hovedet), 1-1-0 løb sammen, og **to ord, der ikke er i teksten, var sneget sig ind** (*mig* efter *byder* og *og* før *ærlighed*), BEDRAG kunne læses i prikkerne to sekunder for tidligt (nu kommer ALDRIG og LYVE først), og den første scene var for grå til en åbning (mørkere væg, mere lys på sedlerne). `ordtid.py` sammenligner nu alle ord i videoen med sangteksten.

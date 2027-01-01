@@ -65,14 +65,18 @@ blodt=lambda a:(lambda q:q*q*(3-2*q))(np.clip(a,0,1))
 CE=10
 @functools.lru_cache(1)
 def bed():
-    r=np.random.default_rng(12);A=(r.random((H//CE*2,W//CE))<.5).astype(np.uint8);C=(r.random((H//CE*2,W//CE))<.5).astype(np.uint8);S=skia.Surface(W//CE,H//CE);c=S.getCanvas();c.clear(0);F=skia.Font(lys._tf('anton'),100);b=F.measureText('BEDRAG');q=102/b*100;F=skia.Font(lys._tf('anton'),q);c.translate(3,0);c.scale(1,1.75)
-    c.drawString('BEDRAG',0,(1040/CE)/1.75+q*.44,F,skia.Paint(AntiAlias=True,Color=0xFFFFFFFF));m=(S.toarray()[...,3]>110).astype(np.uint8);return [np.kron(u,np.ones((CE,CE),np.uint8)).astype(f32) for u in (A,C,m)]
-FRYS=((31.88,32.22),(33.02,33.26))
+    r=np.random.default_rng(12);return [np.kron((r.random((H//CE*2,W//CE))<.5).astype(np.uint8),np.ones((CE,CE),np.uint8)).astype(f32) for _ in range(2)]
+@functools.lru_cache(4)
+def maske(o,br=102):
+    """ordet i grove prikker, altid lige hoejt"""
+    S=skia.Surface(W//CE,H//CE);c=S.getCanvas();c.clear(0);F=skia.Font(lys._tf('anton'),100);q=br/F.measureText(o)*100;hoej=102/F.measureText('BEDRAG')*100*1.75;F=skia.Font(lys._tf('anton'),q);c.translate(W/CE/2-br/2,0);c.scale(1,hoej/q);c.drawString(o,0,(1040/CE)/(hoej/q)+q*.44,F,skia.Paint(AntiAlias=True,Color=0xFFFFFFFF));return np.kron((S.toarray()[...,3]>110).astype(np.uint8),np.ones((CE,CE),np.uint8)).astype(f32)
+def beord(s):return maske('ALDRIG') if s<31.84 else maske('LYVE',88) if s<32.70 else maske('BEDRAG')
+FRYS=((31.36,31.60),(32.34,32.60))
 def s_bedrag(s):
     fr=0.
     u=round((s-30.74)*30);tab=sum(max(0,min(u,round((b-30.74)*30))-round((a-30.74)*30)) for a,b in FRYS);n=u-tab;stille=any(round((a-30.74)*30)<=u<round((b-30.74)*30) for a,b in FRYS)
     pass
-    A,C,m=bed();o=(n*CE//2)%H;m=np.roll(m,o%CE,0);bg=np.roll(A,o,0)[:H];wo=np.roll(C,-o,0)[:H];I=bg*(1-m)+wo*m;k=d_(s,33.30,33.36)
+    A,C=bed();m=beord(s);o=(n*CE//2)%H;m=np.roll(m,o%CE,0);bg=np.roll(A,o,0)[:H];wo=np.roll(C,-o,0)[:H];I=bg*(1-m)+wo*m;k=d_(s,33.30,33.36)
     li=(.35+.75*spot(540,1040,980));L=(.02+.60*I)*li;L=(L[...,None]*KOLD).astype(f32)
     L=L*((1-.985*(1-blodt((Y-410)/230)))*(1-.95*blodt((Y-1300)/130)))[...,None]
     if k>0:L=L*(1-.86*k*(1-m[...,None]))*(1)+(m*k*li)[...,None]*VARM*.62

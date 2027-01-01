@@ -1,6 +1,6 @@
 # Stil-bibliotek
 
-Alle stile, der er lavet til lyrik-videoerne: 134 i alt. **Brugeren kan sige navnet på en af dem, så bliver den brugt** (brugeren 2026-12-24). Kilden er `kartotek.json`; tabellerne her er til at kigge i.
+Alle stile, der er lavet til lyrik-videoerne: 135 i alt. **Brugeren kan sige navnet på en af dem, så bliver den brugt** (brugeren 2026-12-24). Kilden er `kartotek.json`; tabellerne her er til at kigge i.
 
 | Vil du … | så kør (fra repoets rod) |
 |---|---|
@@ -162,6 +162,7 @@ Neonlys-film · Vaskekælderen · Andedammen · Bordet sejler · Piñataen · Gi
 | **Modlyset** | *Entré*: **coveret er hele verdenen**. Et publikum i silhuet i rød røg foran ét blændende scenelys, og **ordene er selve lyset**. Hver linje er noget, hænderne holder op: telefonen, en 1000-kr.-seddel, et krus, et ur. På *lyst* er alt slukket undtagen LYS, og så kommer T'et, på *flyvende herind, hun er brændt af* flyver et møl ind i lampen og brænder, og på *ingenting* er skærmen sort. 30 scener og 14 slags overgange | Anton Westerlin, Lamin, Ozzy – Entré | `template/lys/modlys/` (i skillet) | §CD | ![](preview/modlyset.jpg) |
 | **Nordvæggen** | *North Face* betyder nordvæggen: **hele videoen er én bestigning op ad en kæmpe dunjakke**. Folderne er bjergkamme, sneen ligger i dem, og to mand kører op på lynlåsens slæde. Siger teksten *koldt*, bliver ordet skrevet af sne, og siger den *varmt*, smelter det. Når kameraet trækker sig helt ud, er jakken hvid, og Kundo fra musikvideoen er kastet op på den. Stemplet trykker AFTALE ned i sneen, jakken skifter farve på *ændret*, og hytten står på toppen | Kundo, Lamin – North Face | `template/lys/nordvaeg/` (i skillet) | §CE | ![](preview/nordvaeggen.jpg) |
 | **Månetrykket** | *Hun titter frem, man ved ikk' hvornår*: **hun er månen**. Hver linje er et rigtigt japansk træsnit fra 1790 til 1910, trykt igen plade for plade i blåt, sort og rødt under en lampe, og månen er altid samme sted: et hul i farven med lys bag. Ordene er sorte i månen og hvide udenfor. Kvinden trækker i armen på *insisterer*, rævene hyler på *natten sort*, Den store bølge stiger på *tidevandet*, rapperne står trykt efter coveret på *forstår*, og på det sidste *fuld* ser en fuld mand to måner | Ukendt Kunstner – Feelings | `template/lys/maanetryk/` (i skillet) | §CF | ![](preview/maanetrykket.jpg) |
+| **Synsbedraget** | *Bedrag* er et synsbedrag: **hver linje er et rigtigt synsbedrag, der afslører sig præcis på ordet**. To gange Kundos profil fra coveret bliver til en porcelænsvase på *porcelæn*, sedler på snore er et hjerte fra én vinkel, BEDRAG kan kun læses i bevægelse (tryk pause, så er ordet væk), fire pizzaer danner et kort, der ikke findes, én træklods er W, H og Y fra tre sider, og det hule ansigt følger dig. Verdenen er kold og sort-hvid, og kun det ægte er varmt. Til sidst er hjertet ham selv, og det falder fra hinanden til penge igen | Kundo – Bedrag | `template/lys/synsbedrag/` (i skillet) | §CG | ![](preview/synsbedraget.jpg) |
 
 Opskrifterne ligger i `.claude/skills/lyrik-videos-dk/references/scene-opskrifter.md`.
 

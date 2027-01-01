@@ -366,3 +366,17 @@
 | Krak | det officielle app-ikon fra App Store | mærket tilhører ejeren |
 | sedler, bundter, girokort | `template/ting/` | vores egne tegninger efter brugerens billeder |
 | jakken, sneen, skiltene og kontrakten | lavet i kode | vores egne |
+
+**Synsbedraget (Kundo – Bedrag, 2027-01-01)**
+
+| Hvad | Kilde | Licens |
+|---|---|---|
+| Kundos profil (vasen, kopierne, de tre skygger, hjertet) | coveret til hans egen *Bar en drøm*, Deezer | tilhører kunstneren, fotografen og pladeselskabet. Ligger ikke i repoet. Ansigtet er ikke ændret |
+| *All Is Vanity* (C. Allan Gilbert, 1892) | archive.org | frit (public domain) |
+| Jorden | NASA Goddard, Blue Marble | frit (NASA) |
+| hånden, øjet | StockSnap GODSMPODH8 og ATX4KHFRHK | CC0 |
+| gipsansigtet | Poly Haven `marble_bust_01`, vendt på vrangen | CC0 |
+| træ til klodsen, bordet og togskinnerne | Poly Haven `oak_veneer_01`, `fine_grained_wood` | CC0 |
+| broccoliskoven, tallerkenen, pizzaen, korridoren, mini-baren og manden i frakke | AI-billeder lavet lokalt med `stile/ai_billede.py` (`template/lys/synsbedrag/ai_plan.json`) | vores egne, opdigtede. Manden er ikke en rigtig person |
+| pengesedler | `template/ting/seddel.py` | som i de andre videoer |
+| vase, fliser, vaterpas, søjler, skinner, farveprøve, stikkontakter, ur, lygtepæl, cirkler, skilte | lavet i kode | vores egne |

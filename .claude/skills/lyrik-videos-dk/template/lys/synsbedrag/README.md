@@ -25,7 +25,7 @@ Lavet 2027-01-01. Verdenen er kold og sort-hvid. **Det eneste varme er det, der 
 ## Genbrug hver for sig
 
 - **En anden rapper i profil:** læg hans foto som `f/cov1400.jpg`, kør `profil.py`, og ret tallene 236-1086 (isse til hals) i `s1.s_vase` og `s3.kontur`. Kræver et rent foto fra siden mod en lys bund.
-- **Et andet ord i bevægelse:** ret ordet i `s2.bed()`. Det skal kunne stå i 108 x 190 prikker, så højst 6-7 bogstaver.
+- **Et andet ord i bevægelse:** ret ordene og tiderne i `s2.beord()` og pauserne i `FRYS`. Det skal kunne stå i 108 x 190 prikker, så højst 6-7 bogstaver.
 - **En anden figur på snore:** ret kurven i `s1.punkter()`. Læg altid først ting langs kanten.
 - **Tre andre bogstaver i klodsen:** ret dem i `klods.py`. Findes der en løsning med 1.0, så flyt den over i `blend.py`.
 

@@ -1357,5 +1357,15 @@
   "opskrift": "§CF",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/maanetrykket.jpg",
   "ogsaa": "månetrykket maanetryk feelings ukendt kunstner hans philip jøden træsnit japan japansk ukiyo-e ukiyoe månen måne fuldmåne hokusai hiroshige bølgen den store bølge washi papir blå indigo træblok stempel segl kvinde ræv ugle"
+ },
+ {
+  "navn": "Synsbedraget",
+  "ud": "rapper-foto",
+  "kort": "Hver linje er et rigtigt synsbedrag, der afslører sig på ordet: to profiler bliver til en porcelænsvase, sedler på snore er et hjerte fra én vinkel, et ord findes kun i bevægelse, én klods er tre bogstaver, og et hult ansigt følger dig. Koldt sort-hvidt, og kun det ægte er varmt",
+  "sang": "Kundo – Bedrag",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/synsbedrag/",
+  "opskrift": "§CG",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/synsbedraget.jpg",
+  "ogsaa": "synsbedrag bedrag bedraget kundo illusion illusioner optisk optiske rubin vase porcelæn profil hult ansigt kanizsa pizza cafévæg cafe wall ishihara farveprøve spiral why klods domino stikkontakt broccoli bamse haribo korridor kranie spejl tryk pause"
  }
 ]

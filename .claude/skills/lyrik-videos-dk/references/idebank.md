@@ -411,6 +411,13 @@ Brugt nu: **en omgang** (bestilling = alt er rundt, §BT). Motoren `template/lys
 - **"Hun" er byen, regnen eller musikken.** Læs teksten igennem med et nyt svar på *hvem er hun*, og se, hvor mange linjer der stadig passer. Passer otte ud af ti, er idéen stærk. Regnen: hun kommer uden at banke på, hun løber ned ad ruden, og hun er væk om morgenen. Alt er set på én rude med rigtige dråber.
 - **Stjernekortet** (*stjerne, himmel, langt væk, vi to*): et rigtigt gammelt stjerneatlas i kobberstik (frit hos museerne), hvor stjernerne får nye streger på ordet, og rapperen og hende til sidst er to stjernebilleder ved siden af hinanden.
 
+## 3ae. Efter Synsbedraget (2027-01-01)
+
+*Synsbedraget* viste, at **titlen kan være en genre af billeder**: når ordet *bedrag* først er et synsbedrag, har hver linje sit eget, og seeren bliver selv narret 23 gange. Brugt nu: Rubins vase, hjerte af sedler, broccoliskov, caféfliser, det voksende hul, stregkodeord, Jorden mellem to fingre, ord i bevægelse, søjler med mennesker imellem, korridoren, Kanizsa, uendelige profiler, Jastrow, mini-bar, farveprøve, W/H/Y-klods, domino, 110 af tre ting, talende stikkontakter, cirkel-spiral, hult ansigt og *All Is Vanity*. To nye idéer i samme ånd:
+
+- **Tryllekunsten** (*trick, løgn, væk, hurtig, hænder*) · én tagning hen over et filtbord: hver linje er et rigtigt trick med kort, mønt, kop og kugle, og det, der skulle være væk, er altid ordet. Afsløringen kommer én gang, på sangens vigtigste linje, hvor kameraet går om bag hånden. · mønten, der er væk, ligger der i første billede.
+- **Retouchen** (*facade, filter, perfekt, ægte*) · et stort, flot modefoto på et lysbord, hvor en hånd fjerner retouchen lag for lag med en vatpind: for hver linje kommer noget ægte frem (ar, en plet på trøjen, en sprække i væggen). Til sidst er der kun ham og rummet. · penslen lægger det første lag på igen.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

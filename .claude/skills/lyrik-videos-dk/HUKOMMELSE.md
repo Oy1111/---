@@ -4,7 +4,15 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
-- **2027-01-01, om aftenen dansk tid (nyeste sang):** **Ukendt Kunstner – Feelings**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Månetrykket*: "hun" er månen, og hver linje er et rigtigt japansk træsnit trykt igen plade for plade, med samme måne samme sted. 57,0 s = alle linjer med ord, og kun *lalala* til sidst er ikke med. Opskrift §CF, motor `template/lys/maanetryk/`. **Mangler: brugerens svar.**
+- **2027-01-01, sent om aftenen dansk tid (nyeste sang):** **Kundo – Bedrag**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er bygget samme aften (ikke sendt endnu)** som *Synsbedraget*: bedrag = synsbedrag, så hver linje er et rigtigt synsbedrag, der afslører sig på ordet. 55,1 s = fra *Penge før kærlighed* til og med hele hook 1. De to første linjer og vers 2 er ikke med. Opskrift §CG, motor `template/lys/synsbedrag/`. **Mangler: brugerens svar.**
+  - Linket er kun lyden med cover (*Kundo - Topic*). Ingen musikvideo fundet. Coveret til hans *Bar en drøm* er en ren profil mod lys bund, og den bar fire scener. Pressefotoet på Deezer kan være en anden med samme navn, så det er ikke brugt.
+  - **Der er AI-billeder i** (broccoli, pizza, korridor, mini-bar, manden i frakke), så brugeren har fået at vide, at "AI-genereret indhold" skal slås til. Kundo er altid det ægte foto.
+  - **Spørg titlen: er den en hel slags billeder?** *Bedrag*, *trick*, *drøm*, *kopi* og *skygge* har hver deres familie af kendte billeder, og så har hver linje sin egen idé med det samme.
+  - **Lad seeren tage fejl først.** Alle scener har to trin: først forkert, så rigtigt, og det sidste kommer på ordet. En lille label siger sandheden bagefter.
+  - **Sammenlign ordene i videoen med sangteksten i et script, hver gang.** To ord, der ikke var i teksten, var sneget sig ind (*mig* og *og*), og de blev kun fundet af `ordtid.py`.
+  - **Det, der kun kan ses i bevægelse, skal bevises med et script**, for stillbilleder og kontaktark viser det ikke.
+  - **Start lange Blender-job i 540x960 med 14 prøver.** Det tog ca. 20 s pr. billede mod 60 s i 756x1344, og under kornet kan man ikke se forskel.
+- **2027-01-01, om aftenen dansk tid (næstnyeste sang):** **Ukendt Kunstner – Feelings**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Månetrykket*: "hun" er månen, og hver linje er et rigtigt japansk træsnit trykt igen plade for plade, med samme måne samme sted. 57,0 s = alle linjer med ord, og kun *lalala* til sidst er ikke med. Opskrift §CF, motor `template/lys/maanetryk/`. **Mangler: brugerens svar.**
   - Linket er kun coveret. Der blev ikke fundet en musikvideo. De to fra coveret er med én gang, trykt som træsnit, og ansigterne er ikke ændret.
   - Ingen AI-klip og ingen AI-billeder, så der skal ikke slås noget til i TikTok. Træsnittene er frie hos museerne (The Met, Art Institute of Chicago, Cleveland).
   - **Spørg, hvem "hun" er, før idéen vælges.** Siger teksten aldrig navnet, så er der plads til en anden hovedperson, og resten af teksten svarede selv: fuld, tidevand, lyser natten op.
@@ -13,7 +21,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
   - **Ændr ikke i ansigter for effektens skyld.** Graverede streger hen over de to fra coveret fik dem til at ligne nogle andre, så stregerne blev næsten fjernet igen.
   - **Se hele filmen som strimler (4 billeder i sekundet), før den sendes.** Stillbilleder fandt ikke den hvide kant ved ræven, og kun de 260 berørte billeder blev lavet om.
   - **Skru lyden 2-3 dB ned, når sangens fil topper over 0 dB.** Feelings gjorde det, og aac lagde endnu mere på.
-- **2027-01-01, om morgenen dansk tid (næstnyeste sang):** **Kundo, Lamin – North Face**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Nordvæggen*: North Face betyder nordvæggen, så hele videoen er én bestigning op ad en kæmpe dunjakke med lynlåsen som lift. 55,5 s = hook 1 og hele Kundos vers. Lamins vers er ikke med. Opskrift §CE, motor `template/lys/nordvaeg/`. **Mangler: brugerens svar.**
+- **2027-01-01, om morgenen dansk tid:** **Kundo, Lamin – North Face**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Nordvæggen*: North Face betyder nordvæggen, så hele videoen er én bestigning op ad en kæmpe dunjakke med lynlåsen som lift. 55,5 s = hook 1 og hele Kundos vers. Lamins vers er ikke med. Opskrift §CE, motor `template/lys/nordvaeg/`. **Mangler: brugerens svar.**
   - Linket **er** sangens musikvideo. Tre klip fra den er kastet op på jakken som film: Kundo ved bordet, Kundo på bænken og skoen på *Cortez*.
   - Ingen AI-klip. Men figurerne på jakken (de to i jakker, klatrerne, kvinden) og nogle ting er **AI-billeder**, aldrig rapperne. Det er sagt til brugeren, så de selv kan slå "AI-genereret indhold" til.
   - To tolkninger er sagt højt: *halv mil* er vist både som afstand og som en halv million, og *7100* som Vejle.
@@ -787,6 +795,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 ## Lavede videoer på denne gren
 
 - 2027-01-01: Kundo, Lamin - North Face · Nordvæggen (en dunjakke er et bjerg, lynlåsen er liften, ord af sne, musikvideoen kastet op på sneen, én tagning). Motor: `template/lys/nordvaeg/`.
+- 2027-01-01: Kundo - Bedrag · Synsbedraget (hver linje er et rigtigt synsbedrag, der afslører sig på ordet; profilen fra coveret bliver til en vase, et ord findes kun i bevægelse, hjertet er sedler og til sidst ham selv; 23 synsbedrag, koldt sort-hvidt, kun det ægte er varmt) · `template/lys/synsbedrag/`
 - 2027-01-01: Ukendt Kunstner - Feelings · Månetrykket (hun er månen, rigtige japanske træsnit trykt igen plade for plade på washi, ord sorte i månen og hvide udenfor, den udskårne træblok) · `template/lys/maanetryk/`
 - 2026-12-31: Anton Westerlin, Lamin, Ozzy - Entré · Modlyset (coveret er hele verdenen: publikum i silhuet i rød røg foran ét scenelys, ordene er lyset, seks optagelser, fem fotos og rapperne på storskærm, 30 scener og 14 slags overgange, 55,57 s = 25 takter ved 108 BPM, looper). Motor `template/lys/modlys/`
 - 2026-12-31: Jamaika - Bandolero · Spar es (coverets spillekort er hele verdenen, sort ark oven på hvidt; pressefoto, rigtige fotos og syv AI-ting trykt på papiret, 22 scener uden klip, 55,20 s = 92 slag ved 100 BPM, looper). Projekt: `bandolero/`, motor `template/lys/spar_es/`.
