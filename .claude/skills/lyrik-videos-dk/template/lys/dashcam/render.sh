@@ -6,4 +6,4 @@ n=1667; k=16
 for i in range(k): print(i*n//k,(i+1)*n//k,f'{i:02d}')
 E
 for f in dele/d_*.mp4; do echo "file '$PWD/$f'"; done > dele/liste.txt
-ffmpeg -y -loglevel error -f concat -safe 0 -i dele/liste.txt -i lyd/loop.wav -map 0:v -map 1:a -c:v libx264 -crf 17 -preset medium -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 256k -movflags +faststart ud/film.mp4; ffprobe -v error -show_entries stream=nb_frames,duration,codec_type -of csv ud/film.mp4
+ffmpeg -y -loglevel error -f concat -safe 0 -i dele/liste.txt -i lyd/loop.wav -map 0:v -map 1:a -fps_mode passthrough -c:v libx264 -crf 21 -maxrate 15M -bufsize 30M -preset medium -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 256k -movflags +faststart ud/film.mp4; ffprobe -v error -show_entries stream=nb_frames,duration,codec_type -of csv ud/film.mp4; echo SLUT

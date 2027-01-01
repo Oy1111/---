@@ -17,6 +17,7 @@ Lavet 2027-01-01. Et dashcam har kørt den samme tur hvert år siden 2006. **Fil
 | `klovne/` + `ai_plan.json` | de tre opdigtede klovne, klippet fri, og prompterne til dem |
 | `lyd.py` | udsnittet med usynligt loop |
 | `ordtjek.py` | **kør den hver gang:** sammenligner alle ord i videoen med sangteksten og finder linjer, der forsvinder for hurtigt |
+| `glimt.py` | måler den færdige film: antal billeder, glimt pr. sekund (grænsen er 3) og loopet |
 | `strimler.py`, `stil.sh` | gennemsyn: en færdig film som strimler, eller udvalgte billeder på ét ark |
 | `pex2.py`, `klipark.py`, `rulle.py`, `vp.py` | hent klip fra Pexels efter nummer, se dem på et ark, og find forsvindingspunktet |
 

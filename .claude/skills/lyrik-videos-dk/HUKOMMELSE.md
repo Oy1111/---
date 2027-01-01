@@ -12,6 +12,8 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
   - **Se de rå klip billede for billede for ting, de selv har med:** egen visker, instrumentbræt, venstrekørsel, andre skilte. Snefilmens visker lignede en fejl i vores.
   - **Det, idéen hænger på, skal kunne læses på den lyseste baggrund.** Årstallet forsvandt i sneen, indtil det fik en mørk strimmel bag sig.
   - **Det, seeren skal nå at læse (LIKE, FØLG, SKRIV), skal følge med bilen.** På vejskilte var det væk på et halvt sekund. På bagsiden af en lastbil står det roligt.
+  - **Vandmærket forsvandt på mellemgrå asfalt.** `lys.vandmaerke` er rettet for alle videoer: hvidt med en svag mørk skygge bag, og kun mørkt på helt lyst. Se et udsnit af vandmærket fra hver scene før levering.
+  - **`dashcam/glimt.py` måler den færdige film**: antal billeder, glimt pr. sekund og loopet, på under et minut.
   - **Lad det, der fejler, råbe op.** Et billede fejlede i renderen, og filmen blev 43 billeder for kort. Tæl altid billederne i den færdige fil mod planen.
 - **2027-01-01, sent om aftenen dansk tid (næstnyeste sang):** **Kundo – Bedrag**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme aften** som *Synsbedraget*: bedrag = synsbedrag, så hver linje er et rigtigt synsbedrag, der afslører sig på ordet. 55,1 s = fra *Penge før kærlighed* til og med hele hook 1. De to første linjer og vers 2 er ikke med. Opskrift §CG, motor `template/lys/synsbedrag/`. **Mangler: brugerens svar.**
   - Linket er kun lyden med cover (*Kundo - Topic*). Ingen musikvideo fundet. Coveret til hans *Bar en drøm* er en ren profil mod lys bund, og den bar fire scener. Pressefotoet på Deezer kan være en anden med samme navn, så det er ikke brugt.

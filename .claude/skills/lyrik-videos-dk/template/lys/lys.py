@@ -208,7 +208,10 @@ def maerkat(I, s, t, til=4., y=1535, fra=0.):
 def vandmaerke(I, s='RapFraDK', a=.22, y=1445, st=38):
     """lille og gennemsigtigt, samme sted hele vejen (brugeren 2026-12-30: længere nede og ikke alt med stort). y er midten af bogstaverne.
     Målt på brugerens reference (Molo – Udsigt): ren halvfed skrift, midt for, y 1445. Engelske sange: s='MusicFrames'. Hvidt på mørkt og mørkt på lyst"""
-    q = _vm(s, st); x, y = int(W / 2 - q.shape[1] / 2), y - 35; U = I[y:y + 70, x:x + q.shape[1]]; m = np.clip((cv2.GaussianBlur(U.mean(2), (0, 0), 16) - .52) / .16, 0, 1); k = (q * (a + .12 * m))[..., None]; U[:] = U * (1 - k) + k * (1 - .92 * m)[..., None]; return I
+    q = _vm(s, st); x, y = int(W / 2 - q.shape[1] / 2), y - 35; U = I[y:y + 70, x:x + q.shape[1]]; g = cv2.GaussianBlur(U.mean(2), (0, 0), 16); m = np.clip((g - .64) / .07, 0, 1)
+    # paa mellemgraat (vej, asfalt) forsvandt det foer (Dashcam'et, 2027-01-01): hvidt helt op til .64, lidt kraftigere, og med en svag moerk skygge bag
+    h = np.clip(cv2.GaussianBlur(q, (0, 0), 3.5) * 1.5, 0, 1) * .34 * np.clip((g - .30) / .22, 0, 1) * (1 - m); U *= (1 - h)[..., None]
+    k = (q * (a + .20 * np.clip((g - .22) / .35, 0, 1) * (1 - m) + .12 * m))[..., None]; U[:] = U * (1 - k) + k * (1 - .92 * m)[..., None]; return I
 @functools.lru_cache(4)
 def _vm(s, st):
     f = skia.Font(_tf('inter-600'), st); f.setSubpixel(True); S = skia.Surface(int(f.measureText(s)) + 20, 70); c = S.getCanvas(); c.clear(0); c.drawString(s, 10, 35 + st * .365, f, skia.Paint(AntiAlias=True, Color=0xFFFFFFFF)); return _rgba(S)[..., 3]
