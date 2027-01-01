@@ -91,6 +91,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Syvogtredivte sted, hele videoen:** `modlys/` er **alt som ren lysstyrke med coverets egne farver til sidst** (Modlyset, Entré, §CD): publikum og hænder i silhuet foran ét scenelys i røg, ord, der tænder som lamper med stråler, rapperen på en LED-væg, og 14 overgange lavet af lys, røg og hænder. **Begynd her, når coveret har ét stærkt lys, eller når sangen er en koncert, en nat eller en fest.** `ordlys()` og `forbered.py` (optagelse → silhuet) kan bruges i andre stile. Se `modlys/README.md` og `modlys/start.py`.
 
+**Otteogtredivte sted, hele videoen:** `nordvaeg/` er **stof, der er syet og pustet op i kode, som et landskab** (Nordvæggen, North Face, §CE): dunjakke med rigtige folder, sne i folderne, smeltevand, lynlås med tænder, ægte broderet logo og en film kastet op på stoffet. **Begynd her, når sangen handler om tøj, kulde, varme eller om at komme op.** `skriv()` (ord af sne eller trykket ned i den), `projekt()` (musikvideo på stof) og `klods.Fig` (figur med skygge, kantlys og snekappe) kan bruges i andre stile. Se `nordvaeg/README.md`.
+
 ## I gang
 
 ```bash

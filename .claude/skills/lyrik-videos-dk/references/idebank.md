@@ -397,6 +397,13 @@ Brugt nu: **en omgang** (bestilling = alt er rundt, §BT). Motoren `template/lys
 - **Garderobenummeret** (søgning, tæt på tingen) · til sange om at gå i byen, om at miste nogen og om at vente. En garderobe med rækker af jakker og små røde papnumre i rigtigt lys, og hver linje er en ting, der ligger i en lomme. *På nøgleordet hænger der kun én jakke tilbage, og nummeret passer.* · nummeret bliver revet af igen.
 - **Stemplet på hånden** (næsten ingenting, forvandling) · til sange om natten før og dagen efter. En hånd tæt på under sort lys, hvor alle ord er stempler, der kun kan ses i det violette lys. *På nøgleordet bliver lyset tændt, og alt er væk.* · hånden bliver stemplet igen.
 
+## 3ac. Efter Nordvæggen (2027-01-01)
+
+*Nordvæggen* viste, at **et mærkes navn kan oversættes ord for ord og blive til et sted**, og at én ting kan være et helt landskab, når kameraet går tæt nok på. Brugt nu: dunjakke som bjerg, lynlås som lift, ord af sne, stempel i sneen, film kastet op på stof, højdekurver, stak af bundter som etager, hytten på toppen.
+
+- **Lommen** (søgning, tæt på tingen) · til sange om penge, hemmeligheder og det, man går og bærer på. Kameraet er nede i en jeanslomme i kæmpe størrelse: sømme som klippevægge, fnug som dyr, og lyset kommer kun ovenfra, når en hånd kommer ned. Hver linje er en ting, der ligger der. *På nøgleordet bliver lommen vendt ud, og alt falder mod lyset.* · hånden putter den første ting ned igen.
+- **Sålen** (rejse, tæller) · til sange om at komme langt og om hvor man kommer fra. Undersiden af en sneaker set helt tæt på: mønsteret er gader, og alt, den har trådt i, sidder fast (en busbillet, tyggegummi, en mønt, sand). *På nøgleordet løfter foden sig, og man ser aftrykket: et kort over byen.* · foden træder ned i første billede.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

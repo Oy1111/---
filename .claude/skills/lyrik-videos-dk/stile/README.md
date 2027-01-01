@@ -1,6 +1,6 @@
 # Stil-bibliotek
 
-Alle stile, der er lavet til lyrik-videoerne: 122 i alt. **Brugeren kan sige navnet på en af dem, så bliver den brugt** (brugeren 2026-12-24). Kilden er `kartotek.json`; tabellerne her er til at kigge i.
+Alle stile, der er lavet til lyrik-videoerne: 133 i alt. **Brugeren kan sige navnet på en af dem, så bliver den brugt** (brugeren 2026-12-24). Kilden er `kartotek.json`; tabellerne her er til at kigge i.
 
 | Vil du … | så kør (fra repoets rod) |
 |---|---|
@@ -160,6 +160,7 @@ Neonlys-film · Vaskekælderen · Andedammen · Bordet sejler · Piñataen · Gi
 | **Det orange ark** | *Orange Freestyle*: **ét ark orange papir** blæser ned ad Strøget og får nyt arbejde på hvert sted: skoæske, stempel, sol, is, appelsinskræl, løgnenæse og papirflyver, og til sidst folder det sig ud som **Orange Scene**. Alt er klippet i karton og ligger i lag under én lampe. Ét kamera uden klip, og det bliver nat, når beatet skifter | Benny Jamz, Gilli – Orange Freestyle | `template/lys/papir/` (i skillet) | §CB | ![](preview/det-orange-ark.jpg) |
 | **Flipbogen** | *Losses*: hele videoen er **en flipbog tegnet med blyant** efter rigtig film. Papiret er koldt, og **det eneste varme er lyset, der kommer ind gennem hullerne i siden**. På *op fra losses* letter O'et og bliver til solen, på *delt* bliver siden revet over, og på *vendt* bliver den vendt, så den faldende kurve stiger. 33 tegnede scener, ti sider i sekundet og 12 slags sideskift | D1ma – Losses | `template/lys/flipbog/` (i skillet) | §CC | ![](preview/flipbogen.jpg) |
 | **Modlyset** | *Entré*: **coveret er hele verdenen**. Et publikum i silhuet i rød røg foran ét blændende scenelys, og **ordene er selve lyset**. Hver linje er noget, hænderne holder op: telefonen, en 1000-kr.-seddel, et krus, et ur. På *lyst* er alt slukket undtagen LYS, og så kommer T'et, på *flyvende herind, hun er brændt af* flyver et møl ind i lampen og brænder, og på *ingenting* er skærmen sort. 30 scener og 14 slags overgange | Anton Westerlin, Lamin, Ozzy – Entré | `template/lys/modlys/` (i skillet) | §CD | ![](preview/modlyset.jpg) |
+| **Nordvæggen** | *North Face* betyder nordvæggen: **hele videoen er én bestigning op ad en kæmpe dunjakke**. Folderne er bjergkamme, sneen ligger i dem, og to mand kører op på lynlåsens slæde. Siger teksten *koldt*, bliver ordet skrevet af sne, og siger den *varmt*, smelter det. Når kameraet trækker sig helt ud, er jakken hvid, og Kundo fra musikvideoen er kastet op på den. Stemplet trykker AFTALE ned i sneen, jakken skifter farve på *ændret*, og hytten står på toppen | Kundo, Lamin – North Face | `template/lys/nordvaeg/` (i skillet) | §CE | ![](preview/nordvaeggen.jpg) |
 
 Opskrifterne ligger i `.claude/skills/lyrik-videos-dk/references/scene-opskrifter.md`.
 

@@ -355,3 +355,14 @@
 | Lamin, Ozzy og Anton Westerlin | billeder fra deres egne videoer på YouTube | tilhører kunstnerne og pladeselskaberne. Ligger ikke i repoet |
 | ur, bil, sedler og logoer | `template/ting/` | mærkerne tilhører deres ejere |
 | møllet, røgen, tårnene, flasken, kruset og uret med tal | lavet i kode | vores egne |
+
+**Nordvæggen (Kundo, Lamin – North Face, 2027-01-01)**
+
+| Hvad | Kilde | Licens |
+|---|---|---|
+| Kundo ved bordet, på bænken og skoen | 30 s af sangens officielle musikvideo (`stile/musikvideo.py`) | tilhører kunstnerne og pladeselskabet. Ligger ikke i repoet |
+| de to i jakker, klatrerne, kvinden, slæden, teltet, isen, stemplet, hytten og butikken | AI-billeder lavet lokalt med `stile/ai_billede.py` (`template/lys/nordvaeg/figurer/plan.json`) | vores egne, opdigtede. Ingen af dem er rigtige mennesker |
+| The North Face, Rolex, Prada, Danske Bank | `template/ting/` | mærkerne tilhører deres ejere |
+| Krak | det officielle app-ikon fra App Store | mærket tilhører ejeren |
+| sedler, bundter, girokort | `template/ting/` | vores egne tegninger efter brugerens billeder |
+| jakken, sneen, skiltene og kontrakten | lavet i kode | vores egne |

@@ -1,6 +1,6 @@
 ---
 name: lyrik-videos-dk
-description: "Brug ALTID det her skill af dig selv, når brugeren sender en sang (mp3, m4a, wav), en sangtekst, et YouTube-link, et cover eller en referencevideo, eller skriver 'Lav den 55 sec lang', 'lyrik-video', 'edit', 'ny stil'. Brugeren skal ikke skrive en kommando. Master skill for TikTok lyric edits of Danish and English songs (9:16, 1080x1920, seamless loop): finds ONE new idea in the song itself every time (a double meaning, one thing, one place), draws material, camera and how much the cover may decide, and shows each word as the real thing with the real brand logo exactly when it is sung (Lidl sign, bus 5C to Nørrebro, Danish banknotes, Danske Bank cash machine, a Mercedes, a Rolex, a hand wiping foggy glass, a knitted mask). Every edit gets a new idea AND a new look built from real photos of the rapper, real things and real light (never flat vector drawings); one single Blender object is fine, a whole 3D video only when the user asks for it, and any of the 127 saved styles comes back when the user says its name ('brug 3D', 'brug Piñataen'). Holds the user's rules, the memory, the list of used styles, an idea bank, measured techniques from the reference videos and ready building blocks. Use it also when the user says how the videos should be, so the wish is saved here."
+description: "Brug ALTID det her skill af dig selv, når brugeren sender en sang (mp3, m4a, wav), en sangtekst, et YouTube-link, et cover eller en referencevideo, eller skriver 'Lav den 55 sec lang', 'lyrik-video', 'edit', 'ny stil'. Brugeren skal ikke skrive en kommando. Master skill for TikTok lyric edits of Danish and English songs (9:16, 1080x1920, seamless loop): finds ONE new idea in the song itself every time (a double meaning, one thing, one place), draws material, camera and how much the cover may decide, and shows each word as the real thing with the real brand logo exactly when it is sung (Lidl sign, bus 5C to Nørrebro, Danish banknotes, Danske Bank cash machine, a Mercedes, a Rolex, a hand wiping foggy glass, a knitted mask). Every edit gets a new idea AND a new look built from real photos of the rapper, real things and real light (never flat vector drawings); one single Blender object is fine, a whole 3D video only when the user asks for it, and any of the 133 saved styles comes back when the user says its name ('brug 3D', 'brug Piñataen'). Holds the user's rules, the memory, the list of used styles, an idea bank, measured techniques from the reference videos and ready building blocks. Use it also when the user says how the videos should be, so the wish is saved here."
 ---
 
 # Lyrik-videoer DK: master-skillet
@@ -29,7 +29,7 @@ Svar altid på dansk, kort og konkret. Alt om videoerne ligger her: regler, huko
 | Grebene i referencerne med tider, tekst, overgange, rapperen, coverets fire roller | `references/reference-teknik.md` |
 | Hvilken referencevideo viser hvad, og tjeklisten for en ny idé | `references/reference-katalog.md` |
 | Idéer til 62 rigtige sange (12 med billede, kode og nummer) | `stile/ideer.json` (`--ideer`), `stile/12-nye-ideer.jpg`, `template/ide/README.md` |
-| Lodtrækning, look-tjek og alle 132 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
+| Lodtrækning, look-tjek og alle 133 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
 | 3D, når brugeren siger det | skillet **3d-lyric-stil** |
 | Koden til stile fra andre grene | `stile/arkiv/<navn>/` (`HERFRA.md` siger, hvor film og sang ligger) |
 | Opskrift på hver stil, scene for scene (§A til §CB) | `references/scene-opskrifter.md` |
@@ -103,7 +103,7 @@ Reglerne ligger på arbejds-grenene, og en ny session starter ofte fra en gammel
 
 ## 2. Stil-kort (hvilket skill til hvad)
 
-Hele listen med 132 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes frem med `--brug "NAVN"`, også på ord som "ler", "ænder" eller "skak". Rækkerne mærket **3D** bruges kun, når brugeren siger det.
+Hele listen med 133 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes frem med `--brug "NAVN"`, også på ord som "ler", "ænder" eller "skak". Rækkerne mærket **3D** bruges kun, når brugeren siger det.
 
 | Stil | Referencer | Skill |
 |---|---|---|
@@ -166,6 +166,7 @@ Hele listen med 132 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes
 | **Det orange ark** (papirklip med rigtige skygger: ét orange ark blæser fra Strøget til Roskilde og får nyt arbejde på hvert sted, til det lander som Orange Scene; ét kamera uden klip langs et papirpanorama, der er en ring; dag bliver til nat, når beatet skifter) | – | dette skill: `template/lys/papir/` + opskrift §CB |
 | **Flipbogen** (rigtig film og fotos tegnet om med blyant, side for side på koldt papir; det eneste varme er lyset gennem huller i siden, og hullet skifter form fra ord til ord; bladre, rive, vende og blæse siden væk som overgange) | – | dette skill: `template/lys/flipbog/` + opskrift §CC |
 | **Modlyset** (coveret er hele verdenen: publikum og hænder i silhuet i farvet røg foran ét blændende scenelys, ordene er selve lyset og tænder ét ad gangen, rapperen på storskærm i røgen; alt er ren lysstyrke med coverets farvekurve til sidst; overgange af lys, røg og hænder) | – | dette skill: `template/lys/modlys/` + opskrift §CD |
+| **Nordvæggen** (en kæmpe dunjakke er et bjerg i rigtigt lys: stoffet er simuleret, sneen lægger sig i folderne, lynlåsen er liften, ord bliver skrevet af sne eller trykket ned i den, og musikvideoen bliver kastet op på stoffet; én tagning opad, kold lampe mod varm lampe) | – | dette skill: `template/lys/nordvaeg/` + opskrift §CE |
 | **Oplysningsfilmen** (ægte sort-hvide film fra 1950'erne, overbelyst op i hvidt, og én rød Dymo-mærkat, der bliver klistret på alt det, sangens ord handler om; 25 filmovergange) | – | dette skill: `template/lys/oplysning/` + opskrift §BU |
 | **Bordet sejler** (**3D**, værtshusbord som skib på natligt hav, set lige oppefra; ord skåret i træet og fyldt med øl og vin, skumskrift på vandet) | – | dette skill: `mand-over-bord/` + opskrift §AT |
 | **Piñataen** (**3D**, alt, sangen nævner, hænger i en snor og bliver slået i stykker på slaget; ordene er skåret i papirflag hen over en malet gård, dag til aften; fest, sommer, spansk) | – | dette skill: `rica/` + opskrift §AU |

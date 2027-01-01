@@ -4,7 +4,14 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
-- **2026-12-31, sent om aftenen dansk tid (nyeste sang):** **Anton Westerlin, Lamin, Ozzy – Entré**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Modlyset*: coveret er hele verdenen, et publikum i rød røg foran ét scenelys, og ordene er selve lyset. 55,6 s = vers 1 og hele det dobbelte omkvæd i ét stræk. Vers 2 og resten er ikke med. Opskrift §CD, motor `template/lys/modlys/`. **Mangler: brugerens svar.**
+- **2027-01-01, om morgenen dansk tid (nyeste sang):** **Kundo, Lamin – North Face**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Nordvæggen*: North Face betyder nordvæggen, så hele videoen er én bestigning op ad en kæmpe dunjakke med lynlåsen som lift. 55,5 s = hook 1 og hele Kundos vers. Lamins vers er ikke med. Opskrift §CE, motor `template/lys/nordvaeg/`. **Mangler: brugerens svar.**
+  - Linket **er** sangens musikvideo. Tre klip fra den er kastet op på jakken som film: Kundo ved bordet, Kundo på bænken og skoen på *Cortez*.
+  - Ingen AI-klip. Men figurerne på jakken (de to i jakker, klatrerne, kvinden) og nogle ting er **AI-billeder**, aldrig rapperne. Det er sagt til brugeren, så de selv kan slå "AI-genereret indhold" til.
+  - To tolkninger er sagt højt: *halv mil* er vist både som afstand og som en halv million, og *7100* som Vejle.
+  - **Oversæt et mærkes navn ord for ord, før du vælger idé.** Nordvæggen, koldt, varmt, én retning og etage lå klar i teksten, så snart navnet var et bjerg.
+  - **En ting, der er kæmpestor, er et sted.** Ét materiale i rigtigt lys bar 30 scener uden et eneste klip.
+  - **Musikvideoen virker stærkest, når den er lys på noget** (sne, stof, en væg) og ikke en firkant oven på scenen. Skru scenens egne lamper ned til 12 %, mens den kører.
+- **2026-12-31, sent om aftenen dansk tid:** **Anton Westerlin, Lamin, Ozzy – Entré**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Modlyset*: coveret er hele verdenen, et publikum i rød røg foran ét scenelys, og ordene er selve lyset. 55,6 s = vers 1 og hele det dobbelte omkvæd i ét stræk. Vers 2 og resten er ikke med. Opskrift §CD, motor `template/lys/modlys/`. **Mangler: brugerens svar.**
   - Linket er kun coveret, og der er ingen musikvideo. Lamin, Ozzy og Anton er med som billeder på storskærmen i røgen, fra deres egne videoer på YouTube. Hvem der synger hvilke linjer, er ikke bekræftet, og det er sagt til brugeren.
   - Ingen AI-klip og ingen AI-billeder, så der skal ikke slås noget til i TikTok.
 - **2026-12-31, om formiddagen dansk tid (nyeste ønske til reglerne), lige efter Hele dagen, med fem videoer (Mocro Maniacs, Udsigt, RamDenMil, Oke, Hvadsaa):** "Vi enig om du laver for hver video såen forskellige nye ideer og såen ligesom har nogen er papercut og andre er noget helt andet forstår du".
@@ -770,6 +777,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Lavede videoer på denne gren
 
+- 2027-01-01: Kundo, Lamin - North Face · Nordvæggen (en dunjakke er et bjerg, lynlåsen er liften, ord af sne, musikvideoen kastet op på sneen, én tagning). Motor: `template/lys/nordvaeg/`.
 - 2026-12-31: Anton Westerlin, Lamin, Ozzy - Entré · Modlyset (coveret er hele verdenen: publikum i silhuet i rød røg foran ét scenelys, ordene er lyset, seks optagelser, fem fotos og rapperne på storskærm, 30 scener og 14 slags overgange, 55,57 s = 25 takter ved 108 BPM, looper). Motor `template/lys/modlys/`
 - 2026-12-31: Jamaika - Bandolero · Spar es (coverets spillekort er hele verdenen, sort ark oven på hvidt; pressefoto, rigtige fotos og syv AI-ting trykt på papiret, 22 scener uden klip, 55,20 s = 92 slag ved 100 BPM, looper). Projekt: `bandolero/`, motor `template/lys/spar_es/`.
 - 2026-12-31: ZK - Udsigt · Møntkikkerten (alt set gennem en møntkikkert til 20 kr., 19 fotos, 8 optagelser og ZK's egne videoer bag samme glas, kikkerten er et foto i lag med ansigt, 42 scener, 57,03 s = 24 takter ved 101 BPM, looper). Projekt: `udsigt/`, motor `template/lys/moentkikkert/`

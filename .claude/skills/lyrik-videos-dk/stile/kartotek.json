@@ -1337,5 +1337,15 @@
   "opskrift": "§CD",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/modlyset.jpg",
   "ogsaa": "modlyset modlys entre entré koncert publikum hænder silhuet scenelys rød røg orange coveret storskærm festival møl lampe ild lygter anton westerlin lamin ozzy"
+ },
+ {
+  "navn": "Nordvæggen",
+  "ud": "foto-ting",
+  "kort": "North Face betyder nordvæggen: én bestigning op ad en kæmpe dunjakke i rigtigt lys. Folderne er bjergkamme, lynlåsen er liften, ord bliver skrevet af sne og smelter igen, og musikvideoen er kastet op på den snehvide jakke",
+  "sang": "Kundo, Lamin – North Face",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/nordvaeg/",
+  "opskrift": "§CE",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/nordvaeggen.jpg",
+  "ogsaa": "nordvæggen nordvaeg north face dunjakke jakken jakke nuptse bjerg bjerget bjergvæg sne koldt varmt lynlås lift klatre klatrer stof hytten vandreskilt stempel i sneen kundo lamin"
  }
 ]

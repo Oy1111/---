@@ -2711,3 +2711,49 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - **To linjer stod oven i hinanden**, når linjen skiftede midt i en scene. Den gamle er nu væk på 0,055 s.
 - **Tallet i filnavnet er ikke nok:** to af de tolv dele stoppede, fordi `p` både var hånden og ffmpeg. Kald aldrig en global `p` i en film, der importerer `han` og `p`.
 - **100 MB ved crf 26:** korn i rødt og sort fylder. Den sendte fil er crf 28,5 (59 MB).
+
+## §CE Nordvæggen (Kundo, Lamin – North Face, 2027-01-01)
+
+**Idéen i én sætning:** North Face betyder nordvæggen, så hele videoen er én bestigning op ad en kæmpe dunjakke, hvor folderne er bjergkamme og lynlåsen er liften, og når kameraet trækker sig ud, har nordvæggen fået Kundos ansigt.
+
+**Hvorfor den virker:** mærket bliver taget på ordet. Sangen siger selv vejret (*koldt*, *varmt*), retningen (*one way, kun én retning*) og toppen (*etage*), så bjerget kan fortælle alle linjer uden at skifte sted. Lynlåsen går kun opad, og det er den røde tråd.
+
+**Lodtrækningen** gav *flad-grafik*, medie *landkort-app*, farver *navy med to små farver*, cover *slet ikke*, form *portræt* og ét kamera uden klip. Udseendet blev *foto-ting* i stedet: brugeren har sagt nej til flade tegninger, og en jakke skal have rigtige folder for at være et bjerg. Kortet kom med som højdekurver i Krak-scenen, og portrættet som filmen på sneen. Formen blev *rejse*.
+
+**Udsnittet:** 34 takter à 1,6326 s = 55,5 s = 1665 billeder (147 slag i minuttet), fra 12,80 s i sangen: hook 1 og hele Kundos vers, og så to takter af introen, der selv glider ind i hooket igen. Lamins vers er ikke med.
+
+| Videoens tid | Stikord | Det, man ser | Kameraet |
+|---|---|---|---|
+| 0 | VI' TO BRANCHER | hele jakken i måneskin, og så et dyk ned til to mand på lynlåsens slæde | dyk |
+| 1,1 | HÆTTE / HANDSKER / HUE | tynde streger peger på hver ting på ordet | tæt |
+| 2,9 | KATALOG / HALV MIL / 1 UGE | gult vandreskilt: ½ mil = en halv million | op |
+| 6,2 | KROM / STÅL | Rolex hænger i lynlåsens tap. KROM bliver streget, STÅL blinker | ned under slæden |
+| 8,4 | BLÆST | stormen kommer, de to læner sig ind i den, og ordet blæser væk | rystet |
+| 10 | 700 / PAUSE / HVILE | slæden suser op forbi et pauseskilt og et telt | fart op |
+| 14 | INGEN ADRESSER / KRAK | stoffet bliver et landkort med højdekurver, nålen leder og vælter: 0 adresser | side |
+| 16 | NORTH FACE / KOLDT | det broderede logo lyser på ordene. KOLDT bliver skrevet af sne | til logoet |
+| 17,6 | VARMT | lampen bliver orange, og sneordet smelter | bliver |
+| 18,8 | SIDDE PÅ MIG / SEDLER | hun sætter sig på kammen, og det sner med sedler | tilbage |
+| 20,7 | KONTRAKT | en lang kontrakt ruller ned over folderne | side |
+| 22,3 | KOLDT | **hele jakken er hvid, og Kundo fra musikvideoen er kastet op på den** | helt ud |
+| 24,1 | VARMT / YEAH | sol bag kraven, og ansigtet smelter med sneen | helt ude |
+| 27,4 | SUCCES / SMAGT | en ispind med SUCCES støbt i. Der er en bid af på *smagt* | tæt |
+| 28,8 | HELBRED | sømmen er hjertekurven i rødt | tæt |
+| 30,6 | STEMPLEDE EN AFTALE | et stempel rammer sneen, og AFTALE står trykket ned i den | tæt |
+| 32,3 | ÆNDRET | jakken skifter fra sort til blå i en bølge | ud |
+| 33,9 | 7100 / ONE WAY | højdeskiltet tæller op til 7100 Vejle, og ensrettet peger op | op |
+| 37,2 | SAMLING | Kundo på bænken, kastet op på skulderen | ud |
+| 40,1 | CORTEZ / CORTEIZ | skoen fra musikvideoen. Corteiz bliver streget | side |
+| 41,9 | PRADA | en lille butik med lys i på kammen | tæt |
+| 43,6 | KONTANT / KREDIT | bundter lander, og kortet fryser og knækker | side |
+| 45 | MONEY FLOW / TIK | en lavine af sedler, og ordet får tik | ud, ind |
+| 47,2 | STAK / ETAGE | bundter bliver til 1., 2. og 3. sal | op |
+| 49,8 | FAMILIEN / BETALT | hytten på toppen med lys i, og girokortet får stemplet på ordet | toppen |
+| 52,3 | LIKE / FØLG / SKRIV | vandreskilte foran den lukkede jakke | helt ud |
+| 54,5 | – | slæden kører ned igen, og jakken bliver sort: første billede | stille |
+
+**Motoren:** `template/lys/nordvaeg/`. Jakken er stof, der bliver simuleret én gang (23 s), og derefter et højdekort, som to lamper, sne, vand, skygger og film læser. Omkring 0,5 s pr. billede på fire kerner.
+
+**Det, der blev rettet:** jakken lignede først en ballon (for højt tryk), skyggen på bagsiden var en trappe, hovederne stod oven i teksten i fem scener, ansigtet druknede i lampens lys (lamperne ned til 12 %, sne overalt under filmen), og farven blev taget ned efter look-tjekket.
+
+**Tal til næste gang:** to hoveder med hætte skal være mindst 850 px nede, når der er tre rækker tekst. En film på hvid sne skal have hvidt klemt (`J/(1+1.3·max)`), ellers bliver tøjet til en lampe. Alle figurer får kantlys fra begge lamper, for sort tøj foran sort stof er ellers væk.
