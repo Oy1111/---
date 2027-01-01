@@ -404,6 +404,13 @@ Brugt nu: **en omgang** (bestilling = alt er rundt, §BT). Motoren `template/lys
 - **Lommen** (søgning, tæt på tingen) · til sange om penge, hemmeligheder og det, man går og bærer på. Kameraet er nede i en jeanslomme i kæmpe størrelse: sømme som klippevægge, fnug som dyr, og lyset kommer kun ovenfra, når en hånd kommer ned. Hver linje er en ting, der ligger der. *På nøgleordet bliver lommen vendt ud, og alt falder mod lyset.* · hånden putter den første ting ned igen.
 - **Sålen** (rejse, tæller) · til sange om at komme langt og om hvor man kommer fra. Undersiden af en sneaker set helt tæt på: mønsteret er gader, og alt, den har trådt i, sidder fast (en busbillet, tyggegummi, en mønt, sand). *På nøgleordet løfter foden sig, og man ser aftrykket: et kort over byen.* · foden træder ned i første billede.
 
+## 3ad. Efter Månetrykket (2027-01-01)
+
+*Månetrykket* viste, at **et "hun" uden navn kan være noget helt andet end en kvinde**, når teksten selv svarer, og at museernes frie samlinger kan bære en hel video uden AI. To nye idéer i samme ånd:
+
+- **"Hun" er byen, regnen eller musikken.** Læs teksten igennem med et nyt svar på *hvem er hun*, og se, hvor mange linjer der stadig passer. Passer otte ud af ti, er idéen stærk. Regnen: hun kommer uden at banke på, hun løber ned ad ruden, og hun er væk om morgenen. Alt er set på én rude med rigtige dråber.
+- **Stjernekortet** (*stjerne, himmel, langt væk, vi to*): et rigtigt gammelt stjerneatlas i kobberstik (frit hos museerne), hvor stjernerne får nye streger på ordet, og rapperen og hende til sidst er to stjernebilleder ved siden af hinanden.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

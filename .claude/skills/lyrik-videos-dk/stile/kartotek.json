@@ -1347,5 +1347,15 @@
   "opskrift": "§CE",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/nordvaeggen.jpg",
   "ogsaa": "nordvæggen nordvaeg north face dunjakke jakken jakke nuptse bjerg bjerget bjergvæg sne koldt varmt lynlås lift klatre klatrer stof hytten vandreskilt stempel i sneen kundo lamin"
+ },
+ {
+  "navn": "Månetrykket",
+  "ud": "tryk-papir",
+  "kort": "Månen er hende: rigtige japanske træsnit fra museer trykt igen plade for plade i blåt, sort og rødt på washi-papir. Månen er hullet i farven med en varm lampe bag, og ordene er sorte i månen og hvide udenfor. Arkene krøller, rives og vendes, og under ét af dem ligger den udskårne træblok",
+  "sang": "Ukendt Kunstner – Feelings",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/maanetryk/",
+  "opskrift": "§CF",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/maanetrykket.jpg",
+  "ogsaa": "månetrykket maanetryk feelings ukendt kunstner hans philip jøden træsnit japan japansk ukiyo-e ukiyoe månen måne fuldmåne hokusai hiroshige bølgen den store bølge washi papir blå indigo træblok stempel segl kvinde ræv ugle"
  }
 ]

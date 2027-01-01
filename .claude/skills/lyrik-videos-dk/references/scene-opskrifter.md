@@ -2757,3 +2757,41 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 **Det, der blev rettet:** jakken lignede først en ballon (for højt tryk), skyggen på bagsiden var en trappe, hovederne stod oven i teksten i fem scener, ansigtet druknede i lampens lys (lamperne ned til 12 %, sne overalt under filmen), og farven blev taget ned efter look-tjekket.
 
 **Tal til næste gang:** to hoveder med hætte skal være mindst 850 px nede, når der er tre rækker tekst. En film på hvid sne skal have hvidt klemt (`J/(1+1.3·max)`), ellers bliver tøjet til en lampe. Alle figurer får kantlys fra begge lamper, for sort tøj foran sort stof er ellers væk.
+
+## §CF Månetrykket (Ukendt Kunstner – Feelings, 2027-01-01)
+
+**Idéen i én sætning:** teksten siger aldrig, hvem *hun* er, men hun titter frem, lyser natten op, trækker tidevandet og er fuld, så hun er månen, og hver linje er et rigtigt japansk træsnit med den samme måne i.
+
+**Hvorfor den virker:** månen står helt stille samme sted hele vejen, så 19 forskellige billeder bliver til én historie. Ordene står i den og bliver derfor aldrig svære at læse. Og *fuld* har to betydninger: månen er fuld i første halvdel, og til sidst er det ham, der er fuld og ser to måner.
+
+**Lodtrækningen** gav *tryk-papir*, cover *som en ting*, form *billedserie* og ren skrift, der skæres af månen. Alt er fulgt. Coveret er med én gang, trykt som et træsnit.
+
+**Udsnittet:** 24 takter à 2,3765 s = 57,0 s = 1711 billeder, fra 28,52 s i sangen: alle ti linjer med ord. Kun *lalala*-stykket til sidst er ikke med.
+
+| Videoens tid | Stikord | Det, man ser | Skift derfra |
+|---|---|---|---|
+| 0 | HUN TA'R MIN HÅND / INSISTERER | Hiroshige: to kvinder hiver en rejsende ind. Nærbillede på *hånd*, et ryk pr. slag | arket krøller af |
+| 4,9 | VÅGNER OP / SIGE MERE | Yoshitoshi: kvinden stiger op på *op* og børster tænder, mens han ikke kan sige mere | nyt ark bliver lagt ned |
+| 9,3 | FORSTÅR | de to fra coveret, hvor ansigterne først får deres sorte plade på *jeg tror* | gnides frem med baren |
+| 12,7 | VENDER SIG / GÅR | kvinden vender sig rundt på ordet og går ud til højre | hun trækker det næste tryk med sig |
+| 15 | IKKE SIKKER / VED / MÅNEN ER FULD | fyrretræet med den runde gren: pladerne skrider, til de falder på plads på *ved*. Månen går fra ny til fuld, natten falder på, og lyset ligger i vandet | klip på slaget |
+| 19 | FULD | samme måne fire gange: blomme, harer, gæs og krage | arket vender sig |
+| 21,4 | UHH-AH / HA-HA | uglen, og så dæmonen, der griner | dyk ind i månen |
+| 24 | HYLER NATTEN SORT | ræve i kreds med små flammer. Den sorte plade kommer på *sort* | klip |
+| 25,9 | TITTER FREM / HVORNÅR | månen stiger bag skyerne og skifter plads på hvert slag bag båden | arket rives over |
+| 30,9 | UHH-AH / HA-HA | den glade munk peger op på månen | lyset går ud |
+| 33,3 | LYSER NATTEN OP | raketten bliver til månen, og gnisterne falder ud over byen | lyset brænder gennem papiret |
+| 35,6 | HÅNDEN GENNEM MIT HÅR | frisøren. Håret får sin sorte plade på *hår* | arket bliver løftet af |
+| 38,7 | HÅR (holdt) | **den udskårne træblok, spejlvendt og våd af farve** | nyt ark nedefra |
+| 40,4 | UHH-AH / HA-HA | tre ansigter, én pr. råb | vender på den anden led |
+| 42,9 | DANSER DANSEN | danserinden er en ræv i forklædning, og på *dansen* er hun ræven | vandet stiger op |
+| 44,5 | TRÆKKER TIDEVANDET | Den store bølge stiger op til månen | klip |
+| 46,5 | ÅR EFTER ÅR | hvirvlen fra 1855, og så havet fra 1909 | vandet løber ud |
+| 48,7 | LIKE / FØLG / SKRIV | tre røde segl i græsset, ét pr. slag | arket bliver revet væk |
+| 52,4 | IKKE SIKKER / TROR / FULD | den berusede mand svajer, og på *fuld* skrider pladerne, og der er to måner | arket bliver revet væk: første billede |
+
+**Motoren:** `template/lys/maanetryk/`. Omkring 1 sekund pr. billede pr. kerne.
+
+**Det, der blev rettet:** papiret lignede læder (relief og glans ned til en tredjedel), figurernes hår lå hen over bogstaverne (de bliver nu skåret væk omkring ordene), Å ramte linjen over, bunden manglede under fyrretræet (spejlet vand), stregerne på coveret forvred ansigterne (de er næsten væk igen, så de to ligner sig selv), og ansigterne sluttede midt i billedet (større).
+
+**Tal til næste gang:** `look_tjek` gav 0,02 i ro på grund af papir og korn, og 0,22 efter at begge dele var sat ned. Referencerne ligger på 0,42, så gå endnu længere ned med penselstriberne næste gang.

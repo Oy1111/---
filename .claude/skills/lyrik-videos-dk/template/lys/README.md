@@ -93,6 +93,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Otteogtredivte sted, hele videoen:** `nordvaeg/` er **stof, der er syet og pustet op i kode, som et landskab** (Nordvæggen, North Face, §CE): dunjakke med rigtige folder, sne i folderne, smeltevand, lynlås med tænder, ægte broderet logo og en film kastet op på stoffet. **Begynd her, når sangen handler om tøj, kulde, varme eller om at komme op.** `skriv()` (ord af sne eller trykket ned i den), `projekt()` (musikvideo på stof) og `klods.Fig` (figur med skygge, kantlys og snekappe) kan bruges i andre stile. Se `nordvaeg/README.md`.
 
+**Niogtredivte sted, hele videoen:** `maanetryk/` er **rigtige gamle træsnit skilt ad i plader og trykt igen på washi-papir** (Månetrykket, Feelings, §CF): fem farver med hver sin forskydning, våd farve der tørrer, en varm lampe bag papiret, skrift der skifter farve i månens kant, og den udskårne træblok i rigtigt lys. **Begynd her, når sangen handler om natten, månen, havet, kærlighed eller noget gammelt.** `overgang.py` (krølle, rive, vende, gnide, vandkant) virker på alle færdige billeder, og `Blok` laver ethvert motiv til en udskåret træblok. Se `maanetryk/README.md`.
+
 ## I gang
 
 ```bash

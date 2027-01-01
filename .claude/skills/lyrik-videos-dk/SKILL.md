@@ -29,10 +29,10 @@ Svar altid på dansk, kort og konkret. Alt om videoerne ligger her: regler, huko
 | Grebene i referencerne med tider, tekst, overgange, rapperen, coverets fire roller | `references/reference-teknik.md` |
 | Hvilken referencevideo viser hvad, og tjeklisten for en ny idé | `references/reference-katalog.md` |
 | Idéer til 62 rigtige sange (12 med billede, kode og nummer) | `stile/ideer.json` (`--ideer`), `stile/12-nye-ideer.jpg`, `template/ide/README.md` |
-| Lodtrækning, look-tjek og alle 133 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
+| Lodtrækning, look-tjek og alle 134 gemte stile med navn, kode og preview | `stile/vaelg_stil.py` (`--liste`, `--brug "NAVN"`), `stile/look_tjek.py`, `stile/kartotek.json`, `stile/README.md` |
 | 3D, når brugeren siger det | skillet **3d-lyric-stil** |
 | Koden til stile fra andre grene | `stile/arkiv/<navn>/` (`HERFRA.md` siger, hvor film og sang ligger) |
-| Opskrift på hver stil, scene for scene (§A til §CB) | `references/scene-opskrifter.md` |
+| Opskrift på hver stil, scene for scene (§A til §CF) | `references/scene-opskrifter.md` |
 | **Klip fra musikvideoen og AI-video** (hvad man tager hvornår, prompts, grænser) | `references/ai-video.md`, `stile/musikvideo.py`, `stile/ai_video.py` |
 | Rapperen som udklip, musikvideo, maske | `references/rapper-og-musikvideo.md` |
 | Ægte mærker, billeder af rapperen, penge, kreditering | `references/billeder-og-brands.md`, `stile/logo.py`, `stile/rapper.py` |
@@ -103,7 +103,7 @@ Reglerne ligger på arbejds-grenene, og en ny session starter ofte fra en gammel
 
 ## 2. Stil-kort (hvilket skill til hvad)
 
-Hele listen med 133 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes frem med `--brug "NAVN"`, også på ord som "ler", "ænder" eller "skak". Rækkerne mærket **3D** bruges kun, når brugeren siger det.
+Hele listen med 134 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes frem med `--brug "NAVN"`, også på ord som "ler", "ænder" eller "skak". Rækkerne mærket **3D** bruges kun, når brugeren siger det.
 
 | Stil | Referencer | Skill |
 |---|---|---|
@@ -167,6 +167,7 @@ Hele listen med 133 stile: `python3 stile/vaelg_stil.py --liste`. En stil hentes
 | **Flipbogen** (rigtig film og fotos tegnet om med blyant, side for side på koldt papir; det eneste varme er lyset gennem huller i siden, og hullet skifter form fra ord til ord; bladre, rive, vende og blæse siden væk som overgange) | – | dette skill: `template/lys/flipbog/` + opskrift §CC |
 | **Modlyset** (coveret er hele verdenen: publikum og hænder i silhuet i farvet røg foran ét blændende scenelys, ordene er selve lyset og tænder ét ad gangen, rapperen på storskærm i røgen; alt er ren lysstyrke med coverets farvekurve til sidst; overgange af lys, røg og hænder) | – | dette skill: `template/lys/modlys/` + opskrift §CD |
 | **Nordvæggen** (en kæmpe dunjakke er et bjerg i rigtigt lys: stoffet er simuleret, sneen lægger sig i folderne, lynlåsen er liften, ord bliver skrevet af sne eller trykket ned i den, og musikvideoen bliver kastet op på stoffet; én tagning opad, kold lampe mod varm lampe) | – | dette skill: `template/lys/nordvaeg/` + opskrift §CE |
+| **Månetrykket** (rigtige japanske træsnit fra museer, trykt igen plade for plade på washi under en lampe; månen er hullet i farven med lys bag, ordene er sorte i månen og hvide udenfor; arkene krøller, rives, vendes og gnides frem, og under ét af dem ligger den udskårne træblok) | – | dette skill: `template/lys/maanetryk/` + opskrift §CF |
 | **Oplysningsfilmen** (ægte sort-hvide film fra 1950'erne, overbelyst op i hvidt, og én rød Dymo-mærkat, der bliver klistret på alt det, sangens ord handler om; 25 filmovergange) | – | dette skill: `template/lys/oplysning/` + opskrift §BU |
 | **Bordet sejler** (**3D**, værtshusbord som skib på natligt hav, set lige oppefra; ord skåret i træet og fyldt med øl og vin, skumskrift på vandet) | – | dette skill: `mand-over-bord/` + opskrift §AT |
 | **Piñataen** (**3D**, alt, sangen nævner, hænger i en snor og bliver slået i stykker på slaget; ordene er skåret i papirflag hen over en malet gård, dag til aften; fest, sommer, spansk) | – | dette skill: `rica/` + opskrift §AU |
