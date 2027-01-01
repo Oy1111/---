@@ -28,11 +28,12 @@ Lavet 2027-01-01. På coveret har alle en sort bjælke over øjnene undtagen Top
 
 ## Kør den
 
-`S` øverst i `bj.py` er arbejdsmappen. Den skal have `b/` med filerne her, `b/port/`, `b/tryk/` (rapperens udklip fra `trykt()`), `b/p_titel.png` (coverets bogstaver som maske) og `lyd/fuld.wav`.
+Kopiér filerne her til `$S/b`. I arbejdsmappen `$S` skal der være `b/` med filerne, `b/port/`, `b/tryk/` (rapperens udklip fra `trykt()`), `b/p_titel.png` (coverets bogstaver som maske), `b/hent/t/` (papiret Paper001, Paper002 og Paper003 fra `../hent.py`) og `lyd/fuld.wav`. Mangler et billede, kommer bare fejlen `'NoneType' object is not subscriptable`.
 
 ```
+export S=/en/mappe LYRIK=/sti/til/skills/lyrik-videos-dk; cd $S/b
 python3 film.py stills ark.jpg 0 1.9 12.2 45.7      # udvalgte billeder
-ROD=$S/r bash ../vaerktoej/byg.sh film.py dejlig 1657  # hele filmen, cirka 7 minutter med fire kerner
+ROD=$S/r bash $LYRIK/template/lys/vaerktoej/byg.sh film.py dejlig 1657  # hele filmen, cirka 7 minutter med fire kerner
 ```
 
 Coveret, billederne af TopGunn, musikvideoerne og sangen ligger ikke her.

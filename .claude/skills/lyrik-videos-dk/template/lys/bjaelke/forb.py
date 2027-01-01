@@ -1,5 +1,5 @@
 """Ansigter -> papirlag, og TopGunn -> trykt raster med klippekant. python3 forb.py hun|eks|kryds|ham|cover"""
-import sys; sys.path.insert(0, '.'); sys.path.insert(0, __import__('os').path.abspath(__import__('os').path.dirname(__import__('os').path.realpath(__file__)) + '/../../../stile'))
+import sys; sys.path.insert(0, '.'); import os; sys.path.insert(0, (os.environ.get('LYRIK') or os.path.abspath(os.path.dirname(os.path.realpath(__file__)) + '/../../..')) + '/stile')
 from bj import *
 import rapper, subprocess
 os.makedirs('port', exist_ok=True); os.makedirs('tryk', exist_ok=True)

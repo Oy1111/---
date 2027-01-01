@@ -3,7 +3,7 @@
     Foto / Film         TopGunn som trykt raster med hvid klippekant, foto eller levende klip
     Form(...)           bjaelken: en polygon, der boejer sig om til den naeste (morf), med sort forside og roed bagside"""
 import os, sys
-S = os.environ.get('S', os.getcwd() + '/..'); K = os.path.abspath(os.path.dirname(os.path.realpath(__file__)) + '/../../..')          # S = arbejdsmappen med b/ og lyd/
+S = os.environ.get('S', os.getcwd() + '/..'); K = os.environ.get('LYRIK') or os.path.abspath(os.path.dirname(os.path.realpath(__file__)) + '/../../..')          # S = arbejdsmappen med b/ og lyd/, K = skillets mappe
 os.environ.setdefault('LYS_ROD', S + '/b'); os.environ.setdefault('SK', K + '/template'); sys.path.insert(0, K + '/template/lys/papir')
 from papir import *
 from papir import _hp, _papirpen, _maling
