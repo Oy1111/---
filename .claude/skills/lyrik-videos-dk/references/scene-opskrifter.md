@@ -2792,6 +2792,6 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 
 **Motoren:** `template/lys/maanetryk/`. Omkring 1 sekund pr. billede pr. kerne.
 
-**Det, der blev rettet:** papiret lignede læder (relief og glans ned til en tredjedel), figurernes hår lå hen over bogstaverne (de bliver nu skåret væk omkring ordene), Å ramte linjen over, bunden manglede under fyrretræet (spejlet vand), stregerne på coveret forvred ansigterne (de er næsten væk igen, så de to ligner sig selv), og ansigterne sluttede midt i billedet (større).
+**Det, der blev rettet:** papiret lignede læder (relief og glans ned til en tredjedel), figurernes hår lå hen over bogstaverne (de bliver nu skåret væk omkring ordene), Å ramte linjen over, bunden manglede under fyrretræet (spejlet vand), stregerne på coveret forvred ansigterne (de er næsten væk igen, så de to ligner sig selv), og ansigterne sluttede midt i billedet (større). Til sidst: en hvid maskekant ved ræven, en rest af himlen i månen over hvirvlen, og MÅNEN ER blev samlet på én linje over FULD, så ordene læses i rigtig rækkefølge.
 
 **Tal til næste gang:** `look_tjek` gav 0,02 i ro på grund af papir og korn, og 0,22 efter at begge dele var sat ned. Referencerne ligger på 0,42, så gå endnu længere ned med penselstriberne næste gang.

@@ -4,13 +4,15 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
-- **2027-01-01, om aftenen dansk tid (nyeste sang):** **Ukendt Kunstner – Feelings**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er under rendering, ikke sendt endnu,** som *Månetrykket*: "hun" er månen, og hver linje er et rigtigt japansk træsnit trykt igen plade for plade, med samme måne samme sted. 57,0 s = alle linjer med ord, og kun *lalala* til sidst er ikke med. Opskrift §CF, motor `template/lys/maanetryk/`. **Mangler: brugerens svar.**
+- **2027-01-01, om aftenen dansk tid (nyeste sang):** **Ukendt Kunstner – Feelings**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Månetrykket*: "hun" er månen, og hver linje er et rigtigt japansk træsnit trykt igen plade for plade, med samme måne samme sted. 57,0 s = alle linjer med ord, og kun *lalala* til sidst er ikke med. Opskrift §CF, motor `template/lys/maanetryk/`. **Mangler: brugerens svar.**
   - Linket er kun coveret. Der blev ikke fundet en musikvideo. De to fra coveret er med én gang, trykt som træsnit, og ansigterne er ikke ændret.
   - Ingen AI-klip og ingen AI-billeder, så der skal ikke slås noget til i TikTok. Træsnittene er frie hos museerne (The Met, Art Institute of Chicago, Cleveland).
   - **Spørg, hvem "hun" er, før idéen vælges.** Siger teksten aldrig navnet, så er der plads til en anden hovedperson, og resten af teksten svarede selv: fuld, tidevand, lyser natten op.
   - **Museernes åbne samlinger er en gratis billedbank af høj kvalitet** uden nøgle og uden AI. Søg på engelsk efter tingen i linjen, og tag kun det, museet selv kalder frit.
   - **Én ting, der står helt stille, binder 19 billeder sammen.** Her er det månen med ordene i.
   - **Ændr ikke i ansigter for effektens skyld.** Graverede streger hen over de to fra coveret fik dem til at ligne nogle andre, så stregerne blev næsten fjernet igen.
+  - **Se hele filmen som strimler (4 billeder i sekundet), før den sendes.** Stillbilleder fandt ikke den hvide kant ved ræven, og kun de 260 berørte billeder blev lavet om.
+  - **Skru lyden 2-3 dB ned, når sangens fil topper over 0 dB.** Feelings gjorde det, og aac lagde endnu mere på.
 - **2027-01-01, om morgenen dansk tid (næstnyeste sang):** **Kundo, Lamin – North Face**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Nordvæggen*: North Face betyder nordvæggen, så hele videoen er én bestigning op ad en kæmpe dunjakke med lynlåsen som lift. 55,5 s = hook 1 og hele Kundos vers. Lamins vers er ikke med. Opskrift §CE, motor `template/lys/nordvaeg/`. **Mangler: brugerens svar.**
   - Linket **er** sangens musikvideo. Tre klip fra den er kastet op på jakken som film: Kundo ved bordet, Kundo på bænken og skoen på *Cortez*.
   - Ingen AI-klip. Men figurerne på jakken (de to i jakker, klatrerne, kvinden) og nogle ting er **AI-billeder**, aldrig rapperne. Det er sagt til brugeren, så de selv kan slå "AI-genereret indhold" til.

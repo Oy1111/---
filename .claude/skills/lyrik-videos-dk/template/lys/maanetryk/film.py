@@ -100,7 +100,7 @@ def _ild(t):
     for i,(x,y) in enumerate(RILD): q=.55+.45*math.sin(t*17+i*2.3)*math.sin(t*7.1+i); cv2.ellipse(S0,(int(x*4),int((y-3*q)*4)),(int((5+2*q)*4),int((11+5*q)*4)),8*math.sin(t*9+i),0,360,int(255*(.55+.45*q)),-1,cv2.LINE_AA,2)
     return cv2.GaussianBlur(S0,(0,0),1.3).astype(f32)/255
 RILD=[]
-O7=Ord((318,88,[('HUN',25.882),('TITTER',26.132)],27.02,dict(maks=480)),(446,236,[('FREM',26.742)],27.02,dict(maks=620)),(306,80,[('MAN',27.082),('VED',27.382),("IKK'",27.782)],S,dict(maks=480)),(474,196,[('HVORNÅR',28.012)],S,dict(maks=980)))
+O7=Ord((318,88,[('HUN',25.882),('TITTER',26.132)],27.02,dict(maks=480)),(446,236,[('FREM',26.742)],27.07,dict(maks=620)),(306,80,[('MAN',27.082),('VED',27.382),("IKK'",27.782)],S,dict(maks=480)),(474,196,[('HVORNÅR',28.012)],S,dict(maks=980)))
 SPR=[(12*4*B,(540,560)),(49*B,(230,640)),(50*B,(700,905)),(51*B,(540,560))]
 def s7(t):
     A=mo('skyer',3.5,-370,10,None,gam=.9,pap=.62,sort=.02,roed=0.,doed=.0).lag(dx=-30*(t-25.9)); d=A[...,0].astype(f32)/255; y=(np.arange(HP)-PAD)[:,None]; x=(np.arange(WP)-PAD)[None]; sky=np.clip((1000-y)/160,0,1); blend=np.clip((d-.52)/.12,0,1); A[...,3]=(np.maximum(1-sky,sky*blend*np.clip((y-385)/110,0,1)*np.clip((860-y)/60,0,1))*255).astype(np.uint8); A[...,0]=(np.clip(np.where(y>1000,d*.9+.14,d),0,1)*255).astype(np.uint8); A[...,1]=(A[...,1]*(1-sky)).astype(np.uint8)
@@ -113,7 +113,7 @@ def s8(t):
     h=slag(t,[32.33,32.88],9); sl=blod(d_(t,33.14,33.27)); A=mo('hotei',1.42,-70,330).lag(dy=-20*h,rot=-1.8*h,om=(560,1900)); return ark(t,A,himmel(.97,.88,.62,300,1500,14),OA2,('Yoshitoshi','1881'),vaad=.4*frisk(t,30.9),lys=Lys(bag=(1-sl)*puls(t),styrke=.62*(1-.9*sl),skaer=.1*(1-sl)))
 O9=Ord((330,88,[('HUN',33.612),('LYSER',33.892)],S,dict(maks=480)),(462,216,[('NATTEN',34.502)],35.13,dict(maks=900)),(462,270,[('OP',35.172)],S))
 def s9(t):
-    l=ud(d_(t,33.95,34.5)); o=ud(d_(t,35.12,35.35)); b=d_(t,33.86,33.92); A=mo('fyrvaerk',1.72,-180,200,gam=1.).lag(); lyst(A,-.20*l-.22*o,.05); A[...,2]=0; L=ark(t,A,himmel(.985,mix(mix(.98,.86,l),.70,o),mix(mix(.98,.52,l),.20,o),300,1050,15,50),O9,('Hiroshige','1858'),maane=(540,560,mix(4,340,ud(d_(t,33.86,34.06)))),lys=Lys(styrke=mix(.13,.62,l),bag=mix(0,1.35,b)*(1-.25*d_(t,34.2,35)+.5*o)*puls(t),skaer=mix(0,.24,b)*(1+1.2*o),grund=.012+.05*o),hul=_gnist(t),moerk=.9*(1-b),fase=1.2); return L
+    l=ud(d_(t,33.95,34.5)); o=ud(d_(t,35.12,35.35)); b=d_(t,33.86,33.92); A=mo('fyrvaerk',1.72,-180,200,gam=1.).lag(); lyst(A,-.20*l-.22*o,.05); A[...,2]=0; L=ark(t,A,himmel(.985,mix(mix(.98,.86,l),.70,o),mix(mix(.98,.52,l),.20,o),300,1050,15,50),O9,('Hiroshige','1858'),maane=(540,560,mix(4,340,ud(d_(t,33.86,34.06)))),lys=Lys(styrke=mix(.26,.62,l),bag=mix(0,1.35,b)*(1-.25*d_(t,34.2,35)+.5*o)*puls(t),skaer=mix(0,.24,b)*(1+1.2*o),grund=.012+.05*o),hul=_gnist(t),moerk=.9*(1-b),fase=1.2); return L
 @functools.lru_cache(1)
 def _gpkt():
     r=np.random.default_rng(4); return [(r.uniform(0,2*math.pi),r.uniform(.55,1.25),r.uniform(2.5,6.5),r.uniform(0,1)) for _ in range(230)]
@@ -132,7 +132,7 @@ def _gnist(t):
                 cv2.circle(S0,(int(x*4),int(y*4)),int(rr*4),int(255*al*q),-1,cv2.LINE_AA,2)
                 x2,y2=540+(r-60*math.exp(-2*u)-8)*math.cos(a),560+(r-60*math.exp(-2*u)-8)*math.sin(a)+120*u*u*.8*v; cv2.line(S0,(int(x*4),int(y*4)),(int(x2*4),int(y2*4)),int(150*al*q),2,cv2.LINE_AA,2)
     return S0.astype(f32)/255
-O10=Ord((306,76,[('HUN',35.352),('FØRER',35.642)],36.84,dict(maks=440)),(440,176,[('HÅNDEN',36.312)],36.84,dict(maks=880)),(306,76,[('GENNEM',36.892),('MIT',37.472)],S,dict(maks=470)),(448,210,[('HÅR',37.702)],S))
+O10=Ord((288,72,[('HUN',35.352),('FØRER',35.642)],36.84,dict(maks=440)),(458,176,[('HÅNDEN',36.312)],36.84,dict(maks=880)),(288,72,[('GENNEM',36.892),('MIT',37.472)],S,dict(maks=470)),(470,206,[('HÅR',37.702)],S))
 def s10(t,ud_=None):
     tt=toer(t); u=math.sin((tt-36.3)*2*math.pi/(2*B)) if t>36.3 else 0; A=mo('haar',1.55,-165,600).lag(); A=skub(A,930,1430,170,90,-28*u,16*u); q=pl(t,K=35.2,L=35.642,M=36.312,R=36.312,D=37.702); return ark(t,A,himmel(.97,.88,.72,300,1400,16),O10,('Utamaro','1798'),plader=q,vaad=.6*frisk(t,35.642,36.312)+1.1*frisk(t,37.70),**({'ud_':ud_} if ud_ is not None else {}))
 _b={}
@@ -142,7 +142,7 @@ def blok(t):
     k=d_(t,38.4,40.45); z=1.0+.16*k; L=_b['b'].lys(mix(1150,-60,blod(k)),mix(250,1150,k)); return cv2.warpAffine(L,f32([[z,0,540*(1-z)],[0,z,1050*(1-z)]]),(W,H),flags=cv2.INTER_LINEAR)
 OA3=Ord((400,176,[('UHH-AH',40.77)],41.79,dict(maks=720)),(400,250,[('HA-',41.83),('HA',42.38)],S,HA))
 def s11(t):
-    i=0 if t<41.80 else 1 if t<42.35 else 2; h=slag(t,[40.77,41.83,42.38],9); m=(('ansigtC',3.2,-1487,-1550),('ansigtB',3.2,-1237,666),('ansigtA',3.2,-76,-262))[i]; A=mo('ansigt',m[1],m[2],m[3],m[0]).lag(dy=-24*h,rot=(-2,2,-2)[i]*h,om=(540,1900)); A[...,2]=0; return ark(t,A,himmel(.97,.88,.74,300,1400,17+i),OA3,('Kuniyoshi','1848'),vaad=.5*frisk(t,41.83,42.38))
+    i=0 if t<41.80 else 1 if t<42.35 else 2; h=slag(t,[40.77,41.83,42.38],9); m=(('ansigtC',3.2,-1487,-1550),('ansigtB',3.2,-1237,666),('ansigtA',3.2,-76,-262))[i]; A=mo('ansigt',m[1],m[2],m[3],m[0]).lag(dy=-24*h,rot=(-2,2,-2)[i]*h,om=(540,1900)); A[...,2]=0; i==0 and boks(A,905,880,1080,1050,f=0); return ark(t,A,himmel(.97,.88,.74,300,1400,17+i),OA3,('Kuniyoshi','1848'),vaad=.5*frisk(t,41.83,42.38))
 O12=Ord((318,104,[('HUN',43.092)],S),(456,196,[('DANSER',43.402)],43.98,dict(maks=900)),(456,196,[('DANSEN',44.022)],S,dict(maks=900)))
 def s12(t):
     tt=toer(t); v=math.sin(tt*math.pi/B*2)
@@ -155,7 +155,7 @@ def s13(t):
 OY=Ord((312,96,[('ÅR',46.522)],S),(444,96,[('EFTER',46.812)],S),(620,190,[('ÅR',47.382)],S))
 def s14(t):
     s=math.sin(t*2.6)
-    if t<47.34: A=mo('naruto',.62,-270,300).lag(dy=12*s,dx=10*math.cos(2.1*t),zz=1.02,om=(300,1700)); q=('Hiroshige','1855'); S_=himmel(.97,.88,.30,300,1300,22)
+    if t<47.34: A=mo('naruto',.62,-270,300).lag(dy=12*s,dx=10*math.cos(2.1*t),zz=1.02,om=(300,1700)); A[:PAD+885,:,3]=0; q=('Hiroshige','1855'); S_=himmel(.97,.88,.30,300,1300,22)
     else: A=mo('sekka',2.75,-60,860).lag(dy=14*s,dx=16*math.cos(2.1*t)); q=('Sekka','1909'); S_=himmel(.97,.88,.60,300,1000,23)
     return ark(t,A,S_,OY,q,vaad=.5*frisk(t,46.52,47.38))
 OA4=Ord((440,176,[('UHH-AH',50.27)],51.30,dict(maks=720)),(410,250,[('HA-',51.33),('HA',51.88)],S,HA))
