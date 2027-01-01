@@ -4,7 +4,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
-- **2027-01-01, sent om aftenen dansk tid (nyeste sang):** **Kundo – Bedrag**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er bygget samme aften (ikke sendt endnu)** som *Synsbedraget*: bedrag = synsbedrag, så hver linje er et rigtigt synsbedrag, der afslører sig på ordet. 55,1 s = fra *Penge før kærlighed* til og med hele hook 1. De to første linjer og vers 2 er ikke med. Opskrift §CG, motor `template/lys/synsbedrag/`. **Mangler: brugerens svar.**
+- **2027-01-01, sent om aftenen dansk tid (nyeste sang):** **Kundo – Bedrag**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme aften** som *Synsbedraget*: bedrag = synsbedrag, så hver linje er et rigtigt synsbedrag, der afslører sig på ordet. 55,1 s = fra *Penge før kærlighed* til og med hele hook 1. De to første linjer og vers 2 er ikke med. Opskrift §CG, motor `template/lys/synsbedrag/`. **Mangler: brugerens svar.**
   - Linket er kun lyden med cover (*Kundo - Topic*). Ingen musikvideo fundet. Coveret til hans *Bar en drøm* er en ren profil mod lys bund, og den bar fire scener. Pressefotoet på Deezer kan være en anden med samme navn, så det er ikke brugt.
   - **Der er AI-billeder i** (broccoli, pizza, korridor, mini-bar, manden i frakke), så brugeren har fået at vide, at "AI-genereret indhold" skal slås til. Kundo er altid det ægte foto.
   - **Spørg titlen: er den en hel slags billeder?** *Bedrag*, *trick*, *drøm*, *kopi* og *skygge* har hver deres familie af kendte billeder, og så har hver linje sin egen idé med det samme.

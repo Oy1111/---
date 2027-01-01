@@ -52,14 +52,16 @@ def s_start(s):
     return L.astype(f32)*(1-ind(d_(s,63.52,63.68)))
 tx(170,dict(ord=[('JEG',61.28),('HAR',61.38),('SAGT',61.52),('MIN',61.74),('MENING',61.90)],st=150,til=63.5,fra=61.22),dict(ord=[('LIGE',62.20),('FRA',62.33)],st=150,til=63.5,fra=61.4),dict(ord=[('STARTEN',62.48)],st=290,til=63.5,ind='slag',fra=61.5,venter=0) )
 # ---------- S22
-def s_maske(s):return s3.blender('maske',s)*1.15*top(440,690,.9)
+def s_maske(s):
+    L=s3.blender('maske',s);g=graa(L);L=L*(.62*np.clip(g/.42,.02,3)**.75)          # mere forskel paa lys og skygge i gipsen
+    return cv2.warpAffine(L.astype(f32),f32([[.92,0,43],[0,.92,262]]),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)*top(600,760,.9)
 tx(170,dict(ord=[('ÆRLIG',63.75),('OM,',64.04),('HVORDAN',64.14),('JEG',64.49)],st=150,til=66.0,fra=63.70),dict(ord=[('VIRKELIG',64.65)],st=270,til=66.0,ind='slag',fra=63.8,venter=0),dict(ord=[('HAR',64.97),('DET',65.25)],st=150,til=66.0,fra=64.2))
 # ---------- S23: "All Is Vanity" (C. Allan Gilbert, 1892)
 @functools.lru_cache(1)
 def vanity():
     I=laes('f/vanity.jpg');g=graa(I);I=(np.clip(g-.004,0,1)*KOLD).astype(f32);y,x=np.mgrid[0:1219,0:800].astype(f32);e=np.minimum(np.minimum(x,799-x)/40,np.minimum(y,1120-y)/60);I*=np.clip(e,0,1)[...,None];return cv2.resize(I,None,fx=2,fy=2,interpolation=cv2.INTER_CUBIC)
 def s_mare(s):
-    I=vanity();k=haard(s,66.70,67.46);q=1+.03*d_(s,67.4,67.9);z=mix(1.62,.735,k)*q;cx,cy=mix(720,812,k),mix(820,905,k);fl=.9+.12*math.sin(s*23)*math.sin(s*7.3);L=cv2.warpAffine(I,f32([[z,0,540-z*cx],[0,z,1120-z*cy]]),(W,H),flags=cv2.INTER_AREA if z<1 else cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT)*1.12
+    I=vanity();k=haard(s,66.70,67.46);q=1+.03*d_(s,67.4,67.9);z=mix(1.62,.735,k)*q;cx,cy=mix(720,812,k),mix(820,905,k);fl=.9+.12*math.sin(s*23)*math.sin(s*7.3);L=cv2.warpAffine(I,f32([[z,0,540-z*cx],[0,z,1120-z*cy]]),(W,H),flags=cv2.INTER_AREA if z<1 else cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT)*mix(.72,1.10,k)
     lx,ly=540+z*(1238-cx),1120+z*(1050-cy);p=np.hypot((X-lx),(Y-ly)*.75);L=L+(np.exp(-(p/(34*z))**2)*1.1+np.exp(-p/(170*z))*.16)[...,None]*VARM*fl;L=L*(1+.55*np.exp(-p/(330*z))[...,None]*(VARM-.6)*.9);return L.astype(f32)*top(360,640,.96)*(1-blod(d_(s,67.77,67.92)))
 tx(170,dict(ord=[('LIGE',66.15),('MEGET,',66.35),('OM',66.51),('DET',66.64)],st=150,til=67.80,fra=66.14),dict(ord=[('ENDER',66.81),('I',67.19),('ET',67.25)],st=150,til=67.80,fra=66.2),dict(ord=[('MARERIDT',67.42)],st=290,til=67.80,ind='slag',fra=66.4,venter=0))
 # ---------- S24: hjertet er ham. Saa vender stykkerne sig, og der er kun penge tilbage
