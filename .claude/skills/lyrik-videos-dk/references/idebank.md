@@ -425,6 +425,13 @@ Brugt nu: **en omgang** (bestilling = alt er rundt, §BT). Motoren `template/lys
 - **Højdemærkerne** (*siden barn, vokset, op, år, blokken*) · en dørkarm med blyantsstreger og datoer, set helt tæt på. Kameraet kører op ad karmen, og ved hver streg hænger der noget fra det år (en nøgle, et buskort, et armbånd, en seddel). Det sidste mærke er over karmen. · støvet fra loftet falder ned på den første streg.
 - **Skolefotografen** (*klasse, brødre, fra dengang, hvem er tilbage*) · samme grå baggrund, samme stol og samme blitz år efter år. For hver linje er stolen tom eller har en ny ting på sig, og kun skiltet med årstallet skifter. · den sidste blitz er den første.
 
+## 3ag. Efter Bjælken (2027-01-02)
+
+*Bjælken* viste, at **det, der er gjort ved folk på coveret, kan være hovedpersonen**, og at et ansigt kan deles, når to mennesker har samme mål mellem øjnene. Brugt nu: censurbjælke, delt ansigt, ansigt i strimler, solbriller, læbestift og kys, to glas, rødt papirhav, skole med dør, afgangsbevis, stilet, Louis Vuitton-taske, bageplade med boller, kærestebrev med JA/NEJ/MÅSKE, narrehue, ubesvarede opkald og saks. To nye idéer i samme ånd:
+
+- **Mærkaten** (*pris, billig, værd, til salg, ægte*) · ét prismærke i en snor flytter fra ting til ting og skifter selv tal og farve på hver linje. Det, der ikke har en pris, får mærkaten tilbage i hovedet. · snoren trækker mærkaten tilbage til det første.
+- **Vendekortet** (*ligesom, to sider, facade, dobbeltspil*) · alt i videoen er trykt på begge sider af pap: på hvert nøgleord bliver tingen vendt, og bagsiden siger det modsatte. Rapperen er selv et kort med to sider. · den sidste bagside er den første forside.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

@@ -99,6 +99,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Enogfyrretyvende sted, hele videoen:** `dashcam/` er **rigtige film af veje om natten, gjort sort-hvide med ét rødt og lagt på samme forsvindingspunkt**, så skilte, broer, tog, lastbiler og folk kan stilles på vejen i meter (Dashcam'et, Liv$til, §CH). **Begynd her, når sangen handler om bil, gade, fart, flugt, år, der går, eller om at blive ved.** Kan bruges hver for sig: `plade()` (et skilt i meter med sporing), `Klaebet` (en seddel, der klasker på ruden og bliver tørret af), `visker()` (skifter scene), `dinfart`, `portal`, `lystavle`, `byskilt`, `forbud`, `reklame` (i `ting.py`), hjelmen med spejling og stjerne, og `hud()` (dato, ur og fart). Se `dashcam/README.md`.
 
+**Toogfyrretyvende sted, hele videoen:** `bjaelke/` er **papirklip, hvor én sort form bøjer sig om til det næste, linjen siger**, og hvor to ansigter kan deles på midten og byttes rundt (Bjælken, TopGunn – Dejlig, §CI). **Begynd her, når sangen handler om to, der ligner hinanden, om en bestemt type, eller har ord, der skal censureres.** Kan bruges hver for sig: `morf()` (en form bliver til en anden), `censur()` og `_cens()` (bjælken lægger sig selv over de rigtige bogstaver), `Portraet` (et ansigt i 20 lag papir), `pf()` (rapperen i raster, stillet efter øjnene), skole, afgangsbevis, stilet, Louis Vuitton-taske, bageplade med boller, kærestebrev, narrehue, telefon med ubesvarede opkald og saks (i `sc1.py` og `sc2.py`), og skift, hvor næste ark skubber sig ind, eller saksen klipper det over (`film.STED`). Se `bjaelke/README.md`.
+
 ## I gang
 
 ```bash

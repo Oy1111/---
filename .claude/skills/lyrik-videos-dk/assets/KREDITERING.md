@@ -392,3 +392,14 @@
 | Mercedes-stjernen på hjelmen | lavet i Blender (`stjerne.py`) | mærket tilhører ejeren |
 | pengesedler | `template/ting/seddel.py` | som i de andre videoer |
 | skilte, bro, tog, lystavle, telefon, ballon, lastbil, spørgeskema | lavet i kode | vores egne |
+
+**Bjælken** (`template/lys/bjaelke/`, TopGunn – Dejlig, 2027-01-02):
+
+| Del | Hvad og hvem | Licens | Kilde |
+|---|---|---|---|
+| coveret til *Dejlig*, klippet om i papirlag, og TopGunn i raster fra samme cover | TopGunn og hans pladeselskab | tilhører pladeselskabet og fotografen. Ligger ikke i repoet, kun små stills | Deezer |
+| to udklip af TopGunn (arme over kors og åbne arme) | covers til hans andre singler | samme | Deezer, hentet med `stile/rapper.py` |
+| TopGunn, der synger i scenen med læbestiften | 5 billeder fra hans musikvideo *VARM* (2018) | samme | iTunes-uddraget, hentet med `stile/musikvideo.py` |
+| `port/hun*.json`, `port/kryds.json`, `port/eks.json`, `port/bolle*.json` | opdigtede personer og seks boller, klippet om fra AI-billeder | vores egne | `ai_plan.json`, lavet med `stile/ai_billede.py` |
+| Louis Vuitton-mærket og navnet på tasken | tilhører Louis Vuitton | kun til at vise mærket, når sangen nævner det | `logoer.json` |
+| papirets struktur | Paper001-003 (ambientCG) | CC0 | samme som Det orange ark |

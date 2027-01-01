@@ -4,7 +4,17 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
-- **2027-01-01, ved 23-tiden dansk tid (nyeste sang):** **Branco, Stepz, Gilli, Benny Jamz – Liv$til**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme aften** som *Dashcam'et*: et dashcam har kørt den samme natlige tur siden *nul seks*, i én tagning, og viskeren tørrer året væk. 55,6 s = 22 hele takter fra *Det min livsstil* over hooks og første vers til de første linjer af næste hook. Opskrift §CH, motor `template/lys/dashcam/`. **Mangler: brugerens svar.**
+- **2027-01-02, lige efter midnat dansk tid (nyeste sang):** **TopGunn – Dejlig**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme nat** som *Bjælken*: coverets sorte censurbjælke er hovedpersonen og bliver til alt, linjen siger. 55,2 s = omkvæd 1 og hele vers 1. Vers 2 er ikke med. Opskrift §CI, motor `template/lys/bjaelke/`. **Mangler: brugerens svar.**
+  - Linket er kun coveret, og *Dejlig* har ingen musikvideo. Ham, der synger i scenen med læbestiften, er fra hans egen video *VARM* (2018), trykt i raster. Resten er coverfotos.
+  - **Hun og ekskæresten er opdigtede AI-ansigter** og bollerne et AI-foto, alle klippet om til papir, så brugeren har fået at vide, at "AI-genereret indhold" skal slås til.
+  - To tolkninger er sagt højt: *boller* er bageboller, og *spreder benene* er en saks, der står på sine ben. Bjælken ligger over de frække ord. **Det frække kan være et ordspil i stedet for et billede**, og det er sjovere og holder på TikTok.
+  - **Se på coveret efter det, der er gjort ved folkene** (bjælke, maske, streg, mærkat), ikke kun efter tingene. Det var hele idéen her.
+  - **Et AI-ansigt ligner ikke AI, når det er klippet om i papirlag** med få snit. Det er en god vej, når en sang handler om en person, der ikke må være en rigtig.
+  - **Mål afstanden mellem øjnene på alle ansigter**, og stil dem efter den. Så kan to mennesker deles på midten, skæres i strimler og byttes rundt uden mere arbejde.
+  - **Ordene hører til deres eget ark.** Falder de af ved et skift, ligger der bogstaver hen over næste scene. Det samme gælder en bjælke over et frækt ord: den må aldrig falde af før ordet.
+  - **`pgrep -f plan1.json` i en ventesløjfe finder sig selv** og venter for evigt. Start næste job direkte, eller vent på filen.
+  - **Et script, der kører fra en anden mappe (`byg.sh`), finder ikke filer med korte stier.** Brug altid `{S}/...`.
+- **2027-01-01, ved 23-tiden dansk tid (næstnyeste sang):** **Branco, Stepz, Gilli, Benny Jamz – Liv$til**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme aften** som *Dashcam'et*: et dashcam har kørt den samme natlige tur siden *nul seks*, i én tagning, og viskeren tørrer året væk. 55,6 s = 22 hele takter fra *Det min livsstil* over hooks og første vers til de første linjer af næste hook. Opskrift §CH, motor `template/lys/dashcam/`. **Mangler: brugerens svar.**
   - Der blev ikke fundet en musikvideo, så de fire er på et reklameskilt med deres pressefotos og coverets bogstaver. Det er tydeligt et skilt, ikke dem på vejen.
   - **De tre klovne er AI-billeder**, så brugeren har fået at vide, at "AI-genereret indhold" skal slås til.
   - **Led efter årstal, klokkeslæt og steder i teksten, før du vælger idé.** *Siden nul seks* blev til hele videoen: alt står stille, og kun året skifter.
@@ -15,7 +25,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
   - **Vandmærket forsvandt på mellemgrå asfalt.** `lys.vandmaerke` er rettet for alle videoer: hvidt med en svag mørk skygge bag, og kun mørkt på helt lyst. Se et udsnit af vandmærket fra hver scene før levering.
   - **`dashcam/glimt.py` måler den færdige film**: antal billeder, glimt pr. sekund og loopet, på under et minut.
   - **Lad det, der fejler, råbe op.** Et billede fejlede i renderen, og filmen blev 43 billeder for kort. Tæl altid billederne i den færdige fil mod planen.
-- **2027-01-01, sent om aftenen dansk tid (næstnyeste sang):** **Kundo – Bedrag**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme aften** som *Synsbedraget*: bedrag = synsbedrag, så hver linje er et rigtigt synsbedrag, der afslører sig på ordet. 55,1 s = fra *Penge før kærlighed* til og med hele hook 1. De to første linjer og vers 2 er ikke med. Opskrift §CG, motor `template/lys/synsbedrag/`. **Mangler: brugerens svar.**
+- **2027-01-01, sent om aftenen dansk tid (før det):** **Kundo – Bedrag**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme aften** som *Synsbedraget*: bedrag = synsbedrag, så hver linje er et rigtigt synsbedrag, der afslører sig på ordet. 55,1 s = fra *Penge før kærlighed* til og med hele hook 1. De to første linjer og vers 2 er ikke med. Opskrift §CG, motor `template/lys/synsbedrag/`. **Mangler: brugerens svar.**
   - Linket er kun lyden med cover (*Kundo - Topic*). Ingen musikvideo fundet. Coveret til hans *Bar en drøm* er en ren profil mod lys bund, og den bar fire scener. Pressefotoet på Deezer kan være en anden med samme navn, så det er ikke brugt.
   - **Der er AI-billeder i** (broccoli, pizza, korridor, mini-bar, manden i frakke), så brugeren har fået at vide, at "AI-genereret indhold" skal slås til. Kundo er altid det ægte foto.
   - **Spørg titlen: er den en hel slags billeder?** *Bedrag*, *trick*, *drøm*, *kopi* og *skygge* har hver deres familie af kendte billeder, og så har hver linje sin egen idé med det samme.
@@ -806,6 +816,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 ## Lavede videoer på denne gren
 
 - 2027-01-01: Kundo, Lamin - North Face · Nordvæggen (en dunjakke er et bjerg, lynlåsen er liften, ord af sne, musikvideoen kastet op på sneen, én tagning). Motor: `template/lys/nordvaeg/`.
+- 2027-01-02: TopGunn - Dejlig · Bjælken (coveret klippet i papir, og den sorte censurbjælke bliver til briller, læbestift, dør, stilet, hank, bageplade, narrehue, telefon og saks; hun er et papirportræt, han er raster, og deres ansigter deles og byttes; 55,2 s, omkvæd 1 og vers 1). Kode: `template/lys/bjaelke/`.
 - 2027-01-01: Branco, Stepz, Gilli, Benny Jamz - Liv$til · Dashcam'et (samme natlige tur hvert år siden 2006 i én tagning; rigtig film af veje i sort-hvid med ét rødt, skilte i meter, ting på ruden, viskeren tørrer året væk, og kortet overskriver 2006; 55,58 s = 22 takter) · `template/lys/dashcam/`
 - 2027-01-01: Kundo - Bedrag · Synsbedraget (hver linje er et rigtigt synsbedrag, der afslører sig på ordet; profilen fra coveret bliver til en vase, et ord findes kun i bevægelse, hjertet er sedler og til sidst ham selv; 23 synsbedrag, koldt sort-hvidt, kun det ægte er varmt) · `template/lys/synsbedrag/`
 - 2027-01-01: Ukendt Kunstner - Feelings · Månetrykket (hun er månen, rigtige japanske træsnit trykt igen plade for plade på washi, ord sorte i månen og hvide udenfor, den udskårne træblok) · `template/lys/maanetryk/`

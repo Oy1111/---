@@ -611,5 +611,14 @@
   "ud": "film",
   "cover": "farverne",
   "form": "fortaelling"
+ },
+ {
+  "dato": "2027-01-01",
+  "sang": "TopGunn - Dejlig",
+  "stil": "Bjælken",
+  "medie": "cover",
+  "ud": "papirklip",
+  "cover": "hele stilen",
+  "form": "forvandling"
  }
 ]

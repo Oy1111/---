@@ -2892,3 +2892,48 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - Skilte læses i 0,4-0,8 s: lad dem stå fjernt længe, og lad farten stige til sidst.
 
 **Det, der blev rettet:** filmen af sneen havde sin egen visker, som lignede en fejl, så de billeder er skiftet ud med nogle fra lige før eller efter (`forb.uden_visker`); årstallet kunne ikke læses i sne (mørk strimmel bag og større år); klovnens ballon var der to gange; venstrekørsel i to klip (spejlvendt); duens plet lignede et spejlæg; LIKE, FØLG og SKRIV stod først på vejskilte, der kørte forbi for hurtigt; et skilt med både lukket mund og rød streg sagde det modsatte; og toget fejlede i ét billede, fordi en stribe blev én pixel for lang.
+
+## §CI Bjælken (TopGunn – Dejlig, 2027-01-01)
+
+**Idéen i én sætning:** på coveret har alle en sort censurbjælke over øjnene undtagen TopGunn, så **bjælken er hovedpersonen**: den hopper af hendes øjne, bliver til alt, linjen siger, og lægger sig over de frække ord.
+
+**Hvorfor den passer:** sangen handler om en, der er præcis som ham. Derfor er hun klippet i papirlag, og han er trykt i raster, men de har samme mål mellem øjnene, så deres ansigter kan deles på midten, skæres i strimler og byttes rundt. Og en sang med *fucked op* og *spreder benene* har brug for en censurbjælke alligevel.
+
+**Lodtrækningen** trak *papirklip / coveret som hele verdenen / forvandling / stille kamera / rolige klip*. Alt er brugt: coverets blå væg, kabler, folk og malede bogstaver, klippet om i papir. Rød er eneste accent (drinken på coveret).
+
+**Udsnittet:** 32 takter à 1,7264 s = 55,24 s = 1657 billeder, fra 12,965 s i sangen: omkvæd 1 og hele vers 1. Omkvæd 2 begynder lige efter, så loopet passer musikalsk. Vers 2 er ikke med.
+
+| Tid | Stikord | Bjælken er | Det, der sker | Næste ark |
+|---|---|---|---|---|
+| 0,0 | (coveret) | over øjnene på alle andre | coveret i syv lag papir, kun han er et rigtigt foto | alle falder ud |
+| 0,9 | HUN ER DEJLIG | falder af hendes øjne, bagsiden er rød | hendes ansigt i 21 lag papir | |
+| 2,2 | LIGESOM JEG ER | en lodret streg midt i ansigtet | højre halvdel åbner som en dør og er ham. På ER smiler hun | |
+| 4,4 | DEJLIG / JEG | to par solbriller | de står i samme positur, og brillerne falder på plads på hvert sit ord | oppefra |
+| 7,4 | FUCKED OP | over UCK | billederne på væggen vender på hovedet, hendes på OP, hans på ER | fra højre |
+| 11,2 | FUCKED OP | to skel | ansigtet i tre strimler, der bytter mellem hende og ham på hvert ord | nedefra |
+| 14,8 | DEJLIG (rød) | en læbestift | kys af papir på ham, og på anden halvdel over det hele | fra venstre |
+| 21,6 | FUCKED OP | en bardisk | hendes glas vælter op ad hans, og på JEG ryger hans også. Det røde drypper | rødt, nedefra |
+| 25,1 | FUCKED OP | det, de holder fast i | rødt papirhav med isterninger, de flyder begge to | fra højre |
+| 28,4 | SKOLEN | døren | hun ryger ud med hovedet først | |
+| 29,7 | 10'ENDE KLASSE | over navnet | afgangsbevis: mødepligt -3, frikvarter 12, at være dejlig 12 | fra venstre |
+| 32,0 | HØJE HÆLE | en stilet med rød sål | rejser sig fra en flad streg | |
+| 33,3 | LOUI TASKE | hanken | ægte Louis Vuitton-monogram | nedefra |
+| 34,5 | BOLLER IK' MED NOGEN | en bageplade | hendes ene bolle triller af | hun skubbes ud |
+| 36,3 | BOLLER MED EN MASSE | en bageplade | han har kokkehue på, og det regner med boller | oppefra |
+| 38,9 | RIGTIG ×4 | stangen | brevet folder sig ud fire gange | |
+| 40,6 | KÆRESTE | over NEJ og MÅSKE | *Vil du være min kæreste?* Kryds ved JA | fra højre |
+| 44,2 | EX / NAR | over hans øjne, så en narrehue | bjælder og rød næse | nedefra |
+| 46,9 | SNAKKER MED SIN FAR | en telefon | Far ringer, hun trykker rødt, seks ubesvarede opkald | fra venstre |
+| 50,1 | SPREDER BENENE | en saks | saksen står på sine ben. Bjælken over ENEN | **saksen klipper arket over** |
+| 52,9 | ET PAR, LIKE / FØLG / SKRIV | tre knapper | samme positur igen | bjælkerne hopper på øjnene: **loop** |
+
+**Motoren:** `template/lys/bjaelke/` oven på `template/lys/papir/papir.py`. Ca. 1 sekund pr. billede pr. kerne: hele filmen på 7 minutter.
+
+**Tal, der virker**
+- *Bjælke til bjælke:* drej og stræk den (`morf` gør det selv, når begge har fire hjørner). Flyttes hjørnerne i lige linjer, bliver den til en ruder undervejs.
+- *Forvandlingen* tager 0,15-0,2 s og lander på ordet. Til en helt anden form er en klump midtvejs i orden, når det er så kort.
+- *Et ansigt i papir:* hud i fire lag ved lysstyrke 38, 98, 148 og 192, hår i fire, og læber, iris og øreringe for sig. Slør først 5 px, og smid alt under 260 px² væk, ellers bliver det pletter.
+- *Rapper og portræt side om side:* mål afstanden mellem øjnene på begge, og stil dem efter den. Drej coverfotoet, så øjnene er vandrette.
+- *Ordene ligger på arket*, så næste ark dækker dem. Falder de af i stedet, ligger der bogstaver hen over næste scene.
+
+**Det, der blev rettet:** bogstaver faldt ned over næste sted (nu ligger de på arket); bjælken over det frække ord faldt af, mens ordet stadig var der (nu hører den til ordet); bjælken blev til en ruder midt i et skift; den lodrette bjælke dækkede M'et i LIGESOM; kasketten var skåret flad i fem af ti billeder fra klippet; bollerne lignede guldkugler (færre lag og lysere brun); det regnede med boller foran teksten (nu bagved); og væggen var for urolig (større ark, næsten samme tone).

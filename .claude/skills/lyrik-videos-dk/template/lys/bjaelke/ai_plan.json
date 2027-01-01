@@ -1,0 +1,38 @@
+[
+ {
+  "navn": "hun_front",
+  "b": 768,
+  "h": 960,
+  "seed": 11,
+  "prompt": "Studio portrait photograph of a fictional beautiful 28 year old Scandinavian woman facing the camera perfectly straight on, symmetrical, head and shoulders centered, long straight thick blonde hair with a centre part falling in front of both shoulders, blue eyes wide open looking into the lens, defined dark eyebrows, full lips closed with a confident slight smirk, small gold hoop earrings, black high-neck sweater. Hard on-camera flash, strong clean shadows on one side of the nose and under the chin, plain flat light grey background, high contrast, sharp focus, 85mm lens"
+ },
+ {
+  "navn": "hun_kryds",
+  "b": 832,
+  "h": 1024,
+  "seed": 5,
+  "prompt": "Studio photograph of a fictional 28 year old Scandinavian woman facing the camera straight on, seen from the waist up, both arms crossed over her chest with each hand resting flat on the opposite shoulder, long straight blonde hair with a centre part, cool confident expression, small gold hoop earrings, oversized black jacket zipped up. Hard on-camera flash, strong clean shadows, plain flat light grey background, high contrast, sharp focus, 50mm lens"
+ },
+ {
+  "navn": "eks",
+  "b": 768,
+  "h": 960,
+  "seed": 21,
+  "prompt": "Studio portrait photograph of a fictional 32 year old man facing the camera perfectly straight on, symmetrical, head and shoulders centered, short brown hair combed flat to the side, thin moustache, sulky foolish expression with a pouting mouth, big ears, buttoned-up striped polo shirt. Hard on-camera flash, strong clean shadows, plain flat light grey background, high contrast, sharp focus, 85mm lens"
+ },
+ {
+  "navn": "boller",
+  "b": 1024,
+  "h": 768,
+  "seed": 3,
+  "prompt": "Product photograph of six freshly baked round Danish wheat buns lying clearly separated from each other in two rows of three on a plain flat light grey surface, each bun different, glossy golden brown crust, one with poppy seeds, soft matte sides, seen slightly from above, hard flash light from the upper left with short clean shadows, high contrast, sharp focus"
+ },
+ {
+  "navn": "hun_blink",
+  "b": 768,
+  "h": 960,
+  "seed": 12,
+  "ref": "hun_front_lille.png (hun_front i 576x720)",
+  "prompt": "The same woman, same hair, same position, same background and same light, but now with a big open happy laugh showing her teeth. Keep everything else exactly identical."
+ }
+]
