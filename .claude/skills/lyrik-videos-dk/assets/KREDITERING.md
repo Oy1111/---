@@ -380,3 +380,15 @@
 | broccoliskoven, tallerkenen, pizzaen, korridoren, mini-baren og manden i frakke | AI-billeder lavet lokalt med `stile/ai_billede.py` (`template/lys/synsbedrag/ai_plan.json`) | vores egne, opdigtede. Manden er ikke en rigtig person |
 | pengesedler | `template/ting/seddel.py` | som i de andre videoer |
 | vase, fliser, vaterpas, søjler, skinner, farveprøve, stikkontakter, ur, lygtepæl, cirkler, skilte | lavet i kode | vores egne |
+
+**Dashcam'et (Branco, Stepz, Gilli, Benny Jamz – Liv$til, 2027-01-01)**
+
+| Hvad | Kilde | Licens |
+|---|---|---|
+| vejene (11 klip) | Pexels: 35147217, 35677223, 40712350, 40631491, 30157068, 15317963, 15270404, 36637655, 10816903, 29256505, 18359332 | Pexels-licensen (frit at bruge, også uden navn). Ligger ikke i repoet |
+| de fire på reklameskiltet | pressefotos fra Deezer | tilhører kunstnerne, fotograferne og pladeselskaberne. Ligger ikke i repoet. Ansigterne er ikke ændret |
+| LIV$TIL-bogstaverne på reklameskiltet | sangens eget cover | tilhører pladeselskabet. Ligger ikke i repoet |
+| de tre klovne | AI-billeder lavet lokalt med `stile/ai_billede.py` (`template/lys/dashcam/ai_plan.json`) | vores egne, opdigtede. Ingen af dem er rigtige mennesker |
+| Mercedes-stjernen på hjelmen | lavet i Blender (`stjerne.py`) | mærket tilhører ejeren |
+| pengesedler | `template/ting/seddel.py` | som i de andre videoer |
+| skilte, bro, tog, lystavle, telefon, ballon, lastbil, spørgeskema | lavet i kode | vores egne |

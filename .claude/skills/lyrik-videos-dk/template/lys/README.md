@@ -97,6 +97,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Fyrretyvende sted, hele videoen:** `synsbedrag/` er **23 rigtige synsbedrag i foto, kode og lidt Blender** (Synsbedraget, Bedrag, §CG). **Begynd her, når sangen handler om løgn, sandhed, facade, blik eller om ikke at være, hvad man ligner**, og når en rapper kun findes som ét foto i profil. Kan bruges hver for sig: `drejet()` (vase eller søjle drejet af enhver kurve, også et ansigts profil), `mobil()` (ting på snore, der kun er en figur fra én vinkel), `s_bedrag` (ord, der kun findes i bevægelse), `prikker()` (farveprøve), `stik()` (talende stikkontakt), `klods.py` (én klods, tre bogstaver) og `overgang.py` (iris, fliser, søjler, tåge, blink, hvirvel).
 
+**Enogfyrretyvende sted, hele videoen:** `dashcam/` er **rigtige film af veje om natten, gjort sort-hvide med ét rødt og lagt på samme forsvindingspunkt**, så skilte, broer, tog, lastbiler og folk kan stilles på vejen i meter (Dashcam'et, Liv$til, §CH). **Begynd her, når sangen handler om bil, gade, fart, flugt, år, der går, eller om at blive ved.** Kan bruges hver for sig: `plade()` (et skilt i meter med sporing), `Klaebet` (en seddel, der klasker på ruden og bliver tørret af), `visker()` (skifter scene), `dinfart`, `portal`, `lystavle`, `byskilt`, `forbud`, `reklame` (i `ting.py`), hjelmen med spejling og stjerne, og `hud()` (dato, ur og fart). Se `dashcam/README.md`.
+
 ## I gang
 
 ```bash

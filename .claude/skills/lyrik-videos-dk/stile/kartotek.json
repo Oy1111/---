@@ -1367,5 +1367,15 @@
   "opskrift": "§CG",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/synsbedraget.jpg",
   "ogsaa": "synsbedrag bedrag bedraget kundo illusion illusioner optisk optiske rubin vase porcelæn profil hult ansigt kanizsa pizza cafévæg cafe wall ishihara farveprøve spiral why klods domino stikkontakt broccoli bamse haribo korridor kranie spejl tryk pause"
+ },
+ {
+  "navn": "Dashcam'et",
+  "ud": "film",
+  "kort": "Et dashcam har kørt den samme natlige tur hvert år siden 2006, i én tagning. Rigtig film af veje i sort-hvid med ét rødt, og alt, sangen nævner, er noget på vejen eller på ruden: skilte, en klapbro, en lav bro, sedler, en due, tre klovne. Viskeren tørrer året væk, og til sidst overskriver kortet 2006",
+  "sang": "Branco, Stepz, Gilli, Benny Jamz – Liv$til",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/dashcam/",
+  "opskrift": "§CH",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/dashcam.jpg",
+  "ogsaa": "dashcam dashcamet bilkamera forrude rude visker vinduesvisker bil bilen kørsel køre køretur vej motorvej nat livstil livsstil hobby branco stepz gilli benny jamz 2006 nul seks årstal skilte vejskilte klovne klovn ballon teletubbies mercedes stjerne sd-kort lastbil"
  }
 ]

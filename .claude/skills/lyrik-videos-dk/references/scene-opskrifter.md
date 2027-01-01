@@ -2847,3 +2847,48 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - *Det hule ansigt:* vend dybden (`d = y0 - y`), lys nedefra, og lad kameraet svinge 30 grader, før det går rundt.
 
 **Det, der blev rettet:** hjertet var en klump, teksten over prikkerne kunne ikke læses (mørkt felt bag), farveprøven viste ordet også i gråt, mændene svævede, hvid kant om Kundos hoved (farven i kanten hentes nu inde fra hovedet), 1-1-0 løb sammen, og **to ord, der ikke er i teksten, var sneget sig ind** (*mig* efter *byder* og *og* før *ærlighed*), BEDRAG kunne læses i prikkerne to sekunder for tidligt (nu kommer ALDRIG og LYVE først), og den første scene var for grå til en åbning (mørkere væg, mere lys på sedlerne). I den samlede film var det hule ansigt for lyst, så gipsens detaljer forsvandt, og *HAR DET* lå oven på blokken (mørkere lys med mere forskel på lys og skygge, og blokken flyttet ned under teksten). `ordtid.py` sammenligner nu alle ord i videoen med sangteksten.
+
+## §CH Dashcam'et (Branco, Stepz, Gilli, Benny Jamz – Liv$til, 2027-01-01)
+
+**Idéen i én sætning:** *siden nul seks* er 21 år, så **et dashcam har kørt den samme natlige tur hvert år siden 2006, i én tagning**. Viskeren tørrer året væk, og når kortet er fuldt, overskriver det 2006, og turen begynder forfra.
+
+**Hvorfor den passer:** sangen siger, at det er en livsstil og ikke en hobby. En livsstil er det, man bliver ved med. Datoen i hjørnet (17-11) og uret (23:06) står stille, og kun årstallet skifter. Alt, sangen nævner, er noget, man møder på en vej: et skilt, en bom, en bro, en lystavle, en due på ruden.
+
+**Lodtrækningen** trak *film / dashcam / sort-hvid med én farve / coveret giver farverne / fortælling*. Alt er brugt. Det røde er coverets.
+
+**Udsnittet:** 22 takter à 2,5265 s = 55,58 s = 1667 billeder, fra 10,735 s i sangen: fra *Det min livsstil* over begge hooks og første vers til de første linjer af næste hook. Resten af sangen er ikke med.
+
+| Filmens tid | År | Stikord | Det, der sker | Skift derfra |
+|---|---|---|---|---|
+| 0,0 | 2006 | DET MIN LIVSSTIL, IKK' MIN HOBBY | motorvejsportal: hvid pil over LIVSSTIL og rødt kryds over HOBBY | vi kører under |
+| 1,6 | 2006 | HELT BLÆST / TÆL PENG' | bogstaverne i BLÆST blæser væk, og 1000-kr.-sedler klasker på ruden. Tælleren i hjørnet tæller med | |
+| 3,5 | 2006 | SIDEN NUL SEKS | året lyser rødt, fem sedler sidder på ruden | **viskeren tørrer sedlerne og 2006 væk** |
+| 5,1 | 2007 | DER IKK' SÅ MEGET VI GÅR OP I | en klapbro går *op* lige foran bilen | ryk over kanten |
+| 6,7 | 2009 | IKK' SNAK, IKK' STIK, LAYLOW | kameraets egne ikoner: mikrofon fra, GPS fra. På *laylow* kører kameraet helt ned til vejen | på KÆFT går lygterne ud |
+| 10,1 | 2010 | LIVSSTIL / HOBBY | snestorm, byskiltet LIVSSTIL og byskiltet HOBBY med rød streg | |
+| 13,0 | 2010 | TÆL PENG' SIDEN | sneen bliver til sedler, og en kilometertæller ruller fra 2085 tilbage til **2006**, to gange | viskeren |
+| 15,2 | 2012 | VI GÅR OP I | et tog kører forbi, og bommen går op | over skinnerne |
+| 16,8 | 2013 | SNAK, STIK, LAYLOW, KÆFT | forbudsskilte mod at snakke og stikke, en bro med **0,6 m** og en råbende mund med rød streg | sort |
+| 20,2 | 2014 | LIVSSTIL, IKK' NOGEN HOBBY | de fire er på et reklameskilt med coverets bogstaver | vi kører under |
+| 22,0 | 2014 | IKK' SÅ MEGET VI GÅR OP I ×2 | verden vender på hovedet og tilbage: det, man ikke går op i, ligger nede | tåge |
+| 25,3 | 2016 | DET GRØN' | rødt lys i tåge, der skifter på ordet | |
+| 27,0 | 2016 | FORSKELLIGE FARVE' SOM TELETUBBIES | 50, 200, 100 og 1000 kr. er lilla, grøn, gul og rød, **præcis de fire Teletubbies**, og får antenner | viskeren |
+| 29,7 | 2017 | HVA' VIL DU HA' JEG SKA' SIGE | hele linjen står på motorvejens lystavle, og den ender med at være tom | hvidt |
+| 33,1 | 2019 | NEDEREN OVER | dagslys: en fugl rammer ruden (pletten ligner et hjerte). Viskeren smører det kun ud | viskeren |
+| 35,5 | 2020 | GØR NOGET / STRESS | et skilt med to veje, og en bil med langt lys på den forkerte | blændet |
+| 37,5 | 2021 | INGEN KAN KONTAKT MIG | telefonen i holderen: intet signal, ubesvarede opkald og flytilstand på FUCK DET | ud af tunnelen |
+| 40,3 | 2023 | KAN IKK' ANDET END AT GRIN' | DIN FART-tavlen ser sur ud, til man kører 6, og så griner den | hurtigt sving |
+| 42,7 | 2024 | JOKES OG KLOVN' | tre klovne i lyskeglen. Bilen holder stille, og en ballon flyver mod ruden | **ballonen springer** |
+| 45,5 | 2026 | TAGET / IKK' NÆVN NOGEN NAVN' | radaren blitzer rødt, og politiets spørgeskema bliver streget over, navn for navn | viskeren |
+| 49,9 | 2027 | LIKE / FØLG / SKRIV | bagsiden af en lastbil, der tænder én række pr. slag. Vi overhaler | |
+| 53,5 | 2027 → 2006 | SIDEN NUL SEKS | **SD-KORT FULDT. OVERSKRIVER 2006** | **loop** |
+
+**Motoren:** `template/lys/dashcam/`. Ca. 0,45 s pr. billede pr. kerne: hele filmen på 5-6 minutter.
+
+**Tal, der virker**
+- Alle klip er skåret, så vejens forsvindingspunkt ligger i (540, 1090). Så passer hvert skilt med det samme, og 11 klip ligner én vej. Skiltene står i meter (kameraet 1,35 m over vejen, 1050 px brændvidde).
+- Kun det røde i filmen får lov at blive (`forb.grad`, `'r'`). Er vejen orange, så brug `'R'`.
+- Bilens hjelm spejler billedet og har den samme stjerne hele vejen. Det er den, der binder årene sammen.
+- Skilte læses i 0,4-0,8 s: lad dem stå fjernt længe, og lad farten stige til sidst.
+
+**Det, der blev rettet:** filmen af sneen havde sin egen visker, som lignede en fejl, så de billeder er skiftet ud med nogle fra lige før eller efter (`forb.uden_visker`); årstallet kunne ikke læses i sne (mørk strimmel bag og større år); klovnens ballon var der to gange; venstrekørsel i to klip (spejlvendt); duens plet lignede et spejlæg; LIKE, FØLG og SKRIV stod først på vejskilte, der kørte forbi for hurtigt; et skilt med både lukket mund og rød streg sagde det modsatte; og toget fejlede i ét billede, fordi en stribe blev én pixel for lang.

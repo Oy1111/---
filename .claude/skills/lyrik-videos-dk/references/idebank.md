@@ -418,6 +418,13 @@ Brugt nu: **en omgang** (bestilling = alt er rundt, §BT). Motoren `template/lys
 - **Tryllekunsten** (*trick, løgn, væk, hurtig, hænder*) · én tagning hen over et filtbord: hver linje er et rigtigt trick med kort, mønt, kop og kugle, og det, der skulle være væk, er altid ordet. Afsløringen kommer én gang, på sangens vigtigste linje, hvor kameraet går om bag hånden. · mønten, der er væk, ligger der i første billede.
 - **Retouchen** (*facade, filter, perfekt, ægte*) · et stort, flot modefoto på et lysbord, hvor en hånd fjerner retouchen lag for lag med en vatpind: for hver linje kommer noget ægte frem (ar, en plet på trøjen, en sprække i væggen). Til sidst er der kun ham og rummet. · penslen lægger det første lag på igen.
 
+## 3af. Efter Dashcam'et (2027-01-01)
+
+*Dashcam'et* viste, at **et årstal i teksten kan bære hele videoen**: ét sted, ét klokkeslæt, og kun året skifter. Brugt nu: dashcam, motorvejsportal, klapbro, jernbanebom, byskilte, lav bro, reklameskilt, lystavle, DIN FART-tavle, due på ruden, klovne i lyskeglen, sedler som Teletubbies, lastbil med LIKE/FØLG/SKRIV og SD-kort, der er fuldt. To nye idéer i samme ånd:
+
+- **Højdemærkerne** (*siden barn, vokset, op, år, blokken*) · en dørkarm med blyantsstreger og datoer, set helt tæt på. Kameraet kører op ad karmen, og ved hver streg hænger der noget fra det år (en nøgle, et buskort, et armbånd, en seddel). Det sidste mærke er over karmen. · støvet fra loftet falder ned på den første streg.
+- **Skolefotografen** (*klasse, brødre, fra dengang, hvem er tilbage*) · samme grå baggrund, samme stol og samme blitz år efter år. For hver linje er stolen tom eller har en ny ting på sig, og kun skiltet med årstallet skifter. · den sidste blitz er den første.
+
 ## 4. Når sangen siger …
 
 | Ordet | Det, der sker på det |

@@ -4,7 +4,16 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 
 ## Brugerens ønsker, med dato
 
-- **2027-01-01, sent om aftenen dansk tid (nyeste sang):** **Kundo – Bedrag**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme aften** som *Synsbedraget*: bedrag = synsbedrag, så hver linje er et rigtigt synsbedrag, der afslører sig på ordet. 55,1 s = fra *Penge før kærlighed* til og med hele hook 1. De to første linjer og vers 2 er ikke med. Opskrift §CG, motor `template/lys/synsbedrag/`. **Mangler: brugerens svar.**
+- **2027-01-01, ved 23-tiden dansk tid (nyeste sang):** **Branco, Stepz, Gilli, Benny Jamz – Liv$til**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme aften** som *Dashcam'et*: et dashcam har kørt den samme natlige tur siden *nul seks*, i én tagning, og viskeren tørrer året væk. 55,6 s = 22 hele takter fra *Det min livsstil* over hooks og første vers til de første linjer af næste hook. Opskrift §CH, motor `template/lys/dashcam/`. **Mangler: brugerens svar.**
+  - Der blev ikke fundet en musikvideo, så de fire er på et reklameskilt med deres pressefotos og coverets bogstaver. Det er tydeligt et skilt, ikke dem på vejen.
+  - **De tre klovne er AI-billeder**, så brugeren har fået at vide, at "AI-genereret indhold" skal slås til.
+  - **Led efter årstal, klokkeslæt og steder i teksten, før du vælger idé.** *Siden nul seks* blev til hele videoen: alt står stille, og kun året skifter.
+  - **Skær alle klip, så forsvindingspunktet ligger samme sted.** Så ligner 11 klip fra hele verden én vej, og et skilt kan stilles i meter uden at blive flyttet i hånden.
+  - **Se de rå klip billede for billede for ting, de selv har med:** egen visker, instrumentbræt, venstrekørsel, andre skilte. Snefilmens visker lignede en fejl i vores.
+  - **Det, idéen hænger på, skal kunne læses på den lyseste baggrund.** Årstallet forsvandt i sneen, indtil det fik en mørk strimmel bag sig.
+  - **Det, seeren skal nå at læse (LIKE, FØLG, SKRIV), skal følge med bilen.** På vejskilte var det væk på et halvt sekund. På bagsiden af en lastbil står det roligt.
+  - **Lad det, der fejler, råbe op.** Et billede fejlede i renderen, og filmen blev 43 billeder for kort. Tæl altid billederne i den færdige fil mod planen.
+- **2027-01-01, sent om aftenen dansk tid (næstnyeste sang):** **Kundo – Bedrag**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme aften** som *Synsbedraget*: bedrag = synsbedrag, så hver linje er et rigtigt synsbedrag, der afslører sig på ordet. 55,1 s = fra *Penge før kærlighed* til og med hele hook 1. De to første linjer og vers 2 er ikke med. Opskrift §CG, motor `template/lys/synsbedrag/`. **Mangler: brugerens svar.**
   - Linket er kun lyden med cover (*Kundo - Topic*). Ingen musikvideo fundet. Coveret til hans *Bar en drøm* er en ren profil mod lys bund, og den bar fire scener. Pressefotoet på Deezer kan være en anden med samme navn, så det er ikke brugt.
   - **Der er AI-billeder i** (broccoli, pizza, korridor, mini-bar, manden i frakke), så brugeren har fået at vide, at "AI-genereret indhold" skal slås til. Kundo er altid det ægte foto.
   - **Spørg titlen: er den en hel slags billeder?** *Bedrag*, *trick*, *drøm*, *kopi* og *skygge* har hver deres familie af kendte billeder, og så har hver linje sin egen idé med det samme.
@@ -12,7 +21,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
   - **Sammenlign ordene i videoen med sangteksten i et script, hver gang.** To ord, der ikke var i teksten, var sneget sig ind (*mig* og *og*), og de blev kun fundet af `ordtid.py`.
   - **Det, der kun kan ses i bevægelse, skal bevises med et script**, for stillbilleder og kontaktark viser det ikke.
   - **Start lange Blender-job i 540x960 med 14 prøver.** Det tog ca. 20 s pr. billede mod 60 s i 756x1344, og under kornet kan man ikke se forskel.
-- **2027-01-01, om aftenen dansk tid (næstnyeste sang):** **Ukendt Kunstner – Feelings**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Månetrykket*: "hun" er månen, og hver linje er et rigtigt japansk træsnit trykt igen plade for plade, med samme måne samme sted. 57,0 s = alle linjer med ord, og kun *lalala* til sidst er ikke med. Opskrift §CF, motor `template/lys/maanetryk/`. **Mangler: brugerens svar.**
+- **2027-01-01, om aftenen dansk tid:** **Ukendt Kunstner – Feelings**, med mp3, link og tekst: **"Lav den 55 sec lang"**. **Videoen er lavet og sendt samme dag** som *Månetrykket*: "hun" er månen, og hver linje er et rigtigt japansk træsnit trykt igen plade for plade, med samme måne samme sted. 57,0 s = alle linjer med ord, og kun *lalala* til sidst er ikke med. Opskrift §CF, motor `template/lys/maanetryk/`. **Mangler: brugerens svar.**
   - Linket er kun coveret. Der blev ikke fundet en musikvideo. De to fra coveret er med én gang, trykt som træsnit, og ansigterne er ikke ændret.
   - Ingen AI-klip og ingen AI-billeder, så der skal ikke slås noget til i TikTok. Træsnittene er frie hos museerne (The Met, Art Institute of Chicago, Cleveland).
   - **Spørg, hvem "hun" er, før idéen vælges.** Siger teksten aldrig navnet, så er der plads til en anden hovedperson, og resten af teksten svarede selv: fuld, tidevand, lyser natten op.
@@ -795,6 +804,7 @@ Læs før hver video. Reglerne fra brugeren står i `CLAUDE.md` og gælder altid
 ## Lavede videoer på denne gren
 
 - 2027-01-01: Kundo, Lamin - North Face · Nordvæggen (en dunjakke er et bjerg, lynlåsen er liften, ord af sne, musikvideoen kastet op på sneen, én tagning). Motor: `template/lys/nordvaeg/`.
+- 2027-01-01: Branco, Stepz, Gilli, Benny Jamz - Liv$til · Dashcam'et (samme natlige tur hvert år siden 2006 i én tagning; rigtig film af veje i sort-hvid med ét rødt, skilte i meter, ting på ruden, viskeren tørrer året væk, og kortet overskriver 2006; 55,58 s = 22 takter) · `template/lys/dashcam/`
 - 2027-01-01: Kundo - Bedrag · Synsbedraget (hver linje er et rigtigt synsbedrag, der afslører sig på ordet; profilen fra coveret bliver til en vase, et ord findes kun i bevægelse, hjertet er sedler og til sidst ham selv; 23 synsbedrag, koldt sort-hvidt, kun det ægte er varmt) · `template/lys/synsbedrag/`
 - 2027-01-01: Ukendt Kunstner - Feelings · Månetrykket (hun er månen, rigtige japanske træsnit trykt igen plade for plade på washi, ord sorte i månen og hvide udenfor, den udskårne træblok) · `template/lys/maanetryk/`
 - 2026-12-31: Anton Westerlin, Lamin, Ozzy - Entré · Modlyset (coveret er hele verdenen: publikum i silhuet i rød røg foran ét scenelys, ordene er lyset, seks optagelser, fem fotos og rapperne på storskærm, 30 scener og 14 slags overgange, 55,57 s = 25 takter ved 108 BPM, looper). Motor `template/lys/modlys/`
