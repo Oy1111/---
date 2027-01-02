@@ -415,7 +415,7 @@ Brugt nu: **en omgang** (bestilling = alt er rundt, §BT). Motoren `template/lys
 
 *Synsbedraget* viste, at **titlen kan være en genre af billeder**: når ordet *bedrag* først er et synsbedrag, har hver linje sit eget, og seeren bliver selv narret 23 gange. Brugt nu: Rubins vase, hjerte af sedler, broccoliskov, caféfliser, det voksende hul, stregkodeord, Jorden mellem to fingre, ord i bevægelse, søjler med mennesker imellem, korridoren, Kanizsa, uendelige profiler, Jastrow, mini-bar, farveprøve, W/H/Y-klods, domino, 110 af tre ting, talende stikkontakter, cirkel-spiral, hult ansigt og *All Is Vanity*. To nye idéer i samme ånd:
 
-- **Tryllekunsten** (*trick, løgn, væk, hurtig, hænder*) · én tagning hen over et filtbord: hver linje er et rigtigt trick med kort, mønt, kop og kugle, og det, der skulle være væk, er altid ordet. Afsløringen kommer én gang, på sangens vigtigste linje, hvor kameraet går om bag hånden. · mønten, der er væk, ligger der i første billede.
+- ~~**Tryllekunsten**~~ (brugt i *Silkeklædet*, Kidd – Buongiorno) (*trick, løgn, væk, hurtig, hænder*) · én tagning hen over et filtbord: hver linje er et rigtigt trick med kort, mønt, kop og kugle, og det, der skulle være væk, er altid ordet. Afsløringen kommer én gang, på sangens vigtigste linje, hvor kameraet går om bag hånden. · mønten, der er væk, ligger der i første billede.
 - **Retouchen** (*facade, filter, perfekt, ægte*) · et stort, flot modefoto på et lysbord, hvor en hånd fjerner retouchen lag for lag med en vatpind: for hver linje kommer noget ægte frem (ar, en plet på trøjen, en sprække i væggen). Til sidst er der kun ham og rummet. · penslen lægger det første lag på igen.
 
 ## 3af. Efter Dashcam'et (2027-01-01)
@@ -431,6 +431,13 @@ Brugt nu: **en omgang** (bestilling = alt er rundt, §BT). Motoren `template/lys
 
 - **Mærkaten** (*pris, billig, værd, til salg, ægte*) · ét prismærke i en snor flytter fra ting til ting og skifter selv tal og farve på hver linje. Det, der ikke har en pris, får mærkaten tilbage i hovedet. · snoren trækker mærkaten tilbage til det første.
 - **Vendekortet** (*ligesom, to sider, facade, dobbeltspil*) · alt i videoen er trykt på begge sider af pap: på hvert nøgleord bliver tingen vendt, og bagsiden siger det modsatte. Rapperen er selv et kort med to sider. · den sidste bagside er den første forside.
+
+## 3ah. Efter Silkeklædet (2027-01-02)
+
+*Silkeklædet* viste, at **én farveflade på coveret kan være et stykke stof**, og at ét ord i teksten (*Houdini*) kan være nøglen til hele sangen. Brugt nu: silkeklæde, porcelænshoved med tanker, Sandhedens Mund, bægre og kugler, glasøjne, citron, jakke på bøjle, tryllekunstnerens ringe, håndjern, diamant med tilbudsskilt, skålvægt, klaprende tænder, paraglider, trold i æske, lommeur og hypnose, kanin på cykel og i høj hat, kædesilke, 20-krone, tom lomme og mokkakande. To nye idéer i samme ånd:
+
+- **Flyttedagen** (*glemme, forbi, hjem, tomt, savner*) · møblerne i et rum er dækket af hvide lagner i tusmørke. For hver linje bliver ét lagen løftet, og under det står en ting fra forholdet. Lagnet lægger sig igen med en ny form, og til sidst er der én form tilbage, som ingen løfter. · vinden fra døren lægger det første lagen på igen.
+- **Flaget** (*stolt, holdet, byen, sejr, tabt*) · ét flag på en stang i vinden, filmet helt tæt på. Hver linje er en ny vind og et nyt tryk på stoffet: bydelens navn, et ansigt, et tal. På *tabt* er det vindstille, og på *igen* smælder det. · det sidste smæld er det første.
 
 ## 4. Når sangen siger …
 

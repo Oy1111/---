@@ -403,3 +403,15 @@
 | `port/hun*.json`, `port/kryds.json`, `port/eks.json`, `port/bolle*.json` | opdigtede personer og seks boller, klippet om fra AI-billeder | vores egne | `ai_plan.json`, lavet med `stile/ai_billede.py` |
 | Louis Vuitton-mærket og navnet på tasken | tilhører Louis Vuitton | kun til at vise mærket, når sangen nævner det | `logoer.json` |
 | papirets struktur | Paper001-003 (ambientCG) | CC0 | samme som Det orange ark |
+
+**Silkeklædet** (`template/lys/silke/`, Kidd – Buongiorno, 2027-01-02):
+
+| Del | Hvad og hvem | Licens | Kilde |
+|---|---|---|---|
+| coveret til *Buongiorno*, og den udgave, hvor de to mænd er væk | Kidd og hans pladeselskab | tilhører pladeselskabet og tegneren. Ligger ikke i repoet, kun små stills | fra brugerens link |
+| tre udklip og et billede af Kidd | stills fra *The Voice '21 Radio Awards* (The Voice), *Musiksommer på P3* (P3 x Musik), *Kysset med Jamel* (Jamel Sundoo) og *ZULU Awards 2021* (TV 2 ZULU) | tilhører Kidd og dem, der har lavet optagelserne. Ligger ikke i repoet, kun små stills | YouTube, hentet med `stile/hent_yt.py` |
+| ting og steder (hoved, maske, kanin, ur, diamant, mokkakande og resten) | AI-billeder | vores egne | `ai_plan.json`, lavet med `stile/ai_billede.py` |
+| Netto-skiltet | logoet tilhører Netto | kun til at vise mærket, når sangen siger *billig* | `logoer.json` |
+| 20-kronen | `udklip.moent`, brugerens eget foto | altid i bevægelse | `assets/penge/` |
+| håndjernene | samme foto som i Magneten | se Magneten | `template/lys/magnet/foto/` |
+| stoffet, ringene, øjnene, skiven på uret og hattens bånd | regnet ud i kode | vores egne | `silke.py`, `verden.py` |

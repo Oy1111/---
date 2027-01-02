@@ -2938,3 +2938,51 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 
 **Det, der blev rettet:** bogstaver faldt ned over næste sted (nu ligger de på arket); bjælken over det frække ord faldt af, mens ordet stadig var der (nu hører den til ordet); bjælken blev til en ruder midt i et skift; den lodrette bjælke dækkede M'et i LIGESOM; kasketten var skåret flad i fem af ti billeder fra klippet; bollerne lignede guldkugler (færre lag og lysere brun); det regnede med boller foran teksten (nu bagved); og væggen var for urolig (større ark, næsten samme tone).
 - **Til sidst rettet på den færdige film:** coveret faldt for langsomt og gav for mange skift mellem lyst og mørkt (.252, nu .177), og strimlerne byttede alle tre på én gang (.333). Nu flyver kun den strimmel, der bytter person (`SKIFT` i `sc1.py`).
+
+## §CJ Silkeklædet (Kidd – Buongiorno, 2027-01-02)
+
+**Idéen i én sætning:** sangen siger *lav en Houdini* to gange, så **hele videoen er et tryllenummer, og coverets lille gule firkant er tryllekunstnerens silkeklæde**.
+
+**Hvorfor den passer:** han tryller hende væk fra festen, og hver linje er allerede et trick: noget forsvinder (*mønt på lommen*), noget bliver skjult (*livet som en leg* under klædet), nogen bliver hypnotiseret (*du blevet træt*). *Du* er tryllekunstnerens hvide kanin. Til sidst er klædet det rigtige gule mærke med *Buongiorno* på Kidds egen jakke, og kameraet går ind i det.
+
+**Lodtrækningen** trak *foto af en ting / tæt på tingen / coverets farver* og mediet *sikringsskab*. Udseende, form og farver er brugt (navy, creme, gul). Sikringsskabet er skiftet ud, for det har intet med sangen at gøre.
+
+**Udsnittet:** 30 takter ved 130 slag i minuttet = 55,4 s = 1662 billeder, fra 33,635 s i sangen: vers 1 og omkvædet bagefter. Vers 2 er ikke med.
+
+| Tid | Stikord | Tricket | Næste |
+|---|---|---|---|
+| 0,0 | (klædet) | silken bliver trukket af billedet | |
+| 0,3 | TANKER I DIT HOVED | porcelænshoved med felter, hvor tankerne bliver skrevet: *farlig, sjov, hjem?, kys, mor!* | silke |
+| 3,8 | ORD I MUNDEN | Sandhedens Mund i Rom. Et gult bånd med ORD ORD ORD kommer ud af den | pisk |
+| 7,5 | GLO / AT TRO | bægrene: under de to ligger øjne, der glor, og under den midterste en citron | |
+| 11,0 | SNUP DIN JAK' | jakken med det gule mærke er væk, kun bøjlen hænger der | |
+| 11,9 | LAV EN HOUDINI | coveret: de to mænd forsvinder på ordet, og pladsen er tom | stød ind |
+| 12,9 | DET KUNNE BLIVE OS TO | tryllekunstnerens ringe er O'et i OS og TO og går ind i hinanden | |
+| 15,3 | EN HOUDINI | håndjernene lander tomme på bordet | silke |
+| 16,6 | TRO DU BILLIG | diamanten får et tilbudsskilt fra Netto: 5,- (SPAR 99.995,-) | gul cirkel ud af skiltet |
+| 18,5 | UDNYT / RIMELIGT | citronen bliver skåret over, og de to halvdele vejer lige meget på vægten | |
+| 22,4 | SNAK OM MIG | optrækkelige tænder, der klaprer | silke |
+| 24,3 | PARAGLIDE | klædet fylder sig med luft og bliver til en skærm, og Kidd flyver i en høj hat | |
+| 26,0 | SE PÅ EN / LIVET SOM EN LEG | klædet ligger over noget, to øjne kigger. Det bliver revet af: trold i æske med Kidd | iris til uret |
+| 29,9 | SENT, YEAH | lommeuret løber til 04.52 | pisk |
+| 31,8 | TRÆT, YEAH | uret svinger foran kaninen. På *træt* falder ørerne, og øjnene lukker | |
+| 33,5 | HOP BAG PÅ CYKLEN | kaninen hopper op bag på en dansk bycykel | |
+| 34,7 | HVOR DU SKAL SOVE | den sover i hatten under et lille gult klæde | |
+| 37,0 | DIT BLIK | kaninens øje i nær, og Kidd spejler sig i det | et blink |
+| 39,0 | SÅ LÆNGE | en kæde af silkebånd uden ende op af hatten | |
+| 40,8 | MANGLER MØNT PÅ LOMMEN | den ægte 20-krone er Ø'et i MØNT og forsvinder. Lommen er tom | stød ind |
+| 42,2 | VI TO MANGLER INGENTING | to under klædet. På *ingenting* falder det tomt sammen | silken bliver hængende et halvt sekund |
+| 45,0 | BUONGIORNO | klædet bliver revet væk, og det er morgen med mokkakande og sol | pisk |
+| 47,6 | LIKE / FØLG / SKRIV | tre bægre, en knap under hvert | silke |
+| 52,4 | BUONGIORNO | Kidd i jakken med det gule mærke, og kameraet går ind i mærket | **loop**: mærket er silken |
+
+**Motoren:** `template/lys/silke/`. Ca. 1 sekund pr. billede pr. kerne: hele filmen på 8 minutter med fire processer.
+
+**Tal, der virker**
+- *Stoffet:* 110-130 punkter på hver led og 18-22 små trin pr. billede. Et klæde på 96 cm falder sammen på cirka et halvt sekund, når formen under det bliver taget væk.
+- *Overgangen:* stoffet dækker alt i 7 billeder (k 7-13). Klip midt i dem. Skal den blive hængende, så hold også i den bageste kant, til ordet kommer. Ellers driver den væk for tidligt.
+- *Coverets to farver på alle fotos* gør 20 forskellige billeder til én film. Kun det gule får lov at blive.
+- *Skriften skifter selv farve*, hvor den krydser noget lyst. Det redder ord over en hvid kanin eller et ur, men sæt den helst frit alligevel.
+
+**Det, der blev rettet:** to pukler gled ud af klædet (punkterne fik slæk); silken i mærket var spejlvendt, og det var ORD på båndet også; silken slap et kvart sekund før *Buongiorno*; masken stod bag MUNDEN (flyttet ned); uret stod oven i YEAH; en kanin med fire ører (se hukommelsen); og et porcelænshoved, som AI lavede om til et kranie (taget som nærbillede af det første hoved i stedet).
+- **Til sidst rettet på den færdige film:** folderne i silken flimrede, mens den fyldte hele skærmen (.325 ved 16,5 s og .946 ved 44,2 s, hvor den hænger i et halvt sekund; grænsen er .25). Nu løfter `rolig_` skyggerne, og den hængende silke er glattet over tid, så folderne glider. Hele filmen ligger på .186.

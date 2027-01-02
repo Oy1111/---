@@ -101,6 +101,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Toogfyrretyvende sted, hele videoen:** `bjaelke/` er **papirklip, hvor én sort form bøjer sig om til det næste, linjen siger**, og hvor to ansigter kan deles på midten og byttes rundt (Bjælken, TopGunn – Dejlig, §CI). **Begynd her, når sangen handler om to, der ligner hinanden, om en bestemt type, eller har ord, der skal censureres.** Kan bruges hver for sig: `morf()` (en form bliver til en anden), `censur()` og `_cens()` (bjælken lægger sig selv over de rigtige bogstaver), `Portraet` (et ansigt i 20 lag papir), `pf()` (rapperen i raster, stillet efter øjnene), skole, afgangsbevis, stilet, Louis Vuitton-taske, bageplade med boller, kærestebrev, narrehue, telefon med ubesvarede opkald og saks (i `sc1.py` og `sc2.py`), og skift, hvor næste ark skubber sig ind, eller saksen klipper det over (`film.STED`). Se `bjaelke/README.md`.
 
+**Treogfyrretyvende sted, hele videoen:** `silke/` er **rigtigt stof i bevægelse og en scene med tryllenumre** (Silkeklædet, Kidd – Buongiorno, §CJ). **Begynd her, når noget i sangen forsvinder, bliver skjult eller afsløret, eller når coveret har én farveflade, der kan blive til stof.** Kan bruges hver for sig: `fej()` (silken som overgang i alle stile), `sim()` med kugler og kasser (et klæde over hvad som helst, der så falder sammen), `duo()` (alle fotos i coverets to farver, mens den tredje overlever), `net()` og `torus()` (blankt metal: ringe, bægre, fjeder), `oeje()` (glasøjne, der kigger og blinker), `tekstbaand()` (ord på et silkebånd), `ur()` (lommeur på en rigtig tid), `cykel()` med hjul, der ruller, og `damp()` (i `sc2.py`). Se `silke/README.md`.
+
 ## I gang
 
 ```bash
