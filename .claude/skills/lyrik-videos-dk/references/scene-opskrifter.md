@@ -3024,7 +3024,8 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - *De to sider skal ligge oven på hinanden.* Side B er altid lavet med side A som forlæg. Ansigter bliver rettet ind efter øjnene.
 - *Skriften sidder i kortet* og vipper med. Gul på den falske side, hvid på den sande.
 
-**Det, der blev rettet:** - Skriften lå først som en flad tekst ovenpå. Nu er den trykt i kortet, så den vipper, skifter farve og bliver delt af rillerne sammen med billedet.
+**Det, der blev rettet:**
+- Skriften lå først som en flad tekst ovenpå. Nu er den trykt i kortet, så den vipper, skifter farve og bliver delt af rillerne sammen med billedet.
 - Barnet i supermarkedet blev forkert og er taget ud. Nu bliver hun selv 85 år på *gammel*.
 - Hunden fik to nye billeder: vasen er smadret, og hun sidder på hug, så teksten ikke dækker hendes hoved. Fodbolden er skåret ud og lagt frit på knæet, for skiltet dækkede den.
 - De hvide vægge på den sande side blev sænket til 40 % (`bagud`), ellers kunne den hvide skrift ikke læses.
