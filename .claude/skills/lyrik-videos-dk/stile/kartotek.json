@@ -1397,5 +1397,15 @@
   "opskrift": "§CJ",
   "preview": ".claude/skills/lyrik-videos-dk/stile/preview/silkeklaedet.jpg",
   "ogsaa": "silkeklædet silke klæde stof gul silke tørklæde trylleri tryllekunst tryllekunstner trylleshow magi houdini kidd buongiorno kanin hat høj hat bægre kopper ringe håndjern mønt citron lommeur hypnose trold i æske paraglider mokkakande espresso italiensk godmorgen netto diamant blå gul"
+ },
+ {
+  "navn": "Vippekortet",
+  "ud": "rapper-foto",
+  "kort": "Hele videoen er ét riflet vippekort med to sider, der skifter rille for rille på ordet: det falske er i støvede farver med gul skrift, det sande er sort-hvidt med hvid skrift. Til sidst skriver 25 kort på et bord titlen, navnet og LIKE, FØLG, SKRIV",
+  "sang": "Jonathan – Fake det",
+  "mappe": ".claude/skills/lyrik-videos-dk/template/lys/vippekort/",
+  "opskrift": "§CK",
+  "preview": ".claude/skills/lyrik-videos-dk/stile/preview/vippekortet.jpg",
+  "ogsaa": "vippekort vippekortet lentikulær lenticular riflet 3d-kort hologram kort der skifter to sider falsk sand løgn sandhed facade maske skuespil jonathan fake det hund skilt fodbold kompas løg tårer røntgen urværk gebis rolex kopi legepenge chokoladekage kulisse hus før og efter"
  }
 ]

@@ -415,3 +415,15 @@
 | 20-kronen | `udklip.moent`, brugerens eget foto | altid i bevægelse | `assets/penge/` |
 | håndjernene | samme foto som i Magneten | se Magneten | `template/lys/magnet/foto/` |
 | stoffet, ringene, øjnene, skiven på uret og hattens bånd | regnet ud i kode | vores egne | `silke.py`, `verden.py` |
+
+**Vippekortet** (`template/lys/vippekort/`, Jonathan – Fake det, 2027-01-02):
+
+| Del | Hvad og hvem | Licens | Kilde |
+|---|---|---|---|
+| coveret til *Fake det* | Jonathan og hans pladeselskab | tilhører pladeselskabet og fotografen. Ligger ikke i repoet, kun små stills | fra brugerens link |
+| tre billeder af Jonathan (smiler, alvorlig, blikket) | stills fra *Fra ide til demo: Hjemme hos Jonathan* (GAFFA) og visualizeren til *hun mærker aldrig smerten.* | tilhører Jonathan og dem, der har lavet optagelserne. Ligger ikke i repoet, kun små stills. Ansigtet er ikke ændret, kun rettet ind, farvet og beskåret | YouTube, hentet med `stile/hent_yt.py` |
+| hende, vennerne, hunden, kompasset, munden, kagen, huset og resten | AI-billeder af opdigtede mennesker og ting | vores egne | `ai_plan.json`, lavet med `stile/ai_billede.py` |
+| Rolex | `udklip.ur` | mærket tilhører Rolex. Kun til at vise tingen | `template/ting/` |
+| 500-krone-sedlen | brugerens eget foto | altid buet og skrå | `template/ting/maerker/foto/` |
+| velour bag uret og sedlen | velour_velvet (Poly Haven) | CC0 | polyhaven.com |
+| riller, skilte, tårer, regn, bobler, urskive og nål | regnet ud i kode | vores egne | `kort.py`, `scener.py`, `billeder.py` |

@@ -430,7 +430,7 @@ Brugt nu: **en omgang** (bestilling = alt er rundt, §BT). Motoren `template/lys
 *Bjælken* viste, at **det, der er gjort ved folk på coveret, kan være hovedpersonen**, og at et ansigt kan deles, når to mennesker har samme mål mellem øjnene. Brugt nu: censurbjælke, delt ansigt, ansigt i strimler, solbriller, læbestift og kys, to glas, rødt papirhav, skole med dør, afgangsbevis, stilet, Louis Vuitton-taske, bageplade med boller, kærestebrev med JA/NEJ/MÅSKE, narrehue, ubesvarede opkald og saks. To nye idéer i samme ånd:
 
 - **Mærkaten** (*pris, billig, værd, til salg, ægte*) · ét prismærke i en snor flytter fra ting til ting og skifter selv tal og farve på hver linje. Det, der ikke har en pris, får mærkaten tilbage i hovedet. · snoren trækker mærkaten tilbage til det første.
-- **Vendekortet** (*ligesom, to sider, facade, dobbeltspil*) · alt i videoen er trykt på begge sider af pap: på hvert nøgleord bliver tingen vendt, og bagsiden siger det modsatte. Rapperen er selv et kort med to sider. · den sidste bagside er den første forside.
+- ~~**Vendekortet**~~ (brugt i *Vippekortet*, Jonathan – Fake det) (*ligesom, to sider, facade, dobbeltspil*) · alt i videoen er trykt på begge sider af pap: på hvert nøgleord bliver tingen vendt, og bagsiden siger det modsatte. Rapperen er selv et kort med to sider. · den sidste bagside er den første forside.
 
 ## 3ah. Efter Silkeklædet (2027-01-02)
 
@@ -438,6 +438,13 @@ Brugt nu: **en omgang** (bestilling = alt er rundt, §BT). Motoren `template/lys
 
 - **Flyttedagen** (*glemme, forbi, hjem, tomt, savner*) · møblerne i et rum er dækket af hvide lagner i tusmørke. For hver linje bliver ét lagen løftet, og under det står en ting fra forholdet. Lagnet lægger sig igen med en ny form, og til sidst er der én form tilbage, som ingen løfter. · vinden fra døren lægger det første lagen på igen.
 - **Flaget** (*stolt, holdet, byen, sejr, tabt*) · ét flag på en stang i vinden, filmet helt tæt på. Hver linje er en ny vind og et nyt tryk på stoffet: bydelens navn, et ansigt, et tal. På *tabt* er det vindstille, og på *igen* smælder det. · det sidste smæld er det første.
+
+## 3ai. Efter Vippekortet (2027-01-02)
+
+*Vippekortet* viste, at **selve mediet kan være sangens pointe**: et vippekort siger to ting, alt efter hvor man ser fra, og sangen handler om at gennemskue nogen. Brugt nu: venner, der forsvinder, aldring på *gammel*, hund med skilt og smadret vase, fodbold, kompas med RIGTIGT og FORKERT, løg og tårer, filmsæt med kunstig regn, røntgen med urværk, maske med eget ansigt, prisskilt KOPI, stemplet LEGEPENGE, gebis i glas, chokolade om munden, kulissehus. To nye idéer i samme ånd:
+
+- **Stemplet tørt** (*lovet, tilgiv, sidste gang, glemt*) · et klippekort på et køkkenbord, fotograferet tæt på. Hver linje klipper et hul, og gennem hullet ses det, linjen siger, i et andet lys. Når kortet er fuldt, er hullerne tilsammen et ansigt. · det sidste hul er formen på det første billede.
+- **Det usynlige blæk** (*ærligt, under overfladen, hvem er du, læs mellem linjerne*) · et brev på et bord om natten, skrevet med citronsaft. En flamme bliver ført hen under papiret, og varmen får både ordet og tegningen til at komme frem i brunt, præcis når det bliver sunget. Mellem de pæne linjer i blæk står det, der er sandt. · flammen kommer for tæt på, hjørnet brænder væk, og under det ligger det første, tomme ark.
 
 ## 4. Når sangen siger …
 

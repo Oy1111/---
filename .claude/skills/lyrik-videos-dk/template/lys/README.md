@@ -103,6 +103,8 @@ Brugeren har fået dem som to klip på 36 s med numre: 1-6 (`eksempel/`) kl. 13 
 
 **Treogfyrretyvende sted, hele videoen:** `silke/` er **rigtigt stof i bevægelse og en scene med tryllenumre** (Silkeklædet, Kidd – Buongiorno, §CJ). **Begynd her, når noget i sangen forsvinder, bliver skjult eller afsløret, eller når coveret har én farveflade, der kan blive til stof.** Kan bruges hver for sig: `fej()` (silken som overgang i alle stile), `sim()` med kugler og kasser (et klæde over hvad som helst, der så falder sammen), `duo()` (alle fotos i coverets to farver, mens den tredje overlever), `net()` og `torus()` (blankt metal: ringe, bægre, fjeder), `oeje()` (glasøjne, der kigger og blinker), `tekstbaand()` (ord på et silkebånd), `ur()` (lommeur på en rigtig tid), `cykel()` med hjul, der ruller, og `damp()` (i `sc2.py`). Se `silke/README.md`.
 
+**Fireogfyrretyvende sted, hele videoen:** `vippekort/` er **ét billede med to sider, der skifter, når kortet vippes** (Vippekortet, Jonathan – Fake det, §CK). **Begynd her, når hver linje har to sider: løgn og sandhed, før og nu, det pæne og det rigtige.** Kan bruges hver for sig: `Kort([A, B], dybde)` med `fase()` (vip på et ord, virker med alle fotos), `linje()` (skrift, der er trykt i kortet og skifter farve med siden), `oejne()` (to fotos af samme person lagt præcis oven på hinanden), `vaeg.py` (25 kort, der vipper som en bølge og skriver ord på tværs), og overgangene i `film.py` (vend om på bagsiden, kast væk, dyk fra rund ting til rund ting, smæk oveni, lameller, bid). Se `vippekort/README.md`.
+
 ## I gang
 
 ```bash

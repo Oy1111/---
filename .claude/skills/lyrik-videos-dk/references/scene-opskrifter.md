@@ -2986,3 +2986,50 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 
 **Det, der blev rettet:** to pukler gled ud af klædet (punkterne fik slæk); silken i mærket var spejlvendt, og det var ORD på båndet også; silken slap et kvart sekund før *Buongiorno*; masken stod bag MUNDEN (flyttet ned); uret stod oven i YEAH; en kanin med fire ører (se hukommelsen); og et porcelænshoved, som AI lavede om til et kranie (taget som nærbillede af det første hoved i stedet).
 - **Til sidst rettet på den færdige film:** folderne i silken flimrede, mens den fyldte hele skærmen (.325 ved 16,5 s og .946 ved 44,2 s, hvor den hænger i et halvt sekund; grænsen er .25). Nu løfter `rolig_` skyggerne, og den hængende silke er glattet over tid, så folderne glider. Hele filmen ligger på .186.
+
+## §CK Vippekortet (Jonathan – Fake det, 2027-01-02)
+
+**Idéen i én sætning:** hele videoen er ét riflet **vippekort**: den ene side viser det, hun spiller, og når kortet vippes på ordet, ser man det, der er sandt.
+
+**Hvorfor den passer:** sangen handler om en, der spiller skuespil, og om ham, der har *gennemskuet* det. Hver linje har allerede to sider: *når du græder, ser jeg igennem det*, *når du griner, er det slet ikke ægte*. Et vippekort er netop et billede, der siger to ting, alt efter hvor man ser fra. **Reglen hele vejen: det falske er i støvede farver med gul skrift, det sande er sort-hvidt som coveret med hvid skrift.** Så kan man se uden lyd, hvornår nogen lyver.
+
+**Lodtrækningen** trak *rapperens foto / vippekort / støvede farver / søgning / coverets farver*. Alt er brugt. *Du* er en opdigtet ung kvinde (AI), og *jeg* er Jonathan på tre billeder fra YouTube, som er rettet ind efter øjnene og ellers ikke ændret.
+
+**Udsnittet:** 30 takter ved 128 slag i minuttet = 56,25 s = 1688 billeder, fra 22,5 s i sangen: fra *Alle er væk* og til og med omkvæd 1 med *ahh ohh*. De to første linjer og vers 2 er ikke med.
+
+| Tid | Ordene | Falsk side (farver) | Sand side (sort-hvid) | Næste |
+|---|---|---|---|---|
+| 0,0 | ALLE ER VÆK / ALENE / TILBAGE, TILBAGE | festen med fem venner | hun står der alene. På *tilbage* er de der igen, og så væk igen | kortet bliver vendt om på bagsiden |
+| 8,1 | LIDT FOR GAMMEL / SÅDAN HER | hun surmuler på gulvet i supermarkedet | samme stilling, men hun er 85 år | kastet væk |
+| 11,9 | SÅ TAG DOG NOGET ANSVAR | hunden og den smadrede vase, skilt: DET VAR MIG | hun sidder bag den med fodbolden, skilt: DET VAR HENDE → | ind i fodbolden, ud af kompasset |
+| 15,4 | DIT ETISKE KOMPAS / FUCKED OP | messingkompas med RIGTIGT og FORKERT | knust, og nålen snurrer | det næste kort bliver smækket oveni |
+| 19,4 | TROEDE DET VAR GODT NOK | Jonathan smiler | Jonathan er alvorlig, samme kasket, øjnene samme sted | skub til siden |
+| 21,7 | NÅR DU GRÆDER / IGENNEM DET | tårerne løber | et halvt løg under øjet | skub nedad med regnen |
+| 25,5 | SKUESPIL / NEDE PÅ KNÆENE | på knæ på en våd gade i regn | et filmsæt: lamper, mikrofon og en mand på en stige med en vandkande | lameller som på en gammel reklametavle |
+| 29,5 | GENNEMSKUET ALT VED DIG | hende | før: Jonathans blik. Efter: røntgen med et urværk, hvor hjertet skulle være | samme kort tipper tilbage |
+| 32,3 | DU KAN IKKE LÆNGER' FAKE DET | hendes smil | hun tager masken af | nye kort bliver smækket oveni på slaget |
+| 34,7 | (videre) | Rolex · 500-krone | prisskilt KOPI 49,- · stempel LEGEPENGE | kastet væk |
+| 36,6 | NÅR DU GRINER / IKKE ÆGTE | en mund, der griner | et gebis i et vandglas med bobler | tre bid af kortet |
+| 40,5 | KONFRONTERE DIG / BENÆGTE | hun har chokolade i hele ansigtet og ryster på hovedet, når kortet vippes | kagen med et stort hul | vendt om den anden vej |
+| 44,5 | GENNEMSKUET ALT VED DIG | den pæne villa | en kulisse af krydsfiner med sandsække | kameraet kører ud til bordet |
+| 47,0 | FAKE DET, ahh ohh | 25 kort på et bord | de vipper som en bølge, og rækkerne skriver FAKE, DET og JONATHAN | |
+| 52,1 | LIKE / FØLG / SKRIV | rækkerne vipper på hvert sit slag | | |
+| 55,0 | | kameraet dykker ned i festen | | **loop** |
+
+**Motoren:** `template/lys/vippekort/`. `kort.py` er selve kortet, `scener.py` de 15 kort, `vaeg.py` bordet til sidst, `film.py` tidslinjen og overgangene, og `billeder.py` gør fotos til kort. Mål og brug står i dens README.
+
+**Tal, der virker**
+- *Rillerne:* 100 på kortets bredde. Hver rille har sin egen vinkel til øjet, så skiftet løber hen over kortet i stedet for at være en overblænding. Det er det, der gør det ægte.
+- *Vippet:* .20-.28 s med et lille overslag, og det begynder 30 % før ordet, så siden er skiftet præcis på det.
+- *De to sider skal ligge oven på hinanden.* Side B er altid lavet med side A som forlæg. Ansigter bliver rettet ind efter øjnene.
+- *Skriften sidder i kortet* og vipper med. Gul på den falske side, hvid på den sande.
+
+**Det, der blev rettet:** - Skriften lå først som en flad tekst ovenpå. Nu er den trykt i kortet, så den vipper, skifter farve og bliver delt af rillerne sammen med billedet.
+- Barnet i supermarkedet blev forkert og er taget ud. Nu bliver hun selv 85 år på *gammel*.
+- Hunden fik to nye billeder: vasen er smadret, og hun sidder på hug, så teksten ikke dækker hendes hoved. Fodbolden er skåret ud og lagt frit på knæet, for skiltet dækkede den.
+- De hvide vægge på den sande side blev sænket til 40 % (`bagud`), ellers kunne den hvide skrift ikke læses.
+- Når kortet stod helt på kanten, var bordet tomt i et billede. Vinklen stopper nu ved 80°.
+- "HENDE" og "HVAD DU SYNES" lå oven i vandmærket. Begge er flyttet.
+- Flimmeret var for højt fire steder (op til .446, og grænsen er .25): fire vip på ét sekund, rystelser på 7 Hz over de smalle riller, og kameraet, der kører ud og ind. Nu er et af vippene kun et lille nik, rystelserne er på 3 Hz og 1,1-1,3°, og kameraet har bevægelsesslør (`fart()` i `vaeg.py`). Hele filmen ligger på .227.
+- LIKE, FØLG og SKRIV kommer nu på tre slag i træk, så alle tre står stille i halvandet sekund, før kameraet dykker.
+- Glansen på rillerne var stærkere i sidste billede end i det første. Nu glider lampe og glans over i det første korts egne tal, så slut og start er det samme billede.

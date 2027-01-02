@@ -1,0 +1,226 @@
+[
+ {
+  "navn": "portraet",
+  "prompt": "Chest-up portrait of a young woman in her late twenties with a short dark brown bob haircut with bangs, light freckles, wearing a mustard yellow knitted sweater, centered, facing the camera straight on, big bright friendly smile with teeth, plain dusty pink studio wall behind her, a lot of empty wall above her head. Amateur snapshot with direct on-camera flash on a 35mm compact camera, natural skin texture with pores, slight film grain, vertical composition, realistic photograph.",
+  "seed": 11,
+  "b": 640,
+  "h": 1120
+ },
+ {
+  "navn": "fest_a",
+  "ref": [
+   "ai/portraet.png"
+  ],
+  "prompt": "Party photo at night in a small living room: the same woman with the short dark brown bob and mustard yellow sweater stands exactly in the center, smiling at the camera, surrounded by seven laughing friends with their arms around her shoulders, holding beer glasses, paper garlands hanging at the ceiling. The upper third of the picture is dark empty wall with garlands. Amateur snapshot with direct on-camera flash on a 35mm compact camera, natural skin texture with pores, slight film grain, vertical composition, realistic photograph.",
+  "seed": 5,
+  "b": 640,
+  "h": 1120
+ },
+ {
+  "navn": "fest_b",
+  "ref": [
+   "ai/fest_a.png"
+  ],
+  "prompt": "Remove all the other people from the picture. Only the woman in the mustard yellow sweater in the center remains, standing completely alone in the empty living room with her arms hanging down and a sad lonely expression. Keep the framing, the pose, the background, the light and everything else exactly identical.",
+  "seed": 5,
+  "b": 640,
+  "h": 1120
+ },
+ {
+  "navn": "barn_b",
+  "ref": [
+   "ai/portraet.png"
+  ],
+  "prompt": "The same grown woman with the short dark brown bob and mustard yellow sweater sits on the floor of a supermarket aisle throwing a childish tantrum like a toddler, legs stretched out towards the camera, arms tightly crossed, pouting angry face, blurred colourful shelves on both sides, full body seen from the front, shiny floor, empty space above her. Amateur snapshot with direct on-camera flash on a 35mm compact camera, natural skin texture with pores, slight film grain, vertical composition, realistic photograph.",
+  "seed": 8,
+  "b": 640,
+  "h": 1120
+ },
+ {
+  "navn": "gammel",
+  "ref": [
+   "ai/barn_b.png"
+  ],
+  "prompt": "Make the woman very old: she is now an 85-year-old grandmother with the same bob haircut and bangs in white-grey hair, a deeply wrinkled face, age spots and thin lips, wearing the same mustard yellow knitted sweater and the same dark long jeans, sitting in exactly the same place and pose on the supermarket floor with crossed arms and a sulky angry face. Keep the supermarket, the camera and the light exactly the same. Realistic 35mm flash photo.",
+  "seed": 8,
+  "b": 640,
+  "h": 1120
+ },
+ {
+  "navn": "hund_a",
+  "prompt": "A guilty looking brown dachshund dog sits on a wooden floor next to a big shattered blue and white porcelain vase with flowers and water spilled on the floor, a blank white cardboard sign hangs on a string around the dog's neck, plain light green wall behind, a lot of empty wall above the dog, seen from the front at dog height. Amateur snapshot with direct on-camera flash on a 35mm compact camera, natural skin texture with pores, slight film grain, vertical composition, realistic photograph.",
+  "seed": 3,
+  "b": 640,
+  "h": 1120
+ },
+ {
+  "navn": "hund_a2",
+  "ref": [
+   "ai/hund_a.png"
+  ],
+  "prompt": "The vase is now completely smashed: there is no whole vase any more, only a big heap of large curved blue and white porcelain shards lying on the wooden floor directly in front of the dog, covering the dog's belly and hind legs, with the flowers lying flat and scattered in spilled water around the shards. The dog sits behind the heap of shards, only its head, chest and front are visible, looking guilty. Keep the dog's face, the blank white sign, the green wall and the floor the same. Amateur snapshot with direct on-camera flash on a 35mm compact camera, slight film grain, vertical composition, realistic photograph.",
+  "seed": 31,
+  "b": 640,
+  "h": 1120
+ },
+ {
+  "navn": "hund_b2",
+  "ref": [
+   "ai/hund_a2.png",
+   "ai/portraet.png"
+  ],
+  "prompt": "Add the woman with the short dark brown bob and mustard yellow sweater from the second picture standing right behind the dog in the first picture, holding a classic round black and white soccer ball under her arm and looking away innocently while she whistles, her head is in the upper part of the picture, seen from the knees up. Keep the dog, the blank white sign, the smashed vase shards, the floor and the wall exactly identical. Amateur snapshot with direct on-camera flash on a 35mm compact camera, natural skin texture with pores, slight film grain, vertical composition, realistic photograph.",
+  "seed": 32,
+  "b": 640,
+  "h": 1120
+ },
+ {
+  "navn": "hund_b3",
+  "ref": [
+   "ai/hund_a3.png",
+   "ai/portraet.png"
+  ],
+  "prompt": "Add the woman with the short dark brown bob and mustard yellow sweater from the second picture squatting on the floor to the right of the dog in the first picture, close to it, her head is at the same height as the dog's head, she holds a classic round black and white soccer ball in front of her chest with both hands and looks away to the right with pursed lips as if she whistles innocently. The top third of the picture stays empty green wall. Keep the dog, the blank sign, the smashed vase shards, the floor and the wall exactly identical. Amateur snapshot with direct on-camera flash on a 35mm compact camera, natural skin texture with pores, slight film grain, vertical composition, realistic photograph.",
+  "seed": 52,
+  "b": 640,
+  "h": 1120
+ },
+ {
+  "navn": "oje_a2",
+  "ref": [
+   "ai/portraet.png"
+  ],
+  "prompt": "Close-up of the face of the same woman with natural dark brown eyes, very sad and about to cry, mouth closed with the corners turned down, eyebrows raised in the middle, glossy wet eyes looking into the camera, natural skin, no make-up. Her whole face from the chin to the forehead is in the lower two thirds of the picture, above her head is empty plain dark blue wall. Amateur snapshot with direct on-camera flash on a 35mm compact camera, natural skin texture with pores, slight film grain, vertical composition, realistic photograph.",
+  "seed": 41,
+  "b": 640,
+  "h": 1120
+ },
+ {
+  "navn": "oje_b2",
+  "ref": [
+   "ai/oje_a2.png"
+  ],
+  "prompt": "Her hand comes up from the lower right corner and holds a big halved raw yellow onion with the white cut side with rings facing the camera, close to her cheek right under her eye. Keep her face, her sad expression, her natural dark brown eyes, the hair, the sweater and the dark blue wall exactly identical. Amateur snapshot with direct on-camera flash on a 35mm compact camera, natural skin texture with pores, slight film grain, vertical composition, realistic photograph.",
+  "seed": 42,
+  "b": 640,
+  "h": 1120
+ },
+ {
+  "navn": "knae_a",
+  "ref": [
+   "ai/portraet.png"
+  ],
+  "prompt": "Full body photo of the same woman in the mustard yellow sweater and dark jeans kneeling on both knees on a wet dark street at night, hands folded in front of her chest, begging, looking up with a desperate crying face, heavy rain, wet asphalt reflections, seen from the front, she is in the lower half of the picture, dark night sky above. Amateur snapshot with direct on-camera flash on a 35mm compact camera, natural skin texture with pores, slight film grain, vertical composition, realistic photograph.",
+  "seed": 14,
+  "b": 640,
+  "h": 1120
+ },
+ {
+  "navn": "knae_b",
+  "ref": [
+   "ai/knae_a.png"
+  ],
+  "prompt": "Reveal that it is a film set: keep the kneeling woman in exactly the same place and pose, but around her there are now two big film lights on tripod stands, a boom microphone hanging above her, a man on a ladder pouring water from a green watering can over her, cables on the floor and a dark studio behind. Same framing of the woman. Amateur snapshot with direct on-camera flash on a 35mm compact camera, natural skin texture with pores, slight film grain, vertical composition, realistic photograph.",
+  "seed": 14,
+  "b": 640,
+  "h": 1120
+ },
+ {
+  "navn": "roentgen",
+  "ref": [
+   "ai/portraet.png"
+  ],
+  "prompt": "Turn this picture into a medical X-ray radiograph of the same person in exactly the same pose and framing: glowing white skull with the grinning teeth in the same place as her smile, neck vertebrae, collar bones and ribs, faint grey outline of the bob haircut and the knitted sweater, and inside the chest where the heart should be there is a small mechanical wind-up clockwork with gears and a key. Black background, black and white x-ray film.",
+  "seed": 6,
+  "b": 640,
+  "h": 1120
+ },
+ {
+  "navn": "maske_b",
+  "ref": [
+   "ai/portraet.png"
+  ],
+  "prompt": "The same woman in the same place, but now she has taken off a thin realistic rubber mask of her own smiling face and holds the empty smiling mask with one hand in front of her chest just below her chin. Her real face behind it is serious, tired and expressionless with closed mouth, looking into the camera. Same dusty pink wall, same yellow sweater, same framing of the head. Amateur snapshot with direct on-camera flash on a 35mm compact camera, natural skin texture with pores, slight film grain, vertical composition, realistic photograph.",
+  "seed": 9,
+  "b": 640,
+  "h": 1120
+ },
+ {
+  "navn": "grin_a",
+  "ref": [
+   "ai/portraet.png"
+  ],
+  "prompt": "Extreme close-up of only the mouth and chin of the same woman laughing loudly with a wide open mouth, natural white teeth visible, freckles, the mouth fills the lower half of the picture, the upper part of the picture is her nose and cheeks. Amateur snapshot with direct on-camera flash on a 35mm compact camera, natural skin texture with pores, slight film grain, vertical composition, realistic photograph.",
+  "seed": 17,
+  "b": 640,
+  "h": 1120
+ },
+ {
+  "navn": "grin_b",
+  "prompt": "Extreme close-up of a complete set of false teeth, dentures with pink plastic gums and white teeth, wide open like a big laugh, lying inside a clear drinking glass full of water with small bubbles, standing on a bathroom shelf, the open dentures are large and exactly in the center of the picture and fill most of the width, seen straight from the front, plain dark tiled wall with a lot of empty space above the glass. Direct on-camera flash on a 35mm compact camera, slight film grain, vertical composition, realistic photograph.",
+  "seed": 17,
+  "b": 640,
+  "h": 1120
+ },
+ {
+  "navn": "kage",
+  "prompt": "A round chocolate cake with dark chocolate frosting on a white cake stand on a table, one huge messy handful has been torn out of the front of the cake, crumbs and chocolate smeared on the white tablecloth, plain dusty teal wall behind, a lot of empty wall above the cake, seen from the front. Amateur snapshot with direct on-camera flash on a 35mm compact camera, natural skin texture with pores, slight film grain, vertical composition, realistic photograph.",
+  "seed": 12,
+  "b": 640,
+  "h": 1120
+ },
+ {
+  "navn": "kage2",
+  "ref": [
+   "ai/kage.png"
+  ],
+  "prompt": "Remove the hand and the arm completely from the picture. Only the chocolate cake on the white cake stand remains, with the same huge messy torn-out hole in the front of the cake where the hand was, loose crumbs and torn sponge visible in the hole. Keep the cake, the cake stand, the crumbs, the tablecloth, the wall and the light exactly identical. Nobody is in the picture.",
+  "seed": 61,
+  "b": 640,
+  "h": 1120
+ },
+ {
+  "navn": "benaegt",
+  "ref": [
+   "ai/portraet.png"
+  ],
+  "prompt": "Chest-up photo of the same woman in the mustard yellow sweater, her whole mouth, chin and cheeks are messily smeared with dark chocolate frosting, her head is turned to the left side in the middle of shaking her head no, innocent offended expression with raised eyebrows, both hands raised with open palms covered in chocolate, plain dusty teal wall behind, a lot of empty wall above her head. Amateur snapshot with direct on-camera flash on a 35mm compact camera, natural skin texture with pores, slight film grain, vertical composition, realistic photograph.",
+  "seed": 12,
+  "b": 640,
+  "h": 1120
+ },
+ {
+  "navn": "kompas_a",
+  "prompt": "Product photo of an antique brass pocket compass with open round glass, lying flat, seen exactly from above, centered in the lower two thirds of the picture, the dial is completely blank plain cream white paper without any letters, numbers or needle, polished brass rim with small scratches, dark green velvet cloth background, hard flash light from the upper left, shadow, 35mm film grain, realistic photograph.",
+  "seed": 4,
+  "b": 640,
+  "h": 1120
+ },
+ {
+  "navn": "kompas_b",
+  "ref": [
+   "ai/kompas_a.png"
+  ],
+  "prompt": "The same brass compass in exactly the same place, but now it is destroyed: the glass is shattered with many cracks, the brass rim is dented and bent, the blank dial is burnt and torn, small glass splinters lie around it on the cloth. Keep the framing, the pose, the background, the light and everything else exactly identical.",
+  "seed": 4,
+  "b": 640,
+  "h": 1120
+ },
+ {
+  "navn": "facade_a",
+  "prompt": "A beautiful perfect two-storey red brick Danish villa with white windows, a green front door and a neat front garden with a white picket fence, seen straight from the front, warm evening sun, blue sky above with a lot of empty sky, old colour postcard photograph, 35mm film grain, vertical composition, realistic photograph.",
+  "seed": 10,
+  "b": 640,
+  "h": 1120
+ },
+ {
+  "navn": "facade_b",
+  "ref": [
+   "ai/facade_a.png"
+  ],
+  "prompt": "Show that the house is fake: the same house front in the same place is only a thin flat painted plywood wall standing on a bare studio floor, held up from behind by long diagonal wooden beams and sandbags that are visible on both sides, one window hangs loose, empty dark film studio around and above it. Same size and position of the house front.",
+  "seed": 10,
+  "b": 640,
+  "h": 1120
+ }
+]
