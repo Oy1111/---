@@ -2937,3 +2937,4 @@ Kode: `template/lys/magnet/` (motoren, `README.md`, `start.py` og `oversigt.jpg`
 - *Ordene ligger på arket*, så næste ark dækker dem. Falder de af i stedet, ligger der bogstaver hen over næste scene.
 
 **Det, der blev rettet:** bogstaver faldt ned over næste sted (nu ligger de på arket); bjælken over det frække ord faldt af, mens ordet stadig var der (nu hører den til ordet); bjælken blev til en ruder midt i et skift; den lodrette bjælke dækkede M'et i LIGESOM; kasketten var skåret flad i fem af ti billeder fra klippet; bollerne lignede guldkugler (færre lag og lysere brun); det regnede med boller foran teksten (nu bagved); og væggen var for urolig (større ark, næsten samme tone).
+- **Til sidst rettet på den færdige film:** coveret faldt for langsomt og gav for mange skift mellem lyst og mørkt (.252, nu .177), og strimlerne byttede alle tre på én gang (.333). Nu flyver kun den strimmel, der bytter person (`SKIFT` i `sc1.py`).

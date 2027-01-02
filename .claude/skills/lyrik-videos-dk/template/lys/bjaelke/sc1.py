@@ -22,9 +22,9 @@ BJ = [(35, 320, 110, 40, -4), (215, 500, 110, 44, -4), (405, 468, 110, 40, -3), 
 def tableau(T, t, dejl=True):
     """t < 0 = slutningen af filmen (den samler sig), t > .42 = den falder fra hinanden"""
     u = t - .40; e = 0
-    T.save(); T.flyt(0, e); fald(T, 540, 1000, u, 4, 60, 200, 14); P('cover').tegn(T, 620, 1010, 1.45, h=30, dz=7, tyk=3.5); T.restore()
-    T.save(); fald(T, 380, 600, u - .03, 7, 300, 420, 60); x, y = CX(332.7), CY(134); pf(T, 'dej', x, y, 50.7 * 1.45, h=110); T.klip(sti((172, 744), (652, 742), (640, 870), (560, 905), (400, 915), (250, 905), (186, 872)), (15, 27, 39), 108, 0); T.restore()
-    T.save(); fald(T, 540, -200, u, 9, 0, 500, 12); kabler(T, t, 125); T.restore()
+    T.save(); T.flyt(0, e); fald(T, 540, 1000, u, 4, 60, -500, 10); P('cover').tegn(T, 620, 1010, 1.45, h=30, dz=7, tyk=3.5); T.restore()
+    T.save(); fald(T, 380, 600, u - .03, 7, 260, -350, 50); x, y = CX(332.7), CY(134); pf(T, 'dej', x, y, 50.7 * 1.45, h=110); T.klip(sti((172, 744), (652, 742), (640, 870), (560, 905), (400, 915), (250, 905), (186, 872)), (15, 27, 39), 108, 0); T.restore()
+    T.save(); fald(T, 540, -200, u, 9, 0, -600, 10); kabler(T, t, 125); T.restore()
 def s_A(T, t):
     vaeg(T, PETROL)
     if .42 < t < 4.3:
@@ -81,7 +81,7 @@ def s_C(T, t):
         r = -3 + 5 * i; r += (26 if i == 0 else -24) * fj(t - a, 1.8, 4.5) + (154 if i == 0 else -158) * fj(t - b, 1.3, 4.2); yy = 1060 + op(t - 7.26 - .05 * i, 1200, .2)
         ramme(T, x, yy, r, (lambda: P('hun').tegn(T, 0, -14, 92, h=60, dz=6, tyk=2)) if i == 0 else (lambda: levende(T, 'a', t, 0, -20, 96, h=86, tyk=4)), i); T.save(); T.flyt(x, yy); T.drej(-8 + 15 * i); T.klip(kasse(-62, -338, 124, 58, 5, i), (196, 184, 160), 92, 2); T.restore()
 # ---------------------------------------------------------------- D  ansigtet i tre strimler, blandet forkert
-SKIFT = [(11.10, (0, 1, 0), (0, 0, 0)), (11.244, (1, 0, 1), (-46, 60, -20)), (11.46, (0, 1, 1), (30, -70, 40)), (11.804, (1, 1, 0), (-60, 30, 66)), (12.084, (0, 0, 1), (44, -36, -58)), (12.544, (1, 0, 1), (-24, 26, -18)), (13.065, (0, 1, 0), (16, -22, 14)), (13.60, (1, 0, 1), (-14, 20, -12))]
+SKIFT = [(10.90, (0, 1, 0), (0, 0, 0)), (11.244, (0, 1, 1), (-30, 50, 40)), (11.804, (1, 0, 1), (-60, 30, 50)), (12.084, (1, 0, 0), (-44, 44, -58)), (12.544, (0, 1, 1), (24, -26, -18)), (13.065, (1, 0, 1), (16, -22, -6)), (13.60, (0, 1, 0), (-14, 20, -12))]   # kun baandet, der bytter person, flyver: ellers glimter en tredjedel af billedet
 GR = [(560, 952), (952, 1150), (1150, 1990)]
 def s_D(T, t):
     vaeg(T, (42, 62, 78), 9); n = max([i for i, q in enumerate(SKIFT) if t >= q[0]] + [0]); a, K0, X = SKIFT[n]; k = ud((t - a) / .13); y = 1050 + 5 * puls(t)
@@ -89,8 +89,9 @@ def s_D(T, t):
         def tegn(hvem, x):
             T.save(); T.flyt(x, 0); T.maske(kasse(-400, y0, 1900, y1 - y0)); (pf(T, 'dej2', 540, y, 222, h=70) if hvem else P('hun2' if b == 2 and os.path.exists(f'{S}/b/port/hun2.json') else 'hun').tegn(T, 540, y, 222, h=40, dz=11, tyk=3.5)); T.restore()
         fra = (-1) ** (b + n)
-        if n and k < 1: tegn(SKIFT[n - 1][1][b], SKIFT[n - 1][2][b] - fra * 1100 * k)
-        tegn(K0[b], X[b] + fra * 1100 * (1 - k))
+        ny = n and SKIFT[n - 1][1][b] != K0[b]
+        if ny and k < 1: tegn(SKIFT[n - 1][1][b], SKIFT[n - 1][2][b] - fra * 1100 * k)
+        tegn(K0[b], X[b] + fra * 1100 * (1 - k) if ny else mix(SKIFT[max(0, n - 1)][2][b], X[b], k))
 def b_CD(T, t):
     if 11.0 < t < 14.25:
         n = max([i for i, q in enumerate(SKIFT) if t >= q[0]] + [0]); u = t - 14.02; r = (-1) ** n * 1.6
